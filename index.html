@@ -759,7 +759,8 @@
     var items=[{k:"all",label:"كل المتاجر",n:total}].concat(st.map(function(x){return {k:x.name,label:x.name,n:(x.offers||[]).filter(cOk).length};}));
     items.forEach(function(it){
       var b=el("button","chip"+(state.store===it.k?" active":""),it.label);
-      b.type="button"; b.appendChild(el("span","cnt",String(it.n)));
+      var isPh=(it.k!=="all") && st.some(function(x){return x.name===it.k && x.placeholder;});
+      b.type="button"; b.appendChild(el("span","cnt", isPh ? "\u2014" : String(it.n)));
       b.onclick=function(){state.store=it.k; renderStores(); renderCatChips(); renderOffers();};
       box.appendChild(b);
     });
