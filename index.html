@@ -1276,9 +1276,9 @@
         var stats=el("div","meta");
         var nums=offsAll.map(function(o){return o.price;}).filter(function(p){return typeof p==="number" && isFinite(p) && p>0;});
         var cheapest = nums.length ? Math.min.apply(null,nums) : null;
-        if(cheapest!==null){
+        if(cheapest!==null && state.cat!=="all"){
           var s1=el("span","cheapchip");
-          s1.appendChild(document.createTextNode("من "));
+          s1.appendChild(document.createTextNode("أرخص في القسم: "));
           s1.appendChild(el("b",null,fmt(cheapest)+" ج.م"));
           stats.appendChild(s1);
         }
