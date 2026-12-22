@@ -730,7 +730,7 @@
     var out=[];
     stores().forEach(function(st){
       (st.offers||[]).forEach(function(o){
-        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img,sec:o.sec,skind:o.skind,slabel:o.slabel,sdate:o.sdate});
+        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img,sec:o.sec,skind:o.skind,slabel:o.slabel,sdate:o.sdate,desc:o.desc,sname:o.sname});
       });
     });
     return out;
@@ -797,7 +797,7 @@
     nm.appendChild(sb);
     nm.appendChild(document.createTextNode(o.item||""));
     if(o.size){ var sz=el("span","old",o.size); sz.style.textDecoration="none"; nm.appendChild(sz); }
-    var dsrc=(o.sname||"").trim();
+    var dsrc=(o.desc||o.sname||"").trim();
     if(dsrc && dsrc!==(o.item||"").trim()){
       var dsc=el("div","odesc",dsrc);
       var more=el("button","morebtn","المزيد");
