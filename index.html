@@ -826,6 +826,8 @@
     box.innerHTML="";
     var pool=allOffers().filter(function(o){ return state.store==="all" || o.store===state.store; });
     var cats={}; pool.forEach(function(o){ if(o.category) cats[o.category]=(cats[o.category]||0)+1; });
+    var EXTRA=["موبايلات","لابتوبات","شاشات وتلفزيونات","أجهزة منزلية","أدوات مطبخ","إلكترونيات"];
+    EXTRA.forEach(function(k){ if(!cats[k]) cats[k]=0; });
     var keys=Object.keys(cats);
     var items=[{k:"all",label:"كل الفئات",n:pool.length}].concat(keys.map(function(k){return {k:k,label:k,n:cats[k]};}));
     items.forEach(function(it){
@@ -1006,9 +1008,11 @@
   var qt=null;
   qi.oninput=function(){clearTimeout(qt); var v=this.value; qt=setTimeout(function(){state.q=v; renderApts();},180);};
   var qo=$("qo");
-  var qot=null;
+  var qot=null, lastLoggedQ="";
   qo.oninput=function(){clearTimeout(qot); var v=this.value; qot=setTimeout(function(){
     state.qo=v;
+    var nv=norm(v);
+    if(nv.length>=2 && nv!==lastLoggedQ){ lastLoggedQ=nv; fileRequest("search|"+v.trim(), v.trim()); }
     if(norm(v) && state.store!=="all"){ state.store="all"; renderStores(); }
     if(norm(v) && state.cat!=="all"){ state.cat="all"; renderCatChips(); }
     renderOffers();
