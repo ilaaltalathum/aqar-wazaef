@@ -321,7 +321,7 @@
   function arDate(d){
     var day=fmt(d.getDate());
     var mon=AR_MONTHS[d.getMonth()]||"";
-    var yr=fmt(d.getFullYear());
+    var yr=ar(d.getFullYear());
     var hh=d.getHours(), mm=("0"+d.getMinutes()).slice(-2);
     var suf = hh<12 ? "ص" : "م";
     var h12 = hh%12; if(h12===0) h12=12;
