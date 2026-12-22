@@ -27,7 +27,9 @@
   header.top{
     background:linear-gradient(135deg,var(--brand-2),var(--brand) 60%,#0d9488);
     color:#fff;padding:18px 0 16px;box-shadow:var(--shadow);
+    position:sticky;top:0;z-index:60;
   }
+  .resultcount{font-size:.8rem;font-weight:700;color:var(--muted);margin:2px 0 8px}
   header.top h1{margin:0;font-size:1.35rem;letter-spacing:-.2px}
   header.top .sub{margin-top:4px;font-size:.83rem;opacity:.92}
   .status{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;font-size:.8rem}
@@ -187,6 +189,7 @@
       </div>
       <div class="chips" id="storeChips"></div>
       <div class="chips" id="catChips"></div>
+      <div class="resultcount" id="offersCount" hidden></div>
       <div class="row2">
         <select id="osort" aria-label="ترتيب العروض">
           <option value="disc">أعلى خصم</option>
@@ -537,12 +540,17 @@
   }
   function stores(){ return (state.data.stores||[]); }
   var offersLoaded=false;
-  function ensureOffers(){
-    if(offersLoaded || embedded()) { offersLoaded=true; return Promise.resolve(); }
-    return fetch("offers.json?t="+Date.now(),{cache:"no-store"}).then(function(r){
+  function fetchOffers(){
+    return fetch("offers.json?v="+Date.now(),{cache:"no-store"}).then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
     }).then(function(d){
       state.data.stores=d.stores||[]; state.data.offers_updated=d.updated; offersLoaded=true;
+    });
+  }
+  function ensureOffers(){
+    if(embedded()) { offersLoaded=true; return Promise.resolve(); }
+    if(offersLoaded) return Promise.resolve();
+    return fetchOffers().then(function(){
       renderStores(); renderCatChips(); renderOffers();
     }).catch(function(e){
       console.error(e);
@@ -633,8 +641,11 @@
       list.sort(state.osort==="price" ? function(a,b){return (a.price||1e12)-(b.price||1e12);} : function(a,b){return (b.disc||0)-(a.disc||0);});
       list.forEach(function(o){ box.appendChild(offerRow(o,true)); });
       $("offersEmpty").hidden=list.length>0;
+      var oc=$("offersCount");
+      if(oc){ oc.hidden=false; oc.textContent = fmt(list.length)+" نتيجة" + (state.osort==="price"?" · الأرخص الأول":""); }
     } else {
       $("offersEmpty").hidden=true;
+      var oc0=$("offersCount"); if(oc0) oc0.hidden=true;
       stores().forEach(function(st){
         if(state.store!=="all" && st.name!==state.store) return;
         var c=el("article","card");
@@ -679,7 +690,7 @@
     var t=clockNow();
     var el2=$("checked");
     if(!ok){ el2.textContent="فشل — بيحاول تاني"; el2.style.background="rgba(220,38,38,.5)"; return; }
-    el2.textContent = changed ? ("تم التحديث · "+t) : ("مفيش جديد — آخر فحص · "+t);
+    el2.textContent = changed ? ("تم التحديث · "+t) : ("تم التحديث · "+t+" · مفيش جديد");
     el2.style.background="rgba(255,255,255,.16)";
   }
   function renderAll(){
@@ -726,9 +737,9 @@
         if(embedded()) offersLoaded=true;
         if(keepStores && keepStores.length){ state.data.stores = keepStores; }
         else if(!silent){ offersLoaded=false; }
-        renderAll(); setChecked(true, changed);
-        if(!silent && state.tab==="offers"){ ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); }); }
-        if(!silent) toast("تم التحديث");
+        var finish=function(){ renderAll(); setChecked(true, changed); if(!silent) toast("تم التحديث"); };
+        if(embedded()){ offersLoaded=true; finish(); }
+        else { fetchOffers().then(finish).catch(function(e){ console.error(e); finish(); }); }
       })
       .catch(function(e){
         setChecked(false, false);
