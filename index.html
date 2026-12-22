@@ -16,7 +16,7 @@
   .t-Header,.t-Footer,#t_Footer,.t-Body-nav,.t-BreadcrumbRegion,.apex-page-title,
   #apexDevToolbar,.a-DevToolbar,.t-Body-header,#t_Header{display:none!important}
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
   body{
     background:var(--bg); color:var(--ink);
     font-family:"Segoe UI","Noto Kufi Arabic","Cairo",Tahoma,Arial,sans-serif;
@@ -67,11 +67,23 @@
   }
   select{flex:0 0 auto}
   input[type=search]{flex:1 1 180px}
-  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;min-width:0}
   @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
   @media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
+
+  .galwrap{position:relative;margin:-2px 0 10px}
+  .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;scrollbar-width:none}
+  .gal::-webkit-scrollbar{display:none}
+  .gal img{width:100%;flex:0 0 100%;height:190px;object-fit:cover;scroll-snap-align:start;display:block;background:#e2e8f0}
+  .gnav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(15,23,42,.55);color:#fff;width:30px;height:30px;border-radius:50%;font-size:1.1rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .gnav.prev{right:6px}.gnav.next{left:6px}
+  .contact{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px}
+  .contact .cbtn{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:.8rem;font-weight:700;padding:7px 14px;border-radius:999px}
+  .contact .call{background:var(--brand);color:#fff}
+  .contact .wa{background:#25d366;color:#fff}
+  .contact .pnote{font-size:.76rem;color:var(--muted);background:#f1f5f9;padding:6px 10px;border-radius:999px}
   .card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);
   }
   .card .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.74rem}
@@ -102,9 +114,9 @@
   .disc{background:#fee2e2;color:#b91c1c;font-weight:800;font-size:.72rem;padding:2px 7px;border-radius:999px}
   .storename{font-weight:800;font-size:.95rem}
   .storehead{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .offerrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:.84rem}
+  .offerrow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-top:1px solid var(--line);font-size:.84rem;flex-wrap:wrap}
   .offerrow:first-of-type{border-top:0}
-  .offerrow .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .offerrow .nm{flex:1 1 120px;min-width:0;overflow-wrap:anywhere}
   .offerrow .pr{font-weight:800;white-space:nowrap}
   .empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:.9rem}
   footer{border-top:1px solid var(--line);background:#fff;padding:16px 0 26px;color:var(--muted);font-size:.76rem}
@@ -159,6 +171,7 @@
   <section id="panel-jobs" hidden>
     <div class="filters">
       <div class="chips" id="typeChips"></div>
+      <div class="chips" id="roleChips"></div>
     </div>
     <div class="grid" id="jobs"></div>
     <div class="empty" id="jobsEmpty" hidden>مفيش وظايف في القسم ده.</div>
@@ -198,7 +211,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var AREAS = ["المطرية","الزيتون","العبور","الفسطاط"];
-  var state = {tab:"apts", selectedAreas:[], sort:"price-asc", q:"", type:"all", qo:"", store:"all", cat:"all", osort:"disc", data:null};
+  var state = {tab:"apts", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", data:null};
 
   function $(id){return document.getElementById(id);}
   function fmt(n){
@@ -312,8 +325,48 @@
     return list;
   }
 
+
+  function digits(x){ return String(x||"").replace(/[^0-9]/g,""); }
+  function gallery(r){
+    var imgs=r.imgs||[];
+    if(!imgs.length) return null;
+    var wrap=el("div","galwrap");
+    var g=el("div","gal");
+    imgs.forEach(function(src,i){
+      var im=document.createElement("img");
+      im.src="img/"+src; im.alt=""; im.loading=(i===0?"eager":"lazy");
+      im.onerror=function(){ this.style.display="none"; };
+      g.appendChild(im);
+    });
+    wrap.appendChild(g);
+    if(imgs.length>1){
+      var prev=el("button","gnav prev","\u2039"), next=el("button","gnav next","\u203A");
+      prev.type="button"; next.type="button";
+      prev.setAttribute("aria-label","السابق"); next.setAttribute("aria-label","التالي");
+      prev.onclick=function(){ g.scrollBy({left:-g.clientWidth,behavior:"smooth"}); };
+      next.onclick=function(){ g.scrollBy({left:g.clientWidth,behavior:"smooth"}); };
+      wrap.appendChild(prev); wrap.appendChild(next);
+    }
+    return wrap;
+  }
+  function contactRow(r){
+    var row=el("div","contact");
+    var ph=digits(r.phone);
+    if(ph){
+      var call=el("a","cbtn call","\u0627\u062A\u0635\u0627\u0644");
+      call.href="tel:"+ph;
+      var wa=el("a","cbtn wa","\u0648\u0627\u062A\u0633\u0627\u0628");
+      var intl = ph.indexOf("0")===0 ? "20"+ph.slice(1) : ph;
+      wa.href="https://wa.me/"+intl; wa.target="_blank"; wa.rel="noopener";
+      row.appendChild(call); row.appendChild(wa);
+    } else {
+      row.appendChild(el("span","pnote", r.phone_note || "الرقم على الإعلان الأصلي"));
+    }
+    return row;
+  }
   function aptCard(r){
     var c=el("article","card");
+    var gal=gallery(r); if(gal) c.appendChild(gal);
     var top=el("div","top");
     top.appendChild(el("span","badge area",r.area||""));
     if(r.source) top.appendChild(el("span","badge src",r.source));
@@ -331,6 +384,7 @@
     if(r.baths){var m4=el("span"); m4.appendChild(el("b",null,fmt(r.baths))); m4.appendChild(document.createTextNode(" حمام")); meta.appendChild(m4);}
     if(r.down){var m5=el("span"); m5.appendChild(document.createTextNode("مقدم ")); m5.appendChild(el("b",null,fmt(r.down))); meta.appendChild(m5);}
     c.appendChild(meta);
+    c.appendChild(contactRow(r));
 
     var loc=cleanLoc(r.location);
     if(loc && loc!==r.area){
@@ -394,7 +448,14 @@
     c.appendChild(top);
     c.appendChild(el("div","price",j.title));
     var comp=el("div","meta"); var s=el("span"); s.appendChild(el("b",null,j.company||"")); comp.appendChild(s); c.appendChild(comp);
-    if(j.note) c.appendChild(el("p","desc",j.note));
+    var jt=(j.note||"").trim();
+    var jd=el("p","desc"+(jt?"":" empty"), jt||"مفيش وصف في الإعلان");
+    c.appendChild(jd);
+    if(jt.length>110){
+      var jmb=el("button","more","المزيد"); jmb.type="button";
+      jmb.onclick=function(){var o=jd.classList.toggle("open"); jmb.textContent=o?"أقل":"المزيد";};
+      c.appendChild(jmb);
+    }
     var foot=el("div","foot");
     foot.appendChild(el("span","posted",""));
     var a=el("a","go alt","الوظيفة الأصلية ↗");
@@ -402,9 +463,62 @@
     foot.appendChild(a); c.appendChild(foot);
     return c;
   }
+  function roleList(){
+    var d=(state.data.job_roles&&state.data.job_roles.length)?state.data.job_roles:["Oracle Apps Technical","Oracle EBS Technical"];
+    return d;
+  }
+  function jobMatchesRole(j,role){
+    var t=norm((j.title||"")+" "+(j.company||"")+" "+(j.note||""));
+    return norm(role).split(" ").filter(Boolean).every(function(w){return t.indexOf(w)>=0;});
+  }
+  function renderRoleChips(){
+    var box=$("roleChips"); if(!box) return;
+    box.innerHTML="";
+    var jobs=state.data.jobs||[];
+    var all=el("button","chip"+(state.roles.length===0?" active":""),"كل الوظايف");
+    all.type="button"; all.appendChild(el("span","cnt",String(jobs.length)));
+    all.onclick=function(){state.roles=[]; renderRoleChips(); renderJobs();};
+    box.appendChild(all);
+    roleList().forEach(function(r){
+      var on=state.roles.indexOf(r)>=0;
+      var n=jobs.filter(function(j){return jobMatchesRole(j,r);}).length;
+      var b=el("button","chip"+(on?" active":""),r);
+      b.type="button"; b.appendChild(el("span","cnt",String(n)));
+      b.onclick=function(){
+        var i=state.roles.indexOf(r);
+        if(i>=0) state.roles.splice(i,1); else state.roles.push(r);
+        renderRoleChips(); renderJobs();
+      };
+      var x=el("span","x","\u00D7"); x.title="حذف المسمى";
+      x.onclick=function(ev){
+        ev.stopPropagation();
+        if(!window.confirm("تشيلها؟ ("+r+")")) return;
+        var known=roleList().filter(function(z){return z!==r;});
+        state.data.job_roles=known;
+        var k=state.roles.indexOf(r); if(k>=0) state.roles.splice(k,1);
+        if(window.__AQ_DELETE_ROLE__){ try{ window.__AQ_DELETE_ROLE__(r); }catch(e){} }
+        renderRoleChips(); renderJobs(); toast("اتشالت "+r);
+      };
+      b.appendChild(x);
+      box.appendChild(b);
+    });
+    var add=el("button","chip","+ إضافة وظيفة");
+    add.type="button";
+    add.onclick=function(){
+      var v=window.prompt("المسمى الوظيفي (مثال: Oracle APEX Developer)","");
+      if(!v) return; v=v.trim(); if(!v) return;
+      var known=roleList();
+      if(known.indexOf(v)<0){ known.push(v); state.data.job_roles=known; }
+      if(state.roles.indexOf(v)<0) state.roles.push(v);
+      if(window.__AQ_ADD_ROLE__){ try{ window.__AQ_ADD_ROLE__(v); }catch(e){} }
+      renderRoleChips(); renderJobs(); toast("اتضافت "+v);
+    };
+    box.appendChild(add);
+  }
   function renderJobs(){
     var box=$("jobs"); box.innerHTML="";
     var list=(state.data.jobs||[]).filter(function(j){return state.type==="all"||(j.type||"أخرى")===state.type;});
+    if(state.roles.length) list=list.filter(function(j){return state.roles.some(function(r){return jobMatchesRole(j,r);});});
     list.forEach(function(j){box.appendChild(jobCard(j));});
     $("jobsEmpty").hidden=list.length>0;
     $("n-jobs").textContent="("+String((state.data.jobs||[]).length)+")";
@@ -419,11 +533,25 @@
       .replace(/\s+/g," ").trim();
   }
   function stores(){ return (state.data.stores||[]); }
+  var offersLoaded=false;
+  function ensureOffers(){
+    if(offersLoaded || embedded()) { offersLoaded=true; return Promise.resolve(); }
+    return fetch("offers.json?t="+Date.now(),{cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
+    }).then(function(d){
+      state.data.stores=d.stores||[]; state.data.offers_updated=d.updated; offersLoaded=true;
+      renderStores(); renderCatChips(); renderOffers();
+    }).catch(function(e){
+      console.error(e);
+      var box=$("storeChips");
+      if(box && !stores().length){ box.innerHTML='<div class="empty">مش قادرين نحمّل العروض دلوقتي — اضغط «تحديث» أو حاول تاني بعد شوية.</div>'; }
+    });
+  }
   function allOffers(){
     var out=[];
     stores().forEach(function(st){
       (st.offers||[]).forEach(function(o){
-        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,url:o.url});
+        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url});
       });
     });
     return out;
@@ -432,6 +560,12 @@
     var r=el("div","offerrow");
     var nm=el("div","nm");
     if(showStore){ var b=el("span","badge",o.store); b.style.marginInlineEnd="6px"; nm.appendChild(b); }
+    var src=(o.source||"").trim();
+    var isStore=/صفحة المتجر/.test(src);
+    var sb=el("span","badge "+(isStore?"hire":"contract"), isStore?"المتجر":"منشور");
+    sb.style.marginInlineEnd="6px"; sb.style.fontSize=".66rem";
+    if(!isStore && src){ sb.title=src; }
+    nm.appendChild(sb);
     nm.appendChild(document.createTextNode(o.item||""));
     if(o.size){ var sz=el("span","old",o.size); sz.style.textDecoration="none"; nm.appendChild(sz); }
     r.appendChild(nm);
@@ -494,6 +628,7 @@
         var last=(st.offers||[]).map(function(o){return o.seen||"";}).sort().pop();
         if(last){ var s2=el("span"); s2.appendChild(document.createTextNode("آخر سحب: "+String(last).slice(0,10))); stats.appendChild(s2); }
         c.appendChild(stats);
+        if(st.note){ var nt=el("p","desc",st.note); nt.style.webkitLineClamp="3"; c.appendChild(nt); }
         var offs=(st.offers||[]).slice().sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,6);
         offs.forEach(function(o){ c.appendChild(offerRow(o,false)); });
         var foot=el("div","foot");
@@ -528,7 +663,7 @@
   }
   function renderAll(){
     var y=window.scrollY;
-    renderChips(); renderApts(); renderTypeChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers(); setStamp();
+    renderChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers(); setStamp();
     window.scrollTo(0,y);
   }
 
@@ -565,7 +700,13 @@
       .then(function(d){
         var sig=JSON.stringify([(d.apartments||[]).length,(d.jobs||[]).length,(d.stores||[]).length,d.apartments_updated,d.jobs_updated,d.offers_updated]);
         var changed = (sig!==lastSig);
-        lastSig=sig; state.data=d; renderAll(); setChecked(true, changed);
+        var keepStores = (silent && offersLoaded) ? (state.data.stores||[]) : null;
+        lastSig=sig; state.data=d;
+        if(embedded()) offersLoaded=true;
+        if(keepStores && keepStores.length){ state.data.stores = keepStores; }
+        else if(!silent){ offersLoaded=false; }
+        renderAll(); setChecked(true, changed);
+        if(!silent && state.tab==="offers"){ ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); }); }
         if(!silent) toast("تم التحديث");
       })
       .catch(function(e){
@@ -585,6 +726,7 @@
       $("panel-apts").hidden = state.tab!=="apts";
       $("panel-jobs").hidden = state.tab!=="jobs";
       $("panel-offers").hidden = state.tab!=="offers";
+      if(state.tab==="offers"){ ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); }); }
     };
   });
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
@@ -598,7 +740,7 @@
   $("refresh").onclick=function(){load({});};
 
   state.data={apartments:[],jobs:[],stores:[]};
-  renderChips(); renderApts(); renderTypeChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers();
+  renderChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers();
   load({initial:true,silent:true});
   setInterval(function(){load({silent:true});}, 10*60*1000); /* تحديث تلقائي كل 10 دقايق */
 })();
