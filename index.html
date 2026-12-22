@@ -139,6 +139,19 @@
   .odesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.72rem;color:#64748b;margin-top:2px}
   .odesc.open{display:block;-webkit-line-clamp:unset}
   .morebtn{background:none;border:0;color:#0f766e;font-size:.7rem;padding:0;cursor:pointer;font-family:inherit}
+  .btnsearch{border:0;background:#0f766e;color:#fff;font-family:inherit;font-weight:700;font-size:.8rem;padding:9px 16px;border-radius:10px;cursor:pointer;align-self:stretch}
+  .addbtn{border:1px solid #cbd5e1;background:#fff;color:#0f766e;font-weight:800;border-radius:8px;width:26px;height:26px;line-height:1;cursor:pointer;flex:0 0 auto}
+  .btn-cart{position:fixed;bottom:16px;left:210px;z-index:90;border:0;cursor:pointer;background:#0f766e;color:#fff;font-family:inherit;font-weight:700;font-size:.78rem;padding:9px 14px;border-radius:999px;box-shadow:0 10px 26px rgba(15,23,42,.28)}
+  .btn-cart.has{background:#b45309}
+  .cartpanel{position:fixed;bottom:64px;left:16px;z-index:95;width:min(360px,92vw);max-height:70vh;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 40px rgba(15,23,42,.2);padding:12px}
+  .carthead{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.9rem;margin-bottom:8px}
+  .cartrow{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;padding:4px 0;border-bottom:1px solid #f1f5f9}
+  .cartname{unicode-bidi:plaintext}
+  .cartplan{margin-top:8px;border-top:1px solid #e2e8f0;padding-top:8px}
+  .cartline{font-size:.78rem;color:#0f172a;padding:2px 0}
+  .cartline.dim{color:#64748b;font-size:.72rem}
+  .cartline.save{color:#047857;font-weight:700}
+  .cartnote{font-size:.68rem;color:#94a3b8;margin-top:6px}
   .cmp{width:100%;margin-top:6px}
   .cmpbar{display:flex;gap:3px;height:7px;border-radius:999px;overflow:hidden;background:#eef2f7}
   .cmpseg{background:#cbd5e1}
@@ -179,6 +192,11 @@
       <span class="stamp" id="build">build —</span>
       <button class="btn-refresh" id="refresh" type="button"><span class="spin"></span><span id="refreshLabel">تحديث</span></button>
       <button class="btn-all" id="refreshAll" type="button">تحديث الكل</button>
+      <button class="btn-cart" id="cartBtn" type="button">السلة (٠)</button>
+      <div class="cartpanel" id="cartPanel" hidden>
+        <div class="carthead">السلة الذكية <button type="button" class="morebtn" id="cartClose">إغلاق</button></div>
+        <div id="cartBody"></div>
+      </div>
       <button class="btn-copy" id="copyList" type="button">نسخ قائمة البحث</button>
       <div class="addnote" id="addNote">الإضافات محفوظة على الجهاز — البحث في المتاجر والمواقع بيشمله من الجولة الجاية</div>
     </div>
@@ -238,6 +256,7 @@
     <div class="filters">
       <div class="row2">
         <input type="search" id="qo" placeholder="اكتب اسم صنف: لبن، زيت، رز… وشوف الأرخص في كل المتاجر" aria-label="بحث في العروض">
+        <button type="button" id="goSearch" class="btnsearch">بحث</button>
       </div>
       <div class="chips" id="storeChips"></div>
       <div class="chips" id="catChips"></div>
@@ -790,6 +809,79 @@
     "نون":"https://www.noon.com/egypt-ar/search/?q={q}",
     "كارفور":"https://www.carrefouregypt.com/mafegy/ar/v4/search?keyword={q}"
   };
+  var CART=[], CART_KEY="aq_cart_v1", DELIVERY={"نون مينتس — ٢٠ دقيقة":35,"الهنا ماركت":55};
+  function loadCart(){ try{ CART=JSON.parse(localStorage.getItem(CART_KEY)||"[]")||[]; }catch(e){ CART=[]; } }
+  function saveCart(){ try{ localStorage.setItem(CART_KEY, JSON.stringify(CART)); }catch(e){} renderCartBtn(); }
+  function inCart(n){ return CART.some(function(c){ return c.n===n; }); }
+  function addToCart(o){
+    var n=baseName(o.item); if(!n) return;
+    if(inCart(n)){ CART=CART.filter(function(c){ return c.n!==n; }); }
+    else { CART.push({n:n, item:o.item, store:o.store, price:o.price}); }
+    saveCart(); if(!$("cartPanel").hidden) renderCartPanel();
+  }
+  function planFor(n){
+    var best=null;
+    allOffers().forEach(function(x){
+      if(baseName(x.item)!==n) return;
+      if(x.price===null||x.price===undefined||x.price<=0) return;
+      if(!best || x.price<best.price) best={store:x.store, price:x.price, url:x.url||""};
+    });
+    return best;
+  }
+  function cartPlan(){
+    var byStore={}, split=0, missing=0;
+    CART.forEach(function(c){
+      var b=planFor(c.n);
+      if(!b){ missing++; return; }
+      split+=b.price; byStore[b.store]=(byStore[b.store]||0)+b.price;
+    });
+    var single=null;
+    Object.keys(byStore).forEach(function(st){
+      var tot=0;
+      CART.forEach(function(c){ var b=planFor(c.n); if(b && b.store===st) tot+=b.price; });
+      if(!single || tot<single.total) single={store:st, total:tot};
+    });
+    return {split:split, byStore:byStore, single:single, missing:missing};
+  }
+  function renderCartBtn(){
+    var b=$("cartBtn"); if(!b) return;
+    b.textContent="السلة ("+ar(CART.length)+")";
+    b.classList.toggle("has", CART.length>0);
+  }
+  function renderCartPanel(){
+    var p=$("cartBody"); if(!p) return;
+    p.innerHTML="";
+    if(!CART.length){ p.appendChild(el("div","cartempty","السلة فاضية — دوس «+» على أي صنف.")); return; }
+    CART.forEach(function(c){
+      var row=el("div","cartrow");
+      row.appendChild(el("span","cartname",c.item||""));
+      var rm=el("button","morebtn","حذف"); rm.type="button";
+      rm.onclick=function(){ CART=CART.filter(function(x){ return x.n!==c.n; }); saveCart(); renderCartPanel(); };
+      row.appendChild(rm);
+      p.appendChild(row);
+    });
+    var pl=cartPlan();
+    var box=el("div","cartplan");
+    var bestName="تقسيم على "+ar(Object.keys(pl.byStore).length)+" متجر", bestTotal=pl.split;
+    if(pl.single && pl.single.total<=pl.split){ bestName="تشتري كله من "+pl.single.store; bestTotal=pl.single.total; }
+    var l1=el("div","cartline");
+    l1.appendChild(document.createTextNode("الأوفر: "));
+    l1.appendChild(el("b",null,fmt(bestTotal)+" ج.م"));
+    l1.appendChild(document.createTextNode(" — "+bestName));
+    box.appendChild(l1);
+    if(pl.single && pl.single.total>pl.split && (pl.single.total-pl.split)>=1){
+      box.appendChild(el("div","cartline save","وفّرت "+fmt(pl.single.total-pl.split)+" ج.م عن الشراء كله من متجر واحد"));
+    } else if(pl.single){
+      box.appendChild(el("div","cartline","الأوفر تشتري كله من متجر واحد ("+pl.single.store+")"));
+    }
+    Object.keys(pl.byStore).forEach(function(st){
+      box.appendChild(el("div","cartline dim",st+" — "+fmt(pl.byStore[st])+" ج.م"));
+    });
+    if(pl.missing) box.appendChild(el("div","cartline dim","مفيش سعر لـ"+ar(pl.missing)+" صنف"));
+    box.appendChild(el("div","cartnote","التوصيل مش محسوب — الفرق محسوب على أسعار المنتجات."));
+    box.appendChild(el("div","cartnote","التوصيل: ٣٥ ج (نون مينتس) · ٥٥ ج (الهنا)"));
+    p.appendChild(box);
+  }
   function baseName(s){
     return norm(String(s||"")).replace(/[\u064b-\u0652]/g,"").replace(/\s+/g," ").trim();
   }
@@ -872,6 +964,10 @@
     r.appendChild(pr);
     if(o.old && o.old>o.price){ var od=el("span","old"); od.appendChild(bdi(fmt(o.old))); r.appendChild(od); }
     if(o.disc){ var ds=el("span","disc","خصم "); ds.appendChild(bdi(fmt(o.disc)+"٪")); r.appendChild(ds); }
+    var addBtn=el("button","addbtn", inCart(baseName(o.item)) ? "\u2713" : "+");
+    addBtn.type="button"; addBtn.title="أضف للسلة";
+    addBtn.onclick=function(){ addToCart(o); addBtn.textContent=inCart(baseName(o.item))?"\u2713":"+"; };
+    r.appendChild(addBtn);
     var cmp=compareStrip(o);
     if(cmp){ r.appendChild(cmp); }
     var url=(o.url||"").trim();
@@ -1138,6 +1234,10 @@
   });
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
   $("pf").onchange=function(){state.priceBand=this.value; renderApts();};
+  loadCart(); renderCartBtn();
+  $("cartBtn").onclick=function(){ var pn=$("cartPanel"); pn.hidden=!pn.hidden; if(!pn.hidden) renderCartPanel(); };
+  $("cartClose").onclick=function(){ $("cartPanel").hidden=true; };
+  $("goSearch").onclick=function(){ state.qo=$("qo").value; renderOffers(); };
   $("pmf").onchange=function(){state.ppmBand=this.value; renderApts();};
   var qi=$("q");
   var qt=null;
