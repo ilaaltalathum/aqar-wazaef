@@ -304,19 +304,34 @@
     if(n===null||n===undefined||n==="") return "—";
     return ar(Number(n).toLocaleString("en-US"));
   }
+  function bdi(text, cls){
+    var b=document.createElement("bdi");
+    b.setAttribute("dir","ltr");
+    if(cls) b.className=cls;
+    b.textContent=text;
+    return b;
+  }
   function el(tag, cls, text){
     var e=document.createElement(tag);
     if(cls) e.className=cls;
     if(text!==undefined&&text!==null) e.textContent=text;
     return e;
   }
+  var AR_MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function arDate(d){
+    var day=fmt(d.getDate());
+    var mon=AR_MONTHS[d.getMonth()]||"";
+    var yr=fmt(d.getFullYear());
+    var hh=d.getHours(), mm=("0"+d.getMinutes()).slice(-2);
+    var suf = hh<12 ? "ص" : "م";
+    var h12 = hh%12; if(h12===0) h12=12;
+    return day+" "+mon+" "+yr+" · "+fmt(h12)+":"+ar(mm)+" "+suf;
+  }
   function dateLabel(iso){
     if(!iso) return "—";
     var d=new Date(iso);
     if(isNaN(d.getTime())) return String(iso);
-    var ds=d.toLocaleDateString("en-GB",{timeZone:"Africa/Cairo"});
-    var ts=d.toLocaleTimeString("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit"});
-    return ds+" · "+ts;
+    return arDate(d);
   }
   function cleanLoc(s){
     if(!s) return "";
@@ -509,7 +524,7 @@
     var list=aptFiltered();
     list.forEach(function(r){box.appendChild(aptCard(r));});
     $("aptsEmpty").hidden = list.length>0;
-    $("n-apts").textContent = "("+String((state.data.apartments||[]).length)+")";
+    $("n-apts").textContent = "⁦("+fmt((state.data.apartments||[]).length)+")⁩";
   }
 
   function jobTypes(){
@@ -645,7 +660,7 @@
     var out=[];
     stores().forEach(function(st){
       (st.offers||[]).forEach(function(o){
-        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img,sec:o.sec});
+        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img,sec:o.sec,skind:o.skind,slabel:o.slabel,sdate:o.sdate});
       });
     });
     return out;
@@ -688,21 +703,32 @@
     r.appendChild(offerThumb(o));
     var nm=el("div","nm");
     if(showStore){ var b=el("span","badge",o.store); b.style.marginInlineEnd="6px"; nm.appendChild(b); }
-    var src=(o.source||"").trim();
-    var isStore=/صفحة المتجر/.test(src);
-    var sb=el("span","badge "+(isStore?"hire":"contract"), isStore?"المتجر":"منشور");
-    sb.style.marginInlineEnd="6px"; sb.style.fontSize=".66rem";
-    if(!isStore && src){ sb.title=src; }
+    var sb;
+    if(o.skind){
+      var lab = o.skind==="store" ? "صفحة المتجر" : (o.skind==="flyer" ? "سعر الفلاير" : (o.skind==="tracker" ? "متتبع: طلبات" : (o.slabel||"مصدر")));
+      var dt = o.sdate ? (" · "+o.sdate) : "";
+      sb=el("span","badge "+(o.skind==="store"?"hire":"contract"), lab+dt);
+      sb.style.fontSize=".62rem";
+      sb.title = (o.slabel||"") + (o.sdate?(" — "+o.sdate):"");
+    } else {
+      var src=(o.source||"").trim();
+      var isStore=/صفحة المتجر/.test(src);
+      sb=el("span","badge "+(isStore?"hire":"contract"), isStore?"المتجر":"منشور");
+      if(!isStore && src){ sb.title=src; }
+    }
+    sb.style.marginInlineEnd="6px";
     nm.appendChild(sb);
     nm.appendChild(document.createTextNode(o.item||""));
     if(o.size){ var sz=el("span","old",o.size); sz.style.textDecoration="none"; nm.appendChild(sz); }
     r.appendChild(nm);
     var ag=ageText(o.seen);
     if(ag){ r.appendChild(el("span","age "+ag.cls, ag.text)); }
-    var pr=el("div","pr",fmt(o.price)+" ج.م");
+    var pr=el("div","pr");
+    pr.appendChild(bdi(fmt(o.price)));
+    pr.appendChild(document.createTextNode("\u00A0ج.م"));
     r.appendChild(pr);
-    if(o.old && o.old>o.price){ var od=el("span","old",fmt(o.old)); r.appendChild(od); }
-    if(o.disc){ r.appendChild(el("span","disc",String(o.disc)+"% خصم")); }
+    if(o.old && o.old>o.price){ var od=el("span","old"); od.appendChild(bdi(fmt(o.old))); r.appendChild(od); }
+    if(o.disc){ var ds=el("span","disc","خصم "); ds.appendChild(bdi(fmt(o.disc)+"٪")); r.appendChild(ds); }
     var lbl = o.sec ? "القسم في المتجر ↗" : "العرض ↗";
     var a=el("a","go",lbl); a.href=o.url; a.target="_blank"; a.rel="noopener nofollow"; a.style.padding="5px 10px"; a.style.fontSize=".74rem";
     a.title=(o.item||"")+(o.sec?" — الزرار بيفتح قسم المتجر مش صفحة الصنف":"");
@@ -799,7 +825,7 @@
     var t=clockNow();
     var el2=$("checked");
     if(!ok){ el2.textContent="فشل — بيحاول تاني"; el2.style.background="rgba(220,38,38,.5)"; return; }
-    el2.textContent = changed ? ("تم التحديث · "+t) : ("تم التحديث · "+t+" · مفيش جديد");
+    el2.textContent = changed ? ("تم التحديث · ⁦"+t+"⁩") : ("تم التحديث · ⁦"+t+"⁩ · مفيش جديد");
     el2.style.background="rgba(255,255,255,.16)";
   }
   function renderAll(){
@@ -894,7 +920,7 @@
       var el2=$("checked");
       if(el2){
         var t=clockNow();
-        el2.textContent="تم التحديث · "+t+(filed?" · طلب بحث اتسجل":"")+(fresh>0?" · جديد: "+fmt(fresh):"");
+        el2.textContent="تم التحديث · ⁦"+t+"⁩"+(filed?" · طلب بحث اتسجل":"")+(fresh>0?" · جديد: "+fmt(fresh):"");
       }
     });
   };
@@ -904,7 +930,10 @@
     else { window.prompt("انسخ النص ده:",txt); }
   };
 
-  if($("build")) $("build").textContent = "build " + BUILD;
+  if($("build")){
+    var bd=new Date(BUILD.replace(" ","T"));
+    $("build").textContent = "الإصدار: " + (isNaN(bd.getTime()) ? BUILD : arDate(bd));
+  }
   state.data={apartments:[],jobs:[],stores:[]};
   renderChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers();
   load({initial:true,silent:true});
