@@ -645,9 +645,9 @@
     var m=ageMins(iso); if(m===null) return null;
     var txt;
     if(m<1) txt="دلوقتي";
-    else if(m<60) txt="من "+fmt(m)+" دقيقة";
-    else if(m<1440){ var h=Math.max(1,Math.round(m/60)); txt="من "+fmt(h)+" ساعة"; }
-    else { var d=Math.max(1,Math.round(m/1440)); txt="من "+fmt(d)+" يوم"; }
+    else if(m<60) txt=(m===2?"من دقيقتين":"من "+fmt(m)+" دقيقة");
+    else if(m<1440){ var h=Math.max(1,Math.round(m/60)); txt=(h===2?"من ساعتين":"من "+fmt(h)+" ساعة"); }
+    else { var d=Math.max(1,Math.round(m/1440)); txt=(d===2?"من يومين":"من "+fmt(d)+" يوم"); }
     return {text:txt, cls:(m<60?"fresh":(m<360?"warm":"stale"))};
   }
   var PHC=["#0f766e","#b45309","#7c3aed","#be123c","#1d4ed8","#4d7c0f","#a21caf","#0e7490"];
