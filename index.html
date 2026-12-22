@@ -170,6 +170,13 @@
         <input type="search" id="qo" placeholder="اكتب اسم صنف: لبن، زيت، رز… وشوف الأرخص في كل المتاجر" aria-label="بحث في العروض">
       </div>
       <div class="chips" id="storeChips"></div>
+      <div class="chips" id="catChips"></div>
+      <div class="row2">
+        <select id="osort" aria-label="ترتيب العروض">
+          <option value="disc">أعلى خصم</option>
+          <option value="price">الأرخص سعرًا</option>
+        </select>
+      </div>
     </div>
     <div class="grid" id="offers"></div>
     <div class="empty" id="offersEmpty" hidden>مفيش عروض مطابقة للبحث ده.</div>
@@ -191,7 +198,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var AREAS = ["المطرية","الزيتون","العبور","الفسطاط"];
-  var state = {tab:"apts", selectedAreas:[], sort:"price-asc", q:"", type:"all", qo:"", store:"all", data:null};
+  var state = {tab:"apts", selectedAreas:[], sort:"price-asc", q:"", type:"all", qo:"", store:"all", cat:"all", osort:"disc", data:null};
 
   function $(id){return document.getElementById(id);}
   function fmt(n){
@@ -416,7 +423,7 @@
     var out=[];
     stores().forEach(function(st){
       (st.offers||[]).forEach(function(o){
-        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,url:o.url});
+        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,url:o.url});
       });
     });
     return out;
@@ -448,13 +455,27 @@
       box.appendChild(b);
     });
   }
+  function renderCatChips(){
+    var box=$("catChips"); if(!box) return;
+    box.innerHTML="";
+    var cats={}; allOffers().forEach(function(o){ if(o.category) cats[o.category]=(cats[o.category]||0)+1; });
+    var keys=Object.keys(cats);
+    var items=[{k:"all",label:"كل الفئات",n:allOffers().length}].concat(keys.map(function(k){return {k:k,label:k,n:cats[k]};}));
+    items.forEach(function(it){
+      var b=el("button","chip"+(state.cat===it.k?" active":""),it.label);
+      b.type="button"; b.appendChild(el("span","cnt",String(it.n)));
+      b.onclick=function(){state.cat=it.k; renderCatChips(); renderOffers();};
+      box.appendChild(b);
+    });
+  }
   function renderOffers(){
     var box=$("offers"); box.innerHTML="";
     var q=norm(state.qo);
     var list=allOffers().filter(function(o){ return state.store==="all"||o.store===state.store; });
+    if(state.cat!=="all") list=list.filter(function(o){return o.category===state.cat;});
     if(q){
       list=list.filter(function(o){ return norm(o.item).indexOf(q)>=0 || norm(o.store).indexOf(q)>=0; });
-      list.sort(function(a,b){return (a.price||1e12)-(b.price||1e12);});
+      list.sort(state.osort==="price" ? function(a,b){return (a.price||1e12)-(b.price||1e12);} : function(a,b){return (b.disc||0)-(a.disc||0);});
       list.forEach(function(o){ box.appendChild(offerRow(o,true)); });
       $("offersEmpty").hidden=list.length>0;
     } else {
@@ -463,10 +484,16 @@
         if(state.store!=="all" && st.name!==state.store) return;
         var c=el("article","card");
         var head=el("div","storehead");
-        head.appendChild(el("div","storename",st.name));
-        var cnt=el("span","badge",String((st.offers||[]).length)+" عرض");
-        head.appendChild(cnt);
+        var nm=el("div","storename",(st.name||"")+(st.verified?" \u2705":""));
+        head.appendChild(nm);
+        head.appendChild(el("span","badge",String((st.offers||[]).length)+" عرض"));
         c.appendChild(head);
+        var offsAll=(st.offers||[]).slice().sort(function(a,b){return (a.price||1e12)-(b.price||1e12);});
+        var stats=el("div","meta");
+        if(offsAll.length){ var s1=el("span"); s1.appendChild(document.createTextNode("أرخص: ")); s1.appendChild(el("b",null,fmt(offsAll[0].price)+" ج.م")); stats.appendChild(s1); }
+        var last=(st.offers||[]).map(function(o){return o.seen||"";}).sort().pop();
+        if(last){ var s2=el("span"); s2.appendChild(document.createTextNode("آخر سحب: "+String(last).slice(0,10))); stats.appendChild(s2); }
+        c.appendChild(stats);
         var offs=(st.offers||[]).slice().sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,6);
         offs.forEach(function(o){ c.appendChild(offerRow(o,false)); });
         var foot=el("div","foot");
@@ -501,7 +528,7 @@
   }
   function renderAll(){
     var y=window.scrollY;
-    renderChips(); renderApts(); renderTypeChips(); renderJobs(); renderStores(); renderOffers(); setStamp();
+    renderChips(); renderApts(); renderTypeChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers(); setStamp();
     window.scrollTo(0,y);
   }
 
@@ -567,10 +594,11 @@
   var qo=$("qo");
   var qot=null;
   qo.oninput=function(){clearTimeout(qot); var v=this.value; qot=setTimeout(function(){state.qo=v; renderOffers();},160);};
+  var os=$("osort"); if(os){ os.onchange=function(){state.osort=this.value; renderOffers();}; }
   $("refresh").onclick=function(){load({});};
 
   state.data={apartments:[],jobs:[],stores:[]};
-  renderChips(); renderApts(); renderTypeChips(); renderJobs(); renderStores(); renderOffers();
+  renderChips(); renderApts(); renderTypeChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers();
   load({initial:true,silent:true});
   setInterval(function(){load({silent:true});}, 10*60*1000); /* تحديث تلقائي كل 10 دقايق */
 })();
