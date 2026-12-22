@@ -57,6 +57,8 @@
     font-family:inherit;font-size:.82rem;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
   }
   .chip .cnt{color:var(--muted);font-size:.75rem;margin-inline-start:4px}
+  .chip .x{display:inline-block;margin-inline-start:6px;color:#b91c1c;font-weight:900;cursor:pointer;padding:0 2px}
+  .chip .x:hover{color:#7f1d1d}
   .chip.active{background:#e6fffb;border-color:var(--brand);color:var(--brand-2);font-weight:700}
   .row2{display:flex;gap:8px;flex-wrap:wrap}
   select,input[type=search]{
@@ -189,7 +191,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var AREAS = ["المطرية","الزيتون","العبور","الفسطاط"];
-  var state = {tab:"apts", area:"all", sort:"price-asc", q:"", type:"all", qo:"", store:"all", data:null};
+  var state = {tab:"apts", selectedAreas:[], sort:"price-asc", q:"", type:"all", qo:"", store:"all", data:null};
 
   function $(id){return document.getElementById(id);}
   function fmt(n){
@@ -227,22 +229,62 @@
     return c;
   }
 
+  function areaList(){
+    var base=(state.data.areas&&state.data.areas.length)?state.data.areas.slice():AREAS.slice();
+    return base;
+  }
   function renderChips(){
     var box=$("areaChips"); box.innerHTML="";
     var c=counts(), total=(state.data.apartments||[]).length;
-    var items=[{k:"all",label:"الكل",n:total}].concat(AREAS.map(function(a){return {k:a,label:a,n:c[a]};}));
-    items.forEach(function(it){
-      var b=el("button","chip"+(state.area===it.k?" active":""),it.label);
+    var all=el("button","chip"+(state.selectedAreas.length===0?" active":""),"الكل");
+    all.type="button"; all.appendChild(el("span","cnt",String(total)));
+    all.onclick=function(){state.selectedAreas=[]; renderChips(); renderApts();};
+    box.appendChild(all);
+    areaList().forEach(function(a){
+      var on=state.selectedAreas.indexOf(a)>=0;
+      var b=el("button","chip"+(on?" active":""),a);
       b.type="button";
-      b.appendChild(el("span","cnt",String(it.n)));
-      b.onclick=function(){state.area=it.k; renderChips(); renderApts();};
+      b.appendChild(el("span","cnt",String(c[a]||0)));
+      b.onclick=function(){
+        var i=state.selectedAreas.indexOf(a);
+        if(i>=0) state.selectedAreas.splice(i,1); else state.selectedAreas.push(a);
+        renderChips(); renderApts();
+      };
+      var x=el("span","x","\u00D7");
+      x.title="حذف المنطقة";
+      x.onclick=function(ev){
+        ev.stopPropagation();
+        if(!window.confirm("تشيلها؟ ("+a+")")) return;
+        var known=areaList().filter(function(z){return z!==a;});
+        state.data.areas=known;
+        var k=state.selectedAreas.indexOf(a); if(k>=0) state.selectedAreas.splice(k,1);
+        if(window.__AQ_DELETE_AREA__){ try{ window.__AQ_DELETE_AREA__(a); }catch(e){} }
+        renderChips(); renderApts(); toast("اتشالت "+a);
+      };
+      b.appendChild(x);
       box.appendChild(b);
     });
+    var add=el("button","chip","+ إضافة منطقة");
+    add.type="button";
+    add.onclick=function(){
+      var v=window.prompt("اسم المنطقة (مثال: مدينة نصر)","");
+      if(!v) return;
+      v=v.trim();
+      if(!v) return;
+      var known=areaList();
+      var match=known.filter(function(a){return norm(a)===norm(v)||norm(a).indexOf(norm(v))>=0||norm(v).indexOf(norm(a))>=0;})[0];
+      if(match && norm(match)!==norm(v)){ toast("قصدك "+match+"؟ ضفناها"); v=match; }
+      if(known.indexOf(v)<0){ known.push(v); state.data.areas=known; }
+      if(state.selectedAreas.indexOf(v)<0) state.selectedAreas.push(v);
+      if(window.__AQ_ADD_AREA__){ try{ window.__AQ_ADD_AREA__(v); }catch(e){} }
+      renderChips(); renderApts(); toast("اتضافت "+v);
+    };
+    box.appendChild(add);
   }
 
   function aptFiltered(){
     var list=(state.data.apartments||[]).slice();
-    if(state.area!=="all") list=list.filter(function(r){return r.area===state.area;});
+    if(state.selectedAreas.length) list=list.filter(function(r){return state.selectedAreas.indexOf(r.area)>=0;});
     if(state.q){
       var q=state.q.trim().toLowerCase();
       list=list.filter(function(r){
@@ -440,6 +482,7 @@
     var d=new Date();
     return d.toLocaleTimeString("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit"});
   }
+  var lastSig=null;
   function setStamp(){
     var d=state.data||{};
     var parts=[];
@@ -449,10 +492,12 @@
     $("stamp").textContent=txt;
     $("footStamp").textContent=txt;
   }
-  function setChecked(ok){
+  function setChecked(ok, changed){
     var t=clockNow();
-    $("checked").textContent = ok ? ("آخر فحص: "+t) : ("آخر فحص فشل — بيعيد المحاولة · "+t);
-    $("checked").style.background = ok ? "rgba(255,255,255,.16)" : "rgba(220,38,38,.45)";
+    var el2=$("checked");
+    if(!ok){ el2.textContent="فشل — بيحاول تاني"; el2.style.background="rgba(220,38,38,.5)"; return; }
+    el2.textContent = changed ? ("تم التحديث · "+t) : ("مفيش جديد — آخر فحص · "+t);
+    el2.style.background="rgba(255,255,255,.16)";
   }
   function renderAll(){
     var y=window.scrollY;
@@ -491,11 +536,13 @@
     var p=(initial&&emb)?Promise.resolve(emb):(emb?fetchEmbedded():fetchJson());
     return p
       .then(function(d){
-        state.data=d; renderAll(); setChecked(true);
+        var sig=JSON.stringify([(d.apartments||[]).length,(d.jobs||[]).length,(d.stores||[]).length,d.apartments_updated,d.jobs_updated,d.offers_updated]);
+        var changed = (sig!==lastSig);
+        lastSig=sig; state.data=d; renderAll(); setChecked(true, changed);
         if(!silent) toast("تم التحديث");
       })
       .catch(function(e){
-        setChecked(false);
+        setChecked(false, false);
         if(!silent) toast("فشل التحديث — حاول تاني");
         console.error(e);
       })
