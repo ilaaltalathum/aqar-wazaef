@@ -117,6 +117,7 @@
   .storename{font-weight:800;font-size:.95rem}
   .storehead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 
+  .go small.goname{display:block;font-weight:400;font-size:.6rem;opacity:.9;max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
   .othumb{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:0 0 46px;background:#eef2f7}
   .othumb.ph{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:1.15rem}
   .offerrow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-top:1px solid var(--line);font-size:.84rem;flex-wrap:wrap}
@@ -562,7 +563,7 @@
     var out=[];
     stores().forEach(function(st){
       (st.offers||[]).forEach(function(o){
-        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img});
+        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img,sec:o.sec});
       });
     });
     return out;
@@ -602,7 +603,10 @@
     r.appendChild(pr);
     if(o.old && o.old>o.price){ var od=el("span","old",fmt(o.old)); r.appendChild(od); }
     if(o.disc){ r.appendChild(el("span","disc",String(o.disc)+"% خصم")); }
-    var a=el("a","go","العرض ↗"); a.href=o.url; a.target="_blank"; a.rel="noopener nofollow"; a.style.padding="5px 10px"; a.style.fontSize=".74rem";
+    var lbl = o.sec ? "القسم في المتجر ↗" : "العرض ↗";
+    var a=el("a","go",lbl); a.href=o.url; a.target="_blank"; a.rel="noopener nofollow"; a.style.padding="5px 10px"; a.style.fontSize=".74rem";
+    a.title=(o.item||"")+(o.sec?" — الزرار بيفتح قسم المتجر مش صفحة الصنف":"");
+    if(o.sec && o.item){ a.appendChild(el("small","goname",o.item)); }
     r.appendChild(a);
     return r;
   }
