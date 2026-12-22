@@ -786,6 +786,11 @@
       .replace(/\s+/g," ").trim();
   }
   function stores(){ return (state.data.stores||[]); }
+  function stampStores(){
+    (state.data.stores||[]).forEach(function(st){
+      (st.offers||[]).forEach(function(o){ o.store=st.name; o.storeUrl=st.url||""; });
+    });
+  }
   function hit(text,q){
     if(!q) return true;
     var t=norm(text);
@@ -1099,6 +1104,7 @@
     return r;
   }
   function renderStores(){
+    stampStores();
     var box=$("storeChips"); box.innerHTML="";
     var st=stores();
     var total=allOffers().length;
@@ -1190,6 +1196,7 @@
     tick();
   }
   function renderOffers(){
+    stampStores();
     var box=$("offers"); box.innerHTML="";
     var newest=null;
     stores().forEach(function(st){ (st.offers||[]).forEach(function(o){ if(o.seen && (!newest || Date.parse(o.seen)>Date.parse(newest))) newest=o.seen; }); });
