@@ -241,6 +241,24 @@
     return fetch(SB_URL+"/rest/v1/"+table+"?"+field+"=eq."+encodeURIComponent(val),{method:"PATCH",headers:sbHeaders(),body:JSON.stringify({active:false})})
       .catch(function(e){ console.error("sb del",e); });
   }
+  var LS_LASTCHECK="aq_last_check";
+  function sbFileRequest(){
+    var body={kind:"all", query:(state.tab==="offers"? (state.qo||""):(state.q||"")) || null, note:"طلب من زرار التحديث"};
+    return fetch(SB_URL+"/rest/v1/search_requests",{method:"POST",headers:sbHeaders(),body:JSON.stringify(body)})
+      .then(function(r){ return r.ok; }).catch(function(){ return false; });
+  }
+  function sbOffersMeta(){
+    return fetch(SB_URL+"/rest/v1/offers?select=seen_at&order=seen_at.desc&limit=1",{headers:Object.assign({"Prefer":"count=exact"},sbHeaders()),cache:"no-store"})
+      .then(function(r){ var c=r.headers.get("content-range")||""; var n=(c.split("/")[1]||"0"); return r.json().then(function(rows){ return {total:parseInt(n,10)||0, last:rows&&rows[0]?rows[0].seen_at:null}; }); })
+      .catch(function(){ return {total:0,last:null}; });
+  }
+  function sbFresh(){
+    var since=localStorage.getItem(LS_LASTCHECK);
+    if(!since) return Promise.resolve(0);
+    return fetch(SB_URL+"/rest/v1/offers?select=id&seen_at=gt."+encodeURIComponent(since),{headers:Object.assign({"Prefer":"count=exact","Range":"0-0"},sbHeaders()),cache:"no-store"})
+      .then(function(r){ var c=r.headers.get("content-range")||""; return parseInt((c.split("/")[1]||"0"),10)||0; })
+      .catch(function(){ return 0; });
+  }
   function loadRemote(){
     return Promise.all([
       sbGet("areas").catch(function(){return lsGet(LS_AREAS);}),
@@ -797,7 +815,7 @@
         else if(!silent){ offersLoaded=false; }
         var finish=function(){ renderAll(); setChecked(true, changed); if(!silent) toast("تم التحديث"); };
         if(embedded()){ offersLoaded=true; finish(); }
-        else { fetchOffers().then(finish).catch(function(e){ console.error(e); finish(); }); }
+        else { return fetchOffers().then(finish).catch(function(e){ console.error(e); finish(); }); }
       })
       .catch(function(e){
         setChecked(false, false);
@@ -827,7 +845,19 @@
   var qot=null;
   qo.oninput=function(){clearTimeout(qot); var v=this.value; qot=setTimeout(function(){state.qo=v; renderOffers();},160);};
   var os=$("osort"); if(os){ os.onchange=function(){state.osort=this.value; renderOffers();}; }
-  $("refresh").onclick=function(){load({});};
+  $("refresh").onclick=function(){
+    var p=load({});
+    var req=sbFileRequest();
+    Promise.all([p,req,sbFresh(),sbOffersMeta()]).then(function(res){
+      var filed=res[1], fresh=res[2], meta=res[3];
+      localStorage.setItem(LS_LASTCHECK, new Date().toISOString());
+      var el2=$("checked");
+      if(el2){
+        var t=clockNow();
+        el2.textContent="تم التحديث · "+t+(filed?" · طلب بحث اتسجل":"")+(fresh>0?" · جديد: "+fmt(fresh):"");
+      }
+    });
+  };
   if($("copyList")) $("copyList").onclick=function(){
     var txt="المناطق المضافة: "+(lsGet(LS_AREAS).join(" · ")||"مفيش")+"\n"+"الوظايف المضافة: "+(lsGet(LS_ROLES).join(" · ")||"مفيش");
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){toast("اتنسخت — ابعتها لإنستنكت");},function(){window.prompt("انسخ النص ده:",txt);}); }
