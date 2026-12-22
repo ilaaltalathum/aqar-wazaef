@@ -80,7 +80,12 @@
   .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:#334155}
   .meta span{display:inline-flex;align-items:center;gap:4px}
   .meta b{font-weight:700;color:var(--ink)}
-  .desc{font-size:.85rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .desc{font-size:.85rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+  .desc.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+  .desc.empty{color:#94a3b8;font-style:normal}
+  .more{border:0;background:none;color:var(--brand);font-family:inherit;font-size:.78rem;font-weight:700;padding:0;cursor:pointer;align-self:flex-start}
+  .loc{font-size:.78rem;color:#475569;display:flex;gap:4px;align-items:flex-start}
+  .loc b{font-weight:700;color:#334155}
   .card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
   .posted{font-size:.75rem;color:var(--muted)}
   .go{
@@ -181,6 +186,12 @@
     var ts=d.toLocaleTimeString("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit"});
     return ds+" · "+ts;
   }
+  function cleanLoc(s){
+    if(!s) return "";
+    var t=String(s).replace(/\s*[^,]*إتصل واتس آب\s*$/,"").replace(/\s+/g," ").trim();
+    t=t.replace(/[,،]\s*$/,"").trim();
+    return t;
+  }
   function toast(msg){
     var t=$("toast"); t.textContent=msg; t.classList.add("show");
     clearTimeout(toast._h); toast._h=setTimeout(function(){t.classList.remove("show");},2200);
@@ -248,11 +259,29 @@
     if(r.down){var m5=el("span"); m5.appendChild(document.createTextNode("مقدم ")); m5.appendChild(el("b",null,fmt(r.down))); meta.appendChild(m5);}
     c.appendChild(meta);
 
-    if(r.desc) c.appendChild(el("p","desc",r.desc));
-    else if(r.location) c.appendChild(el("p","desc",r.location));
+    var loc=cleanLoc(r.location);
+    if(loc && loc!==r.area){
+      var lw=el("div","loc");
+      lw.appendChild(el("b",null,"المنطقة:"));
+      lw.appendChild(el("span",null,loc));
+      c.appendChild(lw);
+    }
+
+    var txt=(r.desc||"").trim();
+    var d=el("p","desc"+(txt?"":" empty"), txt||"مفيش وصف في الإعلان");
+    c.appendChild(d);
+    if(txt.length>110){
+      var mb=el("button","more","المزيد");
+      mb.type="button";
+      mb.onclick=function(){
+        var open=d.classList.toggle("open");
+        mb.textContent=open?"أقل":"المزيد";
+      };
+      c.appendChild(mb);
+    }
 
     var foot=el("div","foot");
-    foot.appendChild(el("span","posted",r.location&&r.location!==r.area?r.location:""));
+    foot.appendChild(el("span","posted",r.posted||""));
     var a=el("a","go","الإعلان الأصلي ↗");
     a.href=r.link; a.target="_blank"; a.rel="noopener nofollow";
     foot.appendChild(a);
@@ -318,11 +347,36 @@
     $("footStamp").textContent=txt;
   }
 
-  function load(silent){
+  function embedded(){
+    var n=document.getElementById("aq-data");
+    if(!n) return null;
+    try{return JSON.parse(n.textContent);}catch(e){return null;}
+  }
+  function fetchEmbedded(){
+    return fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.text();
+    }).then(function(t){
+      var doc=new DOMParser().parseFromString(t,"text/html");
+      var n=doc.getElementById("aq-data");
+      if(!n) throw new Error("no data");
+      return JSON.parse(n.textContent);
+    });
+  }
+  function fetchJson(){
+    return fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
+    });
+  }
+  function load(opts){
+    opts=opts||{};
+    var silent=!!opts.silent, initial=!!opts.initial;
     var btn=$("refresh");
     if(!silent){btn.classList.add("loading"); $("refreshLabel").textContent="بيحدّث…";}
-    return fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"})
-      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    var emb=embedded();
+    var p=(initial&&emb)?Promise.resolve(emb):(emb?fetchEmbedded():fetchJson());
+    return p
       .then(function(d){
         state.data=d;
         renderChips(); renderApts(); renderTypeChips(); renderJobs(); setStamp();
@@ -349,12 +403,12 @@
   var qi=$("q");
   var qt=null;
   qi.oninput=function(){clearTimeout(qt); var v=this.value; qt=setTimeout(function(){state.q=v; renderApts();},180);};
-  $("refresh").onclick=function(){load(false);};
+  $("refresh").onclick=function(){load({});};
 
   state.data={apartments:[],jobs:[]};
   renderChips(); renderApts(); renderTypeChips(); renderJobs();
-  load(true);
-  setInterval(function(){load(true);}, 10*60*1000);
+  load({initial:true,silent:true});
+  setInterval(function(){load({silent:true});}, 10*60*1000);
 })();
 </script>
 </body>
