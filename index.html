@@ -47,6 +47,9 @@
   .btn-refresh .spin{display:none;width:13px;height:13px;border:2px solid var(--brand);border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
   .btn-refresh.loading .spin{display:inline-block}
   @keyframes sp{to{transform:rotate(360deg)}}
+  .gsearch{display:flex;gap:8px;margin-top:12px;background:rgba(255,255,255,.14);padding:6px;border-radius:16px}
+  .gsearch input{flex:1 1 auto;border:0;background:#fff;color:var(--ink);font-family:inherit;font-size:.9rem;padding:10px 14px;border-radius:12px;min-width:0}
+  .gsearch button{border:0;background:var(--accent);color:#fff;font-family:inherit;font-weight:800;font-size:.9rem;padding:10px 20px;border-radius:12px;cursor:pointer}
   nav.tabs{display:flex;gap:8px;margin:14px auto 0;overflow:auto;padding-bottom:2px}
   .tab{
     flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);
@@ -133,6 +136,8 @@
   .offerrow .nm{flex:1 1 120px;min-width:0;overflow-wrap:anywhere}
   .offerrow .pr{font-weight:800;white-space:nowrap}
   .badge.ref{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+  .refcard{background:linear-gradient(180deg,#fffbeb,#fffdf7);border-color:#fde68a}
+  .refcard .storename{color:#92400e}
   .offerrow bdi,.pr bdi{font-variant-numeric:tabular-nums}
   @media(min-width:900px){ .chips{flex-wrap:wrap;overflow:visible} .chips::-webkit-scrollbar{display:none} }
   .offerrow .nm,.odesc,.progname{unicode-bidi:plaintext}
@@ -219,6 +224,10 @@
   <div class="wrap">
     <h1>شقق للبيع ووظايف</h1>
     <div class="sub">شقق تمليك في المطرية · الزيتون · العبور · الفسطاط، ووظايف أوراكل ريموت من مصر</div>
+    <div class="gsearch">
+      <input type="search" id="qg" placeholder="ابحث في المتاجر: زبادي، أرز، لبن، جبنة…" aria-label="بحث في المتاجر">
+      <button type="button" id="goSearchG">بحث</button>
+    </div>
     <div class="status">
       <span class="stamp" id="stamp">آخر تحديث: —</span>
       <span class="stamp" id="checked">آخر فحص: —</span>
@@ -777,6 +786,15 @@
       .replace(/\s+/g," ").trim();
   }
   function stores(){ return (state.data.stores||[]); }
+  function hit(text,q){
+    if(!q) return true;
+    var t=norm(text);
+    if(t.indexOf(q)>=0) return true;
+    var q2=q.replace(/^ال/,""), t2=t.replace(/^ال/,"");
+    if(q2!==q && t2.indexOf(q2)>=0) return true;
+    if(t2!==t && t.indexOf(q2)>=0) return true;
+    return false;
+  }
   var offersLoaded=false;
   function fetchOffers(){
     return fetch(OFFERS_URL+"?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"}).then(function(r){
@@ -796,11 +814,12 @@
       if(box && !stores().length){ box.innerHTML='<div class="empty">مش قادرين نحمّل العروض دلوقتي — اضغط «تحديث» أو حاول تاني بعد شوية.</div>'; }
     });
   }
-  function allOffers(){
+  function allOffers(includeRef){
     var out=[];
     stores().forEach(function(st){
       (st.offers||[]).forEach(function(o){
-        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img,sec:o.sec,skind:o.skind,slabel:o.slabel,sdate:o.sdate,desc:o.desc,sname:o.sname,dmode:o.dmode,dfee:o.dfee});
+        if(!includeRef && o.ref) return;
+        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img,sec:o.sec,skind:o.skind,slabel:o.slabel,sdate:o.sdate,desc:o.desc,sname:o.sname,dmode:o.dmode,dfee:o.dfee,ref:!!o.ref});
       });
     });
     return out;
@@ -1084,7 +1103,7 @@
     var st=stores();
     var total=allOffers().length;
     var cOk=function(o){ return state.cat==="all" || o.category===state.cat; };
-    var items=[{k:"all",label:"كل المتاجر",n:total}].concat(st.map(function(x){return {k:x.name,label:x.name,n:(x.offers||[]).filter(cOk).length};}));
+    var items=[{k:"all",label:"كل المتاجر",n:total}].concat(st.map(function(x){return {k:x.name,label:x.name,n:(x.offers||[]).filter(function(o){return !o.ref;}).filter(cOk).length};}));
     items.forEach(function(it){
       var b=el("button","chip"+(state.store===it.k?" active":""),it.label);
       var isPh=(it.k!=="all") && st.some(function(x){return x.name===it.k && x.placeholder;});
@@ -1116,7 +1135,7 @@
     var box=$("offers");
     var sts=stores();
     var per=sts.map(function(st){
-      var items=(st.offers||[]).filter(function(o){ return norm(o.item).indexOf(q)>=0; });
+      var items=(st.offers||[]).filter(function(o){ return !o.ref; }).filter(function(o){ return hit(o.item,q); });
       items.sort(function(a,b){ return (a.price||1e12)-(b.price||1e12); });
       return {name:st.name, items:items};
     });
@@ -1146,6 +1165,7 @@
         head.textContent="خلص — "+fmt(found)+" نتيجة من "+fmt(per.filter(function(p){return p.items.length;}).length)+" متجر · آخر قراءة "+clockNow();
         var oc2=$("offersCount"); if(oc2){ oc2.hidden=false; oc2.textContent=fmt(found)+" نتيجة"+(state.osort==="price"?" · الأرخص الأول":""); }
         $("offersEmpty").hidden=found>0;
+        if(!found){ $("offersEmpty").textContent="مفيش نتايج لـ«"+String(state.qo||"").trim()+"» — جرّب كلمة تانية."; }
         arabizeBody();
         return;
       }
@@ -1180,7 +1200,7 @@
     var list=allOffers().filter(function(o){ return state.store==="all"||o.store===state.store; });
     if(state.cat!=="all") list=list.filter(function(o){return o.category===state.cat;});
     if(q){
-      list=list.filter(function(o){ return norm(o.item).indexOf(q)>=0 || norm(o.store).indexOf(q)>=0; });
+      list=list.filter(function(o){ return hit(o.item,q) || hit(o.store,q); });
       runSearch(q, list);
       $("offersEmpty").hidden=true;
     } else {
@@ -1191,7 +1211,9 @@
       var oc0=$("offersCount"); if(oc0) oc0.hidden=true;
       stores().forEach(function(st){
         if(state.store!=="all" && st.name!==state.store) return;
-        var mine=(st.offers||[]).filter(catOk);
+        var allMine=(st.offers||[]);
+        var mine=allMine.filter(function(o){return !o.ref;}).filter(catOk);
+        var refsOnly=allMine.length>0 && allMine.every(function(o){return o.ref;});
         catTotal+=mine.length;
         if(catSel && !mine.length && !st.placeholder) return;
         var c=el("article","card");
@@ -1200,6 +1222,9 @@
         head.appendChild(nm);
         head.appendChild(el("span","badge", st.placeholder ? "قريبًا" : (String(mine.length)+" عرض")));
         c.appendChild(head);
+        if(refsOnly){
+          c.appendChild(el("p","desc","أسعار تطبيق طلبات مش لحظية — اتنقلت لقسم «أسعار مرجعية (مش لحظية)» تحت، ومش داخلة في الأرخص ولا السلة."));
+        }
         if(st.placeholder){
           var ph=el("p","desc", st.note || "أسعار طلبات بتتقرأ من التطبيق — بتتجمع دلوقتي");
           ph.style.webkitLineClamp="none"; ph.style.fontWeight="600";
@@ -1223,6 +1248,22 @@
         c.appendChild(foot);
         box.appendChild(c);
       });
+      var refs=[];
+      stores().forEach(function(st){ (st.offers||[]).forEach(function(o){ if(o.ref) refs.push(o); }); });
+      if(refs.length && state.store==="all"){
+        refs.sort(function(a,b){ return Date.parse(b.seen||0)-Date.parse(a.seen||0); });
+        var rc=el("article","card refcard");
+        rc.style.gridColumn="1/-1";
+        var rh=el("div","storehead");
+        rh.appendChild(el("div","storename","طلبات — أسعار مرجعية (مش لحظية)"));
+        rh.appendChild(el("span","badge ref",fmt(refs.length)+" صف"));
+        rc.appendChild(rh);
+        var rn=el("p","desc","دي أسعار من تطبيق طلبات اتشافتها في التاريخ المكتوب على كل صف — مش لحظية، ومش داخلة في «الأرخص» ولا السلة ولا المقارنة.");
+        rn.style.webkitLineClamp="4"; rc.appendChild(rn);
+        refs.filter(catOk).slice(0,24).forEach(function(o){ rc.appendChild(offerRow(o,true)); });
+        if(refs.length>24) rc.appendChild(el("div","cartnote","معروض "+ar(24)+" من "+ar(refs.length)+" صف — الأحدث الأول"));
+        box.appendChild(rc);
+      }
       if(catSel){
         $("offersEmpty").hidden=catTotal>0;
         var oc2=$("offersCount");
@@ -1337,6 +1378,15 @@
   $("cartScrim").onclick=closeCart;
   document.addEventListener("keydown",function(e){ if(e.key==="Escape" && isCartOpen()) closeCart(); });
   $("goSearch").onclick=function(){ state.qo=$("qo").value; renderOffers(); };
+  function goOffersSearch(v){
+    $("qg").value=v; $("qo").value=v; state.qo=v; state.store="all"; state.cat="all";
+    var tabBtn=document.querySelector('.tab[data-tab="offers"]');
+    if(tabBtn) tabBtn.click();
+    ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); });
+  }
+  if($("goSearchG")) $("goSearchG").onclick=function(){ goOffersSearch($("qg").value); };
+  if($("qg")) $("qg").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); goOffersSearch(this.value); } });
+  if($("qo")) $("qo").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); state.qo=this.value; renderOffers(); } });
   $("pmf").onchange=function(){state.ppmBand=this.value; renderApts();};
   var qi=$("q");
   var qt=null;
