@@ -182,6 +182,13 @@
           <option value="ppm-asc">أقل سعر للمتر</option>
           <option value="ppm-desc">أعلى سعر للمتر</option>
         </select>
+        <select id="pmf" aria-label="فلتر سعر المتر">
+          <option value="all">كل سعر المتر</option>
+          <option value="m1">حتى ٥٠٠٠</option>
+          <option value="m2">٥٠٠٠ – ٧٥٠٠</option>
+          <option value="m3">٧٥٠٠ – ١٠٠٠٠</option>
+          <option value="m4">أكتر من ١٠٠٠٠</option>
+        </select>
         <select id="pf" aria-label="فلتر السعر">
           <option value="all">كل الأسعار</option>
           <option value="b1">حتى ٥٠٠ ألف</option>
@@ -312,12 +319,28 @@
   function lsAdd(k,val){ var a=lsGet(k); if(a.map(norm).indexOf(norm(val))<0){ a.push(val); lsSet(k,a);} return a; }
   function lsDel(k,val){ var a=lsGet(k).filter(function(z){return norm(z)!==norm(val);}); lsSet(k,a); return a; }
   var AREAS = ["المطرية","الزيتون","العبور","الفسطاط"];
-  var state = {tab:"apts", priceBand:"all", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", data:null};
+  var state = {tab:"apts", ppmBand:"all", priceBand:"all", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", data:null};
 
   function $(id){return document.getElementById(id);}
   var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
   var BIDI=/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
   function ar(x){ return String(x).replace(BIDI,"").replace(/[0-9]/g, function(d){ return AR_DIGITS[+d]; }); }
+  function arabizeBody(){
+    arabize(document.body);
+    if(window.MutationObserver){
+      var mo=new MutationObserver(function(muts){
+        for(var i=0;i<muts.length;i++){
+          var added=muts[i].addedNodes;
+          for(var j=0;j<added.length;j++){
+            var n=added[j];
+            if(n.nodeType===3){ if(/[0-9]/.test(n.nodeValue)) n.nodeValue=ar(n.nodeValue); }
+            else if(n.nodeType===1){ arabize(n); }
+          }
+        }
+      });
+      mo.observe(document.body,{childList:true,subtree:true});
+    }
+  }
   function arabize(root){
     if(!root || !document.createTreeWalker) return;
     try{
@@ -438,6 +461,11 @@
     if(state.priceBand && state.priceBand!=="all"){
       var bb=BANDS[state.priceBand];
       list=list.filter(function(r){ var p=r.price; return p!==null&&p!==undefined&&p>=bb[0]&&p<bb[1]; });
+    }
+    var PB={m1:[0,5000],m2:[5000,7500],m3:[7500,10000],m4:[10000,Infinity]};
+    if(state.ppmBand && state.ppmBand!=="all"){
+      var pb=PB[state.ppmBand];
+      list=list.filter(function(r){ var v=r.ppm; return v!==null&&v!==undefined&&v>=pb[0]&&v<pb[1]; });
     }
     if(state.q){
       var q=state.q.trim().toLowerCase();
@@ -801,6 +829,7 @@
     var newest=null;
     stores().forEach(function(st){ (st.offers||[]).forEach(function(o){ if(o.seen && (!newest || Date.parse(o.seen)>Date.parse(newest))) newest=o.seen; }); });
     var lr=$("lastRound");
+    if(!newest) newest=state.data.offers_updated||null;
     if(lr){ var agl=ageText(newest); lr.textContent = agl ? ("آخر جولة: "+agl.text) : "آخر جولة: —"; }
     var q=norm(state.qo);
     var list=allOffers().filter(function(o){ return state.store==="all"||o.store===state.store; });
@@ -886,7 +915,7 @@
   }
   function renderAll(){
     var y=window.scrollY;
-    renderChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers(); setStamp();
+    renderChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers(); arabizeBody(); setStamp();
     arabize(document.body);
     window.scrollTo(0,y);
   }
@@ -961,6 +990,7 @@
   });
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
   $("pf").onchange=function(){state.priceBand=this.value; renderApts();};
+  $("pmf").onchange=function(){state.ppmBand=this.value; renderApts();};
   var qi=$("q");
   var qt=null;
   qi.oninput=function(){clearTimeout(qt); var v=this.value; qt=setTimeout(function(){state.q=v; renderApts();},180);};
