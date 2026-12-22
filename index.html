@@ -132,6 +132,9 @@
   .offerrow:first-of-type{border-top:0}
   .offerrow .nm{flex:1 1 120px;min-width:0;overflow-wrap:anywhere}
   .offerrow .pr{font-weight:800;white-space:nowrap}
+  .badge.ref{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+  .offerrow bdi,.pr bdi{font-variant-numeric:tabular-nums}
+  @media(min-width:900px){ .chips{flex-wrap:wrap;overflow:visible} .chips::-webkit-scrollbar{display:none} }
   .empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:.9rem}
   footer{border-top:1px solid var(--line);background:#fff;padding:16px 0 26px;color:var(--muted);font-size:.76rem}
   footer p{margin:4px 0}
@@ -306,7 +309,8 @@
 
   function $(id){return document.getElementById(id);}
   var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
-  function ar(x){ return String(x).replace(/[0-9]/g, function(d){ return AR_DIGITS[+d]; }); }
+  var BIDI=/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+  function ar(x){ return String(x).replace(BIDI,"").replace(/[0-9]/g, function(d){ return AR_DIGITS[+d]; }); }
   function arabize(root){
     if(!root || !document.createTreeWalker) return;
     try{
@@ -722,7 +726,8 @@
     if(o.skind){
       var lab = o.skind==="store" ? "صفحة المتجر" : (o.skind==="flyer" ? "سعر الفلاير" : (o.skind==="tracker" ? "متتبع: طلبات" : (o.slabel||"مصدر")));
       var dt = o.sdate ? (" · "+o.sdate) : "";
-      sb=el("span","badge "+(o.skind==="store"?"hire":"contract"), lab+dt);
+      var bcls = o.skind==="ref" ? "ref" : (o.skind==="store"?"hire":"contract");
+      sb=el("span","badge "+bcls, lab+dt);
       sb.style.fontSize=".62rem";
       sb.title = (o.slabel||"") + (o.sdate?(" — "+o.sdate):"");
     } else {
