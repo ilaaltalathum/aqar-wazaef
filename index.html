@@ -1064,8 +1064,6 @@
     if(o.ref || o.skind==="ref"){
       var rb=el("span","badge ref","مرجع: طلبات"+(o.sdate?(" · "+o.sdate):""));
       meta.appendChild(rb);
-    } else if(o.skind==="store" && o.slabel){
-      meta.appendChild(el("span","badge hire",o.slabel+(o.sdate?(" · "+o.sdate):"")));
     }
     nm.appendChild(meta);
     r.appendChild(nm);
