@@ -130,7 +130,7 @@
   .age.stale{background:#e2e8f0;color:#475569}
   .lastround{font-size:.78rem;font-weight:700;color:var(--muted);margin:2px 0 8px}
   .othumb{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:0 0 46px;background:#eef2f7}
-  .othumb.ph{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:1.15rem}
+  .othumb.ph{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:.9rem;width:28px;height:28px;border-radius:9px;opacity:.85}
   .offerrow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:3px 10px;align-items:start;padding:11px 0;border-top:1px solid var(--line);font-size:.84rem}
   .offerrow:first-of-type{border-top:0}
   .offerrow .nm{min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -143,6 +143,10 @@
   .badge.ref{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
   .refcard{background:linear-gradient(180deg,#fffbeb,#fffdf7);border-color:#fde68a}
   .refcard .storename{color:#92400e}
+  .refpager{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 0 4px}
+  .pbtn{border:1px solid #fcd34d;background:#fff;color:#92400e;font-family:inherit;font-weight:800;font-size:.76rem;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .pbtn:disabled{opacity:.4;cursor:default}
+  .pinfo{font-size:.74rem;color:#92400e;font-weight:700;unicode-bidi:plaintext}
   .offerrow bdi,.pr bdi{font-variant-numeric:tabular-nums}
   @media(min-width:900px){ .chips{flex-wrap:wrap;overflow:visible} .chips::-webkit-scrollbar{display:none} }
   .offerrow .nm,.odesc,.progname{unicode-bidi:plaintext}
@@ -409,7 +413,7 @@
   function lsAdd(k,val){ var a=lsGet(k); if(a.map(norm).indexOf(norm(val))<0){ a.push(val); lsSet(k,a);} return a; }
   function lsDel(k,val){ var a=lsGet(k).filter(function(z){return norm(z)!==norm(val);}); lsSet(k,a); return a; }
   var AREAS = ["المطرية","الزيتون","العبور","الفسطاط"];
-  var state = {tab:"apts", ppmBand:"all", priceBand:"all", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", data:null};
+  var state = {tab:"apts", ppmBand:"all", priceBand:"all", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", refPage:0, data:null};
 
   function $(id){return document.getElementById(id);}
   var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
@@ -855,7 +859,7 @@
     var letter=String(o.item||"?").trim().charAt(0)||"?";
     if(o.img){
       var im=document.createElement("img");
-      im.className="othumb"; im.src=o.img; im.alt=""; im.loading="lazy";
+      im.className="othumb"; im.src=o.img; im.alt=""; im.loading="eager"; im.decoding="async"; im.setAttribute("referrerpolicy","no-referrer");
       im.onerror=function(){ var fb=phBlock(letter); if(this.parentNode) this.parentNode.replaceChild(fb,this); };
       return im;
     }
@@ -1262,8 +1266,22 @@
         rc.appendChild(rh);
         var rn=el("p","desc","دي أسعار من تطبيق طلبات اتشافتها في التاريخ المكتوب على كل صف — مش لحظية، ومش داخلة في «الأرخص» ولا السلة ولا المقارنة.");
         rn.style.webkitLineClamp="4"; rc.appendChild(rn);
-        refs.filter(catOk).slice(0,24).forEach(function(o){ rc.appendChild(offerRow(o,true)); });
-        if(refs.length>24) rc.appendChild(el("div","cartnote","معروض "+ar(24)+" من "+ar(refs.length)+" صف — الأحدث الأول"));
+        var rlist=refs.filter(catOk);
+        var per=24, pages=Math.max(1,Math.ceil(rlist.length/per));
+        if(state.refPage>=pages) state.refPage=0;
+        var from=state.refPage*per;
+        rlist.slice(from,from+per).forEach(function(o){ rc.appendChild(offerRow(o,true)); });
+        if(pages>1){
+          var pg=el("div","refpager");
+          var prev=el("button","pbtn","السابق"); prev.type="button"; prev.disabled=(state.refPage===0);
+          prev.onclick=function(){ state.refPage=Math.max(0,state.refPage-1); renderOffers(); var x=document.querySelector(".refcard"); if(x) x.scrollIntoView({block:"start"}); };
+          var nxt=el("button","pbtn","التالي"); nxt.type="button"; nxt.disabled=(state.refPage>=pages-1);
+          nxt.onclick=function(){ state.refPage=Math.min(pages-1,state.refPage+1); renderOffers(); var x=document.querySelector(".refcard"); if(x) x.scrollIntoView({block:"start"}); };
+          pg.appendChild(prev);
+          pg.appendChild(el("span","pinfo","صفحة "+ar(state.refPage+1)+" من "+ar(pages)+" · "+ar(rlist.length)+" صف"));
+          pg.appendChild(nxt);
+          rc.appendChild(pg);
+        }
         box.appendChild(rc);
       }
       if(catSel){
