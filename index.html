@@ -234,6 +234,8 @@
   .cmplbl{font-size:.95rem;color:#0f766e;margin-top:3px;font-weight:600;font-variant-numeric:tabular-nums}
   .cmptbl{margin-top:4px;border-top:1px dashed #e2e8f0}
   .cmpline{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;padding:4px 0;color:#475569;font-variant-numeric:tabular-nums}
+  .cmpwhy{font-size:.78rem;color:#64748b;padding:2px 0 6px}
+  .cmpunit{font-size:.78rem;color:#64748b;font-variant-numeric:tabular-nums}
   .cmpline.best{background:#ecfdf5;font-weight:700;color:#065f46}
   .cmplink{color:#0f766e;text-decoration:none}
   .searchprog{padding:10px 12px}
@@ -1077,23 +1079,67 @@
   function baseName(s){
     return norm(String(s||"")).replace(/[\u064b-\u0652]/g,"").replace(/\s+/g," ").trim();
   }
-  function sameProduct(o){
-    var b=baseName(o.item);
-    if(b.length<4) return [];
+  var BRANDSET={};
+  ("المراعي جهينة دانون لامار نستله كادبوري كوكاكولا بيبسي شيبسي ليز سيكريت عافية الضحي الاطيب صفين جرين نسكويك رينبو جرو مزارع دومتي بوك بريزيدنت لاكتيل بيتي التاج فريش ايديا سيلكت الامير الروابي داري الطيب امريكانا كايرو فاين ديتول سافو كلوركس بريز بانتي كولجيت سنسوداين اريال برسيل فيرري دريم نادين ايفا مولفيكس لورباك هاينز اندومي كونتي اوكسي نيدو كلوريل ابوت زانوسي سامسونج شارب توشيبا ال جي lg سوني فيليبس مولينكس براون كينوود هوم اندرو").split(" ").forEach(function(b){BRANDSET[b]=1;});
+  var GENERIC={};
+  ("ارز سكر زيت حليب بيض دجاج لحم مياه ميه شاي قهوه زبادي جبن جبنه عصير مكرونه دقيق ملح شيبس شوكولاته بسكويت تونه صابون شامبو معجون مناديل مسحوق بطاطس كولا زبده عسل مربي حلاوه طحينه لبن رايب كريمه مثلجات فشار كورن فليكس حبوب مشروب غازي بودره سائل جل مبيض منظف غسيل مكسرات لوز كاجو فستق محمص مملح قطع مفتته سهله الفتح اوتوماتيك بلمسه برائحه عادي فاخر اصلي شرقي سبرينج لافندر ليمون").split(" ").forEach(function(b){GENERIC[b]=1;});
+  function deAr(x){
+    return String(x||"").replace(/[\u064b-\u0652]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase().replace(/[^\w\u0621-\u064a0-9\. ]/g," ").replace(/\s+/g," ").trim();
+  }
+  var U={ "جم":1,"جرام":1,"جرامات":1,"g":1,"كجم":1000,"كيلو":1000,"كيلوجرام":1000,"kg":1000,"مل":1,"ml":1,"لتر":1000,"ل":1000,"lt":1000,"liter":1000 };
+  function szOf(o){
+    var t=deAr((o.item||"")+" "+(o.size||""));
+    var m=t.match(/(\d+(?:\.\d+)?)\s*(كجم|كيلوجرام|كيلو|جرامات|جرام|جم|kg|g|مل|ml|لتر|lt|liter|ل)\b/);
+    if(!m) return null;
+    var u=m[2], dim=("كجم كيلوجرام كيلو جرامات جرام جم kg g").split(" ").indexOf(u)>=0?"mass":"vol";
+    return {v:parseFloat(m[1])*(U[u]||1), dim:dim, u:u, n:parseFloat(m[1])};
+  }
+  function brandOf(o){
+    var w=deAr(o.item).split(" ").slice(0,3);
+    for(var i=0;i<w.length;i++){ if(BRANDSET[w[i]]) return w[i]; }
+    return null;
+  }
+  function ttype(o,brand){
+    var t=deAr(o.item).replace(/\d+(?:\.\d+)?\s*(كجم|كيلوجرام|كيلو|جرامات|جرام|جم|kg|g|مل|ml|لتر|lt|liter|ل)\b/g," ").replace(/[0-9%]/g," ");
     var out=[];
-    allOffers().forEach(function(x){ if(baseName(x.item)===b && (x.store!==o.store)) out.push(x); });
+    t.split(" ").forEach(function(w){ if(w.length>2 && w!==brand && !GENERIC[w] && out.indexOf(w)<0) out.push(w); });
     return out;
+  }
+  function unitPrice(price,sz){
+    if(!sz || !sz.v || !price) return null;
+    return sz.dim==="mass" ? price/(sz.v/1000) : price/(sz.v/1000);
+  }
+  function sameProduct(o){
+    var b=brandOf(o), z=szOf(o);
+    if(!b || !z) return [];
+    var T=ttype(o,b);
+    if(!T.length) return [];
+    var per={};
+    allOffers().forEach(function(x){
+      if(x.store===o.store) return;
+      if(brandOf(x)!==b) return;
+      var zx=szOf(x); if(!zx || zx.dim!==z.dim) return;
+      if(Math.abs(zx.v-z.v)/Math.max(zx.v,z.v)>0.05) return;
+      var TX=ttype(x,b); if(!TX.length) return;
+      var inter=T.filter(function(w){return TX.indexOf(w)>=0;}).length;
+      var uni=T.length+TX.length-inter;
+      if(inter<1 || inter/uni<0.5) return;
+      var cur=per[x.store];
+      if(!cur || (x.price||1e12)<(cur.price||1e12)) per[x.store]={store:x.store,price:x.price,item:x.item,sz:zx};
+    });
+    return Object.keys(per).map(function(k){return per[k];});
   }
   function compareStrip(o){
     var others=sameProduct(o);
     if(!others.length) return null;
-    var rows=[{store:o.store, price:o.price, url:o.url, item:o.item}].concat(others.map(function(x){return {store:x.store,price:x.price,url:x.url,item:x.item};}));
+    var z=szOf(o);
+    var rows=[{store:o.store, price:o.price, url:o.url, item:o.item, sz:z}].concat(others.map(function(x){return {store:x.store,price:x.price,url:x.url,item:x.item,sz:x.sz};}));
     rows=rows.filter(function(r){ return r.price!==null&&r.price!==undefined&&r.price>0; });
     var expanded=[];
     rows.forEach(function(r){
       if(/كارفور/.test(r.store||"")){
-        expanded.push({store:r.store+" · سريع", price:r.price, url:r.url, item:r.item});
-        expanded.push({store:r.store+" · بموعد", price:r.price, url:r.url, item:r.item});
+        expanded.push({store:r.store+" · سريع", price:r.price, url:r.url, item:r.item, sz:r.sz});
+        expanded.push({store:r.store+" · بموعد", price:r.price, url:r.url, item:r.item, sz:r.sz});
       } else expanded.push(r);
     });
     rows=expanded;
@@ -1110,6 +1156,8 @@
     wrap.appendChild(bar);
     var lbl=el("div","cmplbl","الأرخص: "+rows[0].store+" — "+fmt(rows[0].price)+" ج.م");
     wrap.appendChild(lbl);
+    var why=el("div","cmpwhy","مطابقة: ماركة + نوع + حجم (±٥٪)");
+    wrap.appendChild(why);
     var btn=el("button","morebtn","قارن المتاجر");
     btn.type="button";
     var tbl=el("div","cmptbl"); tbl.hidden=true;
@@ -1117,6 +1165,8 @@
       var line=el("div","cmpline"+(i===0?" best":""));
       line.appendChild(el("span","cmpstore",r.store));
       var pr=el("b",null,fmt(r.price)+" ج.م"); line.appendChild(pr);
+      var up=unitPrice(r.price,r.sz);
+      if(up){ var ups=el("span","cmpunit",fmt(Math.round(up*100)/100)+" ج.م/"+(r.sz.dim==="mass"?"كجم":"لتر")); line.appendChild(ups); }
       if(r.url){ var a=el("a","cmplink","↗"); a.href=r.url; a.target="_blank"; a.rel="noopener nofollow"; line.appendChild(a); }
       tbl.appendChild(line);
     });
