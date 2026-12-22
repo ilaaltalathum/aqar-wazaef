@@ -28,6 +28,8 @@
     background:linear-gradient(135deg,var(--brand-2),var(--brand) 60%,#0d9488);
     color:#fff;padding:18px 0 16px;box-shadow:var(--shadow);
   }
+  .btn-copy{border:0;background:rgba(255,255,255,.16);color:#fff;font-family:inherit;font-size:.76rem;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+  .addnote{flex-basis:100%;font-size:.72rem;opacity:.85;margin-top:6px}
   .resultcount{font-size:.8rem;font-weight:700;color:var(--muted);margin:2px 0 8px}
   header.top h1{margin:0;font-size:1.35rem;letter-spacing:-.2px}
   header.top .sub{margin-top:4px;font-size:.83rem;opacity:.92}
@@ -143,7 +145,10 @@
     <div class="status">
       <span class="stamp" id="stamp">آخر تحديث: —</span>
       <span class="stamp" id="checked">آخر فحص: —</span>
+      <span class="stamp" id="build">build —</span>
       <button class="btn-refresh" id="refresh" type="button"><span class="spin"></span><span id="refreshLabel">تحديث</span></button>
+      <button class="btn-copy" id="copyList" type="button">نسخ قائمة البحث</button>
+      <div class="addnote" id="addNote">الإضافات محفوظة على الجهاز — البحث في المتاجر والمواقع بيشمله من الجولة الجاية</div>
     </div>
   </div>
 </header>
@@ -217,6 +222,13 @@
 (function(){
   "use strict";
   var DATA_URL = "data.json";
+  var OFFERS_URL = "offers.json";
+  var BUILD = "2026-12-23 00:14";
+  var LS_AREAS="aq_added_areas", LS_ROLES="aq_added_roles";
+  function lsGet(k){ try{ var v=JSON.parse(localStorage.getItem(k)||"[]"); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+  function lsSet(k,arr){ try{ localStorage.setItem(k, JSON.stringify(arr)); }catch(e){} }
+  function lsAdd(k,val){ var a=lsGet(k); if(a.map(norm).indexOf(norm(val))<0){ a.push(val); lsSet(k,a);} return a; }
+  function lsDel(k,val){ var a=lsGet(k).filter(function(z){return norm(z)!==norm(val);}); lsSet(k,a); return a; }
   var AREAS = ["المطرية","الزيتون","العبور","الفسطاط"];
   var state = {tab:"apts", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", data:null};
 
@@ -285,6 +297,7 @@
         var known=areaList().filter(function(z){return z!==a;});
         state.data.areas=known;
         var k=state.selectedAreas.indexOf(a); if(k>=0) state.selectedAreas.splice(k,1);
+        lsDel(LS_AREAS, a);
         if(window.__AQ_DELETE_AREA__){ try{ window.__AQ_DELETE_AREA__(a); }catch(e){} }
         renderChips(); renderApts(); toast("اتشالت "+a);
       };
@@ -303,6 +316,7 @@
       if(match && norm(match)!==norm(v)){ toast("قصدك "+match+"؟ ضفناها"); v=match; }
       if(known.indexOf(v)<0){ known.push(v); state.data.areas=known; }
       if(state.selectedAreas.indexOf(v)<0) state.selectedAreas.push(v);
+      lsAdd(LS_AREAS, v);
       if(window.__AQ_ADD_AREA__){ try{ window.__AQ_ADD_AREA__(v); }catch(e){} }
       renderChips(); renderApts(); toast("اتضافت "+v);
     };
@@ -517,6 +531,7 @@
       var known=roleList();
       if(known.indexOf(v)<0){ known.push(v); state.data.job_roles=known; }
       if(state.roles.indexOf(v)<0) state.roles.push(v);
+      lsAdd(LS_ROLES, v);
       if(window.__AQ_ADD_ROLE__){ try{ window.__AQ_ADD_ROLE__(v); }catch(e){} }
       renderRoleChips(); renderJobs(); toast("اتضافت "+v);
     };
@@ -542,7 +557,7 @@
   function stores(){ return (state.data.stores||[]); }
   var offersLoaded=false;
   function fetchOffers(){
-    return fetch("offers.json?v="+Date.now(),{cache:"no-store"}).then(function(r){
+    return fetch(OFFERS_URL+"?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"}).then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
     }).then(function(d){
       state.data.stores=d.stores||[]; state.data.offers_updated=d.updated; offersLoaded=true;
@@ -719,8 +734,14 @@
       return JSON.parse(n.textContent);
     });
   }
+  function applyLocal(data){
+    if(!data) return data;
+    var la=lsGet(LS_AREAS); if(la.length){ var ar=(data.areas||[]).slice(); la.forEach(function(a){ if(ar.map(norm).indexOf(norm(a))<0) ar.push(a); }); data.areas=ar; }
+    var lr=lsGet(LS_ROLES); if(lr.length){ var ro=(data.job_roles||[]).slice(); lr.forEach(function(a){ if(ro.map(norm).indexOf(norm(a))<0) ro.push(a); }); data.job_roles=ro; }
+    return data;
+  }
   function fetchJson(){
-    return fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){
+    return fetch(DATA_URL+"?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"}).then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status);
       return r.json();
     });
@@ -737,7 +758,7 @@
         var sig=JSON.stringify([(d.apartments||[]).length,(d.jobs||[]).length,(d.stores||[]).length,d.apartments_updated,d.jobs_updated,d.offers_updated]);
         var changed = (sig!==lastSig);
         var keepStores = (silent && offersLoaded) ? (state.data.stores||[]) : null;
-        lastSig=sig; state.data=d;
+        lastSig=sig; state.data=applyLocal(d);
         if(embedded()) offersLoaded=true;
         if(keepStores && keepStores.length){ state.data.stores = keepStores; }
         else if(!silent){ offersLoaded=false; }
@@ -774,7 +795,13 @@
   qo.oninput=function(){clearTimeout(qot); var v=this.value; qot=setTimeout(function(){state.qo=v; renderOffers();},160);};
   var os=$("osort"); if(os){ os.onchange=function(){state.osort=this.value; renderOffers();}; }
   $("refresh").onclick=function(){load({});};
+  if($("copyList")) $("copyList").onclick=function(){
+    var txt="المناطق المضافة: "+(lsGet(LS_AREAS).join(" · ")||"مفيش")+"\n"+"الوظايف المضافة: "+(lsGet(LS_ROLES).join(" · ")||"مفيش");
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){toast("اتنسخت — ابعتها لإنستنكت");},function(){window.prompt("انسخ النص ده:",txt);}); }
+    else { window.prompt("انسخ النص ده:",txt); }
+  };
 
+  if($("build")) $("build").textContent = "build " + BUILD;
   state.data={apartments:[],jobs:[],stores:[]};
   renderChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers();
   load({initial:true,silent:true});
