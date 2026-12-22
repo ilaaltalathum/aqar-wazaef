@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شقق للبيع ووظايف | المطرية · الزيتون · العبور · الفسطاط</title>
+<meta name="description" content="شقق تمليك في المطرية والزيتون والعبور والفسطاط، ووظايف أوراكل ريموت من مصر. كل إعلان بلينكه الأصلي، ويتحدث تلقائيًا.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M18 46V28l14-10 14 10v18H18z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --ink:#12212b; --muted:#64748b; --line:#e2e8f0;
+    --brand:#0f766e; --brand-2:#115e59; --accent:#d97706; --chip:#eef2f5;
+    --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.06), 0 8px 24px -12px rgba(15,23,42,.18);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Noto Kufi Arabic","Cairo",Tahoma,Arial,sans-serif;
+    line-height:1.65; -webkit-text-size-adjust:100%;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 14px}
+  header.top{
+    background:linear-gradient(135deg,var(--brand-2),var(--brand) 60%,#0d9488);
+    color:#fff;padding:18px 0 16px;box-shadow:var(--shadow);
+  }
+  header.top h1{margin:0;font-size:1.35rem;letter-spacing:-.2px}
+  header.top .sub{margin-top:4px;font-size:.83rem;opacity:.92}
+  .status{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;font-size:.8rem}
+  .status .stamp{background:rgba(255,255,255,.16);padding:5px 10px;border-radius:999px}
+  .btn-refresh{
+    display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;
+    background:#fff;color:var(--brand-2);font-weight:700;font-size:.82rem;
+    padding:7px 14px;border-radius:999px;font-family:inherit;
+  }
+  .btn-refresh:active{transform:translateY(1px)}
+  .btn-refresh.loading{opacity:.7;pointer-events:none}
+  .btn-refresh .spin{display:none;width:13px;height:13px;border:2px solid var(--brand);border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+  .btn-refresh.loading .spin{display:inline-block}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  nav.tabs{display:flex;gap:8px;margin:14px auto 0;overflow:auto;padding-bottom:2px}
+  .tab{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);
+    font-family:inherit;font-size:.9rem;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;
+  }
+  .tab .cnt{font-weight:400;font-size:.78rem;opacity:.8}
+  .tab.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  main{padding:16px 0 40px}
+  .filters{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+  .chips{display:flex;gap:8px;overflow:auto;padding-bottom:2px}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+    font-family:inherit;font-size:.82rem;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  }
+  .chip .cnt{color:var(--muted);font-size:.75rem;margin-inline-start:4px}
+  .chip.active{background:#e6fffb;border-color:var(--brand);color:var(--brand-2);font-weight:700}
+  .row2{display:flex;gap:8px;flex-wrap:wrap}
+  select,input[type=search]{
+    font-family:inherit;font-size:.85rem;padding:9px 12px;border:1px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--ink);min-width:0;
+  }
+  select{flex:0 0 auto}
+  input[type=search]{flex:1 1 180px}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);
+  }
+  .card .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.74rem}
+  .badge{background:var(--chip);color:#334155;padding:3px 9px;border-radius:999px;font-weight:700}
+  .badge.area{background:#e6fffb;color:var(--brand-2)}
+  .badge.src{background:#fef3c7;color:#92400e}
+  .badge.hire{background:#dcfce7;color:#166534}
+  .badge.contract{background:#e0e7ff;color:#3730a3}
+  .price{font-size:1.3rem;font-weight:800;letter-spacing:-.3px}
+  .price small{font-size:.78rem;font-weight:600;color:var(--muted);margin-inline-start:4px}
+  .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:#334155}
+  .meta span{display:inline-flex;align-items:center;gap:4px}
+  .meta b{font-weight:700;color:var(--ink)}
+  .desc{font-size:.85rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
+  .posted{font-size:.75rem;color:var(--muted)}
+  .go{
+    display:inline-flex;align-items:center;gap:5px;background:var(--brand);color:#fff;
+    font-size:.8rem;font-weight:700;padding:7px 13px;border-radius:999px;
+  }
+  .go.alt{background:var(--accent)}
+  .empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:.9rem}
+  footer{border-top:1px solid var(--line);background:#fff;padding:16px 0 26px;color:var(--muted);font-size:.76rem}
+  footer p{margin:4px 0}
+  .toast{
+    position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90vw;
+    background:#0f172a;color:#fff;font-size:.82rem;padding:9px 16px;border-radius:999px;
+    opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:9;
+  }
+  .toast.show{opacity:.96;transform:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>شقق للبيع ووظايف</h1>
+    <div class="sub">شقق تمليك في المطرية · الزيتون · العبور · الفسطاط، ووظايف أوراكل ريموت من مصر</div>
+    <div class="status">
+      <span class="stamp" id="stamp">آخر تحديث: —</span>
+      <button class="btn-refresh" id="refresh" type="button"><span class="spin"></span><span id="refreshLabel">تحديث</span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs wrap" role="tablist">
+  <button class="tab active" data-tab="apts" type="button">شقق تمليك <span class="cnt" id="n-apts"></span></button>
+  <button class="tab" data-tab="jobs" type="button">وظايف <span class="cnt" id="n-jobs"></span></button>
+</nav>
+
+<main class="wrap">
+  <section id="panel-apts">
+    <div class="filters">
+      <div class="chips" id="areaChips"></div>
+      <div class="row2">
+        <select id="sort" aria-label="ترتيب">
+          <option value="price-asc">الأرخص سعرًا</option>
+          <option value="price-desc">الأغلى سعرًا</option>
+          <option value="size-desc">الأكبر مساحة</option>
+          <option value="size-asc">الأصغر مساحة</option>
+          <option value="ppm-asc">أقل سعر للمتر</option>
+          <option value="ppm-desc">أعلى سعر للمتر</option>
+        </select>
+        <input type="search" id="q" placeholder="دور بكلمة: شارع، وصف، حي…" aria-label="بحث">
+      </div>
+    </div>
+    <div class="grid" id="apts"></div>
+    <div class="empty" id="aptsEmpty" hidden>مفيش نتايج بالفلتر ده.</div>
+  </section>
+
+  <section id="panel-jobs" hidden>
+    <div class="filters">
+      <div class="chips" id="typeChips"></div>
+    </div>
+    <div class="grid" id="jobs"></div>
+    <div class="empty" id="jobsEmpty" hidden>مفيش وظايف في القسم ده.</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>كل البيانات متجمّعة من إعلانات منشورة على مواقع الإعلانات ولوحات الوظائف، وكل كارت مرفق بلينك الإعلان الأصلي.</p>
+    <p>الأسعار والتفاصيل مسؤولية المُعلن، ويُستحسن التأكد من الإعلان قبل أي معاينة أو تعاقد.</p>
+    <p id="footStamp"></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var DATA_URL = "data.json";
+  var AREAS = ["المطرية","الزيتون","العبور","الفسطاط"];
+  var state = {tab:"apts", area:"all", sort:"price-asc", q:"", type:"all", data:null};
+
+  function $(id){return document.getElementById(id);}
+  function fmt(n){
+    if(n===null||n===undefined||n==="") return "—";
+    return Number(n).toLocaleString("en-US");
+  }
+  function el(tag, cls, text){
+    var e=document.createElement(tag);
+    if(cls) e.className=cls;
+    if(text!==undefined&&text!==null) e.textContent=text;
+    return e;
+  }
+  function dateLabel(iso){
+    if(!iso) return "—";
+    var d=new Date(iso);
+    if(isNaN(d.getTime())) return String(iso);
+    var ds=d.toLocaleDateString("en-GB",{timeZone:"Africa/Cairo"});
+    var ts=d.toLocaleTimeString("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit"});
+    return ds+" · "+ts;
+  }
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(toast._h); toast._h=setTimeout(function(){t.classList.remove("show");},2200);
+  }
+
+  function counts(){
+    var c={}; AREAS.forEach(function(a){c[a]=0;});
+    (state.data.apartments||[]).forEach(function(r){ if(c[r.area]!==undefined) c[r.area]++; });
+    return c;
+  }
+
+  function renderChips(){
+    var box=$("areaChips"); box.innerHTML="";
+    var c=counts(), total=(state.data.apartments||[]).length;
+    var items=[{k:"all",label:"الكل",n:total}].concat(AREAS.map(function(a){return {k:a,label:a,n:c[a]};}));
+    items.forEach(function(it){
+      var b=el("button","chip"+(state.area===it.k?" active":""),it.label);
+      b.type="button";
+      b.appendChild(el("span","cnt",String(it.n)));
+      b.onclick=function(){state.area=it.k; renderChips(); renderApts();};
+      box.appendChild(b);
+    });
+  }
+
+  function aptFiltered(){
+    var list=(state.data.apartments||[]).slice();
+    if(state.area!=="all") list=list.filter(function(r){return r.area===state.area;});
+    if(state.q){
+      var q=state.q.trim().toLowerCase();
+      list=list.filter(function(r){
+        return ((r.desc||"")+" "+(r.location||"")+" "+(r.area||"")+" "+(r.source||"")).toLowerCase().indexOf(q)>=0;
+      });
+    }
+    var s=state.sort;
+    list.sort(function(a,b){
+      function v(x,k){var n=x[k]; return (n===null||n===undefined)?Infinity:n;}
+      if(s==="price-asc") return v(a,"price")-v(b,"price");
+      if(s==="price-desc") return (b.price||0)-(a.price||0);
+      if(s==="size-desc") return (b.size_m2||0)-(a.size_m2||0);
+      if(s==="size-asc") return v(a,"size_m2")-v(b,"size_m2");
+      if(s==="ppm-asc") return v(a,"ppm")-v(b,"ppm");
+      if(s==="ppm-desc") return (b.ppm||0)-(a.ppm||0);
+      return 0;
+    });
+    return list;
+  }
+
+  function aptCard(r){
+    var c=el("article","card");
+    var top=el("div","top");
+    top.appendChild(el("span","badge area",r.area||""));
+    if(r.source) top.appendChild(el("span","badge src",r.source));
+    if(r.posted) top.appendChild(el("span","posted",r.posted));
+    c.appendChild(top);
+
+    var p=el("div","price",fmt(r.price));
+    p.appendChild(el("small",null,"جنيه"));
+    c.appendChild(p);
+
+    var meta=el("div","meta");
+    var m1=el("span"); m1.appendChild(el("b",null,fmt(r.size_m2))); m1.appendChild(document.createTextNode(" م²")); meta.appendChild(m1);
+    if(r.ppm){var m2=el("span"); m2.appendChild(el("b",null,fmt(r.ppm))); m2.appendChild(document.createTextNode(" جنيه/م²")); meta.appendChild(m2);}
+    if(r.rooms){var m3=el("span"); m3.appendChild(el("b",null,fmt(r.rooms))); m3.appendChild(document.createTextNode(" غرف")); meta.appendChild(m3);}
+    if(r.baths){var m4=el("span"); m4.appendChild(el("b",null,fmt(r.baths))); m4.appendChild(document.createTextNode(" حمام")); meta.appendChild(m4);}
+    if(r.down){var m5=el("span"); m5.appendChild(document.createTextNode("مقدم ")); m5.appendChild(el("b",null,fmt(r.down))); meta.appendChild(m5);}
+    c.appendChild(meta);
+
+    if(r.desc) c.appendChild(el("p","desc",r.desc));
+    else if(r.location) c.appendChild(el("p","desc",r.location));
+
+    var foot=el("div","foot");
+    foot.appendChild(el("span","posted",r.location&&r.location!==r.area?r.location:""));
+    var a=el("a","go","الإعلان الأصلي ↗");
+    a.href=r.link; a.target="_blank"; a.rel="noopener nofollow";
+    foot.appendChild(a);
+    c.appendChild(foot);
+    return c;
+  }
+
+  function renderApts(){
+    var box=$("apts"); box.innerHTML="";
+    var list=aptFiltered();
+    list.forEach(function(r){box.appendChild(aptCard(r));});
+    $("aptsEmpty").hidden = list.length>0;
+    $("n-apts").textContent = "("+String((state.data.apartments||[]).length)+")";
+  }
+
+  function jobTypes(){
+    var t={}; (state.data.jobs||[]).forEach(function(j){t[j.type||"أخرى"]=(t[j.type||"أخرى"]||0)+1;});
+    return t;
+  }
+  function renderTypeChips(){
+    var box=$("typeChips"); box.innerHTML="";
+    var t=jobTypes(), total=(state.data.jobs||[]).length;
+    var keys=Object.keys(t);
+    var items=[{k:"all",label:"الكل",n:total}].concat(keys.map(function(k){return {k:k,label:k,n:t[k]};}));
+    items.forEach(function(it){
+      var b=el("button","chip"+(state.type===it.k?" active":""),it.label);
+      b.type="button"; b.appendChild(el("span","cnt",String(it.n)));
+      b.onclick=function(){state.type=it.k; renderTypeChips(); renderJobs();};
+      box.appendChild(b);
+    });
+  }
+  function jobCard(j){
+    var c=el("article","card");
+    var top=el("div","top");
+    if(j.type) top.appendChild(el("span","badge "+(j.type.indexOf("عقد")>=0?"contract":"hire"),j.type));
+    if(j.location) top.appendChild(el("span","badge",j.location));
+    c.appendChild(top);
+    c.appendChild(el("div","price",j.title));
+    var comp=el("div","meta"); var s=el("span"); s.appendChild(el("b",null,j.company||"")); comp.appendChild(s); c.appendChild(comp);
+    if(j.note) c.appendChild(el("p","desc",j.note));
+    var foot=el("div","foot");
+    foot.appendChild(el("span","posted",""));
+    var a=el("a","go alt","الوظيفة الأصلية ↗");
+    a.href=j.url; a.target="_blank"; a.rel="noopener nofollow";
+    foot.appendChild(a); c.appendChild(foot);
+    return c;
+  }
+  function renderJobs(){
+    var box=$("jobs"); box.innerHTML="";
+    var list=(state.data.jobs||[]).filter(function(j){return state.type==="all"||(j.type||"أخرى")===state.type;});
+    list.forEach(function(j){box.appendChild(jobCard(j));});
+    $("jobsEmpty").hidden=list.length>0;
+    $("n-jobs").textContent="("+String((state.data.jobs||[]).length)+")";
+  }
+
+  function setStamp(){
+    var d=state.data||{};
+    var parts=[];
+    if(d.apartments_updated) parts.push("الشقق: "+dateLabel(d.apartments_updated));
+    if(d.jobs_updated) parts.push("الوظايف: "+dateLabel(d.jobs_updated));
+    var txt="آخر تحديث — "+(parts.join(" · ")||"—");
+    $("stamp").textContent=txt;
+    $("footStamp").textContent=txt;
+  }
+
+  function load(silent){
+    var btn=$("refresh");
+    if(!silent){btn.classList.add("loading"); $("refreshLabel").textContent="بيحدّث…";}
+    return fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(function(d){
+        state.data=d;
+        renderChips(); renderApts(); renderTypeChips(); renderJobs(); setStamp();
+        if(!silent) toast("تم التحديث");
+      })
+      .catch(function(e){
+        if(!silent) toast("التحديث فشل — جرّب تاني");
+        console.error(e);
+      })
+      .then(function(){
+        btn.classList.remove("loading"); $("refreshLabel").textContent="تحديث";
+      });
+  }
+
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.onclick=function(){
+      state.tab=t.getAttribute("data-tab");
+      document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x===t);});
+      $("panel-apts").hidden = state.tab!=="apts";
+      $("panel-jobs").hidden = state.tab!=="jobs";
+    };
+  });
+  $("sort").onchange=function(){state.sort=this.value; renderApts();};
+  var qi=$("q");
+  var qt=null;
+  qi.oninput=function(){clearTimeout(qt); var v=this.value; qt=setTimeout(function(){state.q=v; renderApts();},180);};
+  $("refresh").onclick=function(){load(false);};
+
+  state.data={apartments:[],jobs:[]};
+  renderChips(); renderApts(); renderTypeChips(); renderJobs();
+  load(true);
+  setInterval(function(){load(true);}, 10*60*1000);
+})();
+</script>
+</body>
+</html>
