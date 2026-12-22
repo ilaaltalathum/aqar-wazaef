@@ -945,7 +945,12 @@
   qi.oninput=function(){clearTimeout(qt); var v=this.value; qt=setTimeout(function(){state.q=v; renderApts();},180);};
   var qo=$("qo");
   var qot=null;
-  qo.oninput=function(){clearTimeout(qot); var v=this.value; qot=setTimeout(function(){state.qo=v; renderOffers();},160);};
+  qo.oninput=function(){clearTimeout(qot); var v=this.value; qot=setTimeout(function(){
+    state.qo=v;
+    if(norm(v) && state.store!=="all"){ state.store="all"; renderStores(); }
+    if(norm(v) && state.cat!=="all"){ state.cat="all"; renderCatChips(); }
+    renderOffers();
+  },160);};
   var os=$("osort"); if(os){ os.onchange=function(){state.osort=this.value; renderOffers();}; }
   function doRefresh(all){
     var sc=currentScope();
