@@ -765,7 +765,7 @@
     var out=[];
     stores().forEach(function(st){
       (st.offers||[]).forEach(function(o){
-        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img,sec:o.sec,skind:o.skind,slabel:o.slabel,sdate:o.sdate,desc:o.desc,sname:o.sname});
+        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img,sec:o.sec,skind:o.skind,slabel:o.slabel,sdate:o.sdate,desc:o.desc,sname:o.sname,dmode:o.dmode,dfee:o.dfee});
       });
     });
     return out;
@@ -878,8 +878,15 @@
       box.appendChild(el("div","cartline dim",st+" — "+fmt(pl.byStore[st])+" ج.م"));
     });
     if(pl.missing) box.appendChild(el("div","cartline dim","مفيش سعر لـ"+ar(pl.missing)+" صنف"));
-    box.appendChild(el("div","cartnote","التوصيل مش محسوب — الفرق محسوب على أسعار المنتجات."));
-    box.appendChild(el("div","cartnote","التوصيل: ٣٥ ج (نون مينتس) · ٥٥ ج (الهنا)"));
+    var seenSt={};
+    Object.keys(pl.byStore).forEach(function(st){
+      if(seenSt[st]) return; seenSt[st]=1;
+      var feeTxt="غير معروف", modes={};
+      allOffers().forEach(function(x){ if(x.store!==st) return; if(x.dmode) modes[x.dmode]=1; if(x.dfee && /^[0-9]/.test(x.dfee)) feeTxt=x.dfee+" ج.م"; });
+      var md=Object.keys(modes).join(" / ");
+      box.appendChild(el("div","cartnote","توصيل "+st+": "+feeTxt+(md?(" · "+md):"")));
+    });
+    box.appendChild(el("div","cartnote","الفرق محسوب على أسعار المنتجات — التوصيل مش داخل في المقارنة."));
     p.appendChild(box);
   }
   function baseName(s){
