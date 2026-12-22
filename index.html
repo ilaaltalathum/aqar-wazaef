@@ -139,6 +139,15 @@
   .odesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.72rem;color:#64748b;margin-top:2px}
   .odesc.open{display:block;-webkit-line-clamp:unset}
   .morebtn{background:none;border:0;color:#0f766e;font-size:.7rem;padding:0;cursor:pointer;font-family:inherit}
+  .cmp{width:100%;margin-top:6px}
+  .cmpbar{display:flex;gap:3px;height:7px;border-radius:999px;overflow:hidden;background:#eef2f7}
+  .cmpseg{background:#cbd5e1}
+  .cmpseg.best{background:#0f766e}
+  .cmplbl{font-size:.68rem;color:#0f766e;margin-top:3px;font-weight:600}
+  .cmptbl{margin-top:4px;border-top:1px dashed #e2e8f0}
+  .cmpline{display:flex;justify-content:space-between;gap:8px;font-size:.7rem;padding:3px 0;color:#475569}
+  .cmpline.best{background:#ecfdf5;font-weight:700;color:#065f46}
+  .cmplink{color:#0f766e;text-decoration:none}
   .searchprog{padding:10px 12px}
   .proghead{font-weight:700;font-size:.86rem;margin-bottom:8px}
   .progbars{display:flex;flex-direction:column;gap:6px}
@@ -781,6 +790,48 @@
     "نون":"https://www.noon.com/egypt-ar/search/?q={q}",
     "كارفور":"https://www.carrefouregypt.com/mafegy/ar/v4/search?keyword={q}"
   };
+  function baseName(s){
+    return norm(String(s||"")).replace(/[\u064b-\u0652]/g,"").replace(/\s+/g," ").trim();
+  }
+  function sameProduct(o){
+    var b=baseName(o.item);
+    if(b.length<4) return [];
+    var out=[];
+    allOffers().forEach(function(x){ if(baseName(x.item)===b && (x.store!==o.store)) out.push(x); });
+    return out;
+  }
+  function compareStrip(o){
+    var others=sameProduct(o);
+    if(!others.length) return null;
+    var rows=[{store:o.store, price:o.price, url:o.url, item:o.item}].concat(others.map(function(x){return {store:x.store,price:x.price,url:x.url,item:x.item};}));
+    rows=rows.filter(function(r){ return r.price!==null&&r.price!==undefined&&r.price>0; });
+    if(rows.length<2) return null;
+    rows.sort(function(a,b){ return a.price-b.price; });
+    var wrap=el("div","cmp");
+    var bar=el("div","cmpbar");
+    rows.forEach(function(r,i){
+      var b=el("span","cmpseg"+(i===0?" best":""));
+      b.style.flexGrow=String(Math.max(1,Math.round(100/rows.length)));
+      b.title=r.store+" — "+fmt(r.price)+" ج.م";
+      bar.appendChild(b);
+    });
+    wrap.appendChild(bar);
+    var lbl=el("div","cmplbl","الأرخص: "+rows[0].store+" — "+fmt(rows[0].price)+" ج.م");
+    wrap.appendChild(lbl);
+    var btn=el("button","morebtn","قارن المتاجر");
+    btn.type="button";
+    var tbl=el("div","cmptbl"); tbl.hidden=true;
+    rows.forEach(function(r,i){
+      var line=el("div","cmpline"+(i===0?" best":""));
+      line.appendChild(el("span","cmpstore",r.store));
+      var pr=el("b",null,fmt(r.price)+" ج.م"); line.appendChild(pr);
+      if(r.url){ var a=el("a","cmplink","↗"); a.href=r.url; a.target="_blank"; a.rel="noopener nofollow"; line.appendChild(a); }
+      tbl.appendChild(line);
+    });
+    btn.onclick=function(){ tbl.hidden=!tbl.hidden; btn.textContent=tbl.hidden?"قارن المتاجر":"إخفاء"; };
+    wrap.appendChild(btn); wrap.appendChild(tbl);
+    return wrap;
+  }
   function offerRow(o, showStore){
     var r=el("div","offerrow");
     r.appendChild(offerThumb(o));
@@ -821,6 +872,8 @@
     r.appendChild(pr);
     if(o.old && o.old>o.price){ var od=el("span","old"); od.appendChild(bdi(fmt(o.old))); r.appendChild(od); }
     if(o.disc){ var ds=el("span","disc","خصم "); ds.appendChild(bdi(fmt(o.disc)+"٪")); r.appendChild(ds); }
+    var cmp=compareStrip(o);
+    if(cmp){ r.appendChild(cmp); }
     var url=(o.url||"").trim();
     if(!url){
       var tpl=STORE_SEARCH[o.store||""];
