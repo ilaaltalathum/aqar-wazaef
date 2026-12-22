@@ -313,6 +313,12 @@
 
 <div class="toast" id="toast"></div>
 
+<div class="cartscrim" id="cartScrim"></div>
+<aside class="cartpanel" id="cartPanel" aria-label="السلة الذكية" aria-hidden="true">
+  <div class="carthead"><span class="ct">السلة الذكية</span><button class="cartclose" id="cartClose" type="button" aria-label="إغلاق السلة">✕</button></div>
+  <div class="cartscroll" id="cartBody"></div>
+  <div class="cartfoot" id="cartFoot"></div>
+</aside>
 <script>
 (function(){
   "use strict";
@@ -1397,11 +1403,5 @@
   setInterval(function(){load({silent:true});}, 12*60*60*1000); /* تحديث تلقائي مرتين في اليوم */
 })();
 </script>
-<div class="cartscrim" id="cartScrim"></div>
-<aside class="cartpanel" id="cartPanel" aria-label="السلة الذكية" aria-hidden="true">
-  <div class="carthead"><span class="ct">السلة الذكية</span><button class="cartclose" id="cartClose" type="button" aria-label="إغلاق السلة">✕</button></div>
-  <div class="cartscroll" id="cartBody"></div>
-  <div class="cartfoot" id="cartFoot"></div>
-</aside>
 </body>
 </html>
