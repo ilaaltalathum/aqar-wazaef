@@ -1074,10 +1074,12 @@
     if(o.disc){ var ds=el("span","disc","خصم "); ds.appendChild(bdi(fmt(o.disc)+"٪")); pr.appendChild(ds); }
     r.appendChild(pr);
     var acts=el("div","acts");
-    var addBtn=el("button","addbtn","+");
-    addBtn.type="button"; addBtn.title="أضف للسلة";
-    addBtn.onclick=function(){ addToCart(o); toast("اتضاف للسلة"); };
-    acts.appendChild(addBtn);
+    if(!o.ref && o.skind!=="ref"){
+      var addBtn=el("button","addbtn","+");
+      addBtn.type="button"; addBtn.title="أضف للسلة";
+      addBtn.onclick=function(){ addToCart(o); toast("اتضاف للسلة"); };
+      acts.appendChild(addBtn);
+    }
     var url=(o.url||"").trim();
     if(!url){
       var tpl=STORE_SEARCH[o.store||""];
