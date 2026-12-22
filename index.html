@@ -756,11 +756,43 @@
   }
   function roleList(){
     var d=(state.data.job_roles&&state.data.job_roles.length)?state.data.job_roles:["Oracle Apps Technical","Oracle EBS Technical"];
-    return d;
+    var jobs=(state.data&&state.data.jobs)||[];
+    var mine=lsGet(LS_ROLES);
+    return d.filter(function(r){
+      if(mine.map(norm).indexOf(norm(r))>=0) return true;
+      return jobs.some(function(j){ return jobMatchesRole(j,r); });
+    });
   }
+  var ROLE_SYN={
+    apps:["apps","ebs","e-business","ebusiness","r12","ebs12"],
+    ebs:["ebs","apps","e-business","ebusiness","r12","ebs12"],
+    erp:["erp","fusion","ebs","cloud erp"],
+    fusion:["fusion","cloud"],
+    technical:["technical","techno","developer","dev","pl/sql","plsql","oic","vbcs","bip","oaf","apex","forms","integration"],
+    techno:["techno","technical","functional"],
+    functional:["functional","techno"],
+    forms:["forms","oaf","apex","pl/sql"],
+    apex:["apex","ords","pl/sql"],
+    dba:["dba","database admin","admin"],
+    "pl/sql":["pl/sql","plsql","sql"],
+    pl:["pl/sql","plsql"],
+    plsql:["plsql","pl/sql","sql"],
+    sql:["sql","pl/sql","plsql"],
+    oic:["oic","integration","vbcs"],
+    integration:["integration","oic","vbcs"],
+    developer:["developer","dev","technical"],
+    cloud:["cloud","fusion","oic"]
+  };
   function jobMatchesRole(j,role){
     var t=norm((j.title||"")+" "+(j.company||"")+" "+(j.note||""));
-    return norm(role).split(" ").filter(Boolean).every(function(w){return t.indexOf(w)>=0;});
+    var words=norm(role).split(/[^\p{L}\p{N}\/]+/u).filter(function(w){return w.length>1;});
+    if(!words.length) words=norm(role).split(" ").filter(Boolean);
+    return words.every(function(w0){
+      var w=w0.replace(/s$/,"");
+      var syn=ROLE_SYN[w]||ROLE_SYN[w0]||[w];
+      for(var i=0;i<syn.length;i++){ if(t.indexOf(syn[i])>=0) return true; }
+      return false;
+    });
   }
   function renderRoleChips(){
     var box=$("roleChips"); if(!box) return;
@@ -1057,6 +1089,14 @@
     if(!others.length) return null;
     var rows=[{store:o.store, price:o.price, url:o.url, item:o.item}].concat(others.map(function(x){return {store:x.store,price:x.price,url:x.url,item:x.item};}));
     rows=rows.filter(function(r){ return r.price!==null&&r.price!==undefined&&r.price>0; });
+    var expanded=[];
+    rows.forEach(function(r){
+      if(/كارفور/.test(r.store||"")){
+        expanded.push({store:r.store+" · سريع", price:r.price, url:r.url, item:r.item});
+        expanded.push({store:r.store+" · بموعد", price:r.price, url:r.url, item:r.item});
+      } else expanded.push(r);
+    });
+    rows=expanded;
     if(rows.length<2) return null;
     rows.sort(function(a,b){ return a.price-b.price; });
     var wrap=el("div","cmp");
