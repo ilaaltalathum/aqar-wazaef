@@ -12,6 +12,9 @@
     --brand:#0f766e; --brand-2:#115e59; --accent:#d97706; --chip:#eef2f5;
     --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.06), 0 8px 24px -12px rgba(15,23,42,.18);
   }
+  /* strip any host chrome so the page stands alone */
+  .t-Header,.t-Footer,#t_Footer,.t-Body-nav,.t-BreadcrumbRegion,.apex-page-title,
+  #apexDevToolbar,.a-DevToolbar,.t-Body-header,#t_Header{display:none!important}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
@@ -93,6 +96,14 @@
     font-size:.8rem;font-weight:700;padding:7px 13px;border-radius:999px;
   }
   .go.alt{background:var(--accent)}
+  .old{color:#94a3b8;text-decoration:line-through;font-size:.85rem;margin-inline-start:6px}
+  .disc{background:#fee2e2;color:#b91c1c;font-weight:800;font-size:.72rem;padding:2px 7px;border-radius:999px}
+  .storename{font-weight:800;font-size:.95rem}
+  .storehead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .offerrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:.84rem}
+  .offerrow:first-of-type{border-top:0}
+  .offerrow .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .offerrow .pr{font-weight:800;white-space:nowrap}
   .empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:.9rem}
   footer{border-top:1px solid var(--line);background:#fff;padding:16px 0 26px;color:var(--muted);font-size:.76rem}
   footer p{margin:4px 0}
@@ -111,6 +122,7 @@
     <div class="sub">شقق تمليك في المطرية · الزيتون · العبور · الفسطاط، ووظايف أوراكل ريموت من مصر</div>
     <div class="status">
       <span class="stamp" id="stamp">آخر تحديث: —</span>
+      <span class="stamp" id="checked">آخر فحص: —</span>
       <button class="btn-refresh" id="refresh" type="button"><span class="spin"></span><span id="refreshLabel">تحديث</span></button>
     </div>
   </div>
@@ -119,6 +131,7 @@
 <nav class="tabs wrap" role="tablist">
   <button class="tab active" data-tab="apts" type="button">شقق تمليك <span class="cnt" id="n-apts"></span></button>
   <button class="tab" data-tab="jobs" type="button">وظايف <span class="cnt" id="n-jobs"></span></button>
+  <button class="tab" data-tab="offers" type="button">عروض التسوق <span class="cnt" id="n-offers"></span></button>
 </nav>
 
 <main class="wrap">
@@ -148,6 +161,17 @@
     <div class="grid" id="jobs"></div>
     <div class="empty" id="jobsEmpty" hidden>مفيش وظايف في القسم ده.</div>
   </section>
+
+  <section id="panel-offers" hidden>
+    <div class="filters">
+      <div class="row2">
+        <input type="search" id="qo" placeholder="اكتب اسم صنف: لبن، زيت، رز… وشوف الأرخص في كل المتاجر" aria-label="بحث في العروض">
+      </div>
+      <div class="chips" id="storeChips"></div>
+    </div>
+    <div class="grid" id="offers"></div>
+    <div class="empty" id="offersEmpty" hidden>مفيش عروض مطابقة للبحث ده.</div>
+  </section>
 </main>
 
 <footer>
@@ -165,7 +189,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var AREAS = ["المطرية","الزيتون","العبور","الفسطاط"];
-  var state = {tab:"apts", area:"all", sort:"price-asc", q:"", type:"all", data:null};
+  var state = {tab:"apts", area:"all", sort:"price-asc", q:"", type:"all", qo:"", store:"all", data:null};
 
   function $(id){return document.getElementById(id);}
   function fmt(n){
@@ -337,6 +361,85 @@
     $("n-jobs").textContent="("+String((state.data.jobs||[]).length)+")";
   }
 
+  function norm(s){
+    return String(s||"").toLowerCase()
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,"")
+      .replace(/[\u0623\u0625\u0622]/g,"\u0627")
+      .replace(/\u0649/g,"\u064A")
+      .replace(/\u0629/g,"\u0647")
+      .replace(/\s+/g," ").trim();
+  }
+  function stores(){ return (state.data.stores||[]); }
+  function allOffers(){
+    var out=[];
+    stores().forEach(function(st){
+      (st.offers||[]).forEach(function(o){
+        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,url:o.url});
+      });
+    });
+    return out;
+  }
+  function offerRow(o, showStore){
+    var r=el("div","offerrow");
+    var nm=el("div","nm");
+    if(showStore){ var b=el("span","badge",o.store); b.style.marginInlineEnd="6px"; nm.appendChild(b); }
+    nm.appendChild(document.createTextNode(o.item||""));
+    if(o.size){ var sz=el("span","old",o.size); sz.style.textDecoration="none"; nm.appendChild(sz); }
+    r.appendChild(nm);
+    var pr=el("div","pr",fmt(o.price)+" ج.م");
+    r.appendChild(pr);
+    if(o.old && o.old>o.price){ var od=el("span","old",fmt(o.old)); r.appendChild(od); }
+    if(o.disc){ r.appendChild(el("span","disc",String(o.disc)+"% خصم")); }
+    var a=el("a","go","العرض ↗"); a.href=o.url; a.target="_blank"; a.rel="noopener nofollow"; a.style.padding="5px 10px"; a.style.fontSize=".74rem";
+    r.appendChild(a);
+    return r;
+  }
+  function renderStores(){
+    var box=$("storeChips"); box.innerHTML="";
+    var st=stores();
+    var total=allOffers().length;
+    var items=[{k:"all",label:"كل المتاجر",n:total}].concat(st.map(function(x){return {k:x.name,label:x.name,n:(x.offers||[]).length};}));
+    items.forEach(function(it){
+      var b=el("button","chip"+(state.store===it.k?" active":""),it.label);
+      b.type="button"; b.appendChild(el("span","cnt",String(it.n)));
+      b.onclick=function(){state.store=it.k; renderStores(); renderOffers();};
+      box.appendChild(b);
+    });
+  }
+  function renderOffers(){
+    var box=$("offers"); box.innerHTML="";
+    var q=norm(state.qo);
+    var list=allOffers().filter(function(o){ return state.store==="all"||o.store===state.store; });
+    if(q){
+      list=list.filter(function(o){ return norm(o.item).indexOf(q)>=0 || norm(o.store).indexOf(q)>=0; });
+      list.sort(function(a,b){return (a.price||1e12)-(b.price||1e12);});
+      list.forEach(function(o){ box.appendChild(offerRow(o,true)); });
+      $("offersEmpty").hidden=list.length>0;
+    } else {
+      $("offersEmpty").hidden=true;
+      stores().forEach(function(st){
+        if(state.store!=="all" && st.name!==state.store) return;
+        var c=el("article","card");
+        var head=el("div","storehead");
+        head.appendChild(el("div","storename",st.name));
+        var cnt=el("span","badge",String((st.offers||[]).length)+" عرض");
+        head.appendChild(cnt);
+        c.appendChild(head);
+        var offs=(st.offers||[]).slice().sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,6);
+        offs.forEach(function(o){ c.appendChild(offerRow(o,false)); });
+        var foot=el("div","foot");
+        if(st.url){ var a=el("a","go","المتجر ↗"); a.href=st.url; a.target="_blank"; a.rel="noopener nofollow"; foot.appendChild(a); }
+        c.appendChild(foot);
+        box.appendChild(c);
+      });
+    }
+    $("n-offers").textContent="("+String(stores().length)+")";
+  }
+
+  function clockNow(){
+    var d=new Date();
+    return d.toLocaleTimeString("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  }
   function setStamp(){
     var d=state.data||{};
     var parts=[];
@@ -345,6 +448,16 @@
     var txt="آخر تحديث — "+(parts.join(" · ")||"—");
     $("stamp").textContent=txt;
     $("footStamp").textContent=txt;
+  }
+  function setChecked(ok){
+    var t=clockNow();
+    $("checked").textContent = ok ? ("آخر فحص: "+t) : ("آخر فحص فشل — بيعيد المحاولة · "+t);
+    $("checked").style.background = ok ? "rgba(255,255,255,.16)" : "rgba(220,38,38,.45)";
+  }
+  function renderAll(){
+    var y=window.scrollY;
+    renderChips(); renderApts(); renderTypeChips(); renderJobs(); renderStores(); renderOffers(); setStamp();
+    window.scrollTo(0,y);
   }
 
   function embedded(){
@@ -378,12 +491,12 @@
     var p=(initial&&emb)?Promise.resolve(emb):(emb?fetchEmbedded():fetchJson());
     return p
       .then(function(d){
-        state.data=d;
-        renderChips(); renderApts(); renderTypeChips(); renderJobs(); setStamp();
+        state.data=d; renderAll(); setChecked(true);
         if(!silent) toast("تم التحديث");
       })
       .catch(function(e){
-        if(!silent) toast("التحديث فشل — جرّب تاني");
+        setChecked(false);
+        if(!silent) toast("فشل التحديث — حاول تاني");
         console.error(e);
       })
       .then(function(){
@@ -397,18 +510,22 @@
       document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x===t);});
       $("panel-apts").hidden = state.tab!=="apts";
       $("panel-jobs").hidden = state.tab!=="jobs";
+      $("panel-offers").hidden = state.tab!=="offers";
     };
   });
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
   var qi=$("q");
   var qt=null;
   qi.oninput=function(){clearTimeout(qt); var v=this.value; qt=setTimeout(function(){state.q=v; renderApts();},180);};
+  var qo=$("qo");
+  var qot=null;
+  qo.oninput=function(){clearTimeout(qot); var v=this.value; qot=setTimeout(function(){state.qo=v; renderOffers();},160);};
   $("refresh").onclick=function(){load({});};
 
-  state.data={apartments:[],jobs:[]};
-  renderChips(); renderApts(); renderTypeChips(); renderJobs();
+  state.data={apartments:[],jobs:[],stores:[]};
+  renderChips(); renderApts(); renderTypeChips(); renderJobs(); renderStores(); renderOffers();
   load({initial:true,silent:true});
-  setInterval(function(){load({silent:true});}, 10*60*1000);
+  setInterval(function(){load({silent:true});}, 10*60*1000); /* تحديث تلقائي كل 10 دقايق */
 })();
 </script>
 </body>
