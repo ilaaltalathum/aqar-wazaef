@@ -135,6 +135,7 @@
   .badge.ref{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
   .offerrow bdi,.pr bdi{font-variant-numeric:tabular-nums}
   @media(min-width:900px){ .chips{flex-wrap:wrap;overflow:visible} .chips::-webkit-scrollbar{display:none} }
+  .offerrow .nm,.odesc,.progname{unicode-bidi:plaintext}
   .odesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.72rem;color:#64748b;margin-top:2px}
   .odesc.open{display:block;-webkit-line-clamp:unset}
   .morebtn{background:none;border:0;color:#0f766e;font-size:.7rem;padding:0;cursor:pointer;font-family:inherit}
@@ -145,7 +146,8 @@
   .progname{min-width:120px;color:#334155}
   .progtrack{flex:1;height:8px;background:#eef2f7;border-radius:999px;overflow:hidden}
   .progfill{height:100%;background:#0f766e;transition:width .18s}
-  .progpc{min-width:34px;text-align:center;color:#0f766e;font-weight:700}
+  .progpc{min-width:34px;text-align:center;color:#0f766e;font-weight:700;unicode-bidi:isolate}
+  .progerr{font-size:.62rem;color:#b45309;min-width:64px;text-align:center}
   .empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:.9rem}
   footer{border-top:1px solid var(--line);background:#fff;padding:16px 0 26px;color:var(--muted);font-size:.76rem}
   footer p{margin:4px 0}
@@ -795,11 +797,12 @@
     }
     sb.style.marginInlineEnd="6px";
     nm.appendChild(sb);
-    nm.appendChild(document.createTextNode(o.item||""));
+    var ttl=el("span","ititle",o.item||""); ttl.setAttribute("dir","auto");
+    nm.appendChild(ttl);
     if(o.size){ var sz=el("span","old",o.size); sz.style.textDecoration="none"; nm.appendChild(sz); }
     var dsrc=(o.desc||o.sname||"").trim();
     if(dsrc && dsrc!==(o.item||"").trim()){
-      var dsc=el("div","odesc",dsrc);
+      var dsc=el("div","odesc",dsrc); dsc.setAttribute("dir","auto");
       var more=el("button","morebtn","المزيد");
       more.type="button"; more.onclick=function(){ dsc.classList.toggle("open"); more.textContent=dsc.classList.contains("open")?"أقل":"المزيد"; };
       nm.appendChild(dsc); nm.appendChild(more);
@@ -877,7 +880,7 @@
       var row=el("div","progrow");
       var nm=el("span","progname",p.name);
       var track=el("div","progtrack"); var fill=el("div","progfill"); fill.style.width="0%"; track.appendChild(fill);
-      var pc=el("span","progpc","٠٪");
+      var pc=el("span","progpc","٠٪"); pc.setAttribute("dir","ltr");
       row.appendChild(nm); row.appendChild(track); row.appendChild(pc);
       bars.appendChild(row);
       barEls[p.name]={fill:fill, pc:pc};
@@ -903,9 +906,11 @@
         found+=p.items.length;
         b.fill.style.width="100%"; b.pc.textContent="١٠٠٪";
       } else {
-        b.fill.style.width="100%"; b.fill.style.background="#e2e8f0";
-        b.pc.textContent="متعذّر — مفيش بيانات";
-        b.pc.style.fontSize=".62rem"; b.pc.style.color="#b45309";
+        b.fill.style.width="0%";
+        b.pc.textContent="متعذّر";
+        b.pc.style.color="#b45309";
+        b.pc.title="متعذّر — مفيش بيانات من المتجر ده";
+        if(!b.note){ b.note=el("span","progerr","مفيش بيانات"); b.pc.parentNode.insertBefore(b.note,b.pc); }
       }
       var pct=Math.round(done*100/total);
       head.textContent="البحث شغال… "+ar(pct)+"٪ ("+ar(done)+"/"+ar(total)+")";
@@ -954,7 +959,9 @@
         }
         var offsAll=mine.slice().sort(function(a,b){return (a.price||1e12)-(b.price||1e12);});
         var stats=el("div","meta");
-        if(offsAll.length){ var s1=el("span"); s1.appendChild(document.createTextNode("أرخص: ")); s1.appendChild(el("b",null,fmt(offsAll[0].price)+" ج.م")); stats.appendChild(s1); }
+        var cheapest=null;
+        for(var ci=0;ci<offsAll.length;ci++){ var cp=offsAll[ci].price; if(cp!==null&&cp!==undefined&&cp>0){ cheapest=cp; break; } }
+        if(cheapest!==null){ var s1=el("span"); s1.appendChild(document.createTextNode("أرخص: ")); s1.appendChild(el("b",null,fmt(cheapest)+" ج.م")); stats.appendChild(s1); }
         var last=mine.map(function(o){return o.seen||"";}).sort().pop();
         if(last){ var s2=el("span"); s2.appendChild(document.createTextNode("آخر سحب: "+String(last).slice(0,10))); stats.appendChild(s2); }
         c.appendChild(stats);
