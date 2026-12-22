@@ -114,6 +114,9 @@
   .disc{background:#fee2e2;color:#b91c1c;font-weight:800;font-size:.72rem;padding:2px 7px;border-radius:999px}
   .storename{font-weight:800;font-size:.95rem}
   .storehead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+  .othumb{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:0 0 46px;background:#eef2f7}
+  .othumb.ph{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:1.15rem}
   .offerrow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-top:1px solid var(--line);font-size:.84rem;flex-wrap:wrap}
   .offerrow:first-of-type{border-top:0}
   .offerrow .nm{flex:1 1 120px;min-width:0;overflow-wrap:anywhere}
@@ -551,13 +554,31 @@
     var out=[];
     stores().forEach(function(st){
       (st.offers||[]).forEach(function(o){
-        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url});
+        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img});
       });
     });
     return out;
   }
+  var PHC=["#0f766e","#b45309","#7c3aed","#be123c","#1d4ed8","#4d7c0f","#a21caf","#0e7490"];
+  function offerThumb(o){
+    var letter=String(o.item||"?").trim().charAt(0)||"?";
+    if(o.img){
+      var im=document.createElement("img");
+      im.className="othumb"; im.src=o.img; im.alt=""; im.loading="lazy";
+      im.onerror=function(){ var fb=phBlock(letter); if(this.parentNode) this.parentNode.replaceChild(fb,this); };
+      return im;
+    }
+    return phBlock(letter);
+  }
+  function phBlock(letter){
+    var b=el("div","othumb ph",letter);
+    var code=letter.charCodeAt(0)||0;
+    b.style.background=PHC[code%PHC.length];
+    return b;
+  }
   function offerRow(o, showStore){
     var r=el("div","offerrow");
+    r.appendChild(offerThumb(o));
     var nm=el("div","nm");
     if(showStore){ var b=el("span","badge",o.store); b.style.marginInlineEnd="6px"; nm.appendChild(b); }
     var src=(o.source||"").trim();
