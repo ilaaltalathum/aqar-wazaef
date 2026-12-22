@@ -359,7 +359,12 @@
     try{
       var w=document.createTreeWalker(root, 4 /* SHOW_TEXT */, null), n, list=[];
       while((n=w.nextNode())){ var p=n.parentNode; if(p && /^(SCRIPT|STYLE)$/.test(p.nodeName)) continue; list.push(n); }
-      list.forEach(function(t){ if(/[0-9]/.test(t.nodeValue)) t.nodeValue=ar(t.nodeValue); });
+      list.forEach(function(t){
+        if(!/[0-9]/.test(t.nodeValue)) return;
+        var pn=t.parentNode;
+        if(pn && pn.getAttribute && pn.getAttribute("dir")==="auto" && !/[\u0600-\u06FF]/.test(t.nodeValue)) return;
+        t.nodeValue=ar(t.nodeValue);
+      });
     }catch(e){}
   }
   function fmt(n){
