@@ -224,6 +224,39 @@
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
   var BUILD = "2026-12-23 00:14";
+  var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
+  var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
+  function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
+  function sbGet(table){
+    return fetch(SB_URL+"/rest/v1/"+table+"?select=name&active=eq.true&order=created_at.asc",{headers:sbHeaders(),cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(function(rows){ return rows.map(function(x){return x.name||x.title;}).filter(Boolean); });
+  }
+  function sbAdd(table,field,val){
+    var body={}; body[field]=val;
+    return fetch(SB_URL+"/rest/v1/"+table,{method:"POST",headers:sbHeaders(),body:JSON.stringify(body)})
+      .catch(function(e){ console.error("sb add",e); });
+  }
+  function sbDeactivate(table,field,val){
+    return fetch(SB_URL+"/rest/v1/"+table+"?"+field+"=eq."+encodeURIComponent(val),{method:"PATCH",headers:sbHeaders(),body:JSON.stringify({active:false})})
+      .catch(function(e){ console.error("sb del",e); });
+  }
+  function loadRemote(){
+    return Promise.all([
+      sbGet("areas").catch(function(){return lsGet(LS_AREAS);}),
+      sbGet("job_titles").catch(function(){return lsGet(LS_ROLES);})
+    ]).then(function(res){
+      state.remoteAreas=res[0]||[]; state.remoteRoles=res[1]||[];
+      if(state.data){ mergeRemote(); renderChips(); renderRoleChips(); renderApts(); renderJobs(); }
+    });
+  }
+  function mergeRemote(){
+    var d=state.data; if(!d) return;
+    var ar=(d.areas||[]).slice(); (state.remoteAreas||[]).concat(lsGet(LS_AREAS)).forEach(function(a){ if(ar.map(norm).indexOf(norm(a))<0) ar.push(a); });
+    d.areas=ar;
+    var ro=(d.job_roles||[]).slice(); (state.remoteRoles||[]).concat(lsGet(LS_ROLES)).forEach(function(a){ if(ro.map(norm).indexOf(norm(a))<0) ro.push(a); });
+    d.job_roles=ro;
+  }
   var LS_AREAS="aq_added_areas", LS_ROLES="aq_added_roles";
   function lsGet(k){ try{ var v=JSON.parse(localStorage.getItem(k)||"[]"); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
   function lsSet(k,arr){ try{ localStorage.setItem(k, JSON.stringify(arr)); }catch(e){} }
@@ -297,7 +330,7 @@
         var known=areaList().filter(function(z){return z!==a;});
         state.data.areas=known;
         var k=state.selectedAreas.indexOf(a); if(k>=0) state.selectedAreas.splice(k,1);
-        lsDel(LS_AREAS, a);
+        lsDel(LS_AREAS, a); sbDeactivate("areas","name",a);
         if(window.__AQ_DELETE_AREA__){ try{ window.__AQ_DELETE_AREA__(a); }catch(e){} }
         renderChips(); renderApts(); toast("اتشالت "+a);
       };
@@ -316,7 +349,7 @@
       if(match && norm(match)!==norm(v)){ toast("قصدك "+match+"؟ ضفناها"); v=match; }
       if(known.indexOf(v)<0){ known.push(v); state.data.areas=known; }
       if(state.selectedAreas.indexOf(v)<0) state.selectedAreas.push(v);
-      lsAdd(LS_AREAS, v);
+      lsAdd(LS_AREAS, v); sbAdd("areas","name",v);
       if(window.__AQ_ADD_AREA__){ try{ window.__AQ_ADD_AREA__(v); }catch(e){} }
       renderChips(); renderApts(); toast("اتضافت "+v);
     };
@@ -531,7 +564,7 @@
       var known=roleList();
       if(known.indexOf(v)<0){ known.push(v); state.data.job_roles=known; }
       if(state.roles.indexOf(v)<0) state.roles.push(v);
-      lsAdd(LS_ROLES, v);
+      lsAdd(LS_ROLES, v); sbAdd("job_titles","title",v);
       if(window.__AQ_ADD_ROLE__){ try{ window.__AQ_ADD_ROLE__(v); }catch(e){} }
       renderRoleChips(); renderJobs(); toast("اتضافت "+v);
     };
@@ -758,7 +791,7 @@
         var sig=JSON.stringify([(d.apartments||[]).length,(d.jobs||[]).length,(d.stores||[]).length,d.apartments_updated,d.jobs_updated,d.offers_updated]);
         var changed = (sig!==lastSig);
         var keepStores = (silent && offersLoaded) ? (state.data.stores||[]) : null;
-        lastSig=sig; state.data=applyLocal(d);
+        lastSig=sig; state.data=applyLocal(d); mergeRemote();
         if(embedded()) offersLoaded=true;
         if(keepStores && keepStores.length){ state.data.stores = keepStores; }
         else if(!silent){ offersLoaded=false; }
@@ -805,6 +838,7 @@
   state.data={apartments:[],jobs:[],stores:[]};
   renderChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers();
   load({initial:true,silent:true});
+  loadRemote();
   setInterval(function(){load({silent:true});}, 10*60*1000); /* تحديث تلقائي كل 10 دقايق */
 })();
 </script>
