@@ -28,6 +28,7 @@
     background:linear-gradient(135deg,var(--brand-2),var(--brand) 60%,#0d9488);
     color:#fff;padding:18px 0 16px;box-shadow:var(--shadow);
   }
+  .actionbar{display:contents}
   .btn-all{position:fixed;bottom:16px;left:112px;z-index:90;border:0;cursor:pointer;background:#0f172a;color:#fff;font-family:inherit;font-weight:700;font-size:.78rem;padding:9px 14px;border-radius:999px;box-shadow:0 10px 26px rgba(15,23,42,.28)}
   .btn-copy{border:0;background:rgba(255,255,255,.16);color:#fff;font-family:inherit;font-size:.76rem;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
   .addnote{flex-basis:100%;font-size:.72rem;opacity:.85;margin-top:6px}
@@ -196,21 +197,27 @@
   .card{transition:transform .18s ease, box-shadow .18s ease}
   @media(hover:hover){ .card:hover{transform:translateY(-2px);box-shadow:0 20px 40px -24px rgba(8,38,36,.4)} }
   @media(max-width:640px){
+    body{padding-bottom:84px}
     .cartpanel{top:auto;left:0;right:0;width:100%;max-height:88vh;border-radius:24px 24px 0 0;transform:translateY(104%)}
     .cartpanel.open{transform:none}
-    .btn-cart{bottom:62px;left:50%;transform:translateX(-50%);padding:10px 18px;font-size:.78rem}
-    .btn-cart:active{transform:translateX(-50%) scale(.97)}
-    .btn-refresh{left:10px;bottom:14px;font-size:.76rem;padding:8px 12px}
-    .btn-all{left:auto;right:10px;bottom:14px;font-size:.74rem;padding:8px 12px}
+    .actionbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;gap:8px;align-items:center;padding:8px 10px 10px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(8,38,36,.5)}
+    .actionbar .btn-refresh,.actionbar .btn-all,.actionbar .btn-cart{position:static;left:auto;right:auto;bottom:auto;transform:none;box-shadow:none;margin:0}
+    .actionbar .btn-refresh{order:1;font-size:.76rem;padding:9px 12px}
+    .actionbar .btn-all{order:2;flex:1 1 auto;justify-content:center;font-size:.78rem;padding:9px 12px;text-align:center}
+    .actionbar .btn-cart{order:3;font-size:.8rem;padding:10px 14px;background:var(--brand)}
+    .actionbar .btn-cart.has{background:var(--accent)}
     header.top{padding:14px 0 12px}
-    nav.tabs{scrollbar-width:none}
-    nav.tabs::-webkit-scrollbar{display:none;height:0}
+    nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible;margin-top:10px}
+    nav.tabs .tab{width:100%;text-align:center;padding:8px 4px;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .status{flex-wrap:nowrap;overflow:hidden;margin-top:8px}
+    .status .stamp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
     .status .stamp#build,.status .stamp#checked,.status #copyList,.status #addNote{display:none}
-    .status{gap:6px;margin-top:8px}
     header.top h1{font-size:1.18rem}
     .gsearch{padding:5px}
     .gsearch button{padding:9px 14px;font-size:.84rem}
     .grid{gap:10px}
+    .storename{font-size:.9rem}
+    .offerrow .pr{font-size:1rem}
   }
   .cmp{width:100%;margin-top:6px}
   .cmpbar{display:flex;gap:3px;height:7px;border-radius:999px;overflow:hidden;background:#eef2f7}
@@ -254,9 +261,11 @@
       <span class="stamp" id="stamp">آخر تحديث: —</span>
       <span class="stamp" id="checked">آخر فحص: —</span>
       <span class="stamp" id="build">build —</span>
-      <button class="btn-refresh" id="refresh" type="button"><span class="spin"></span><span id="refreshLabel">تحديث</span></button>
-      <button class="btn-all" id="refreshAll" type="button">تحديث الكل</button>
-      <button class="btn-cart" id="cartBtn" type="button">السلة (٠)</button>
+      <div class="actionbar" id="actionbar">
+        <button class="btn-refresh" id="refresh" type="button"><span class="spin"></span><span id="refreshLabel">تحديث</span></button>
+        <button class="btn-all" id="refreshAll" type="button">تحديث الكل</button>
+        <button class="btn-cart" id="cartBtn" type="button">السلة (٠)</button>
+      </div>
       <button class="btn-copy" id="copyList" type="button">نسخ قائمة البحث</button>
       <div class="addnote" id="addNote">الإضافات محفوظة على الجهاز — البحث في المتاجر والمواقع بيشمله من الجولة الجاية</div>
     </div>
