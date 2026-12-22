@@ -108,6 +108,7 @@
   .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:#334155}
   .meta span{display:inline-flex;align-items:center;gap:4px}
   .meta b{font-weight:800;color:var(--brand-2);font-size:1.06rem;letter-spacing:.3px;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  .cheapchip{background:#e7fbf6;border:1px solid #bce8e0;border-radius:999px;padding:4px 12px;font-size:.84rem;font-weight:700;color:#0b6b63;white-space:nowrap}
   .desc{font-size:.85rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
   .desc.open{display:block;-webkit-line-clamp:unset;overflow:visible}
   .desc.empty{color:#94a3b8;font-style:normal}
@@ -1270,9 +1271,14 @@
         }
         var offsAll=mine.slice().sort(function(a,b){return (a.price||1e12)-(b.price||1e12);});
         var stats=el("div","meta");
-        var cheapest=null;
-        for(var ci=0;ci<offsAll.length;ci++){ var cp=offsAll[ci].price; if(cp!==null&&cp!==undefined&&cp>0){ cheapest=cp; break; } }
-        if(cheapest!==null){ var s1=el("span"); s1.appendChild(document.createTextNode("أرخص: ")); s1.appendChild(el("b",null,fmt(cheapest)+" ج.م")); stats.appendChild(s1); }
+        var nums=offsAll.map(function(o){return o.price;}).filter(function(p){return typeof p==="number" && isFinite(p) && p>0;});
+        var cheapest = nums.length ? Math.min.apply(null,nums) : null;
+        if(cheapest!==null){
+          var s1=el("span","cheapchip");
+          s1.appendChild(document.createTextNode("من "));
+          s1.appendChild(el("b",null,fmt(cheapest)+" ج.م"));
+          stats.appendChild(s1);
+        }
         var last=mine.map(function(o){return o.seen||"";}).sort().pop();
         if(last){ var s2=el("span"); s2.appendChild(document.createTextNode("آخر سحب: "+String(last).slice(0,10))); stats.appendChild(s2); }
         c.appendChild(stats);
