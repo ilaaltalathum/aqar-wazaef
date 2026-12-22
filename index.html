@@ -791,7 +791,10 @@
     if(q){
       list=list.filter(function(o){ return norm(o.item).indexOf(q)>=0 || norm(o.store).indexOf(q)>=0; });
       list.sort(state.osort==="price" ? function(a,b){return (a.price||1e12)-(b.price||1e12);} : function(a,b){return (b.disc||0)-(a.disc||0);});
-      list.forEach(function(o){ box.appendChild(offerRow(o,true)); });
+      var wrap=el("div","card searchres");
+      wrap.style.gridColumn="1/-1"; wrap.style.display="block";
+      list.forEach(function(o){ wrap.appendChild(offerRow(o,true)); });
+      box.appendChild(wrap);
       $("offersEmpty").hidden=list.length>0;
       arabize(box);
       var oc=$("offersCount");
