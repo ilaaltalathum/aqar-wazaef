@@ -182,6 +182,13 @@
           <option value="ppm-asc">أقل سعر للمتر</option>
           <option value="ppm-desc">أعلى سعر للمتر</option>
         </select>
+        <select id="pf" aria-label="فلتر السعر">
+          <option value="all">كل الأسعار</option>
+          <option value="b1">حتى ٥٠٠ ألف</option>
+          <option value="b2">٥٠٠ – ٧٥٠ ألف</option>
+          <option value="b3">٧٥٠ ألف – مليون</option>
+          <option value="b4">أكتر من مليون</option>
+        </select>
         <input type="search" id="q" placeholder="دور بكلمة: شارع، وصف، حي…" aria-label="بحث">
       </div>
     </div>
@@ -305,7 +312,7 @@
   function lsAdd(k,val){ var a=lsGet(k); if(a.map(norm).indexOf(norm(val))<0){ a.push(val); lsSet(k,a);} return a; }
   function lsDel(k,val){ var a=lsGet(k).filter(function(z){return norm(z)!==norm(val);}); lsSet(k,a); return a; }
   var AREAS = ["المطرية","الزيتون","العبور","الفسطاط"];
-  var state = {tab:"apts", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", data:null};
+  var state = {tab:"apts", priceBand:"all", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", data:null};
 
   function $(id){return document.getElementById(id);}
   var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
@@ -427,6 +434,11 @@
   function aptFiltered(){
     var list=(state.data.apartments||[]).slice();
     if(state.selectedAreas.length) list=list.filter(function(r){return state.selectedAreas.indexOf(r.area)>=0;});
+    var BANDS={b1:[0,500000],b2:[500000,750000],b3:[750000,1000000],b4:[1000000,Infinity]};
+    if(state.priceBand && state.priceBand!=="all"){
+      var bb=BANDS[state.priceBand];
+      list=list.filter(function(r){ var p=r.price; return p!==null&&p!==undefined&&p>=bb[0]&&p<bb[1]; });
+    }
     if(state.q){
       var q=state.q.trim().toLowerCase();
       list=list.filter(function(r){
@@ -948,6 +960,7 @@
     };
   });
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
+  $("pf").onchange=function(){state.priceBand=this.value; renderApts();};
   var qi=$("q");
   var qt=null;
   qi.oninput=function(){clearTimeout(qt); var v=this.value; qt=setTimeout(function(){state.q=v; renderApts();},180);};
