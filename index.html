@@ -755,24 +755,26 @@
     var box=$("storeChips"); box.innerHTML="";
     var st=stores();
     var total=allOffers().length;
-    var items=[{k:"all",label:"كل المتاجر",n:total}].concat(st.map(function(x){return {k:x.name,label:x.name,n:(x.offers||[]).length};}));
+    var cOk=function(o){ return state.cat==="all" || o.category===state.cat; };
+    var items=[{k:"all",label:"كل المتاجر",n:total}].concat(st.map(function(x){return {k:x.name,label:x.name,n:(x.offers||[]).filter(cOk).length};}));
     items.forEach(function(it){
       var b=el("button","chip"+(state.store===it.k?" active":""),it.label);
       b.type="button"; b.appendChild(el("span","cnt",String(it.n)));
-      b.onclick=function(){state.store=it.k; renderStores(); renderOffers();};
+      b.onclick=function(){state.store=it.k; renderStores(); renderCatChips(); renderOffers();};
       box.appendChild(b);
     });
   }
   function renderCatChips(){
     var box=$("catChips"); if(!box) return;
     box.innerHTML="";
-    var cats={}; allOffers().forEach(function(o){ if(o.category) cats[o.category]=(cats[o.category]||0)+1; });
+    var pool=allOffers().filter(function(o){ return state.store==="all" || o.store===state.store; });
+    var cats={}; pool.forEach(function(o){ if(o.category) cats[o.category]=(cats[o.category]||0)+1; });
     var keys=Object.keys(cats);
-    var items=[{k:"all",label:"كل الفئات",n:allOffers().length}].concat(keys.map(function(k){return {k:k,label:k,n:cats[k]};}));
+    var items=[{k:"all",label:"كل الفئات",n:pool.length}].concat(keys.map(function(k){return {k:k,label:k,n:cats[k]};}));
     items.forEach(function(it){
       var b=el("button","chip"+(state.cat===it.k?" active":""),it.label);
       b.type="button"; b.appendChild(el("span","cnt",String(it.n)));
-      b.onclick=function(){state.cat=it.k; renderCatChips(); renderOffers();};
+      b.onclick=function(){state.cat=it.k; renderCatChips(); renderStores(); renderOffers();};
       box.appendChild(b);
     });
   }
@@ -794,30 +796,48 @@
       var oc=$("offersCount");
       if(oc){ oc.hidden=false; oc.textContent = fmt(list.length)+" نتيجة" + (state.osort==="price"?" · الأرخص الأول":""); }
     } else {
+      var catSel=(state.cat!=="all");
+      var catOk=function(o){ return !catSel || o.category===state.cat; };
+      var catTotal=0;
       $("offersEmpty").hidden=true;
       var oc0=$("offersCount"); if(oc0) oc0.hidden=true;
       stores().forEach(function(st){
         if(state.store!=="all" && st.name!==state.store) return;
+        var mine=(st.offers||[]).filter(catOk);
+        catTotal+=mine.length;
+        if(catSel && !mine.length && !st.placeholder) return;
         var c=el("article","card");
         var head=el("div","storehead");
         var nm=el("div","storename",(st.name||"")+(st.verified?" \u2705":""));
         head.appendChild(nm);
-        head.appendChild(el("span","badge",String((st.offers||[]).length)+" عرض"));
+        head.appendChild(el("span","badge", st.placeholder ? "قريبًا" : (String(mine.length)+" عرض")));
         c.appendChild(head);
-        var offsAll=(st.offers||[]).slice().sort(function(a,b){return (a.price||1e12)-(b.price||1e12);});
+        if(st.placeholder){
+          var ph=el("p","desc", st.note || "أسعار طلبات بتتقرأ من التطبيق — بتتجمع دلوقتي");
+          ph.style.webkitLineClamp="none"; ph.style.fontWeight="600";
+          c.appendChild(ph);
+          box.appendChild(c);
+          return;
+        }
+        var offsAll=mine.slice().sort(function(a,b){return (a.price||1e12)-(b.price||1e12);});
         var stats=el("div","meta");
         if(offsAll.length){ var s1=el("span"); s1.appendChild(document.createTextNode("أرخص: ")); s1.appendChild(el("b",null,fmt(offsAll[0].price)+" ج.م")); stats.appendChild(s1); }
-        var last=(st.offers||[]).map(function(o){return o.seen||"";}).sort().pop();
+        var last=mine.map(function(o){return o.seen||"";}).sort().pop();
         if(last){ var s2=el("span"); s2.appendChild(document.createTextNode("آخر سحب: "+String(last).slice(0,10))); stats.appendChild(s2); }
         c.appendChild(stats);
         if(st.note){ var nt=el("p","desc",st.note); nt.style.webkitLineClamp="3"; c.appendChild(nt); }
-        var offs=(st.offers||[]).slice().sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,6);
+        var offs=mine.slice().sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,catSel?12:6);
         offs.forEach(function(o){ c.appendChild(offerRow(o,false)); });
         var foot=el("div","foot");
         if(st.url){ var a=el("a","go","المتجر ↗"); a.href=st.url; a.target="_blank"; a.rel="noopener nofollow"; foot.appendChild(a); }
         c.appendChild(foot);
         box.appendChild(c);
       });
+      if(catSel){
+        $("offersEmpty").hidden=catTotal>0;
+        var oc2=$("offersCount");
+        if(oc2){ oc2.hidden=false; oc2.textContent = fmt(catTotal)+" نتيجة · "+state.cat; }
+      }
     }
     $("n-offers").textContent="("+String(stores().length)+")";
   }
