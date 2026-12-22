@@ -984,7 +984,7 @@
     Object.keys(pl.byStore).forEach(function(st){
       if(seenSt[st]) return; seenSt[st]=1;
       var feeTxt="غير معروف", modes={};
-      allOffers().forEach(function(x){ if(x.store!==st) return; if(x.dmode) modes[x.dmode]=1; if(x.dfee && /^[0-9]/.test(x.dfee)) feeTxt=x.dfee+" ج.م"; });
+      allOffers().forEach(function(x){ if(x.store!==st) return; if(x.dmode) modes[x.dmode]=1; if(x.dfee){ feeTxt = /^[0-9]/.test(x.dfee) ? (x.dfee+" ج.م") : x.dfee; } });
       var md=Object.keys(modes).join(" / ");
       p.appendChild(el("div","cartnote","توصيل "+st+": "+feeTxt+(md?(" · "+md):"")));
     });
