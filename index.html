@@ -302,7 +302,7 @@
   }
   function fmt(n){
     if(n===null||n===undefined||n==="") return "—";
-    return ar(Number(n).toLocaleString("en-US"));
+    return ar(Number(n).toLocaleString("en-US")).replace(/,/g,"\u066C");
   }
   function bdi(text, cls){
     var b=document.createElement("bdi");
