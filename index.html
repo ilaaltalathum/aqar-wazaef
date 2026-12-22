@@ -1089,7 +1089,7 @@
   var U={ "جم":1,"جرام":1,"جرامات":1,"g":1,"كجم":1000,"كيلو":1000,"كيلوجرام":1000,"kg":1000,"مل":1,"ml":1,"لتر":1000,"ل":1000,"lt":1000,"liter":1000 };
   function szOf(o){
     var t=deAr((o.item||"")+" "+(o.size||""));
-    var m=t.match(/(\d+(?:\.\d+)?)\s*(كجم|كيلوجرام|كيلو|جرامات|جرام|جم|kg|g|مل|ml|لتر|lt|liter|ل)\b/);
+    var m=t.match(/(\d+(?:\.\d+)?)\s*(كجم|كيلوجرام|كيلو|جرامات|جرام|جم|kg|g|مل|ml|لتر|lt|liter|ل)/);
     if(!m) return null;
     var u=m[2], dim=("كجم كيلوجرام كيلو جرامات جرام جم kg g").split(" ").indexOf(u)>=0?"mass":"vol";
     return {v:parseFloat(m[1])*(U[u]||1), dim:dim, u:u, n:parseFloat(m[1])};
@@ -1100,7 +1100,7 @@
     return null;
   }
   function ttype(o,brand){
-    var t=deAr(o.item).replace(/\d+(?:\.\d+)?\s*(كجم|كيلوجرام|كيلو|جرامات|جرام|جم|kg|g|مل|ml|لتر|lt|liter|ل)\b/g," ").replace(/[0-9%]/g," ");
+    var t=deAr(o.item).replace(/\d+(?:\.\d+)?\s*(كجم|كيلوجرام|كيلو|جرامات|جرام|جم|kg|g|مل|ml|لتر|lt|liter|ل)/g," ").replace(/[0-9%]/g," ");
     var out=[];
     t.split(" ").forEach(function(w){ if(w.length>2 && w!==brand && !GENERIC[w] && out.indexOf(w)<0) out.push(w); });
     return out;
