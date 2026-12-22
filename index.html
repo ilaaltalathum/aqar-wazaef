@@ -1161,7 +1161,7 @@
       barEls[p.name]={fill:fill, pc:pc};
     });
     panel.appendChild(bars);
-    var wrap=el("div","card searchres"); wrap.style.display="block";
+    var wrap=el("div","card searchres"); wrap.style.display="block"; wrap.style.gridColumn="1/-1";
     box.appendChild(panel); box.appendChild(wrap);
     var oc=$("offersCount"); if(oc) oc.hidden=true;
     var done=0, total=per.length, found=0;
