@@ -907,12 +907,13 @@
       state.data.stores=d.stores||[]; state.data.offers_updated=d.updated; offersLoaded=true;
     });
   }
+  var offersPromise=null;
   function ensureOffers(){
-    if(embedded()) { offersLoaded=true; return Promise.resolve(); }
-    if(offersLoaded) return Promise.resolve();
-    return fetchOffers().then(function(){
-      renderStores(); renderCatChips(); renderOffers();
-    }).catch(function(e){
+    if(stores().length){ offersLoaded=true; return Promise.resolve(); }
+    var done=function(){ renderStores(); renderCatChips(); renderOffers(); };
+    if(offersPromise) return offersPromise.then(done);
+    offersPromise=fetchOffers().then(function(){ offersPromise=null; return done(); }).catch(function(e){ offersPromise=null; throw e; });
+    return offersPromise.catch(function(e){
       console.error(e);
       var box=$("storeChips");
       if(box && !stores().length){ box.innerHTML='<div class="empty">مش قادرين نحمّل العروض دلوقتي — اضغط «تحديث» أو حاول تاني بعد شوية.</div>'; }
