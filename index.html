@@ -219,7 +219,7 @@
   #introBox{display:flex;align-items:center;gap:10px;height:auto;max-height:88px;overflow:hidden;padding:8px 12px !important;border-radius:14px !important}
   #introBox #introBtn{flex:0 0 auto;padding:8px 14px !important;font-size:.85rem !important}
   #introBar{margin:0 !important;flex:1 1 auto;max-width:420px}
-  #introBox audio{display:none}
+  #introBox audio{display:block;width:100%;max-width:100%}
   #copyList{display:none !important}
   header.top .tagline,header.top .sub{display:none}
   .gsearch{flex:1 1 auto;min-width:0}
@@ -1099,7 +1099,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-2329-3aecef";
+  var BUILD = "2026-12-23-2335-0357b6";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1889,6 +1889,15 @@
     }
     box.innerHTML="";
     var list=aptFiltered();
+    if(!list.length && aptFiltersActive()){
+      try{
+        state.selectedAreas=[]; state.subAreas=[]; state.q=""; state.priceBand="all"; state.ppmBand="all";
+        APT_FKEYS.forEach(function(k){APTF[k]="all";});
+        var _q=$("q"); if(_q) _q.value="";
+        list=aptFiltered();
+        if(list.length){ try{ toast("الفلاتر المحفوظة مالهاش نتايج — رجّعناها للكل"); }catch(e){} }
+      }catch(e){}
+    }
     var RANK={active:0,active_older_check:1,unverified:2,gone:3};
     list=list.slice().sort(function(a,b){ return (RANK[a.status]===undefined?1:RANK[a.status])-(RANK[b.status]===undefined?1:RANK[b.status]); });
     list.sort(byCompleteness);
