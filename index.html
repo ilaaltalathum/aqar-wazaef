@@ -612,7 +612,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0915-1bf5b2";
+  var BUILD = "2026-12-23-0918-6b2820";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1260,6 +1260,16 @@
   }
   function jobCard(j){
     var c=el("article","card");
+    if(j.logo_local){
+      var lw=el("div","galwrap"); var im=document.createElement("img");
+      im.src=absUrl(j.logo_local); im.alt=j.company||""; im.loading="lazy"; im.decoding="async";
+      im.style.cssText="width:100%;height:104px;object-fit:contain;background:#fff;border-radius:12px;display:block;padding:10px;border:1px solid #eef2f0";
+      lw.appendChild(im); c.appendChild(lw);
+    } else {
+      var ph2=el("div","noph",(j.company||"الشركة"));
+      ph2.style.cssText="height:84px;display:flex;align-items:center;justify-content:center;background:#f1f5f9;border-radius:12px;color:#475569;font-weight:700";
+      c.appendChild(ph2);
+    }
     var top=el("div","top");
     if(j.type) top.appendChild(el("span","badge "+(j.type.indexOf("عقد")>=0?"contract":"hire"),j.type));
     if(j.location) top.appendChild(el("span","badge",j.location));
@@ -1276,7 +1286,7 @@
     var dlb=jobDeadlineBadge(j); if(dlb) c.appendChild(dlb); else c.appendChild(el("div","posted","آخر ميعاد: مش معلن"));
     c.appendChild(relLine("نازل", j.posted_at||j.posted, "المصدر مش بينشر تاريخ الإعلان"));
     var comp=el("div","meta"); var s=el("span"); s.appendChild(el("b",null,j.company||"")); comp.appendChild(s); c.appendChild(comp);
-    var jt=(j.note||"").trim();
+    var jt=(j.description||j.note||"").trim();
     var jd=el("p","desc"+(jt?"":" empty"), jt||"مفيش وصف في الإعلان");
     c.appendChild(jd);
     if(jt.length>110){
@@ -1286,8 +1296,8 @@
     }
     var foot=el("div","foot");
     foot.appendChild(el("span","posted",""));
-    var a=el("a","go alt","الوظيفة الأصلية ↗");
-    a.href=j.url; a.target="_blank"; a.rel="noopener nofollow";
+    var a=el("a","go alt",j.apply_url?"قدّم على الوظيفة ↗":"الوظيفة الأصلية ↗");
+    a.href=(j.apply_url||j.url||"#"); a.target="_blank"; a.rel="noopener nofollow";
     foot.appendChild(a); c.appendChild(foot);
     return c;
   }
@@ -1379,7 +1389,7 @@
   function jobsFiltered(skip){
     skip=skip||[];
     function on(k){ return skip.indexOf(k)<0; }
-    var list=(state.data.jobs||[]).filter(function(j){return !on("type")||state.type==="all"||(j.type||"أخرى")===state.type;});
+    var list=(state.data.jobs||[]).filter(function(j){return (j.status||"active")==="active";}).filter(function(j){return !on("type")||state.type==="all"||(j.type||"أخرى")===state.type;});
     if(on("role")&&state.roles.length) list=list.filter(function(j){return state.roles.some(function(r){return jobMatchesRole(j,r);});});
     if(on("mode")&&JOBF.mode!=="all") list=list.filter(function(j){ return j.work_mode===JOBF.mode; });
     if(on("country")&&JOBF.country!=="all") list=list.filter(function(j){ return j.country===JOBF.country; });
