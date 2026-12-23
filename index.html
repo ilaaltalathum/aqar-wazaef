@@ -636,7 +636,7 @@
   function fmtFx(egp){
     var v=Number(egp);
     if(!isFinite(v)||v<=0) return "";
-    return "\u2248 "+fxAmt(v*FX.sar)+" ر.س \u00b7 \u2248 "+fxAmt(v*FX.usd)+" $";
+    return "\u2248 "+fxAmt(v*FX.usd)+" دولار \u00b7 \u2248 "+fxAmt(v*FX.sar)+" ريال";
   }
   function money(n){ return fmtMoney(n).replace(/ ج\.م$/,""); }
   function amount(n){ return fmtMoney(n).replace(/ ج\.م$/,""); }
@@ -1412,7 +1412,7 @@
     r.appendChild(pr);
     if(!o.ref && o.skind!=="ref"){
       var fl=fxLine(o.price);
-      if(fl){ var fxe=el("div","fxline",fl); fxe.setAttribute("data-num","1"); fxe.setAttribute("dir","ltr"); r.appendChild(fxe); }
+      if(fl){ var fxe=el("div","fxline",fl);  r.appendChild(fxe); }
     }
     var acts=el("div","acts");
     if(!o.ref && o.skind!=="ref"){
@@ -1895,7 +1895,7 @@
           row.appendChild(top);
           var meta=el("div","ostore",(it.area||"")+(it.size?(" · "+it.size+" م٢"):"")+(it.source?(" · "+it.source):"")+(it.read_at?(" · أُعلن: "+postedLabel(it.read_at)):" · تاريخ الإعلان مش متاح"));
           row.appendChild(meta);
-          var fl2=fxLine(it.price); if(fl2){ var fe2=el("div","fxline",fl2); fe2.setAttribute("data-num","1"); fe2.setAttribute("dir","ltr"); row.appendChild(fe2); }
+          var fl2=fxLine(it.price); if(fl2){ var fe2=el("div","fxline",fl2);  row.appendChild(fe2); }
           var acts=el("div","resacts");
           if(it.url){ var a=el("a","go","الإعلان ↗"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; acts.appendChild(a); }
           else acts.appendChild(el("span","badge","مفيش لينك"));
@@ -1922,7 +1922,7 @@
   }
   function renderFxNote(){
     var n=$("fxNote"); if(!n) return;
-    n.textContent="أسعار الصرف: "+fxDateLabel(FX.date)+" · ١ ج.م = "+FX.sar.toFixed(4)+" ر.س = "+FX.usd.toFixed(4)+" $";
+    n.textContent="سعر الصرف: الدولار "+arD((1/FX.usd).toFixed(2))+" جنيه · الريال "+arD((1/FX.sar).toFixed(2))+" جنيه — "+fxDateLabel(FX.date);
   }
   function loadCross(){
     if(CROSS) return Promise.resolve(CROSS);
@@ -2011,7 +2011,7 @@
         else { v=el("div","cmpv",""); v.appendChild(document.createTextNode(fmtMoney(p.price))); }
         cell.appendChild(v);
         if(!p.url){ var nl=el("div","cmpt","مفيش لينك"); cell.appendChild(nl); }
-        if(!p.ref){ var fxl=fxLine(p.price); if(fxl){ var fe=el("div","cmpt",fxl); fe.setAttribute("data-num","1"); fe.setAttribute("dir","ltr"); cell.appendChild(fe); } }
+        if(!p.ref){ var fxl=fxLine(p.price); if(fxl){ var fe=el("div","cmpt",fxl);  cell.appendChild(fe); } }
         var t=el("div","cmpt","قراءة: "+seenLabel(p.seen)); cell.appendChild(t);
         g.appendChild(cell);
       });
