@@ -243,7 +243,8 @@
     nav.tabs{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;margin:10px -2px 0;padding:0 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
     nav.tabs .tab{flex:0 0 auto;width:auto;text-align:center;padding:8px 14px;font-size:.76rem;white-space:nowrap;line-height:1.15;scroll-snap-align:start}
     nav.tabs .tab .cnt{font-size:.66rem}
-    .status{flex-wrap:nowrap;overflow:hidden;margin-top:8px}
+    .status{flex-wrap:wrap;overflow:visible;margin-top:8px;gap:6px}
+    .status .stamp{white-space:normal;max-width:100%;font-size:.72rem;line-height:1.5}
     .status .stamp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
     .status .stamp#build,.status .stamp#checked,.status #copyList,.status #addNote{display:none}
     header.top h1{font-size:1.18rem}
@@ -658,7 +659,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1036-ff8c9d";
+  var BUILD = "2026-12-23-1037-e02262";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
