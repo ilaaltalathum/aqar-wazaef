@@ -1010,7 +1010,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1936-4f8b88";
+  var BUILD = "2026-12-23-1941-bddacc";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5005,7 +5005,7 @@
   }
   function paint(){
     var im=imgs[idx]; if(!im) return;
-    big.src=im.currentSrc||im.src; big.alt=im.alt||"";
+    big.src=im.getAttribute("data-full")||im.currentSrc||im.src; big.alt=im.alt||"";
     var many=imgs.length>1;
     pv.hidden=!many; nx.hidden=!many; cnt.hidden=!many;
     cnt.textContent=fmt(idx+1)+" من "+fmt(imgs.length);
@@ -5037,7 +5037,7 @@
     if(!t||t.tagName!=="IMG") return;
     if(t.closest(".lb")||t.closest(".savatar")) return;
     if(t.closest(".othumb") && !t.closest(".gal") && !t.closest(".resgal")) return;
-    if(t.naturalWidth && t.naturalWidth<120) return;
+    if(t.naturalWidth && t.naturalWidth<120 && !t.closest(".gal") && !t.closest(".othumb") && !t.closest("article.card")) return;
     e.preventDefault(); e.stopPropagation();
     open(t);
   },true);
