@@ -977,7 +977,7 @@
   </section>
 </main>
 
-<div class="wrap" style="text-align:center;padding:6px 0"><span id="build" data-num="1" dir="ltr" style="font-size:.7rem;opacity:.55;direction:ltr;unicode-bidi:isolate"></span><span id="hits" data-num="1" dir="ltr" style="font-size:.7rem;opacity:.6;direction:ltr;unicode-bidi:isolate;margin-inline-start:10px"></span></div>
+<div class="wrap" style="text-align:center;padding:6px 0"><span aria-hidden="true" style="opacity:.5"> · </span><span id="build" data-num="1" dir="ltr" style="font-size:.7rem;opacity:.55;direction:ltr;unicode-bidi:isolate"></span><span id="hits" data-num="1" dir="ltr" style="font-size:.7rem;opacity:.6;direction:ltr;unicode-bidi:isolate;margin-inline-start:10px"></span></div>
 <footer>
     <p class="sig">لاقيهالي — كل رقم على الموقع له مصدره ووقته.</p>
     <p><span id="stamp">آخر تحديث: —</span> · <span id="checked">آخر فحص: —</span></p>
@@ -1002,7 +1002,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1741-e402e6";
+  var BUILD = "2026-12-23-1743-b4fdf0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1609,10 +1609,11 @@
     var loc=cleanLoc(r.location);
     c.appendChild(el("div","aptmeta","المنطقة: "+(loc||"مش معلن")));
     var lv=r.last_verified_at||r.checked_at||r.last_seen_at;
-    var vtxt=(r.status==="unverified")?"مصدره محظور عن الفحص":("آخر فحص: "+(lv?(relAge(lv)||arDate(lv)):"مش متاح"));
-    var vEl=el("div","aptmeta",vtxt);
-    if(r.status==="unverified"){ vEl.style.cssText="color:#8a6d3b"; }
-    c.appendChild(vEl);
+    if(r.status==="unverified"){
+      var vEl=el("div","aptmeta","مصدره محظور عن الفحص"); vEl.style.cssText="color:#8a6d3b"; c.appendChild(vEl);
+    } else if(lv){
+      var when=(relAge(lv)||arDate(lv)); if(when) c.appendChild(el("div","aptmeta","آخر فحص: "+when));
+    }
     var foot=el("div","foot");
     var a=el("a","go","افتح الإعلان الأصلي ↗");
     a.href=r.link||"#"; a.target="_blank"; a.rel="noopener nofollow";
@@ -1755,7 +1756,7 @@
         clr.onclick=function(){ state.selectedAreas=[]; state.q=""; state.priceBand="all"; state.ppmBand="all"; APT_FKEYS.forEach(function(k){APTF[k]="all";}); var qq=$("q"); if(qq) qq.value=""; var pm=$("pmf"); if(pm) pm.value="all"; var pf=$("pf"); if(pf) pf.value="all"; renderApts(); };
         ac.appendChild(clr);
       } else {
-        ac.appendChild(document.createTextNode(fmt(tot)+" إعلان ("+fmt(resi)+" سكني ومحلات وأراضي + "+fmt(oth)+" أخرى)"+(stt.active_today?(" · "+fmt(stt.active_today)+" متأكدين النهاردة"):"")));
+        ac.appendChild(document.createTextNode(fmt(tot)+" إعلان ("+fmt(resi)+" سكني ومحلات وأراضي"+(oth?(" + "+fmt(oth)+" أخرى"):"")+")"+(stt.active_today?(" · "+fmt(stt.active_today)+" متأكدين النهاردة"):"")));
         if(oth){ var sl=document.createElement("div"); sl.style.cssText="font-weight:600;font-size:.8rem;opacity:.75;margin-top:2px"; sl.textContent="+ "+fmt(oth)+" أخرى (مكاتب ومخازن ومصانع وعيادات)"; ac.appendChild(sl); }
       }
     }
@@ -4508,8 +4509,9 @@
           renderAll(); setChecked(true, changed);
           if(!silent){
             var now=new Date();
-            var hh=now.getHours(), mm=now.getMinutes();
-            var tstr=ar(((hh%12)||12)+"")+":"+ar((mm<10?"0":"")+mm)+(hh<12?" ص":" م");
+            var tstr="";
+            try{ tstr=new Intl.DateTimeFormat("ar-EG",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",hour12:true}).format(now); }
+            catch(e){ var hh=now.getHours(), mm=now.getMinutes(); tstr=(((hh%12)||12)+"")+":"+((mm<10?"0":"")+mm)+(hh<12?" ص":" م"); }
             toast(changed? ("اتحدّث "+tstr+" · فيه جديد") : ("اتحدّث "+tstr+" · مفيش جديد"));
           }
         };
