@@ -459,7 +459,7 @@
   </section>
 
   <section id="panel-govjobs" hidden>
-    <div class="filters"><div class="chips" id="govChips"></div><div class="resultcount" id="govMeta"></div></div>
+    <div class="filters"><div class="resultcount" id="govMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="govChips"></div></div>
     <div class="grid" id="govBody"></div>
   </section>
 
@@ -576,7 +576,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0755-ac5680";
+  var BUILD = "2026-12-23-0757-99d896";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2331,7 +2331,7 @@
         var c=el("article","card");
         if(x.logo_local){ var lw=el("div","galwrap"); var im=document.createElement("img");
           im.src=absUrl(x.logo_local); im.alt=x.authority||""; im.loading="lazy";
-          im.style.cssText="width:100%;height:120px;object-fit:contain;background:#f8fafc;border-radius:12px;display:block";
+          im.style.cssText="width:100%;height:104px;object-fit:contain;background:#fff;border-radius:12px;display:block;padding:10px;border:1px solid #eef2f0";
           lw.appendChild(im); c.appendChild(lw);
         } else { var ph=el("div","noph","الجهة: "+(x.authority||"")); ph.style.cssText="height:90px;display:flex;align-items:center;justify-content:center;background:#f1f5f9;border-radius:12px;color:#475569;font-weight:700"; c.appendChild(ph); }
         c.appendChild(el("div","ititle",x.title||""));
@@ -2352,7 +2352,7 @@
         if(x.source_url){ var s2=el("a","go alt","صفحة المصدر ↗"); s2.href=x.source_url; s2.target="_blank"; s2.rel="noopener nofollow"; c.appendChild(s2); }
         box.appendChild(c);
       });
-      if(meta) meta.textContent=fmt(items.length)+" وظيفة حكومية";
+      if(meta) meta.textContent=fmt(all.length)+" وظيفة · "+fmt(st.open)+" مفتوح · "+fmt(st.upcoming)+" قريب"+(st.closed?(" · "+fmt(st.closed)+" مقفول"):"");
       TABTOTAL.govjobs=all.length; updateTabCounts();
       arabize(box);
     }
