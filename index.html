@@ -706,6 +706,44 @@
     if(!parts.length) parts.push(arD(0));
     return parts.join(" و");
   }
+  function arPlural(n,one,two,many,generic){
+    var t=Math.round(n);
+    if(t<=1) return one;
+    if(t===2) return two;
+    if(t>=3&&t<=10) return fmt(t)+" "+many;
+    return fmt(t)+" "+generic;
+  }
+  function relAge(ts){
+    if(!ts) return "";
+    var d=(ts instanceof Date)?ts:new Date(ts);
+    if(isNaN(d.getTime())) return "";
+    var now=new Date(), mins=Math.floor((now-d.getTime())/60000);
+    if(mins<0) mins=0;
+    var dateOnly=/^\d{4}-\d{2}-\d{2}$/.test(String(ts).trim());
+    if(dateOnly && d.toDateString()===now.toDateString()) return "النهاردة";
+    if(mins<60) return "من "+arPlural(Math.max(1,mins),"دقيقة","دقيقتين","دقايق","دقيقة");
+    var hrs=Math.floor(mins/60);
+    if(mins<1440) return "من "+arPlural(hrs,"ساعة","ساعتين","ساعات","ساعة");
+    var days=Math.floor(mins/1440);
+    if(days<30) return "من "+arPlural(days,"يوم","يومين","أيام","يوم");
+    if(days<365){ var mo=Math.floor(days/30); return "من "+arPlural(mo,"شهر","شهرين","شهور","شهر"); }
+    var yr=Math.floor(days/365); return "من "+arPlural(yr,"سنة","سنتين","سنين","سنة");
+  }
+  function relLine(label, ts, fallback){
+    var t=relAge(ts);
+    var e=el("div","rel", label+": "+(t||fallback));
+    if(ts) e.setAttribute("data-ts", String(ts));
+    e.setAttribute("data-lbl", label);
+    e.setAttribute("data-fb", fallback||"");
+    return e;
+  }
+  function tickRel(){
+    var nodes=document.querySelectorAll(".rel[data-ts]");
+    for(var i=0;i<nodes.length;i++){
+      var n=nodes[i], t=relAge(n.getAttribute("data-ts"));
+      if(t) n.textContent=n.getAttribute("data-lbl")+": "+t;
+    }
+  }
   function fmtMoney(egp){
     if(egp===null||egp===undefined||egp==="") return "—";
     var v=Number(egp);
@@ -959,7 +997,8 @@
     }
 
     var foot=el("div","foot");
-    foot.appendChild(el("span","posted",r.posted?("أُعلن: "+postedLabel(r.posted)):"تاريخ الإعلان مش متاح"));
+    foot.appendChild(relLine("نازل", r.posted||r.posted_at, "المصدر مش بينشر تاريخ الإعلان"));
+    foot.appendChild(relLine("آخر تأكيد", r.checked_at||r.seen||r.updated_at, "مش متاح"));
     var a=el("a","go","الإعلان الأصلي ↗");
     a.href=r.link; a.target="_blank"; a.rel="noopener nofollow";
     foot.appendChild(a);
@@ -2614,7 +2653,8 @@
   renderChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers();
   load({initial:true,silent:true});
   loadRemote();
-  setInterval(function(){load({silent:true});}, 12*60*60*1000); /* تحديث تلقائي مرتين في اليوم */
+  setInterval(function(){load({silent:true});}, 12*60*60*1000);
+  setInterval(tickRel, 60*1000); /* تحديث تلقائي مرتين في اليوم */
 (function(){
   var imgs=[], idx=0, box=null, big=null, cnt=null, pv=null, nx=null, lastFocus=null;
   function build(){
