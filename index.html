@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لاقيهالي — دوّر مرة. شوف الكل.</title>
-<meta name="description" content="لاقيهالي: شقق للبيع والإيجار ووظايف خاصة وحكومية ومبادرات وخدمات حكومية وأسعار المشغولات الذهبية وعروض المتاجر والملابس وأخبار اليوم — كل إعلان بلينكه الأصلي، وكل رقم بمصدره وتاريخ آخر تحديث، وأي معلومة ناقصة مكتوب «مش معلن».">
+<meta name="description" content="لاقيهالي: عقارات للبيع والإيجار (شقق ومنازل ومحلات وأراضي) ووظايف خاصة وحكومية ومبادرات وخدمات حكومية وأسعار المشغولات الذهبية وعروض المتاجر والملابس وأخبار اليوم — كل إعلان بلينكه الأصلي، وكل رقم بمصدره وتاريخ آخر تحديث، وأي معلومة ناقصة مكتوب «مش معلن».">
 <meta property="og:type" content="website">
 <meta property="og:title" content="لاقيهالي — دوّر مرة. شوف الكل.">
 <meta property="og:description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق وأسعار العملات والذهب والمشغولات والملابس والأحذية في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
@@ -434,7 +434,7 @@
 </section>
 
 <nav class="tabs wrap" role="tablist">
-  <button class="tab active" data-tab="apts" type="button">شقق <span class="cnt" id="n-apts"></span></button>
+  <button class="tab active" data-tab="apts" type="button">عقارات وأراضي <span class="cnt" id="n-apts"></span></button>
   <button class="tab" data-tab="jobs" type="button">وظايف <span class="cnt" id="n-jobs"></span></button>
   <button class="tab" data-tab="govjobs" type="button">وظايف حكومية <span class="cnt" id="n-govjobs"></span></button>
   <button class="tab" data-tab="initiatives" type="button">مبادرات <span class="cnt" id="n-init"></span></button>
@@ -631,7 +631,7 @@
       <div style="margin-top:10px;line-height:1.9;font-size:.9rem;color:var(--muted)">
         <p><b style="color:var(--ink)">«لاقيهالي» موقع واحد بيجمع اللي بتدوّر عليه كل يوم:</b></p>
         <ul style="margin:8px 0;padding-inline-start:18px">
-          <li><b>شقق للبيع والإيجار</b> في المطرية والزيتون والعبور والفسطاط</li>
+          <li><b>عقارات للبيع والإيجار</b> — شقق ومنازل ومحلات وأراضي — في المطرية والزيتون والعبور والفسطاط</li>
           <li><b>وظايف</b> خاصة وحكومية</li>
           <li><b>مبادرات وخدمات حكومية</b> والصحة</li>
           <li><b>أسعار المشغولات الذهبية</b> لحظة بلحظة</li>
@@ -669,7 +669,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1051-b2167c";
+  var BUILD = "2026-12-23-1052-835445";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3902,7 +3902,7 @@
   var FLOOR_L={};
   var PAYM_L={installment:"تقسيط",cash:"كاش"};
   var DEAL_L={sale:"تمليك",rent:"إيجار"};
-  var PTYPE_L={apartment:"شقة",shop:"محل",house:"منزل"};
+  var PTYPE_L={apartment:"شقة",shop:"محل",house:"منزل",land:"أرض",building:"عمارة",office:"مكتب",warehouse:"مخزن",clinic:"عيادة",factory:"مصنع",other:"أخرى"};
   var KIND_L={standard:"عادي",duplex:"دوبليكس"};
   var FINISH_L={finished:"متشطب",semi_finished:"نص تشطيب",red_brick:"طوب أحمر"};
   var PAY_L={cash:"كاش",installment:"تقسيط"};
