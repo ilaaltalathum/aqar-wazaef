@@ -398,14 +398,14 @@
   <button class="tab" data-tab="jobs" type="button">وظايف <span class="cnt" id="n-jobs"></span></button>
   <button class="tab" data-tab="offers" type="button">عروض <span class="cnt" id="n-offers"></span></button>
   <button class="tab" data-tab="cmp" type="button">مقارنة <span class="cnt" id="n-cmp"></span></button>
-  <button class="tab" data-tab="fx" type="button">عملات</button>
-  <button class="tab" data-tab="gold" type="button">ذهب</button>
-  <button class="tab" data-tab="jewel" type="button">مشغولات</button>
-  <button class="tab" data-tab="clothes" type="button">ملابس</button>
-  <button class="tab" data-tab="shoes" type="button">أحذية</button>
-  <button class="tab" data-tab="housing" type="button">إسكان</button>
-  <button class="tab" data-tab="courses" type="button">كورسات</button>
-  <button class="tab" data-tab="used" type="button">مستعمل</button>
+  <button class="tab" data-tab="fx" type="button">عملات <span class="cnt" id="n-fx"></span></button>
+  <button class="tab" data-tab="gold" type="button">ذهب <span class="cnt" id="n-gold"></span></button>
+  <button class="tab" data-tab="jewel" type="button">مشغولات <span class="cnt" id="n-jewel"></span></button>
+  <button class="tab" data-tab="clothes" type="button">ملابس <span class="cnt" id="n-clothes"></span></button>
+  <button class="tab" data-tab="shoes" type="button">أحذية <span class="cnt" id="n-shoes"></span></button>
+  <button class="tab" data-tab="housing" type="button">إسكان <span class="cnt" id="n-housing"></span></button>
+  <button class="tab" data-tab="courses" type="button">كورسات <span class="cnt" id="n-courses"></span></button>
+  <button class="tab" data-tab="used" type="button">مستعمل <span class="cnt" id="n-used"></span></button>
 </nav>
 
 <main class="wrap">
@@ -570,7 +570,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0746-e144c5";
+  var BUILD = "2026-12-23-0746-c444b1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1238,6 +1238,8 @@
       .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
       .then(function(j){
         idx=j;
+        TABTOTAL.offers=(j.stores||[]).reduce(function(a,x){ return a+(x.count||0); },0);
+        updateTabCounts();
         state.data.stores=(j.stores||[]).map(function(x){ return {name:x.name,offers:[],verified:x.verified,note:x.note,url:x.url,_file:x.file,_count:x.count}; });
         renderStores(); renderCatChips(); renderOffers();
         var jobs=(j.stores||[]).map(function(x){
@@ -2240,6 +2242,7 @@
         mb2.onclick=function(){ state.clothesShown=shown+60; renderClothes(gender); };
         var wrap2=el("div","morewrap"); wrap2.appendChild(mb2); box.appendChild(wrap2);
       }
+      TABTOTAL.clothes=items.length;
       var m=$("clothesMeta"); if(m) m.textContent=fmt(items.length)+" قطعة · بتشوف "+fmt(Math.min(shown,items.length))+" · المصدر: "+(j.source||"");
       arabize(box);
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل كتالوج الملابس دلوقتي.</div>'; });
@@ -2288,6 +2291,7 @@
         if(x.url){ var a2=el("a","go","العرض على نون ↗"); a2.href=x.url; a2.target="_blank"; a2.rel="noopener nofollow"; c.appendChild(a2); }
         box.appendChild(c);
       });
+      TABTOTAL.shoes=all.length;
       if(meta) meta.textContent=fmt(items.length)+" قطعة · المصدر: "+(SHOES&&SHOES.source||"نون");
       arabize(box);
     }
@@ -2505,6 +2509,7 @@
       if(mode==="2") return r.n===2 && !r.check;
       return r.n>=3 && !r.check;
     });
+    TABTOTAL.cmp=list.length;
     var cc=$("cmpCount");
     if(cc){ cc.hidden=false; cc.textContent=fmt(list.length)+" صنف · بتشوف "+fmt(Math.min(state.cmpShown||12,list.length))+(mode==="check"?" · أسعار مختلفة جدًا":" · مرتب بالأرخص"); }
     if(!list.length){
@@ -2552,7 +2557,7 @@
   }
   function renderAll(){
     var y=window.scrollY;
-    renderChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers(); arabizeBody(); setStamp();
+    renderChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers(); arabizeBody(); setStamp(); updateTabCounts(); setTimeout(updateTabCounts,1500);
     arabize(document.body);
     window.scrollTo(0,y);
   }
@@ -2619,6 +2624,15 @@
       });
   }
 
+  var TABTOTAL={};
+  function updateTabCounts(){
+    ["apts","jobs","offers","cmp","fx","gold","jewel","clothes","shoes","housing","courses","used"].forEach(function(t){
+      var e=document.getElementById("n-"+t); if(!e) return;
+      var n=TABTOTAL[t];
+      if(n===undefined||n===null){ var p=document.getElementById("panel-"+t); n=p?p.querySelectorAll("article.card").length:0; }
+      e.textContent=fmt(n);
+    });
+  }
   function goTab(name){
     var btn=document.querySelector('.tab[data-tab="'+name+'"]');
     if(btn) btn.click();
@@ -2644,6 +2658,7 @@
       if(state.tab==="housing"){ renderHousing(state.housingMode||"auto"); }
       if(state.tab==="courses"){ renderCourses("free"); }
       if(state.tab==="used"){ /* waits for search */ }
+      updateTabCounts(); setTimeout(updateTabCounts,1200);
     };
   });
   if($("goalBtn")) $("goalBtn").onclick=function(){ var g=document.querySelector(".goalbox"); var open=g.classList.toggle("open"); this.textContent=open?"اقفل":"إيه ده؟"; };
