@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M18 46V28l14-10 14 10v18H18z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='15' fill='%23074540'/><circle cx='29' cy='27' r='14' fill='none' stroke='%23ffffff' stroke-width='5'/><path d='M29 18.4 36.7 26.6H21.3L29 18.4Z' fill='%23f2b544'/><path d='M23.5 26.6h11v9.7h-11z' fill='%23f2b544'/><path d='M40.6 38.6 51 49' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/></svg>">
 <style>
   :root{
     --bg:#f1f6f5; --card:#ffffff; --ink:#0c2523; --muted:#5b7378; --line:#e1ecea;
@@ -727,35 +727,273 @@
 }catch(e){}})();
 </script>
 <link rel="manifest" href="manifest.json">
+<style id="hdr-v2-css">
+/* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
+:root{--hdr-h:135px;--hdr-gold:#e9b949}
+@media(min-width:375px){:root{--hdr-h:136px}}
+@media(min-width:700px){:root{--hdr-h:141px}}
+@media(min-width:1100px){:root{--hdr-h:75px}}
+header.top#hdr{
+  position:fixed!important;inset-inline:0;top:0;z-index:130;
+  padding:0!important;
+  background:
+    radial-gradient(1100px 220px at 92% -55%, rgba(224,138,0,.32), transparent 62%),
+    linear-gradient(135deg,var(--brand-2),var(--brand) 62%,#0d9488)!important;
+  color:#fff;
+  box-shadow:0 10px 26px -22px rgba(4,26,24,.85);
+  transition:box-shadow .18s ease;
+}
+body{padding-top:var(--hdr-h)!important}
+header.top#hdr .wrap{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:0!important;min-height:0!important;width:min(100% - 1.5rem,1560px)!important;padding:0!important;
+}
+/* الصف الأول: العلامة + الاسم + زرار الوضع */
+header.top#hdr .hdr-top,header.top#hdr .hdr-goal,header.top#hdr .hdr-bar,header.top#hdr .status{width:100%;max-width:100%}
+.hdr-top{display:flex;align-items:center;gap:9px;padding-top:5px;min-width:0}
+.hdr-brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;min-height:44px;color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.brandmark{width:48px;height:48px;flex:0 0 auto;display:block;color:#fff;--mark-gold:#f2b544}
+.brandmark svg{width:100%;height:100%;display:block;overflow:visible}
+header.top#hdr h1.brand{
+  margin:0!important;font-size:19px!important;line-height:1.05;letter-spacing:-.3px;font-weight:900;
+  white-space:nowrap;color:#fff;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+.hdr-theme{
+  flex:0 0 auto;min-height:44px;min-width:44px;padding:0 11px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;
+  font-family:inherit;font-weight:800;font-size:.72rem;border-radius:999px;line-height:1;
+}
+.hdr-theme:active{background:rgba(255,255,255,.24)}
+/* سطر الهدف */
+.hdr-goal{
+  margin:5px 0 0;font-size:11.5px;line-height:1.4;font-weight:600;color:rgba(255,255,255,.9);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%;
+}
+.hdr-goal{text-overflow:clip}
+.hdr-goal .g-full{display:none}
+.hdr-goal .g-short{display:inline}
+@media(min-width:452px){ .hdr-goal .g-full{display:inline} .hdr-goal .g-short{display:none} }
+/* الشريط الذكي */
+.hdr-bar{display:flex;align-items:center;gap:6px;padding:7px 0 9px;min-width:0}
+.hdr-field{
+  display:flex;align-items:center;gap:7px;flex:1 1 auto;min-width:0;height:46px;
+  border:0;border-radius:13px;background:rgba(255,255,255,.97);color:#0b3b36;
+  font-family:inherit;font-size:.82rem;font-weight:700;padding:0 11px;cursor:pointer;text-align:start;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -14px rgba(0,0,0,.8);
+}
+.hdr-field:active{background:#fff}
+.hdr-field-ico{width:17px;height:17px;flex:0 0 auto;opacity:.55}
+.hdr-field-ph{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#4a6b67}
+.hdr-field-kbd{flex:0 0 auto;font-size:.62rem;font-weight:900;color:#8aa5a1;border:1px solid #d5e3e0;border-radius:6px;padding:1px 5px;line-height:1.5}
+.hdr-chip{
+  display:inline-flex;align-items:center;gap:5px;height:46px;padding:0 10px;border-radius:13px;
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.13);color:#fff;
+  font-family:inherit;font-weight:800;font-size:.7rem;white-space:nowrap;flex:0 0 auto;cursor:pointer;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.hdr-chip:active{background:rgba(255,255,255,.24)}
+.hdr-chip b{font-weight:900;color:#ffd79a;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.hdr-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--hdr-gold);box-shadow:0 0 0 3px rgba(233,185,73,.2);flex:0 0 auto}
+.hdr-chip .t{display:inline}
+#hNew{display:none}
+#hNew.on{display:inline-flex;background:rgba(224,138,0,.22);border-color:rgba(233,185,73,.5)}
+@media(max-width:419px){ .hdr-bar.has-new .hdr-chip.is-gold .t{display:none} }
+.hdr-legacy{display:none!important}
+header.top#hdr .status{margin:0;padding:0;height:0;overflow:visible}
+/* الشريط المتقلّص */
+.hdr-compact{display:none;align-items:center;gap:6px;height:48px;min-width:0}
+header.top#hdr.is-min .hdr-top,
+header.top#hdr.is-min .hdr-goal,
+header.top#hdr.is-min .hdr-bar,
+header.top#hdr.is-min .status{display:none!important}
+header.top#hdr.is-min .hdr-compact{display:flex}
+.hc-back{
+  display:inline-flex;align-items:center;gap:5px;height:40px;min-width:44px;padding:0 10px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;border-radius:11px;
+  font-family:inherit;font-weight:800;font-size:.72rem;line-height:1;
+}
+.hc-back:active{background:rgba(255,255,255,.26)}
+.hc-mark{width:32px;height:32px;flex:0 0 auto;display:block;color:#fff;--mark-gold:#f2b544;border-radius:8px}
+.hc-mark svg{width:32px;height:32px;display:block}
+.hc-now{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900;font-size:.88rem;color:#fff}
+.hc-gold{
+  display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 9px;border-radius:11px;flex:0 0 auto;
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#ffd79a;
+  font-weight:900;font-size:.7rem;font-variant-numeric:tabular-nums;text-decoration:none;
+}
+.hc-search{
+  display:inline-flex;align-items:center;justify-content:center;width:44px;height:40px;flex:0 0 auto;cursor:pointer;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;border-radius:11px;
+}
+.hc-search svg{width:18px;height:18px}
+/* لوحة الأوامر */
+.hdr-palette[hidden],.hdr-scrim[hidden]{display:none!important}
+.hdr-scrim{
+  position:fixed;inset:0;z-index:300;background:rgba(4,26,24,.52);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;transition:opacity .16s ease;
+}
+.hdr-scrim.on{opacity:1}
+.hdr-palette{
+  position:fixed;inset:0;z-index:310;display:flex;justify-content:center;align-items:flex-start;
+  padding:10px;pointer-events:none;
+}
+.hp-sheet{
+  pointer-events:auto;width:100%;max-width:560px;max-height:calc(100dvh - 20px);
+  background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 30px 70px -34px rgba(0,0,0,.65);display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(-10px) scale(.99);opacity:0;transition:transform .16s ease,opacity .16s ease;
+}
+.hdr-palette.on .hp-sheet{transform:none;opacity:1}
+.hp-head{display:flex;align-items:center;gap:8px;padding:10px 10px 8px;border-bottom:1px solid var(--line)}
+.hp-field{
+  display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;height:44px;padding:0 11px;
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;
+}
+.hp-field:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,99,.12)}
+.hp-ico{width:17px;height:17px;flex:0 0 auto;color:var(--muted)}
+.hp-field input{
+  flex:1 1 auto;min-width:0;border:0;background:transparent;outline:0;color:var(--ink);
+  font-family:inherit;font-size:.86rem;font-weight:700;padding:0;height:100%;
+  -webkit-appearance:none;appearance:none;
+}
+.hp-field input::-webkit-search-cancel-button{display:none}
+.hp-close{
+  flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);
+  color:var(--ink);font-size:1rem;line-height:1;cursor:pointer;font-family:inherit;
+}
+.hp-meta{display:flex;align-items:center;gap:8px;padding:7px 14px 3px;font-size:.7rem;font-weight:800;color:var(--muted)}
+.hp-slogan{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp-live{flex:0 0 auto;color:var(--brand);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.hp-list{
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:2px 8px 8px;display:grid;grid-template-columns:1fr 1fr;gap:2px;align-content:start;
+}
+.hp-h{grid-column:1/-1;font-size:.66rem;font-weight:900;color:var(--muted);padding:8px 6px 2px;letter-spacing:.2px}
+.hp-row{
+  display:flex;align-items:center;gap:6px;min-height:44px;padding:0 7px;border:0;background:transparent;
+  color:var(--ink);font-family:inherit;font-size:.78rem;font-weight:800;border-radius:10px;cursor:pointer;
+  text-align:start;width:100%;min-width:0;
+}
+.hp-row:active{background:var(--chip)}
+.hp-row.sel{background:var(--chip);box-shadow:inset 0 0 0 1px var(--line)}
+.hp-row.wide{grid-column:1/-1}
+.hp-row .hp-i{width:16px;height:16px;flex:0 0 auto;opacity:.7;display:block}
+.hp-row .hp-i svg{width:16px;height:16px;display:block}
+.hp-row .hp-n{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp-row .hp-sp{flex:1 1 auto;min-width:0}
+.hp-row .hp-c{flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.hp-row .hp-x{flex:0 0 auto;font-size:.68rem;font-weight:800;color:var(--muted);max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp-row.go{background:rgba(224,138,0,.1);box-shadow:inset 0 0 0 1px rgba(224,138,0,.22)}
+.hp-row.go .hp-n{color:#8a5200}
+html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
+.hp-empty{grid-column:1/-1;padding:14px 8px;font-size:.8rem;color:var(--muted);text-align:center}
+.hp-foot{display:flex;align-items:center;gap:8px;padding:8px 12px 10px;border-top:1px solid var(--line);background:var(--bg)}
+.hp-lang{
+  flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:.74rem;cursor:pointer;
+}
+#langNote{flex:1 1 auto;min-width:0;font-size:.66rem;color:var(--muted);line-height:1.3}
+/* شاشات أوسع */
+@media(min-width:700px){
+  /* desktop mark keeps 48px */
+  header.top#hdr h1.brand{font-size:23px!important}
+  .hdr-goal{font-size:13px;margin-top:6px}
+  .hdr-field{height:48px;font-size:.86rem}
+  .hdr-chip{height:48px;font-size:.74rem;padding:0 12px}
+  .hp-list{grid-template-columns:1fr 1fr 1fr}
+  .hdr-palette{padding-top:8vh}
+}
+@media(min-width:1100px){
+  header.top#hdr .wrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(420px,600px);grid-template-rows:auto auto;column-gap:26px;align-items:center}
+  .hdr-top{grid-column:1;grid-row:1}
+  .hdr-goal{grid-column:1;grid-row:2;margin-top:4px}
+  .hdr-bar{grid-column:2;grid-row:1 / span 2;padding:0}
+}
+@media(max-width:400px){
+  .hdr-field{font-size:.78rem}
+  .hdr-field-kbd{display:none}
+}
+@media(max-width:339px){
+  .hdr-chip .t{display:none}
+  .brandmark{width:36px;height:36px}
+}
+@media(max-width:339px){
+  .hc-back span{display:none}
+}
+@media(max-width:360px){
+  header.top#hdr h1.brand{font-size:18px!important}
+  .hdr-goal{font-size:10.8px}
+  .hdr-chip{padding:0 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hp-sheet,.hdr-scrim{transition:none!important}
+}
+#secbar{display:none!important}
+</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <h1 class="brand">لاقيهالي</h1>
-    <div class="hlive">
-      <a id="hGold" class="hchip" href="#gold">الدهب <b>—</b></a>
-      <span id="hNew" class="hchip">جديد من آخر زيارة <b>—</b></span>
+<header class="top" id="hdr">
+  <div class="wrap hdr-wrap">
+    <div class="hdr-top">
+      <a class="hdr-brand" id="hdrBrand" href="#all" aria-label="لاقيهالي — الصفحة الرئيسية">
+        <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false"><circle cx="22" cy="20" r="13" stroke="currentColor" stroke-width="3.4"/><path d="M22 12.2 29 19.7H15L22 12.2Z" fill="var(--mark-gold,#e08a00)"/><path d="M17 19.7h10v8.7H17z" fill="var(--mark-gold,#e08a00)"/><path d="M33.4 30.6 41.8 39" stroke="currentColor" stroke-width="4.8" stroke-linecap="round"/></svg></span>
+        <h1 class="brand">لاقيهالي</h1>
+      </a>
+      <button type="button" class="hdr-theme" id="themeBtn" aria-label="الوضع الليلي">☾ ليلي</button>
     </div>
-    <div class="hdrbtns">
-      <button type="button" class="hbtn" id="themeBtn" aria-label="الوضع الليلي">☾ ليلي</button>
+    <p class="hdr-goal" id="hdrGoal"><span class="g-short">سوقك في شاشة واحدة.</span><span class="g-full">شقق تمليك ووظايف وعروض السوق في مكان واحد — بأسعار حقيقية ولينك لكل إعلان.</span></p>
+    <div class="hdr-bar">
+      <button type="button" class="hdr-field" id="hdrCmd" aria-expanded="false" aria-controls="hdrPalette" aria-haspopup="dialog">
+        <svg class="hdr-field-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M15.9 15.9 21 21"/></svg>
+        <span class="hdr-field-ph" id="hdrFieldPh">دوّر في الموقع… أو روح لقسم</span>
+        <span class="hdr-field-kbd" aria-hidden="true">/</span>
+      </button>
+      <a class="hdr-chip is-gold" id="hGold" href="#gold" title="سعر جرام الدهب عيار ٢١ — افتح قسم الدهب"><span class="dot" aria-hidden="true"></span><span class="t">الدهب</span><b>—</b></a>
+      <button type="button" class="hdr-chip is-new" id="hNew" title="جديد من آخر زيارة"><span class="dot" aria-hidden="true"></span><span class="t">جديد</span><b>—</b></button>
     </div>
-    <div class="tagline">دوّر مرة. شوف الكل.</div>
-    <div class="sub">شقق للبيع · وظايف · عروض تسوق · مقارنة أسعار · عملات · ذهب · مشغولات · ملابس · أحذية — كله في مكان واحد.</div>
-    <div class="gsearch">
-      <input type="search" id="qg" placeholder="ابحث في المتاجر: زبادي، أرز، لبن، جبنة…" aria-label="بحث في المتاجر">
-      <button type="button" id="goSearchG">بحث</button>
-      <button type="button" id="langBtn" class="langbtn" aria-label="تغيير اللغة" title="English">English</button>
-    </div>
-    <div id="langNote" hidden style="font-size:.72rem;opacity:.75;margin:2px 0 0">Translated from Arabic — the original language is Arabic.</div>
     <div class="status">
-
-      <div class="actionbar" id="actionbar">
-      </div>
+      <div class="actionbar" id="actionbar"></div>
       <button class="btn-copy" id="copyList" type="button">نسخ قائمة البحث</button>
-
+    </div>
+    <div class="hdr-legacy" hidden aria-hidden="true">
+      <input type="search" id="qg" tabindex="-1" placeholder="ابحث في المتاجر">
+      <button type="button" id="goSearchG" tabindex="-1">بحث</button>
     </div>
   </div>
+  <div class="hdr-compact" id="hdrCompact">
+    <a class="hc-mark" id="hdrCompactBrand" href="#all" aria-label="لاقيهالي — رجوع لكروت الأقسام"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><circle cx="22" cy="20" r="13" stroke="currentColor" stroke-width="3.4"/><path d="M22 12.2 29 19.7H15L22 12.2Z" fill="var(--mark-gold,#e08a00)"/><path d="M17 19.7h10v8.7H17z" fill="var(--mark-gold,#e08a00)"/><path d="M33.4 30.6 41.8 39" stroke="currentColor" stroke-width="4.8" stroke-linecap="round"/></svg></a>
+    <span class="hc-now" id="hdrCompactNow">الرئيسية</span>
+    <button type="button" class="hc-back" id="hdrBackCards" aria-label="رجوع لكروت الأقسام">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
+      <span>الأقسام</span>
+    </button>
+    <button type="button" class="hc-search" id="hdrCompactSearch" aria-label="بحث أو قسم">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M15.9 15.9 21 21"/></svg>
+    </button>
+  </div>
 </header>
+<div class="hdr-scrim" id="hdrScrim" hidden></div>
+<div class="hdr-palette" id="hdrPalette" role="dialog" aria-modal="true" aria-label="لوحة الأوامر — الأقسام والبحث" hidden>
+  <div class="hp-sheet">
+    <div class="hp-head">
+      <label class="hp-field">
+        <svg class="hp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M15.9 15.9 21 21"/></svg>
+        <input id="hdrPalInput" type="search" inputmode="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="دوّر أو اكتب اسم قسم…" aria-label="ابحث أو اختار قسم" aria-controls="hdrPalList">
+      </label>
+      <button type="button" class="hp-close" id="hdrPalClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="hp-meta">
+      <span class="hp-slogan">دوّر مرة. شوف الكل.</span>
+      <span class="hp-live" id="hdrPalLive"></span>
+    </div>
+    <div class="hp-list" id="hdrPalList" role="listbox" aria-label="أقسام الموقع"></div>
+    <div class="hp-foot">
+      <button type="button" id="langBtn" class="hp-lang">English</button>
+      <span id="langNote" hidden>Translated from Arabic — the original language is Arabic.</span>
+    </div>
+  </div>
+</div>
 <div id="prayerBar" aria-label="مواقيت الصلاة">
   <span id="pbClock" class="pbclock">--:--</span>
   <span class="pbsep">·</span>
@@ -1220,7 +1458,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-2348-953ebe";
+  var BUILD = "2026-12-23-2348-29769d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6219,22 +6457,23 @@ var FXAPT=(function(){
     },ms);
   });
 
-  // header live chips: gold price + new-since-last-visit
+  // header live chips: gold price + new-since-last-visit  (hdr v2: shared live state)
   (function(){
-    var g=document.getElementById("hGold"), n=document.getElementById("hNew");
+    var L=window.__AQ_LIVE=window.__AQ_LIVE||{gold:null,goldHref:"#gold",diff:null};
+    function fire(){ try{ window.dispatchEvent(new Event("aq-live")); }catch(e){} }
     fetch("gold.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){
-      if(!g||!j) return;
+      if(!j) return;
       var k=j.karat||{}, v=(k["21"]&&k["21"].sell)||j.k21||j.gold21;
-      if(v){ g.innerHTML="الدهب ٢١ <b>"+Number(v).toLocaleString("ar-EG")+"</b>"; g.href=j.source_url||"#gold"; }
+      if(v){ L.gold=Number(v); L.goldHref=j.source_url||"#gold"; fire(); }
     }).catch(function(){});
     try{
       var prev=parseInt(localStorage.getItem("aq_visit_count")||"0",10)||0;
       fetch("counts.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(c){
-        if(!n||!c) return;
+        if(!c) return;
         var tot=(c.apts||0)+(c.offers||0)+(c.news||0)+(c.jewel||0)+(c.clothes||0);
-        var diff=prev?Math.max(0,tot-prev):0;
-        n.innerHTML="جديد <b>"+(diff?("+"+Number(diff).toLocaleString("ar-EG")):"٠")+"</b>";
+        L.diff = prev? Math.max(0,tot-prev) : 0;
         localStorage.setItem("aq_visit_count",String(tot));
+        fire();
       }).catch(function(){});
     }catch(e){}
   })();
@@ -7193,6 +7432,309 @@ var FXAPT=(function(){
   if(sortSel) sortSel.onchange=render;
   window.addEventListener("aq-lang",render);
 })();
+</script>
+<script id="hdr-v2-js">
+(function(){
+  var H=document.getElementById('hdr'), P=document.getElementById('hdrPalette'),
+      SC=document.getElementById('hdrScrim'), IN=document.getElementById('hdrPalInput'),
+      LIST=document.getElementById('hdrPalList'), NOW=document.getElementById('hdrCompactNow'),
+      FIELD=document.getElementById('hdrCmd');
+  if(!H||!P||!IN||!LIST||!FIELD) return;
+
+  var LS_SEC='aq_hdr_sec', LS_Y='aq_hdr_y', LS_Q='aq_hdr_q';
+  var rows=[], selIdx=0, isOpen=false, closeT=0, lastSave=0;
+  var ICON={
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M15.9 15.9 21 21"/></svg>',
+    back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg>'
+  };
+
+  function ls(k,d){ try{ var v=localStorage.getItem(k); return v==null?d:v; }catch(e){ return d; } }
+  function lss(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function fmt(n){ try{ return Number(n).toLocaleString('ar-EG'); }catch(e){ return String(n); } }
+  function norm(s){
+    return String(s||'').replace(/[\u064B-\u0652\u0640\u200f\u200e]/g,'').replace(/[أإآٱ]/g,'ا')
+      .replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ؤئ]/g,'ء').replace(/\s+/g,' ').trim();
+  }
+  function isHome(){
+    return document.documentElement.hasAttribute('data-home') || document.body.classList.contains('wallmode');
+  }
+  function hdrH(){ var h=H.getBoundingClientRect().height; return h>0?Math.round(h):48; }
+
+  /* ---------- أقسام الموقع: من تابات الموقع نفسها ---------- */
+  function secList(){
+    return [].slice.call(document.querySelectorAll('.tab[data-tab]')).map(function(t){
+      var key=t.getAttribute('data-tab'), c=t.querySelector('.cnt');
+      var cnt=(c&&c.textContent)?c.textContent.replace(/[()\u00a0\s]/g,''):'';
+      var nm=t.textContent||'';
+      if(c&&c.textContent) nm=nm.replace(c.textContent,'');
+      nm=nm.replace(/[()\s]+/g,' ').trim();
+      return {key:key,name:nm||key,cnt:cnt,el:t};
+    });
+  }
+  function nameOf(key){
+    var s=secList().filter(function(x){ return x.key===key; })[0];
+    return s?s.name:'';
+  }
+  var ICON_FALLBACK={
+    apts:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 6v11H4V9z"/><path d="M9 20v-6h6v6"/></svg>',
+    offers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>',
+    jewel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l3 6-9 10L3 10z"/><path d="M3 10h18"/></svg>',
+    shoes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18v-3c-4 0-6-4-10-4H3z"/><path d="M3 17v2h18v-2"/></svg>'
+  };
+  function iconFor(key){
+    var w=document.querySelector('#swall .stile[data-skey="'+key+'"] .sicow');
+    return (w&&w.innerHTML)? w.innerHTML : (ICON_FALLBACK[key]||'');
+  }
+  function activeName(){
+    var a=document.querySelector('.tab.active[data-tab]');
+    if(!a) return '';
+    return nameOf(a.getAttribute('data-tab'))||'';
+  }
+  function updateNow(){
+    if(!NOW) return;
+    NOW.textContent = isHome()? 'الرئيسية' : (activeName()||'الرئيسية');
+    H.classList.toggle('is-home', isHome());
+  }
+
+  /* ---------- حالة حيّة: الدهب + جديد ---------- */
+  function renderLive(){
+    var L=window.__AQ_LIVE||{}, g=document.getElementById('hGold'),
+        gm=document.getElementById('hGoldMini'), n=document.getElementById('hNew'),
+        pl=document.getElementById('hdrPalLive');
+    var gv=(L.gold==null)?null:L.gold;
+    if(g){
+      var b=g.querySelector('b'); if(b) b.textContent = gv==null?'—':('٢١ · '+fmt(gv));
+      if(L.goldHref) g.setAttribute('href',L.goldHref);
+    }
+    if(gm){ var b2=gm.querySelector('b'); if(b2) b2.textContent = gv==null?'—':fmt(gv); }
+    if(n){
+      var d=(L.diff==null)?null:L.diff, b3=n.querySelector('b');
+      if(b3) b3.textContent = d==null?'—':('+'+fmt(d));
+      n.classList.toggle('on', d!=null && d>0);
+      var bar=document.querySelector('#hdr .hdr-bar'); if(bar) bar.classList.toggle('has-new', d!=null && d>0);
+    }
+    if(pl){
+      pl.innerHTML = (gv==null?'':'<span>الدهب ٢١ <b>'+fmt(gv)+'</b></span>')
+        + ((L.diff!=null && L.diff>0)?'<span> · جديد <b>+'+fmt(L.diff)+'</b></span>':'');
+    }
+  }
+  window.addEventListener('aq-live', renderLive);
+  renderLive();
+
+  /* ---------- آخر بحثين ---------- */
+  function recents(){
+    try{ var a=JSON.parse(localStorage.getItem(LS_Q)||'[]'); return Array.isArray(a)?a.slice(0,2):[]; }catch(e){ return []; }
+  }
+  function pushRecent(q){
+    q=String(q||'').trim(); if(q.length<2) return;
+    var a=recents().filter(function(v){ return norm(v)!==norm(q); });
+    a.unshift(q); lss(LS_Q, JSON.stringify(a.slice(0,2)));
+  }
+
+  /* ---------- التنقّل ---------- */
+  function goSection(key, y){
+    closePalette();
+    var t=document.querySelector('.tab[data-tab="'+key+'"]');
+    if(!t) return;
+    document.documentElement.removeAttribute('data-home');
+    document.body.classList.remove('wallmode');
+    var w=document.getElementById('swall'); if(w){ w.hidden=true; w.style.display='none'; }
+    t.click();
+    lss(LS_SEC,key);
+    setTimeout(function(){
+      var p=document.getElementById('panel-'+key), top;
+      if(y!=null && !isNaN(y)) top=y;
+      else top = p ? Math.max(0, p.getBoundingClientRect().top + (window.pageYOffset||0) - hdrH() - 6) : 0;
+      try{ window.scrollTo({top:top,behavior:'smooth'}); }catch(e){ window.scrollTo(0,top); }
+      lss(LS_Y, String(Math.round(top)));
+      updateNow();
+    }, 90);
+  }
+  function goHome(){
+    closePalette();
+    document.documentElement.setAttribute('data-home','1');
+    document.body.classList.add('wallmode');
+    var w=document.getElementById('swall'); if(w){ w.hidden=false; w.style.display=''; }
+    [].slice.call(document.querySelectorAll('section[id^="panel-"]')).forEach(function(p){ p.hidden=true; });
+    lss(LS_Y,'0');
+    try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+    setTimeout(updateNow,60);
+  }
+  function doSearch(q){
+    q=String(q||'').trim(); if(!q) return;
+    pushRecent(q);
+    closePalette();
+    var qg=document.getElementById('qg'), g=document.getElementById('goSearchG');
+    if(qg&&g){ qg.value=q; g.click(); }
+  }
+
+  /* ---------- لوحة الأوامر ---------- */
+  function head(txt){ var h=document.createElement('div'); h.className='hp-h'; h.textContent=txt; return h; }
+  function row(o){
+    var b=document.createElement('button');
+    b.type='button'; b.setAttribute('role','option'); b.setAttribute('aria-selected','false');
+    b.className='hp-row'+(o.wide?' wide':'')+(o.go?' go':'');
+    if(o.icon){ var i=document.createElement('span'); i.className='hp-i'; i.innerHTML=o.icon; b.appendChild(i); }
+    var n=document.createElement('span'); n.className='hp-n'; n.textContent=o.name; b.appendChild(n);
+    if(o.hint){ var x=document.createElement('span'); x.className='hp-x'; x.textContent=o.hint; b.appendChild(x); }
+    if(o.cnt){ var c=document.createElement('span'); c.className='hp-c'; c.textContent=o.cnt; b.appendChild(c); }
+    var sp=document.createElement('span'); sp.className='hp-sp'; b.appendChild(sp);
+    b.__run=o.run;
+    b.addEventListener('click', function(){ o.run(); });
+    return b;
+  }
+  function setSel(i){
+    if(!rows.length){ selIdx=-1; return; }
+    if(i<0) i=rows.length-1; if(i>=rows.length) i=0;
+    selIdx=i;
+    rows.forEach(function(r,j){ r.classList.toggle('sel', j===i); r.setAttribute('aria-selected', j===i?'true':'false'); });
+    try{ rows[i].scrollIntoView({block:'nearest'}); }catch(e){}
+  }
+  function render(q){
+    var nq=norm(q), secs=secList(), frag=document.createDocumentFragment(), first=null;
+    var hits=secs.filter(function(s){ return !nq || norm(s.name).indexOf(nq)>=0 || norm(s.key).indexOf(nq)>=0; });
+    var pref=null;
+    if(nq){ pref=hits.filter(function(s){ return norm(s.name).indexOf(nq)===0; })[0]||null; }
+    LIST.innerHTML='';
+    if(nq.length>=2){
+      var sr=row({go:true,wide:true,icon:ICON.search,name:'ابحث في المتاجر عن «'+String(q).trim()+'»',hint:'عروض',
+        run:function(){ doSearch(q); }});
+      frag.appendChild(sr); first=sr;
+    }
+    if(!nq){
+      var sec=ls(LS_SEC,''), y=parseInt(ls(LS_Y,''),10), nm=sec?nameOf(sec):'';
+      if(sec&&nm){
+        var rr=row({wide:true,icon:ICON.back,name:'كمّل اللي كنت فيه — '+nm,hint:'آخر مرة',
+          run:function(){ goSection(sec, isNaN(y)?null:y); }});
+        frag.appendChild(rr); if(!first) first=rr;
+      }
+      var rec=recents();
+      if(rec.length){
+        frag.appendChild(head('آخر بحثين'));
+        rec.forEach(function(v){
+          var r2=row({wide:true,icon:ICON.search,name:v,run:function(){ doSearch(v); }});
+          frag.appendChild(r2);
+        });
+      }
+      frag.appendChild(head('كل الأقسام ('+secs.length+')'));
+    }
+    var shown=0;
+    hits.forEach(function(s){
+      shown++;
+      var r=row({name:s.name,cnt:s.cnt,icon:iconFor(s.key),run:function(){ goSection(s.key,null); }});
+      frag.appendChild(r);
+      if(pref && s===pref) first=r;
+      else if(!first) first=r;
+    });
+    if(!shown && nq) frag.appendChild(head('مفيش قسم بالاسم ده'));
+    LIST.appendChild(frag);
+    rows=[].slice.call(LIST.querySelectorAll('.hp-row'));
+    setSel(first?rows.indexOf(first):0);
+  }
+
+  function openPalette(){
+    clearTimeout(closeT);
+    if(isOpen) return;
+    isOpen=true;
+    render('');
+    P.hidden=false; SC.hidden=false;
+    try{ document.documentElement.style.overflow='hidden'; }catch(e){}
+    FIELD.setAttribute('aria-expanded','true');
+    requestAnimationFrame(function(){ P.classList.add('on'); SC.classList.add('on'); });
+    setTimeout(function(){ try{ IN.focus({preventScroll:true}); }catch(e){ try{ IN.focus(); }catch(e2){} } }, 80);
+  }
+  function closePalette(){
+    if(!isOpen) return;
+    isOpen=false;
+    P.classList.remove('on'); SC.classList.remove('on');
+    FIELD.setAttribute('aria-expanded','false');
+    try{ document.documentElement.style.overflow=''; }catch(e){}
+    closeT=setTimeout(function(){ P.hidden=true; SC.hidden=true; IN.value=''; }, 190);
+    try{ FIELD.focus({preventScroll:true}); }catch(e){}
+  }
+
+  FIELD.addEventListener('click', openPalette);
+  var cs=document.getElementById('hdrCompactSearch'); if(cs) cs.addEventListener('click', openPalette);
+  var nw=document.getElementById('hNew'); if(nw) nw.addEventListener('click', openPalette);
+  var cl=document.getElementById('hdrPalClose'); if(cl) cl.addEventListener('click', closePalette);
+  SC.addEventListener('click', closePalette);
+  var back=document.getElementById('hdrBackCards');
+  if(back) back.addEventListener('click', function(){ if(isHome()){ try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);} } else goHome(); });
+  var brand=document.getElementById('hdrBrand');
+  if(brand) brand.addEventListener('click', function(ev){ ev.preventDefault(); goHome(); });
+  var cbrand=document.getElementById('hdrCompactBrand');
+  if(cbrand) cbrand.addEventListener('click', function(ev){ ev.preventDefault(); goHome(); });
+
+  IN.addEventListener('input', function(){ render(this.value); });
+  IN.addEventListener('keydown', function(e){
+    if(e.key==='ArrowDown'){ e.preventDefault(); setSel(selIdx+1); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); setSel(selIdx-1); }
+    else if(e.key==='Enter'){ e.preventDefault(); var r=rows[selIdx]; if(r&&r.__run) r.__run(); }
+    else if(e.key==='Escape'){ e.preventDefault(); closePalette(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(isOpen && e.key==='Escape'){ closePalette(); return; }
+    if(isOpen) return;
+    var t=e.target||{}, tag=(t.tagName||'').toLowerCase();
+    if(tag==='input'||tag==='textarea'||tag==='select'||t.isContentEditable) return;
+    if(e.key==='/' || ((e.ctrlKey||e.metaKey) && (e.key==='k'||e.key==='K'))){ e.preventDefault(); openPalette(); }
+  });
+
+  /* ---------- الهيدر المتقلّص ---------- */
+  var ticking=false;
+  function applyScroll(){
+    ticking=false;
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    var min=y>140;
+    if(H.classList.contains('is-min')!==min) H.classList.toggle('is-min',min);
+    H.classList.toggle('is-home', isHome());
+    if(min) updateNow();
+    var t=Date.now();
+    if(y>60 && t-lastSave>600){ lastSave=t; lss(LS_Y, String(Math.round(y))); }
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(applyScroll); } }, {passive:true});
+
+  document.addEventListener('click', function(ev){
+    var t=ev.target && ev.target.closest ? ev.target.closest('.tab[data-tab]') : null;
+    if(!t) return;
+    lss(LS_SEC, t.getAttribute('data-tab')); lss(LS_Y,'0');
+    setTimeout(updateNow, 60);
+  }, true);
+  window.addEventListener('hashchange', function(){ setTimeout(updateNow,120); });
+
+  /* كارت من كروت الأقسام: انزل على أول القسم بعد ما يفتح */
+  document.addEventListener('click', function(ev){
+    var a=ev.target && ev.target.closest ? ev.target.closest('#swall .stile[data-skey]') : null;
+    if(!a) return;
+    var key=a.getAttribute('data-skey');
+    lss(LS_SEC,key); lss(LS_Y,'0');
+    setTimeout(function(){
+      var pn=document.getElementById('panel-'+key); if(!pn) return;
+      var top=Math.max(0, pn.getBoundingClientRect().top + (window.pageYOffset||0) - hdrH() - 6);
+      try{ window.scrollTo({top:top,behavior:'smooth'}); }catch(e){ window.scrollTo(0,top); }
+      lss(LS_Y,String(Math.round(top)));
+      updateNow();
+    }, 140);
+  }, true);
+
+  /* ---------- ارتفاع الهيدر (هيدر ثابت + مساحة ثابتة في الصفحة) ---------- */
+  function measure(){
+    var min=H.classList.contains('is-min');
+    if(min) H.classList.remove('is-min');
+    var h=Math.round(H.getBoundingClientRect().height);
+    if(min) H.classList.add('is-min');
+    if(h>0) document.documentElement.style.setProperty('--hdr-h', h+'px');
+  }
+  if(window.requestAnimationFrame){ requestAnimationFrame(measure); } else { setTimeout(measure, 16); }
+  if(document.fonts && document.fonts.ready){ try{ document.fonts.ready.then(measure); }catch(e){} }
+  var rt=0;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(measure,150); });
+  window.addEventListener('orientationchange', function(){ setTimeout(measure,250); });
+
+  updateNow();
+  renderLive();
+})();
+
 </script>
 </body>
 </html>
