@@ -152,6 +152,7 @@
   #secbar{position:sticky;top:0;z-index:120;display:none;align-items:center;justify-content:space-between;gap:10px;width:min(100% - 24px,1600px);margin:8px auto;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 24px -20px rgba(8,38,36,.6)}
   #secbar.show{display:flex}
   body.wallmode #secbar{display:none !important}
+  body.wallmode section[id^="panel-"]{display:none !important}
   footer{background:var(--card);color:var(--ink);border-top:1px solid var(--line);padding:14px 0 18px;margin-top:8px}
   footer p{margin:4px 0;font-size:.82rem;color:var(--muted)}
   footer .sig{font-weight:900;color:var(--ink)}
@@ -855,7 +856,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1258-c43d0e";
+  var BUILD = "2026-12-23-1300-7db77f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
