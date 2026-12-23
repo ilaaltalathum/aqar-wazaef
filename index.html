@@ -570,7 +570,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0740-229cbb";
+  var BUILD = "2026-12-23-0743-22730a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2463,7 +2463,7 @@
     var rows0=(CROSS&&CROSS.rows)||[];
     var q=norm(state.cmpQ||"");
     var rows=q? rows0.filter(function(r){ return hit(r.item,q); }) : rows0.slice();
-    var mode=state.cmpMode||"3";
+    var mode=state.cmpMode||"all";
     var stSel=state.cmpStore||"all";
     var hasStore=function(r,name){
       return r.prices.some(function(p){
@@ -2487,6 +2487,7 @@
     }
     var chips=$("cmpChips"); chips.innerHTML="";
     var defs=[
+      {k:"all", label:"كل الأصناف", n:rows.filter(function(r){return (!stSel||stSel==="all"||hasStore(r,stSel));}).length},
       {k:"3", label:"٣ متاجر وأكتر", n:rows.filter(function(r){return (!stSel||stSel==="all"||hasStore(r,stSel)) && r.n>=3 && !r.check;}).length},
       {k:"2", label:"متجرين", n:rows.filter(function(r){return (!stSel||stSel==="all"||hasStore(r,stSel)) && r.n===2 && !r.check;}).length},
       {k:"check", label:"يحتاج تحقق", n:rows.filter(function(r){return (!stSel||stSel==="all"||hasStore(r,stSel)) && r.check;}).length}
@@ -2499,6 +2500,7 @@
     });
     var list=rows.filter(function(r){
       if(stSel!=="all" && !hasStore(r,stSel)) return false;
+      if(mode==="all") return true;
       if(mode==="check") return r.check;
       if(mode==="2") return r.n===2 && !r.check;
       return r.n>=3 && !r.check;
