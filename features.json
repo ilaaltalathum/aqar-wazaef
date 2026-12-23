@@ -473,6 +473,20 @@
      "v": "id=\"n-used\""
     }
    ]
+  },
+  {
+   "id": "tab-govjobs",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"govjobs\""
+    },
+    {
+     "type": "filters_first",
+     "v": "govjobs"
+    }
+   ]
   }
  ]
 }

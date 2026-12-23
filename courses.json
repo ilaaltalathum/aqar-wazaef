@@ -24,7 +24,9 @@
       "https://www.nti.sci.eg/dey/HireReady.html",
       "https://www.nti.sci.eg/dey/cat4m.php",
       "https://www.linkedin.com/feed/update/urn:li:activity:7538181427658543104"
-    ]
+    ],
+    "logo_local": "logos/nti-hireready-2027-01.webp",
+    "logo_url": "https://www.nti.sci.eg/images/logo.png"
   },
   {
     "id": "mcit-digilians-3",
@@ -50,7 +52,9 @@
     "sources": [
       "https://moe.gov.eg/ar/digital-pioneers/",
       "https://mcit.gov.eg/en/Human_Capacity/MCIT/Digilians_Initiative"
-    ]
+    ],
+    "logo_local": "logos/mcit-digilians-3.webp",
+    "logo_url": "https://mcit.gov.eg/Images/newlogoAr.png"
   },
   {
     "id": "oracle-apex-foundations",
@@ -73,7 +77,9 @@
     "availability": "on_demand",
     "apply_steps": "افتح مسار MyLearn، سجّل بحساب Oracle لو لزم، وابدأ المسار والتقييم.",
     "verification": "verified",
-    "sources": []
+    "sources": [],
+    "logo_local": "logos/oracle-apex-foundations.webp",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Oracle_logo.svg/500px-Oracle_logo.svg.png"
   },
   {
     "id": "iti-maharatech-python-basics",
@@ -99,7 +105,9 @@
     "sources": [
       "https://maharatech.gov.eg/course/index.php?categoryid=300",
       "https://maharatech.gov.eg/login/signup.php"
-    ]
+    ],
+    "logo_local": "logos/iti-maharatech-python-basics.webp",
+    "logo_url": "https://maharatech.gov.eg/pluginfile.php/1/theme_edumy/headerlogo1/1796795200/logoEN.png"
   },
   {
     "id": "cisco-python-essentials-1",
@@ -122,7 +130,9 @@
     "availability": "on_demand",
     "apply_steps": "افتح صفحة الكورس واضغط التسجيل عند ظهور زر الالتحاق، ثم استخدم حساب Cisco.",
     "verification": "verified",
-    "sources": []
+    "sources": [],
+    "logo_local": "logos/cisco-python-essentials-1.webp",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/500px-Cisco_logo_blue_2016.svg.png"
   },
   {
     "id": "google-ml-crash-course",
@@ -145,7 +155,9 @@
     "availability": "on_demand",
     "apply_steps": "افتح صفحة الكورس وابدأ أول وحدة؛ لا يوجد تقديم للالتحاق بدفعة.",
     "verification": "verified",
-    "sources": []
+    "sources": [],
+    "logo_local": "logos/google-ml-crash-course.webp",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/500px-Google_2015_logo.svg.png"
   },
   {
     "id": "ms-learn-python-fundamentals",
@@ -170,7 +182,9 @@
     "verification": "verified",
     "sources": [
       "https://learn.microsoft.com/en-us/training/support/faq"
-    ]
+    ],
+    "logo_local": "logos/ms-learn-python-fundamentals.webp",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Microsoft_logo_%282012%29.svg/500px-Microsoft_logo_%282012%29.svg.png"
   },
   {
     "id": "aws-educate",
@@ -195,7 +209,9 @@
     "verification": "official_open_signup_js_not_verified",
     "sources": [
       "https://aws.amazon.com/blogs/training-and-certification/aws-educate-expands-access-to-free-cloud-education/"
-    ]
+    ],
+    "logo_local": "logos/aws-educate.webp",
+    "logo_url": "https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png"
   },
   {
     "id": "itida-gigs",
@@ -218,7 +234,9 @@
     "availability": "cohort",
     "apply_steps": "صفحة التقديم تغلق التقديم حاليًا؛ تابع الإعلان عن الدفعة الجاية.",
     "verification": "verified",
-    "sources": []
+    "sources": [],
+    "logo_local": "logos/itida-gigs.webp",
+    "logo_url": "https://www.itida.gov.eg/Style%20Library/LINKDev/Img/itidaLogo.jpg"
   },
   {
     "id": "itida-train-to-hire",
@@ -241,6 +259,8 @@
     "availability": "cohort",
     "apply_steps": "صفحة التسجيل الرسمية تؤكد إن تسجيل الدفعة الحالية مغلق.",
     "verification": "verified",
-    "sources": []
+    "sources": [],
+    "logo_local": "logos/itida-train-to-hire.webp",
+    "logo_url": "https://www.itida.gov.eg/Style%20Library/LINKDev/Img/itidaLogo.jpg"
   }
 ]
