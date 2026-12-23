@@ -997,7 +997,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1728-c0a177";
+  var BUILD = "2026-12-23-1730-119bf9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5888,6 +5888,26 @@
       extra.innerHTML="";
       var vis=(D.visa&&D.visa.saudi_side&&D.visa.saudi_side.facts)||[];
       var hj=D.hajj||{};
+      var expiredTxt=T("انتهت ومبقتش متاحة","Ended — no longer available");
+      var noAnnounce=T("لسه مفيش إعلان رسمي","No official announcement yet");
+      function row(label,val,flag){
+        var d=document.createElement("div"); d.className="aptmeta"; d.style.margin="4px 0";
+        var b=document.createElement("b"); b.textContent=label+": "; d.appendChild(b);
+        var sp=document.createElement("span"); sp.textContent=(val===null||val===undefined||val==="")?T("غير متاح رسميًا","Not officially available"):val; d.appendChild(sp);
+        if(flag){ var t=document.createElement("span"); t.textContent=" · "+flag; t.style.cssText="font-weight:900;color:#b91c1c"; d.appendChild(t); }
+        return d;
+      }
+      var seasonBox=document.createElement("div"); seasonBox.style.cssText="margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(185,28,28,.06)";
+      var s1=document.createElement("div"); s1.style.fontWeight="900"; s1.textContent=T("موسم ","Season ")+(hj.current_season||""); seasonBox.appendChild(s1);
+      var l48=hj.egypt_lottery_1448||{};
+      var l49=hj.egypt_lottery_1449||hj.lottery_1449||null;
+      var r48=row(T("قرعة ١٤٤٨ — التقديم","1448 lottery — registration"),l48.registration_window,expiredTxt);
+      r48.style.opacity=".65"; seasonBox.appendChild(r48);
+      var r48b=row(T("قرعة ١٤٤٨ — القرعة","1448 lottery — draw"),l48.lottery_dates,expiredTxt);
+      r48b.style.opacity=".65"; seasonBox.appendChild(r48b);
+      if(l48.status){ var st=row(T("حالة ١٤٤٨","1448 status"),l48.status,T("انتهى","ended")); st.style.opacity=".65"; seasonBox.appendChild(st); }
+      seasonBox.appendChild(row(T("موسم ١٤٤٩","1449 season"), l49? (l49.registration_window||"") : noAnnounce, l49?null:null));
+      extra.appendChild(seasonBox);
       var box=document.createElement("details"); box.style.cssText="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0";
       var sum=document.createElement("summary"); sum.style.cssText="cursor:pointer;font-weight:900"; sum.textContent=T("التأشيرات والقرعة (رسمي)","Visa & lottery (official)"); box.appendChild(sum);
       var ul=document.createElement("ul"); ul.style.cssText="margin:8px 0;padding-inline-start:18px;font-size:.85rem;line-height:1.7";
