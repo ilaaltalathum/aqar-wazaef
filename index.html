@@ -1019,7 +1019,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1959-8f5539";
+  var BUILD = "2026-12-23-2004-2f7a0e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1928,6 +1928,7 @@
       var cur=j.salary_currency||"";
       c.appendChild(el("div","posted","الراتب: "+(j.salary_min?fmtN(j.salary_min):"?")+(j.salary_max?(" – "+fmtN(j.salary_max)):"")+" "+cur));
     } else c.appendChild(el("div","posted","الراتب: مش معلن"));
+    if(j.link_dead){ var lbd=el("span","badge","اللينك الأصلي مش شغال · ٤٠٤"); lbd.style.cssText="background:#fee2e2;color:#991b1b;font-weight:800"; c.appendChild(lbd); }
     var dlb=jobDeadlineBadge(j); if(dlb) c.appendChild(dlb); else c.appendChild(el("div","posted","آخر ميعاد: مش معلن"));
     c.appendChild(relLine("نازل", j.posted_at||j.posted, "المصدر مش بينشر تاريخ الإعلان"));
     var comp=el("div","meta"); var s=el("span"); s.appendChild(el("b",null,j.company||"")); comp.appendChild(s); c.appendChild(comp);
