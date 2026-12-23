@@ -594,7 +594,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0850-8fbd90";
+  var BUILD = "2026-12-23-0852-338129";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1811,14 +1811,14 @@
     stampStores();
     var box=$("storeChips"); box.innerHTML="";
     var st=stores();
-    var total=allOffers().filter(function(o){return !o.unv;}).length;
+    var total=allOffers().filter(function(o){return !o.ref && !o.unv;}).length;
     var cOk=function(o){ return state.cat==="all" || o.category===state.cat; };
     var qn=norm(state.qo);
     var cQ=function(o,stName){ return !qn || hit(o.item,qn) || hit(stName||"",qn); };
     var countFor=function(x){
       var arr=(x.offers||[]).filter(cOk).filter(function(o){ return cQ(o,x.name); });
-      if(x.name==="طلبات") return arr.filter(function(o){return o.ref;}).length;
-      return arr.filter(function(o){return !o.ref && !o.unv;}).length;
+      if(x.name==="طلبات") return arr.filter(function(o){return o.ref && !o.branch;}).length;
+      return arr.filter(function(o){return !o.ref || o.branch;}).length;
     };
     var allN=function(){
       var n=0; st.forEach(function(x){ if(x.name==="طلبات") return; n+=countFor(x); }); return n;
@@ -2159,7 +2159,7 @@
         nm.appendChild(av);
         nm.appendChild(document.createTextNode((st.name||"")+(st.verified?" \u2705":"")));
         head.appendChild(nm);
-        var badgeN = refsOnly ? allMine.filter(function(o){return o.ref;}).length : mine.filter(function(o){return !o.unv;}).length;
+        var badgeN = refsOnly ? allMine.filter(function(o){return o.ref;}).length : mine.length;
         head.appendChild(el("span","badge", st.placeholder ? "قريبًا" : (String(badgeN)+" عرض")));
         c.appendChild(head);
         if(refsOnly){
