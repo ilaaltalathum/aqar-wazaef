@@ -1,0 +1,45 @@
+import json,io,sys,os
+AQ=os.path.dirname(os.path.abspath(__file__))+'/'
+d=json.load(io.open(AQ+'offers.json',encoding='utf-8'))
+KEYWORDS=["أرز","لبن","مرتبة","سرير","زبادي","شاي","سكر","زيت","حفاضات","شامبو"]
+def norm(s):
+    s=str(s or '').lower()
+    for a,b in [('أ','ا'),('إ','ا'),('آ','ا'),('ى','ي'),('ة','ه')]: s=s.replace(a,b)
+    return s
+out={'updated':d.get('updated'),'total':0,'per_store':{},'with_img':0,'with_desc':0,'search':{},'cats':{}}
+cats={}
+for st in d['stores']:
+    n=0; im=0; de=0
+    for o in st['offers']:
+        n+=1
+        if o.get('img'): im+=1
+        if (o.get('desc') or '').strip(): de+=1
+        c=o.get('category')
+        if c: cats[c]=cats.get(c,0)+1
+    out['per_store'][st['name']]={'offers':n,'img':im,'desc':de}
+    out['total']+=n; out['with_img']+=im; out['with_desc']+=de
+for k in KEYWORDS:
+    nk=norm(k)
+    cnt=0
+    for st in d['stores']:
+        for o in st['offers']:
+            if o.get('ref'): continue
+            if nk in norm(o.get('item')): cnt+=1
+    out['search'][k]=cnt
+out['cats']=cats
+p=AQ+('baseline.json' if len(sys.argv)<2 else sys.argv[1])
+io.open(p,'w',encoding='utf-8').write(json.dumps(out,ensure_ascii=False,indent=1))
+print(json.dumps({k:v for k,v in out.items() if k not in ('cats','per_store')},ensure_ascii=False))
+if len(sys.argv)>2:
+    base=json.load(io.open(AQ+'baseline.json',encoding='utf-8'))
+    worse=[]
+    for k in ('total','with_img','with_desc'):
+        if out[k]<base[k]: worse.append(f"{k}: {base[k]} -> {out[k]}")
+    for st,v in out['per_store'].items():
+        b=base['per_store'].get(st)
+        if b and v['offers']<b['offers']: worse.append(f"{st}: {b['offers']} -> {v['offers']}")
+        if b and v['img']<b['img']: worse.append(f"{st} img: {b['img']} -> {v['img']}")
+    for k,v in out['search'].items():
+        if v<base['search'].get(k,0): worse.append(f"search {k}: {base['search'][k]} -> {v}")
+    print('REGRESSIONS:' if worse else 'OK — no regressions')
+    for w in worse: print(' -',w)
