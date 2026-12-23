@@ -66,8 +66,13 @@ add("gold","ذهب",counts.get('gold'),[],())
 add("housing","إسكان",counts.get('housing'),[],())
 add("courses","كورسات",counts.get('courses'),[],())
 add("used","مستعمل",counts.get('used'),[],())
-for k,nm in (("gov","خدمات حكومية"),("health","الصحة"),("init","مبادرات")):
-    add(k,nm,None,[],())
+def arr(p):
+    j=L(p,[]) or []
+    if isinstance(j,dict): j=j.get('items') or j.get('rows') or []
+    return j
+for k,nm,f in (("gov","خدمات حكومية","gov-services.json"),("health","الصحة","health.json"),("init","مبادرات","initiatives.json")):
+    rows=arr(f)
+    add(k,nm,len(rows) or None,rows,('posted_at','published_at','updated_at','seen'))
 out={"generated_at":now.isoformat(timespec='seconds'),"sections":secs}
 io.open('sections.json','w',encoding='utf-8').write(json.dumps(out,ensure_ascii=False,separators=(',',':')))
 print('sections',len(secs),'bytes',os.path.getsize('sections.json'))
