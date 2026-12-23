@@ -560,7 +560,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0733-a0fe6c";
+  var BUILD = "2026-12-23-0735-3ff061";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2609,10 +2609,7 @@
     t.onclick=function(){
       state.tab=t.getAttribute("data-tab");
       document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x===t);});
-      $("panel-apts").hidden = state.tab!=="apts";
-      $("panel-jobs").hidden = state.tab!=="jobs";
-      $("panel-offers").hidden = state.tab!=="offers";
-      if($("panel-cmp")) $("panel-cmp").hidden = state.tab!=="cmp";
+      document.querySelectorAll('section[id^="panel-"]').forEach(function(pn){ pn.hidden = (pn.id !== "panel-"+state.tab); });
       if(state.tab==="offers"){ ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); }); }
       if(state.tab==="cmp"){ loadCross().then(function(){ renderCmp(); }); }
       if(state.tab==="apts"){ renderResults(); }
