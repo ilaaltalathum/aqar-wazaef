@@ -707,7 +707,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1136-fa123e";
+  var BUILD = "2026-12-23-1140-e80041";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2661,12 +2661,18 @@
     head.appendChild(el("div","storename",label));
     host.appendChild(head);
     var row=el("div","fgroup");
+    var _cuts={"1h":3600e3,"24h":86400e3,"7d":7*86400e3};
+    var cntH=function(k){ var c=_cuts[k]||86400e3; return hist.filter(function(r){ var t=Date.parse(r.at); return !isNaN(t) && (now-t)<=c && r[pick]!==null && r[pick]!==undefined; }).length; };
     [["1h","آخر ساعة"],["24h","آخر ٢٤ ساعة"],["7d","آخر ٧ أيام"]].forEach(function(r){
+      var n=cntH(r[0]);
       var b=el("button","chip"+(rng===r[0]?" active":""),r[1]); b.type="button";
-      b.onclick=function(){ opts.range=r[0]; renderHistory(host,opts); };
+      b.appendChild(el("span","cnt",String(n)));
+      if(n<2){ b.disabled=true; b.style.opacity=".45"; b.title="مفيش قراءات كفاية في الفترة دي"; }
+      b.onclick=function(){ if(n<2) return; opts.range=r[0]; renderHistory(host,opts); };
       row.appendChild(b);
     });
     host.appendChild(row);
+    host.appendChild(el("div","posted","الشرايح دي بتغيّر الرسم بس — سعر النهاردة فوق مش مرتبط بفترة."));
     if(pts.length<2){
       host.appendChild(el("div","posted","بنبدأ نسجّل من دلوقتي — الرسم هيتكوّن خلال ساعات ("+fmt(pts.length)+" قراءة)"));
       return;
@@ -2703,11 +2709,20 @@
       head.appendChild(el("span","badge",srcTxt.indexOf("isagha")>=0?"آي صاغة":(srcTxt?"goldinegypt":"—")));
       host.appendChild(head);
       var r1=el("div","fgroup");
+      var _cut={"24h":86400e3,"7d":7*86400e3,"30d":30*86400e3,"year":370*86400e3};
+      var cntFor=function(k){
+        var c=_cut[k]||370*86400e3;
+        return (GCHART.all||[]).filter(function(r){ var t=Date.parse(r.t); if(isNaN(t)) return false; if(k==="24h"&&r.kind!=="intraday") return false; return (now-t)<=c && r[pick]!==null && r[pick]!==undefined; }).length;
+      };
       [["24h","٢٤ ساعة"],["7d","٧ أيام"],["30d","٣٠ يوم"],["year","سنة"]].forEach(function(r){
+        var n=cntFor(r[0]);
         var b=el("button","chip"+(rng===r[0]?" active":""),r[1]); b.type="button";
-        b.onclick=function(){ GCHART.range=r[0]; draw(); }; r1.appendChild(b);
+        b.appendChild(el("span","cnt",String(n)));
+        if(n<3){ b.disabled=true; b.style.opacity=".45"; b.title="مفيش نقط كفاية في الفترة دي"; }
+        b.onclick=function(){ if(n<3) return; GCHART.range=r[0]; draw(); }; r1.appendChild(b);
       });
       host.appendChild(r1);
+      host.appendChild(el("div","posted","الشرايح دي بتغيّر الرسم البياني بس — أسعار النهاردة فوق مش مرتبطة بفترة."));
       var r2=el("div","fgroup");
       [["gold21","عيار ٢١"],["gold24","عيار ٢٤"],["usd","الدولار"]].forEach(function(r){
         var b=el("button","chip"+(pick===r[0]?" active":""),r[1]); b.type="button";
@@ -3802,7 +3817,7 @@
       var mk=function(k,label,n){
         var b=el("button","chip"+(stSel===k?" active":""),label);
         b.type="button"; b.appendChild(el("span","cnt",String(n)));
-        b.onclick=function(){ state.cmpStore=k; state.cmpShown=12; renderCmp(); };
+        b.onclick=function(){ state.cmpStore=k; state.cmpShown=48; renderCmp(); };
         sc.appendChild(b);
       };
       mk("all","كل المتاجر",rows.filter(modeOk).length);
@@ -3818,7 +3833,7 @@
     defs.forEach(function(d){
       var b=el("button","chip"+(mode===d.k?" active":""),d.label);
       b.type="button"; b.appendChild(el("span","cnt",String(d.n)));
-      b.onclick=function(){ state.cmpMode=d.k; state.cmpShown=12; renderCmp(); };
+      b.onclick=function(){ state.cmpMode=d.k; state.cmpShown=48; renderCmp(); };
       chips.appendChild(b);
     });
     var list=rows.filter(function(r){
@@ -3830,7 +3845,7 @@
     });
     TABTOTAL.cmp=list.length;
     var cc=$("cmpCount");
-    if(cc){ cc.hidden=false; cc.textContent=fmt(list.length)+" صنف · بتشوف "+fmt(Math.min(state.cmpShown||12,list.length))+(mode==="check"?" · أسعار مختلفة جدًا":" · مرتب بالأرخص"); }
+    if(cc){ cc.hidden=false; var _sh=Math.min(state.cmpShown||12,list.length); cc.textContent=fmt(list.length)+" صنف"+(_sh<list.length?(" · بتشوف "+fmt(_sh)):"")+(mode==="check"?" · أسعار مختلفة جدًا":" · مرتب بالأرخص"); }
     if(!list.length){
       var msg=(state.cmpQ? ("مفيش نتايج لـ«"+String(state.cmpQ).trim()+"»") : "مفيش أصناف")+(stSel!=="all"?(" في "+stSel):"")+" في القسم ده — جرّب كلمة تانية أو «كل المتاجر».";
       box.appendChild(el("div","empty",msg)); arabizeBody(); return;
