@@ -186,7 +186,12 @@
   .chips:empty,.filters:empty,.resultcount:empty,#liveOut:empty,#liveProg:empty,#cmpCount:empty,#aptFields:empty,#branchBox:empty,#cmpBox:empty{display:none !important}
   #swall .stile .snm{font-size:.95rem}
   #swall .stile .scnt{font-size:1.45rem}
-  @media(max-width:520px){#swall .stile .snm{font-size:1rem}#swall .stile .scnt{font-size:1.5rem}}
+  @media(max-width:520px){#swall .stile .snm{font-size:1rem}#swall .stile .scnt{font-size:1.5rem}
+    header.top .tagline,header.top .sub{display:none}
+    header.top .wrap{gap:8px;padding:8px 0}
+    .gsearch input{width:100%}
+    #introBox{max-height:88px;overflow:hidden}
+  }
   @media(max-width:520px){
     .actionbar{display:flex !important;gap:6px;align-items:center;inset-inline:8px !important;width:auto !important;max-width:none !important;justify-content:space-between}
     .actionbar .btn-refresh,.actionbar .btn-all,.actionbar .btn-cart,.actionbar .btn-copy{flex:1 1 0;min-width:0;white-space:nowrap;font-size:.72rem;padding:9px 6px;text-align:center}
@@ -196,7 +201,15 @@
     .row2 .btnsearch{flex:1 1 100%;width:100%;box-sizing:border-box}
     #introBar{max-width:100%}
   }
-  #swall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin:12px auto 0;width:min(100% - 32px,1600px)}
+  #swall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px auto 0;width:min(100% - 32px,1600px)}
+  @media(min-width:640px){#swall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:1100px){#swall{grid-template-columns:repeat(6,minmax(0,1fr))}}
+  #bottombar{position:fixed;inset-inline:0;bottom:0;z-index:120;display:flex;gap:12px;align-items:center;justify-content:space-around;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(12,32,30,.96);border-top:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+  #bottombar .bbtn{flex:1 1 0;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.10);color:#eafaf7;font-family:inherit;font-weight:800;font-size:.86rem;cursor:pointer}
+  #bottombar .bbtn:active{transform:translateY(1px)}
+  #navfab{position:static;width:44px;height:44px;min-height:44px;flex:0 0 44px;border-radius:12px}
+  body{padding-bottom:72px}
+  #reqNote:empty{display:none}
   #swall .stile{position:relative;display:block;min-height:104px;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;background:#0f766e;box-shadow:0 10px 24px -18px rgba(8,38,36,.5)}
   #swall .stile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
   #swall .stile .sgrad{position:absolute;inset:0;background:linear-gradient(to top,rgba(4,26,24,.92),rgba(4,26,24,.28) 60%,rgba(4,26,24,.05))}
@@ -495,7 +508,7 @@
   .progpc{min-width:44px;text-align:center;color:#0f766e;font-weight:700;unicode-bidi:isolate;font-size:1rem;font-variant-numeric:tabular-nums}
   .progerr{font-size:.62rem;color:#b45309;min-width:64px;text-align:center}
   .empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:.9rem}
-  footer{border-top:1px solid var(--line);background:#fff;padding:16px 0 26px;color:var(--muted);font-size:.76rem}
+  footer{border-top:1px solid var(--line);background:var(--card);padding:16px 0 26px;color:var(--muted);font-size:.76rem}
   footer p{margin:4px 0}
   .toast{
     position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90vw;
@@ -576,9 +589,7 @@
     <div class="status">
 
       <div class="actionbar" id="actionbar">
-        <button class="btn-refresh" id="refresh" type="button"><span class="spin"></span><span id="refreshLabel">تحديث البيانات</span></button>
-        <button class="btn-all" id="refreshAll" type="button">تحديث الكل</button>
-        <button class="btn-cart" id="cartBtn" type="button">السلة (٠)</button>
+        <button class="btn-cart" id="cartBtn" type="button" aria-label="السلة">🛒 <span id="cartCount">٠</span></button>
       </div>
       <button class="btn-copy" id="copyList" type="button">نسخ قائمة البحث</button>
 
@@ -618,7 +629,11 @@
     </div>
 
 <div id="secbar"><span class="secnow" id="secnow">عقارات وأراضي</span><button type="button" id="secback">الأقسام ▴</button></div>
-<button type="button" id="navfab" aria-label="كل الأقسام" aria-expanded="false">☰</button>
+<div id="bottombar">
+  <button type="button" id="refreshAll" class="bbtn" aria-label="تحديث">⟳ تحديث</button>
+  <button type="button" id="cartBtn2" class="bbtn" aria-label="السلة">🛒 السلة (<span id="cartCount2">٠</span>)</button>
+  <button type="button" id="navfab" aria-label="كل الأقسام" aria-expanded="false">☰</button>
+</div>
 <div id="navback"></div>
 <aside id="navdrawer" aria-label="كل الأقسام"><div class="dhead">كل الأقسام</div><div id="navlist"></div></aside>
 <div class="tabsfade"><nav class="tabs wrap" role="tablist">
@@ -876,7 +891,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1339-6c8f51";
+  var BUILD = "2026-12-23-1350-1411d0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1306,7 +1321,21 @@
     var wrap=el("div","galwrap");
     var ph=el("div","aptph");
     ph.style.cssText="width:100%;height:150px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#0d5b52,#0f766e);color:#e7fbf6;font-weight:800;font-size:.9rem";
-    ph.textContent=(r.area||"شقة")+(r.deal==="rent"?" · إيجار":" · تمليك")+" — مفيش صورة في الإعلان";
+    ph.style.flexDirection="column"; ph.style.padding="10px 12px"; ph.style.textAlign="center";
+    var _h=el("div","",(r.area||"شقة")+(r.deal==="rent"?" · إيجار":" · تمليك")); _h.style.cssText="font-size:.86rem;opacity:.92";
+    ph.appendChild(_h);
+    var _specs=[];
+    if(r.r) _specs.push(arNum(r.r,0)+" غرف");
+    if(r.b) _specs.push(arNum(r.b,0)+" حمام");
+    if(r.m2) _specs.push(arNum(r.m2,0)+" م²");
+    if(r.f) _specs.push(r.f);
+    if(r.fu===true||r.fu==="yes"||r.fu==="مفروش") _specs.push("مفروش");
+    if(r.fl) _specs.push("دور "+arNum(r.fl,0));
+    if(r.pm) _specs.push(r.pm);
+    if(_specs.length){
+      var _sp=el("div","",_specs.slice(0,5).join(" · ")); _sp.style.cssText="font-size:.78rem;font-weight:700;opacity:.95;line-height:1.7";
+      ph.appendChild(_sp);
+    }
     wrap.appendChild(ph); return wrap;
   }
   function gallery(r){
@@ -4296,7 +4325,7 @@
   function load(opts){
     opts=opts||{};
     var silent=!!opts.silent, initial=!!opts.initial;
-    var btn=$("refresh");
+    var btn=$("refresh")||$("refreshAll");
     if(!silent){btn.classList.add("loading"); $("refreshLabel").textContent="بيحدّث…";}
     var emb=embedded();
     var p=(initial&&emb)?Promise.resolve(emb):(emb?fetchEmbedded():fetchJson());
@@ -4551,6 +4580,13 @@
   addClearButtons();
   if(applyHash()){ var ht=location.hash.replace("#","").split("?")[0]; if(ht) setTimeout(function(){ goTab(ht); },300); }
   $("cartBtn").onclick=openCart;
+  (function(){
+    var c2=$("cartBtn2"); if(c2) c2.onclick=openCart;
+    var ra=$("refreshAll"); if(ra) ra.onclick=function(){ LAST_LOAD_AT=Date.now(); doRefresh(false); };
+    var cc=$("cartCount2"), c1=$("cartCount");
+    function sync(){ var t=(c1&&c1.textContent)||"٠"; if(cc) cc.textContent=t; }
+    setInterval(sync,800); sync();
+  })();
   $("cartClose").onclick=closeCart;
   $("cartScrim").onclick=closeCart;
   document.addEventListener("keydown",function(e){ if(e.key==="Escape" && isCartOpen()) closeCart(); });
