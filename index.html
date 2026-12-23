@@ -1832,7 +1832,8 @@
         head.appendChild(el("div","storename","نتايج طلبك: "+(j.scope||"")));
         head.appendChild(el("span","badge",fmt(j.count)+" إعلان"));
         host.appendChild(head);
-        host.appendChild(el("p","desc","آخر تحديث: "+seenLabel(j.updated_at)+" · مرتب من الأرخص"));
+        host.appendChild(el("p","desc","اتأكدنا منه: "+seenLabel(j.updated_at)+" · مرتب من الأرخص"));
+        if(j.status){ host.appendChild(el("p","desc",j.status)); }
         (j.items||[]).slice(0,24).forEach(function(it){
           var row=el("div","resrow");
           var top=el("div","restop");
