@@ -230,7 +230,7 @@
   #swall .stile .sgrad{position:absolute;inset:0;background:linear-gradient(to top,rgba(4,26,24,.92),rgba(4,26,24,.28) 60%,rgba(4,26,24,.05))}
   #swall .stile .sin{position:relative;padding:9px 10px;display:flex;flex-direction:column;gap:2px;height:100%;justify-content:flex-end}
   #swall .stile .snm{font-weight:900;font-size:.84rem;line-height:1.2}
-  #swall .stile .scnt{font-weight:900;font-size:1.15rem;line-height:1.1}
+  #swall .stile .scnt{font-weight:900;font-size:1.15rem;line-height:1.1;unicode-bidi:isolate;direction:ltr;text-align:right}
   #swall .stile .snew{position:absolute;top:7px;inset-inline-start:7px;background:#e08a00;color:#fff;font-size:.66rem;font-weight:900;padding:2px 7px;border-radius:999px}
   #swall .stile .sspk{position:absolute;top:7px;inset-inline-end:7px;width:46px;height:18px;opacity:.9}
   #swall .stile .sspk svg{width:100%;height:100%;display:block}
@@ -905,7 +905,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1410-bde406";
+  var BUILD = "2026-12-23-1411-9daa95";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4371,7 +4371,8 @@
         console.error(e);
       })
       .then(function(){
-        btn.classList.remove("loading"); $("refreshLabel").textContent="تحديث البيانات";
+        if(btn) btn.classList.remove("loading");
+        var _rl=$("refreshLabel"); if(_rl) _rl.textContent="تحديث";
       });
   }
 
