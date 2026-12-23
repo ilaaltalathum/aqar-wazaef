@@ -703,7 +703,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1122-03fa1e";
+  var BUILD = "2026-12-23-1123-2859e3";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1586,21 +1586,34 @@
         updateTabCounts();
         state.data.stores=(j.stores||[]).map(function(x){ return {name:x.name,offers:[],verified:x.verified,note:x.note,url:x.url,_file:x.file,_count:x.count}; });
         renderStores(); renderCatChips(); renderOffers();
-        var jobs=(j.stores||[]).map(function(x){
-          return fetch(x.file+"?v="+encodeURIComponent(BUILD),{cache:"no-store"})
-            .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
-            .then(function(sd){
-              var target=state.data.stores.filter(function(y){ return y.name===sd.name; })[0];
-              if(target){ target.offers=sd.offers||[]; }
-              renderStores(); renderCatChips(); renderOffers();
-            })
-            .catch(function(){ /* one store failing must not break the page */ });
-        });
-        return Promise.allSettled ? Promise.allSettled(jobs) : Promise.all(jobs);
+        /* load a small top-offers sample for the "all stores" view, and fetch each store's file only when opened */
+        return fetch("offers/top.json?v="+encodeURIComponent(BUILD),{cache:"no-store"})
+          .then(function(r){ return r.ok?r.json():null; })
+          .then(function(t){
+            var rows=(t&&t.offers)||[];
+            rows.forEach(function(o){
+              var target=state.data.stores.filter(function(y){ return y.name===o.store; })[0];
+              if(target){ target.offers.push(o); }
+            });
+            state.data.stores.forEach(function(st){ st._partial=true; });
+            renderStores(); renderCatChips(); renderOffers();
+          })
+          .catch(function(){ /* sample failing must not break the page */ });
       })
       .then(function(){ offersLoaded=true; renderStores(); renderCatChips(); renderOffers(); })
       .catch(function(e){ offersPromise=null; throw e; });
     return offersPromise;
+  }
+  function ensureStoreFull(name){
+    if(!name||name==="all") return Promise.resolve();
+    var st=state.data.stores.filter(function(y){ return y.name===name; })[0];
+    if(!st || !st._partial || st._loading) return Promise.resolve();
+    st._loading=true;
+    return fetch(st._file+"?v="+encodeURIComponent(BUILD),{cache:"no-store"})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(sd){ if(sd){ st.offers=sd.offers||[]; st._partial=false; } })
+      .catch(function(){})
+      .then(function(){ st._loading=false; renderStores(); renderCatChips(); renderOffers(); });
   }
   function ensureOffers(){
     if(stores().length && stores().some(function(x){return (x.offers||[]).length;})){ offersLoaded=true; return Promise.resolve(); }
@@ -2327,6 +2340,7 @@
   }
   function renderOffers(){
     stampStores();
+    if(state.store && state.store!=="all"){ ensureStoreFull(state.store); }
     var box=$("offers");
     var hasRows=stores().some(function(x){ return (x.offers||[]).length; });
     if(!hasRows){
