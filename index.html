@@ -692,7 +692,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1118-5dca48";
+  var BUILD = "2026-12-23-1119-579e51";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2157,7 +2157,7 @@
     {k:"b2", label:"٢٥–٥٠", min:25, max:50},
     {k:"b3", label:"٥٠–١٠٠", min:50, max:100},
     {k:"b4", label:"١٠٠–٢٥٠", min:100, max:250},
-    {k:"b5", label:"فوق ٢٥٠", min:250, max:null}
+    {k:"b5", label:"فوق ٢٥٠", min:250, max:null, minExclusive:true}
   ];
   var TIME_BANDS=[{k:0,label:"كل الأوقات"},{k:1,label:"آخر ٢٤ ساعة"},{k:3,label:"آخر ٣ أيام"},{k:7,label:"آخر أسبوع"},{k:30,label:"آخر شهر"}];
   function renderRangeChips(){
@@ -2167,12 +2167,12 @@
       var base=filterOffers({pmin:null,pmax:null,sinceDays:0});
       PRICE_BANDS.forEach(function(b){
         var n=base.filter(function(o){
-          if(b.min!==null && (o.price||0)<b.min) return false;
+          if(b.min!==null && (b.minExclusive ? (o.price||0)<=b.min : (o.price||0)<b.min)) return false;
           if(b.max!==null && (o.price||0)>b.max) return false;
           return true;
         }).length;
         var btn=el("button","chip"+((state.pmin===b.min && state.pmax===b.max)?" active":""),b.label);
-        btn.type="button"; btn.appendChild(el("span","cnt",String(n)));
+        btn.type="button"; btn.appendChild(el("span","cnt"," ("+fmt(n)+")"));
         btn.onclick=function(){ state.pmin=b.min; state.pmax=b.max; renderRangeChips(); renderOffers(); };
         pc.appendChild(btn);
       });
@@ -2397,7 +2397,7 @@
         if(moreN>0 && state.store==="all"){
           var mb=el("button","go","المزيد ("+fmt(moreN)+")");
           mb.type="button";
-          mb.onclick=function(){ state.store=st.name; state.offShow=24; renderStores(); renderOffers(); };
+          mb.onclick=function(){ state.store=st.name; state.offShow=shownCount+60; renderStores(); renderOffers(); };
           foot.appendChild(mb);
         } else if(moreN>0){
           var mb2=el("button","go","شوف المزيد (+"+fmt(Math.min(60,moreN))+")");
