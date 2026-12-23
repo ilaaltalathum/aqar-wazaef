@@ -903,7 +903,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1528-ac4d50";
+  var BUILD = "2026-12-23-1540-889294";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4911,62 +4911,30 @@
     var pts=vals.map(function(v,i){ return (i*step).toFixed(1)+","+(h-(v/max)*(h-2)-1).toFixed(1); }).join(" ");
     return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" points="'+pts+'"/></svg>';
   }
-  var WALL_SECS=null;
   function initWall(){
     var host=document.getElementById("swall"); if(!host) return;
-    function useSections(secs){
-      if(!secs||!secs.length){ console.error("WALL: no sections to build"); return false; }
-      var frag=document.createDocumentFragment();
-      var prevHost=host; host=frag;
-      secs.forEach(function(sc){ try{
+    fetch("sections.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok? r.json():null; }).then(function(j){
+      var secs=(j&&j.sections)||[]; if(!secs.length) return;
+      host.innerHTML="";
+      secs.forEach(function(sc){
         var a=document.createElement("a");
         a.className="stile"+(sc.newest_img?"":" nop");
         a.href="#"+sc.key;
         a.setAttribute("data-skey",sc.key);
-        a.setAttribute("aria-label",sc.name+" — "+(sc.count===null||sc.count===undefined?"مش معلن":sc.count));
-        if(sc.newest_img){
-          var im=document.createElement("img"); im.src=DATA_BASE+encodeURI(sc.newest_img); im.alt=""; im.loading="lazy";
-          im.referrerPolicy="no-referrer"; im.onerror=function(){ this.remove(); a.classList.add("nop"); };
-          a.appendChild(im);
-        }
+        if(sc.newest_img){ var im=document.createElement("img"); im.src=encodeURI(sc.newest_img); im.alt=""; im.loading="lazy"; im.referrerPolicy="no-referrer"; a.appendChild(im); }
         var g=document.createElement("div"); g.className="sgrad"; a.appendChild(g);
-        if(sc.new_24h>0){ var nb=document.createElement("span"); nb.className="snew"; nb.textContent="+"+arNum(sc.new_24h,0)+" جديد"; a.appendChild(nb); }
-        var sp=sparkline(sc.spark); if(sp){ var sb=document.createElement("span"); sb.className="sspk"; sb.innerHTML=sp; a.appendChild(sb); }
         var inn=document.createElement("div"); inn.className="sin";
-        var nm=document.createElement("div"); nm.className="snm"; nm.textContent=sc.name; inn.appendChild(nm);
-        var cn=document.createElement("div"); cn.className="scnt";
-        var cntTxt=(sc.count===null||sc.count===undefined)?"مش معلن":((sc.count===0)?"مفيش بيانات":arNum(sc.count,0));
-        cn.textContent=cntTxt; inn.appendChild(cn);
-        if(sc.count===0){ a.style.opacity=".72"; }
+        var nm=document.createElement("div"); nm.className="snm"; nm.textContent=sc.name||sc.key; inn.appendChild(nm);
+        var cn=document.createElement("div"); cn.className="scnt"; cn.textContent=(sc.count==null?"—":String(sc.count)); inn.appendChild(cn);
         a.appendChild(inn);
         a.addEventListener("click",function(ev){
-          var KEYA={gov:"govsvc",init:"initiatives"};
-          var t=document.querySelector('.tab[data-tab="'+(KEYA[sc.key]||sc.key)+'"]');
-          if(t){ ev.preventDefault(); document.documentElement.removeAttribute("data-home"); document.body.classList.remove("wallmode"); t.dispatchEvent(new MouseEvent("click",{bubbles:true}));
-            setTimeout(function(){ var pn=document.getElementById("panel-"+(sc.key||"")); if(!pn){ var KEYA2={gov:"govsvc",init:"initiatives"}; pn=document.getElementById("panel-"+(KEYA2[sc.key]||sc.key)); } if(pn) pn.scrollIntoView({behavior:"smooth",block:"start"}); },220); }
+          var t=document.querySelector('.tab[data-tab="'+sc.key+'"]');
+          if(t){ ev.preventDefault(); document.documentElement.removeAttribute("data-home"); document.body.classList.remove("wallmode"); t.click(); }
         });
         host.appendChild(a);
-        }catch(err){ console.error("WALL tile failed:",sc&&sc.key,err&&err.message); }
       });
-      if(window.innerWidth<=520 && host.children.length>6){
-        [].slice.call(host.children).slice(6).forEach(function(el){ el.style.display="none"; });
-        var more=document.createElement("button");
-        more.type="button"; more.className="pbtn"; more.style.cssText="grid-column:1 / -1;margin:4px auto 0";
-        more.textContent="شوف كل الأقسام ("+arNum(host.children.length,0)+") ▾";
-        more.addEventListener("click",function(){
-          [].slice.call(host.children).forEach(function(el){ el.style.display=""; });
-          more.remove();
-        });
-        host.appendChild(more);
-      }
-      host=prevHost; prevHost.innerHTML=""; prevHost.appendChild(frag); prevHost.hidden=false; WALL_SECS=secs;
-      return true;
-    }
-    if(WALL_SECS){ useSections(WALL_SECS); return; }
-    fetch("sections.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok? r.json():null; }).then(function(j){
-      var secs=(j&&j.sections)||[];
-      if(!useSections(secs)){ console.error("WALL: sections fetch returned none"); }
-    }).catch(function(e){ console.error("WALL fetch failed:",e&&e.message); });
+      host.hidden=false;
+    }).catch(function(){});
   }
   setTimeout(initWall,600);
   // safety net: never leave the page blank if the wall fails to build
