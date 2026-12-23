@@ -111,7 +111,16 @@
   @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
   @media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
 
-  .galwrap{position:relative;margin:-2px 0 10px}
+  .galwrap{position:relative;margin:0 0 8px}
+  .aptc{padding:10px 12px 12px}
+  .apttitle{font-size:.95rem;font-weight:900;line-height:1.45;margin:2px 0 4px;color:var(--ink)}
+  .aptmeta{font-size:.78rem;color:var(--muted);line-height:1.7;margin:2px 0}
+  .aptgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:6px 0 4px}
+  .aptcell{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;border-bottom:1px dashed #e6ecea;padding:3px 0}
+  .aptcell .k{color:var(--muted)}
+  .aptcell .v{color:var(--ink);font-weight:800}
+  .aptc .desc{margin:4px 0 2px}
+  .aptc .foot{margin-top:6px}
   .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;scrollbar-width:none}
   .gal::-webkit-scrollbar{display:none}
   .gal img{width:100%;flex:0 0 100%;height:190px;object-fit:cover;scroll-snap-align:start;display:block;background:#e2e8f0}
@@ -659,7 +668,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1037-e02262";
+  var BUILD = "2026-12-23-1039-8db4eb";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1177,82 +1186,46 @@
     });
   }
   function aptCard(r){
-    var c=el("article","card");
+    var c=el("article","card aptc");
     var gal=gallery(r); if(gal) c.appendChild(gal);
-    var top=el("div","top");
-    top.appendChild(el("span","badge area",r.area||""));
-    if(r.source) top.appendChild(el("span","badge src",r.source));
-    c.appendChild(top);
-
+    if(r.title){ var h=el("h3","apttitle",r.title); h.setAttribute("dir","auto"); c.appendChild(h); }
     var p=el("div","price",fmtMoney(r.price));
-    p.setAttribute("title",String(r.price)+" ج.م");
-    p.setAttribute("data-num","1");
-
+    p.setAttribute("title",String(r.price)+" ج.م"); p.setAttribute("data-num","1");
     c.appendChild(p);
-
-    if(r.deal) c.appendChild(el("div","badge "+(r.deal==="rent"?"src":"hire"), DEAL_L[r.deal]||r.deal));
-    if(r.property_type) c.appendChild(el("div","posted","نوع العقار: "+(PTYPE_L[r.property_type]||r.property_type)));
-    if(r.apartment_kind) c.appendChild(el("div","posted","الشقة: "+(KIND_L[r.apartment_kind]||r.apartment_kind)));
-    if(r.finish) c.appendChild(el("div","posted","التشطيب: "+(FINISH_L[r.finish]||r.finish)));
-    var meta=el("div","meta");
-    function num(v){ return v!==null&&v!==undefined&&v!==""&&!isNaN(Number(v)); }
-    if(num(r.size_m2)){var m1=el("span"); m1.appendChild(el("b",null,fmtN(r.size_m2))); m1.appendChild(document.createTextNode(" م²")); meta.appendChild(m1);}
-    if(num(r.ppm)){var m2=el("span"); m2.appendChild(el("b",null,fmtN(r.ppm))); m2.appendChild(document.createTextNode(" جنيه/م²")); meta.appendChild(m2);}
-    if(num(r.rooms)){var m3=el("span"); m3.appendChild(el("b",null,fmtN(r.rooms))); m3.appendChild(document.createTextNode(" غرف")); meta.appendChild(m3);}
-    if(num(r.baths)){var m4=el("span"); m4.appendChild(el("b",null,fmtN(r.baths))); m4.appendChild(document.createTextNode(" حمام")); meta.appendChild(m4);}
-    if(r.down&&!isNaN(Number(r.down))){var m5=el("span"); m5.appendChild(document.createTextNode("مقدم ")); m5.appendChild(el("b",null,fmtN(r.down))); meta.appendChild(m5);}
-    c.appendChild(meta);
-    c.appendChild(contactRow(r));
-
-    var loc=cleanLoc(r.location);
-    var lw=el("div","loc");
-    lw.appendChild(el("b",null,"المنطقة:"));
-    lw.appendChild(el("span",null,loc||"مش متاحة في الإعلان"));
-    c.appendChild(lw);
-
+    var when=r.posted_at?(relAge(r.posted_at)||arDate(r.posted_at)):(r.posted_label||r.posted||"مش معلن");
+    var meta1=el("div","aptmeta","أعلن: "+when+" · "+(r.source||"مش معلن"));
+    c.appendChild(meta1);
     var txt=(r.desc||"").trim();
-    var d=el("p","desc"+(txt?" open":" empty"), txt||"مفيش وصف في الإعلان");
-    c.appendChild(d);
-
-    var det=[];
-    if(r.payment) det.push("الدفع: "+(PAY_L[r.payment]||r.payment));
-    if(r.down_payment) det.push("المقدم: "+fmtN(r.down_payment)+" ج.م");
-    if(r.down_payment_pct) det.push("نسبة المقدم: "+fmtN(r.down_payment_pct)+"٪");
-    if(r.year_built) det.push("سنة البناء: "+fmtN(r.year_built));
-    if(r.meters) det.push("العداد: "+r.meters);
-    if(r.furnished!==null&&r.furnished!==undefined) det.push("مفروش: "+(r.furnished?"أيوه":"لأ"));
-    if(r.rent_period) det.push("مدة الإيجار: "+r.rent_period);
-    if(r.deposit) det.push("التأمين: "+fmtN(r.deposit)+" ج.م");
-    if(r.floor!==null&&r.floor!==undefined) det.push("الدور: "+fmtN(r.floor));
-    if(r.ground_floor!==null&&r.ground_floor!==undefined) det.push("أرضي: "+(r.ground_floor?"أيوه":"لأ"));
-    if(r.elevator!==null&&r.elevator!==undefined) det.push("مصعد: "+(r.elevator?"فيه":"مفيش"));
-    if(r.garage!==null&&r.garage!==undefined) det.push("جراج: "+(r.garage?"فيه":"مفيش"));
-    if(r.compound_security!==null&&r.compound_security!==undefined) det.push("كومباوند وأمن: "+(r.compound_security?"فيه":"مفيش"));
-    if(r.orientation) det.push("الواجهة: "+r.orientation);
-    if(r.tenanted) det.push("الوحدة مؤجرة");
-    if(r.shop_area) det.push("مساحة المحل: "+fmtN(r.shop_area)+" م²");
-    if(r.shop_street!==null&&r.shop_street!==undefined) det.push("على الشارع: "+(r.shop_street?"أيوه":"لأ"));
-    if(det.length){
-      var db=el("div","aptdet");
-      det.forEach(function(t){ db.appendChild(el("div","posted",t)); });
-      c.appendChild(db);
-    }
+    c.appendChild(el("p","desc"+(txt?" open":" empty"), txt?("الوصف: "+txt):"الوصف: مش معلن"));
+    function num(v){ return v!==null&&v!==undefined&&v!==""&&!isNaN(Number(v)); }
+    var rows=[
+      ["المساحة", num(r.size_m2)?(fmtN(r.size_m2)+" م²"):"مش معلن"],
+      ["سعر المتر", num(r.ppm)?(fmtN(r.ppm)+" ج.م"):"مش معلن"],
+      ["الغرف", num(r.rooms)?fmtN(r.rooms):"مش معلن"],
+      ["الحمامات", num(r.baths)?fmtN(r.baths):"مش معلن"],
+      ["الدور", (r.floor!==null&&r.floor!==undefined&&r.floor!=="")?fmtN(r.floor):"مش معلن"],
+      ["التشطيب", r.finish?(FINISH_L[r.finish]||r.finish):"مش معلن"],
+      ["السداد", r.payment?(PAY_L[r.payment]||r.payment):"مش معلن"],
+      ["المقدم", num(r.down)?(fmtN(r.down)+" ج.م"):"مش معلن"],
+      ["نوع الإعلان", r.deal?(DEAL_L[r.deal]||r.deal):"مش معلن"],
+      ["الحالة", r.status?(STATUS_L[r.status]||r.status):"مش معلن"]
+    ];
+    var g2=el("div","aptgrid");
+    rows.forEach(function(kv){
+      var cell=el("div","aptcell");
+      cell.appendChild(el("span","k",kv[0]));
+      cell.appendChild(el("b","v",kv[1]));
+      g2.appendChild(cell);
+    });
+    c.appendChild(g2);
+    var loc=cleanLoc(r.location);
+    c.appendChild(el("div","aptmeta","المنطقة: "+(loc||"مش معلن")));
+    var ck=r.checked_at||r.last_seen_at;
+    c.appendChild(el("div","aptmeta","آخر تحديث عندنا: "+(ck?(relAge(ck)||arDate(ck)):"مش متاح")));
     var foot=el("div","foot");
-    var ptxt="تاريخ النشر مش معلن";
-    if(r.posted_at){
-      var pd=new Date(r.posted_at);
-      if(!isNaN(pd.getTime())){
-        if(r.posted_precision==="day") ptxt=arDate(r.posted_at);
-        else ptxt=arDate(r.posted_at)+" · "+fmt(pd.getHours())+":"+("0"+pd.getMinutes()).slice(-2);
-      }
-    } else if(r.posted||r.posted_label){ ptxt=r.posted_label||r.posted; }
-    foot.appendChild(el("div","rel","نُشر: "+ptxt));
-    var ck=r.checked_at||r.last_seen_at||r.updated_at;
-    foot.appendChild(el("div","rel","آخر تحديث عندنا: "+(ck?relAge(ck)||arDate(ck):"مش متاح")));
-    var a=el("a","go","الإعلان الأصلي ↗");
+    var a=el("a","go","افتح الإعلان الأصلي ↗");
     a.href=r.link; a.target="_blank"; a.rel="noopener nofollow";
-    foot.appendChild(a);
-    c.appendChild(foot);
+    foot.appendChild(a); c.appendChild(foot);
     return c;
   }
 
