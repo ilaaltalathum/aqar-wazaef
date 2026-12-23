@@ -859,7 +859,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1305-df85d3";
+  var BUILD = "2026-12-23-1307-c47552";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4815,7 +4815,7 @@
         a.appendChild(inn);
         a.addEventListener("click",function(ev){
           var t=document.querySelector('.tab[data-tab="'+sc.key+'"]');
-          if(t){ ev.preventDefault(); t.dispatchEvent(new MouseEvent("click",{bubbles:true})); t.scrollIntoView({block:"center",behavior:"smooth"}); }
+          if(t){ ev.preventDefault(); document.documentElement.removeAttribute("data-home"); document.body.classList.remove("wallmode"); t.dispatchEvent(new MouseEvent("click",{bubbles:true})); t.scrollIntoView({block:"center",behavior:"smooth"}); }
         });
         host.appendChild(a);
       });
@@ -4938,7 +4938,7 @@
         var a=document.createElement("a"); a.href="#"+key; a.setAttribute("data-dkey",key);
         var s1=document.createElement("span"); s1.textContent=nm; a.appendChild(s1);
         var s2=document.createElement("span"); s2.className="dc"; s2.textContent=cnt; a.appendChild(s2);
-        a.addEventListener("click",function(ev){ ev.preventDefault(); ev.__nav=true; close(); var _e=new MouseEvent("click",{bubbles:true}); t.dispatchEvent(_e); mark(key); window.scrollTo({top:Math.max(0,(document.getElementById("swall")||{offsetTop:0}).offsetTop+220),behavior:"smooth"}); });
+        a.addEventListener("click",function(ev){ ev.preventDefault(); ev.__nav=true; document.documentElement.removeAttribute("data-home"); document.body.classList.remove("wallmode"); close(); var _e=new MouseEvent("click",{bubbles:true}); t.dispatchEvent(_e); mark(key); window.scrollTo({top:Math.max(0,(document.getElementById("swall")||{offsetTop:0}).offsetTop+220),behavior:"smooth"}); });
         list.appendChild(a);
       });
       mark(location.hash.replace("#","").split("?")[0]||"apts");
