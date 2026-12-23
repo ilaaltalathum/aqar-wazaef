@@ -581,7 +581,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0803-e7e756";
+  var BUILD = "2026-12-23-0803-7d4ab5";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2438,6 +2438,7 @@
       .catch(function(){ box.innerHTML='<div class="empty">مفيش بيانات أحذية متاحة دلوقتي.</div>'; });
   }
   var GOVJOBS=null;
+  var GOVF={auth:"all"};
   function govDate(v){ if(!v) return ""; var d=new Date(v); if(isNaN(d.getTime())) return String(v);
     var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
     return fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear()); }
@@ -2447,13 +2448,26 @@
       var all=(GOVJOBS||[]);
       var st={open:0,upcoming:0,closed:0}; all.forEach(function(x){ if(st[x.status]!=null) st[x.status]++; });
       var m=mode||"all";
+      if(GOVF.auth!=="all"){ }
+
       if(chips){ chips.innerHTML="";
+        var auths={}; all.forEach(function(x){ if(x.authority) auths[x.authority]=(auths[x.authority]||0)+1; });
+        if(Object.keys(auths).length>1){
+          var arow=el("div","fgroup"); arow.appendChild(el("span","flabel","الجهة"));
+          var ac=el("button","chip"+(GOVF.auth==="all"?" active":""),"الكل"+fmt(all.length));
+          ac.type="button"; ac.onclick=function(){ GOVF.auth="all"; renderGovJobs(mode); }; arow.appendChild(ac);
+          Object.keys(auths).forEach(function(a){
+            var b2=el("button","chip"+(GOVF.auth===a?" active":""),a+fmt(auths[a]));
+            b2.type="button"; b2.onclick=function(){ GOVF.auth=a; renderGovJobs(mode); }; arow.appendChild(b2);
+          });
+          chips.appendChild(arow);
+        }
         [{k:"all",l:"الكل",n:all.length},{k:"open",l:"مفتوح",n:st.open},{k:"upcoming",l:"قريب",n:st.upcoming},{k:"closed",l:"مقفول",n:st.closed}].forEach(function(c){
           var b=el("button","chip"+(m===c.k?" active":""),c.l+fmt(c.n)); b.type="button";
           b.onclick=function(){ renderGovJobs(c.k); }; chips.appendChild(b);
         });
       }
-      var items=all.filter(function(x){ return m==="all"||x.status===m; });
+      var items=all.filter(function(x){ return (m==="all"||x.status===m) && (GOVF.auth==="all"||x.authority===GOVF.auth); });
       box.innerHTML="";
       if(!items.length){ box.innerHTML='<div class="empty">مفيش وظايف حكومية في القسم ده دلوقتي.</div>'; }
       items.forEach(function(x){
@@ -2475,6 +2489,17 @@
         c.appendChild(el("div","posted","الراتب: "+(x.salary||"مش معلن")));
         if(x.apply_opens_at) c.appendChild(el("div","posted","يفتح: "+govDate(x.apply_opens_at)));
         c.appendChild(el("div","posted",x.apply_closes_at?("يقفل: "+govDate(x.apply_closes_at)):"ميعاد القفل مش معلن"));
+        if(x.apply_closes_at){
+          var dd=new Date(x.apply_closes_at);
+          if(!isNaN(dd.getTime())){
+            var left=Math.ceil((dd-new Date())/86400000);
+            if(left>=0 && left<=1){
+              var wb=el("span","badge","آخر ميعاد "+govDate(x.apply_closes_at));
+              wb.style.cssText="background:#fee2e2;color:#b91c1c;font-weight:900";
+              c.appendChild(wb);
+            }
+          }
+        }
         if(x.description){ var d1=el("p","desc",x.description); c.appendChild(d1); }
         if(x.documents) c.appendChild(el("div","posted","المستندات: "+x.documents));
         if(x.apply_url && x.status!=="closed"){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
@@ -2529,20 +2554,42 @@
     var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
     return fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear()); }
   var COURSE_WARN={"mcit-digilians-3":"البوابة مش متاحة وقت الفحص — جرّب تاني"};
+  var COURSEF={cost:"all",mode:"all",status:"all"};
+  var CMODE_L={online:"أونلاين",onsite:"حضوري",hybrid:"مختلط"};
+  var CSTAT_L={open:"مفتوح",upcoming:"قريب",closed:"مقفول"};
   function renderCourses(mode){
     var chips=$("coursesChips");
-    if(chips){ chips.innerHTML="";
-      [{k:"free",l:"مجاني"},{k:"paid",l:"بمقابل"},{k:"all",l:"الكل"}].forEach(function(c){
-        var b=el("button","chip"+(mode===c.k?" active":""),c.l); b.type="button";
-        b.onclick=function(){ renderCourses(c.k); }; chips.appendChild(b);
+    function buildChips(all){
+      if(!chips) return;
+      chips.innerHTML="";
+      var groups=[
+        {k:"cost",label:"السعر",get:function(x){return (x.cost==="paid"||x.paid===true)?"paid":"free";},map:{free:"مجاني",paid:"بمقابل"}},
+        {k:"mode",label:"النوع",get:function(x){return x.mode||null;},map:CMODE_L},
+        {k:"status",label:"الحالة",get:function(x){return x.status||null;},map:CSTAT_L}
+      ];
+      groups.forEach(function(g){
+        var vals={}; all.forEach(function(x){ var v=g.get(x); if(v) vals[v]=(vals[v]||0)+1; });
+        if(Object.keys(vals).length<2) return;
+        var row=el("div","fgroup"); row.appendChild(el("span","flabel",g.label));
+        var ac=el("button","chip"+(COURSEF[g.k]==="all"?" active":""),"الكل"+fmt(all.length));
+        ac.type="button"; ac.onclick=function(){ COURSEF[g.k]="all"; renderCourses(mode); }; row.appendChild(ac);
+        Object.keys(vals).forEach(function(v){
+          var b=el("button","chip"+(COURSEF[g.k]===v?" active":""),(g.map[v]||v)+fmt(vals[v]));
+          b.type="button"; b.onclick=function(){ COURSEF[g.k]=v; renderCourses(mode); }; row.appendChild(b);
+        });
+        chips.appendChild(row);
       });
     }
     var box=$("coursesBody"); if(!box) return;
     loadJson("courses.json").then(function(j){
       var all=Array.isArray(j)?j:(j.items||[]);
+      buildChips(all);
       var items=all.filter(function(x){
         var paid=(x.cost==="paid"||x.paid===true);
-        return mode==="all" ? true : (mode==="paid" ? paid : !paid);
+        if(COURSEF.cost!=="all" && ((COURSEF.cost==="paid")!==paid)) return false;
+        if(COURSEF.mode!=="all" && x.mode!==COURSEF.mode) return false;
+        if(COURSEF.status!=="all" && x.status!==COURSEF.status) return false;
+        return true;
       });
       box.innerHTML="";
       if(!items.length){ box.innerHTML='<div class="empty">مفيش برامج في القسم ده دلوقتي.</div>'; }
