@@ -1460,7 +1460,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-2358-0c3ec9";
+  var BUILD = "2026-12-24-0001-dd94b9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1951,7 +1951,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       var im=document.createElement("img");
       im.width=400; im.height=300; im.decoding="async";
       if(i===0){ im.src=src; im.loading="lazy"; }
-      else { im.setAttribute("data-src",src); im.loading="lazy"; im.className="lazyimg"; }
+      else { im.src=src; im.loading="lazy"; im.className="lazyimg"; }
       im.alt=""; 
       im.onerror=function(){ this.style.display="none"; };
       g.appendChild(im);
