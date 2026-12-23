@@ -967,7 +967,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1709-711b59";
+  var BUILD = "2026-12-23-1711-a97f61";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5715,7 +5715,10 @@
     return String(txt||"").replace(/\s+/g," ").trim().slice(0,90)||"—";
   }
   function addBar(card){
+    if(!card || card.hidden || card.id==="aptResults" || card.id==="offers") return;
     if(card.querySelector(".favbar")) return;
+    var txt=(card.textContent||"").replace(/\s+/g,"");
+    if(txt.length<12 && !card.querySelector("img,a[href],h3,.ctitle,.apttitle")) return;
     var bar=document.createElement("div"); bar.className="favbar";
     var key=cardKey(card);
     var favs=read(); var isFav=favs.some(function(f){ return f.k===key; });
@@ -5737,7 +5740,7 @@
     bar.appendChild(b2);
     card.appendChild(bar);
   }
-  function sweep(){ document.querySelectorAll("article.card").forEach(addBar); }
+  function sweep(){ document.querySelectorAll("article.card").forEach(function(c){ try{ addBar(c); }catch(e){} }); }
   var mo=new MutationObserver(function(muts){
     var hit=false;
     muts.forEach(function(m){ m.addedNodes&&m.addedNodes.forEach(function(n){ if(n.nodeType===1&&(n.matches&&n.matches("article.card")||n.querySelector&&n.querySelector("article.card"))) hit=true; }); });
