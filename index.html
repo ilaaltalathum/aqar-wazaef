@@ -45,6 +45,15 @@
   html[data-theme="dark"] select option{background:#1a2029;color:#e6e8ea}
   html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]),html[data-theme="dark"] textarea{background:#1a2029 !important;color:#e6e8ea !important;border:1px solid #2a3340 !important}
   html[data-theme="dark"] input::placeholder{color:#8b949e}
+  @media (max-width:700px){
+    #allFiltersBtn{display:inline-block}
+    #aptFields .fgroup:nth-of-type(n+5){display:none}
+    body.fsheet #aptFields{position:fixed;inset:0;z-index:260;background:var(--bg);overflow:auto;padding:14px 12px 80px;margin:0}
+    body.fsheet #aptFields .fgroup{display:flex !important}
+    body.fsheet #fsheetBack{display:block;position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.45)}
+    #fsheetBar{position:fixed;inset-inline:0;bottom:0;z-index:270;display:none;gap:8px;padding:10px;background:var(--card);border-top:1px solid var(--line)}
+    body.fsheet #fsheetBar{display:flex}
+  }
   html[data-theme="dark"] .resultcount,html[data-theme="dark"] .empty{color:#a8b0ba}
   html[data-theme="dark"] .card,html[data-theme="dark"] .cmpprice,html[data-theme="dark"] .goalc{background:var(--card);border-color:var(--line)}
   html[data-theme="dark"] .chip{background:var(--chip);color:#d6e6e3;border-color:var(--line)}
@@ -481,6 +490,8 @@
     <div class="filters">
       <div class="chips" id="areaChips"></div>
       <div id="aptFields"></div>
+      <button id="allFiltersBtn" type="button" style="display:none;margin:6px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:.82rem;padding:8px 14px;border-radius:999px">كل الفلاتر</button>
+      <div id="fsheetBack" style="display:none"></div>
       <div class="row2">
         <select id="sort" aria-label="ترتيب">
           <option value="price-asc">الأرخص سعرًا</option>
@@ -692,7 +703,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1120-37a149";
+  var BUILD = "2026-12-23-1122-03fa1e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4242,6 +4253,20 @@
     a.onplay=function(){ b.textContent="إيقاف التعريف"; };
     a.onended=function(){ b.textContent="استمع للتعريف"; };
     a.onpause=function(){ b.textContent="استمع للتعريف"; };
+  })();
+  (function(){
+    var btn=document.getElementById("allFiltersBtn"), back=document.getElementById("fsheetBack"), host=document.getElementById("aptFields");
+    if(!btn||!host) return;
+    var bar=document.createElement("div"); bar.id="fsheetBar";
+    var clr=document.createElement("button"); clr.type="button"; clr.textContent="مسح الكل";
+    clr.style.cssText="flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;padding:11px;border-radius:12px";
+    clr.onclick=function(){ APTF.deal="all";APTF.ptype="all";APTF.kind="all";APTF.finish="all";APTF.floor="all";APTF.payment="all";APTF.rooms="all";APTF.status="all";APTF.down="all"; state.selectedAreas=[]; document.body.classList.remove("fsheet"); renderApts(); };
+    var ok=document.createElement("button"); ok.type="button"; ok.textContent="تطبيق";
+    ok.style.cssText="flex:1;border:0;background:var(--brand);color:#fff;font-family:inherit;font-weight:900;padding:11px;border-radius:12px";
+    ok.onclick=function(){ document.body.classList.remove("fsheet"); renderApts(); };
+    bar.appendChild(clr); bar.appendChild(ok); document.body.appendChild(bar);
+    btn.onclick=function(){ var n=host.querySelectorAll(".fgroup").length; btn.textContent="كل الفلاتر ("+fmt(n)+")"; document.body.classList.add("fsheet"); };
+    if(back) back.onclick=function(){ document.body.classList.remove("fsheet"); };
   })();
   loadRemote(); loadAptGal();
   setInterval(function(){load({silent:true});}, 12*60*60*1000);
