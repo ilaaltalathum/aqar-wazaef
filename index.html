@@ -618,7 +618,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1020-bf5d74";
+  var BUILD = "2026-12-23-1021-80625f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1099,7 +1099,7 @@
       {k:"finish", label:"التشطيب", map:FINISH_L, get:APT_FGET.finish},
       {k:"floor", label:"الدور", map:FLOOR_L, get:APT_FGET.floor},
       {k:"payment", label:"السداد", map:PAYM_L, get:APT_FGET.payment},
-      {k:"down", label:"المقدم", map:{}, get:APT_FGET.down},
+      {k:"down", label:"المقدم", map:{has:"فيه مقدم"}, get:APT_FGET.down},
       {k:"rooms", label:"الغرف", map:{}, get:APT_FGET.rooms}
     ];
     var pools={};
@@ -1117,7 +1117,7 @@
       row.appendChild(allChip);
       keys.forEach(function(v){
         var n=vals[v]||0;
-        var lbl=(v==="__null")?"مش معلن":(g.map[v]||(g.k==="down"?(v==="0"?"مفيش مقدم":v+" ج.م"):(g.k==="rooms"?v+" غرف":v)));
+        var lbl=(v==="__null")?"مش معلن":(g.map[v]||(g.k==="down"?(v==="has"?"فيه مقدم":v):(g.k==="rooms"?v+" غرف":v)));
         var b=el("button","chip"+(APTF[g.k]===v?" active":""),lbl+" "+fmt(n));
         b.type="button";
         if(!n){ b.disabled=true; b.style.opacity=".45"; b.style.cursor="default"; }
@@ -3684,7 +3684,7 @@
   var APTF={deal:"all",ptype:"all",kind:"all",finish:"all",floor:"all",payment:"all",rooms:"all",status:"all",down:"all"};
   var APT_FGET={deal:function(r){return r.deal;},ptype:function(r){return r.property_type;},kind:function(r){return r.apartment_kind;},
     finish:function(r){return r.finish;},floor:function(r){return r.floor;},payment:function(r){return r.payment;},
-    rooms:function(r){return r.rooms;},status:function(r){return r.status;},down:function(r){return r.down;}};
+    rooms:function(r){return r.rooms;},status:function(r){return r.status;},down:function(r){return (r.down===null||r.down===undefined||r.down==="")?null:"has";}};
   var APT_FKEYS=["deal","ptype","kind","finish","floor","payment","rooms","status","down"];
   function aptNorm(v){ return (v===null||v===undefined||v==="")?"__null":String(v); }
   var STATUS_L={active:"نشط",removed:"متشال"};
