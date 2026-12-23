@@ -250,6 +250,7 @@
   .tagcheap{font-size:.7rem;background:#0b6b63;color:#fff;border-radius:999px;padding:1px 8px;font-weight:700}
   .reqnote{grid-column:1/-1;font-size:.9rem;line-height:1.7;border-color:#bce8e0;background:#f2fbf9}
   .reqnote.bad{border-color:#f3c9c9;background:#fff5f5}
+  .seenlbl{font-size:.75rem;color:#94a3b8;margin-inline-start:6px}
   .resrow{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid #eef2f0}
   .restop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
   .restop .ititle{font-weight:800;font-size:1rem;line-height:1.5}
@@ -782,7 +783,7 @@
     var top=el("div","top");
     top.appendChild(el("span","badge area",r.area||""));
     if(r.source) top.appendChild(el("span","badge src",r.source));
-    if(r.posted) top.appendChild(el("span","posted",r.posted));
+    top.appendChild(el("span","posted",r.posted?("أُعلن: "+postedLabel(r.posted)):"تاريخ الإعلان مش متاح"));
     c.appendChild(top);
 
     var p=el("div","price",fmtMoney(r.price));
@@ -822,7 +823,7 @@
     }
 
     var foot=el("div","foot");
-    foot.appendChild(el("span","posted",r.posted||""));
+    foot.appendChild(el("span","posted",r.posted?("أُعلن: "+postedLabel(r.posted)):"تاريخ الإعلان مش متاح"));
     var a=el("a","go","الإعلان الأصلي ↗");
     a.href=r.link; a.target="_blank"; a.rel="noopener nofollow";
     foot.appendChild(a);
@@ -861,6 +862,7 @@
     if(j.location) top.appendChild(el("span","badge",j.location));
     c.appendChild(top);
     c.appendChild(el("div","price",j.title));
+    c.appendChild(el("div","posted","نُشر: "+(j.posted?postedLabel(j.posted):"تاريخ الإعلان مش متاح من المصدر")));
     var comp=el("div","meta"); var s=el("span"); s.appendChild(el("b",null,j.company||"")); comp.appendChild(s); c.appendChild(comp);
     var jt=(j.note||"").trim();
     var jd=el("p","desc"+(jt?"":" empty"), jt||"مفيش وصف في الإعلان");
@@ -1308,6 +1310,7 @@
     }
     var meta=el("div","ostore");
     if(showStore && o.store) meta.appendChild(document.createTextNode(o.store));
+    if(o.seen){ var rl=el("span","seenlbl","آخر قراءة للسعر: "+priceReadLabel(o.seen)); meta.appendChild(rl); }
     if(o.ref || o.skind==="ref"){
       var rb=el("span","badge ref","مرجع: طلبات"+(o.sdate?(" · "+o.sdate):""));
       meta.appendChild(rb);
@@ -1461,6 +1464,35 @@
       setTimeout(tick, 130);
     }
     tick();
+  }
+  var MONTHS_AR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function dayLabel(iso){
+    var t=String(iso||""); if(t.length<10) return "";
+    var d=parseInt(t.slice(8,10),10), m=parseInt(t.slice(5,7),10), y=parseInt(t.slice(0,4),10);
+    if(!d||!m) return "";
+    var now=new Date();
+    var dt=new Date(y,m-1,d);
+    var diff=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-dt)/86400000);
+    if(diff===0) return "النهاردة";
+    if(diff===1) return "امبارح";
+    if(diff>1 && diff<=30) return "من "+ar(diff)+" يوم";
+    var lbl=ar(d)+" "+(MONTHS_AR[m-1]||"");
+    if(y!==now.getFullYear()) lbl+=" "+ar(y);
+    return lbl;
+  }
+  function postedLabel(posted){
+    var t=String(posted||"").trim();
+    if(!t) return "";
+    var m=t.match(/(\d{4}-\d{2}-\d{2})/);
+    if(m) return dayLabel(m[1]);
+    return t.replace(/^نُشِر\s*/,"").replace(/^نشر\s*/,"");
+  }
+  function priceReadLabel(iso){
+    var t=String(iso||""); if(t.length<16) return "";
+    var hh=parseInt(t.slice(11,13),10), mm=t.slice(14,16);
+    var suffix=hh<12?"ص":"م";
+    var h12=hh%12; if(!h12) h12=12;
+    return ar(h12)+":"+ar(mm)+" "+suffix;
   }
   var PRICE_BANDS=[
     {k:"all", label:"كل الأسعار", min:null, max:null},
@@ -1762,7 +1794,7 @@
           pr.setAttribute("title",String(it.price)+" ج.م");
           top.appendChild(pr);
           row.appendChild(top);
-          var meta=el("div","ostore",(it.area||"")+(it.size?(" · "+it.size+" م٢"):"")+(it.source?(" · "+it.source):""));
+          var meta=el("div","ostore",(it.area||"")+(it.size?(" · "+it.size+" م٢"):"")+(it.source?(" · "+it.source):"")+(it.read_at?(" · أُعلن: "+postedLabel(it.read_at)):" · تاريخ الإعلان مش متاح"));
           row.appendChild(meta);
           var fl2=fxLine(it.price); if(fl2){ var fe2=el("div","fxline",fl2); fe2.setAttribute("data-num","1"); fe2.setAttribute("dir","ltr"); row.appendChild(fe2); }
           var acts=el("div","resacts");
