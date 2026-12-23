@@ -612,7 +612,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0926-9f5214";
+  var BUILD = "2026-12-23-0930-375a55";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2529,48 +2529,60 @@
   }
   var CLOTHF={shop:"all"};
   var SHOP_L={noon:"نون",lcwaikiki:"LC Waikiki",townteam:"TOWN TEAM",dalydress:"DALY DRESS",okhtein:"OKHTEIN",sutra:"SUTRA",antibasic:"ANTI BASIC",chic:"CHIC",elbayat:"ELBAYAT ELMASRY",wya:"WYA",shaghaff:"SHAGHAFF",shestore:"SHE STORE",modish:"Modish",philan:"PHILAN",heka:"HEKA",creative:"CREATIVE",ashya:"ASHYA",qadim:"QADIM",pharaonic:"PHARAONIC"};
+  var CLOTHCACHE={};
+  function clothesMeta(){ return state.clothesMeta||{shops:[],items:[]}; }
+  function ensureClothesShop(key){
+    if(!key||key==="all"||CLOTHCACHE[key]) return Promise.resolve();
+    return fetch("clothes/"+key+".json?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ CLOTHCACHE[key]=(j&&j.items)?j.items:[]; })
+      .catch(function(){ CLOTHCACHE[key]=[]; });
+  }
   function renderClothesChipsOnly(gender){
     var chips=$("clothesChips"); if(!chips) return;
     chips.innerHTML="";
-    var gc=window.__CLOTH_ITEMS__||[];
-    function gcount(k){ if(!k||k==="all") return gc.length; return gc.filter(function(x){ return x.gender===k || x.gender==="unisex"; }).length; }
+    var meta=clothesMeta();
+    var tot={all:0,men:0,women:0,kids:0};
+    (meta.shops||[]).forEach(function(s){
+      tot.all+=s.count||0;
+      var g=s.g||{};
+      tot.men+=(g.men||0)+(g.unisex||0);
+      tot.women+=(g.women||0)+(g.unisex||0);
+      tot.kids+=(g.kids||0)+(g.unisex||0);
+    });
     [{k:"all",l:"الكل"},{k:"men",l:"رجالي"},{k:"women",l:"حريمي"},{k:"kids",l:"أطفالي"}].forEach(function(cc){
       var b=el("button","chip"+(gender===cc.k?" active":""),cc.l);
-      b.type="button"; b.appendChild(el("span","cnt",String(gcount(cc.k))));
+      b.type="button"; b.appendChild(el("span","cnt",String(tot[cc.k]||0)));
       b.onclick=function(){ state.gender=cc.k; renderClothes(cc.k); };
       chips.appendChild(b);
     });
   }
   function renderClothes(gender){
     var chips=$("clothesChips");
-    if(chips){
-      chips.innerHTML="";
-      var gc=window.__CLOTH_ITEMS__||[];
-      function gcount(k){ if(!k||k==="all") return gc.length; return gc.filter(function(x){ return x.gender===k || x.gender==="unisex"; }).length; }
-      [{k:"all",l:"الكل"},{k:"men",l:"رجالي"},{k:"women",l:"حريمي"},{k:"kids",l:"أطفالي"}].forEach(function(c){
-        var b=el("button","chip"+(gender===c.k?" active":""),c.l);
-        b.type="button"; b.appendChild(el("span","cnt",String(gcount(c.k))));
-        b.onclick=function(){ state.gender=c.k; renderClothes(c.k); };
-        chips.appendChild(b);
-      });
-    }
     var box=$("clothesBody"); if(!box) return;
     loadJson("clothes.json").then(function(j){
-      var allC=j.items||[]; window.__CLOTH_ITEMS__=allC; renderClothesChipsOnly(gender);
+      state.clothesMeta={shops:(j.shops||[]),items:(j.items||[])};
+      var meta=clothesMeta();
+      renderClothesChipsOnly(gender);
       var shopRow=document.getElementById("clothesShops");
       if(shopRow){
         shopRow.innerHTML="";
-        var shops={}, gc0={}; allC.forEach(function(x){ if(x.shop){ shops[x.shop]=(shops[x.shop]||0)+1; if(!gc0[x.shop]) gc0[x.shop]=x; } });
-        if(Object.keys(shops).length>1){
+        var shops=meta.shops||[];
+        if(shops.length>1){
           var g2=el("div","fgroup"); g2.appendChild(el("span","flabel","المتجر"));
-          var ac=el("button","chip"+(CLOTHF.shop==="all"?" active":""),"الكل"+fmt(allC.length));
+          var total=shops.reduce(function(a,s){return a+(s.count||0);},0);
+          var ac=el("button","chip"+(CLOTHF.shop==="all"?" active":""),"الكل"+fmt(total));
           ac.type="button"; ac.onclick=function(){ CLOTHF.shop="all"; renderClothes(gender); }; g2.appendChild(ac);
-          var keys=Object.keys(shops).sort(function(x,y){return shops[y]-shops[x];});
+          var keys=shops.map(function(s){return s.key;});
+          var lab={}; shops.forEach(function(s){ lab[s.key]=s.label; });
+          var cnt={}; shops.forEach(function(s){ cnt[s.key]=s.count; });
           var collapsed=keys.length>10 && !state.shopsOpen;
           var vis=collapsed?keys.slice(0,10):keys;
           vis.forEach(function(sp){
-            var b=el("button","chip"+(CLOTHF.shop===sp?" active":""),((gc0[sp]&&gc0[sp].shopLabel)||SHOP_L[sp]||sp)+fmt(shops[sp]));
-            b.type="button"; b.onclick=function(){ CLOTHF.shop=sp; renderClothes(gender); }; g2.appendChild(b);
+            var b=el("button","chip"+(CLOTHF.shop===sp?" active":""),(lab[sp]||sp)+fmt(cnt[sp]||0));
+            b.type="button";
+            b.onclick=function(){ CLOTHF.shop=sp; ensureClothesShop(sp).then(function(){ renderClothes(gender); }); };
+            g2.appendChild(b);
           });
           if(keys.length>10){
             var tg=el("button","chip"+(state.shopsOpen?" active":""),(state.shopsOpen?"اقفل المتاجر":("كل المتاجر ("+ar(keys.length)+")")));
@@ -2579,11 +2591,12 @@
           shopRow.appendChild(g2);
         }
       }
-      window.__CLOTH_ITEMS__=allC;
-      var items=allC.filter(function(x){ return (gender==="all" || x.gender===gender || x.gender==="unisex") && (CLOTHF.shop==="all" || x.shop===CLOTHF.shop); });
+      var allC=(CLOTHF.shop==="all") ? (meta.items||[]) : (CLOTHCACHE[CLOTHF.shop]||[]);
+      var items=allC.filter(function(x){ return (gender==="all" || x.gender===gender || x.gender==="unisex"); });
       var shown=state.clothesShown||60;
       box.innerHTML="";
-      if(!items.length){ box.innerHTML='<div class="empty">مفيش قطع في القسم ده.</div>'; }
+      if(!items.length){ box.innerHTML='<div class="empty">مفيش قطع في القسم ده.</div>'; arabizeBody(); return; }
+      if(CLOTHF.shop==="all"){ var note=el("div","resultcount","بتشوف "+fmt(items.length)+" من "+fmt((meta.shops||[]).reduce(function(a,s){return a+(s.count||0);},0))+" — اختار متجر تشوف كل قطعه"); box.appendChild(note); }
       items.slice(0,shown).forEach(function(it){
         var c=el("article","card");
         var imgs=it.images||[];
@@ -2603,7 +2616,6 @@
           more2.onclick=function(){ var open=dsc2.style.webkitLineClamp==="unset"; dsc2.style.webkitLineClamp=open?"2":"unset"; more2.textContent=open?"اقرأ المزيد":"أقل"; };
           c.appendChild(dsc2); c.appendChild(more2);
         }
-        if(it.imgN && it.imgN>1){ c.appendChild(el("div","cmpt","صور المنتج على المتجر: "+ar(it.imgN))); }
         c.appendChild(el("div","price",fmtMoney(it.price)));
         c.appendChild(el("div","fxline",fmtFx(it.price)));
         if(it.was && it.was>it.price){ c.appendChild(el("div","cmpt","كان "+fmtMoney(it.was)+(it.disc?(" · خصم "+ar(Math.round(it.disc))+"٪"):""))); }
@@ -2613,17 +2625,15 @@
         box.appendChild(c);
       });
       if(items.length>shown){
-        var mb2=el("button","pbtn","المزيد — بتشوف "+fmt(shown)+" من "+fmt(items.length));
-        mb2.type="button";
-        mb2.onclick=function(){ state.clothesShown=shown+60; renderClothes(gender); };
-        var wrap2=el("div","morewrap"); wrap2.appendChild(mb2); box.appendChild(wrap2);
+        var mb=el("button","pbtn","شوف المزيد (+"+fmt(Math.min(60,items.length-shown))+")");
+        mb.type="button"; mb.style.cssText="display:block;margin:10px auto 16px";
+        mb.onclick=function(){ state.clothesShown=shown+60; renderClothes(gender); };
+        box.appendChild(mb);
       }
-      TABTOTAL.clothes=allC.length; updateTabCounts();
-      var m=$("clothesMeta"); if(m) m.textContent=fmt(Math.min(shown,items.length))+" من "+fmt(items.length)+" قطعة · المصدر: "+(j.source||"");
-      arabize(box);
-    }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل كتالوج الملابس دلوقتي.</div>'; });
+      arabizeBody();
+    });
   }
-  var SHOES=null;
+
   function renderShoes(gender){
     var box=$("shoesBody"), chips=$("shoesChips"), meta=$("shoesMeta");
     function paint(){
