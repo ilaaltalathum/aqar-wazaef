@@ -612,7 +612,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0921-3eb394";
+  var BUILD = "2026-12-23-0923-c39f0a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1835,6 +1835,14 @@
   }
 
   function renderCmpCount(){ var n=$("n-cmp"); if(n && CROSS) n.textContent=fmt((CROSS.rows||[]).length); }
+  function ensureStore(name){
+    var st=stores().filter(function(x){return x.name===name;})[0];
+    if(!st||st._full||!st.file) return Promise.resolve();
+    return fetch(st.file+"?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ st.offers=(j&&j.offers)?j.offers:[]; st._full=true; })
+      .catch(function(){ st._full=true; });
+  }
   function renderStores(){
     stampStores();
     var box=$("storeChips"); box.innerHTML="";
@@ -1856,7 +1864,7 @@
       var b=el("button","chip"+(state.store===it.k?" active":""),it.label);
       var isPh=(it.k!=="all") && st.some(function(x){return x.name===it.k && x.placeholder;});
       b.type="button"; b.appendChild(el("span","cnt", isPh ? "\u2014" : String(it.n)));
-      b.onclick=function(){state.store=it.k; renderStores(); renderCatChips(); renderOffers();};
+      b.onclick=function(){ state.store=it.k; ensureStore(it.k).then(function(){ renderStores(); renderCatChips(); renderOffers(); }); };
       box.appendChild(b);
     });
   }
