@@ -43,6 +43,8 @@
   html[data-theme="dark"] .pbtn,html[data-theme="dark"] .more{background:#232c36;color:#e6e8ea;border-color:#38424f}
   html[data-theme="dark"] select,html[data-theme="dark"] input[type=date],html[data-theme="dark"] .gsearch input{background:#232c36;color:#e6e8ea;border:1px solid #38424f}
   html[data-theme="dark"] select option{background:#1a2029;color:#e6e8ea}
+  html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]),html[data-theme="dark"] textarea{background:#1a2029 !important;color:#e6e8ea !important;border:1px solid #2a3340 !important}
+  html[data-theme="dark"] input::placeholder{color:#8b949e}
   html[data-theme="dark"] .resultcount,html[data-theme="dark"] .empty{color:#a8b0ba}
   html[data-theme="dark"] .card,html[data-theme="dark"] .cmpprice,html[data-theme="dark"] .goalc{background:var(--card);border-color:var(--line)}
   html[data-theme="dark"] .chip{background:var(--chip);color:#d6e6e3;border-color:var(--line)}
@@ -128,6 +130,8 @@
 
   .galwrap{position:relative;margin:0 0 8px}
   .aptc{padding:10px 12px 12px;content-visibility:auto;contain-intrinsic-size:auto 520px}
+  #jewelBody .price,#clothesBody .price,#offersBody .price{white-space:normal;word-break:break-word;line-height:1.25;font-size:1.05rem}
+  #jewelBody .ititle{font-size:.86rem;line-height:1.4}
   .gal img,.resgal img{aspect-ratio:4/3;width:100%;height:auto;object-fit:cover}
   .apttitle{font-size:.95rem;font-weight:900;line-height:1.45;margin:2px 0 4px;color:var(--ink)}
   .aptmeta{font-size:.78rem;color:var(--muted);line-height:1.7;margin:2px 0}
@@ -686,7 +690,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1113-95936a";
+  var BUILD = "2026-12-23-1113-609122";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2983,8 +2987,7 @@
         }
         var t=el("div","ititle",x.title||""); t.setAttribute("dir","auto"); c.appendChild(t);
         c.appendChild(el("div","ostore",(x.shopLabel||x.shop||"")+" · "+(x.kind==="gold"?"ذهب":(x.kind==="diamond"?"ألماس":"فضة"))));
-        c.appendChild(el("div","posted","العيار: "+(x.karat?String(x.karat):(x.purity?("فضة "+x.purity):"مش معلن"))));
-        c.appendChild(el("div","posted","الوزن: "+(x.weight?fmtN(x.weight)+" جم":"مش معلن")));
+        c.appendChild(el("div","posted","العيار: "+(x.karat?String(x.karat):(x.purity?("فضة "+x.purity):"مش معلن"))+" · الوزن: "+(x.weight?fmtN(x.weight)+" جم":"مش معلن")));
         if(x.kind==="diamond") c.appendChild(el("div","posted","الحجر: "+(x.stone||"مش معلن")+(x.carat?(" · "+x.carat+" قيراط"):"")));
         c.appendChild(el("div","price",fmtMoney(x.price)));
         if(x.before && x.before>x.price){ c.appendChild(el("div","cmpt","كان "+fmtMoney(x.before)+(x.disc?(" · خصم "+ar(Math.round(x.disc))+"٪"):""))); }
