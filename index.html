@@ -719,6 +719,34 @@
   #fxEmpty .fxbtn{min-height:42px}
   .fxnote{font-size:.78rem;color:var(--muted);font-weight:700}
 </style>
+<style id="fxoff-css">
+  /* ===== FX filters — offers tab ===== */
+  #panel-offers #storeChips,#panel-offers #delivChips,#panel-offers #catChips,
+  #panel-offers #discChips,#panel-offers #priceChips,#panel-offers #timeChips,
+  #panel-offers #storesToggle{display:none !important}
+  #panel-offers .filters{gap:8px}
+  #panel-offers .chip.clearf,#panel-apts .chip.clearf{display:none !important}
+  #panel-offers #liveProg:empty,#panel-offers #liveOut:empty{display:none !important}
+  #panel-offers #storesPage[hidden]{display:none !important}
+  #panel-offers #offersCount:empty{display:none !important}
+  #panel-offers .fxrow{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
+  #panel-offers .fxrow .fxbtn{flex:0 0 auto}
+  #panel-offers #qo{flex:1 1 auto;min-width:0}
+  #panel-offers .fxquick{flex:0 0 auto;width:100%}
+  #ofSheet{position:fixed;inset:0;z-index:320;display:none}
+  #ofSheet.on{display:block}
+  #ofSheet .fxsBack{position:absolute;inset:0;background:rgba(8,20,18,.5)}
+  #ofSheet .fxsBody{position:absolute;left:0;right:0;bottom:0;top:6%;background:var(--bg,#f6f8f8);border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+  #ofSheet .fxsHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg,#f6f8f8);border-radius:20px 20px 0 0}
+  #ofSheet .fxsHead b{font-size:1rem}
+  #ofSheet .fxsList{overflow:auto;padding:10px 12px 90px;flex:1}
+  #ofSheet .fxg{margin:0 0 14px}
+  #ofSheet .fxg>h4{margin:0 0 8px;font-size:.8rem;font-weight:900;color:var(--muted)}
+  #ofSheet .fxgchips{display:flex;flex-wrap:wrap;gap:8px}
+  #ofSheet .fxc{min-height:40px}
+  #ofSheet .fxsFoot{position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,248,248,0),var(--bg,#f6f8f8) 40%)}
+  #ofSheet .fxsFoot .fxbtn{width:100%;justify-content:center;min-height:46px;font-size:.95rem}
+</style>
 <script>
 (function(){try{
   var t=localStorage.getItem("aq_theme")||"auto";
@@ -1224,7 +1252,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   </section>
 
   <section id="panel-fx" hidden>
-    <div class="filters"><div class="resultcount" id="fxMeta"></div></div>
+    <div class="filters"><div class="chips" id="fxChips"></div><div class="resultcount" id="fxCount"></div><div class="resultcount" id="fxMeta"></div></div>
     <div class="card" id="fxCalc" hidden>
       <div class="storehead"><div class="storename">حاسبة تحويل</div><span class="badge">تحويل لحظي</span></div>
       <div class="fxcalcrow">
@@ -1242,7 +1270,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   </section>
 
   <section id="panel-gold" hidden>
-    <div class="filters"><div class="resultcount" id="goldMeta"></div></div>
+    <div class="filters"><div class="chips" id="goldChips"></div><div class="resultcount" id="goldCount"></div><div class="resultcount" id="goldMeta"></div></div>
     <div class="grid" id="goldBody"></div>
     <div class="card" id="goldChart" style="margin-top:10px"></div>
     <div class="card" id="goldHist" style="margin-top:10px"></div>
@@ -1375,13 +1403,15 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 
   <section id="panel-offers" hidden>
     <div class="filters">
-      <div id="branchBox"></div>
-      <div id="cmpBox"></div>
-      <div class="row2">
-        <input type="search" id="qo" placeholder="اكتب اسم صنف: لبن، زيت، رز… وشوف الأرخص في كل المتاجر" aria-label="بحث في العروض">
-        <button type="button" id="goSearch" class="btnsearch">بحث</button>
+      <div class="fxsum" id="ofSum" hidden></div>
+      <div class="fxrow">
+        <input type="search" id="qo" placeholder="اكتب اسم صنف: لبن، زيت، رز… وشوف الأرخص في كل المتاجر" aria-label="بحث في العروض" style="flex:1 1 120px;min-width:0">
+        <button type="button" id="ofOpen" class="fxbtn">كل الفلاتر</button>
       </div>
-      <button type="button" id="ofiltersBtn">كل الفلاتر ▾</button>
+      <div class="fxquick" id="ofQuick"></div>
+      <div class="fxbox" id="ofPrice"></div>
+      <button type="button" id="goSearch" class="btnsearch" style="display:none">بحث</button>
+      <button type="button" id="ofiltersBtn" style="display:none">كل الفلاتر ▾</button>
       <div id="liveProg" hidden></div>
       <div class="resultcount" id="liveOut" hidden></div>
       <div class="chips" id="storeChips"></div>
@@ -1392,9 +1422,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       <div class="chips" id="discChips"></div>
       <div class="chips" id="priceChips"></div>
       <div class="chips" id="timeChips"></div>
-      <div class="resultcount" id="offersCount" hidden></div>
-      <div class="lastround" id="lastRound"></div>
-      <div class="row2">
+      <div class="row2" id="osortRow" style="display:none">
         <select id="osort" aria-label="ترتيب العروض">
           <option value="disc">أعلى خصم</option>
           <option value="price-asc">السعر: من الأرخص للأغلى</option>
@@ -1404,8 +1432,21 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         </select>
       </div>
     </div>
+
+    <div class="resultcount" id="offersCount" hidden></div>
+    <div class="lastround" id="lastRound"></div>
     <div class="grid" id="offers"></div>
+    <div id="branchBox"></div>
+    <div id="cmpBox"></div>
     <div class="empty" id="offersEmpty" hidden>مفيش نتايج — جرّب كلمة تانية.</div>
+    <div class="fxsheet" id="ofSheet" aria-hidden="true">
+      <div class="fxsBack" id="ofSheetBack"></div>
+      <div class="fxsBody" role="dialog" aria-label="كل فلاتر العروض">
+        <div class="fxsHead"><b>فلاتر العروض</b><button type="button" class="fxbtn" id="ofSheetX">اقفل ✕</button></div>
+        <div class="fxsList" id="ofSheetList"></div>
+        <div class="fxsFoot"><button type="button" class="fxbtn pri" id="ofSheetDone">وريني النتايج</button></div>
+      </div>
+    </div>
   </section>
   <section id="aboutSite" style="margin:18px auto 24px;max-width:820px">
     <details style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px">
@@ -1460,7 +1501,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0001-dd94b9";
+  var BUILD = "2026-12-24-0008-cd9f2d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3358,6 +3399,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     }
     var dmin=state.discMin||0;
     if(dmin>0) list=list.filter(function(o){ return (o.disc||0)>=dmin; });
+    if(typeof FXOFF!=="undefined" && FXOFF.anySmart()){ list=list.filter(FXOFF.passSmart); }
     var ts=function(o){ return o.seen?Date.parse(o.seen):0; };
     list.sort(byCompleteness);
     list.sort(function(a,b){
@@ -3383,6 +3425,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     });
   }
   function renderOffers(){
+    renderOffersCore();
+    try{ if(typeof FXOFF!=="undefined" && state.tab==="offers") FXOFF.afterRender(); }catch(e){ console.error("fxoff",e); }
+  }
+  function renderOffersCore(){
     var qn=norm(state.qo);
     stampStores();
     if(state.store && state.store!=="all"){ ensureStoreFull(state.store); }
@@ -3396,8 +3442,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       box.innerHTML='<div class="empty">بيتحمّل العروض… (ده بياخد شوية أول مرة)</div>';
       return;
     }
-    renderDiscChips();
-    renderRangeChips();
+    if(typeof FXOFF==="undefined"){ renderDiscChips(); renderRangeChips(); }
     box.innerHTML="";
     var newest=null;
     stores().forEach(function(st){ (st.offers||[]).forEach(function(o){ if(o.seen && (!newest || Date.parse(o.seen)>Date.parse(newest))) newest=o.seen; }); });
@@ -3422,6 +3467,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         if(state.pmax!==null&&state.pmax!==undefined&&state.pmax!==""&&(o.price||0)>Number(state.pmax)) return false;
         var dy=(state.sinceDays||0);
         if(dy>0){ var cut=Date.now()-dy*86400000; if(!(o.seen&&Date.parse(o.seen)>=cut)) return false; }
+        if(typeof FXOFF!=="undefined" && !FXOFF.passOne(o)) return false;
         return true;
       };
       var catTotal=0;
@@ -3671,38 +3717,90 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       renderHistory(host,{hist:(h&&h.readings)||[],pick:"usd_egp",label:"تغير الدولار (جنيه لكل دولار)",range:window.__fxRange||"24h"});
     }).catch(function(){ renderHistory(host,{hist:[],pick:"usd_egp",label:"تغير الدولار"}); });
   }
+  var FXF={src:"all",sort:"default"};
   function renderFx(){
-    var box=$("fxBody"); if(!box) return;
+    var box=$("fxBody"), chips=$("fxChips"); if(!box) return;
     Promise.all([loadJson("currencies.json"), loadJson("fx.json").catch(function(){ return null; })]).then(function(arr){
       var j=arr[0], fj=arr[1]||{};
-      CURR=j; box.innerHTML="";
+      CURR=j;
       setTimeout(renderFxHist,0);
       var eurR=(fj.rates&&fj.rates.eur&&typeof fj.rates.eur.buy==="number")?fj.rates.eur:null;
+      var all=[];
       Object.keys(j.rates).forEach(function(k){
         var r=j.rates[k];
+        var isBank=!!(r.bank||(k==="EUR"&&eurR));
+        all.push({code:k,name:r.name,egp:r.egp_per,perEgp:r.per_egp,bank:isBank,eur:(k==="EUR"&&eurR)?eurR:null});
+      });
+      var groups=[{k:"src",label:"المصدر",get:function(c){return c.bank?"bank":"market";},map:{bank:"البنك المركزي",market:"سعر السوق"}}];
+      var cur=all.filter(function(c){ return FXF.src==="all" || (c.bank?"bank":"market")===FXF.src; });
+      if(FXF.sort==="price-asc") cur.sort(function(a,b){ return (a.egp||0)-(b.egp||0); });
+      else if(FXF.sort==="price-desc") cur.sort(function(a,b){ return (b.egp||0)-(a.egp||0); });
+      else if(FXF.sort==="name") cur.sort(function(a,b){ return String(a.name||"").localeCompare(String(b.name||""),"ar"); });
+      if(chips){
+        chips.innerHTML="";
+        chips.style.cssText="display:flex;flex-direction:column;gap:2px;width:100%;max-width:100%;min-width:0";
+        var fc=initFacet(all,groups,FXF);
+        groups.forEach(function(g){
+          var vals=fc[g.k]||{__all:0};
+          var keys=Object.keys(vals).filter(function(k){return k!=="__all";}).sort(function(a,b){ return (vals[b]||0)-(vals[a]||0); });
+          if(keys.length<2) return;
+          var row=el("div","fgroup");
+          row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;flex-wrap:wrap;overflow:visible;gap:5px;margin:0";
+          var ac=el("button","chip"+(FXF[g.k]==="all"?" active":""),"الكل"); ac.type="button";
+          ac.style.cssText="font-size:.74rem;padding:4px 7px;min-height:44px";
+          ac.appendChild(el("span","cnt",String(vals.__all||0)));
+          ac.onclick=function(){ FXF[g.k]="all"; renderFx(); }; row.appendChild(ac);
+          keys.forEach(function(v){
+            var n=vals[v]||0;
+            var b=el("button","chip"+(FXF[g.k]===v?" active":""),(g.map[v]||v)); b.type="button";
+            b.style.cssText="font-size:.74rem;padding:4px 7px;min-height:44px";
+            b.appendChild(el("span","cnt",String(n)));
+            if(!n && FXF[g.k]!==v){ b.disabled=true; b.style.opacity=".45"; }
+            else b.onclick=function(){ FXF[g.k]=v; renderFx(); };
+            row.appendChild(b);
+          });
+          chips.appendChild(row);
+        });
+      }
+      box.innerHTML="";
+      cur.forEach(function(c2){
+        var k=c2.code, r=j.rates[k];
         var c=el("article","card");
         var h=el("div","cmprowh"); h.appendChild(el("div",null,r.name)); var _cd=el("span","fxcode",k); h.appendChild(_cd);
-        var _isEurCbe=(k==="EUR" && eurR);
-        h.appendChild(el("span","badge",(r.bank||_isEurCbe)?"البنك المركزي":"سعر السوق"));
+        h.appendChild(el("span","badge",c2.bank?"البنك المركزي":"سعر السوق"));
         c.appendChild(h);
-        if(k==="EUR" && eurR){
-          var big2=el("div","price","شراء "+fmtMoney(eurR.buy)); c.appendChild(big2);
-          c.appendChild(el("div","price","بيع "+fmtMoney(eurR.sell)));
+        if(c2.eur){
+          c.appendChild(el("div","price","شراء "+fmtMoney(c2.eur.buy)));
+          c.appendChild(el("div","price","بيع "+fmtMoney(c2.eur.sell)));
           var noteSrc="مصدر اليورو: البنك المركزي عبر sarflive"+(fj.eur_read_at?(" · قراءة "+seenLabel(fj.eur_read_at)):"");
           var ns=el("div","posted",noteSrc); ns.style.cssText="font-size:.74rem;color:#8a6d3b";
           if(fj.eur_source && String(fj.eur_source).indexOf("http")===0){
-            var la=document.createElement("a"); la.href=fj.eur_source; la.target="_blank"; la.rel="noopener nofollow"; la.textContent=" (المصدر)";
+            var la=document.createElement("a"); la.href=fj.eur_source; la.target="_blank"; la.rel="noopener noreferrer"; la.textContent=" (المصدر)";
             la.style.cssText="color:var(--brand);font-weight:800;text-decoration:underline"; ns.appendChild(la);
           }
           c.appendChild(ns);
         } else {
-          var big=el("div","price",fmtMoney(r.egp_per)+" لكل ١ "+k); c.appendChild(big);
-          var fx=el("div","fxline","١ جنيه = "+fxAmt(r.per_egp)+" "+k); c.appendChild(fx);
+          c.appendChild(el("div","price",fmtMoney(r.egp_per)+" لكل ١ "+k));
+          c.appendChild(el("div","fxline","١ جنيه = "+fxAmt(r.per_egp)+" "+k));
         }
         box.appendChild(c);
       });
+      var gc=$("fxCount");
+      if(gc){
+        gc.innerHTML="";
+        gc.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:4px 0 0";
+        gc.appendChild(el("span",null,fmt(cur.length)+" من "+fmt(all.length)+" عملة"+(cur.length<all.length?" · مطابق للفلتر":"")));
+        var sel=document.createElement("select"); sel.id="fxSort"; sel.setAttribute("aria-label","ترتيب العملات");
+        sel.style.cssText="font-family:inherit;font-size:.78rem;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:34px;margin-inline-start:auto";
+        [{k:"default",l:"الترتيب: الافتراضي"},{k:"price-desc",l:"الأغلى (جنيه/وحدة)"},{k:"price-asc",l:"الأرخص (جنيه/وحدة)"},{k:"name",l:"أبجدي"}].forEach(function(o){
+          var op=document.createElement("option"); op.value=o.k; op.textContent=o.l; if(FXF.sort===o.k) op.selected=true; sel.appendChild(op);
+        });
+        sel.onchange=function(){ FXF.sort=this.value; renderFx(); };
+        gc.appendChild(sel);
+      }
       metaLine("fxMeta", j.as_of, j.source);
       arabize(box);
+      try{ refreshClearButtons(); }catch(e){}
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل أسعار العملات دلوقتي.</div>'; });
   }
   function sparkSVG(vals, w, h){
@@ -3821,36 +3919,100 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       .then(function(j){ GCHART.all=(j&&j.points)?j.points:(j||[]); draw(); })
       .catch(function(){ host.innerHTML='<div class="posted">مش قادرين نقرأ بيانات الرسم دلوقتي.</div>'; });
   }
+  var GOLDF={kind:"all",karat:"all",sort:"default"};
+  function goldCards(j){
+    var out=[], order=["24","22","21","18","14"];
+    order.forEach(function(k){
+      if(!j.karat || !j.karat[k]) return;
+      var g=j.karat[k];
+      out.push({kind:"gram",karat:k,title:"عيار "+arD(k),badge:"جرام",sell:g.sell,buy:g.buy});
+    });
+    if(j.pound) out.push({kind:"pound",karat:"21",title:"جنيه الذهب",badge:"٨ جرام عيار ٢١",sell:j.pound.sell,buy:j.pound.buy});
+    if(j.ounce_usd) out.push({kind:"ounce",karat:null,title:"أونصة الذهب",badge:"دولار",usd:j.ounce_usd.sell,usdBuy:j.ounce_usd.buy});
+    return out;
+  }
   function renderGold(){
-    var box=$("goldBody"); if(!box) return;
+    var box=$("goldBody"), chips=$("goldChips"); if(!box) return;
     loadJson("gold.json").then(function(j){
-      GOLD=j; box.innerHTML="";
-      var order=["24","22","21","18","14"];
-      order.forEach(function(k){
-        if(!j.karat[k]) return;
-        var g=j.karat[k];
+      GOLD=j;
+      var all=goldCards(j);
+      var groups=[
+        {k:"kind",label:"النوع",get:function(c){return c.kind;},map:{gram:"جرام",pound:"جنيه",ounce:"أونصة"}},
+        {k:"karat",label:"العيار",get:function(c){return c.karat;},map:{}}
+      ];
+      var cur=all.filter(function(c){
+        return (GOLDF.kind==="all"||c.kind===GOLDF.kind) && (GOLDF.karat==="all"||c.karat===GOLDF.karat);
+      });
+      var egp=function(c){ return (c.kind==="ounce")?null:c.sell; };
+      if(GOLDF.sort==="price-asc") cur.sort(function(a,b){ var A=egp(a),B=egp(b); if(A===null) return 1; if(B===null) return -1; return A-B; });
+      else if(GOLDF.sort==="price-desc") cur.sort(function(a,b){ var A=egp(a),B=egp(b); if(A===null) return 1; if(B===null) return -1; return B-A; });
+      else if(GOLDF.sort==="karat") cur.sort(function(a,b){ return (Number(b.karat)||0)-(Number(a.karat)||0); });
+      if(chips){
+        chips.innerHTML="";
+        chips.style.cssText="display:flex;flex-direction:column;gap:2px;width:100%;max-width:100%;min-width:0";
+        var fc=initFacet(all,groups,GOLDF);
+        groups.forEach(function(g){
+          var vals=fc[g.k]||{__all:0};
+          var keys=Object.keys(vals).filter(function(k){return k!=="__all";});
+          if(g.k==="karat") keys.sort(function(a,b){ return Number(b)-Number(a); });
+          else keys.sort(function(a,b){ return (vals[b]||0)-(vals[a]||0); });
+          if(keys.length<2) return;
+          var row=el("div","fgroup");
+          row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;flex-wrap:wrap;overflow:visible;gap:5px;margin:0";
+          var ac=el("button","chip"+(GOLDF[g.k]==="all"?" active":""),"الكل"); ac.type="button";
+          ac.style.cssText="font-size:.74rem;padding:4px 7px;min-height:44px";
+          ac.appendChild(el("span","cnt",String(vals.__all||0)));
+          ac.onclick=function(){ GOLDF[g.k]="all"; renderGold(); }; row.appendChild(ac);
+          keys.forEach(function(v){
+            var n=vals[v]||0;
+            var b=el("button","chip"+(GOLDF[g.k]===v?" active":""),(g.map[v]||arD(v))); b.type="button";
+            b.style.cssText="font-size:.74rem;padding:4px 7px;min-height:44px";
+            b.appendChild(el("span","cnt",String(n)));
+            if(!n && GOLDF[g.k]!==v){ b.disabled=true; b.style.opacity=".45"; }
+            else b.onclick=function(){ GOLDF[g.k]=v; renderGold(); };
+            row.appendChild(b);
+          });
+          chips.appendChild(row);
+        });
+      }
+      box.innerHTML="";
+      cur.forEach(function(c2){
         var c=el("article","card");
-        var h=el("div","cmprowh"); h.appendChild(el("div",null,"عيار "+arD(k))); h.appendChild(el("span","badge","جرام"));
+        var h=el("div","cmprowh");
+        h.appendChild(el("div",null,c2.title)); h.appendChild(el("span","badge",c2.badge));
         c.appendChild(h);
-        c.appendChild(el("div","price",fmtMoney(g.sell)));
-        c.appendChild(el("div","fxline",fmtFx(g.sell)));
-        c.appendChild(el("div","cmpt","شراء: "+fmtMoney(g.buy)));
+        if(c2.kind==="ounce"){
+          c.appendChild(el("div","price",arD(Number(c2.usd).toFixed(2))+" دولار"));
+          if(c2.usdBuy!==null&&c2.usdBuy!==undefined) c.appendChild(el("div","cmpt","شراء: "+arD(Number(c2.usdBuy).toFixed(2))+" دولار"));
+        } else {
+          c.appendChild(el("div","price",fmtMoney(c2.sell)));
+          c.appendChild(el("div","fxline",fmtFx(c2.sell)));
+          c.appendChild(el("div","cmpt","شراء: "+fmtMoney(c2.buy)));
+        }
         box.appendChild(c);
       });
-      var pc=el("article","card");
-      var ph=el("div","cmprowh"); ph.appendChild(el("div",null,"جنيه الذهب")); ph.appendChild(el("span","badge","٨ جرام عيار ٢١"));
-      pc.appendChild(ph); pc.appendChild(el("div","price",fmtMoney(j.pound.sell))); pc.appendChild(el("div","fxline",fmtFx(j.pound.sell)));
-      box.appendChild(pc);
-      var oc=el("article","card");
-      var oh=el("div","cmprowh"); oh.appendChild(el("div",null,"أونصة الذهب")); oh.appendChild(el("span","badge","دولار"));
-      oc.appendChild(oh); oc.appendChild(el("div","price",arD(j.ounce_usd.sell.toFixed(2))+" دولار"));
-      box.appendChild(oc);
+      var gc=$("goldCount");
+      if(gc){
+        gc.innerHTML="";
+        gc.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:4px 0 0";
+        var gtxt=el("span",null,fmt(cur.length)+" من "+fmt(all.length)+" سعر معروض"+(cur.length<all.length?" · مطابق للفلتر":""));
+        gc.appendChild(gtxt);
+        var sel=document.createElement("select"); sel.id="goldSort";
+        sel.setAttribute("aria-label","ترتيب أسعار الذهب");
+        sel.style.cssText="font-family:inherit;font-size:.78rem;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:34px;margin-inline-start:auto";
+        [{k:"default",l:"الترتيب: الافتراضي"},{k:"price-asc",l:"الأرخص أولًا"},{k:"price-desc",l:"الأغلى أولًا"},{k:"karat",l:"العيار الأعلى"}].forEach(function(o){
+          var op=document.createElement("option"); op.value=o.k; op.textContent=o.l; if(GOLDF.sort===o.k) op.selected=true; sel.appendChild(op);
+        });
+        sel.onchange=function(){ GOLDF.sort=this.value; renderGold(); };
+        gc.appendChild(sel);
+      }
       metaLine("goldMeta", j.as_of, j.source, j.source_url);
       loadJson("gold-history.json").then(function(h){
         var gh=$("goldHist"); if(gh) gh.hidden=true;
       renderGoldChart();
       }).catch(function(){ renderHistory($("goldHist"),{hist:[],pick:"k21",label:"تغير عيار ٢١"}); });
       arabize(box);
+      try{ refreshClearButtons(); }catch(e){}
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل أسعار الذهب دلوقتي.</div>'; });
   }
   var NEWS=null, NF={date:"all",scope:"all",cat:"all",src:"all",shown:30};
@@ -5428,7 +5590,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     if((state.cmpMode||"all")!=="all") return true;
     if((state.cmpStore||"all")!=="all") return true;
     if(state.cmpQ) return true;
-    var extra=[GSVF,HLTHF,INITF,JWF,NF];
+    var extra=[GSVF,HLTHF,INITF,JWF,NF,GOLDF,FXF];
     for(var i=0;i<extra.length;i++){
       var o=extra[i]||{};
       for(var k in o){
@@ -5494,6 +5656,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     INITF={entity:"all",kind:"all",status:"all"};
     JWF={kind:"all",karat:"all",shop:"all",wt:"all",disc:"all",sort:"default",shown:60};
     NF={date:"all",scope:"all",cat:"all",src:"all",shown:30};
+    GOLDF={kind:"all",karat:"all",sort:"default"};
+    FXF={src:"all",sort:"default"};
     state.type="all"; state.roles=[]; state.gender="all"; state.shoeGender="all";
     state.govMode="all"; state.housingMode="auto"; state.housingUser=false; state.jewelCat="all"; state.clothesShown=60;
     state.cmpMode="all"; state.cmpStore="all"; state.cmpQ=""; state.cmpShown=12;
@@ -5514,6 +5678,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     try{ renderHousing("auto"); }catch(e){}
     try{ renderHealth(); }catch(e){}
     try{ renderInitiatives(); }catch(e){}
+    try{ renderGold(); }catch(e){}
+    try{ renderFx(); }catch(e){}
     refreshClearButtons();
   }
   function refreshClearButtons(){
@@ -6328,6 +6494,342 @@ var FXAPT=(function(){
           paint:function(){ paintSliders(); }, openSheet:openSheet, save:save};
 })();
 
+/* ===================== FXOFF — new filter experience (offers tab) ===================== */
+var FXOFF=(function(){
+  var STORE="aq_off_flt_v1";
+  var built=false, price=null, dragging=false, userTouched=false, savedSnap=null, D={pMax:500};
+  function rows(){ try{ return allOffers(false); }catch(e){ return []; } }
+  function nz(v){ return (v===null||v===undefined||v===""||isNaN(v))?null:Number(v); }
+  function eg(v){ if(v===null||v===undefined) return "—"; var n=Number(v); return fmt(Math.round(n))+" ج.م"; }
+  function priceLbl(){
+    var lo=nz(state.pmin), hi=nz(state.pmax);
+    if(lo==null&&hi==null) return "أي سعر · اسحب";
+    if(lo!=null&&hi!=null) return eg(lo)+" – "+eg(hi);
+    if(hi!=null) return "حتى "+eg(hi);
+    return "من "+eg(lo);
+  }
+  var SMART=[
+    {k:"photos", label:"بالصور", test:function(o){ return !!o.img; }},
+    {k:"link",   label:"فيه لينك مباشر", test:function(o){ return !!o.url && !o.urlNote; }},
+    {k:"nolink", label:"مفيش لينك", test:function(o){ return !o.url; }},
+    {k:"disc50", label:"خصم ٥٠٪+", test:function(o){ return (o.disc||0)>=50; }},
+    {k:"cheap25",label:"أرخص من ٢٥", test:function(o){ var p=nz(o.price); return p!==null && p>0 && p<=25; }},
+    {k:"fresh",  label:"آخر ٢٤ ساعة", test:function(o){ var t=o.seen?Date.parse(o.seen):NaN; return !isNaN(t) && (Date.now()-t)<=864e5; }}
+  ];
+  function smartOn(k){ return !!(state.offSmart&&state.offSmart[k]); }
+  function anySmart(){ return !!(state.offSmart&&Object.keys(state.offSmart).some(function(k){ return state.offSmart[k]; })); }
+  function passOne(o){ for(var i=0;i<SMART.length;i++){ var s=SMART[i]; if(smartOn(s.k)&&!s.test(o)) return false; } return true; }
+  function passSmart(o){ return passOne(o); }
+  function anyPrice(){ return nz(state.pmin)!=null||nz(state.pmax)!=null; }
+  function act(){ return !!(anyPrice()||anySmart()||(state.store&&state.store!=="all")||(state.cat&&state.cat!=="all")||(state.discMin||0)>0||(state.sinceDays||0)>0||(state.qo&&norm(state.qo))); }
+  function snap(){ return {st:state.store||"all", cat:state.cat||"all", pr:[nz(state.pmin),nz(state.pmax)], d:(state.discMin||0), t:(state.sinceDays||0), sm:JSON.parse(JSON.stringify(state.offSmart||{})), q:state.qo||"", s:state.osort||"disc"}; }
+  function hasAny(sn){ if(!sn) return false; return (sn.st!=="all")||(sn.cat!=="all")||sn.pr[0]!=null||sn.pr[1]!=null||(sn.d>0)||(sn.t>0)||Object.keys(sn.sm||{}).some(function(k){return sn.sm[k];})||!!(sn.q&&sn.q.trim()); }
+  function applySnap(o){
+    if(!o) return;
+    state.store=o.st||"all"; state.cat=o.cat||"all";
+    state.pmin=(o.pr&&o.pr[0]!=null)?Number(o.pr[0]):null; state.pmax=(o.pr&&o.pr[1]!=null)?Number(o.pr[1]):null;
+    state.discMin=Number(o.d||0); state.sinceDays=Number(o.t||0);
+    state.offSmart={}; SMART.forEach(function(s){ if(o.sm&&o.sm[s.k]) state.offSmart[s.k]=true; });
+    state.qo=o.q||""; var q=$("qo"); if(q) q.value=state.qo;
+    if(o.s){ state.osort=o.s; var s1=$("osort"); if(s1) s1.value=o.s; }
+  }
+  function clearAll(){
+    state.store="all"; state.cat="all"; state.pmin=null; state.pmax=null; state.discMin=0; state.sinceDays=0;
+    state.offSmart={}; state.qo=""; var q=$("qo"); if(q) q.value="";
+    paint(); renderOffers();
+  }
+  function save(){
+    if(!userTouched) return;
+    try{ var sn=snap(); if(!hasAny(sn)) return; savedSnap=sn; localStorage.setItem(STORE,JSON.stringify(sn)); }catch(e){}
+  }
+  function loadSaved(){ try{ var v=localStorage.getItem(STORE); if(!v) return null; var o=JSON.parse(v); return (o&&typeof o==="object")?o:null; }catch(e){ return null; } }
+
+  /* price slider */
+  var LOGMIN=1;
+  function calc(){
+    var ps=rows().map(function(o){ return nz(o.price); }).filter(function(p){ return p!==null&&p>0; }).sort(function(a,b){return a-b;});
+    D.pMax=ps.length?Math.max(50,Math.ceil(ps[Math.floor(ps.length*0.95)]/10)*10):500;
+  }
+  function fromPos(p){ if(p<=0) return 0; if(p>=1000) return D.pMax; var lo=Math.log(LOGMIN), hi=Math.log(D.pMax); if(hi<=lo) return D.pMax*p/1000; return Math.round(Math.exp(lo+(hi-lo)*p/1000)); }
+  function toPos(v){ if(!(v>0)) return 0; var lo=Math.log(LOGMIN), hi=Math.log(D.pMax); if(hi<=lo) return 0; return Math.max(0,Math.min(1000,(Math.log(Math.max(LOGMIN,v))-lo)/(hi-lo)*1000)); }
+  function mkDual(cfg){
+    var root=el("div","fxdual"), track=el("div","fxtrack"), fill=el("div","fxfill"); track.appendChild(fill);
+    var i1=document.createElement("input"), i2=document.createElement("input");
+    i1.type="range"; i2.type="range"; i1.min=0;i2.min=0;i1.max=1000;i2.max=1000;i1.step=1;i2.step=1;
+    i1.setAttribute("aria-label",cfg.label+" من"); i2.setAttribute("aria-label",cfg.label+" إلى");
+    root.appendChild(track); root.appendChild(i1); root.appendChild(i2);
+    function paintFill(){ var a=+i1.value,b=+i2.value; if(a>b){var t=a;a=b;b=t;} fill.style.left=(a/10)+"%"; fill.style.width=((b-a)/10)+"%"; }
+    function fire(){ paintFill(); cfg.onInput(cfg.fromPos(+i1.value), cfg.fromPos(+i2.value)); }
+    i1.addEventListener("input",function(){ if(+i1.value>+i2.value-6) i1.value=String(Math.max(0,+i2.value-6)); fire(); });
+    i2.addEventListener("input",function(){ if(+i2.value<+i1.value+6) i2.value=String(Math.min(1000,+i1.value+6)); fire(); });
+    var o={root:root};
+    o.set=function(lo,hi){ i1.value=(lo==null)?"0":String(Math.max(0,Math.min(1000,Math.round(cfg.toPos(lo))))); i2.value=(hi==null)?"1000":String(Math.max(0,Math.min(1000,Math.round(cfg.toPos(hi))))); paintFill(); };
+    return o;
+  }
+  var pt=null;
+  function paintSoon(){ if(pt) return; pt=setTimeout(function(){ pt=null; renderOffers(); },150); }
+  function build(){
+    if(built) return; built=true;
+    var host=$("ofPrice"); if(!host) return;
+    host.innerHTML="";
+    var head=el("div","fxhead"); head.appendChild(el("span","fxlab","السعر"));
+    var val=el("span","fxval",priceLbl()); head.appendChild(val); host.appendChild(head);
+    price=mkDual({label:"السعر", fromPos:fromPos, toPos:toPos, onInput:function(lo,hi){
+      state.pmin=(lo>0)?lo:null; state.pmax=(hi<D.pMax)?hi:null; val.textContent=priceLbl(); paintSoon();
+    }});
+    host.appendChild(price.root);
+    host._val=val;
+    paint();
+  }
+  function paint(){
+    if(dragging) return;
+    if(price) price.set(nz(state.pmin), nz(state.pmax));
+    var b=$("ofPrice"); if(b&&b._val) b._val.textContent=priceLbl();
+  }
+
+  /* summary */
+  function chips(){
+    var out=[];
+    if(state.store&&state.store!=="all") out.push({t:"متجر: "+state.store, off:function(){ state.store="all"; }});
+    if(state.cat&&state.cat!=="all") out.push({t:"قسم: "+state.cat, off:function(){ state.cat="all"; }});
+    if(anyPrice()) out.push({t:priceLbl().replace(" · اسحب",""), off:function(){ state.pmin=null; state.pmax=null; }});
+    if((state.discMin||0)>0) out.push({t:"خصم "+fmt(state.discMin)+"٪+", off:function(){ state.discMin=0; }});
+    if((state.sinceDays||0)>0) out.push({t:(state.sinceDays===1?"آخر ٢٤ ساعة":("آخر "+fmt(state.sinceDays)+" أيام")), off:function(){ state.sinceDays=0; }});
+    SMART.forEach(function(s){ if(smartOn(s.k)) out.push({t:s.label, off:function(){ state.offSmart[s.k]=false; }}); });
+    if(state.qo&&norm(state.qo)) out.push({t:"«"+String(state.qo).trim()+"»", off:function(){ state.qo=""; var q=$("qo"); if(q) q.value=""; }});
+    return out;
+  }
+  function renderSummary(){
+    var host=$("ofSum"); if(!host) return;
+    var items=chips();
+    host.innerHTML="";
+    if(!items.length){ host.hidden=true; return; }
+    host.hidden=false;
+    var clr=el("button","fxc clr","مسح"); clr.type="button"; clr.setAttribute("aria-label","مسح كل الفلاتر"); clr.onclick=clearAll;
+    host.appendChild(clr);
+    var list=el("div","fxsumlist");
+    var shown=items, extra=0;
+    if(items.length>3){ shown=items.slice(0,2); extra=items.length-2; }
+    shown.forEach(function(it){
+      var b=el("button","fxc on"); b.type="button"; b.setAttribute("aria-label","شيل الفلتر: "+it.t);
+      b.appendChild(el("span","lbl",it.t)); b.appendChild(el("span","x","\u00D7"));
+      b.onclick=function(){ it.off(); paint(); renderOffers(); };
+      list.appendChild(b);
+    });
+    if(extra>0){
+      var more=el("button","fxc on","+"+fmt(extra)+" فلتر \u25BE"); more.type="button";
+      more.setAttribute("aria-label","فيه "+fmt(extra)+" فلتر كمان"); more.onclick=openSheet;
+      list.appendChild(more);
+    }
+    host.appendChild(list);
+  }
+  function renderQuick(){
+    var host=$("ofQuick"); if(!host) return;
+    host.innerHTML="";
+    var pool=rows().filter(function(o){ return passOne(o) && (state.store==="all"||o.store===state.store) && (state.cat==="all"||o.category===state.cat); });
+    var n=0;
+    var allN=0; try{ stores().forEach(function(st){ allN+=(st._count!=null?st._count:((st.offers||[]).length)); }); }catch(e){}
+    var note=el("span","fxc ghost"); note.style.pointerEvents="none"; note.style.opacity=".75";
+    note.textContent="على المحمّل "+fmt(rows().length)+" من "+fmt(allN);
+    host.appendChild(note); n++;
+    SMART.forEach(function(s){
+      if(smartOn(s.k)) return;
+      var c=0; pool.forEach(function(o){ if(s.test(o)) c++; });
+      if(!c) return; n++;
+      var b=el("button","fxc"); b.type="button";
+      b.appendChild(document.createTextNode(s.label)); b.appendChild(el("span","n",fmt(c)));
+      b.onclick=function(){ state.offSmart=state.offSmart||{}; state.offSmart[s.k]=true; renderOffers(); };
+      host.appendChild(b);
+    });
+    var saved=savedSnap||loadSaved();
+    if(saved && JSON.stringify(saved)!==JSON.stringify(snap())){
+      var r=el("button","fxc ghost","زي آخر مرة"); r.type="button"; r.appendChild(el("span","n","\u21BA"));
+      r.onclick=function(){ applySnap(saved); paint(); renderOffers(); toast("رجّعنا آخر فلتر"); };
+      host.insertBefore(r,host.firstChild); n++;
+    }
+    host.hidden=!n;
+  }
+  function renderOpen(){
+    var b=$("ofOpen"); if(!b) return;
+    b.innerHTML=""; b.appendChild(document.createTextNode("كل الفلاتر"));
+    var k=chips().length; if(k){ var s=el("span","badge2",fmt(k)); b.appendChild(s); }
+  }
+  /* sheet */
+  function group(host,title,items,render){
+    if(!items||!items.length) return;
+    var g=el("div","fxg"); g.appendChild(el("h4",null,title));
+    var box=el("div","fxgchips"); g.appendChild(box); render(box); host.appendChild(g);
+  }
+  function poolSkip(skip){
+    var q=norm(state.qo);
+    return rows().filter(function(o){
+      if(skip!=="store" && state.store!=="all" && o.store!==state.store) return false;
+      if(skip!=="cat" && state.cat!=="all" && o.category!==state.cat) return false;
+      if(skip!=="q" && q && !(hit(o.item,q)||hit(o.store,q))) return false;
+      if(skip!=="price"){ var p=(o.price===null||o.price===undefined)?0:Number(o.price); if(nz(state.pmin)!=null&&p<Number(state.pmin)) return false; if(nz(state.pmax)!=null&&p>Number(state.pmax)) return false; }
+      if(skip!=="disc" && (state.discMin||0)>0 && (o.disc||0)<state.discMin) return false;
+      if(skip!=="time" && (state.sinceDays||0)>0){ var cut=Date.now()-state.sinceDays*864e5; if(!(o.seen&&Date.parse(o.seen)>=cut)) return false; }
+      if(skip!=="smart"){ for(var i=0;i<SMART.length;i++){ var s=SMART[i]; if(smartOn(s.k)&&!s.test(o)) return false; } }
+      return true;
+    });
+  }
+  function catNames(){
+    var seen={}, out=[];
+    rows().forEach(function(o){ var c=o.category; if(!c||seen[c]) return; seen[c]=1; out.push({v:c,n:null}); });
+    return out;
+  }
+  function counts(skip,getter){
+    var map={}, list=poolSkip(skip);
+    list.forEach(function(o){ var v=getter(o); if(v===null||v===undefined||v==="") return; map[v]=(map[v]||0)+1; });
+    return Object.keys(map).map(function(k){ return {v:k,n:map[k]}; }).sort(function(a,b){ return b.n-a.n; });
+  }
+  function buildSheet(){
+    var list=$("ofSheetList"); if(!list) return;
+    list.innerHTML="";
+    var gq=el("div","fxg"); gq.appendChild(el("h4",null,"بحث"));
+    var inp=document.createElement("input"); inp.type="search"; inp.value=state.qo||"";
+    inp.placeholder="اسم صنف أو متجر…"; inp.setAttribute("aria-label","بحث في العروض");
+    inp.style.cssText="width:100%;box-sizing:border-box";
+    var t=null;
+    inp.addEventListener("input",function(){ var v=this.value; clearTimeout(t); t=setTimeout(function(){ state.qo=v; renderOffers(); },150); });
+    gq.appendChild(inp); list.appendChild(gq);
+
+    var stMap={};
+    try{ stores().forEach(function(st){ if(st&&st.name) stMap[st.name]=(st._count!=null?st._count:((st.offers||[]).length)); }); }catch(e){}
+    var sts=Object.keys(stMap).map(function(k){ return {v:k,n:stMap[k]}; }).sort(function(a,b){ return b.n-a.n; }).slice(0,16);
+    var stTotal=0; Object.keys(stMap).forEach(function(k){ stTotal+=stMap[k]; });
+    group(list,"المتجر — إجمالي عروضه",sts,function(box){
+      var all=el("button","fxc"+(state.store==="all"?" on":"")); all.type="button";
+      all.appendChild(document.createTextNode("كل المتاجر")); all.appendChild(el("span","n",fmt(stTotal)));
+      all.onclick=function(){ state.store="all"; renderOffers(); buildSheet(); };
+      box.appendChild(all);
+      sts.forEach(function(it){
+        var on=state.store===it.v;
+        var b=el("button","fxc"+(on?" on":"")); b.type="button";
+        b.appendChild(document.createTextNode(it.v)); b.appendChild(el("span","n",fmt(it.n)));
+        b.onclick=function(){ state.store=on?"all":it.v; renderOffers(); buildSheet(); };
+        box.appendChild(b);
+      });
+    });
+
+    var oneStore=(state.store&&state.store!=="all");
+    var cats=oneStore?counts("cat",function(o){ return o.category; }).slice(0,14):catNames();
+    group(list,oneStore?("القسم — داخل "+state.store):"القسم — اختار متجر تشوف عدده",cats,function(box){
+      var all=el("button","fxc"+(state.cat==="all"?" on":"")); all.type="button";
+      all.appendChild(document.createTextNode("كل الأقسام"));
+      if(oneStore) all.appendChild(el("span","n",fmt(poolSkip("cat").length)));
+      all.onclick=function(){ state.cat="all"; renderOffers(); buildSheet(); };
+      box.appendChild(all);
+      cats.forEach(function(it){
+        var on=state.cat===it.v;
+        var b=el("button","fxc"+(on?" on":"")); b.type="button";
+        b.appendChild(document.createTextNode(it.v));
+        if(it.n!==null&&it.n!==undefined) b.appendChild(el("span","n",fmt(it.n)));
+        b.onclick=function(){ state.cat=on?"all":it.v; renderOffers(); buildSheet(); };
+        box.appendChild(b);
+      });
+    });
+
+    var discs=[10,20,30,40,50].map(function(d){ return {v:d,n:poolSkip("disc").filter(function(o){ return (o.disc||0)>=d; }).length}; });
+    group(list,"الخصم",discs,function(box){
+      discs.forEach(function(it){
+        var on=(state.discMin||0)===it.v;
+        var b=el("button","fxc"+(on?" on":"")); b.type="button";
+        b.appendChild(document.createTextNode(fmt(it.v)+"٪+")); b.appendChild(el("span","n",fmt(it.n)));
+        b.onclick=function(){ state.discMin=on?0:it.v; renderOffers(); buildSheet(); };
+        box.appendChild(b);
+      });
+    });
+
+    var times=[1,3,7,30].map(function(d){ var cut=Date.now()-d*864e5; return {v:d,n:poolSkip("time").filter(function(o){ return o.seen&&Date.parse(o.seen)>=cut; }).length}; });
+    group(list,"الوقت",times,function(box){
+      times.forEach(function(it){
+        var on=(state.sinceDays||0)===it.v;
+        var b=el("button","fxc"+(on?" on":"")); b.type="button";
+        b.appendChild(document.createTextNode(it.v===1?"آخر ٢٤ ساعة":("آخر "+fmt(it.v)+" أيام"))); b.appendChild(el("span","n",fmt(it.n)));
+        b.onclick=function(){ state.sinceDays=on?0:it.v; renderOffers(); buildSheet(); };
+        box.appendChild(b);
+      });
+    });
+
+    var gso=el("div","fxg"); gso.appendChild(el("h4",null,"الترتيب"));
+    var sel=document.createElement("select"); sel.setAttribute("aria-label","ترتيب العروض");
+    [["disc","أعلى خصم"],["price-asc","السعر: من الأرخص"],["price-desc","السعر: من الأغلى"],["new","الأحدث"],["old","الأقدم"]].forEach(function(o){
+      var op=document.createElement("option"); op.value=o[0]; op.textContent=o[1]; if((state.osort||"disc")===o[0]) op.selected=true; sel.appendChild(op);
+    });
+    sel.onchange=function(){ state.osort=this.value; var o=$("osort"); if(o) o.value=this.value; renderOffers(); };
+    gso.appendChild(sel); list.appendChild(gso);
+
+    var done=$("ofSheetDone"); if(done) done.textContent="وريني "+fmt(poolSkip(null).length)+" عرض من المحمّل";
+  }
+  function openSheet(){ var s=$("ofSheet"); if(!s) return; buildSheet(); s.classList.add("on"); document.body.classList.add("fxlock"); }
+  function closeSheet(){ var s=$("ofSheet"); if(!s) return; s.classList.remove("on"); document.body.classList.remove("fxlock"); }
+
+  /* empty state */
+  function countWithout(fn){ var s=snap(); fn(); var n=poolSkip(null).length; applySnap(s); return n; }
+  function renderEmpty(host){
+    host.innerHTML="";
+    var wrap=el("div",null,""); wrap.className="fxempty";
+    wrap.appendChild(el("div",null,"مفيش عروض بالفلاتر دي."));
+    var tips=[];
+    if(nz(state.pmax)!=null){
+      var cand=Math.round(Number(state.pmax)*1.2);
+      var n1=countWithout(function(){ state.pmax=cand; });
+      if(n1>0) tips.push({t:"أوسّع السعر لحد "+eg(cand)+" → "+fmt(n1)+" عرض", act:function(){ state.pmax=cand; }});
+    }
+    var best=null;
+    chips().forEach(function(c){ var n=countWithout(c.off); if(!best||n>best.n) best={n:n,t:c.t,act:c.off}; });
+    if(best&&best.n>0) tips.push({t:"شيل «"+best.t+"» → "+fmt(best.n)+" عرض", act:best.act});
+    tips.slice(0,3).forEach(function(tp){
+      var b=el("button","fxbtn",tp.t); b.type="button";
+      b.onclick=function(){ tp.act(); paint(); renderOffers(); };
+      wrap.appendChild(b);
+    });
+    var clr=el("button","fxbtn pri","مسح كل الفلاتر"); clr.type="button"; clr.onclick=clearAll;
+    wrap.appendChild(clr);
+    host.appendChild(wrap);
+  }
+  function renderCounter(){
+    var oc=$("offersCount"); if(!oc) return;
+    var drawn=0; document.querySelectorAll("#offers .scard").forEach(function(c){ drawn+=c.querySelectorAll(".offerrow").length; });
+    var total=rows().length;
+    var filtered=poolSkip(null).length;
+    oc.hidden=false;
+    oc.textContent="";
+    if(!total){ oc.textContent="العروض لسه بتحمّل…"; return; }
+    if(!filtered){ oc.textContent="مفيش نتايج — ٠ من "+fmt(total)+" عرض محمّل"; return; }
+    var line=(drawn<filtered)?("بتشوف "+fmt(drawn)+" من "+fmt(filtered)+" عرض"):(fmt(filtered)+" عرض");
+    if(filtered<total) line+=" · من "+fmt(total)+" محمّل";
+    oc.appendChild(document.createTextNode(line));
+  }
+  var sheetT=null;
+  function afterRender(){
+    if(!built){ calc(); build(); }
+    var sh=$("ofSheet");
+    if(sh && sh.classList.contains("on")){ if(sheetT) clearTimeout(sheetT); sheetT=setTimeout(function(){ try{ buildSheet(); }catch(e){} },150); }
+    var emp=$("offersEmpty");
+    if(emp && !emp.hidden && !poolSkip(null).length && rows().length) renderEmpty(emp);
+    renderSummary(); renderQuick(); renderOpen(); renderCounter(); save();
+  }
+  function init(){
+    savedSnap=loadSaved();
+    var mark=function(e){ try{ if(e.target&&e.target.closest&&e.target.closest("#panel-offers .filters,.fxsheet")) userTouched=true; }catch(err){} };
+    document.addEventListener("click",mark,true);
+    document.addEventListener("input",mark,true);
+    var op=$("ofOpen"); if(op) op.onclick=openSheet;
+    var d=$("ofSheetDone"); if(d) d.onclick=closeSheet;
+    var b=$("ofSheetBack"); if(b) b.onclick=closeSheet;
+    var x=$("ofSheetX"); if(x) x.onclick=closeSheet;
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
+    document.addEventListener("pointerdown",function(e){ if(e.target&&e.target.type==="range") dragging=true; },true);
+    document.addEventListener("pointerup",function(){ if(dragging){ dragging=false; paint(); } },true);
+    try{ window.__FXOFF={ state:function(){ return snap(); }, count:function(){ return poolSkip(null).length; }, reset:function(){ clearAll(); }, domain:function(){ return D; } }; }catch(e){}
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+  return {afterRender:afterRender, anySmart:anySmart, passSmart:passSmart, passOne:passOne, clearAll:clearAll, openSheet:openSheet};
+})();
+
+
 })();
 </script>
 <script>
@@ -6572,7 +7074,7 @@ var FXAPT=(function(){
       if(!box || !host) return;
       var inp=document.createElement("input");
       inp.type="search"; inp.id="qs-"+id; inp.placeholder="دوّر جوه القسم ده…"; inp.setAttribute("aria-label","بحث في القسم");
-      inp.style.cssText="width:100%;margin:0 0 8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.86rem";
+      inp.style.cssText="width:100%;height:44px;min-height:44px;max-height:44px;flex:0 0 auto;box-sizing:border-box;margin:0 0 8px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.86rem";
       box.insertBefore(inp, box.firstChild);
       var t=null;
       inp.addEventListener("input",function(){
