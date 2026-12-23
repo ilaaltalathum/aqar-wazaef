@@ -269,6 +269,9 @@
   #prayerBar .pbcity{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:.74rem;padding:3px 10px;border-radius:999px;cursor:pointer}
   #prayerBar .pbplay{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:.72rem;padding:3px 9px;border-radius:999px;cursor:pointer;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #prayerBar .pbplay.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .favbar{display:flex;gap:6px;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+  .favbar button{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;cursor:pointer}
+  .favbar button.on{background:#b91c1c;color:#fff;border-color:#b91c1c}
   #pbPop{position:absolute;z-index:190;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -24px rgba(0,0,0,.5);padding:8px;width:240px;display:none}
   #pbPop.open{display:block}
   #pbPop input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:.82rem;background:var(--bg);color:var(--ink);margin:0 0 6px}
@@ -697,6 +700,7 @@
   <button class="tab" data-tab="used" type="button">مستعمل <span class="cnt" id="n-used"></span></button>
   <button class="tab" data-tab="radio" type="button">راديو <span class="cnt" id="n-radio"></span></button>
   <button class="tab" data-tab="islamic" type="button">إسلامي <span class="cnt" id="n-islamic"></span></button>
+  <button class="tab" data-tab="fav" type="button">المفضلة <span class="cnt" id="n-fav"></span></button>
 </nav></div>
 
 <main class="wrap">
@@ -850,6 +854,11 @@
     <div class="grid" id="radioBody"></div>
   </section>
 
+  <section id="panel-fav" hidden>
+    <div class="filters"><div class="resultcount" id="favMeta">المفضلة محفوظة على جهازك</div></div>
+    <div class="grid" id="favBody"></div>
+  </section>
+
   <section id="panel-islamic" hidden>
     <div class="filters">
       <div class="row2">
@@ -958,7 +967,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1700-753279";
+  var BUILD = "2026-12-23-1705-58e8f2";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5682,6 +5691,73 @@
   if(q) q.addEventListener("input",function(){ clearTimeout(q._t); q._t=setTimeout(function(){ if(CUR) renderList(); else renderList(); },200); });
   if(back) back.onclick=function(){ if(q) q.value=""; renderList(); };
   window.addEventListener("aq-lang",function(){ if(CUR) renderSurahs(CUR); else renderList(); });
+})();
+</script>
+<script>
+(function(){
+  var KEY="aq_favs";
+  function L(){ try{ return localStorage.getItem("aq_lang")==="en"?"en":"ar"; }catch(e){ return "ar"; } }
+  function T(ar,en){ return L()==="en"?en:ar; }
+  function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; } }
+  function write(a){ try{ localStorage.setItem(KEY,JSON.stringify(a.slice(0,300))); }catch(e){} updateCount(); }
+  function updateCount(){ var n=read().length; var e=document.getElementById("n-fav"); if(e) e.textContent=n?String(n):""; }
+  function cardKey(card){
+    var a=card.querySelector("a[href]");
+    if(a&&a.href) return a.href;
+    var t=(card.querySelector(".ctitle")||{}).textContent||card.textContent.slice(0,40);
+    return location.pathname+"#"+encodeURIComponent(t.trim().slice(0,60));
+  }
+  function cardTitle(card){ var t=card.querySelector(".ctitle")||card.querySelector("h3,h4,.name"); return (t?t.textContent:card.textContent).trim().slice(0,90); }
+  function addBar(card){
+    if(card.querySelector(".favbar")) return;
+    var bar=document.createElement("div"); bar.className="favbar";
+    var key=cardKey(card);
+    var favs=read(); var isFav=favs.some(function(f){ return f.k===key; });
+    var b1=document.createElement("button"); b1.type="button"; b1.textContent=isFav?("♥ "+T("محفوظ","Saved")):("♡ "+T("حفظ","Save"));
+    b1.className=isFav?"on":"";
+    b1.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation();
+      var list=read(); var i=-1; list.forEach(function(f,ix){ if(f.k===key) i=ix; });
+      if(i>=0){ list.splice(i,1); b1.classList.remove("on"); b1.textContent="♡ "+T("حفظ","Save"); }
+      else { list.unshift({k:key,t:cardTitle(card),u:key,at:Date.now()}); b1.classList.add("on"); b1.textContent="♥ "+T("محفوظ","Saved"); }
+      write(list);
+    };
+    bar.appendChild(b1);
+    var b2=document.createElement("button"); b2.type="button"; b2.textContent="⧉ "+T("لينك","Link");
+    b2.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation();
+      var url=key.indexOf("http")===0?key:(location.origin+key);
+      var done=function(){ b2.textContent="✓ "+T("اتنسخ","Copied"); setTimeout(function(){ b2.textContent="⧉ "+T("لينك","Link"); },1400); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done,done); } else done();
+    };
+    bar.appendChild(b2);
+    card.appendChild(bar);
+  }
+  function sweep(){ document.querySelectorAll("article.card").forEach(addBar); }
+  var mo=new MutationObserver(function(muts){
+    var hit=false;
+    muts.forEach(function(m){ m.addedNodes&&m.addedNodes.forEach(function(n){ if(n.nodeType===1&&(n.matches&&n.matches("article.card")||n.querySelector&&n.querySelector("article.card"))) hit=true; }); });
+    if(hit) clearTimeout(window.__favT), window.__favT=setTimeout(sweep,220);
+  });
+  try{ mo.observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  function renderFav(){
+    var body=document.getElementById("favBody"), meta=document.getElementById("favMeta"); if(!body) return;
+    var list=read(); body.innerHTML="";
+    if(meta) meta.textContent=list.length?(list.length+" "+T("عنصر محفوظ","saved items")):T("مفيش حاجة محفوظة لسه","Nothing saved yet");
+    if(!list.length){ var e=document.createElement("div"); e.className="empty"; e.textContent=T("اضغط ♡ على أي كارت يحفظه هنا","Tap ♡ on any card to save it here"); body.appendChild(e); return; }
+    var frag=document.createDocumentFragment();
+    list.forEach(function(f){
+      var card=document.createElement("article"); card.className="card";
+      var h=document.createElement("div"); h.className="ctitle"; h.textContent=f.t||"—"; card.appendChild(h);
+      var row=document.createElement("div"); row.className="cfoot";
+      var a=document.createElement("a"); a.className="go"; a.href=f.u; a.target="_blank"; a.rel="noopener"; a.textContent=T("افتح ↗","Open ↗"); row.appendChild(a);
+      var rm=document.createElement("button"); rm.type="button"; rm.className="go"; rm.textContent=T("شيل","Remove");
+      rm.onclick=function(){ write(read().filter(function(x){ return x.k!==f.k; })); renderFav(); sweep(); };
+      row.appendChild(rm); card.appendChild(row); frag.appendChild(card);
+    });
+    body.appendChild(frag);
+  }
+  document.querySelectorAll('.tab[data-tab="fav"]').forEach(function(t){ t.addEventListener("click",renderFav); });
+  window.addEventListener("aq-lang",function(){ renderFav(); sweep(); });
+  setTimeout(sweep,2500); setTimeout(sweep,6000); updateCount();
 })();
 </script>
 </body>
