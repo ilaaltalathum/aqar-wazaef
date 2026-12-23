@@ -1456,7 +1456,7 @@
     r.appendChild(nm);
     var pr=el("div","pr");
     pr.appendChild(document.createTextNode(fmtMoney(o.price)));
-    pr.appendChild(document.createTextNode("\u00A0ج.م"));
+
     if(o.old && o.old>o.price){ var od=el("span","old"); od.appendChild(document.createTextNode(fmtMoney(o.old))); pr.appendChild(od); }
     if(o.disc){ var ds=el("span","disc","خصم "); ds.appendChild(bdi(fmt(o.disc)+"٪")); pr.appendChild(ds); }
     r.appendChild(pr);
