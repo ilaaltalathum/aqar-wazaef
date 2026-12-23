@@ -379,6 +379,9 @@
   <button class="tab" data-tab="jewel" type="button">مشغولات</button>
   <button class="tab" data-tab="clothes" type="button">ملابس</button>
   <button class="tab" data-tab="shoes" type="button">أحذية</button>
+  <button class="tab" data-tab="housing" type="button">إسكان</button>
+  <button class="tab" data-tab="courses" type="button">كورسات</button>
+  <button class="tab" data-tab="used" type="button">مستعمل</button>
 </nav>
 
 <main class="wrap">
@@ -466,6 +469,27 @@
   <section id="panel-shoes" hidden>
     <div class="filters"><div class="chips" id="shoesChips"></div><div class="resultcount" id="shoesMeta"></div></div>
     <div class="grid" id="shoesBody"></div>
+  </section>
+
+  <section id="panel-housing" hidden>
+    <div class="filters"><div class="chips" id="housingChips"></div><div class="resultcount" id="housingMeta"></div></div>
+    <div class="grid" id="housingBody"></div>
+  </section>
+
+  <section id="panel-courses" hidden>
+    <div class="filters"><div class="chips" id="coursesChips"></div><div class="resultcount" id="coursesMeta"></div></div>
+    <div class="grid" id="coursesBody"></div>
+  </section>
+
+  <section id="panel-used" hidden>
+    <div class="filters">
+      <div class="row2">
+        <input type="search" id="qused" placeholder="اكتب اللي بتدوّر عليه: آيفون ١٣، عربية، كرسي…" aria-label="بحث المستعمل">
+        <button type="button" id="goUsed" class="btnsearch">دوّر</button>
+      </div>
+      <div class="resultcount" id="usedMeta"></div>
+    </div>
+    <div class="grid" id="usedBody"></div>
   </section>
 
   <section id="panel-offers" hidden>
@@ -2132,6 +2156,108 @@
     box.innerHTML='<div class="empty">لسه مفيش أحذية — كتالوج الأحذية بيتبني (سنيكرز · كلاسيك · رياضي · صندل · بوت) وهيظهر هنا أول ما يوصل.</div>';
     var m=$("shoesMeta"); if(m) m.textContent="";
   }
+  function renderHousing(mode){
+    var chips=$("housingChips");
+    if(chips){ chips.innerHTML="";
+      [{k:"open",l:"مفتوح للتقديم"},{k:"upcoming",l:"قريب"},{k:"closed",l:"أرشيف"}].forEach(function(c){
+        var b=el("button","chip"+(mode===c.k?" active":""),c.l); b.type="button";
+        b.onclick=function(){ renderHousing(c.k); }; chips.appendChild(b);
+      });
+    }
+    var box=$("housingBody"); if(!box) return;
+    loadJson("gov-housing.json").then(function(j){
+      var items=(j.items||[]).filter(function(x){ return (x.status||"open")===mode; });
+      box.innerHTML="";
+      if(!items.length){ box.innerHTML='<div class="empty">مفيش إعلانات إسكان في القسم ده دلوقتي — أول ما ينزل إعلان هيظهر هنا.</div>'; }
+      items.forEach(function(x){
+        var c=el("article","card");
+        c.appendChild(el("div","ititle",x.title||""));
+        c.appendChild(el("div","ostore",(x.authority||"")+(x.project?(" · "+x.project):"")));
+        if(x.price_from){ c.appendChild(el("div","price",fmtMoney(x.price_from)+(x.price_to?(" — "+fmtMoney(x.price_to)):""))); }
+        if(x.payment){ c.appendChild(el("p","desc",x.payment)); }
+        if(x.unit_types) c.appendChild(el("p","desc",x.unit_types));
+        if(x.conditions){ var cd=el("p","desc","الشروط: "+x.conditions); cd.style.webkitLineClamp="3"; c.appendChild(cd); }
+        var st=el("div","posted",(x.status==="open"?"مفتوح للتقديم":(x.status==="upcoming"||x.status==="soon"?"قريب":(x.status==="closed"?"مقفول":"أرشيف")))+(x.deadline?(" · آخر ميعاد "+postedLabel(x.deadline)):""));
+        c.appendChild(st);
+        if(x.source_type==="media"){ var mw=el("div","cmpwarn","مصدر إعلامي — مش إعلان رسمي"); c.appendChild(mw); }
+        if(x.apply_url){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
+        box.appendChild(c);
+      });
+      var m=$("housingMeta"); if(m) m.textContent=fmt(items.length)+" إعلان · المصدر: "+(j.source||"");
+      arabize(box);
+    }).catch(function(){ box.innerHTML='<div class="empty">مفيش بيانات إسكان متاحة دلوقتي.</div>'; });
+  }
+  function renderCourses(mode){
+    var chips=$("coursesChips");
+    if(chips){ chips.innerHTML="";
+      [{k:"free",l:"مجاني"},{k:"paid",l:"بمقابل"}].forEach(function(c){
+        var b=el("button","chip"+(mode===c.k?" active":""),c.l); b.type="button";
+        b.onclick=function(){ renderCourses(c.k); }; chips.appendChild(b);
+      });
+    }
+    var box=$("coursesBody"); if(!box) return;
+    loadJson("courses.json").then(function(j){
+      var items=(j.items||[]).filter(function(x){ return (x.paid?"paid":"free")===mode; });
+      box.innerHTML="";
+      if(!items.length){ box.innerHTML='<div class="empty">مفيش برامج في القسم ده دلوقتي.</div>'; }
+      items.forEach(function(x){
+        var c=el("article","card");
+        c.appendChild(el("div","ititle",x.title||""));
+        c.appendChild(el("div","ostore",(x.provider||"")+(x.field?(" · "+x.field):"")));
+        if(x.mode) c.appendChild(el("div","cmpt",x.mode));
+        c.appendChild(el("div","posted",(x.status==="open"?"مفتوح للتقديم":(x.status==="soon"?"قريب":"مقفول"))+(x.certificate?" · بشهادة":" · بدون شهادة")));
+        if(x.apply_url){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
+        box.appendChild(c);
+      });
+      var m=$("coursesMeta"); if(m) m.textContent=fmt(items.length)+" برنامج · المصدر: "+(j.source||"");
+      arabize(box);
+    }).catch(function(){ box.innerHTML='<div class="empty">مفيش بيانات كورسات متاحة دلوقتي.</div>'; });
+  }
+  var usedTimer=null;
+  function renderUsedResults(reqId, q){
+    var box=$("usedBody"), meta=$("usedMeta");
+    box.innerHTML='<div class="empty">بندور… لسه. أول ما النتايج تنزل هتظهر هنا.</div>';
+    if(meta) meta.textContent="الطلب اتسجل · بنلف على المواقع";
+    var tries=0;
+    clearInterval(usedTimer);
+    usedTimer=setInterval(function(){
+      tries++;
+      if(tries>12){ clearInterval(usedTimer); box.innerHTML='<div class="empty">لسه مفيش نتايج للطلب ده — جرّب كلمة تانية أو استنى شوية.</div>'; return; }
+      loadJson("used-results/"+reqId+".json").then(function(j){
+        clearInterval(usedTimer);
+        var items=j.items||[];
+        box.innerHTML="";
+        if(!items.length){ box.innerHTML='<div class="empty">مفيش نتايج للطلب ده.</div>'; }
+        items.forEach(function(it){
+          var c=el("article","card");
+          var imgs=it.images||(it.image?[it.image]:[]);
+          if(imgs.length){ var im=document.createElement("img"); im.src=absUrl(imgs[0]); im.style.cssText="width:100%;height:160px;object-fit:cover;border-radius:14px"; c.appendChild(im); }
+          c.appendChild(el("div","ititle",it.title||""));
+          if(it.desc){ var d=el("p","desc",it.desc); c.appendChild(d); }
+          if(it.price){ c.appendChild(el("div","price",fmtMoney(it.price))); c.appendChild(el("div","fxline",fmtFx(it.price))); }
+          c.appendChild(el("div","ostore",(it.city||"")+(it.source?(" · "+it.source):"")));
+          if(it.posted_at) c.appendChild(el("div","posted","نازل "+postedLabel(it.posted_at)));
+          if(it.url){ var a=el("a","go","الإعلان ↗"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
+          box.appendChild(c);
+        });
+        if(meta) meta.textContent=fmt(items.length)+" نتيجة";
+        arabize(box);
+      }).catch(function(){});
+    },10000);
+  }
+  function searchUsed(){
+    var q=($("qused").value||"").trim();
+    if(!q) return;
+    var box=$("usedBody"); box.innerHTML='<div class="empty">بنسجّل طلبك…</div>';
+    fetch(SB_URL+"/rest/v1/search_requests",{method:"POST",headers:Object.assign({Prefer:"return=representation"},sbHeaders()),
+      body:JSON.stringify({kind:"used",query:q,note:"طلب من تاب مستعمل",handled:false})})
+      .then(function(r){ return r.text().then(function(t){ var id=null; try{ id=JSON.parse(t)[0].id; }catch(e){} return {ok:r.ok,status:r.status,id:id}; }); })
+      .then(function(res){
+        if(!res.ok){ box.innerHTML='<div class="empty">مش قادرين نسجّل الطلب دلوقتي (كود '+res.status+').</div>'; return; }
+        renderUsedResults(res.id, q);
+      })
+      .catch(function(){ box.innerHTML='<div class="empty">مش قادرين نسجّل الطلب دلوقتي — جرّب تاني.</div>'; });
+  }
   var FXLOADED=false;
   function loadFx(){
     if(FXLOADED) return Promise.resolve(FX);
@@ -2347,6 +2473,9 @@
       if(state.tab==="jewel"){ renderJewel(state.jewelCat||"gold"); }
       if(state.tab==="clothes"){ renderClothes(state.gender||"all"); }
       if(state.tab==="shoes"){ renderShoes(state.gender||"all"); }
+      if(state.tab==="housing"){ renderHousing("open"); }
+      if(state.tab==="courses"){ renderCourses("free"); }
+      if(state.tab==="used"){ /* waits for search */ }
     };
   });
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
@@ -2397,6 +2526,7 @@
       applyTheme(next); toast(next==="auto"?"تلقائي":(next==="dark"?"الوضع الليلي":"الوضع النهاري")); };
     applyTheme(localStorage.getItem("aq_theme")||"auto");
   })();
+  var gu=$("goUsed"); if(gu){ gu.onclick=searchUsed; }
   var lr=$("liveRefresh"); if(lr){ lr.onclick=doLiveRefresh; }
   var gc=$("goCmp"); if(gc){ gc.onclick=function(){ state.cmpQ=$("qcmp").value; state.cmpShown=12; renderCmp(); }; }
   var qc=$("qcmp"); if(qc){ qc.onkeydown=function(e){ if(e.key==="Enter"){ state.cmpQ=this.value; renderCmp(); } }; qc.oninput=function(){ state.cmpQ=this.value; renderCmp(); }; }
