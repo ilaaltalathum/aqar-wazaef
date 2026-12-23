@@ -958,7 +958,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1659-f89ec5";
+  var BUILD = "2026-12-23-1700-753279";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -980,7 +980,9 @@
   function currentScope(){
     if(state.tab==="apts"){
       var ar=state.selectedAreas||[];
-      return {kind:"apartments", scope: ar.length===1 ? ar[0] : (ar.length? ar.join("، ") : "all")};
+      var one=(ar.length===1)?ar[0]:null;
+      /* the apartments agent expects kind = "apartments|<district>" */
+      return {kind:(one?("apartments|"+one):"apartments"), scope: ar.length===1 ? ar[0] : (ar.length? ar.join("، ") : "all")};
     }
     if(state.tab==="offers"){ return {kind:"offers", scope: state.store==="all" ? "all" : state.store}; }
     return {kind:"jobs", scope: (state.roles&&state.roles.length)? state.roles.join("، ") : "all"};
