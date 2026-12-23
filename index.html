@@ -81,7 +81,7 @@
   .gsearch{display:flex;gap:8px;margin-top:12px;background:rgba(255,255,255,.14);padding:6px;border-radius:16px}
   .gsearch input{flex:1 1 auto;border:0;background:#fff;color:var(--ink);font-family:inherit;font-size:.9rem;padding:10px 14px;border-radius:12px;min-width:0}
   .gsearch button{border:0;background:var(--accent);color:#fff;font-family:inherit;font-weight:800;font-size:.9rem;padding:10px 20px;border-radius:12px;cursor:pointer}
-  nav.tabs{display:flex;gap:8px;margin:14px auto 0;overflow:auto;padding-bottom:2px}
+  nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px auto 0;padding-bottom:2px;overflow:visible}
   .tab{
     flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);
     font-family:inherit;font-size:.9rem;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;
@@ -241,7 +241,7 @@
     .actionbar .btn-cart.has{background:var(--accent)}
     header.top{padding:14px 0 12px}
     nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;overflow:visible;margin-top:10px}
-    nav.tabs .tab{width:100%;text-align:center;padding:8px 1px;font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    nav.tabs .tab{width:100%;text-align:center;padding:7px 2px;font-size:.7rem;white-space:normal;line-height:1.15;overflow:visible;word-break:keep-all}
     nav.tabs .tab .cnt{font-size:.66rem}
     .status{flex-wrap:nowrap;overflow:hidden;margin-top:8px}
     .status .stamp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -616,7 +616,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1007-989f98";
+  var BUILD = "2026-12-23-1011-30d0b6";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
