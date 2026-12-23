@@ -701,6 +701,7 @@
   <button class="tab" data-tab="radio" type="button">راديو <span class="cnt" id="n-radio"></span></button>
   <button class="tab" data-tab="islamic" type="button">إسلامي <span class="cnt" id="n-islamic"></span></button>
   <button class="tab" data-tab="fav" type="button">المفضلة <span class="cnt" id="n-fav"></span></button>
+  <button class="tab" data-tab="hajj" type="button">حج وعمرة <span class="cnt" id="n-hajj"></span></button>
 </nav></div>
 
 <main class="wrap">
@@ -863,6 +864,25 @@
     <div class="grid" id="radioBody"></div>
   </section>
 
+  <section id="panel-hajj" hidden>
+    <div class="filters">
+      <div class="row2">
+        <input type="search" id="hajjQ" placeholder="دوّر على شركة أو فندق…" aria-label="بحث في الحج والعمرة">
+        <select id="hajjSort" aria-label="ترتيب الباقات">
+          <option value="price-asc">الأرخص</option>
+          <option value="price-desc">الأغلى</option>
+          <option value="nights-desc">أطول مدة</option>
+          <option value="stars-desc">أعلى نجوم فندق</option>
+        </select>
+      </div>
+      <div class="chips" id="hajjChips"></div>
+      <div class="resultcount" id="hajjMeta">بيتحمّل…</div>
+      <div class="pnote" id="hajjNote" style="margin-top:6px;font-size:.78rem"></div>
+    </div>
+    <div class="grid" id="hajjBody"></div>
+    <div id="hajjExtra" style="max-width:900px;margin:14px auto"></div>
+  </section>
+
   <section id="panel-fav" hidden>
     <div class="filters"><div class="resultcount" id="favMeta">المفضلة محفوظة على جهازك</div></div>
     <div class="grid" id="favBody"></div>
@@ -976,7 +996,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1714-e30d84";
+  var BUILD = "2026-12-23-1717-53e735";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5790,6 +5810,98 @@
   document.querySelectorAll('.tab[data-tab="fav"]').forEach(function(t){ t.addEventListener("click",renderFav); });
   window.addEventListener("aq-lang",function(){ renderFav(); sweep(); });
   setTimeout(sweep,2500); setTimeout(sweep,6000); updateCount();
+})();
+</script>
+<script>
+(function(){
+  var panel=document.getElementById("panel-hajj"); if(!panel) return;
+  var body=document.getElementById("hajjBody"), meta=document.getElementById("hajjMeta"), note=document.getElementById("hajjNote"),
+      q=document.getElementById("hajjQ"), sortSel=document.getElementById("hajjSort"), chips=document.getElementById("hajjChips"),
+      extra=document.getElementById("hajjExtra");
+  var D=null, STARTED=false, CURCO="all";
+  function L(){ try{ return localStorage.getItem("aq_lang")==="en"?"en":"ar"; }catch(e){ return "ar"; } }
+  function T(ar,en){ return L()==="en"?en:ar; }
+  function fmtN(n){ var s=String(n==null?"":n); return L()==="en"?s:s.replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function money(n){ if(n===null||n===undefined) return T("غير متاح رسميًا","Not officially available"); return fmtN(Number(n).toLocaleString("en-US"))+" "+T("ج.م","EGP"); }
+  function val(v){ return (v===null||v===undefined||v==="")?T("غير متاح رسميًا","Not officially available"):v; }
+  function load(){
+    return fetch("hajj.json",{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+      .then(function(j){ D=j; render(); });
+  }
+  function companiesChips(){
+    if(!chips||!D) return; chips.innerHTML="";
+    var all=document.createElement("button"); all.type="button"; all.className="chip"+(CURCO==="all"?" active":"");
+    all.textContent=T("كل الشركات","All companies")+" "+fmtN((D.companies||[]).length);
+    all.onclick=function(){ CURCO="all"; companiesChips(); render(); }; chips.appendChild(all);
+    (D.companies||[]).slice(0,14).forEach(function(c){
+      var b=document.createElement("button"); b.type="button"; b.className="chip"+(CURCO===c.name_ar?" active":"");
+      b.textContent=c.name_ar+" "+fmtN(c.packages_count||0);
+      b.onclick=function(){ CURCO=(CURCO===c.name_ar?"all":c.name_ar); companiesChips(); render(); };
+      chips.appendChild(b);
+    });
+  }
+  function render(){
+    if(!D||!body) return;
+    companiesChips();
+    if(note) note.textContent=T("المصدر مجمّع طرف تالت (4Safar) بينشر فلايرات الشركات — الشركة هي اللي بتأكد السعر النهائي.","Prices come from a third-party aggregator (4Safar) republishing company flyers — the company confirms the final price.");
+    var pk=(D.packages||[]).slice();
+    var nq=(q&&q.value||"").trim().toLowerCase();
+    var rows=pk.filter(function(x){
+      if(CURCO!=="all" && x.company_name!==CURCO) return false;
+      if(!nq) return true;
+      return (String(x.company_name||"")+" "+String(x.makkah_hotel||"")).toLowerCase().indexOf(nq)>=0;
+    });
+    var srt=(sortSel&&sortSel.value)||"price-asc";
+    rows.sort(function(a,b){
+      if(srt==="price-desc") return (b.price_egp||0)-(a.price_egp||0);
+      if(srt==="nights-desc") return ((b.makkah_nights||0)+(b.madinah_nights||0))-((a.makkah_nights||0)+(a.madinah_nights||0));
+      if(srt==="stars-desc") return (b.makkah_hotel_stars||0)-(a.makkah_hotel_stars||0);
+      return (a.price_egp||1e12)-(b.price_egp||1e12);
+    });
+    if(meta) meta.textContent=fmtN(rows.length)+" "+T("باقة من","packages of")+" "+fmtN(pk.length)+" · "+fmtN((D.companies||[]).length)+" "+T("شركة","companies")+" · "+fmtN((D.hotels||[]).length)+" "+T("فندق مكة","Makkah hotels");
+    body.innerHTML="";
+    if(!rows.length){ var e=document.createElement("div"); e.className="empty"; e.textContent=T("مفيش باقات مطابقة","No matching packages"); body.appendChild(e); }
+    var frag=document.createDocumentFragment();
+    rows.slice(0,80).forEach(function(x){
+      var c=document.createElement("article"); c.className="card";
+      var h=document.createElement("h3"); h.className="ctitle"; h.textContent=(x.company_name||"—")+(x.license_conflict?" ⚠":""); c.appendChild(h);
+      var pr=document.createElement("div"); pr.className="price"; pr.textContent=money(x.price_egp); c.appendChild(pr);
+      var upd=document.createElement("div"); upd.className="pnote";
+      upd.textContent=x.price_updated?(T("تحديث السعر: ","Price updated: ")+x.price_updated):T("السعر من غير تاريخ معلن","Price without a stated date");
+      c.appendChild(upd);
+      var det=document.createElement("div"); det.className="aptmeta";
+      det.textContent=T("مكة: ","Makkah: ")+val(x.makkah_hotel)+" ("+fmtN(x.makkah_hotel_stars||0)+"★) · "+fmtN(x.makkah_nights||0)+" "+T("ليالي","nights")+
+        " · "+T("المدينة: ","Madinah: ")+fmtN(x.madinah_nights||0)+" "+T("ليالي","nights");
+      c.appendChild(det);
+      var det2=document.createElement("div"); det2.className="aptmeta";
+      det2.textContent=T("الطيران: ","Airline: ")+val(x.airline)+" · "+T("السفر: ","Travel: ")+val(x.travel_date_text)+" · "+val(x.duration_text);
+      c.appendChild(det2);
+      if(x.license_conflict){ var w=document.createElement("div"); w.className="pnote"; w.style.color="#b45309"; w.textContent=T("⚠ تعارض في رقم الترخيص مع السجل الرسمي","⚠ Licence number conflicts with the official registry"); c.appendChild(w); }
+      var foot=document.createElement("div"); foot.className="cfoot";
+      if(x.package_url){ var a=document.createElement("a"); a.className="go"; a.href=x.package_url; a.target="_blank"; a.rel="noopener nofollow"; a.textContent=T("الباقة ↗","Package ↗"); foot.appendChild(a); }
+      c.appendChild(foot); frag.appendChild(c);
+    });
+    body.appendChild(frag);
+    if(extra){
+      extra.innerHTML="";
+      var vis=(D.visa&&D.visa.saudi_side&&D.visa.saudi_side.facts)||[];
+      var hj=D.hajj||{};
+      var box=document.createElement("details"); box.style.cssText="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0";
+      var sum=document.createElement("summary"); sum.style.cssText="cursor:pointer;font-weight:900"; sum.textContent=T("التأشيرات والقرعة (رسمي)","Visa & lottery (official)"); box.appendChild(sum);
+      var ul=document.createElement("ul"); ul.style.cssText="margin:8px 0;padding-inline-start:18px;font-size:.85rem;line-height:1.7";
+      vis.forEach(function(f){ var li=document.createElement("li"); li.textContent=f; ul.appendChild(li); });
+      var fee=(D.visa&&D.visa.fee_egp);
+      var li2=document.createElement("li"); li2.textContent=T("رسوم التأشيرة: ","Visa fee: ")+(fee?money(fee):T("غير متاح رسميًا","Not officially available")); ul.appendChild(li2);
+      box.appendChild(ul);
+      if(hj.current_season){ var p2=document.createElement("div"); p2.className="pnote"; p2.textContent=T("موسم: ","Season: ")+hj.current_season; box.appendChild(p2); }
+      extra.appendChild(box);
+    }
+  }
+  function boot(){ if(STARTED) return; STARTED=true; load(); }
+  document.querySelectorAll('.tab[data-tab="hajj"]').forEach(function(t){ t.addEventListener("click",boot); });
+  if(q) q.addEventListener("input",function(){ clearTimeout(q._t); q._t=setTimeout(render,200); });
+  if(sortSel) sortSel.onchange=render;
+  window.addEventListener("aq-lang",render);
 })();
 </script>
 </body>
