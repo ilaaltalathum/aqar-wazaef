@@ -88,7 +88,7 @@
     line-height:1.65; -webkit-text-size-adjust:100%; padding-bottom:72px;
   }
   a{color:inherit;text-decoration:none}
-  .wrap{width:min(100% - 32px,1600px);margin-inline:auto;padding:0}
+  .wrap{width:min(100% - 2rem,1560px);margin-inline:auto;padding:0}
   header.top{
     background:
       radial-gradient(1200px 240px at 90% -40%, rgba(224,138,0,.28), transparent 60%),
@@ -100,7 +100,7 @@
   .btn-copy{border:0;background:rgba(255,255,255,.16);color:#fff;font-family:inherit;font-size:.76rem;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
   .addnote{flex-basis:100%;font-size:.72rem;opacity:.85;margin-top:6px}
   .resultcount{font-size:.8rem;font-weight:700;color:var(--muted);margin:2px 0 8px}
-  header.top h1{margin:0;font-size:1.4rem;letter-spacing:-.4px;font-weight:800}
+  header.top h1{margin:0;font-size:clamp(1.2rem,1.4vw + .8rem,1.7rem);letter-spacing:-.4px;font-weight:800}
   @media(min-width:900px){
     header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,560px);grid-template-rows:auto auto auto;column-gap:22px;align-items:center}
     header.top h1{grid-column:1;grid-row:1}
@@ -168,7 +168,7 @@
     .row2 .btnsearch{flex:1 1 100%;width:100%;box-sizing:border-box}
     #introBar{max-width:100%}
   }
-  #swall{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:12px auto 0;width:min(100% - 32px,1600px)}
+  #swall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin:12px auto 0;width:min(100% - 32px,1600px)}
   #swall .stile{position:relative;display:block;min-height:104px;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;background:#0f766e;box-shadow:0 10px 24px -18px rgba(8,38,36,.5)}
   #swall .stile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
   #swall .stile .sgrad{position:absolute;inset:0;background:linear-gradient(to top,rgba(4,26,24,.92),rgba(4,26,24,.28) 60%,rgba(4,26,24,.05))}
@@ -229,7 +229,7 @@
   select{flex:0 0 auto}
   input[type=search]{flex:1 1 180px}
   .ititle,.odesc{overflow-wrap:anywhere}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;min-width:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;min-width:0}
   @media(max-width:420px){.grid{grid-template-columns:1fr}}
 
   .galwrap{position:relative;margin:0 0 8px}
@@ -266,7 +266,7 @@
   .badge.src{background:#fef3c7;color:#92400e}
   .badge.hire{background:#dcfce7;color:#166534}
   .badge.contract{background:#e0e7ff;color:#3730a3}
-  .price{font-size:1.5rem;font-weight:900;letter-spacing:-.6px;color:var(--brand-2);unicode-bidi:isolate}
+  .price{font-size:clamp(1rem,1vw + .7rem,1.3rem);font-size:1.5rem;font-weight:900;letter-spacing:-.6px;color:var(--brand-2);unicode-bidi:isolate}
   .price small{font-size:.78rem;font-weight:600;color:var(--muted);margin-inline-start:4px}
   .meta{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex-wrap:nowrap;font-size:.82rem;color:#334155;width:100%}
   .meta span{display:inline-flex;align-items:center;gap:4px}
@@ -432,7 +432,7 @@
   .brand{font-size:clamp(1.35rem,2.4vw,2.1rem);letter-spacing:-.5px}
   .tagline{font-size:1rem;color:#ffd79a;font-weight:700;margin-top:2px}
   .sig{font-weight:800;color:#0b6b63}
-  .goalbox{margin:10px auto 0;width:min(100% - 32px,1600px);max-width:none;padding:12px 16px}
+  .goalbox{margin:10px auto 0;width:min(100% - 2rem,1560px);max-width:none;padding:12px 16px}
   #ofiltersBtn{display:none}
   @media(min-width:901px){
     #ofiltersBtn{display:inline-flex;align-items:center;gap:6px;margin:6px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:.82rem;padding:8px 14px;border-radius:999px;cursor:pointer}
@@ -490,14 +490,14 @@
   .goalbtn{display:none;margin-inline-start:8px;border:1px solid var(--line);background:#fff;color:var(--brand-2);font-family:inherit;font-weight:700;font-size:.72rem;padding:4px 10px;border-radius:999px;cursor:pointer}
   .morewrap{grid-column:1/-1;display:flex;justify-content:center;padding:6px 0 2px}
   .grid>button.pbtn{grid-column:1/-1;justify-self:center;margin:8px 0}
-  .fgroup{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin:4px 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:2px 0 4px;scrollbar-width:none;-ms-overflow-style:none}
+  .fgroup{display:flex;flex-wrap:nowrap;gap:12px;align-items:center;margin:4px 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:2px 0 4px;scrollbar-width:none;-ms-overflow-style:none}
   .fgroup::-webkit-scrollbar{display:none;height:0}
   @media(min-width:760px){
-    .fgroup{flex-wrap:wrap;overflow:visible;align-items:flex-start;gap:6px 8px}
+    .fgroup{flex-wrap:wrap;overflow:visible;align-items:flex-start;gap:12px}
     .fgroup .flabel{flex:0 0 120px;width:120px}
     .fgroup .chip{flex:0 0 auto}
   }
-  .fgroup .chip{flex:0 0 auto;scroll-snap-align:start;height:36px;padding:0 12px;border-radius:18px;display:inline-flex;align-items:center;gap:4px}
+  .fgroup .chip{flex:0 0 auto;scroll-snap-align:start;min-height:40px;padding:8px 14px;border-radius:20px;display:inline-flex;align-items:center;gap:6px}
   .flabel{flex:0 0 auto;position:sticky;inset-inline-start:0;background:var(--bg);z-index:2;padding-inline-end:6px}
   .flabel{font-size:.72rem;font-weight:800;color:var(--muted);min-width:52px}
   .aptdet{margin-top:4px}
@@ -570,17 +570,6 @@
   </div>
 </header>
 
-<section class="card goalbox" aria-label="هدف الموقع">
-  <div class="goaltitle">هدف الموقع <button type="button" class="goalbtn" id="goalBtn">إيه ده؟</button></div>
-  <p class="goaltext">هدفنا إن البحث عن حاجة يبقى دقيقة واحدة، مش ساعة. الموقع بيجمع الشقق والوظايف وعروض التسوق وأسعار العملات والذهب في مكان واحد، وبيعرض السعر في كل متجر جنب بعضه — عشان تختار وأنت شايف، مش وأنت بتخمّن.</p>
-  <div class="goalcards">
-    <div class="goalc"><b>مش بتلف على ٦ مواقع</b><span>بتدوّر مرة واحدة وتشوف الكل.</span></div>
-    <div class="goalc"><b>كل سعر جنبه اتأكدنا منه إمتى</b><span>مفيش رقم من غير وقته.</span></div>
-    <div class="goalc"><b>الأرخص بيتحسب مع التوصيل</b><span>السلة بتقولك توفّر كام لو اشتريت من كل متجر حاجته.</span></div>
-    <div class="goalc"><b>مفيش أسعار من عندنا</b><span>كل رقم له مصدره، ولو اتغير بيبان.</span></div>
-    <div class="goalc"><b>العملات والذهب بسعر اليوم</b><span>محدّث مع كل ضغطة تحديث.</span></div>
-  </div>
-</section>
 
 <div id="tickerBar" hidden aria-label="آخر الأخبار والعروض"><div class="tickertrack" id="tickerTrack"></div></div>
 <div id="swall" hidden aria-label="أقسام الموقع"></div>
@@ -810,6 +799,7 @@
           <li><b>أخبار اليوم</b> محلية وعالمية</li>
         </ul>
         <p>كل إعلان بلينكه الأصلي، وكل رقم مكتوب جنبه مصدره وتاريخ آخر تحديث عندنا. وأي معلومة مش موجودة بنكتب «مش معلن» — مش بنخمّن.</p>
+        <p><b style="color:var(--ink)">هدف الموقع:</b> هدفنا إن البحث عن حاجة يبقى دقيقة واحدة، مش ساعة. الموقع بيجمع الشقق والوظايف وعروض التسوق وأسعار العملات والذهب في مكان واحد، وبيعرض السعر في كل متجر جنب بعضه — عشان تختار وأنت شايف، مش وأنت بتخمّن.</p>
         <p><b style="color:var(--ink)">هدفنا:</b> إنك تلاقي اللي محتاجه في دقيقة من غير ما تفتح عشرين موقع، وتعرف المعلومة دي جاية منين وامتى — من غير إعلانات مضللة ولا أرقام من غير مصدر. والموقع بيتحدّث كل يوم، وبيتحسّن كل ساعة.</p>
       </div>
     </details>
@@ -839,7 +829,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1243-43d83a";
+  var BUILD = "2026-12-23-1246-0b73c7";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
