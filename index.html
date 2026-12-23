@@ -408,6 +408,7 @@
   <button class="tab active" data-tab="apts" type="button">شقق <span class="cnt" id="n-apts"></span></button>
   <button class="tab" data-tab="jobs" type="button">وظايف <span class="cnt" id="n-jobs"></span></button>
   <button class="tab" data-tab="govjobs" type="button">وظايف حكومية <span class="cnt" id="n-govjobs"></span></button>
+  <button class="tab" data-tab="initiatives" type="button">مبادرات <span class="cnt" id="n-init"></span></button>
   <button class="tab" data-tab="offers" type="button">عروض <span class="cnt" id="n-offers"></span></button>
   <button class="tab" data-tab="cmp" type="button">مقارنة <span class="cnt" id="n-cmp"></span></button>
   <button class="tab" data-tab="fx" type="button">عملات <span class="cnt" id="n-fx"></span></button>
@@ -474,6 +475,11 @@
   <section id="panel-govjobs" hidden>
     <div class="filters"><div class="resultcount" id="govMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="govChips"></div></div>
     <div class="grid" id="govBody"></div>
+  </section>
+
+  <section id="panel-initiatives" hidden>
+    <div class="filters"><div class="resultcount" id="initMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="initChips"></div></div>
+    <div class="grid" id="initBody"></div>
   </section>
 
   <section id="panel-cmp" hidden>
@@ -594,7 +600,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0852-338129";
+  var BUILD = "2026-12-23-0854-c435c2";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2679,6 +2685,102 @@
     host.appendChild(wrap);
     arabize(host);
   }
+
+  var INITF={entity:"all",kind:"all",status:"all"};
+  var INIT_L={ministry:"وزارة",government:"حكومية",central_bank:"البنك المركزي",bank:"بنك",private:"شركة خاصة",ngo:"جمعية/مؤسسة",international:"منظمة دولية"};
+  var KIND_L2={training:"تدريب",funding:"تمويل مشروعات",grant:"منحة",aid:"دعم عيني"};
+  var BEN_L={youth:"شباب",graduates:"خريجين",women:"نساء",children:"أطفال",families:"أسر أولى بالرعاية",disabled:"ذوو إعاقة"};
+  var COV_L={"gov-wide":"الجمهورية",online:"أونلاين",cairo:"القاهرة",matariya:"المطرية والمناطق"};
+  function initFacet(items,groups,active){
+    var res={};
+    groups.forEach(function(g){
+      var pool=items.filter(function(r){
+        return groups.every(function(g2){
+          if(g2.k===g.k) return true;
+          var sel=active[g2.k];
+          return sel==="all" || g2.get(r)===sel;
+        });
+      });
+      var m={__all:pool.length};
+      pool.forEach(function(r){ var v=g.get(r); if(v) m[v]=(m[v]||0)+1; });
+      res[g.k]=m;
+    });
+    return res;
+  }
+  function renderInitiatives(){
+    var box=$("initBody"), chips=$("initChips"), meta=$("initMeta");
+    if(!box) return;
+    function paint(list){
+      var groups=[
+        {k:"entity",label:"الجهة",get:function(r){return r.organizer_type;},map:INIT_L},
+        {k:"kind",label:"النوع",get:function(r){return r.kind;},map:KIND_L2},
+        {k:"status",label:"الحالة",get:function(r){return r.status||"unknown";},map:{open:"مفتوح",closed:"مقفول",unknown:"مش معلن"}}
+      ];
+      var cur=list.filter(function(r){
+        return (INITF.entity==="all"||r.organizer_type===INITF.entity)
+          && (INITF.kind==="all"||r.kind===INITF.kind)
+          && (INITF.status==="all"||(r.status||"unknown")===INITF.status);
+      });
+      if(meta) meta.textContent = fmt(cur.length)+" مبادرة"+(INITF.entity!=="all"||INITF.kind!=="all"||INITF.status!=="all"?" مطابقة للفلتر":"");
+      if(chips){
+        chips.innerHTML="";
+        var fc=initFacet(list,groups,INITF);
+        groups.forEach(function(g){
+          var vals=fc[g.k]||{__all:0};
+          var keys=Object.keys(vals).filter(function(k){return k!=="__all";}).sort(function(a,b){return (vals[b]||0)-(vals[a]||0);});
+          if(!keys.length) return;
+          var row=el("div","fgroup"); row.appendChild(el("span","flabel",g.label));
+          var ac=el("button","chip"+(INITF[g.k]==="all"?" active":""),"الكل"+fmt(cur.length));
+          ac.type="button"; ac.onclick=function(){ INITF[g.k]="all"; renderInitiatives(); }; row.appendChild(ac);
+          keys.forEach(function(v){
+            var n=vals[v]||0;
+            var b=el("button","chip"+(INITF[g.k]===v?" active":""),(g.map[v]||v)+fmt(n));
+            b.type="button";
+            if(!n){ b.disabled=true; b.style.opacity=".45"; b.style.cursor="default"; }
+            else b.onclick=function(){ INITF[g.k]=v; renderInitiatives(); };
+            row.appendChild(b);
+          });
+          chips.appendChild(row);
+        });
+      }
+      box.innerHTML="";
+      if(!cur.length){ box.innerHTML='<div class="empty">مفيش مبادرات في القسم ده.</div>'; return; }
+      cur.forEach(function(x){
+        var c=el("article","card");
+        c.appendChild(el("div","ititle",x.title||""));
+        c.appendChild(el("div","ostore",(x.organizer||"")+(x.organizer_type?(" · "+(INIT_L[x.organizer_type]||x.organizer_type)):"")));
+        if(x.kind) c.appendChild(el("div","posted","النوع: "+(KIND_L2[x.kind]||x.kind)));
+        if(x.status==="open"){ c.appendChild(el("span","badge hire","مفتوح")); }
+        else if(x.status==="closed"){ c.appendChild(el("span","badge contract","مقفول"+(x.deadline?(" · "+govDate(x.deadline)):""))); }
+        else { c.appendChild(el("span","badge src","مش معلن")); }
+        if(x.status==="open" && x.deadline){
+          var dl=Date.parse(x.deadline);
+          if(!isNaN(dl)){
+            var days=Math.ceil((dl-Date.now())/86400000);
+            if(days>=0 && days<=7){ var db=el("span","badge","آخر ميعاد: "+govDate(x.deadline)+" · باقي "+ar(days)+" يوم"); db.style.cssText="background:#fee2e2;color:#991b1b;font-weight:800"; c.appendChild(db); }
+            else c.appendChild(el("div","posted","آخر ميعاد: "+govDate(x.deadline)));
+          }
+        }
+        if(x.beneficiary && x.beneficiary.length) c.appendChild(el("div","posted","المستفيد: "+x.beneficiary.map(function(b){return BEN_L[b]||b;}).join(" · ")));
+        if(x.coverage) c.appendChild(el("div","posted","التغطية: "+(COV_L[x.coverage]||x.coverage)));
+        if(x.cost) c.appendChild(el("div","posted","التكلفة: "+(x.cost==="free"?"مجاني":(x.cost==="paid"?"بمدفوع":"مش معلن"))));
+        if(x.individual_allowed===false) c.appendChild(el("div","posted","التقديم: شركات"));
+        else if(x.individual_allowed===true) c.appendChild(el("div","posted","التقديم: فردي"));
+        if(x.summary){ var sm=el("div","odesc",x.summary); sm.setAttribute("dir","auto"); sm.style.cssText="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.55"; c.appendChild(sm); }
+        var acts=el("div","acts");
+        if(x.apply_url){ var a1=el("a","go","قدّم ↗"); a1.href=x.apply_url; a1.target="_blank"; a1.rel="noopener nofollow"; acts.appendChild(a1); }
+        if(x.details_url){ var a2=el("a","go","التفاصيل ↗"); a2.href=x.details_url; a2.target="_blank"; a2.rel="noopener nofollow"; acts.appendChild(a2); }
+        if(acts.children.length) c.appendChild(acts);
+        box.appendChild(c);
+      });
+      arabizeBody();
+    }
+    if(state.init){ paint(state.init); return; }
+    fetch("initiatives.json?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){ state.init=(j&&j.items)?j.items:(j||[]); paint(state.init); var nn=$("n-init"); if(nn) nn.textContent="("+fmt(state.init.length)+")"; })
+      .catch(function(){ box.innerHTML='<div class="empty">مش قادرين نقرأ المبادرات دلوقتي — جرّب تاني.</div>'; });
+  }
   function renderGovJobs(mode){
     var box=$("govBody"), chips=$("govChips"), meta=$("govMeta");
     function paint(){
@@ -3279,6 +3381,7 @@
       if(state.tab==="shoes"){ renderShoes(state.gender||"all"); }
       if(state.tab==="housing"){ renderHousing(state.housingMode||"auto"); }
       if(state.tab==="govjobs"){ renderGovJobs(state.govMode||"all"); }
+      if(state.tab==="initiatives"){ renderInitiatives(); }
       if(state.tab==="courses"){ renderCourses("free"); }
       if(state.tab==="used"){ /* waits for search */ }
       addClearButtons();
@@ -3288,6 +3391,7 @@
   if($("goalBtn")) $("goalBtn").onclick=function(){ var g=document.querySelector(".goalbox"); var open=g.classList.toggle("open"); this.textContent=open?"اقفل":"إيه ده؟"; };
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
   $("pf").onchange=function(){state.priceBand=this.value; renderApts();};
+  try{ fetch("initiatives.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){ state.init=(j&&j.items)?j.items:(j||[]); var nn=$("n-init"); if(nn) nn.textContent="("+fmt(state.init.length)+")"; }).catch(function(){}); }catch(e){}
   loadCart(); renderCartBtn();
   loadHist().then(function(){ if(isCartOpen()) renderCartPanel(); });
   loadFx().then(function(){ renderStores(); renderCatChips(); renderOffers(); if(CROSS) renderCmp(); });
