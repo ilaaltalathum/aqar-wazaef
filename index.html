@@ -189,7 +189,7 @@
   .fxcalcrow select{flex:0 1 150px}
   #fxCalcOut{font-size:1.35rem;font-weight:900;margin:6px 0 2px}
   #fxCalcMeta{font-size:.75rem;color:var(--muted)}
-  .tabsfade{position:relative}
+  .tabsfade{display:none !important}
   .tabsfade::before,.tabsfade::after{content:"";position:absolute;top:0;bottom:10px;width:26px;pointer-events:none;z-index:2}
   .tabsfade::before{inset-inline-start:0;background:linear-gradient(to left,rgba(0,0,0,0),var(--bg))}
   .tabsfade::after{inset-inline-end:0;background:linear-gradient(to right,rgba(0,0,0,0),var(--bg))}
@@ -798,7 +798,6 @@
 
 <footer>
     <p class="sig">لاقيهالي — كل رقم على الموقع له مصدره ووقته.</p>
-    <p class="fxnote">الأقسام: شقق للبيع · وظايف · عروض تسوق · مقارنة أسعار · عملات · ذهب · مشغولات (ذهب/ألماس/فضة) · ملابس · أحذية.</p>
   <div class="wrap">
     <p>كل البيانات متجمّعة من إعلانات منشورة على مواقع الإعلانات ولوحات الوظائف، وكل كارت مرفق بلينك الإعلان الأصلي.</p>
     <p>الأسعار والتفاصيل مسؤولية المُعلن، ويُستحسن التأكد من الإعلان قبل أي معاينة أو تعاقد.</p>
@@ -820,7 +819,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1229-5ba6df";
+  var BUILD = "2026-12-23-1231-e2ad3c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
