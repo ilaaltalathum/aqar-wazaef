@@ -903,7 +903,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1513-4dad16";
+  var BUILD = "2026-12-23-1514-8db840";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4961,6 +4961,24 @@
     }).catch(function(e){ console.error("WALL fetch failed:",e&&e.message); host.hidden=true; });
   }
   if(window.requestIdleCallback) requestIdleCallback(initWall,{timeout:3000}); else setTimeout(initWall,1800);
+  // safety net: never leave the page blank if the wall fails to build
+  setTimeout(function(){
+    var h=document.getElementById("swall");
+    if(h && !h.children.length){
+      console.error("WALL retry: empty after 3.5s, retrying once");
+      try{ initWall(); }catch(e){ console.error("WALL retry failed",e&&e.message); }
+      setTimeout(function(){
+        if(h && !h.children.length){
+          console.error("WALL fallback: showing apartments tab");
+          document.documentElement.removeAttribute("data-home");
+          document.body.classList.remove("wallmode");
+          h.hidden=true;
+          var p=document.getElementById("panel-apts"); if(p) p.hidden=false;
+          try{ renderApts(); }catch(e){}
+        }
+      },2500);
+    }
+  },3500);
 
   // header live chips: gold price + new-since-last-visit
   (function(){
