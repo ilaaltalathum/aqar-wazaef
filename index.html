@@ -612,7 +612,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0911-156a32";
+  var BUILD = "2026-12-23-0913-a87f5e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2546,10 +2546,17 @@
           var g2=el("div","fgroup"); g2.appendChild(el("span","flabel","المتجر"));
           var ac=el("button","chip"+(CLOTHF.shop==="all"?" active":""),"الكل"+fmt(allC.length));
           ac.type="button"; ac.onclick=function(){ CLOTHF.shop="all"; renderClothes(gender); }; g2.appendChild(ac);
-          Object.keys(shops).forEach(function(sp){
+          var keys=Object.keys(shops).sort(function(x,y){return shops[y]-shops[x];});
+          var collapsed=keys.length>10 && !state.shopsOpen;
+          var vis=collapsed?keys.slice(0,10):keys;
+          vis.forEach(function(sp){
             var b=el("button","chip"+(CLOTHF.shop===sp?" active":""),(SHOP_L[sp]||sp)+fmt(shops[sp]));
             b.type="button"; b.onclick=function(){ CLOTHF.shop=sp; renderClothes(gender); }; g2.appendChild(b);
           });
+          if(keys.length>10){
+            var tg=el("button","chip"+(state.shopsOpen?" active":""),(state.shopsOpen?"اقفل المتاجر":("كل المتاجر ("+ar(keys.length)+")")));
+            tg.type="button"; tg.onclick=function(){ state.shopsOpen=!state.shopsOpen; renderClothes(gender); }; g2.appendChild(tg);
+          }
           shopRow.appendChild(g2);
         }
       }
