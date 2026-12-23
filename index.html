@@ -594,7 +594,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0823-d0d2bc";
+  var BUILD = "2026-12-23-0825-04be87";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3070,6 +3070,7 @@
       e.textContent=fmt(n);
     });
     if(typeof writeHash==="function") writeHash();
+    if(typeof refreshClearButtons==="function") refreshClearButtons();
   }
   function primeCounts(){
     fetch("counts.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
@@ -3145,6 +3146,11 @@
     try{ history.replaceState(null,"","#"+state.tab); }catch(e){}
     renderAptFieldChips(); renderApts(); renderJobFieldChips(); renderJobs();
     renderClothes(state.gender||"all"); renderCourses("all"); renderGovJobs(state.govMode||"all"); renderOffers();
+  }
+  function refreshClearButtons(){
+    var fs=filterState();
+    var active=Object.keys(fs).some(function(k){ return k==="disc" ? !!fs[k] : (fs[k]&&fs[k]!=="all"); });
+    document.querySelectorAll(".clearf").forEach(function(b){ b.hidden=!active; });
   }
   function addClearButtons(){
     document.querySelectorAll('section[id^="panel-"] .filters').forEach(function(f){
