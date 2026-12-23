@@ -945,7 +945,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1649-806ebe";
+  var BUILD = "2026-12-23-1654-fe5998";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4653,7 +4653,16 @@
     try{ history.replaceState(null,"","#"+state.tab); }catch(e){}
     renderAptFieldChips(); renderApts(); renderJobFieldChips(); renderJobs();
     renderChips(); renderTypeChips(); renderRoleChips(); renderStores(); renderCatChips(); renderDiscChips(); renderRangeChips();
-    renderClothes(state.gender||"all"); renderCourses("all"); renderGovJobs(state.govMode||"all"); renderOffers(); refreshClearButtons();
+    try{ CLOTHF={shop:"all"}; state.gender="all"; state.shoeGender="all"; }catch(e){}
+    try{ JWF={kind:"all",karat:"all",shop:"all",wt:"all",disc:"all",sort:"default",shown:60}; }catch(e){}
+    try{ NF={date:"all",scope:"all",cat:"all",src:"all",shown:30}; }catch(e){}
+    try{ GOVF={auth:"all"}; COURSEF={cost:"all",mode:"all",status:"all"}; JOBF={mode:"all",country:"all",accepts:"all"}; }catch(e){}
+    renderClothes("all"); renderCourses("all"); renderGovJobs(state.govMode||"all"); renderOffers();
+    try{ renderJewel("all"); }catch(e){}
+    try{ renderNews(); }catch(e){}
+    try{ renderShoes("all"); }catch(e){}
+    try{ renderCmp(); }catch(e){}
+    refreshClearButtons();
   }
   function refreshClearButtons(){
     var fs=filterState();
