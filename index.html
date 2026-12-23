@@ -1124,6 +1124,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         </div>
         <div id="aptCounts" class="resultcount" style="margin:0 0 8px;font-weight:900"></div>
         <article class="card" id="aptResults" hidden></article>
+<div id="aptQBar" class="qbar" hidden></div>
 <div class="grid" id="apts"></div>
     <div class="empty" id="aptsEmpty" hidden>مفيش نتايج بالفلتر ده.</div>
     <div id="fxSheet" aria-hidden="true">
@@ -1459,7 +1460,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-2355-e54e72";
+  var BUILD = "2026-12-23-2358-0c3ec9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2252,6 +2253,17 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         if(list.length){ try{ toast("الفلاتر المحفوظة مالهاش نتايج — رجّعناها للكل"); }catch(e){} }
       }catch(e){}
     }
+    (function(){
+      var qb=document.getElementById("aptQBar"); if(!qb) return;
+      var qq=String(state.q||"").trim();
+      if(!qq){ qb.hidden=true; qb.textContent=""; return; }
+      qb.hidden=false; qb.textContent="";
+      qb.appendChild(document.createTextNode(fmt(list.length)+" نتيجة لـ«"+qq+"»"));
+      var cb=document.createElement("button");
+      cb.type="button"; cb.className="chip"; cb.textContent="مسح";
+      cb.onclick=function(){ state.q=""; var qi=document.getElementById("q"); if(qi) qi.value=""; renderApts(); };
+      qb.appendChild(cb);
+    })();
     var RANK={active:0,active_older_check:1,unverified:2,gone:3};
     list=list.slice().sort(function(a,b){ return (RANK[a.status]===undefined?1:RANK[a.status])-(RANK[b.status]===undefined?1:RANK[b.status]); });
     list.sort(byCompleteness);
