@@ -44,6 +44,7 @@
   #apexDevToolbar,.a-DevToolbar,.t-Body-header,#t_Header{display:none!important}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{padding-bottom:104px}
   body{
     background:var(--bg); color:var(--ink);
     font-family:"Cairo","Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
@@ -229,7 +230,7 @@
   .card{transition:transform .18s ease, box-shadow .18s ease}
   @media(hover:hover){ .card:hover{transform:translateY(-2px);box-shadow:0 20px 40px -24px rgba(8,38,36,.4)} }
   @media(max-width:640px){
-    body{padding-bottom:84px}
+    body{padding-bottom:124px}
     .cartpanel{top:auto;left:0;right:0;width:100%;max-height:88vh;border-radius:24px 24px 0 0;transform:translateY(104%)}
     .cartpanel.open{transform:none}
     .actionbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;gap:8px;align-items:center;padding:8px 10px 10px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(8,38,36,.5)}
@@ -319,6 +320,17 @@
     opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:9;
   }
   .toast.show{opacity:.96;transform:none}
+  .lb{position:fixed;inset:0;z-index:300;background:rgba(5,18,17,.94);display:none;align-items:center;justify-content:center;padding:0}
+  .lb.open{display:flex}
+  .lb img{max-width:96vw;max-height:86vh;width:auto;height:auto;object-fit:contain;border-radius:10px;background:#0b1a19;display:block}
+  .lbx{position:fixed;top:14px;left:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#0b1a19;font-size:1.6rem;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.45);z-index:302}
+  .lbx:active{transform:scale(.95)}
+  .lbnav{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0b1a19;font-size:1.5rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:302}
+  .lbnav.prev{right:12px}.lbnav.next{left:12px}
+  .lbnav[hidden]{display:none}
+  .lbcnt{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.94);color:#0b1a19;font-weight:800;font-size:.9rem;padding:7px 16px;border-radius:999px;z-index:302;font-variant-numeric:tabular-nums}
+  .lbcnt[hidden]{display:none}
+  body.lblock{overflow:hidden}
 </style>
 <script>
 (function(){try{
@@ -928,17 +940,15 @@
     c.appendChild(contactRow(r));
 
     var loc=cleanLoc(r.location);
-    if(loc && loc!==r.area){
-      var lw=el("div","loc");
-      lw.appendChild(el("b",null,"المنطقة:"));
-      lw.appendChild(el("span",null,loc));
-      c.appendChild(lw);
-    }
+    var lw=el("div","loc");
+    lw.appendChild(el("b",null,"المنطقة:"));
+    lw.appendChild(el("span",null,loc||"مش متاحة في الإعلان"));
+    c.appendChild(lw);
 
     var txt=(r.desc||"").trim();
     var d=el("p","desc"+(txt?"":" empty"), txt||"مفيش وصف في الإعلان");
     c.appendChild(d);
-    if(txt.length>110){
+    if(txt){
       var mb=el("button","more","المزيد");
       mb.type="button";
       mb.onclick=function(){
@@ -2605,7 +2615,73 @@
   load({initial:true,silent:true});
   loadRemote();
   setInterval(function(){load({silent:true});}, 12*60*60*1000); /* تحديث تلقائي مرتين في اليوم */
+(function(){
+  var imgs=[], idx=0, box=null, big=null, cnt=null, pv=null, nx=null, lastFocus=null;
+  function build(){
+    if(box) return;
+    box=document.createElement("div"); box.className="lb"; box.setAttribute("role","dialog"); box.setAttribute("aria-modal","true"); box.setAttribute("aria-label","عرض الصورة");
+    big=document.createElement("img"); big.alt=""; big.decoding="async";
+    var x=document.createElement("button"); x.className="lbx"; x.type="button"; x.setAttribute("aria-label","قفل الصورة"); x.textContent="✕";
+    pv=document.createElement("button"); pv.className="lbnav prev"; pv.type="button"; pv.setAttribute("aria-label","الصورة اللي قبل"); pv.textContent="›";
+    nx=document.createElement("button"); nx.className="lbnav next"; nx.type="button"; nx.setAttribute("aria-label","الصورة اللي بعد"); nx.textContent="‹";
+    cnt=document.createElement("div"); cnt.className="lbcnt";
+    box.appendChild(big); box.appendChild(x); box.appendChild(pv); box.appendChild(nx); box.appendChild(cnt);
+    document.body.appendChild(box);
+    x.onclick=function(e){ e.stopPropagation(); close(); };
+    box.addEventListener("click",function(e){ if(e.target===box||e.target===big&&false) close(); });
+    box.addEventListener("click",function(e){ if(e.target===box) close(); });
+    pv.onclick=function(e){ e.stopPropagation(); go(-1); };
+    nx.onclick=function(e){ e.stopPropagation(); go(1); };
+    document.addEventListener("keydown",function(e){
+      if(!box.classList.contains("open")) return;
+      if(e.key==="Escape"){ e.preventDefault(); close(); }
+      else if(e.key==="ArrowRight"){ go(-1); }
+      else if(e.key==="ArrowLeft"){ go(1); }
+    });
+    var sx=0;
+    box.addEventListener("touchstart",function(e){ sx=e.touches[0].clientX; },{passive:true});
+    box.addEventListener("touchend",function(e){ var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>45){ go(dx>0?-1:1); } },{passive:true});
+  }
+  function paint(){
+    var im=imgs[idx]; if(!im) return;
+    big.src=im.currentSrc||im.src; big.alt=im.alt||"";
+    var many=imgs.length>1;
+    pv.hidden=!many; nx.hidden=!many; cnt.hidden=!many;
+    cnt.textContent=fmt(idx+1)+" من "+fmt(imgs.length);
+  }
+  function go(d){
+    if(imgs.length<2) return;
+    idx=(idx+d+imgs.length)%imgs.length; paint();
+  }
+  function open(im){
+    build(); lastFocus=document.activeElement;
+    var gal=im.closest(".gal");
+    imgs=gal?Array.from(gal.querySelectorAll("img")):[im];
+    idx=Math.max(0,imgs.indexOf(im));
+    paint();
+    document.body.classList.add("lblock");
+    box.classList.add("open");
+    if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
+  }
+  function close(){
+    if(!box) return;
+    box.classList.remove("open");
+    document.body.classList.remove("lblock");
+    big.removeAttribute("src");
+    if(lastFocus&&lastFocus.focus) try{ lastFocus.focus(); }catch(e){}
+  }
+  document.addEventListener("click",function(e){
+    var t=e.target;
+    if(!t||t.tagName!=="IMG") return;
+    if(t.closest(".lb")||t.closest(".othumb")||t.closest(".savatar")) return;
+    if(t.clientWidth<110) return;
+    e.preventDefault();
+    open(t);
+  },true);
+  window.__lb={open:open,close:close,count:function(){return imgs.length;}};
+})();
 })();
 </script>
+
 </body>
 </html>
