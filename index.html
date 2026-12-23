@@ -133,6 +133,18 @@
   .gsearch button{border:0;background:var(--accent);color:#fff;font-family:inherit;font-weight:800;font-size:.9rem;padding:10px 20px;border-radius:12px;cursor:pointer}
   nav.tabs{display:flex;flex-wrap:nowrap;gap:8px;margin:14px auto 0;padding:2px 2px 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
   nav.tabs::-webkit-scrollbar{display:none;height:0;width:0}
+  #swall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px auto 0;width:min(100% - 32px,1600px)}
+  #swall .stile{position:relative;display:block;min-height:104px;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;background:#0f766e;box-shadow:0 10px 24px -18px rgba(8,38,36,.5)}
+  #swall .stile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+  #swall .stile .sgrad{position:absolute;inset:0;background:linear-gradient(to top,rgba(4,26,24,.92),rgba(4,26,24,.28) 60%,rgba(4,26,24,.05))}
+  #swall .stile .sin{position:relative;padding:9px 10px;display:flex;flex-direction:column;gap:2px;height:100%;justify-content:flex-end}
+  #swall .stile .snm{font-weight:900;font-size:.84rem;line-height:1.2}
+  #swall .stile .scnt{font-weight:900;font-size:1.15rem;line-height:1.1}
+  #swall .stile .snew{position:absolute;top:7px;inset-inline-start:7px;background:#e08a00;color:#fff;font-size:.66rem;font-weight:900;padding:2px 7px;border-radius:999px}
+  #swall .stile .sspk{position:absolute;top:7px;inset-inline-end:7px;width:46px;height:18px;opacity:.9}
+  #swall .stile .sspk svg{width:100%;height:100%;display:block}
+  #swall .stile.nop::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px)}
+  @media(max-width:520px){#swall{grid-template-columns:repeat(2,1fr);gap:8px}#swall .stile{min-height:92px}}
   #tickerBar{height:38px;overflow:hidden;background:var(--card);border-block:1px solid var(--line);position:relative}
   #tickerBar .tickertrack{display:flex;align-items:center;gap:26px;white-space:nowrap;padding:9px 0;font-size:.82rem;font-weight:700;animation:tickmove 48s linear infinite;will-change:transform}
   #tickerBar:hover .tickertrack,#tickerBar:active .tickertrack,#tickerBar:focus-within .tickertrack{animation-play-state:paused}
@@ -524,6 +536,7 @@
 </section>
 
 <div id="tickerBar" hidden aria-label="آخر الأخبار والعروض"><div class="tickertrack" id="tickerTrack"></div></div>
+<div id="swall" hidden aria-label="أقسام الموقع"></div>
 <div class="tabsfade"><nav class="tabs wrap" role="tablist">
   <button class="tab active" data-tab="apts" type="button">عقارات وأراضي <span class="cnt" id="n-apts"></span></button>
   <button class="tab" data-tab="jobs" type="button">وظايف <span class="cnt" id="n-jobs"></span></button>
@@ -776,7 +789,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1205-5c8bba";
+  var BUILD = "2026-12-23-1206-abb477";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4507,6 +4520,46 @@
     }).catch(function(){ bar.hidden=true; });
   }
   if(window.requestIdleCallback) requestIdleCallback(initTicker,{timeout:2500}); else setTimeout(initTicker,1500);
+
+  function sparkline(vals){
+    if(!vals||!vals.length||vals.every(function(v){return !v;})) return "";
+    var w=46,h=18,max=Math.max.apply(null,vals)||1,step=w/Math.max(1,vals.length-1);
+    var pts=vals.map(function(v,i){ return (i*step).toFixed(1)+","+(h-(v/max)*(h-2)-1).toFixed(1); }).join(" ");
+    return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" points="'+pts+'"/></svg>';
+  }
+  function initWall(){
+    var host=document.getElementById("swall"); if(!host) return;
+    fetch("sections.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok? r.json():null; }).then(function(j){
+      var secs=(j&&j.sections)||[]; if(!secs.length){ host.hidden=true; return; }
+      host.innerHTML="";
+      secs.forEach(function(sc){
+        var a=document.createElement("a");
+        a.className="stile"+(sc.newest_img?"":" nop");
+        a.href="#tab-"+sc.key;
+        a.setAttribute("data-skey",sc.key);
+        a.setAttribute("aria-label",sc.name+" — "+(sc.count===null||sc.count===undefined?"مش معلن":sc.count));
+        if(sc.newest_img){
+          var im=document.createElement("img"); im.src=encodeURI(sc.newest_img); im.alt=""; im.loading="lazy";
+          im.referrerPolicy="no-referrer"; im.onerror=function(){ this.remove(); a.classList.add("nop"); };
+          a.appendChild(im);
+        }
+        var g=document.createElement("div"); g.className="sgrad"; a.appendChild(g);
+        if(sc.new_24h>0){ var nb=document.createElement("span"); nb.className="snew"; nb.textContent="+"+arNum(sc.new_24h,0)+" جديد"; a.appendChild(nb); }
+        var sp=sparkline(sc.spark); if(sp){ var sb=document.createElement("span"); sb.className="sspk"; sb.innerHTML=sp; a.appendChild(sb); }
+        var inn=document.createElement("div"); inn.className="sin";
+        var nm=document.createElement("div"); nm.className="snm"; nm.textContent=sc.name; inn.appendChild(nm);
+        var cn=document.createElement("div"); cn.className="scnt"; cn.textContent=(sc.count===null||sc.count===undefined)?"مش معلن":arNum(sc.count,0); inn.appendChild(cn);
+        a.appendChild(inn);
+        a.addEventListener("click",function(ev){
+          var t=document.querySelector('.tab[data-tab="'+sc.key+'"]');
+          if(t){ ev.preventDefault(); t.click(); t.scrollIntoView({block:"center",behavior:"smooth"}); }
+        });
+        host.appendChild(a);
+      });
+      host.hidden=false;
+    }).catch(function(){ host.hidden=true; });
+  }
+  if(window.requestIdleCallback) requestIdleCallback(initWall,{timeout:3000}); else setTimeout(initWall,1800);
 
   var FXJ=null;
   function fxOptions(sel,cur){
