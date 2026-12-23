@@ -967,7 +967,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1705-58e8f2";
+  var BUILD = "2026-12-23-1707-08af99";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5707,7 +5707,13 @@
     var t=(card.querySelector(".ctitle")||{}).textContent||card.textContent.slice(0,40);
     return location.pathname+"#"+encodeURIComponent(t.trim().slice(0,60));
   }
-  function cardTitle(card){ var t=card.querySelector(".ctitle")||card.querySelector("h3,h4,.name"); return (t?t.textContent:card.textContent).trim().slice(0,90); }
+  function cardTitle(card){
+    var t=card.querySelector(".ctitle,.apttitle,.jobtitle,h3,h4,h2,.name,.pname,.storename,.ocard-name");
+    var txt=t?t.textContent:"";
+    if(!txt){ var a2=card.querySelector("a[href]"); if(a2) txt=a2.textContent; }
+    if(!txt){ txt=card.textContent.replace(/[♡♥⧉]/g,"").replace(/حفظ|محفوظ|لينك|اتنسخ/g,"").trim(); }
+    return String(txt||"").replace(/\s+/g," ").trim().slice(0,90)||"—";
+  }
   function addBar(card){
     if(card.querySelector(".favbar")) return;
     var bar=document.createElement("div"); bar.className="favbar";
