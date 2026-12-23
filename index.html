@@ -594,7 +594,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0815-c08bff";
+  var BUILD = "2026-12-23-0823-d0d2bc";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2487,7 +2487,7 @@
         var wrap2=el("div","morewrap"); wrap2.appendChild(mb2); box.appendChild(wrap2);
       }
       TABTOTAL.clothes=allC.length; updateTabCounts();
-      var m=$("clothesMeta"); if(m) m.textContent=fmt(items.length)+" قطعة · بتشوف "+fmt(Math.min(shown,items.length))+" · المصدر: "+(j.source||"");
+      var m=$("clothesMeta"); if(m) m.textContent=fmt(Math.min(shown,items.length))+" من "+fmt(items.length)+" قطعة · المصدر: "+(j.source||"");
       arabize(box);
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل كتالوج الملابس دلوقتي.</div>'; });
   }
@@ -3069,6 +3069,7 @@
       if(n===undefined||n===null){ var p=document.getElementById("panel-"+t); n=p?p.querySelectorAll("article.card").length:0; }
       e.textContent=fmt(n);
     });
+    if(typeof writeHash==="function") writeHash();
   }
   function primeCounts(){
     fetch("counts.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
@@ -3093,6 +3094,69 @@
       .then(function(j){ TABTOTAL.housing=(j.items||[]).length; updateTabCounts(); }).catch(function(){});
     fetch("courses.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
       .then(function(j){ TABTOTAL.courses=(Array.isArray(j)?j:(j.items||[])).length; updateTabCounts(); }).catch(function(){});
+  }
+  function filterState(){
+    return {deal:APTF.deal,ptype:APTF.ptype,kind:APTF.kind,finish:APTF.finish,
+            jmode:JOBF.mode,jcountry:JOBF.country,jaccepts:JOBF.accepts,
+            shop:CLOTHF.shop,cost:COURSEF.cost,cmode:COURSEF.mode,cstatus:COURSEF.status,
+            gauth:GOVF.auth,disc:state.discMin||0};
+  }
+  function writeHash(){
+    var f=filterState(), p=new URLSearchParams();
+    Object.keys(f).forEach(function(k){
+      var v=f[k];
+      if(v===undefined||v===null) return;
+      if(k==="disc"){ if(v) p.set(k,String(v)); return; }
+      if(v!=="all") p.set(k,v);
+    });
+    var t=(state.tab||"apts"), q=p.toString();
+    var h=t+(q?("?"+q):"");
+    if(location.hash.replace("#","")!==h) history.replaceState(null,"","#"+h);
+  }
+  function applyHash(){
+    var h=location.hash.replace("#","");
+    if(!h) return false;
+    var parts=h.split("?"), tab=parts[0], qs=parts[1]||"";
+    var p=new URLSearchParams(qs), any=false;
+    function g(k){ var v=p.get(k); if(v!==null){any=true;} return v; }
+    var v;
+    if((v=g("deal"))) APTF.deal=v;
+    if((v=g("ptype"))) APTF.ptype=v;
+    if((v=g("kind"))) APTF.kind=v;
+    if((v=g("finish"))) APTF.finish=v;
+    if((v=g("jmode"))) JOBF.mode=v;
+    if((v=g("jcountry"))) JOBF.country=v;
+    if((v=g("jaccepts"))) JOBF.accepts=v;
+    if((v=g("shop"))) CLOTHF.shop=v;
+    if((v=g("cost"))) COURSEF.cost=v;
+    if((v=g("cmode"))) COURSEF.mode=v;
+    if((v=g("cstatus"))) COURSEF.status=v;
+    if((v=g("gauth"))) GOVF.auth=v;
+    if((v=g("disc"))) state.discMin=parseInt(v,10)||0;
+    return any;
+  }
+  function resetFilters(){
+    APTF={deal:"all",ptype:"all",kind:"all",finish:"all"};
+    JOBF={mode:"all",country:"all",accepts:"all"};
+    CLOTHF={shop:"all"};
+    COURSEF={cost:"all",mode:"all",status:"all"};
+    GOVF={auth:"all"};
+    state.discMin=0; state.cat="all"; state.store="all"; state.qo=""; state.qj=""; state.q="";
+    try{ history.replaceState(null,"","#"+state.tab); }catch(e){}
+    renderAptFieldChips(); renderApts(); renderJobFieldChips(); renderJobs();
+    renderClothes(state.gender||"all"); renderCourses("all"); renderGovJobs(state.govMode||"all"); renderOffers();
+  }
+  function addClearButtons(){
+    document.querySelectorAll('section[id^="panel-"] .filters').forEach(function(f){
+      if(f.querySelector(".clearf")) return;
+      var b=el("button","chip clearf","مسح الفلاتر"); b.type="button";
+      b.style.cssText="background:#fff;border-color:#cbd5e1;color:#334155;font-weight:800";
+      b.onclick=resetFilters;
+      var fs=filterState();
+      var active=Object.keys(fs).some(function(k){ return k==="disc" ? !!fs[k] : (fs[k]&&fs[k]!=="all"); });
+      b.hidden=!active;
+      f.insertBefore(b,f.firstChild);
+    });
   }
   function goTab(name){
     var btn=document.querySelector('.tab[data-tab="'+name+'"]');
@@ -3120,6 +3184,7 @@
       if(state.tab==="govjobs"){ renderGovJobs(state.govMode||"all"); }
       if(state.tab==="courses"){ renderCourses("free"); }
       if(state.tab==="used"){ /* waits for search */ }
+      addClearButtons();
       updateTabCounts(); setTimeout(updateTabCounts,1200);
     };
   });
@@ -3135,6 +3200,8 @@
   if(lb) lb.onclick=function(){ setLang(LANG==="en"?"ar":"en"); };
   renderResults();
   primeCounts();
+  addClearButtons();
+  if(applyHash()){ var ht=location.hash.replace("#","").split("?")[0]; if(ht) setTimeout(function(){ goTab(ht); },300); }
   $("cartBtn").onclick=openCart;
   $("cartClose").onclick=closeCart;
   $("cartScrim").onclick=closeCart;
