@@ -594,7 +594,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0825-04be87";
+  var BUILD = "2026-12-23-0827-312a1d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1031,6 +1031,22 @@
     return row;
   }
   var APT_CHECKED=null;
+  function facetCounts(items, groups, active){
+    var res={};
+    groups.forEach(function(g){
+      var others=items.filter(function(r){
+        return groups.every(function(g2){
+          if(g2.k===g.k) return true;
+          var sel=active[g2.k];
+          return sel==="all" || sel===undefined || sel===null || g2.get(r)===sel;
+        });
+      });
+      var m={__all:others.length};
+      others.forEach(function(r){ var v=g.get(r); if(v) m[v]=(m[v]||0)+1; });
+      res[g.k]=m;
+    });
+    return res;
+  }
   function renderAptFieldChips(){
     var host=$("aptFields"); if(!host) return;
     host.innerHTML="";
@@ -1041,18 +1057,22 @@
       {k:"kind", label:"الشقة", map:KIND_L, get:function(r){return r.apartment_kind;}},
       {k:"finish", label:"التشطيب", map:FINISH_L, get:function(r){return r.finish;}}
     ];
+    var fc=facetCounts(all,groups,APTF);
     groups.forEach(function(g){
-      var vals={}; all.forEach(function(r){ var v=g.get(r); if(v) vals[v]=(vals[v]||0)+1; });
-      var keys=Object.keys(vals);
+      var vals=fc[g.k]||{__all:0};
+      var keys=Object.keys(vals).filter(function(k){ return k!=="__all"; });
       if(keys.length<1) return;
       var row=el("div","fgroup");
       row.appendChild(el("span","flabel",g.label));
-      var allChip=el("button","chip"+(APTF[g.k]==="all"?" active":""),"الكل"+fmt(all.length));
+      var allChip=el("button","chip"+(APTF[g.k]==="all"?" active":""),"الكل"+fmt(vals.__all));
       allChip.type="button"; allChip.onclick=function(){ APTF[g.k]="all"; renderAptFieldChips(); renderApts(); };
       row.appendChild(allChip);
       keys.forEach(function(v){
-        var b=el("button","chip"+(APTF[g.k]===v?" active":""),(g.map[v]||v)+fmt(vals[v]));
-        b.type="button"; b.onclick=function(){ APTF[g.k]=v; renderAptFieldChips(); renderApts(); };
+        var n=vals[v]||0;
+        var b=el("button","chip"+(APTF[g.k]===v?" active":""),(g.map[v]||v)+fmt(n));
+        b.type="button";
+        if(!n){ b.disabled=true; b.style.opacity=".45"; b.style.cursor="default"; }
+        else b.onclick=function(){ APTF[g.k]=v; renderAptFieldChips(); renderApts(); };
         row.appendChild(b);
       });
       host.appendChild(row);
