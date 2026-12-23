@@ -210,6 +210,15 @@
   #navfab{position:static;width:44px;height:44px;min-height:44px;flex:0 0 44px;border-radius:12px}
   body{padding-bottom:72px}
   #reqNote:empty{display:none}
+  .btn-cart{position:static;width:auto;min-height:40px;padding:0 12px;border-radius:12px;font-size:.82rem;white-space:nowrap}
+  #copyList{display:none !important}
+  header.top .tagline,header.top .sub{display:none}
+  .gsearch{flex:1 1 auto;min-width:0}
+  .gsearch input{width:100%;min-width:0}
+  header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;min-height:64px}
+  .hdrbtns{order:3}
+  .gsearch{order:2}
+  .brand{order:1;margin:0}
   #swall .stile{position:relative;display:block;min-height:104px;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;background:#0f766e;box-shadow:0 10px 24px -18px rgba(8,38,36,.5)}
   #swall .stile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
   #swall .stile .sgrad{position:absolute;inset:0;background:linear-gradient(to top,rgba(4,26,24,.92),rgba(4,26,24,.28) 60%,rgba(4,26,24,.05))}
@@ -891,7 +900,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1350-1411d0";
+  var BUILD = "2026-12-23-1355-a6ad1f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4375,7 +4384,7 @@
       if(attr) e.setAttribute(attr,d[key]); else e.textContent=d[key];
     }
     set("goSearchG","btn.search"); set("refreshLabel","btn.refresh");
-    var _rl=$("refreshLabel"); if(_rl && LANG==="ar") _rl.textContent="تحديث البيانات"; set("refreshAll","btn.refreshAll");
+    var _rl=$("refreshLabel"); if(_rl && LANG==="ar") _rl.textContent="تحديث البيانات"; /* keep single-refresh label */
     set("qg","ph.stores","placeholder"); set("qj","ph.jobs","placeholder"); set("qused","ph.used","placeholder");
     set("goalBtn","btn.goal"); set("langBtn","btn.lang");
     var gt=document.querySelector(".goaltitle");
