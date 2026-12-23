@@ -1513,10 +1513,11 @@
       c.appendChild(h);
       var g=el("div","cmpgrid");
       r.prices.slice().sort(function(a,b){ return (a.ref?1:0)-(b.ref?1:0) || a.price-b.price; }).forEach(function(p){
-        var cell=el("div","cmpprice"+(p.k===r.cheap?" cheap":"")+(p.ref?" ref":""));
+        var isCheap=(p.k===r.cheap && !r.check);
+        var cell=el("div","cmpprice"+(isCheap?" cheap":"")+(p.ref?" ref":""));
         var top=el("div","cmps");
         top.appendChild(el("span",null,p.store));
-        if(p.k===r.cheap) top.appendChild(el("span","tagcheap","الأرخص"));
+        if(isCheap) top.appendChild(el("span","tagcheap","الأرخص"));
         else if(p.ref) top.appendChild(el("span","tagref","مرجع"));
         cell.appendChild(top);
         var v=el("div","cmpv",fmt(p.price)+" ج.م"); cell.appendChild(v);
