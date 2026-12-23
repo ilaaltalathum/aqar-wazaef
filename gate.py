@@ -30,6 +30,11 @@ out['cats']=cats
 p=AQ+('baseline.json' if len(sys.argv)<2 else sys.argv[1])
 io.open(p,'w',encoding='utf-8').write(json.dumps(out,ensure_ascii=False,indent=1))
 print(json.dumps({k:v for k,v in out.items() if k not in ('cats','per_store')},ensure_ascii=False))
+import subprocess
+r=subprocess.run([sys.executable,'test_fx.py'],cwd=AQ,capture_output=True,text=True)
+fx_ok = 'ALL PASS' in r.stdout
+print('FX TEST:', 'PASS' if fx_ok else 'FAIL')
+if not fx_ok: print(r.stdout[-500:])
 if len(sys.argv)>2:
     base=json.load(io.open(AQ+'baseline.json',encoding='utf-8'))
     worse=[]
@@ -41,5 +46,6 @@ if len(sys.argv)>2:
         if b and v['img']<b['img']: worse.append(f"{st} img: {b['img']} -> {v['img']}")
     for k,v in out['search'].items():
         if v<base['search'].get(k,0): worse.append(f"search {k}: {base['search'][k]} -> {v}")
+    if not fx_ok: worse.append('fx test failed')
     print('REGRESSIONS:' if worse else 'OK — no regressions')
     for w in worse: print(' -',w)

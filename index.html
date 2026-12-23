@@ -651,7 +651,7 @@
       });
     }catch(e){}
   }
-  var FX={sar:0.0698, usd:0.0186, date:"2026-12-23"};
+  var FX={sar:0.06979, usd:0.01858, date:"2026-12-23"};
   var ARD="٠١٢٣٤٥٦٧٨٩";
   function arD(x){ return String(x).replace(/[0-9]/g,function(d){ return ARD[+d]; }); }
   function dec2(v){
@@ -690,13 +690,16 @@
     }
     return dec2(v);
   }
+  function money(n){ return fmtMoney(n).replace(/ ج\.م$/,""); }
+  function amount(n){ return fmtMoney(n).replace(/ ج\.م$/,""); }
+  function toUsd(egp){ var v=Number(egp); return isFinite(v)? v*FX.usd : NaN; }
+  function toSar(egp){ var v=Number(egp); return isFinite(v)? v*FX.sar : NaN; }
   function fmtFx(egp){
     var v=Number(egp);
     if(!isFinite(v)||v<=0) return "";
-    return "\u2248 "+fxAmt(v*FX.usd)+" دولار \u00b7 \u2248 "+fxAmt(v*FX.sar)+" ريال";
+    var u=toUsd(v), sr=toSar(v);
+    return "\u2248 "+fxAmt(u)+" دولار \u00b7 \u2248 "+fxAmt(sr)+" ريال";
   }
-  function money(n){ return fmtMoney(n).replace(/ ج\.م$/,""); }
-  function amount(n){ return fmtMoney(n).replace(/ ج\.م$/,""); }
   function fxLine(egp){ return fmtFx(egp); }
   function fmt(n){
     if(n===null||n===undefined||n==="") return "—";
