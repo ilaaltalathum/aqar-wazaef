@@ -612,7 +612,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0932-3b175d";
+  var BUILD = "2026-12-23-0933-effea0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2565,6 +2565,7 @@
       var meta=clothesMeta();
       var totN=(meta.shops||[]).reduce(function(a2,s){return a2+(s.count||0);},0);
       var ncl=$("n-clothes"); if(ncl) ncl.textContent="("+fmt(totN)+")";
+      try{ TABTOTAL.clothes=totN; }catch(e){}
       renderClothesChipsOnly(gender);
       var shopRow=document.getElementById("clothesShops");
       if(shopRow){
