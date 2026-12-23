@@ -373,7 +373,17 @@
     <div id="introBox" style="margin:12px auto 0;max-width:640px;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px">
       <button id="introBtn" type="button" style="border:0;background:var(--accent);color:#fff;font-family:inherit;font-weight:900;font-size:.9rem;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap">استمع للتعريف</button>
       <audio id="introAudio" src="audio/intro.mp3" preload="none" style="width:100%;margin-top:8px;display:none"></audio>
-      <p id="introText" dir="auto" style="margin:8px 0 0;font-size:.85rem;line-height:1.8;color:rgba(255,255,255,.9);display:none"></p>
+      <details id="introDetails" style="margin:8px 0 0">
+        <summary style="cursor:pointer;font-size:.82rem;font-weight:800;color:#fff">نص التعريف</summary>
+        <div id="introText" dir="auto" style="margin:6px 0 0;font-size:.85rem;line-height:1.9;color:rgba(255,255,255,.92)">
+          <p>لو بتدوّر على شقة، أو وظيفة، أو سعر الدهب النهاردة، أو عرض كويس من السوق، أكيد فتحت عشرين موقع وطلعت في الآخر مش متأكد من حاجة.</p>
+          <p>لاقيهالي بيعمل الحكاية دي بشكل تاني.</p>
+          <p>مكان واحد فيه شقق للبيع والإيجار في المطرية والزيتون والعبور والفسطاط، ووظايف خاصة وحكومية، وخدمات حكومية، وأسعار المشغولات الذهبية لحظة بلحظة، وعروض المتاجر، وأخبار اليوم.</p>
+          <p>والفرق الحقيقي في تلات حاجات. كل إعلان بلينكه الأصلي، تدوس تروح للمصدر على طول. وكل رقم مكتوب جنبه مصدره وتاريخ آخر تحديث عندنا، فتعرف المعلومة دي من امتى. وأي حاجة مش موجودة بنكتب مش معلن، إحنا مش بنخمّن.</p>
+          <p>مفيش إعلانات مضللة، ومفيش أرقام من غير مصدر، ومفيش تسجيل. افتح، دوّر، ووصل.</p>
+          <p>لاقيهالي. كل اللي بتدوّر عليه، في مكان واحد.</p>
+        </div>
+      </details>
     </div>
     <div class="hdrbtns">
       <button type="button" id="langBtn" class="langbtn" aria-label="تغيير اللغة">EN</button>
@@ -648,7 +658,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1034-3bfb3a";
+  var BUILD = "2026-12-23-1036-ff8c9d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2836,7 +2846,7 @@
       if(meta){
         var totalAll=(meta2.shops||[]).reduce(function(a2,s){return a2+(s.count||0);},0);
         if(JWF.shop==="all"){
-          meta.textContent = fmt(totalAll)+" قطعة · بتحمّل أول ٨ قطع لكل محل — اختار محل تشوف كله"+(JWF.kind!=="all"||JWF.karat!=="all"||JWF.wt!=="all"||JWF.disc!=="all"?(" · الفلتر مطابق على "+fmt(cur.length)):"");
+          meta.textContent = "بتشوف "+fmt(Math.min(JWF.shown||60,cur.length))+" من "+fmt(cur.length)+" قطعة"+(JWF.kind==="all"&&JWF.karat==="all"&&JWF.wt==="all"&&JWF.disc==="all"?(" · الكتالوج كله "+fmt(totalAll)+" — اختار محل أو نوع تشوفه كله"):"")+" · اضغط شوف المزيد";
         } else {
           var lbl=(meta2.shops.filter(function(s){return s.key===JWF.shop;})[0]||{}).label||"";
           meta.textContent = fmt(cur.length)+" قطعة معروضة من "+fmt(totalAll)+" · "+lbl;
