@@ -859,7 +859,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1307-c47552";
+  var BUILD = "2026-12-23-1314-1cc546";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1447,7 +1447,17 @@
     c.appendChild(vEl);
     var foot=el("div","foot");
     var a=el("a","go","افتح الإعلان الأصلي ↗");
-    a.href=r.link; a.target="_blank"; a.rel="noopener nofollow";
+    a.href=r.link||"#"; a.target="_blank"; a.rel="noopener nofollow";
+    if(!r.link && r.id){
+      a.addEventListener("click",function(ev){
+        ev.preventDefault();
+        var self=this;
+        loadJson("apt/"+encodeURIComponent(r.id)+".json").then(function(d){
+          if(d&&d.link){ self.href=d.link; window.open(d.link,"_blank","noopener"); }
+          else toast("لينك الإعلان مش متاح");
+        }).catch(function(){ toast("لينك الإعلان مش متاح"); });
+      });
+    }
     foot.appendChild(a); c.appendChild(foot);
     return c;
   }
@@ -4250,6 +4260,21 @@
       throw e;
     });
   }
+  var APT_SPLIT=false;
+  function loadAptIndex(){
+    return loadJson("apt/index.json").then(function(j){
+      var items=(j&&j.items)||[];
+      if(!items.length) return null;
+      var mapped=items.map(function(x){
+        return {id:x.i,title:x.t,price:x.p,area:x.a,sub_area:x.s,deal:x.d,rent_period:x.rp,
+                property_type:x.ty,kind:x.k,status:x.st,posted_at:x.pa,size_m2:x.m2,rooms:x.r,finish:x.f,
+                link:null,_split:true,
+                ppm:(x.p&&x.m2)?Math.round(x.p/x.m2):null};
+      });
+      APT_SPLIT=true;
+      return mapped;
+    }).catch(function(){ return null; });
+  }
   function load(opts){
     opts=opts||{};
     var silent=!!opts.silent, initial=!!opts.initial;
@@ -4257,6 +4282,7 @@
     if(!silent){btn.classList.add("loading"); $("refreshLabel").textContent="بيحدّث…";}
     var emb=embedded();
     var p=(initial&&emb)?Promise.resolve(emb):(emb?fetchEmbedded():fetchJson());
+    if(!emb){ p=p.then(function(d){ return loadAptIndex().then(function(mapped){ if(mapped){ d.apartments=mapped; } return d; }); }); }
     return p
       .then(function(d){
         var sig=JSON.stringify([(d.apartments||[]).length,(d.jobs||[]).length,(d.stores||[]).length,d.apartments_updated,d.jobs_updated,d.offers_updated]);
@@ -4333,7 +4359,7 @@
   var KIND_L={standard:"عادي",duplex:"دوبليكس"};
   var FINISH_L={finished:"متشطب",semi_finished:"نص تشطيب",red_brick:"طوب أحمر"};
   var PAY_L={cash:"كاش",installment:"تقسيط"};
-  var COUNTS={"apts": 709, "jobs": 12, "offers": 36588, "cmp": 163, "fx": 10, "gold": 5, "clothes": 31742, "shoes": 88, "housing": 2, "courses": 10, "jewel": 19393, "used": 0, "govjobs": 5, "news": 60}; /* COUNT_HINT */
+  var COUNTS={"apts": 1664, "jobs": 12, "offers": 36588, "cmp": 163, "fx": 10, "gold": 5, "clothes": 31742, "shoes": 88, "housing": 2, "courses": 10, "jewel": 19393, "used": 0, "govjobs": 5, "news": 60}; /* COUNT_HINT */
   function updateTabCounts(){
     ["apts","jobs","govjobs","offers","cmp","fx","gold","jewel","clothes","shoes","housing","courses","news","used"].forEach(function(t){
       var e=document.getElementById("n-"+t); if(!e) return;
