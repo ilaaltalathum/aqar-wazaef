@@ -347,6 +347,7 @@
   <button class="tab" data-tab="gold" type="button">ذهب</button>
   <button class="tab" data-tab="jewel" type="button">مشغولات</button>
   <button class="tab" data-tab="clothes" type="button">ملابس</button>
+  <button class="tab" data-tab="shoes" type="button">أحذية</button>
 </nav>
 
 <main class="wrap">
@@ -429,6 +430,11 @@
   <section id="panel-clothes" hidden>
     <div class="filters"><div class="chips" id="clothesChips"></div><div class="resultcount" id="clothesMeta"></div></div>
     <div class="grid" id="clothesBody"></div>
+  </section>
+
+  <section id="panel-shoes" hidden>
+    <div class="filters"><div class="chips" id="shoesChips"></div><div class="resultcount" id="shoesMeta"></div></div>
+    <div class="grid" id="shoesBody"></div>
   </section>
 
   <section id="panel-offers" hidden>
@@ -2042,6 +2048,20 @@
     box.innerHTML='<div class="empty">لسه مفيش عروض ملابس — كتالوج الملابس بيتبني (رجالي · حريمي · أطفالي) وهيظهر هنا أول ما يوصل.</div>';
     var m=$("clothesMeta"); if(m) m.textContent="";
   }
+  function renderShoes(gender){
+    var chips=$("shoesChips");
+    if(chips){
+      chips.innerHTML="";
+      [{k:"all",l:"الكل"},{k:"men",l:"رجالي"},{k:"women",l:"حريمي"},{k:"kids",l:"أطفالي"}].forEach(function(c){
+        var b=el("button","chip"+(gender===c.k?" active":""),c.l);
+        b.type="button"; b.onclick=function(){ state.gender=c.k; renderShoes(c.k); };
+        chips.appendChild(b);
+      });
+    }
+    var box=$("shoesBody"); if(!box) return;
+    box.innerHTML='<div class="empty">لسه مفيش أحذية — كتالوج الأحذية بيتبني (سنيكرز · كلاسيك · رياضي · صندل · بوت) وهيظهر هنا أول ما يوصل.</div>';
+    var m=$("shoesMeta"); if(m) m.textContent="";
+  }
   var FXLOADED=false;
   function loadFx(){
     if(FXLOADED) return Promise.resolve(FX);
@@ -2247,6 +2267,7 @@
       if(state.tab==="gold"){ renderGold(); }
       if(state.tab==="jewel"){ renderJewel(state.jewelCat||"gold"); }
       if(state.tab==="clothes"){ renderClothes(state.gender||"all"); }
+      if(state.tab==="shoes"){ renderShoes(state.gender||"all"); }
     };
   });
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
