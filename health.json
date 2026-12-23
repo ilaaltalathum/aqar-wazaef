@@ -17,7 +17,21 @@
   "registration": "قافلة طبية على مدار يومين بمركز المثلثات؛ للاستفسار عبر مديرية الشؤون الصحية بالقاهرة",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/governorate-entities/directorates-news/2026/october/12/66efc731b1be41ae9c332d92032061ab",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "pediatrics",
+   "internal",
+   "orthopedics",
+   "obgyn",
+   "ent",
+   "family_planning",
+   "hypertension",
+   "diabetes",
+   "labs",
+   "radiology"
+  ],
+  "governorate": "cairo",
+  "city": "المعصرة"
  },
  {
   "id": "HLTH-002",
@@ -37,7 +51,12 @@
   "registration": "دعوة المواطنين من 18 عامًا فأكثر للاستفادة؛ للاستفسار ومعرفة أماكن تقديم الخدمة: 105 – 15335",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/governorate-entities/directorates-news/2026/october/21/755428d0fa354386931b840dd89ab383",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "oncology"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-003",
@@ -58,7 +77,16 @@
   "registration": "التوجه إلى وحدات الرعاية الأولية المشاركة؛ المبادرة تستهدف من فوق 40 عامًا والشباب من 18 عامًا ممن لديهم عوامل خطر",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/news/2026/december/12/d179a845b92f4b9fad8ec86f0300f953",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "chronic",
+   "diabetes",
+   "hypertension",
+   "nephrology_urology",
+   "nutrition"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-004",
@@ -78,7 +106,13 @@
   "registration": "تطعيم الأطفال من 9 أشهر إلى 10 سنوات عبر فرق التطعيم بالمحافظات (نحو 21 مليون طفل مستهدف)",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/news/2026/october/20/d30ff69e028641909345d95c51d43849",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "vaccination",
+   "pediatrics"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-005",
@@ -98,7 +132,13 @@
   "registration": "حضور أولياء الأمور بمركز التونسي الحضري؛ الفئة العمرية من 9 أشهر حتى 10 سنوات",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/governorate-entities/neighborhoods/south-area/hay-alkhalifa/news/2026/october/27/4838aa9291f442dd9fa8681a15442b49",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "vaccination",
+   "pediatrics"
+  ],
+  "governorate": "cairo",
+  "city": "الخليفة"
  },
  {
   "id": "HLTH-006",
@@ -118,7 +158,13 @@
   "registration": "يناشد الحي أولياء الأمور تطعيم أطفالهم من سن 9 أشهر وحتى 10 سنوات لدى الفرق الطبية بالحي",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/governorate-entities/neighborhoods/east-area/hay-elmarg/news/2026/october/26/3c4285d7f99c47cfb35cf5ea4f0a6fff",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "vaccination",
+   "pediatrics"
+  ],
+  "governorate": "cairo",
+  "city": "المرج"
  },
  {
   "id": "HLTH-007",
@@ -138,7 +184,22 @@
   "registration": "حضور مباشر بالمركز الطبي بالأسمرات 1 خلال يومي 15 و16 نوفمبر",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/news/2026/november/15/2ba6bedc5feb4ea99ea891d33afe5d3f",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "pediatrics",
+   "internal",
+   "dermatology",
+   "ent",
+   "orthopedics",
+   "nephrology_urology",
+   "dental",
+   "obgyn",
+   "family_planning",
+   "radiology",
+   "labs"
+  ],
+  "governorate": "cairo",
+  "city": "الأسمرات"
  },
  {
   "id": "HLTH-008",
@@ -158,7 +219,15 @@
   "registration": "تقدم السيدة الحامل للفحص بوحدات الرعاية الأولية؛ المبادرة تقدم فحصًا متكاملًا مجانيًا ومتابعة",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/news/2026/july/25/4c2bae9956a64230841e502b32e0b45e",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "maternal_fetal",
+   "obgyn",
+   "labs",
+   "vaccination"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-009",
@@ -178,7 +247,14 @@
   "registration": "تنفذها الوزارة بالتعاون مع شركات البصريات داخل المدارس المستهدفة",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/news/2026/october/27/f110e4aa030d400cb98676e77fe50aaa",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "ophthalmology",
+   "school_health",
+   "pediatrics"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-010",
@@ -198,7 +274,14 @@
   "registration": "الفحص بالسيارة الطبية المتنقلة بمقر المجلس بمدينة نصر خلال مواعيد العمل الرسمية، عدا الجمعة والسبت",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/news/2026/septemper/29/f243690a1ff14ad3b8b7465d5fe1fdd7",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "oncology",
+   "obgyn",
+   "radiology"
+  ],
+  "governorate": "cairo",
+  "city": "مدينة نصر"
  },
  {
   "id": "HLTH-011",
@@ -218,7 +301,10 @@
   "registration": "يتوجه الفرد وجميع أفراد أسرته إلى أقرب وحدة صحية أو مركز طب أسرة بالبطاقة القومية السارية وشهادات ميلاد الأبناء المميكنة لفتح ملف طبي وتسجيل الأسرة، أو التسجيل عبر بوابة مصر الرقمية",
   "apply_url": "https://uhia.gov.eg/%d8%a7%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%86%d8%b8%d8%a7%d9%85/",
   "source_url": "https://uhia.gov.eg/%d8%a7%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%86%d8%b8%d8%a7%d9%85/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": null,
+  "governorate": null,
+  "city": null
  },
  {
   "id": "HLTH-012",
@@ -238,7 +324,20 @@
   "registration": "إدخال الحالات من خلال المستشفيات أو رقم 15300 أو التسجيل من خلال الموقع الإلكتروني للبوابة (wlms.smcegy.com)، وتوزيع الحالات عبر غرفة قوائم الانتظار",
   "apply_url": "https://wlms.smcegy.com/wlms",
   "source_url": "https://www.presidency.eg/ar/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A%D8%A9/%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A1-%D8%B9%D9%84%D9%89-%D9%82%D9%88%D8%A7%D8%A6%D9%85-%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%B8%D8%A7%D8%B1/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "cardiology",
+   "orthopedics",
+   "nephrology_urology",
+   "gastro_hepatology",
+   "ent",
+   "ophthalmology",
+   "oncology",
+   "neurology",
+   "surgery"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-013",
@@ -258,7 +357,14 @@
   "registration": "تنفيذ الحملة داخل المدارس المستهدفة بواسطة الفرق الصحية والتعليمية",
   "apply_url": null,
   "source_url": "https://cairo.gov.eg/ar/governorate-entities/neighborhoods/west-area/hay-elwaily/news/2026/october/cc5bc373ce874626a631d9d2769eea09",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "vaccination",
+   "pediatrics",
+   "school_health"
+  ],
+  "governorate": "cairo",
+  "city": "الوايلي"
  },
  {
   "id": "HLTH-014",
@@ -278,7 +384,13 @@
   "registration": "انطلاق الفعاليات بنطاق الحي بمشاركة الإدارة التعليمية والفرق الصحية",
   "apply_url": null,
   "source_url": "https://cairo.gov.eg/ar/governorate-entities/neighborhoods/west-area/hay-manshaet-nasser/news/2026/october/bd31a0100c8247ec9abe12e1119ef054",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "vaccination",
+   "pediatrics"
+  ],
+  "governorate": "cairo",
+  "city": "منشأة ناصر"
  },
  {
   "id": "HLTH-015",
@@ -298,7 +410,14 @@
   "registration": "التنسيق والتنفيذ عبر فرع المجلس القومي للمرأة بالقاهرة (مقررة الفرع)",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/governorate-entities/neighborhoods/south-area/hay-15-may/news/2026/september/30/6fe842ff5c50465b9b2216b4bfa1dd75",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "oncology",
+   "obgyn",
+   "radiology"
+  ],
+  "governorate": "cairo",
+  "city": null
  },
  {
   "id": "HLTH-016",
@@ -318,7 +437,12 @@
   "registration": "حضور الندوة بالدار لمن تستهدفهم المبادرة من ذوي الهمم وأسرهم",
   "apply_url": null,
   "source_url": "https://cairo.gov.eg/ar/governorate-entities/neighborhoods/west-area/hay-bab-elshaareya/news/2026/october/3e87ee25d6f7486a97e15ef0a2c81c21",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "nutrition"
+  ],
+  "governorate": "cairo",
+  "city": "باب الشعرية"
  },
  {
   "id": "HLTH-017",
@@ -338,7 +462,12 @@
   "registration": "حضور مباشر لمقر القافلة بمركز شباب التبين",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/governorate-entities/neighborhoods/south-area/hay-eltebeen/news/2026/august/25/26ee244507db47b0b4a9e7e5e36e1e52",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "all"
+  ],
+  "governorate": "cairo",
+  "city": "التبين"
  },
  {
   "id": "HLTH-018",
@@ -358,7 +487,24 @@
   "registration": "قوافل مجانية في تخصصات النساء والولادة وتنظيم الأسرة والأطفال والباطنة والأنف والأذن والعظام والجراحة والرمد والأسنان والقلب والجلدية مع أشعة وتحاليل",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/news/2026/73bb1476f82d4759a919a8e25ee9d534",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "obgyn",
+   "family_planning",
+   "pediatrics",
+   "internal",
+   "ent",
+   "orthopedics",
+   "surgery",
+   "ophthalmology",
+   "dental",
+   "cardiology",
+   "dermatology",
+   "radiology",
+   "labs"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-019",
@@ -378,7 +524,13 @@
   "registration": "فحص الأطفال حديثي الولادة ضمن المبادرة (تم فحص أكثر من 10.2 مليون طفل)",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/news/2026/septemper/12/a180894918714eb8be0f99a8f15d7dfa",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "hearing",
+   "pediatrics"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-020",
@@ -399,7 +551,12 @@
   "registration": "ينفَّذ عبر وزارة الصحة في المحافظات المستهدفة لتحسين البيئة التغذوية وخفض معدلات سوء التغذية",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/en/news/2026/11/29/0246f34fdda24988b1aefd08cfdda059",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "nutrition"
+  ],
+  "governorate": null,
+  "city": null
  },
  {
   "id": "HLTH-021",
@@ -419,7 +576,12 @@
   "registration": "قوافل علاجية مجانية على مستوى المراكز والمدن خلال النصف الأول من 2026",
   "apply_url": null,
   "source_url": "http://www.giza.gov.eg/MainPage/DispNewsJ.aspx?ID=5496",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "all"
+  ],
+  "governorate": "giza",
+  "city": null
  },
  {
   "id": "HLTH-022",
@@ -439,7 +601,13 @@
   "registration": "قافلة على مدار أربعة أيام تشمل الكشف والعلاج بالمجان والقضاء على قوائم انتظار عمليات اليوم الواحد",
   "apply_url": null,
   "source_url": "http://www.giza.gov.eg/MainPage/DispNewsJ.aspx?ID=5399",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "all",
+   "surgery"
+  ],
+  "governorate": "giza",
+  "city": "الواحات البحرية"
  },
  {
   "id": "HLTH-023",
@@ -459,7 +627,15 @@
   "registration": "كشوفات طبية مجانية عبر القوافل الطبية بعيادات متنقلة تشمل صيدلية لصرف الأدوية بالمجان ومعمل تحاليل، مع ندوات توعية صحية وإسعافات أولية",
   "apply_url": null,
   "source_url": "https://egyptianrc.org/ar/project-info/1",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "all",
+   "labs",
+   "pharmacy",
+   "mental_health"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-024",
@@ -479,7 +655,12 @@
   "registration": "تقديم خدمات الرعاية الصحية الأولية للمهاجرين والمصريين من خلال مشاريع الهلال الأحمر في المحافظات",
   "apply_url": null,
   "source_url": "https://egyptianrc.org/ar/project-info/2",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "primary_care"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-025",
@@ -499,7 +680,12 @@
   "registration": "التبرع متاح لمن يستوفي الشروط (أن يكون بصحة جيدة، والفئة العمرية المعلنة)، والتواصل على 19057 أو رقم المستشفى من خارج مصر",
   "apply_url": null,
   "source_url": "https://old.57357.org/ar/category/%d8%a7%d9%84%d8%a3%d8%b3%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d8%b4%d8%a7%d8%a6%d8%b9%d8%a9/%d8%a8%d9%86%d9%83-%d8%a7%d9%84%d8%af%d9%85/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "blood_donation"
+  ],
+  "governorate": "cairo",
+  "city": "السيدة زينب"
  },
  {
   "id": "HLTH-026",
@@ -519,7 +705,14 @@
   "registration": "التواصل على الخط الساخن 16602",
   "apply_url": null,
   "source_url": "https://baheya.org/ar",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "oncology",
+   "obgyn",
+   "radiology"
+  ],
+  "governorate": null,
+  "city": null
  },
  {
   "id": "HLTH-027",
@@ -539,7 +732,10 @@
   "registration": "حملة توعية لزيادة وعي المواطنين بالمنظومة الجديدة وحق اختيار مقدم الخدمة",
   "apply_url": null,
   "source_url": "https://uhia.gov.eg/%d8%a7%d9%84%d9%87%d9%8a%d8%a6%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d9%85%d8%a9-%d9%84%d9%84%d8%aa%d8%a3%d9%85%d9%8a%d9%86-%d8%a7%d9%84%d8%b5%d8%ad%d9%8a-%d8%a7%d9%84%d8%b4%d8%a7%d9%85%d9%84-%d8%aa%d8%b7/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": null,
+  "governorate": null,
+  "city": null
  },
  {
   "id": "HLTH-028",
@@ -559,7 +755,10 @@
   "registration": "حملة توعية استعدادًا لبدء التطبيق الفعلي للمنظومة في المحافظة",
   "apply_url": null,
   "source_url": "https://uhia.gov.eg/%d8%ad%d9%85%d9%84%d8%a9-%d8%aa%d8%a3%d9%85%d9%8a%d9%86-%d8%b4%d8%a7%d9%85%d9%84-%d9%84%d8%ac%d9%8a%d9%84-%d8%a2%d9%85%d9%86-%d8%a8%d8%a3%d8%b3%d9%88%d8%a7%d9%86-%d8%a7%d8%b3%d8%aa%d8%b9/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": null,
+  "governorate": "aswan",
+  "city": null
  },
  {
   "id": "HLTH-029",
@@ -579,7 +778,13 @@
   "registration": "تقدم السيدات للفحوصات الطبية الشاملة المجانية بوحدات الرعاية الأولية المشاركة",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/governor-tours/2026/october/603d7db9ae3e4024b5e56fedf7c999b0",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "oncology",
+   "chronic"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-030",
@@ -599,7 +804,14 @@
   "registration": "تنفيذ الحملة داخل المدرسة بواسطة فرق التطعيم",
   "apply_url": null,
   "source_url": "https://cairo.gov.eg/ar/news/2026/october/27/a2091c4911b249b496c5d288323d0cd0",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "vaccination",
+   "pediatrics",
+   "school_health"
+  ],
+  "governorate": "cairo",
+  "city": "العروبة"
  },
  {
   "id": "HLTH-031",
@@ -619,7 +831,13 @@
   "registration": "برنامج توعوي لتقديم إرشادات والدية فعالة للتعامل مع الأبناء",
   "apply_url": null,
   "source_url": "https://cairo.gov.eg/ar/news/2026/october/7/ee898ac794e745979ce1226167f0605c",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "mental_health",
+   "pediatrics"
+  ],
+  "governorate": null,
+  "city": null
  },
  {
   "id": "HLTH-032",
@@ -639,7 +857,12 @@
   "registration": "ندوة توعوية ضمن حملة المديرية، والحضور عبر التنسيق مع مديرية الشؤون الصحية",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/governorate-entities/directorates-news/2026/december/21/a856c9009656470f94192050a0d2262b",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "dental"
+  ],
+  "governorate": "cairo",
+  "city": null
  },
  {
   "id": "HLTH-033",
@@ -659,7 +882,12 @@
   "registration": "حملة إعلامية توعوية للتحذير من المخاطر الصحية للإفراط في الطعام",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/en/news/news-eng/2026/860dfb9f8a8545179e2c8118507ae1e9",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "nutrition"
+  ],
+  "governorate": null,
+  "city": null
  },
  {
   "id": "HLTH-034",
@@ -679,7 +907,19 @@
   "registration": "قافلة طبية مجانية لتوفير الرعاية الصحية لأهالي الحي",
   "apply_url": null,
   "source_url": "https://cairo.gov.eg/ar/governorate-entities/neighborhoods/south-area/hay-15-may/news/2026/june/28-1/caf885eba99b4be3a7162acf1073cd30",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "internal",
+   "cardiology",
+   "orthopedics",
+   "obgyn",
+   "ophthalmology",
+   "neurology",
+   "labs",
+   "radiology"
+  ],
+  "governorate": "cairo",
+  "city": "15 مايو"
  },
  {
   "id": "HLTH-035",
@@ -699,7 +939,18 @@
   "registration": "خدمات الرعاية الصحية لكبار السن ضمن مبادرات 100 مليون صحة (2.1 مليون مستفيد)",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/news/2026/36300f7dd7934967a0bad174c81a15cc",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "geriatrics",
+   "ophthalmology",
+   "dental",
+   "cardiology",
+   "hypertension",
+   "diabetes",
+   "nephrology_urology"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-036",
@@ -719,7 +970,12 @@
   "registration": "توصيل العلاج الشهري إلى منازل أصحاب الأمراض المزمنة عبر العيادات المدرجة في الخدمة",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/ar/news/2026/8527fece90f2451aa5e6c9ace089d9b3",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "pharmacy"
+  ],
+  "governorate": null,
+  "city": null
  },
  {
   "id": "HLTH-037",
@@ -739,7 +995,17 @@
   "registration": "تقديم خدمات الكشف المبكر لمن تجاوزوا 65 عامًا عبر منشآت الوزارة",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/en/news/2026/december/8/22ba27f0e0fe4a35940fae6ac5f0b963",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "geriatrics",
+   "hypertension",
+   "diabetes",
+   "cardiology",
+   "nutrition",
+   "mental_health"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-038",
@@ -759,7 +1025,19 @@
   "registration": "حملة تقدم خدمات صحية للمواطنين في المحافظات، وتُتابع ميدانيًا من المحافظة",
   "apply_url": null,
   "source_url": "https://www.cairo.gov.eg/en/news/2026/august/4/dd80ab552e7e46449a29a0de2ee9c7c4",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "oncology",
+   "maternal_fetal",
+   "hearing",
+   "chronic",
+   "nephrology_urology",
+   "geriatrics",
+   "pediatrics",
+   "premarital"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-039",
@@ -779,7 +1057,15 @@
   "registration": "الكشف المبكر عن فيروس سي والأمراض غير السارية للمواطنين المصريين عبر الحملة القومية",
   "apply_url": null,
   "source_url": "https://www.presidency.eg/ar/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A%D8%A9/%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A1-%D8%B9%D9%84%D9%89-%D9%81%D9%8A%D8%B1%D9%88%D8%B3-%D8%B3%D9%8A-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D8%A7%D8%B6-%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D8%B3%D8%A7%D8%B1%D9%8A%D8%A9/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": [
+   "gastro_hepatology",
+   "chronic",
+   "diabetes",
+   "hypertension"
+  ],
+  "governorate": "all",
+  "city": null
  },
  {
   "id": "HLTH-040",
@@ -799,6 +1085,9 @@
   "registration": "تقديم أصل الفاتورة وتقرير طبي مفصل وبيان تفصيلي بالأدوية والمستلزمات والتحاليل والأشعة وصورة كارنيه التأمين والبطاقة القومية، مع طلب باسم مدير الشئون الطبية",
   "apply_url": null,
   "source_url": "https://www.mohp.gov.eg/FAQ.aspx",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "specialty": null,
+  "governorate": null,
+  "city": null
  }
 ]
