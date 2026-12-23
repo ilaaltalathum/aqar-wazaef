@@ -618,7 +618,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1015-b7dbf7";
+  var BUILD = "2026-12-23-1016-36850c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -995,10 +995,9 @@
       var pb=PB[state.ppmBand];
       list=list.filter(function(r){ var v=r.ppm; return v!==null&&v!==undefined&&v>=pb[0]&&v<pb[1]; });
     }
-    if(on("deal")&&APTF.deal!=="all") list=list.filter(function(r){ return r.deal===APTF.deal; });
-    if(on("ptype")&&APTF.ptype!=="all") list=list.filter(function(r){ return r.property_type===APTF.ptype; });
-    if(on("kind")&&APTF.kind!=="all") list=list.filter(function(r){ return r.apartment_kind===APTF.kind; });
-    if(on("finish")&&APTF.finish!=="all") list=list.filter(function(r){ return r.finish===APTF.finish; });
+    APT_FKEYS.forEach(function(k){
+      if(on(k)&&APTF[k]!=="all"){ var gf=APT_FGET[k]; list=list.filter(function(r){ return aptNorm(gf(r))===APTF[k]; }); }
+    });
     if(on("q")&&state.q){
       var q=state.q.trim().toLowerCase();
       list=list.filter(function(r){
@@ -1089,18 +1088,26 @@
     var host=$("aptFields"); if(!host) return;
     host.innerHTML="";
     var all=(state.data&&state.data.apartments)||[];
+    if(!all.length){
+      var lr=el("div","fgroup"); lr.appendChild(el("span","flabel","بيحمّل…"));
+      host.appendChild(lr); return;
+    }
     var groups=[
-      {k:"deal", label:"العقار", map:DEAL_L, get:function(r){return r.deal;}},
-      {k:"ptype", label:"النوع", map:PTYPE_L, get:function(r){return r.property_type;}},
-      {k:"kind", label:"الشقة", map:KIND_L, get:function(r){return r.apartment_kind;}},
-      {k:"finish", label:"التشطيب", map:FINISH_L, get:function(r){return r.finish;}}
+      {k:"deal", label:"العقار", map:DEAL_L, get:APT_FGET.deal},
+      {k:"status", label:"الحالة", map:STATUS_L, get:APT_FGET.status},
+      {k:"ptype", label:"النوع", map:PTYPE_L, get:APT_FGET.ptype},
+      {k:"finish", label:"التشطيب", map:FINISH_L, get:APT_FGET.finish},
+      {k:"floor", label:"الدور", map:FLOOR_L, get:APT_FGET.floor},
+      {k:"payment", label:"السداد", map:PAYM_L, get:APT_FGET.payment},
+      {k:"down", label:"المقدم", map:{}, get:APT_FGET.down},
+      {k:"rooms", label:"الغرف", map:{}, get:APT_FGET.rooms}
     ];
     var pools={};
     groups.forEach(function(g){ pools[g.k]=aptFiltered([g.k]); });
     groups.forEach(function(g){
       var pool=pools[g.k];
       var vals={__all:pool.length};
-      pool.forEach(function(r){ var v=g.get(r); if(v) vals[v]=(vals[v]||0)+1; });
+      pool.forEach(function(r){ var v=aptNorm(g.get(r)); vals[v]=(vals[v]||0)+1; });
       var keys=Object.keys(vals).filter(function(k){ return k!=="__all"; });
       if(keys.length<1) return;
       var row=el("div","fgroup");
@@ -1110,7 +1117,8 @@
       row.appendChild(allChip);
       keys.forEach(function(v){
         var n=vals[v]||0;
-        var b=el("button","chip"+(APTF[g.k]===v?" active":""),(g.map[v]||v)+fmt(n));
+        var lbl=(v==="__null")?"مش معلن":(g.map[v]||(g.k==="down"?(v==="0"?"مفيش مقدم":v+" ج.م"):(g.k==="rooms"?v+" غرف":v)));
+        var b=el("button","chip"+(APTF[g.k]===v?" active":""),lbl+" "+fmt(n));
         b.type="button";
         if(!n){ b.disabled=true; b.style.opacity=".45"; b.style.cursor="default"; }
         else b.onclick=function(){ APTF[g.k]=v; renderAptFieldChips(); renderApts(); };
@@ -1181,8 +1189,17 @@
       c.appendChild(db);
     }
     var foot=el("div","foot");
-    foot.appendChild(relLine("نازل", r.posted||r.posted_at, "المصدر مش بينشر تاريخ الإعلان"));
-    foot.appendChild(relLine("آخر تأكيد", r.checked_at||r.seen||r.updated_at||APT_CHECKED, "مش متاح"));
+    var ptxt="تاريخ النشر مش معلن";
+    if(r.posted_at){
+      var pd=new Date(r.posted_at);
+      if(!isNaN(pd.getTime())){
+        if(r.posted_precision==="day") ptxt=arDate(r.posted_at);
+        else ptxt=arDate(r.posted_at)+" · "+fmt(pd.getHours())+":"+("0"+pd.getMinutes()).slice(-2);
+      }
+    } else if(r.posted||r.posted_label){ ptxt=r.posted_label||r.posted; }
+    foot.appendChild(el("div","rel","نُشر: "+ptxt));
+    var ck=r.checked_at||r.last_seen_at||r.updated_at;
+    foot.appendChild(el("div","rel","آخر تحديث عندنا: "+(ck?relAge(ck)||arDate(ck):"مش متاح")));
     var a=el("a","go","الإعلان الأصلي ↗");
     a.href=r.link; a.target="_blank"; a.rel="noopener nofollow";
     foot.appendChild(a);
@@ -1191,7 +1208,8 @@
   }
 
   function aptFiltersActive(){
-    return !!(state.selectedAreas.length || (state.priceBand&&state.priceBand!=="all") || (state.ppmBand&&state.ppmBand!=="all") || APTF.deal!=="all" || APTF.ptype!=="all" || APTF.kind!=="all" || APTF.finish!=="all" || (state.q&&state.q.trim()));
+    var any=APT_FKEYS.some(function(k){ return APTF[k]!=="all"; });
+    return !!(state.selectedAreas.length || (state.priceBand&&state.priceBand!=="all") || (state.ppmBand&&state.ppmBand!=="all") || any || (state.q&&state.q.trim()));
   }
   function renderApts(){
     renderAptFieldChips(); if(typeof renderChips==="function") renderChips();
@@ -3652,13 +3670,21 @@
     updateTabCounts();
   }
   var TABTOTAL={};
-  var APTF={deal:"all",ptype:"all",kind:"all",finish:"all"};
+  var APTF={deal:"all",ptype:"all",kind:"all",finish:"all",floor:"all",payment:"all",rooms:"all",status:"all",down:"all"};
+  var APT_FGET={deal:function(r){return r.deal;},ptype:function(r){return r.property_type;},kind:function(r){return r.apartment_kind;},
+    finish:function(r){return r.finish;},floor:function(r){return r.floor;},payment:function(r){return r.payment;},
+    rooms:function(r){return r.rooms;},status:function(r){return r.status;},down:function(r){return r.down;}};
+  var APT_FKEYS=["deal","ptype","kind","finish","floor","payment","rooms","status","down"];
+  function aptNorm(v){ return (v===null||v===undefined||v==="")?"__null":String(v); }
+  var STATUS_L={active:"نشط",removed:"متشال"};
+  var FLOOR_L={};
+  var PAYM_L={installment:"تقسيط",cash:"كاش"};
   var DEAL_L={sale:"تمليك",rent:"إيجار"};
   var PTYPE_L={apartment:"شقة",shop:"محل",house:"منزل"};
   var KIND_L={standard:"عادي",duplex:"دوبليكس"};
   var FINISH_L={finished:"متشطب",semi_finished:"نص تشطيب",red_brick:"طوب أحمر"};
   var PAY_L={cash:"كاش",installment:"تقسيط"};
-  var COUNTS={"apts": 332, "jobs": 12, "offers": 36588, "cmp": 163, "fx": 10, "gold": 5, "clothes": 31742, "shoes": 88, "housing": 2, "courses": 10, "jewel": 19668, "used": 0, "govjobs": 5}; /* COUNT_HINT */
+  var COUNTS={"apts": 344, "jobs": 12, "offers": 36588, "cmp": 163, "fx": 10, "gold": 5, "clothes": 31742, "shoes": 88, "housing": 2, "courses": 10, "jewel": 19668, "used": 0, "govjobs": 5}; /* COUNT_HINT */
   function updateTabCounts(){
     ["apts","jobs","govjobs","offers","cmp","fx","gold","jewel","clothes","shoes","housing","courses","used"].forEach(function(t){
       var e=document.getElementById("n-"+t); if(!e) return;
