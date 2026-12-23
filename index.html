@@ -671,7 +671,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1059-3a12bf";
+  var BUILD = "2026-12-23-1102-702a13";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3813,7 +3813,10 @@
   }
   function renderAll(){
     var y=window.scrollY;
-    renderChips(); renderAptFieldChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers(); arabizeBody(); setStamp(); updateTabCounts(); setTimeout(updateTabCounts,1500);
+    renderApts();
+    if(state.tab==="jobs"){ renderTypeChips(); renderRoleChips(); renderJobs(); }
+    if(state.tab==="offers"){ renderStores(); renderCatChips(); renderOffers(); }
+    arabizeBody(); setStamp(); updateTabCounts(); setTimeout(updateTabCounts,1500);
     arabize(document.body);
     window.scrollTo(0,y);
   }
@@ -4057,6 +4060,7 @@
       state.tab=t.getAttribute("data-tab");
       document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x===t);});
       document.querySelectorAll('section[id^="panel-"]').forEach(function(pn){ pn.hidden = (pn.id !== "panel-"+state.tab); });
+      if(state.tab==="jobs"){ renderTypeChips(); renderRoleChips(); renderJobs(); }
       if(state.tab==="offers"){ renderBranches(); renderCmpBox(); var stb=$("storesToggle"); if(stb&&!stb._wired){ stb._wired=true; stb.onclick=toggleStoresPage; } ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); }); }
       if(state.tab==="news"){ renderNews(); }
       if(state.tab==="cmp"){ loadCross().then(function(){ renderCmp(); }); }
