@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>شقق ووظائف وعروض تسوق — بحث ومقارنة أسعار</title>
-<meta name="description" content="موقع للبحث عن شقق تمليك ووظائف وعروض تسوق في مصر — أسعار من نون وكارفور وكازيون وطلبات وأمازون، مقارنة بين المتاجر، وبحث في كل المتاجر مرة واحدة.">
+<title>شقق ووظائف وعروض تسوق — بحث ومقارنة في مكان واحد</title>
+<meta name="description" content="موقع واحد يجمع لك شقق للبيع، ووظائف، وعروض تسوق من أكبر المتاجر في مصر. تبحث مرة واحدة، تشوف السعر في كل متجر، وتقارن وتعرف الأرخص — مع تحديث مستمر للأسعار.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="شقق ووظائف وعروض تسوق — بحث ومقارنة أسعار">
-<meta property="og:description" content="بحث واحد في شقق التمليك والوظائف وعروض التسوق: أسعار من نون وكارفور وكازيون وأمازون وطلبات، ومقارنة بين المتاجر.">
+<meta property="og:description" content="موقع واحد يجمع شقق للبيع، ووظائف، وعروض تسوق من أكبر المتاجر في مصر. ابحث مرة واحدة، قارن الأسعار، واعرف الأرخص.">
 <meta property="og:image" content="https://ilaaltalathum.codeberg.page/aqar-wazaef/img/aq-001-1.webp">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="شقق ووظائف وعروض تسوق — بحث ومقارنة أسعار">
-<meta name="twitter:description" content="بحث واحد في شقق التمليك والوظائف وعروض التسوق، ومقارنة أسعار بين المتاجر.">
+<meta name="twitter:description" content="موقع واحد يجمع شقق للبيع، ووظائف، وعروض تسوق من أكبر المتاجر في مصر. ابحث مرة واحدة، قارن الأسعار، واعرف الأرخص.">
 <meta name="twitter:image" content="https://ilaaltalathum.codeberg.page/aqar-wazaef/img/aq-001-1.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,6 +265,13 @@
   .restop .ititle{font-weight:800;font-size:1rem;line-height:1.5}
   .resprice{font-size:1.15rem;font-weight:800;color:#0b6b63;white-space:nowrap;font-variant-numeric:tabular-nums}
   .resacts{display:flex;gap:8px;margin-top:2px}
+  .goalbox{margin:14px auto 0;max-width:1120px;padding:16px 18px}
+  .goaltitle{font-weight:800;color:var(--brand);font-size:.95rem;margin-bottom:6px}
+  .goaltext{margin:0 0 10px;line-height:1.85;color:#334155;font-size:.95rem}
+  .goalcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+  .goalc{background:#f4faf8;border:1px solid #d9ece7;border-radius:14px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+  .goalc b{font-size:.86rem;color:#0b6b63}
+  .goalc span{font-size:.8rem;color:#64748b;line-height:1.6}
   .fxnote{font-size:.78rem;color:#64748b}
   .fxline{font-size:.78rem;color:#64748b;font-variant-numeric:tabular-nums;margin-top:2px}
   .cmpunit{font-size:.78rem;color:#64748b;font-variant-numeric:tabular-nums}
@@ -294,7 +301,7 @@
 <header class="top">
   <div class="wrap">
     <h1>شقق للبيع ووظايف</h1>
-    <div class="sub">شقق تمليك · وظائف · عروض تسوق — بحث واحد في كل المتاجر</div>
+    <div class="sub">كل اللي بتدور عليه في مكان واحد — شقق للبيع، وظائف، وعروض تسوق. ابحث مرة واحدة، قارن الأسعار، واعرف الأرخص.</div>
     <div class="gsearch">
       <input type="search" id="qg" placeholder="ابحث في المتاجر: زبادي، أرز، لبن، جبنة…" aria-label="بحث في المتاجر">
       <button type="button" id="goSearchG">بحث</button>
@@ -313,6 +320,17 @@
     </div>
   </div>
 </header>
+
+<section class="card goalbox" aria-label="هدف الموقع">
+  <div class="goaltitle">هدف الموقع</div>
+  <p class="goaltext">هدفنا إن البحث عن حاجة يبقى دقيقة واحدة، مش ساعة. الموقع بيجمع الشقق والوظايف وعروض التسوق في مكان واحد، وبيعرض السعر في كل متجر جنب بعضه — عشان تختار وأنت شايف، مش وأنت بتخمّن.</p>
+  <div class="goalcards">
+    <div class="goalc"><b>مش بتلف على ٦ مواقع</b><span>بتدوّر مرة واحدة وتشوف الكل.</span></div>
+    <div class="goalc"><b>كل سعر جنبه اتأكدنا منه إمتى</b><span>مفيش رقم من غير وقته.</span></div>
+    <div class="goalc"><b>الأرخص بيتحسب مع التوصيل</b><span>السلة بتقولك توفّر كام لو اشتريت من كل متجر حاجته.</span></div>
+    <div class="goalc"><b>مفيش أسعار من عندنا</b><span>كل رقم له مصدره، ولو اتغير بيبان.</span></div>
+  </div>
+</section>
 
 <nav class="tabs wrap" role="tablist">
   <button class="tab active" data-tab="apts" type="button">شقق <span class="cnt" id="n-apts"></span></button>
