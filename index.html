@@ -618,7 +618,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1018-bc20c1";
+  var BUILD = "2026-12-23-1020-bf5d74";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2748,6 +2748,9 @@
         if(x.url){ var a=el("a","go","القطعة ↗"); a.href=x.url; a.target="_blank"; a.rel="noopener noreferrer"; c.appendChild(a); }
         box.appendChild(c);
       });
+      var shl=el("div","resultcount","بتشوف "+fmt(Math.min(shown,cur.length))+" من "+fmt(cur.length)+(JWF.shop==="all"?" (المعروض من الفهرس)":""));
+      shl.style.cssText="font-weight:800;margin:6px 0";
+      box.appendChild(shl);
       if(cur.length>shown){
         var mb=el("button","pbtn","شوف المزيد (+"+fmt(Math.min(60,cur.length-shown))+")");
         mb.type="button"; mb.style.cssText="display:block;margin:10px auto 16px";
