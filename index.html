@@ -668,7 +668,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1041-8e5af1";
+  var BUILD = "2026-12-23-1043-94cc73";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1094,7 +1094,9 @@
     });
     wrap.appendChild(g);
     if(imgs.length>1){
-      var bd=el("button","galcount","+"+fmt(imgs.length-1)+" صورة");
+      var extra=imgs.length-1;
+      var bd=el("button","galcount","+"+fmt(extra)+" صورة");
+      if(extra<1){ bd.style.display="none"; }
       bd.type="button"; bd.setAttribute("aria-label","افتح معرض الصور");
       bd.onclick=function(e){ e.preventDefault(); e.stopPropagation(); var f=g.querySelector("img"); if(f&&window.__lb) window.__lb.open(f); };
       wrap.appendChild(bd);
