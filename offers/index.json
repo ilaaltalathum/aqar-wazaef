@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T07:46+02:00",
+ "updated": "2026-12-23T08:06+02:00",
  "stores": [
   {
    "name": "نون مينتس — ٢٠ دقيقة",
@@ -84,9 +84,9 @@
   {
    "name": "جوميا",
    "file": "offers/jumia.json",
-   "count": 15,
+   "count": 196,
    "verified": false,
-   "note": "أسعار من الموقع الرسمي · لينك صفحة المنتج",
+   "note": "بقالة · ١٤ قسم · رسوم التوصيل بتظهر وقت الدفع",
    "url": ""
   },
   {
@@ -112,6 +112,14 @@
    "verified": true,
    "note": "بقالة · ١٤ قسم · سعر معاين ٢٣ ديسمبر",
    "url": "https://www.noon.com/egypt-ar/"
+  },
+  {
+   "name": "جملة ماركت (فتح الله)",
+   "file": "offers/gomla.json",
+   "count": 0,
+   "verified": false,
+   "note": "بقالة جملة · البيانات لسه بتتجمع",
+   "url": "https://gomlamarket.com"
   }
  ]
 }

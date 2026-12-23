@@ -347,6 +347,10 @@
   .flabel{font-size:.72rem;font-weight:800;color:var(--muted);min-width:52px}
   .aptdet{margin-top:4px}
   .langbtn{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-weight:800;font-size:.78rem;padding:6px 12px;border-radius:999px;cursor:pointer;margin-inline-start:6px}
+  .branchlist{margin:6px 0 2px;display:grid;grid-template-columns:1fr;gap:8px}
+  @media(min-width:640px){.branchlist{grid-template-columns:1fr 1fr}}
+  .branchrow{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
+  .bname{font-weight:800;font-size:.86rem}
 </style>
 <script>
 (function(){try{
@@ -531,6 +535,7 @@
 
   <section id="panel-offers" hidden>
     <div class="filters">
+      <div id="branchBox"></div>
       <div class="row2">
         <input type="search" id="qo" placeholder="اكتب اسم صنف: لبن، زيت، رز… وشوف الأرخص في كل المتاجر" aria-label="بحث في العروض">
         <button type="button" id="goSearch" class="btnsearch">بحث</button>
@@ -583,7 +588,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0803-1d49de";
+  var BUILD = "2026-12-23-0806-0ef357";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2444,6 +2449,32 @@
   function govDate(v){ if(!v) return ""; var d=new Date(v); if(isNaN(d.getTime())) return String(v);
     var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
     return fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear()); }
+  var BRANCHES=null, BRANCHES_OPEN=false;
+  function renderBranches(){
+    var host=$("branchBox"); if(!host) return;
+    if(!BRANCHES){
+      fetch("gomla-branches.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;})
+        .then(function(j){ if(!j) return; BRANCHES=j; renderBranches(); }).catch(function(){});
+      return;
+    }
+    host.innerHTML="";
+    var btn=el("button","pbtn","فروع "+BRANCHES.store+" ("+fmt((BRANCHES.branches||[]).length)+") "+(BRANCHES_OPEN?"▴":"▾"));
+    btn.type="button";
+    btn.onclick=function(){ BRANCHES_OPEN=!BRANCHES_OPEN; renderBranches(); };
+    host.appendChild(btn);
+    if(!BRANCHES_OPEN) return;
+    var wrap=el("div","branchlist");
+    (BRANCHES.branches||[]).forEach(function(b){
+      var row=el("div","branchrow");
+      row.appendChild(el("div","bname",b.name||""));
+      if(b.address) row.appendChild(el("div","posted",b.address));
+      if(b.phone){ var a=el("a","go alt","اتصل"); a.href="tel:"+String(b.phone).replace(/\s+/g,""); row.appendChild(a); }
+      row.appendChild(el("div","posted","التوصيل: "+(b.delivery||"مش معلن")));
+      wrap.appendChild(row);
+    });
+    host.appendChild(wrap);
+    arabize(host);
+  }
   function renderGovJobs(mode){
     var box=$("govBody"), chips=$("govChips"), meta=$("govMeta");
     function paint(){
@@ -2945,7 +2976,7 @@
       state.tab=t.getAttribute("data-tab");
       document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x===t);});
       document.querySelectorAll('section[id^="panel-"]').forEach(function(pn){ pn.hidden = (pn.id !== "panel-"+state.tab); });
-      if(state.tab==="offers"){ ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); }); }
+      if(state.tab==="offers"){ renderBranches(); ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); }); }
       if(state.tab==="cmp"){ loadCross().then(function(){ renderCmp(); }); }
       if(state.tab==="apts"){ renderResults(); }
       if(state.tab==="fx"){ renderFx(); }
