@@ -25,10 +25,22 @@
     --radius:20px; --shadow:0 1px 2px rgba(8,38,36,.05), 0 16px 36px -20px rgba(8,38,36,.3);
   }
   html[data-theme="dark"]{
-    --bg:#0e1a19; --card:#162524; --ink:#e8f2f0; --muted:#9db4b2; --line:#233634;
-    --brand:#2fb3a4; --brand-2:#0b3d38; --accent:#f0a93a; --chip:#1b2f2d;
-    --shadow:0 1px 2px rgba(0,0,0,.5), 0 16px 36px -20px rgba(0,0,0,.75);
+    --bg:#0f1419; --card:#1a2029; --ink:#e6e8ea; --muted:#a8b0ba; --line:#2a3340;
+    --brand:#2fb3a4; --brand-2:#123b36; --accent:#f0a93a; --chip:#232c36;
+    --shadow:none;
   }
+  html[data-theme="dark"] body{background:var(--bg)}
+  html[data-theme="dark"] .card,html[data-theme="dark"] .goalbox,html[data-theme="dark"] .filters{box-shadow:none}
+  html[data-theme="dark"] img{filter:none;opacity:1}
+  html[data-theme="dark"] .aptcell{border-bottom-color:#2a3340}
+  html[data-theme="dark"] .apttitle{color:var(--ink)}
+  html[data-theme="dark"] .price{color:#7fe3d2}
+  html[data-theme="dark"] .aptmeta,html[data-theme="dark"] .posted,html[data-theme="dark"] .desc{color:var(--muted)}
+  html[data-theme="dark"] .chip{background:#232c36;color:#dfe5ea;border-color:#38424f}
+  html[data-theme="dark"] .chip.active{background:var(--accent);color:#1a1205;border-color:var(--accent)}
+  html[data-theme="dark"] .flabel{color:#c3cad3}
+  html[data-theme="dark"] .go{background:#2fb3a4;color:#06231f}
+  html[data-theme="dark"] .pbtn,html[data-theme="dark"] .more{background:#232c36;color:#e6e8ea;border-color:#38424f}
   html[data-theme="dark"] .card,html[data-theme="dark"] .cmpprice,html[data-theme="dark"] .goalc{background:var(--card);border-color:var(--line)}
   html[data-theme="dark"] .chip{background:var(--chip);color:#d6e6e3;border-color:var(--line)}
   html[data-theme="dark"] .chip.active{background:var(--brand);color:#04211d;border-color:var(--brand)}
@@ -671,7 +683,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1102-702a13";
+  var BUILD = "2026-12-23-1105-83d303";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
