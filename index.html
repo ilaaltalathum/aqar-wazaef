@@ -375,7 +375,9 @@
   .goalbtn{display:none;margin-inline-start:8px;border:1px solid var(--line);background:#fff;color:var(--brand-2);font-family:inherit;font-weight:700;font-size:.72rem;padding:4px 10px;border-radius:999px;cursor:pointer}
   .morewrap{grid-column:1/-1;display:flex;justify-content:center;padding:6px 0 2px}
   .grid>button.pbtn{grid-column:1/-1;justify-self:center;margin:8px 0}
-  .fgroup{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+  .fgroup{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin:4px 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:2px 0 4px;scrollbar-width:thin}
+  .fgroup .chip{flex:0 0 auto;scroll-snap-align:start;height:36px;padding:0 12px;border-radius:18px;display:inline-flex;align-items:center;gap:4px}
+  .flabel{flex:0 0 auto;position:sticky;inset-inline-start:0;background:var(--bg);z-index:2;padding-inline-end:6px}
   .flabel{font-size:.72rem;font-weight:800;color:var(--muted);min-width:52px}
   .aptdet{margin-top:4px}
   .langbtn{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-weight:800;font-size:.78rem;padding:6px 12px;border-radius:999px;cursor:pointer;margin-inline-start:6px}
@@ -690,7 +692,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1113-609122";
+  var BUILD = "2026-12-23-1116-de2b3b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
