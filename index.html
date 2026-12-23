@@ -1019,7 +1019,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1956-ff4fd1";
+  var BUILD = "2026-12-23-1959-8f5539";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4286,7 +4286,7 @@
         else if(x.apply_closes_at) dl="التقديم لحد "+arDate(x.apply_closes_at);
         else dl="التسجيل مستمر";
         c.appendChild(el("div","posted",dl));
-        if(x.status==="closed") c.appendChild(el("span","badge src","مغلق"));
+        if(x.status==="closed"){ c.appendChild(el("span","badge src","مغلق")); if(x.apply_closes_at && aqPastDate(x.apply_closes_at)){ c.appendChild(expiredTag()); dimExpired(c); } }
         if(x.eligibility){ var e1=el("p","desc",x.eligibility); c.appendChild(e1); }
         if(x.description){ var d1=el("p","desc",x.description); c.appendChild(d1); }
         if(COURSE_WARN[x.id]) c.appendChild(el("div","cmpwarn",COURSE_WARN[x.id]));
