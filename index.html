@@ -556,9 +556,10 @@
     if(Math.abs(v)<1000) return v.toFixed(2);
     var m=Math.floor(v/1000000), k=Math.floor((v%1000000)/1000), r=Math.round(v%1000);
     var parts=[];
-    if(m) parts.push(m+" مليون");
-    if(k) parts.push(k+" ألف");
-    if(r) parts.push(String(r));
+    var ad=function(x){ return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];}); };
+    if(m) parts.push(ad(m)+" مليون");
+    if(k) parts.push(ad(k)+" ألف");
+    if(r) parts.push(ad(r));
     return parts.join(" و");
   }
   function fxLine(egp){
