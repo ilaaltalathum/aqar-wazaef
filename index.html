@@ -1019,7 +1019,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1949-5c4543";
+  var BUILD = "2026-12-23-1954-0045ce";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1852,10 +1852,22 @@
   }
   var JOBF={mode:"all",country:"all",accepts:"all"};
   var MODE_L={remote:"ريموت",onsite:"أون سايت",hybrid:"هايبرد"};
+  function aqPastDate(v){
+    if(!v) return false;
+    var t=Date.parse(v); if(isNaN(t)) return false;
+    return t < Date.now();
+  }
+  function expiredTag(){
+    var b=el("span","badge","انتهت ومبقتش متاحة");
+    b.style.cssText="background:#e5e7eb;color:#6b7280;font-weight:800;border:1px solid #d1d5db";
+    return b;
+  }
+  function dimExpired(c){ if(!c) return; c.style.opacity=".62"; c.style.filter="grayscale(.22)"; }
   function jobDeadlineBadge(x){
     if(!x.deadline) return null;
     var d=new Date(x.deadline); if(isNaN(d.getTime())) return null;
     var days=Math.ceil((d - new Date())/86400000);
+    if(days<0){ var eb=el("span","badge","انتهت ومبقتش متاحة · آخر ميعاد "+govDate(x.deadline)); eb.style.cssText="background:#e5e7eb;color:#6b7280;font-weight:800"; return eb; }
     var b=el("span","badge", (days<=1?"آخر ميعاد ":"آخر ميعاد ")+govDate(x.deadline));
     b.style.background = days<=1 ? "#fee2e2" : (days<=7 ? "#fef3c7" : "#e2e8f0");
     b.style.color = days<=1 ? "#b91c1c" : (days<=7 ? "#92400e" : "#334155");
@@ -3741,7 +3753,8 @@
         c.appendChild(el("div","fxline",fmtFx(it.price)));
         if(it.was && it.was>it.price){ c.appendChild(el("div","cmpt","كان "+fmtMoney(it.was)+(it.disc?(" · خصم "+ar(Math.round(it.disc))+"٪"):""))); }
         c.appendChild(el("div","posted",it.posted?("نازل "+postedLabel(it.posted)):"تاريخ الإعلان مش منشور على المتجر"));
-        c.appendChild(el("div","posted", it.offer_ends_at?("العرض متاح لحد: "+govDate(it.offer_ends_at)):"العرض مش محدد بمدة"));
+        if(it.offer_ends_at && aqPastDate(it.offer_ends_at)){ c.appendChild(expiredTag()); dimExpired(c); c.appendChild(el("div","posted","العرض كان متاح لحد: "+govDate(it.offer_ends_at))); }
+        else c.appendChild(el("div","posted", it.offer_ends_at?("العرض متاح لحد: "+govDate(it.offer_ends_at)):"العرض مش محدد بمدة"));
         if(it.url){ var a=el("a","go","القطعة ↗"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
         box.appendChild(c);
       });
@@ -3938,7 +3951,10 @@
         if(x.status==="open"){ c.appendChild(el("span","badge hire","مفتوح")); }
         else if(x.status==="closed"){ c.appendChild(el("span","badge contract","مقفول"+(x.deadline?(" · "+govDate(x.deadline)):""))); }
         else { c.appendChild(el("span","badge src","مش معلن")); }
-        if(x.status==="open" && x.deadline){
+        if(x.status==="open" && x.deadline && aqPastDate(x.deadline)){
+          c.appendChild(expiredTag()); dimExpired(c);
+          c.appendChild(el("div","posted","آخر ميعاد: "+govDate(x.deadline)));
+        } else if(x.status==="open" && x.deadline){
           var dl=Date.parse(x.deadline);
           if(!isNaN(dl)){
             var days=Math.ceil((dl-Date.now())/86400000);
@@ -4203,6 +4219,7 @@
         if(x.unit_types) c.appendChild(el("p","desc",x.unit_types));
         if(x.conditions){ var cd=el("p","desc","الشروط: "+x.conditions); cd.style.webkitLineClamp="3"; c.appendChild(cd); }
         var st=el("div","posted",(x.status==="open"?"مفتوح للتقديم":(x.status==="upcoming"||x.status==="soon"?"قريب":(x.status==="closed"?"مقفول":"أرشيف")))+(x.deadline?(" · آخر ميعاد "+postedLabel(x.deadline)):""));
+        if(x.deadline && aqPastDate(x.deadline)){ c.appendChild(expiredTag()); dimExpired(c); }
         c.appendChild(st);
         if(x.source_type==="media"){ var mw=el("div","cmpwarn","مصدر إعلامي — مش إعلان رسمي"); c.appendChild(mw); }
         if(x.apply_url){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
