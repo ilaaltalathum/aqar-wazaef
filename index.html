@@ -624,7 +624,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1029-fa13b9";
+  var BUILD = "2026-12-23-1029-c73bd8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2730,14 +2730,47 @@
   }
 
   var JW_CACHE={};
-  var JWF={kind:"all",karat:"all",shop:"all",wt:"all",disc:"all"};
+  var JWF={kind:"all",karat:"all",shop:"all",wt:"all",disc:"all",sort:"default",shown:60};
+  var JWL={}; /* shop|kind -> items */
   function jwImg(u){ if(!u) return ""; try{ return encodeURI(decodeURI(u)); }catch(e){ return encodeURI(u); } }
+  function jwShops(){ return ((state.jewelMeta||{}).shops)||[]; }
+  function jwLoadOne(shop,kind){
+    var k=shop+"|"+kind;
+    if(JWL[k]) return Promise.resolve();
+    return fetch("jewelry/"+shop+"-"+kind+".json?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ JWL[k]=(j&&j.items)?j.items:[]; })
+      .catch(function(){ JWL[k]=[]; });
+  }
+  function jwShopKinds(shop){
+    var s=jwShops().filter(function(x){return x.key===shop;})[0]||{};
+    var c=s.counts||{}; return Object.keys(c).filter(function(k){return c[k]>0;});
+  }
   function ensureJewelShop(key){
-    if(!key||key==="all"||JW_CACHE[key]) return Promise.resolve();
-    return fetch("jewelry/"+key+".json?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
-      .then(function(r){ return r.json(); })
-      .then(function(j){ JW_CACHE[key]=(j&&j.items)?j.items:[]; })
-      .catch(function(){ JW_CACHE[key]=[]; });
+    if(!key||key==="all") return Promise.resolve();
+    var ks=jwShopKinds(key);
+    if(!ks.length) ks=["gold"];
+    return Promise.all(ks.map(function(k){ return jwLoadOne(key,k); }));
+  }
+  function ensureJewelKind(kind){
+    if(!kind||kind==="all") return Promise.resolve();
+    var shops=jwShops().filter(function(s){ return s.counts && s.counts[kind]>0; });
+    return Promise.all(shops.map(function(s){ return jwLoadOne(s.key,kind); }));
+  }
+  function jwPool(){
+    var meta2=state.jewelMeta||{shops:[],items:[]};
+    if(JWF.shop!=="all"){
+      var ks=(JWF.kind==="all")?jwShopKinds(JWF.shop):[JWF.kind];
+      var out=[];
+      ks.forEach(function(k){ out=out.concat(JWL[JWF.shop+"|"+k]||[]); });
+      return out;
+    }
+    if(JWF.kind!=="all"){
+      var all=[];
+      jwShops().forEach(function(s){ if(s.counts&&s.counts[JWF.kind]>0){ all=all.concat(JWL[s.key+"|"+JWF.kind]||[]); } });
+      return all;
+    }
+    return (meta2.items||[]).slice();
   }
   function jwPass(x){
     if(JWF.kind!=="all" && (x.kind||"gold")!==JWF.kind) return false;
@@ -2764,10 +2797,11 @@
     if(kind) JWF.kind=kind;
     function paint(){
       var meta2=state.jewelMeta||{shops:[],items:[]};
-      var pool;
-      if(JWF.shop==="all"){ pool=(meta2.items||[]).slice(); }
-      else { pool=(JW_CACHE[JWF.shop]||[]).slice(); }
+      var pool=jwPool();
       var cur=pool.filter(jwPass);
+      if(JWF.sort==="price-asc") cur.sort(function(a,b){ return (a.price||0)-(b.price||0); });
+      else if(JWF.sort==="price-desc") cur.sort(function(a,b){ return (b.price||0)-(a.price||0); });
+      else if(JWF.sort==="new") cur.sort(function(a,b){ return String(b.posted||"").localeCompare(String(a.posted||"")); });
       if(meta){
         var totalAll=(meta2.shops||[]).reduce(function(a2,s){return a2+(s.count||0);},0);
         if(JWF.shop==="all"){
@@ -2785,7 +2819,7 @@
         var g1=el("div","fgroup"); g1.appendChild(el("span","flabel","النوع"));
         [{k:"all",l:"الكل",n:tot},{k:"gold",l:"ذهب",n:totK.gold},{k:"diamond",l:"ألماس",n:totK.diamond},{k:"silver",l:"فضة",n:totK.silver}].forEach(function(c){
           var b=el("button","chip"+(JWF.kind===c.k?" active":""),c.l+fmt(c.n));
-          b.type="button"; b.onclick=function(){ JWF.kind=c.k; renderJewel(); }; g1.appendChild(b);
+          b.type="button"; b.onclick=function(){ JWF.kind=c.k; JWF.shown=60; ensureJewelKind(c.k).then(function(){ renderJewel(); }); }; g1.appendChild(b);
         });
         chips.appendChild(g1);
         var g2=el("div","fgroup"); g2.appendChild(el("span","flabel","العيار"));
@@ -2793,7 +2827,7 @@
         ac.type="button"; ac.onclick=function(){ JWF.karat="all"; renderJewel(); }; g2.appendChild(ac);
         var kc={}, knull=0;
         pool.forEach(function(x){ var k=x.karat?String(x.karat):(x.purity?String(x.purity):null); if(k) kc[k]=(kc[k]||0)+1; else knull++; });
-        ["18","21","24","925","999"].forEach(function(kv){
+        ["14","18","21","24","75","750","800","900","925","999"].forEach(function(kv){
           var b=el("button","chip"+(JWF.karat===kv?" active":""),kv+" "+fmt(kc[kv]||0));
           b.type="button"; if(!kc[kv]){ b.disabled=true; b.style.opacity=".45"; } else b.onclick=function(){ JWF.karat=kv; renderJewel(); }; g2.appendChild(b);
         });
@@ -2815,14 +2849,19 @@
           b.type="button"; b.onclick=function(){ JWF.disc=d.k; renderJewel(); }; g4.appendChild(b);
         });
         chips.appendChild(g4);
+        var gs=el("div","fgroup"); gs.appendChild(el("span","flabel","الترتيب"));
+        [{k:"default",l:"الافتراضي"},{k:"price-asc",l:"الأرخص"},{k:"price-desc",l:"الأغلى"},{k:"new",l:"الأحدث"}].forEach(function(o){
+          var b=el("button","chip"+(JWF.sort===o.k?" active":""),o.l); b.type="button"; b.onclick=function(){ JWF.sort=o.k; JWF.shown=60; renderJewel(); }; gs.appendChild(b);
+        });
+        chips.appendChild(gs);
         var g5=el("div","fgroup"); g5.appendChild(el("span","flabel","المحل"));
         var sa=el("button","chip"+(JWF.shop==="all"?" active":""),"كل المحلات"+fmt(tot));
-        sa.type="button"; sa.onclick=function(){ JWF.shop="all"; renderJewel(); }; g5.appendChild(sa);
+        sa.type="button"; sa.onclick=function(){ JWF.shop="all"; JWF.shown=60; renderJewel(); }; g5.appendChild(sa);
         var shops=(meta2.shops||[]);
         var collapsed=shops.length>10 && !state.jwShopsOpen;
         (collapsed?shops.slice(0,10):shops).forEach(function(s){
           var b=el("button","chip"+(JWF.shop===s.key?" active":""),(s.label||s.key)+fmt(s.count||0));
-          b.type="button"; b.onclick=function(){ JWF.shop=s.key; ensureJewelShop(s.key).then(function(){ renderJewel(); }); }; g5.appendChild(b);
+          b.type="button"; b.onclick=function(){ JWF.shop=s.key; JWF.shown=60; ensureJewelShop(s.key).then(function(){ renderJewel(); }); }; g5.appendChild(b);
         });
         if(shops.length>10){
           var tg=el("button","chip"+(state.jwShopsOpen?" active":""),(state.jwShopsOpen?"اقفل المحلات":("كل المحلات ("+ar(shops.length)+")")));
@@ -2833,11 +2872,24 @@
       box.innerHTML="";
       var head=el("div","resultcount");
       var gp=(window.__GOLDNOW__||{});
-      head.textContent = "سعر النهاردة: عيار ٢١ "+fmtN(gp.k21||5635)+" ج.م · عيار ٢٤ "+fmtN(gp.k24||6440)+" ج.م · دولار "+fmtN(gp.usd||53.83)+" ج.م";
+      if(gp.k21){
+        head.textContent = "سعر النهاردة: عيار ٢١ "+fmtN(gp.k21)+" ج.م · عيار ٢٤ "+fmtN(gp.k24)+" ج.م · دولار "+fmtN(gp.usd)+" ج.م"+(gp.as_of?(" · "+relAge(gp.as_of)||""):"")+(gp.source?(" · "+gp.source):"");
+      } else {
+        head.textContent = "سعر النهاردة: بيحمّل…";
+        if(!window.__GOLDREQ){ window.__GOLDREQ=1;
+          Promise.all([loadJson("gold.json").catch(function(){return null;}),loadJson("fx.json").catch(function(){return null;})]).then(function(a){
+            var j=a[0]||{}, f=a[1]||{};
+            var k21=(j.karat&&j.karat["21"])?j.karat["21"].sell:null;
+            var k24=(j.karat&&j.karat["24"])?j.karat["24"].sell:null;
+            var usd=(f.usd_egp||f.usd||null);
+            if(k21||k24){ window.__GOLDNOW__={k21:k21,k24:k24,usd:usd,as_of:j.as_of,source:j.source}; renderJewel(); }
+          }).catch(function(){});
+        }
+      }
       head.style.cssText="font-weight:800;margin:0 0 8px";
       box.appendChild(head);
       if(!cur.length){ var em=el("div","empty","مفيش قطع في القسم ده."); box.appendChild(em); arabizeBody(); return; }
-      var shown=state.jwShown||60;
+      var shown=JWF.shown||60;
       cur.slice(0,shown).forEach(function(x){
         var c=el("article","card");
         var src=jwImg(x.img);
@@ -2867,7 +2919,7 @@
       if(cur.length>shown){
         var mb=el("button","pbtn","شوف المزيد (+"+fmt(Math.min(60,cur.length-shown))+")");
         mb.type="button"; mb.style.cssText="display:block;margin:10px auto 16px";
-        mb.onclick=function(){ state.jwShown=shown+60; renderJewel(); };
+        mb.onclick=function(){ JWF.shown=shown+60; renderJewel(); };
         box.appendChild(mb);
       }
       arabizeBody();
@@ -3947,7 +3999,7 @@
       if(state.tab==="apts"){ renderResults(); }
       if(state.tab==="fx"){ renderFx(); }
       if(state.tab==="gold"){ renderGold(); }
-      if(state.tab==="jewel"){ renderJewel(state.jewelCat||"gold"); }
+      if(state.tab==="jewel"){ renderJewel(state.jewelCat||"all"); }
       if(state.tab==="clothes"){ renderClothes(state.gender||"all"); }
       if(state.tab==="shoes"){ renderShoes(state.gender||"all"); }
       if(state.tab==="housing"){ renderHousing(state.housingMode||"auto"); }
