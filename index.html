@@ -613,7 +613,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0958-1e5abf";
+  var BUILD = "2026-12-23-1000-8ccb3a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2536,7 +2536,7 @@
       box.appendChild(oc);
       metaLine("goldMeta", j.as_of, j.source);
       loadJson("gold-history.json").then(function(h){
-        renderHistory($("goldHist"),{hist:(h&&h.readings)||[],pick:"k21",label:"تغير عيار ٢١",range:window.__goldRange||"24h"});
+        var gh=$("goldHist"); if(gh) gh.hidden=true;
       renderGoldChart();
       }).catch(function(){ renderHistory($("goldHist"),{hist:[],pick:"k21",label:"تغير عيار ٢١"}); });
       arabize(box);
