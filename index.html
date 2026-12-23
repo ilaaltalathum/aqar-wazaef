@@ -2091,8 +2091,32 @@
       });
     }
     var box=$("clothesBody"); if(!box) return;
-    box.innerHTML='<div class="empty">لسه مفيش عروض ملابس — كتالوج الملابس بيتبني (رجالي · حريمي · أطفالي) وهيظهر هنا أول ما يوصل.</div>';
-    var m=$("clothesMeta"); if(m) m.textContent="";
+    loadJson("clothes.json").then(function(j){
+      var items=(j.items||[]).filter(function(x){ return gender==="all" || x.gender===gender; });
+      box.innerHTML="";
+      if(!items.length){ box.innerHTML='<div class="empty">مفيش قطع في القسم ده.</div>'; }
+      items.slice(0,60).forEach(function(it){
+        var c=el("article","card");
+        var imgs=it.images||[];
+        if(imgs.length){
+          var gal=el("div","resgal");
+          imgs.forEach(function(src,idx){ var im=document.createElement("img"); im.src=absUrl(src); im.loading=(idx===0?"eager":"lazy"); gal.appendChild(im); });
+          c.appendChild(gal);
+        } else {
+          var ph=el("div","othumb ph","مفيش صورة"); ph.style.cssText="width:100%;height:150px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#64748b;background:#eef2f0"; c.appendChild(ph);
+        }
+        var t=el("div","ititle",it.title||""); t.setAttribute("dir","auto"); c.appendChild(t);
+        c.appendChild(el("div","ostore",(it.shop||"")+(it.cat?(" · "+it.cat):"")+(it.size?(" · مقاس "+it.size):"")));
+        c.appendChild(el("div","price",fmtMoney(it.price)));
+        c.appendChild(el("div","fxline",fmtFx(it.price)));
+        if(it.was && it.was>it.price){ c.appendChild(el("div","cmpt","كان "+fmtMoney(it.was)+(it.disc?(" · خصم "+ar(Math.round(it.disc))+"٪"):""))); }
+        c.appendChild(el("div","posted",it.posted?("نازل "+postedLabel(it.posted)):"تاريخ الإعلان مش منشور على نون"));
+        if(it.url){ var a=el("a","go","القطعة ↗"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
+        box.appendChild(c);
+      });
+      var m=$("clothesMeta"); if(m) m.textContent=fmt(items.length)+" قطعة · المصدر: "+(j.source||"");
+      arabize(box);
+    }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل كتالوج الملابس دلوقتي.</div>'; });
   }
   function renderShoes(gender){
     var chips=$("shoesChips");
