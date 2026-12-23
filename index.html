@@ -1251,7 +1251,17 @@
     var st=stores();
     var total=allOffers().length;
     var cOk=function(o){ return state.cat==="all" || o.category===state.cat; };
-    var items=[{k:"all",label:"كل المتاجر",n:total}].concat(st.map(function(x){return {k:x.name,label:x.name,n:(x.offers||[]).filter(function(o){return !o.ref;}).filter(cOk).length};}));
+    var qn=norm(state.qo);
+    var cQ=function(o,stName){ return !qn || hit(o.item,qn) || hit(stName||"",qn); };
+    var countFor=function(x){
+      var arr=(x.offers||[]).filter(cOk).filter(function(o){ return cQ(o,x.name); });
+      if(x.name==="طلبات") return arr.filter(function(o){return o.ref;}).length;
+      return arr.filter(function(o){return !o.ref;}).length;
+    };
+    var allN=function(){
+      var n=0; st.forEach(function(x){ if(x.name==="طلبات") return; n+=countFor(x); }); return n;
+    };
+    var items=[{k:"all",label:"كل المتاجر",n:(qn?allN():total)}].concat(st.map(function(x){return {k:x.name,label:x.name,n:countFor(x)};}));
     items.forEach(function(it){
       var b=el("button","chip"+(state.store===it.k?" active":""),it.label);
       var isPh=(it.k!=="all") && st.some(function(x){return x.name===it.k && x.placeholder;});
@@ -1283,10 +1293,10 @@
     var box=$("offers");
     var sts=stores();
     var per=sts.map(function(st){
-      var items=(st.offers||[]).filter(function(o){ return !o.ref; }).filter(function(o){ return hit(o.item,q); });
-      items.sort(function(a,b){ return (a.price||1e12)-(b.price||1e12); });
+      var items=(list||[]).filter(function(o){ return o.store===st.name; });
+      items.sort(function(a,b){ return state.osort==="price" ? ((a.price||1e12)-(b.price||1e12)) : ((b.disc||0)-(a.disc||0)); });
       return {name:st.name, items:items};
-    });
+    }).filter(function(p){ return state.store==="all" ? true : p.name===state.store; });
     var panel=el("div","card searchprog");
     panel.style.gridColumn="1/-1";
     var head=el("div","proghead","البحث شغال…");
@@ -1313,7 +1323,10 @@
         head.textContent="خلص — "+fmt(found)+" نتيجة من "+fmt(per.filter(function(p){return p.items.length;}).length)+" متجر · آخر قراءة "+clockNow();
         var oc2=$("offersCount"); if(oc2){ oc2.hidden=false; oc2.textContent=fmt(found)+" نتيجة"+(state.osort==="price"?" · الأرخص الأول":""); }
         $("offersEmpty").hidden=found>0;
-        if(!found){ $("offersEmpty").textContent="مفيش نتايج لـ«"+String(state.qo||"").trim()+"» — جرّب كلمة تانية."; }
+        if(!found){
+          var qq=String(state.qo||"").trim();
+          $("offersEmpty").textContent="مفيش نتايج لـ«"+qq+"»"+(state.store!=="all"?(" في "+state.store):"")+" — جرّب كلمة تانية"+(state.store!=="all"?" أو اختار «كل المتاجر».":".");
+        }
         arabizeBody();
         return;
       }
@@ -1346,7 +1359,7 @@
     if(!newest) newest=state.data.offers_updated||null;
     if(lr){ var agl=ageText(newest); lr.textContent = agl ? ("آخر جولة: "+agl.text) : "آخر جولة: —"; }
     var q=norm(state.qo);
-    var list=allOffers().filter(function(o){ return state.store==="all"||o.store===state.store; });
+    var list=allOffers(true).filter(function(o){ return state.store==="all" ? !o.ref : (o.store===state.store); });
     if(state.cat!=="all") list=list.filter(function(o){return o.category===state.cat;});
     if(q){
       list=list.filter(function(o){ return hit(o.item,q) || hit(o.store,q); });
