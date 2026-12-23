@@ -1046,6 +1046,14 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #coursesChips .fgroup .chip{white-space:nowrap;max-width:100%;}
   #coursesChips .chip{min-height:44px;}
   #panel-courses .filters > .chips{margin:0;}
+  #panel-govjobs .filters > input,#panel-govsvc .filters > input{margin-bottom:0 !important;}
+  #panel-govjobs .filters > .chips,#panel-govsvc .filters > .chips{width:100%;max-width:100%;flex-direction:column;gap:2px;}
+  #govChips .fgroup,#gsvcChips .fgroup{width:100%;max-width:100%;box-sizing:border-box;flex-wrap:wrap !important;overflow:visible !important;white-space:normal !important;}
+  #govChips .fgroup .chip,#gsvcChips .fgroup .chip{white-space:nowrap;max-width:100%;min-height:44px;}
+  #panel-govjobs .filters .chip,#panel-govsvc .filters .chip{min-height:44px;}
+  #panel-govjobs .filters select,#panel-govsvc .filters select{min-height:44px;}
+  #panel-govjobs #qs-govjobs,#panel-govsvc #qs-govsvc{display:none !important;}
+  #panel-govjobs .row2,#panel-govsvc .row2{flex-wrap:nowrap;align-items:center;margin:0 !important;}
 </style>
 </head>
 <body>
@@ -1277,7 +1285,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   </section>
 
   <section id="panel-govjobs" hidden>
-    <div class="filters"><div class="resultcount" id="govMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="govChips"></div>
+    <div class="filters" style="gap:4px;padding-top:0;padding-bottom:2px"><div class="resultcount" id="govMeta" style="margin:0;font-weight:800"></div><button type="button" id="govFiltersBtn" aria-expanded="false" style="width:100%;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:44px">الفلاتر ▾</button><div class="chips" id="govChips" style="display:none"></div>
       <div class="row2" style="margin:8px 0">
         <select id="govjobsSort" aria-label="ترتيب وظايف حكومية"><option value="default">الافتراضي</option><option value="old">أقرب ميعاد</option><option value="new">الأحدث</option><option value="complete">الأكمل</option></select>
       </div>
@@ -1304,7 +1312,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   </section>
 
   <section id="panel-govsvc" hidden>
-    <div class="filters"><div class="resultcount" id="gsvcMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="gsvcChips"></div>
+    <div class="filters" style="gap:4px;padding-top:0;padding-bottom:2px"><div class="resultcount" id="gsvcMeta" style="margin:0;font-weight:800"></div><button type="button" id="gsvcFiltersBtn" aria-expanded="false" style="width:100%;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:44px">الفلاتر ▾</button><div class="chips" id="gsvcChips" style="display:none"></div>
       <div class="row2" style="margin:8px 0">
         <select id="govsvcSort" aria-label="ترتيب الخدمات"><option value="default">الافتراضي</option><option value="complete">الأكمل</option></select>
       </div></div>
@@ -1620,7 +1628,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0046-229ddf";
+  var BUILD = "2026-12-24-0048-3c2e14";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5136,13 +5144,15 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         }
         var st2={all:authPool.length,open:0,upcoming:0,closed:0};
         authPool.forEach(function(x){ if(st2[x.status]!=null) st2[x.status]++; });
+        var srow=el("div","fgroup"); srow.appendChild(el("span","flabel","الحالة"));
         [{k:"all",l:"الكل"},{k:"open",l:"مفتوح"},{k:"upcoming",l:"قريب"},{k:"closed",l:"مقفول"}].forEach(function(c){
           var n=st2[c.k]||0;
           var b=el("button","chip"+(m===c.k?" active":""),c.l+fmt(n)); b.type="button";
           if(!n&&m!==c.k){ b.disabled=true; b.style.opacity=".45"; }
           else b.onclick=function(){ state.govMode=c.k; renderGovJobs(c.k); };
-          chips.appendChild(b);
+          srow.appendChild(b);
         });
+        chips.appendChild(srow);
       }
       var items=genericSort(all.filter(function(x){ return (m==="all"||x.status===m) && (GOVF.auth==="all"||x.authority===GOVF.auth); }),"govjobs",{date:["apply_closes_at","apply_opens_at"],fields:["title","authority","grade","qualification","salary","apply_url","description"]});
       box.innerHTML="";
@@ -5183,7 +5193,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         if(x.source_url){ var s2=el("a","go alt","صفحة المصدر ↗"); s2.href=x.source_url; s2.target="_blank"; s2.rel="noopener nofollow"; c.appendChild(s2); }
         box.appendChild(c);
       });
-      if(meta) meta.textContent=fmt(items.length)+" وظيفة معروضة من "+fmt(all.length)+" · "+fmt(st.open)+" مفتوح · "+fmt(st.upcoming)+" قريب"+(st.closed?(" · "+fmt(st.closed)+" مقفول"):"");
+      var _tot=Math.max((all||[]).length,(items||[]).length,st.open+st.upcoming+st.closed);
+      if(meta) meta.textContent=fmt(items.length)+" وظيفة معروضة من "+fmt(_tot)+" · "+fmt(st.open)+" مفتوح · "+fmt(st.upcoming)+" قريب"+(st.closed?(" · "+fmt(st.closed)+" مقفول"):"");
       TABTOTAL.govjobs=all.length; updateTabCounts();
       arabize(box);
     }
@@ -9174,6 +9185,22 @@ var FXOFF=(function(){
   renderLive();
 })();
 
+</script>
+<script>
+(function(){
+  function wire(btnId,chipsId){
+    var b=document.getElementById(btnId), c=document.getElementById(chipsId);
+    if(!b||!c) return;
+    b.onclick=function(){
+      var open=c.style.display!=="none";
+      c.style.display=open?"none":"flex";
+      b.setAttribute("aria-expanded",open?"false":"true");
+      b.textContent=open?"الفلاتر ▾":"الفلاتر ▴";
+    };
+  }
+  wire("govFiltersBtn","govChips");
+  wire("gsvcFiltersBtn","gsvcChips");
+})();
 </script>
 </body>
 </html>

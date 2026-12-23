@@ -1015,6 +1015,16 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   .hp-sheet,.hdr-scrim{transition:none!important}
 }
   #panel-islamic .filters{gap:4px;padding-top:0;padding-bottom:2px;}
+  #panel-radio .filters{gap:4px;padding-top:0;padding-bottom:2px;}
+  #panel-radio .filters > input{margin-bottom:0 !important;}
+  #panel-radio #radioMeta{margin:0;}
+  #panel-radio #qs-radio{display:none !important;}
+  #panel-radio .row2{flex-wrap:nowrap;align-items:center;}
+  #panel-radio .row2 input{flex:1 1 auto;min-width:0;min-height:44px;}
+  #panel-radio .row2 select{flex:0 0 auto;max-width:46%;min-height:44px;}
+  #radioTags{width:100%;max-width:100%;flex-direction:column;gap:2px;}
+  #radioTags .fgroup{width:100%;max-width:100%;box-sizing:border-box;flex-wrap:wrap !important;overflow:visible !important;white-space:normal !important;}
+  #radioTags .fgroup .chip{white-space:nowrap;max-width:100%;min-height:44px;}
   #panel-islamic .filters > input{margin-bottom:0 !important;}
   #panel-islamic #islMeta{margin:0;}
   #panel-islamic #qs-islamic{display:none !important;}
@@ -1431,7 +1441,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         <select id="radioCountry" aria-label="الدولة"></select>
         <input type="search" id="radioQ" placeholder="دوّر على قناة بالاسم…" aria-label="بحث في الراديو">
       </div>
-      <div class="chips" id="radioTags"></div>
+      <button type="button" id="radioFiltersBtn" aria-expanded="false" style="width:100%;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:44px">الفلاتر ▾</button>
+      <div class="chips" id="radioTags" style="display:none"></div>
       <div class="resultcount" id="radioMeta">اختر دولة لعرض قنواتها</div>
     </div>
     <div class="grid" id="radioBody"></div>
@@ -1609,7 +1620,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0043-88662e";
+  var BUILD = "2026-12-24-0046-229ddf";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3828,6 +3839,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     }).catch(function(){ renderHistory(host,{hist:[],pick:"usd_egp",label:"تغير الدولار"}); });
   }
   var FXF={src:"all",sort:"default"};
+  var FX_SIDE=(function(){ try{ return localStorage.getItem("aq_fx_side")==="buy"?"buy":"sell"; }catch(e){ return "sell"; } })();
   function renderFx(){
     var box=$("fxBody"), chips=$("fxChips"); if(!box) return;
     Promise.all([loadJson("currencies.json"), loadJson("fx.json").catch(function(){ return null; })]).then(function(arr){
@@ -3839,7 +3851,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       Object.keys(j.rates).forEach(function(k){
         var r=j.rates[k];
         var isBank=!!(r.bank||(k==="EUR"&&eurR));
-        all.push({code:k,name:r.name,egp:r.egp_per,perEgp:r.per_egp,bank:isBank,eur:(k==="EUR"&&eurR)?eurR:null});
+        var _fr=(fj.rates&&fj.rates[k])||null;
+        var _buy=(_fr&&typeof _fr.buy==="number")?_fr.buy:null, _sell=(_fr&&typeof _fr.sell==="number")?_fr.sell:null;
+        all.push({code:k,name:r.name,egp:r.egp_per,perEgp:r.per_egp,bank:isBank,buy:_buy,sell:_sell,eur:(k==="EUR"&&eurR)?eurR:null});
       });
       var groups=[{k:"src",label:"المصدر",get:function(c){return c.bank?"bank":"market";},map:{bank:"البنك المركزي",market:"سعر السوق"}}];
       var cur=all.filter(function(c){ return FXF.src==="all" || (c.bank?"bank":"market")===FXF.src; });
@@ -3890,8 +3904,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           }
           c.appendChild(ns);
         } else {
-          c.appendChild(el("div","price",fmtMoney(r.egp_per)+" لكل ١ "+k));
-          c.appendChild(el("div","fxline","١ جنيه = "+fxAmt(r.per_egp)+" "+k));
+          var _v=(FX_SIDE==="buy"&&r.buy!=null)?r.buy:((r.sell!=null)?r.sell:r.egp_per);
+          var _pe=(_v&&_v>0)?(1/_v):r.per_egp;
+          c.appendChild(el("div","price",fmtMoney(_v)+" لكل ١ "+k));
+          c.appendChild(el("div","fxline",(FX_SIDE==="buy"?"سعر الشراء":"سعر البيع")+" · ١ جنيه = "+fxAmt(_pe)+" "+k));
         }
         box.appendChild(c);
       });
@@ -3900,6 +3916,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         gc.innerHTML="";
         gc.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:4px 0 0";
         gc.appendChild(el("span",null,fmt(cur.length)+" من "+fmt(all.length)+" عملة"+(cur.length<all.length?" · مطابق للفلتر":"")));
+        [["sell","بيع"],["buy","شراء"]].forEach(function(sd){ var b=document.createElement("button"); b.type="button";
+          b.className="chip"+(FX_SIDE===sd[0]?" active":""); b.textContent=sd[1];
+          b.onclick=function(){ FX_SIDE=sd[0]; try{ localStorage.setItem("aq_fx_side",sd[0]); }catch(e){} renderFx(); };
+          gc.appendChild(b); });
         var sel=document.createElement("select"); sel.id="fxSort"; sel.setAttribute("aria-label","ترتيب العملات");
         sel.style.cssText="font-family:inherit;font-size:.78rem;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:34px;margin-inline-start:auto";
         [{k:"default",l:"الترتيب: الافتراضي"},{k:"price-desc",l:"الأغلى (جنيه/وحدة)"},{k:"price-asc",l:"الأرخص (جنيه/وحدة)"},{k:"name",l:"أبجدي"}].forEach(function(o){
@@ -8174,6 +8194,7 @@ var FXOFF=(function(){
   var sel=document.getElementById("radioCountry"), q=document.getElementById("radioQ"),
       tagsBox=document.getElementById("radioTags"), meta=document.getElementById("radioMeta"), body=document.getElementById("radioBody");
   var COUNTRIES=[], TAGS=[], CUR="EG", CURTAG="", LIST=[];
+  var RT_ALL=false;
   function L(){ try{ return localStorage.getItem("aq_lang")==="en"?"en":"ar"; }catch(e){ return "ar"; } }
   function T(ar,en){ return L()==="en"?en:ar; }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
@@ -8196,16 +8217,44 @@ var FXOFF=(function(){
     });
     if(sel.querySelector('[value="'+CUR+'"]')) sel.value=CUR;
   }
+  var TAG_AR={"quran":"قرآن","arabic":"عربي","islam":"إسلام","islamic":"إسلامي","religious":"ديني","egypt":"مصري","eg":"مصري","middle-east":"شرق أوسط","classics":"كلاسيك","music":"موسيقى","القرآن":"قرآن","القرآن الكريم":"قرآن","اسلامي":"إسلامي","دين":"ديني","hussary":"الحصري","hussari":"الحصري","minshawi":"المنشاوي","abdulbasit":"عبد الباسط","afasy":"العفاسي","afasi":"العفاسي","murattal":"مرتل","mojawwad":"مجوّد","tajweed":"تجويد","reciter":"قارئ","recitation":"تلاوة","hafs":"حفص","egyptian":"مصري","cairo":"القاهرة","religion":"ديني","classical":"كلاسيك","pop":"بوب","arabic pop":"بوب عربي","arabic music":"موسيقى عربية","oriental":"شرقي","romance":"رومانسي","classic hits":"كلاسيك هيتس","hits":"هيتس","mahraganat":"مهرجانات","radiodrama":"دراما","radio drama":"دراما","library":"مكتبة","uploads":"مرفوعات"};
+  function labOf(t){ t=String(t||"").trim().toLowerCase(); if(!t) return ""; return TAG_AR[t]||t; }
+  function labelsOf(x){
+    var seen={}, out=[];
+    String(x.tags||"").split(",").forEach(function(t){ var l=labOf(t); if(l && !seen[l]){ seen[l]=1; out.push(l); } });
+    return out;
+  }
   function fillTags(){
     if(!tagsBox) return; tagsBox.innerHTML="";
-    var all=document.createElement("button"); all.type="button"; all.className="chip"+(CURTAG?"":" active"); all.textContent=T("كل الأنواع","All types");
-    all.onclick=function(){ CURTAG=""; fillTags(); fetchStations(); }; tagsBox.appendChild(all);
-    TAGS.forEach(function(t){
-      var b=document.createElement("button"); b.type="button"; b.className="chip"+(CURTAG===t.name_en?" active":"");
-      b.textContent=(L()==="en"?t.name_en:t.name_ar)+" "+t.stations;
-      b.onclick=function(){ CURTAG=(CURTAG===t.name_en?"":t.name_en); fillTags(); fetchStations(); };
-      tagsBox.appendChild(b);
+    var groups={}, order=[];
+    LIST.forEach(function(x){ labelsOf(x).forEach(function(l){ if(!groups[l]){ groups[l]=0; order.push(l); } groups[l]++; }); });
+    if(!order.length) return;
+    var sorted=order.sort(function(a,b){ return groups[b]-groups[a]; });
+    tagsBox.style.flexDirection="column"; tagsBox.style.gap="2px"; tagsBox.style.width="100%"; tagsBox.style.maxWidth="100%";
+    var row=document.createElement("div"); row.className="fgroup";
+    row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;scroll-snap-type:none";
+    var sp=document.createElement("span"); sp.className="flabel"; sp.textContent=T("النوع","Type");
+    row.appendChild(sp); tagsBox.appendChild(row);
+    var all=document.createElement("button"); all.type="button"; all.className="chip"+(CURTAG?"":" active");
+    all.textContent=T("الكل","All")+" "+LIST.length;
+    all.onclick=function(){ CURTAG=""; fillTags(); render(); }; row.appendChild(all);
+    var lim=RT_ALL?sorted.length:Math.min(8,sorted.length);
+    sorted.slice(0,lim).forEach(function(l){
+      var n=groups[l]||0;
+      var b=document.createElement("button"); b.type="button"; b.className="chip"+(CURTAG===l?" active":"");
+      var lsp=document.createElement("span");
+      if(/^[A-Za-z0-9 ._-]+$/.test(l)) lsp.setAttribute("data-num","1");
+      lsp.textContent=l; b.appendChild(lsp); b.appendChild(document.createTextNode(" "+n));
+      if(!n && CURTAG!==l){ b.disabled=true; b.style.opacity=".45"; }
+      else b.onclick=function(){ CURTAG=(CURTAG===l?"":l); fillTags(); render(); };
+      row.appendChild(b);
     });
+    if(sorted.length>8){
+      var xb=document.createElement("button"); xb.type="button"; xb.className="chip";
+      xb.textContent=RT_ALL?"أقل ▴":(T("كل الأنواع","All types")+" "+sorted.length+" ▾");
+      xb.onclick=function(){ RT_ALL=!RT_ALL; fillTags(); };
+      row.appendChild(xb);
+    }
   }
   function fetchStations(){
     var base="https://de1.api.radio-browser.info/json/stations/";
@@ -8213,16 +8262,20 @@ var FXOFF=(function(){
                      : (base+"bycountrycodeexact/"+encodeURIComponent(CUR)+"?limit=120&hidebroken=true&order=clickcount&reverse=true");
     setMeta(T("بيتحمّل…","Loading…"));
     fetch(url,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
-      .then(function(arr){ LIST=(arr||[]).filter(function(x){ return x && (x.url_resolved||x.url); }); render(); })
+      .then(function(arr){ LIST=(arr||[]).filter(function(x){ return x && (x.url_resolved||x.url); }); fillTags(); render(); })
       .catch(function(){ LIST=[]; setMeta(T("الراديو مش متاح دلوقتي","Radio unavailable right now")); if(body) body.innerHTML=""; });
   }
   function render(){
     if(!body) return;
     var nq=(q&&q.value||"").trim().toLowerCase();
-    var rows=LIST.filter(function(x){ return !nq || String(x.name||"").toLowerCase().indexOf(nq)>=0; });
+    var rows=LIST.filter(function(x){
+      if(nq && String(x.name||"").toLowerCase().indexOf(nq)<0) return false;
+      if(!CURTAG) return true;
+      return labelsOf(x).indexOf(CURTAG)>=0;
+    });
     body.innerHTML="";
     if(!rows.length){ setMeta(T("مفيش قنوات","No stations")); var e=document.createElement("div"); e.className="empty"; e.textContent=T("مفيش قنوات مطابقة","No matching stations"); body.appendChild(e); return; }
-    setMeta(rows.length+" "+T("قناة","stations"));
+    setMeta(rows.length+" "+T("قناة","stations")+(rows.length<LIST.length?(" "+T("من","of")+" "+LIST.length):""));
     var frag=document.createDocumentFragment();
     rows.slice(0,120).forEach(function(x){
       var card=document.createElement("article"); card.className="card";
@@ -8240,6 +8293,8 @@ var FXOFF=(function(){
   var started=false;
   function boot(){ if(started) return; started=true; loadData().then(function(){ fetchStations(); }); }
   document.querySelectorAll('.tab[data-tab="radio"]').forEach(function(t){ t.addEventListener("click",boot); });
+  var rfb=document.getElementById("radioFiltersBtn"), rch=document.getElementById("radioTags");
+  if(rfb&&rch){ rfb.onclick=function(){ var open=rch.style.display!=="none"; rch.style.display=open?"none":"flex"; rfb.setAttribute("aria-expanded",open?"false":"true"); rfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
   if(sel) sel.onchange=function(){ CUR=this.value; fetchStations(); };
   if(q) q.addEventListener("input",function(){ clearTimeout(q._t); q._t=setTimeout(render,180); });
   window.addEventListener("aq-lang",function(){ fillCountries(); fillTags(); render(); });
