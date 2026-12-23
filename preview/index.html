@@ -903,7 +903,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1520-b7b8de";
+  var BUILD = "2026-12-23-1523-416caf";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4977,12 +4977,29 @@
       try{ initWall(); }catch(e){ console.error("WALL retry failed",e&&e.message); }
       setTimeout(function(){
         if(h && !h.children.length){
-          console.error("WALL fallback: showing apartments tab");
-          document.documentElement.removeAttribute("data-home");
-          document.body.classList.remove("wallmode");
-          h.hidden=true;
-          var p=document.getElementById("panel-apts"); if(p) p.hidden=false;
-          try{ renderApts(); }catch(e){}
+          // minimal wall: plain DOM only, no helpers that could throw
+          fetch("sections.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+            var secs=(j&&j.sections)||[];
+            if(!secs.length) throw new Error("no sections");
+            h.innerHTML="";
+            secs.forEach(function(sc){
+              var a=document.createElement("a");
+              a.className="stile"; a.href="#"+sc.key; a.setAttribute("data-skey",sc.key);
+              var im=document.createElement("img"); im.alt=""; im.loading="lazy"; im.src=DATA_BASE+(sc.newest_img||"");
+              a.appendChild(im);
+              var g=document.createElement("div"); g.className="sgrad"; a.appendChild(g);
+              var inn=document.createElement("div"); inn.className="sin";
+              var nm=document.createElement("div"); nm.className="snm"; nm.textContent=sc.name||sc.key; inn.appendChild(nm);
+              var cn=document.createElement("div"); cn.className="scnt"; cn.textContent=(sc.count==null?"—":String(sc.count)); inn.appendChild(cn);
+              a.appendChild(inn);
+              a.addEventListener("click",function(ev){
+                var t=document.querySelector('.tab[data-tab="'+sc.key+'"]');
+                if(t){ ev.preventDefault(); document.documentElement.removeAttribute("data-home"); document.body.classList.remove("wallmode"); t.click(); }
+              });
+              h.appendChild(a);
+            });
+            h.hidden=false; console.error("WALL fallback: built "+secs.length+" tiles with plain DOM");
+          }).catch(function(e){ console.error("WALL fallback failed",e&&e.message); });
         }
       },2500);
     }
