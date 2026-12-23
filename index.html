@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>شقق للبيع ووظايف | المطرية · الزيتون · العبور · الفسطاط</title>
-<meta name="description" content="شقق تمليك في المطرية والزيتون والعبور والفسطاط، ووظايف أوراكل ريموت من مصر. كل إعلان بلينكه الأصلي، ويتحدث تلقائيًا.">
+<title>شقق ووظائف وعروض تسوق — بحث ومقارنة أسعار</title>
+<meta name="description" content="موقع للبحث عن شقق تمليك ووظائف وعروض تسوق في مصر — أسعار من نون وكارفور وكازيون وطلبات وأمازون، مقارنة بين المتاجر، وبحث في كل المتاجر مرة واحدة.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="شقق ووظائف وعروض تسوق — بحث ومقارنة أسعار">
+<meta property="og:description" content="بحث واحد في شقق التمليك والوظائف وعروض التسوق: أسعار من نون وكارفور وكازيون وأمازون وطلبات، ومقارنة بين المتاجر.">
+<meta property="og:image" content="https://ilaaltalathum.codeberg.page/aqar-wazaef/img/aq-001-1.webp">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="شقق ووظائف وعروض تسوق — بحث ومقارنة أسعار">
+<meta name="twitter:description" content="بحث واحد في شقق التمليك والوظائف وعروض التسوق، ومقارنة أسعار بين المتاجر.">
+<meta name="twitter:image" content="https://ilaaltalathum.codeberg.page/aqar-wazaef/img/aq-001-1.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -285,7 +294,7 @@
 <header class="top">
   <div class="wrap">
     <h1>شقق للبيع ووظايف</h1>
-    <div class="sub">شقق تمليك في المطرية · الزيتون · العبور · الفسطاط، ووظايف أوراكل ريموت من مصر</div>
+    <div class="sub">شقق تمليك · وظائف · عروض تسوق — بحث واحد في كل المتاجر</div>
     <div class="gsearch">
       <input type="search" id="qg" placeholder="ابحث في المتاجر: زبادي، أرز، لبن، جبنة…" aria-label="بحث في المتاجر">
       <button type="button" id="goSearchG">بحث</button>
@@ -1662,6 +1671,7 @@
     if(!state.cat) state.cat="all";
     var list=filterOffers({cat:state.cat, store:state.store, q:state.qo, sort:state.osort});
     if(q){
+      renderStores();
       runSearch(q, list);
       $("offersEmpty").hidden=true;
     } else {
