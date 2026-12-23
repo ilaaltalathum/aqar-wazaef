@@ -1584,7 +1584,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0030-0eac69";
+  var BUILD = "2026-12-24-0032-159910";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2709,6 +2709,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   var offersPromise=null, splitStarted=false;
   var IMG_BASE="https://ilaaltalathum.github.io/aqar-assets/";
   function absUrl(u){ try{ u=String(u==null?"":u); if(/^(https?:)?\/\//i.test(u)||u.indexOf("data:")===0) return u; if(/^(img|images|ofimg|logos)\//.test(u)) return IMG_BASE+u; return new URL(u, document.baseURI).href; }catch(e){ return u; } }
+  try{ window.absUrl=absUrl; window.IMG_BASE=IMG_BASE; }catch(e){}
   function loadOffersSplit(){
     if(splitStarted) return offersPromise||Promise.resolve();
     splitStarted=true;
@@ -7592,6 +7593,8 @@ var FXOFF=(function(){
     im.alt=""; im.loading="lazy"; im.referrerPolicy="no-referrer";
     im.onerror=function(){ try{ a.classList.add("nop"); if(im.parentNode) im.parentNode.removeChild(im); }catch(e){} };
     im.onload=function(){ a.classList.remove("nop"); };
+    /* absUrl may live in the other <script> block — local fallback keeps the wall photos loading */
+    var absUrl=window.absUrl||function(u){ try{ u=String(u==null?"":u); if(/^(https?:)?\/\//i.test(u)||u.indexOf("data:")===0) return u; if(/^(img|images|ofimg|logos)\//.test(u)) return "https://ilaaltalathum.github.io/aqar-assets/"+u; return new URL(u, document.baseURI).href; }catch(e){ return u; } };
     im.src=encodeURI(absUrl(src));
     a.insertBefore(im,a.firstChild);
   }
