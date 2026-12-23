@@ -345,8 +345,8 @@
   <button class="tab" data-tab="cmp" type="button">مقارنة <span class="cnt" id="n-cmp"></span></button>
   <button class="tab" data-tab="fx" type="button">عملات</button>
   <button class="tab" data-tab="gold" type="button">ذهب</button>
-  <button class="tab" data-tab="jewel" type="button">مشغولات ذهب</button>
-  <button class="tab" data-tab="dia" type="button">ألماس</button>
+  <button class="tab" data-tab="jewel" type="button">مشغولات</button>
+  <button class="tab" data-tab="clothes" type="button">ملابس</button>
 </nav>
 
 <main class="wrap">
@@ -426,9 +426,9 @@
     <div class="grid" id="jewelBody"></div>
   </section>
 
-  <section id="panel-dia" hidden>
-    <div class="filters"><div class="chips" id="diaChips"></div><div class="resultcount" id="diaMeta"></div></div>
-    <div class="grid" id="diaBody"></div>
+  <section id="panel-clothes" hidden>
+    <div class="filters"><div class="chips" id="clothesChips"></div><div class="resultcount" id="clothesMeta"></div></div>
+    <div class="grid" id="clothesBody"></div>
   </section>
 
   <section id="panel-offers" hidden>
@@ -1991,15 +1991,24 @@
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل أسعار الذهب دلوقتي.</div>'; });
   }
   function renderJewel(kind){
-    var box=$(kind==="gold"?"jewelBody":"diaBody");
+    var chips=$("jewelChips");
+    if(chips){
+      chips.innerHTML="";
+      [{k:"gold",l:"ذهب"},{k:"diamond",l:"ألماس"},{k:"silver",l:"فضة"}].forEach(function(c){
+        var b=el("button","chip"+(kind===c.k?" active":""),c.l);
+        b.type="button"; b.onclick=function(){ state.jewelCat=c.k; renderJewel(c.k); };
+        chips.appendChild(b);
+      });
+    }
+    var box=$("jewelBody");
     if(!box) return;
-    var metaId=kind==="gold"?"jewelMeta":"diaMeta";
+    var metaId="jewelMeta";
     loadJson("jewelry.json").then(function(j){
       JEWEL=j;
       var items=(j.items||[]).filter(function(x){ return (x.category||"gold")===kind; });
       box.innerHTML="";
       if(!items.length){
-        box.innerHTML='<div class="empty">لسه مفيش قطع '+ (kind==="gold"?"مشغولات ذهب":"ألماس") +' — الوكيل بيجمع البيانات، وأول ما توصل هتظهر هنا.</div>';
+        box.innerHTML='<div class="empty">لسه مفيش قطع '+(kind==="gold"?"مشغولات ذهب":(kind==="diamond"?"ألماس":"فضة"))+' — الوكيل بيجمع البيانات، وأول ما توصل هتظهر هنا.</div>';
         metaLine(metaId, j.as_of, j.source);
         return;
       }
@@ -2018,6 +2027,20 @@
     }).catch(function(){
       box.innerHTML='<div class="empty">لسه مفيش قطع — الملف بيتبني.</div>';
     });
+  }
+  function renderClothes(gender){
+    var chips=$("clothesChips");
+    if(chips){
+      chips.innerHTML="";
+      [{k:"all",l:"الكل"},{k:"men",l:"رجالي"},{k:"women",l:"حريمي"},{k:"kids",l:"أطفالي"}].forEach(function(c){
+        var b=el("button","chip"+(gender===c.k?" active":""),c.l);
+        b.type="button"; b.onclick=function(){ state.gender=c.k; renderClothes(c.k); };
+        chips.appendChild(b);
+      });
+    }
+    var box=$("clothesBody"); if(!box) return;
+    box.innerHTML='<div class="empty">لسه مفيش عروض ملابس — كتالوج الملابس بيتبني (رجالي · حريمي · أطفالي) وهيظهر هنا أول ما يوصل.</div>';
+    var m=$("clothesMeta"); if(m) m.textContent="";
   }
   var FXLOADED=false;
   function loadFx(){
@@ -2222,8 +2245,8 @@
       if(state.tab==="apts"){ renderResults(); }
       if(state.tab==="fx"){ renderFx(); }
       if(state.tab==="gold"){ renderGold(); }
-      if(state.tab==="jewel"){ renderJewel("gold"); }
-      if(state.tab==="dia"){ renderJewel("diamond"); }
+      if(state.tab==="jewel"){ renderJewel(state.jewelCat||"gold"); }
+      if(state.tab==="clothes"){ renderClothes(state.gender||"all"); }
     };
   });
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
