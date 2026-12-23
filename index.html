@@ -210,7 +210,9 @@
   #navfab{position:static;width:44px;height:44px;min-height:44px;flex:0 0 44px;border-radius:12px}
   body{padding-bottom:72px}
   #reqNote:empty{display:none}
-  .btn-cart{position:static;width:auto;min-height:40px;padding:0 12px;border-radius:12px;font-size:.82rem;white-space:nowrap}
+  header.top .btn-cart,.btn-cart{position:static !important;inset:auto !important;width:auto !important;min-height:40px;padding:0 10px;border-radius:12px;font-size:.8rem;white-space:nowrap;flex:0 0 auto}
+  #introBox{max-height:92px;overflow:hidden;padding:6px 10px !important}
+  #introBar{margin:4px 0 0 !important}
   #copyList{display:none !important}
   header.top .tagline,header.top .sub{display:none}
   .gsearch{flex:1 1 auto;min-width:0}
@@ -900,7 +902,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1355-a6ad1f";
+  var BUILD = "2026-12-23-1357-7589cc";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
