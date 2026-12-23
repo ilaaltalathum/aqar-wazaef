@@ -789,7 +789,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1208-82e14a";
+  var BUILD = "2026-12-23-1211-e53381";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4556,6 +4556,17 @@
         });
         host.appendChild(a);
       });
+      if(window.innerWidth<=520 && host.children.length>6){
+        [].slice.call(host.children).slice(6).forEach(function(el){ el.style.display="none"; });
+        var more=document.createElement("button");
+        more.type="button"; more.className="pbtn"; more.style.cssText="grid-column:1 / -1;margin:4px auto 0";
+        more.textContent="شوف كل الأقسام ("+arNum(host.children.length,0)+") ▾";
+        more.addEventListener("click",function(){
+          [].slice.call(host.children).forEach(function(el){ el.style.display=""; });
+          more.remove();
+        });
+        host.appendChild(more);
+      }
       host.hidden=false;
     }).catch(function(){ host.hidden=true; });
   }
