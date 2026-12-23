@@ -151,6 +151,20 @@
   html[data-theme="dark"] #navdrawer a:hover,html[data-theme="dark"] #navdrawer a.cur{background:#232c36}
   #secbar{position:sticky;top:0;z-index:120;display:none;align-items:center;justify-content:space-between;gap:10px;width:min(100% - 24px,1600px);margin:8px auto;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 24px -20px rgba(8,38,36,.6)}
   #secbar.show{display:flex}
+  header.top{position:sticky;top:0;z-index:130;padding:8px 0 !important;backdrop-filter:saturate(140%) blur(6px)}
+  header.top .wrap{display:flex;align-items:center;gap:10px;min-height:52px}
+  header.top .brand{margin:0 !important;font-size:clamp(1.05rem,1.2vw + .7rem,1.45rem) !important}
+  header.top .tagline2,header.top .tagline,header.top .hdrbtns{display:none !important}
+  .hlive{display:flex;gap:8px;align-items:center;margin-inline-start:auto;flex-wrap:wrap}
+  .hchip{background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:800;font-size:.74rem;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .hchip b{font-weight:900}
+  #introBox{margin:10px auto 0 !important;max-width:min(100% - 2rem,1560px) !important;background:var(--card) !important;color:var(--ink) !important;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  #introBox #introBtn{background:var(--brand) !important}
+  #introBox #introProg{background:rgba(0,0,0,.12) !important}
+  #introBox #introFill{background:var(--brand) !important}
+  #introBox #introTime{color:var(--muted) !important}
+  #introBox #introHint{color:var(--muted) !important}
+  #introBox #introDetails summary,#introBox #introText{color:var(--ink) !important}
   body.wallmode #secbar{display:none !important}
   body.wallmode section[id^="panel-"]{display:none !important}
   html[data-home] section[id^="panel-"]{display:none !important}
@@ -545,29 +559,11 @@
 <header class="top">
   <div class="wrap">
     <h1 class="brand">لاقيهالي</h1>
-    <p class="tagline2" style="margin:6px auto 0;max-width:640px;font-size:.95rem;line-height:1.6;color:rgba(255,255,255,.92)">كل اللي بتدوّر عليه في مكان واحد: عقارات وأراضي ووظايف وأسعار وعروض وأخبار — بلينك الأصل، وبمصدر وتاريخ لكل رقم.</p>
-    <div id="introBox" style="margin:12px auto 0;max-width:640px;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px">
-      <button id="introBtn" type="button" style="border:0;background:var(--accent);color:#fff;font-family:inherit;font-weight:900;font-size:.9rem;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap">استمع للتعريف</button>
-      <audio id="introAudio" src="audio/intro.mp3" preload="metadata" style="display:none"></audio>
-      <div id="introBar" style="display:flex;align-items:center;gap:8px;margin:10px 0 0;max-width:720px">
-        <div id="introProg" role="progressbar" aria-label="تقدم التعريف" style="flex:1 1 auto;height:8px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden;min-width:0">
-          <div id="introFill" style="height:100%;width:0;background:#fff;transition:width .2s linear"></div>
-        </div>
-        <span id="introTime" style="font-size:.74rem;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums">٠:٠٠ / ١:١٤</span>
-      </div>
-      <div id="introHint" style="display:none;font-size:.78rem;color:#fff;opacity:.9;margin-top:4px">المتصفح منع التشغيل — اضغط ▶ في المشغل</div>
-      <details id="introDetails" style="margin:8px 0 0">
-        <summary style="cursor:pointer;font-size:.82rem;font-weight:800;color:#fff">نص التعريف</summary>
-        <div id="introText" dir="auto" style="margin:6px 0 0;font-size:.85rem;line-height:1.9;color:rgba(255,255,255,.92)">
-          <p>لو بتدوّر على شقة، أو وظيفة، أو سعر الدهب النهاردة، أو عرض كويس من السوق، أكيد فتحت عشرين موقع وطلعت في الآخر مش متأكد من حاجة.</p>
-          <p>لاقيهالي بيعمل الحكاية دي بشكل تاني.</p>
-          <p>مكان واحد فيه شقق للبيع والإيجار في المطرية والزيتون والعبور والفسطاط، ووظايف خاصة وحكومية، وخدمات حكومية، وأسعار المشغولات الذهبية لحظة بلحظة، وعروض المتاجر، وأخبار اليوم.</p>
-          <p>والفرق الحقيقي في تلات حاجات. كل إعلان بلينكه الأصلي، تدوس تروح للمصدر على طول. وكل رقم مكتوب جنبه مصدره وتاريخ آخر تحديث عندنا، فتعرف المعلومة دي من امتى. وأي حاجة مش موجودة بنكتب مش معلن، إحنا مش بنخمّن.</p>
-          <p>مفيش إعلانات مضللة، ومفيش أرقام من غير مصدر، ومفيش تسجيل. افتح، دوّر، ووصل.</p>
-          <p>لاقيهالي. كل اللي بتدوّر عليه، في مكان واحد.</p>
-        </div>
-      </details>
+    <div class="hlive">
+      <a id="hGold" class="hchip" href="#gold">الدهب <b>—</b></a>
+      <span id="hNew" class="hchip">جديد من آخر زيارة <b>—</b></span>
     </div>
+    <p class="tagline2" style="margin:6px auto 0;max-width:640px;font-size:.95rem;line-height:1.6;color:rgba(255,255,255,.92)">كل اللي بتدوّر عليه في مكان واحد: عقارات وأراضي ووظايف وأسعار وعروض وأخبار — بلينك الأصل، وبمصدر وتاريخ لكل رقم.</p>
     <div class="hdrbtns">
       <button type="button" id="langBtn" class="langbtn" aria-label="تغيير اللغة">EN</button>
       <button type="button" class="hbtn" id="themeBtn" aria-label="الوضع الليلي">☾ ليلي</button>
@@ -599,6 +595,29 @@
   <button type="button" id="tSpeed" class="tbtn tspeed" aria-label="سرعة الشريط">عادي</button>
 </div>
 <div id="swall" hidden aria-label="أقسام الموقع"></div>
+    <div id="introBox" style="margin:12px auto 0;max-width:640px;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px">
+      <button id="introBtn" type="button" style="border:0;background:var(--accent);color:#fff;font-family:inherit;font-weight:900;font-size:.9rem;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap">استمع للتعريف</button>
+      <audio id="introAudio" src="audio/intro.mp3" preload="metadata" style="display:none"></audio>
+      <div id="introBar" style="display:flex;align-items:center;gap:8px;margin:10px 0 0;max-width:720px">
+        <div id="introProg" role="progressbar" aria-label="تقدم التعريف" style="flex:1 1 auto;height:8px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden;min-width:0">
+          <div id="introFill" style="height:100%;width:0;background:#fff;transition:width .2s linear"></div>
+        </div>
+        <span id="introTime" style="font-size:.74rem;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums">٠:٠٠ / ١:١٤</span>
+      </div>
+      <div id="introHint" style="display:none;font-size:.78rem;color:#fff;opacity:.9;margin-top:4px">المتصفح منع التشغيل — اضغط ▶ في المشغل</div>
+      <details id="introDetails" style="margin:8px 0 0">
+        <summary style="cursor:pointer;font-size:.82rem;font-weight:800;color:#fff">نص التعريف</summary>
+        <div id="introText" dir="auto" style="margin:6px 0 0;font-size:.85rem;line-height:1.9;color:rgba(255,255,255,.92)">
+          <p>لو بتدوّر على شقة، أو وظيفة، أو سعر الدهب النهاردة، أو عرض كويس من السوق، أكيد فتحت عشرين موقع وطلعت في الآخر مش متأكد من حاجة.</p>
+          <p>لاقيهالي بيعمل الحكاية دي بشكل تاني.</p>
+          <p>مكان واحد فيه شقق للبيع والإيجار في المطرية والزيتون والعبور والفسطاط، ووظايف خاصة وحكومية، وخدمات حكومية، وأسعار المشغولات الذهبية لحظة بلحظة، وعروض المتاجر، وأخبار اليوم.</p>
+          <p>والفرق الحقيقي في تلات حاجات. كل إعلان بلينكه الأصلي، تدوس تروح للمصدر على طول. وكل رقم مكتوب جنبه مصدره وتاريخ آخر تحديث عندنا، فتعرف المعلومة دي من امتى. وأي حاجة مش موجودة بنكتب مش معلن، إحنا مش بنخمّن.</p>
+          <p>مفيش إعلانات مضللة، ومفيش أرقام من غير مصدر، ومفيش تسجيل. افتح، دوّر، ووصل.</p>
+          <p>لاقيهالي. كل اللي بتدوّر عليه، في مكان واحد.</p>
+        </div>
+      </details>
+    </div>
+
 <div id="secbar"><span class="secnow" id="secnow">عقارات وأراضي</span><button type="button" id="secback">الأقسام ▴</button></div>
 <button type="button" id="navfab" aria-label="كل الأقسام" aria-expanded="false">☰</button>
 <div id="navback"></div>
@@ -858,7 +877,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1318-cd5a6f";
+  var BUILD = "2026-12-23-1321-6ab499";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4639,11 +4658,8 @@
     else { window.prompt("انسخ النص ده:",txt); }
   };
 
-  if($("build")){
-    var bd=new Date(BUILD.replace(" ","T"));
-    document.documentElement.setAttribute("data-build",BUILD);
-    var _bd=$("build"); if(_bd) _bd.textContent="";
-  }
+  try{ document.documentElement.setAttribute("data-build",BUILD); }catch(e){}
+  { var _bd=$("build"); if(_bd) _bd.textContent=""; }
   state.data={apartments:[],jobs:[],stores:[]};
   renderChips(); renderAptFieldChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers();
   load({initial:true,silent:true});
@@ -4861,6 +4877,26 @@
     }).catch(function(){ host.hidden=true; });
   }
   if(window.requestIdleCallback) requestIdleCallback(initWall,{timeout:3000}); else setTimeout(initWall,1800);
+
+  // header live chips: gold price + new-since-last-visit
+  (function(){
+    var g=document.getElementById("hGold"), n=document.getElementById("hNew");
+    fetch("gold.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(!g||!j) return;
+      var v=j.k21||j.gold21||(j.prices&&j.prices.k21);
+      if(v){ g.innerHTML="الدهب ٢١ <b>"+Number(v).toLocaleString("ar-EG")+"</b>"; g.href=j.source_url||"#gold"; }
+    }).catch(function(){});
+    try{
+      var prev=parseInt(localStorage.getItem("aq_visit_count")||"0",10)||0;
+      fetch("counts.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+        if(!n||!c) return;
+        var tot=(c.apts||0)+(c.offers||0)+(c.news||0)+(c.jewel||0)+(c.clothes||0);
+        var diff=prev?Math.max(0,tot-prev):0;
+        n.innerHTML="جديد <b>"+(diff?("+"+Number(diff).toLocaleString("ar-EG")):"٠")+"</b>";
+        localStorage.setItem("aq_visit_count",String(tot));
+      }).catch(function(){});
+    }catch(e){}
+  })();
 
   // custom intro player (progress + time) instead of native controls
   (function(){
