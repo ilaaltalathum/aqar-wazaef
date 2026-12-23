@@ -612,7 +612,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0915-b88886";
+  var BUILD = "2026-12-23-0915-1bf5b2";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3737,9 +3737,10 @@
   document.addEventListener("click",function(e){
     var t=e.target;
     if(!t||t.tagName!=="IMG") return;
-    if(t.closest(".lb")||t.closest(".othumb")||t.closest(".savatar")) return;
-    if(t.clientWidth<110) return;
-    e.preventDefault();
+    if(t.closest(".lb")||t.closest(".savatar")) return;
+    if(t.closest(".othumb") && !t.closest(".gal") && !t.closest(".resgal")) return;
+    if(t.naturalWidth && t.naturalWidth<120) return;
+    e.preventDefault(); e.stopPropagation();
     open(t);
   },true);
   window.__lb={open:open,close:close,count:function(){return imgs.length;}};
