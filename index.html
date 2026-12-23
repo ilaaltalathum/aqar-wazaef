@@ -692,7 +692,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1119-579e51";
+  var BUILD = "2026-12-23-1120-37a149";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2316,9 +2316,19 @@
   }
   function renderOffers(){
     stampStores();
+    var box=$("offers");
+    var hasRows=stores().some(function(x){ return (x.offers||[]).length; });
+    if(!hasRows){
+      ["storeChips","catChips","discChips","priceChips","timeChips"].forEach(function(id){
+        var h=$(id); if(!h) return;
+        h.innerHTML='<div class="fgroup"><span class="flabel">بيتحمّل…</span></div>';
+      });
+      box.innerHTML='<div class="empty">بيتحمّل العروض… (ده بياخد شوية أول مرة)</div>';
+      return;
+    }
     renderDiscChips();
     renderRangeChips();
-    var box=$("offers"); box.innerHTML="";
+    box.innerHTML="";
     var newest=null;
     stores().forEach(function(st){ (st.offers||[]).forEach(function(o){ if(o.seen && (!newest || Date.parse(o.seen)>Date.parse(newest))) newest=o.seen; }); });
     var lr=$("lastRound");
