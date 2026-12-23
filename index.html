@@ -703,7 +703,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1127-080609";
+  var BUILD = "2026-12-23-1129-ef77c8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2050,7 +2050,11 @@
       var n=0; st.forEach(function(x){ if(x.name==="طلبات") return; n+=countFor(x); }); return n;
     };
     /* hide stores that carry no priced offers (e.g. branch-only listings) so a chip never opens an empty list */
-    var usable=st.filter(function(x){ return (x._count||0)>0; });
+    var usable=st.filter(function(x){
+      if((x._count||0)>0) return true;
+      if(x._count===0 || x._count===undefined){ return countFor(x)>0 && !(x.note && /فروع/.test(x.note)); }
+      return false;
+    });
     var items=[{k:"all",label:"كل المتاجر",n:(qn?allN():total)}].concat(usable.map(function(x){return {k:x.name,label:x.name,n:countFor(x)};}));
     items.forEach(function(it){
       var b=el("button","chip"+(state.store===it.k?" active":""),it.label);
