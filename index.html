@@ -1099,7 +1099,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-2313-c9500e";
+  var BUILD = "2026-12-23-2322-c42105";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2217,7 +2217,8 @@
       if(tryN<2){ return new Promise(function(res){ setTimeout(res,1200); }).then(function(){ return fetchOffers(tryN+1); }); }
       throw e;
     }).then(function(d){
-      state.data.stores=d.stores||[]; state.data.offers_updated=d.updated; offersLoaded=true;
+      if(!window.__SPLIT_INDEX){ state.data.stores=d.stores||[]; }
+      state.data.offers_updated=d.updated; offersLoaded=true;
     });
   }
   var offersPromise=null, splitStarted=false;
@@ -2719,13 +2720,18 @@
       var n=0; st.forEach(function(x){ if(x.name==="طلبات") return; n+=countFor(x); }); return n;
     };
     /* hide stores that carry no priced offers (e.g. branch-only listings) so a chip never opens an empty list */
+    var knownCount=function(x){
+      if(x._count!==undefined&&x._count!==null) return x._count;
+      if(x.count!==undefined&&x.count!==null) return x.count;
+      return null;
+    };
     var usable=st.filter(function(x){
-      if((x._count||0)>0) return true;
-      if(x._count===0 || x._count===undefined){ return countFor(x)>0 && !(x.note && /فروع/.test(x.note)); }
-      return false;
+      var kc=knownCount(x);
+      if(kc!==null) return kc>0;
+      return countFor(x)>0 && !(x.note && /فروع/.test(x.note));
     });
-    var idxTotal=st.reduce(function(a,x){ return a+(x._count||0); },0);
-    var items=[{k:"all",label:"كل المتاجر",n:(qn?allN():(idxTotal||total))}].concat(usable.map(function(x){return {k:x.name,label:x.name,n:(x._count!==undefined&&x._count!==null?x._count:countFor(x))};}));
+    var idxTotal=st.reduce(function(a,x){ var kc=knownCount(x); return a+(kc||0); },0);
+    var items=[{k:"all",label:"كل المتاجر",n:(qn?allN():(idxTotal||total))}].concat(usable.map(function(x){var kc=knownCount(x);return {k:x.name,label:x.name,n:(kc!==null?kc:countFor(x))};}));
     items.forEach(function(it){
       var b=el("button","chip"+(state.store===it.k?" active":""),it.label);
       var isPh=(it.k!=="all") && st.some(function(x){return x.name===it.k && x.placeholder;});
