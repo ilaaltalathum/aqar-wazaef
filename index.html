@@ -151,6 +151,14 @@
   html[data-theme="dark"] #navdrawer a:hover,html[data-theme="dark"] #navdrawer a.cur{background:#232c36}
   #secbar{position:sticky;top:0;z-index:120;display:none;align-items:center;justify-content:space-between;gap:10px;width:min(100% - 24px,1600px);margin:8px auto;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 24px -20px rgba(8,38,36,.6)}
   #secbar.show{display:flex}
+  body.wallmode #secbar{display:none !important}
+  footer{background:var(--card);color:var(--ink);border-top:1px solid var(--line);padding:14px 0 18px;margin-top:8px}
+  footer p{margin:4px 0;font-size:.82rem;color:var(--muted)}
+  footer .sig{font-weight:900;color:var(--ink)}
+  #aboutSite{margin:10px auto 12px !important;max-width:none !important}
+  #aboutSite details{background:transparent !important;border:0 !important;padding:0 !important;text-align:center}
+  #aboutSite summary{font-size:.8rem !important;color:var(--muted);font-weight:800}
+  #aboutSite details[open]{background:var(--card) !important;border:1px solid var(--line) !important;padding:12px 16px !important;text-align:start;border-radius:14px}
   body.wallmode #swall .stile{min-height:132px}
   body.wallmode #swall .stile .snm{font-size:1.05rem}
   body.wallmode #swall .stile .scnt{font-size:1.7rem}
@@ -184,7 +192,14 @@
   #swall .stile.nop::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px)}
   @media(max-width:520px){#swall{grid-template-columns:repeat(2,1fr);gap:8px}#swall .stile{min-height:92px}}
   #tickerBar{height:38px;overflow:hidden;background:var(--card);border-block:1px solid var(--line);position:relative}
+  #tickerBar{display:flex;align-items:center;gap:6px;padding:0 6px}
+  #tickerBar .tview{flex:1 1 auto;overflow:hidden;min-width:0}
   #tickerBar .tickertrack{display:flex;align-items:center;gap:26px;white-space:nowrap;padding:9px 0;font-size:.82rem;font-weight:700;animation:tickmove 48s linear infinite;will-change:transform}
+  #tickerBar.slow .tickertrack{animation-duration:90s}
+  #tickerBar.fast .tickertrack{animation-duration:22s}
+  #tickerBar.paused .tickertrack{animation-play-state:paused}
+  #tickerBar .tbtn{border:0;background:var(--chip,#eef2f2);color:var(--ink);font-family:inherit;font-weight:900;font-size:.9rem;width:28px;height:28px;border-radius:9px;cursor:pointer;flex:0 0 auto;line-height:1}
+  #tickerBar .tspeed{width:auto;padding:0 8px;font-size:.7rem}
   #tickerBar:hover .tickertrack,#tickerBar:active .tickertrack,#tickerBar:focus-within .tickertrack{animation-play-state:paused}
   #tickerBar a{color:var(--ink);text-decoration:none}
   #tickerBar a:hover{text-decoration:underline}
@@ -575,7 +590,12 @@
 </header>
 
 
-<div id="tickerBar" hidden aria-label="آخر الأخبار والعروض"><div class="tickertrack" id="tickerTrack"></div></div>
+<div id="tickerBar" hidden aria-label="آخر الأخبار والعروض">
+  <button type="button" id="tPrev" class="tbtn" aria-label="السابق">›</button>
+  <div class="tview"><div class="tickertrack" id="tickerTrack"></div></div>
+  <button type="button" id="tNext" class="tbtn" aria-label="التالي">‹</button>
+  <button type="button" id="tSpeed" class="tbtn tspeed" aria-label="سرعة الشريط">عادي</button>
+</div>
 <div id="swall" hidden aria-label="أقسام الموقع"></div>
 <div id="secbar"><span class="secnow" id="secnow">عقارات وأراضي</span><button type="button" id="secback">الأقسام ▴</button></div>
 <button type="button" id="navfab" aria-label="كل الأقسام" aria-expanded="false">☰</button>
@@ -835,7 +855,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1250-ce4bf7";
+  var BUILD = "2026-12-23-1253-0bb308";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4722,6 +4742,27 @@
         tr.appendChild(a);
       });
       bar.hidden=false;
+      var prev=document.getElementById("tPrev"), next=document.getElementById("tNext"), sp=document.getElementById("tSpeed");
+      var SPEEDS=["عادي","سريع","بطيء"], CLS=["","fast","slow"];
+      var si=parseInt(localStorage.getItem("aq_tick_speed")||"0",10)||0;
+      function applySpeed(){ bar.classList.remove("fast","slow"); if(CLS[si]) bar.classList.add(CLS[si]); sp.textContent=SPEEDS[si]; }
+      applySpeed();
+      sp.addEventListener("click",function(){ si=(si+1)%3; localStorage.setItem("aq_tick_speed",String(si)); applySpeed(); });
+      function nudge(dir){
+        var view=bar.querySelector(".tview"); if(!view) return;
+        bar.classList.add("paused");
+        var step=Math.max(120,Math.round(view.clientWidth*0.6));
+        view.scrollBy({left:dir*step,behavior:"smooth"});
+        clearTimeout(nudge._h); nudge._h=setTimeout(function(){ bar.classList.remove("paused"); },2500);
+      }
+      if(prev) prev.addEventListener("click",function(){ nudge(1); });
+      if(next) next.addEventListener("click",function(){ nudge(-1); });
+      var vw=bar.querySelector(".tview");
+      if(vw){
+        var sx=0;
+        vw.addEventListener("touchstart",function(e){ sx=e.touches[0].clientX; bar.classList.add("paused"); },{passive:true});
+        vw.addEventListener("touchend",function(e){ var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>30){ nudge(dx>0?-1:1); } else { bar.classList.remove("paused"); } },{passive:true});
+      }
     }).catch(function(){ bar.hidden=true; });
   }
   if(window.requestIdleCallback) requestIdleCallback(initTicker,{timeout:2500}); else setTimeout(initTicker,1500);
@@ -4753,7 +4794,10 @@
         var sp=sparkline(sc.spark); if(sp){ var sb=document.createElement("span"); sb.className="sspk"; sb.innerHTML=sp; a.appendChild(sb); }
         var inn=document.createElement("div"); inn.className="sin";
         var nm=document.createElement("div"); nm.className="snm"; nm.textContent=sc.name; inn.appendChild(nm);
-        var cn=document.createElement("div"); cn.className="scnt"; cn.textContent=(sc.count===null||sc.count===undefined)?"مش معلن":arNum(sc.count,0); inn.appendChild(cn);
+        var cn=document.createElement("div"); cn.className="scnt";
+        var cntTxt=(sc.count===null||sc.count===undefined)?"مش معلن":((sc.count===0)?"مفيش بيانات":arNum(sc.count,0));
+        cn.textContent=cntTxt; inn.appendChild(cn);
+        if(sc.count===0){ a.style.opacity=".72"; }
         a.appendChild(inn);
         a.addEventListener("click",function(ev){
           var t=document.querySelector('.tab[data-tab="'+sc.key+'"]');
@@ -4859,7 +4903,8 @@
       var a=ev.target.closest? ev.target.closest('a[href="#all"]'):null;
       if(a){ ev.preventDefault(); window.__showWall(); }
     },true); }
-    if(!location.hash){ setTimeout(function(){ if(!location.hash) window.__showWall(); },600); }
+    function home(){ if(!location.hash && !document.body.classList.contains("wallmode")) window.__showWall(); }
+    home(); setTimeout(home,400); window.addEventListener("load",home);
   })();
 
   // right drawer nav
