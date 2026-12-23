@@ -331,7 +331,7 @@
   .lbcnt{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.94);color:#0b1a19;font-weight:800;font-size:.9rem;padding:7px 16px;border-radius:999px;z-index:302;font-variant-numeric:tabular-nums}
   .lbcnt[hidden]{display:none}
   body.lblock{overflow:hidden}
-  #panel-apts .filters{position:sticky;top:0;z-index:60;background:var(--bg,#f6f8f8);padding:6px 0 8px;margin:0 0 8px}
+  .panel .filters,section[id^="panel-"] .filters{position:sticky;top:0;z-index:60;background:var(--bg,#f6f8f8);padding:6px 0 8px;margin:0 0 8px}
   @media(min-width:900px){#panel-apts .filters{top:0}}
 </style>
 <script>
@@ -560,7 +560,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0731-df8cda";
+  var BUILD = "2026-12-23-0733-a0fe6c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2039,8 +2039,12 @@
         head.appendChild(el("div","storename","نتايج طلبك: "+(j.scope||"")));
         head.appendChild(el("span","badge",fmt(j.count)+" إعلان"));
         host.appendChild(head);
-        host.appendChild(el("p","desc","اتأكدنا منه: "+seenLabel(j.updated_at)+" · مرتب من الأرخص"));
-        if(j.status){ host.appendChild(el("p","desc",j.status)); }
+        var BODY=el("div","resbody"); BODY.hidden=true;
+        var rbtn=el("button","pbtn","اعرض التفاصيل ▾"); rbtn.type="button";
+        rbtn.onclick=function(){ BODY.hidden=!BODY.hidden; rbtn.textContent=BODY.hidden?"اعرض التفاصيل ▾":"اقفل التفاصيل ▴"; };
+        host.appendChild(rbtn); host.appendChild(BODY);
+        BODY.appendChild(el("p","desc","اتأكدنا منه: "+seenLabel(j.updated_at)+" · مرتب من الأرخص"));
+        if(j.status){ BODY.appendChild(el("p","desc",j.status)); }
         (j.items||[]).slice(0,24).forEach(function(it){
           var row=el("div","resrow");
           var imgsList=(it.images&&it.images.length)?it.images:(it.img?[it.img]:[]);
@@ -2088,7 +2092,7 @@
           if(it.url){ var a=el("a","go","الإعلان ↗"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; acts.appendChild(a); }
           else acts.appendChild(el("span","badge","مفيش لينك"));
           row.appendChild(acts);
-          host.appendChild(row);
+          BODY.appendChild(row);
         });
         arabize(host);
       })
@@ -2223,19 +2227,57 @@
       arabize(box);
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل كتالوج الملابس دلوقتي.</div>'; });
   }
+  var SHOES=null;
   function renderShoes(gender){
-    var chips=$("shoesChips");
-    if(chips){
-      chips.innerHTML="";
-      [{k:"all",l:"الكل"},{k:"men",l:"رجالي"},{k:"women",l:"حريمي"},{k:"kids",l:"أطفالي"}].forEach(function(c){
-        var b=el("button","chip"+(gender===c.k?" active":""),c.l);
-        b.type="button"; b.onclick=function(){ state.gender=c.k; renderShoes(c.k); };
-        chips.appendChild(b);
+    var box=$("shoesBody"), chips=$("shoesChips"), meta=$("shoesMeta");
+    function paint(){
+      var all=(SHOES&&SHOES.items)||[];
+      var cnt={all:all.length,men:0,women:0,kids:0};
+      all.forEach(function(x){ if(cnt[x.gender]!=null) cnt[x.gender]++; });
+      if(chips){ chips.innerHTML="";
+        [{k:"all",l:"الكل"},{k:"men",l:"رجالي"},{k:"women",l:"حريمي"},{k:"kids",l:"أطفالي"}].forEach(function(c){
+          var b=el("button","chip"+(gender===c.k?" active":""),c.l+fmt(cnt[c.k]||0));
+          b.type="button"; b.onclick=function(){ state.gender=c.k; renderShoes(c.k); };
+          chips.appendChild(b);
+        });
+      }
+      var items=all.filter(function(x){ return gender==="all"||x.gender===gender; })
+                   .sort(function(p,q){ return p.price-q.price; });
+      box.innerHTML="";
+      if(!items.length){ box.innerHTML='<div class="empty">مفيش أحذية في القسم ده دلوقتي.</div>'; }
+      items.forEach(function(x){
+        var c=el("article","card");
+        if(x.img){
+          var iw=el("div","galwrap");
+          var im=document.createElement("img"); im.src=absUrl(x.img); im.alt=x.title||""; im.loading="lazy"; im.decoding="async";
+          im.style.cssText="width:100%;height:190px;object-fit:cover;border-radius:12px;display:block;background:#eef2f7";
+          iw.appendChild(im); c.appendChild(iw);
+        } else {
+          var ph=el("div","noph","مفيش صورة");
+          ph.style.cssText="height:120px;display:flex;align-items:center;justify-content:center;background:#f1f5f9;border-radius:12px;color:#64748b;font-weight:700";
+          c.appendChild(ph);
+        }
+        var p=el("div","price",fmtMoney(x.price)); p.setAttribute("data-num","1");
+        if(x.price_before&&x.price_before>x.price){
+          p.appendChild(el("small","old",fmtMoney(x.price_before)));
+          if(x.discount) p.appendChild(el("span","disc",fmt(x.discount)+"٪"));
+        }
+        c.appendChild(p);
+        c.appendChild(el("div","ititle",x.title||""));
+        if(x.size_range) c.appendChild(el("div","posted","المقاسات: "+x.size_range));
+        c.appendChild(el("div","posted","المتجر: نون"+(x.in_stock?" · متاح":" · مش متاح")));
+        c.appendChild(relLine("نازل", x.posted_at, "تاريخ الإعلان مش منشور على نون"));
+        c.appendChild(relLine("آخر تأكيد", x.checked_at, "مش متاح"));
+        if(x.url){ var a2=el("a","go","العرض على نون ↗"); a2.href=x.url; a2.target="_blank"; a2.rel="noopener nofollow"; c.appendChild(a2); }
+        box.appendChild(c);
       });
+      if(meta) meta.textContent=fmt(items.length)+" قطعة · المصدر: "+(SHOES&&SHOES.source||"نون");
+      arabize(box);
     }
-    var box=$("shoesBody"); if(!box) return;
-    box.innerHTML='<div class="empty">لسه مفيش أحذية — كتالوج الأحذية بيتبني (سنيكرز · كلاسيك · رياضي · صندل · بوت) وهيظهر هنا أول ما يوصل.</div>';
-    var m=$("shoesMeta"); if(m) m.textContent="";
+    if(SHOES){ paint(); return; }
+    box.innerHTML='<div class="empty">بنجهّز كتالوج الأحذية…</div>';
+    loadJson("shoes.json").then(function(j){ SHOES=j; paint(); })
+      .catch(function(){ box.innerHTML='<div class="empty">مفيش بيانات أحذية متاحة دلوقتي.</div>'; });
   }
   function renderHousing(mode){
     var chips=$("housingChips");

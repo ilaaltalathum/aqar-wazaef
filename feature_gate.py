@@ -5,9 +5,11 @@
 import json, sys, io, os, datetime
 F = json.load(io.open('features.json', encoding='utf-8'))
 src = io.open('index.html', encoding='utf-8').read()
+import re
 def check(c):
-    if c['type'] == 'js':
-        return c['v'] in src
+    if c['type'] == 'filters_first':
+        m = re.search(r'<section id="panel-%s"[^>]*>\s*<div class="filters"' % re.escape(c['v']), src)
+        return bool(m)
     return c['v'] in src
 ok, bad = [], []
 for f in F['features']:

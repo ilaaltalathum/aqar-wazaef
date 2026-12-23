@@ -1,33 +1,424 @@
 {
-  "updated": "2026-12-23",
-  "note": "كل ميزة ليها check. required=true معناها لو فشلت مفيش نشر. checks: css=سطر CSS لازم يوجد، sel=مُعرّف/كلاس لازم يوجد، js=اسم دالة لازم يوجد، attr=data-attribute",
-  "features": [
-    {"id":"dark-mode","required":true,"checks":[{"type":"css","v":"html[data-theme=\"dark\"]"},{"type":"js","v":"data-theme"}]},
-    {"id":"lang-toggle","required":true,"checks":[{"type":"js","v":"setLang"}]},
-    {"id":"area-filter","required":true,"checks":[{"type":"sel","v":"id=\"areaChips\""},{"type":"js","v":"renderChips"}]},
-    {"id":"search","required":true,"checks":[{"type":"sel","v":"id=\"q\""},{"type":"js","v":"search"}]},
-    {"id":"sort","required":true,"checks":[{"type":"sel","v":"id=\"sort\""}]},
-    {"id":"refresh","required":true,"checks":[{"type":"js","v":"btn-refresh"}]},
-    {"id":"cart","required":true,"checks":[{"type":"sel","v":"id=\"cartPanel\""}]},
-    {"id":"compare","required":true,"checks":[{"type":"sel","v":"id=\"panel-cmp\""}]},
-    {"id":"lightbox","required":true,"checks":[{"type":"css","v":".lb.open"},{"type":"js","v":"window.__lb"}]},
-    {"id":"lightbox-nav","required":true,"checks":[{"type":"css","v":".lbnav"},{"type":"js","v":"function go(d)"}]},
-    {"id":"pwa-manifest","required":true,"checks":[{"type":"sel","v":"rel=\"manifest\""}]},
-    {"id":"fx-equivalents","required":true,"checks":[{"type":"js","v":"function fmtFx("},{"type":"js","v":"var FX={sar:"}]},
-    {"id":"posted-age","required":true,"checks":[{"type":"js","v":"function relAge("},{"type":"js","v":"function parseArRel("}]},
-    {"id":"card-stack","required":true,"checks":[{"type":"css","v":".card .top{display:flex;flex-direction:column"}]},
-    {"id":"tab-apts","required":true,"checks":[{"type":"sel","v":"data-tab=\"apts\""}]},
-    {"id":"tab-jobs","required":true,"checks":[{"type":"sel","v":"data-tab=\"jobs\""}]},
-    {"id":"tab-offers","required":true,"checks":[{"type":"sel","v":"data-tab=\"offers\""}]},
-    {"id":"tab-cmp","required":true,"checks":[{"type":"sel","v":"data-tab=\"cmp\""}]},
-    {"id":"tab-fx","required":true,"checks":[{"type":"sel","v":"data-tab=\"fx\""}]},
-    {"id":"tab-gold","required":true,"checks":[{"type":"sel","v":"data-tab=\"gold\""}]},
-    {"id":"tab-jewel","required":true,"checks":[{"type":"sel","v":"data-tab=\"jewel\""}]},
-    {"id":"tab-clothes","required":true,"checks":[{"type":"sel","v":"data-tab=\"clothes\""}]},
-    {"id":"tab-shoes","required":true,"checks":[{"type":"sel","v":"data-tab=\"shoes\""}]},
-    {"id":"tab-gov","required":true,"checks":[{"type":"sel","v":"data-tab=\"housing\""}]},
-    {"id":"tab-courses","required":true,"checks":[{"type":"sel","v":"data-tab=\"courses\""}]},
-    {"id":"tab-used","required":true,"checks":[{"type":"sel","v":"data-tab=\"used\""}]},
-    {"id":"tab-hajj","required":false,"checks":[{"type":"sel","v":"data-tab=\"hajj\""}]}
-  ]
+ "updated": "2026-12-23",
+ "note": "كل ميزة ليها check. required=true معناها لو فشلت مفيش نشر. checks: css=سطر CSS لازم يوجد، sel=مُعرّف/كلاس لازم يوجد، js=اسم دالة لازم يوجد، attr=data-attribute",
+ "features": [
+  {
+   "id": "dark-mode",
+   "required": true,
+   "checks": [
+    {
+     "type": "css",
+     "v": "html[data-theme=\"dark\"]"
+    },
+    {
+     "type": "js",
+     "v": "data-theme"
+    }
+   ]
+  },
+  {
+   "id": "lang-toggle",
+   "required": true,
+   "checks": [
+    {
+     "type": "js",
+     "v": "setLang"
+    }
+   ]
+  },
+  {
+   "id": "area-filter",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "id=\"areaChips\""
+    },
+    {
+     "type": "js",
+     "v": "renderChips"
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "id=\"q\""
+    },
+    {
+     "type": "js",
+     "v": "search"
+    }
+   ]
+  },
+  {
+   "id": "sort",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "id=\"sort\""
+    }
+   ]
+  },
+  {
+   "id": "refresh",
+   "required": true,
+   "checks": [
+    {
+     "type": "js",
+     "v": "btn-refresh"
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "id=\"cartPanel\""
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "id=\"panel-cmp\""
+    }
+   ]
+  },
+  {
+   "id": "lightbox",
+   "required": true,
+   "checks": [
+    {
+     "type": "css",
+     "v": ".lb.open"
+    },
+    {
+     "type": "js",
+     "v": "window.__lb"
+    }
+   ]
+  },
+  {
+   "id": "lightbox-nav",
+   "required": true,
+   "checks": [
+    {
+     "type": "css",
+     "v": ".lbnav"
+    },
+    {
+     "type": "js",
+     "v": "function go(d)"
+    }
+   ]
+  },
+  {
+   "id": "pwa-manifest",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "rel=\"manifest\""
+    }
+   ]
+  },
+  {
+   "id": "fx-equivalents",
+   "required": true,
+   "checks": [
+    {
+     "type": "js",
+     "v": "function fmtFx("
+    },
+    {
+     "type": "js",
+     "v": "var FX={sar:"
+    }
+   ]
+  },
+  {
+   "id": "posted-age",
+   "required": true,
+   "checks": [
+    {
+     "type": "js",
+     "v": "function relAge("
+    },
+    {
+     "type": "js",
+     "v": "function parseArRel("
+    }
+   ]
+  },
+  {
+   "id": "card-stack",
+   "required": true,
+   "checks": [
+    {
+     "type": "css",
+     "v": ".card .top{display:flex;flex-direction:column"
+    }
+   ]
+  },
+  {
+   "id": "tab-apts",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"apts\""
+    }
+   ]
+  },
+  {
+   "id": "tab-jobs",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"jobs\""
+    }
+   ]
+  },
+  {
+   "id": "tab-offers",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"offers\""
+    }
+   ]
+  },
+  {
+   "id": "tab-cmp",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"cmp\""
+    }
+   ]
+  },
+  {
+   "id": "tab-fx",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"fx\""
+    }
+   ]
+  },
+  {
+   "id": "tab-gold",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"gold\""
+    }
+   ]
+  },
+  {
+   "id": "tab-jewel",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"jewel\""
+    }
+   ]
+  },
+  {
+   "id": "tab-clothes",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"clothes\""
+    }
+   ]
+  },
+  {
+   "id": "tab-shoes",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"shoes\""
+    }
+   ]
+  },
+  {
+   "id": "tab-gov",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"housing\""
+    }
+   ]
+  },
+  {
+   "id": "tab-courses",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"courses\""
+    }
+   ]
+  },
+  {
+   "id": "tab-used",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"used\""
+    }
+   ]
+  },
+  {
+   "id": "tab-hajj",
+   "required": false,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "data-tab=\"hajj\""
+    }
+   ]
+  },
+  {
+   "id": "filters-first-apts",
+   "required": true,
+   "checks": [
+    {
+     "type": "filters_first",
+     "v": "apts"
+    }
+   ]
+  },
+  {
+   "id": "filters-first-jobs",
+   "required": true,
+   "checks": [
+    {
+     "type": "filters_first",
+     "v": "jobs"
+    }
+   ]
+  },
+  {
+   "id": "filters-first-offers",
+   "required": true,
+   "checks": [
+    {
+     "type": "filters_first",
+     "v": "offers"
+    }
+   ]
+  },
+  {
+   "id": "filters-first-cmp",
+   "required": true,
+   "checks": [
+    {
+     "type": "filters_first",
+     "v": "cmp"
+    }
+   ]
+  },
+  {
+   "id": "filters-first-fx",
+   "required": true,
+   "checks": [
+    {
+     "type": "filters_first",
+     "v": "fx"
+    }
+   ]
+  },
+  {
+   "id": "filters-first-gold",
+   "required": true,
+   "checks": [
+    {
+     "type": "filters_first",
+     "v": "gold"
+    }
+   ]
+  },
+  {
+   "id": "filters-first-jewel",
+   "required": true,
+   "checks": [
+    {
+     "type": "filters_first",
+     "v": "jewel"
+    }
+   ]
+  },
+  {
+   "id": "filters-first-clothes",
+   "required": true,
+   "checks": [
+    {
+     "type": "filters_first",
+     "v": "clothes"
+    }
+   ]
+  },
+  {
+   "id": "filters-first-shoes",
+   "required": true,
+   "checks": [
+    {
+     "type": "filters_first",
+     "v": "shoes"
+    }
+   ]
+  },
+  {
+   "id": "filters-first-housing",
+   "required": true,
+   "checks": [
+    {
+     "type": "filters_first",
+     "v": "housing"
+    }
+   ]
+  },
+  {
+   "id": "filters-first-courses",
+   "required": true,
+   "checks": [
+    {
+     "type": "filters_first",
+     "v": "courses"
+    }
+   ]
+  },
+  {
+   "id": "filters-first-used",
+   "required": true,
+   "checks": [
+    {
+     "type": "filters_first",
+     "v": "used"
+    }
+   ]
+  }
+ ]
 }
