@@ -665,7 +665,7 @@
   #panel-apts #aptFields{display:none !important}
   #aptResults[hidden]{display:none !important}
   .fxtop{display:flex;gap:8px;align-items:center;min-width:0}
-  .fxquick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity;flex:1 1 auto;min-width:0}
+  .fxquick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity;flex:1 1 auto;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px);mask-image:linear-gradient(90deg,transparent 0,#000 22px)}
   .fxquick::-webkit-scrollbar{display:none;height:0}
   .fxc{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);font-family:inherit;font-size:.79rem;font-weight:800;padding:7px 11px;border-radius:999px;min-height:36px;white-space:nowrap;scroll-snap-align:start;cursor:pointer}
   .fxc .n{color:var(--muted);font-weight:700;font-size:.76rem;font-variant-numeric:tabular-nums}
@@ -673,14 +673,14 @@
   html[data-theme="dark"] .fxc{background:#232c36;color:#dfe5ea;border-color:#38424f}
   .fxc.ghost{border-style:dashed;color:var(--muted)}
   .fxc .x{color:#b91c1c;font-weight:900;margin-inline-start:2px}
-  .fxsum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:2px 0 4px;min-width:0}
+  .fxsum{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;padding:2px 0 4px;min-width:0}
   .fxsumlist{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 auto;min-width:0;overflow:visible}
-  .fxsum .fxc .lbl{display:inline-block;flex:0 1 auto;min-width:0;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+  .fxsum .fxc .lbl{display:inline-block;flex:0 1 auto;min-width:0;max-width:36vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
   .fxsum .fxc .x{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:44px;font-size:1.05rem;font-weight:900;margin:0;padding:0;vertical-align:middle;flex:0 0 auto}
   .fxsum[hidden]{display:none}
-  .fxsum .fxc{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:800;max-width:58vw;min-height:44px;padding:0 2px 0 9px;overflow:hidden;align-items:center;font-size:.76rem}
+  .fxsum .fxc{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:800;max-width:52vw;min-height:44px;padding:0 2px 0 8px;overflow:hidden;align-items:center;font-size:.74rem}
   .fxsum .fxc .x{color:#ffe3e3}
-  .fxsum .fxc.clr{background:transparent;color:var(--brand-2);border-color:var(--line);font-weight:900;flex:0 0 auto;min-height:44px;padding:0 8px;white-space:nowrap;max-width:none;font-size:.72rem;font-weight:900}
+  .fxsum .fxc.clr{background:transparent;color:var(--brand-2);border-color:var(--line);font-weight:900;flex:0 0 auto;min-height:44px;min-width:52px;padding:0 10px;justify-content:center;white-space:nowrap;max-width:none;font-size:.74rem;font-weight:900;line-height:1}
   .fxbox{border:1px solid var(--line);background:var(--card,#fff);border-radius:16px;padding:6px 12px}
   body.fxlock{overflow:hidden}
   html[data-theme="dark"] .fxbox{background:#1c242c;border-color:#2c3641}
@@ -1220,7 +1220,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-2346-96a310";
+  var BUILD = "2026-12-23-2348-13f53f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5759,6 +5759,10 @@ var FXAPT=(function(){
     host.innerHTML="";
     if(!items.length){ host.hidden=true; return; }
     host.hidden=false;
+    var clr=el("button","fxc clr","مسح"); clr.type="button";
+    clr.setAttribute("aria-label","مسح كل الفلاتر"); clr.title="مسح كل الفلاتر";
+    clr.onclick=clearAll;
+    host.appendChild(clr);
     var list=el("div","fxsumlist");
     var MAX=3, extra=0, shown=items;
     if(items.length>MAX){ shown=items.slice(0,2); extra=items.length-2; }
@@ -5771,15 +5775,12 @@ var FXAPT=(function(){
       list.appendChild(b);
     });
     if(extra>0){
-      var more=el("button","fxc on","+"+fmt(extra)+" فلتر"); more.type="button";
+      var more=el("button","fxc on","+"+fmt(extra)+" فلتر \u25BE"); more.type="button";
       more.setAttribute("aria-label","فيه "+fmt(extra)+" فلتر كمان — افتح كل الفلاتر");
       more.onclick=openSheet;
       list.appendChild(more);
     }
     host.appendChild(list);
-    var clr=el("button","fxc clr","مسح الكل"); clr.type="button";
-    clr.onclick=clearAll;
-    host.appendChild(clr);
   }
 
   /* ---------- quick chips ---------- */
