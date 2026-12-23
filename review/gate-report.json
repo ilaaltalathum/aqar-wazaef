@@ -1,6 +1,6 @@
 {
- "at": "2026-12-23T07:30:35+02:00",
- "total": 27,
+ "at": "2026-12-23T07:52:06+02:00",
+ "total": 40,
  "passed": [
   "dark-mode",
   "area-filter",
@@ -26,7 +26,20 @@
   "tab-shoes",
   "tab-gov",
   "tab-courses",
-  "tab-used"
+  "tab-used",
+  "filters-first-apts",
+  "filters-first-jobs",
+  "filters-first-offers",
+  "filters-first-cmp",
+  "filters-first-fx",
+  "filters-first-gold",
+  "filters-first-jewel",
+  "filters-first-clothes",
+  "filters-first-shoes",
+  "filters-first-housing",
+  "filters-first-courses",
+  "filters-first-used",
+  "tab-counts"
  ],
  "failed": [
   {

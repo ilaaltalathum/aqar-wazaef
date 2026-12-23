@@ -419,6 +419,60 @@
      "v": "used"
     }
    ]
+  },
+  {
+   "id": "tab-counts",
+   "required": true,
+   "checks": [
+    {
+     "type": "sel",
+     "v": "id=\"n-apts\""
+    },
+    {
+     "type": "sel",
+     "v": "id=\"n-jobs\""
+    },
+    {
+     "type": "sel",
+     "v": "id=\"n-offers\""
+    },
+    {
+     "type": "sel",
+     "v": "id=\"n-cmp\""
+    },
+    {
+     "type": "sel",
+     "v": "id=\"n-fx\""
+    },
+    {
+     "type": "sel",
+     "v": "id=\"n-gold\""
+    },
+    {
+     "type": "sel",
+     "v": "id=\"n-jewel\""
+    },
+    {
+     "type": "sel",
+     "v": "id=\"n-clothes\""
+    },
+    {
+     "type": "sel",
+     "v": "id=\"n-shoes\""
+    },
+    {
+     "type": "sel",
+     "v": "id=\"n-housing\""
+    },
+    {
+     "type": "sel",
+     "v": "id=\"n-courses\""
+    },
+    {
+     "type": "sel",
+     "v": "id=\"n-used\""
+    }
+   ]
   }
  ]
 }
