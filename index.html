@@ -568,6 +568,9 @@
       <div id="liveProg" hidden></div>
       <div class="resultcount" id="liveOut" hidden></div>
       <div class="chips" id="storeChips"></div>
+      <div class="chips" id="delivChips"></div>
+      <div class="card" id="storesPage" hidden></div>
+      <button type="button" class="pbtn" id="storesToggle" style="margin:6px auto 10px;display:block">المتاجر والتوصيل ▾</button>
       <div class="chips" id="catChips"></div>
       <div class="chips" id="discChips"></div>
       <div class="chips" id="priceChips"></div>
@@ -613,7 +616,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1000-8ccb3a";
+  var BUILD = "2026-12-23-1003-edc1f7";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1843,6 +1846,58 @@
       .then(function(r){ return r.json(); })
       .then(function(j){ st.offers=(j&&j.offers)?j.offers:[]; st._full=true; })
       .catch(function(){ st._full=true; });
+  }
+  var DELIVF="all";
+  function renderStoresPage(){
+    var host=$("storesPage"); if(!host) return;
+    fetch("stores.json?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        var all=j.stores||[];
+        var chips=$("delivChips");
+        if(chips){
+          chips.innerHTML="";
+          var g=el("div","fgroup"); g.appendChild(el("span","flabel","التوصيل للمطرية"));
+          [["all","الكل",all.length],["yes","بيوصل",all.filter(function(x){return x.delivers===true;}).length],
+           ["no","مش بيوصل",all.filter(function(x){return x.delivers===false;}).length],
+           ["unk","مش معلن",all.filter(function(x){return x.delivers===null||x.delivers===undefined;}).length]].forEach(function(c){
+            var b=el("button","chip"+(DELIVF===c[0]?" active":""),c[1]+fmt(c[2]));
+            b.type="button"; b.onclick=function(){ DELIVF=c[0]; renderStoresPage(); }; g.appendChild(b);
+          });
+          chips.appendChild(g);
+        }
+        var list=all.filter(function(x){
+          if(DELIVF==="all") return true;
+          if(DELIVF==="yes") return x.delivers===true;
+          if(DELIVF==="no") return x.delivers===false;
+          return x.delivers===null||x.delivers===undefined;
+        });
+        host.innerHTML="";
+        var head=el("div","storehead");
+        head.appendChild(el("div","storename","المتاجر والتوصيل ("+fmt(all.length)+")"));
+        host.appendChild(head);
+        list.forEach(function(x){
+          var row=el("div","resrow");
+          var nm=el("div",null,x.name+" — "+fmt(x.count)+" عرض");
+          nm.style.fontWeight="800";
+          row.appendChild(nm);
+          var st=x.delivers===true?"بيوصل":(x.delivers===false?"مش بيوصل":"مش معلن");
+          var bd=el("span","badge "+(x.delivers===true?"hire":(x.delivers===false?"contract":"src")),st);
+          row.appendChild(bd);
+          if(x.reason){ var rs=el("div","cmpt",x.reason); rs.style.fontSize=".82rem"; row.appendChild(rs); }
+          if(x.modes){ row.appendChild(el("div","cmpt","أنواع التوصيل: "+x.modes)); }
+          host.appendChild(row);
+        });
+        arabize(host);
+      })
+      .catch(function(){ host.innerHTML='<div class="posted">مش قادرين نقرأ بيانات المتاجر دلوقتي.</div>'; });
+  }
+  function toggleStoresPage(){
+    var p=$("storesPage"), b=$("storesToggle");
+    if(!p||!b) return;
+    p.hidden=!p.hidden;
+    b.textContent=p.hidden?"المتاجر والتوصيل ▾":"اقفل المتاجر ▴";
+    if(!p.hidden) renderStoresPage();
   }
   function renderStores(){
     stampStores();
@@ -3731,7 +3786,7 @@
       state.tab=t.getAttribute("data-tab");
       document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x===t);});
       document.querySelectorAll('section[id^="panel-"]').forEach(function(pn){ pn.hidden = (pn.id !== "panel-"+state.tab); });
-      if(state.tab==="offers"){ renderBranches(); renderCmpBox(); ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); }); }
+      if(state.tab==="offers"){ renderBranches(); renderCmpBox(); var stb=$("storesToggle"); if(stb&&!stb._wired){ stb._wired=true; stb.onclick=toggleStoresPage; } ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); }); }
       if(state.tab==="cmp"){ loadCross().then(function(){ renderCmp(); }); }
       if(state.tab==="apts"){ renderResults(); }
       if(state.tab==="fx"){ renderFx(); }
