@@ -151,6 +151,9 @@
   html[data-theme="dark"] #navdrawer a:hover,html[data-theme="dark"] #navdrawer a.cur{background:#232c36}
   #secbar{position:sticky;top:0;z-index:120;display:none;align-items:center;justify-content:space-between;gap:10px;width:min(100% - 24px,1600px);margin:8px auto;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 24px -20px rgba(8,38,36,.6)}
   #secbar.show{display:flex}
+  body.wallmode #swall .stile{min-height:132px}
+  body.wallmode #swall .stile .snm{font-size:1.05rem}
+  body.wallmode #swall .stile .scnt{font-size:1.7rem}
   #secbar .secnow{font-weight:900;font-size:.92rem;color:var(--ink)}
   #secbar button{border:0;background:var(--brand);color:#fff;font-family:inherit;font-weight:900;font-size:.8rem;padding:7px 14px;border-radius:999px;cursor:pointer}
   html[data-theme="dark"] #secbar{background:#1a2029;border-color:#2a3340}
@@ -832,7 +835,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1248-b9c747";
+  var BUILD = "2026-12-23-1250-ce4bf7";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4834,6 +4837,29 @@
       if(b.textContent!==t) b.textContent=t;
     }
     setInterval(upd,1200); setTimeout(upd,800);
+  })();
+
+  // wall mode: the wall is the home state ("الكل" = all sections, no tab open)
+  (function(){
+    function panels(){ return [].slice.call(document.querySelectorAll('section[id^="panel-"]')); }
+    window.__showWall=function(){
+      panels().forEach(function(p){ p.hidden=true; });
+      document.body.classList.add("wallmode");
+      var w=document.getElementById("swall");
+      if(w){ [].slice.call(w.children).forEach(function(el){ if(el.classList&&el.classList.contains("stile")) el.style.display=""; }); w.scrollIntoView({behavior:"smooth",block:"start"}); }
+      if(location.hash) history.replaceState(null,"",location.pathname+location.search);
+    };
+    function leaveWall(){ document.body.classList.remove("wallmode"); }
+    document.addEventListener("click",function(ev){
+      var t=ev.target.closest? ev.target.closest(".tab,.stile"):null;
+      if(t) leaveWall();
+    },true);
+    var all=document.getElementById("navlist");
+    if(all){ document.addEventListener("click",function(ev){
+      var a=ev.target.closest? ev.target.closest('a[href="#all"]'):null;
+      if(a){ ev.preventDefault(); window.__showWall(); }
+    },true); }
+    if(!location.hash){ setTimeout(function(){ if(!location.hash) window.__showWall(); },600); }
   })();
 
   // right drawer nav
