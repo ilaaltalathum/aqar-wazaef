@@ -179,7 +179,8 @@
   body.wallmode #swall .stile{min-height:132px}
   body.wallmode #swall .stile .snm{font-size:1.05rem}
   body.wallmode #swall .stile .scnt{font-size:1.7rem}
-  #secbar .secnow{font-weight:900;font-size:.92rem;color:var(--ink)}
+  #secbar .secnow{font-weight:900;font-size:.92rem;color:var(--ink);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline-end:6px}
+  #secbar button{flex:0 0 auto;white-space:nowrap}
   #secbar button{border:0;background:var(--brand);color:#fff;font-family:inherit;font-weight:900;font-size:.8rem;padding:7px 14px;border-radius:999px;cursor:pointer}
   html[data-theme="dark"] #secbar{background:#1a2029;border-color:#2a3340}
   html[data-theme="dark"] #secbar .secnow{color:#e6e8ea}
@@ -279,6 +280,10 @@
   #pbPop .pblist button{display:block;width:100%;text-align:start;border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:.82rem;padding:6px 8px;border-radius:8px;cursor:pointer}
   #pbPop .pblist button:hover{background:rgba(15,118,110,.12)}
   @media(max-width:560px){#prayerBar{font-size:.72rem;gap:6px;padding:4px 8px;flex-wrap:wrap;white-space:normal;justify-content:space-between}#prayerBar .pbnext{flex:1 1 100%;order:3;font-size:.7rem}}
+  #panel-hajj #hajjRow{display:flex;gap:8px;flex-wrap:nowrap;align-items:center}
+  #panel-hajj #hajjRow input{flex:1 1 auto;min-width:0}
+  #panel-hajj #hajjRow select{flex:0 0 auto;max-width:46%}
+  #panel-hajj #hajjBody{padding-bottom:160px}
   #swall[hidden]{display:none !important}
   #swall{scroll-margin-top:12px}
   .tabsfade::before,.tabsfade::after{content:"";position:absolute;top:0;bottom:10px;width:26px;pointer-events:none;z-index:2}
@@ -867,7 +872,7 @@
 
   <section id="panel-hajj" hidden>
     <div class="filters">
-      <div class="row2">
+      <div class="row2" id="hajjRow">
         <input type="search" id="hajjQ" placeholder="دوّر على شركة أو فندق…" aria-label="بحث في الحج والعمرة">
         <select id="hajjSort" aria-label="ترتيب الباقات">
           <option value="price-asc">الأرخص</option>
@@ -880,7 +885,7 @@
       <div class="resultcount" id="hajjMeta">بيتحمّل…</div>
       <div class="pnote" id="hajjNote" style="margin-top:6px;font-size:.78rem"></div>
     </div>
-    <div class="grid" id="hajjBody"></div>
+    <div class="grid" id="hajjBody" style="padding-bottom:150px"></div>
     <div id="hajjExtra" style="max-width:900px;margin:14px auto"></div>
   </section>
 
@@ -997,7 +1002,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1730-119bf9";
+  var BUILD = "2026-12-23-1732-5ae2e0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
