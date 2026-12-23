@@ -1,0 +1,1 @@
+{"handled":[49,50,51],"handled_at":"2026-12-23T06:20+02:00","note":"anon key has INSERT only on search_requests (PATCH returns 401/42501); watermark kept here until GRANT UPDATE is given"}

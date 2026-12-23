@@ -1,0 +1,321 @@
+{
+ "updated": "",
+ "total": 7084,
+ "per_store": {
+  "نون": {
+   "offers": 300,
+   "img": 118,
+   "desc": 300
+  },
+  "نون مينتس — ٢٠ دقيقة": {
+   "offers": 300,
+   "img": 293,
+   "desc": 300
+  },
+  "كارفور": {
+   "offers": 300,
+   "img": 177,
+   "desc": 300
+  },
+  "كازيون": {
+   "offers": 69,
+   "img": 0,
+   "desc": 69
+  },
+  "٢بي": {
+   "offers": 296,
+   "img": 296,
+   "desc": 296
+  },
+  "بريدفاست": {
+   "offers": 49,
+   "img": 0,
+   "desc": 49
+  },
+  "الهنا ماركت": {
+   "offers": 10,
+   "img": 0,
+   "desc": 10
+  },
+  "جوميا": {
+   "offers": 300,
+   "img": 300,
+   "desc": 300
+  },
+  "أمازون مصر": {
+   "offers": 300,
+   "img": 300,
+   "desc": 300
+  },
+  "طلبات مارت": {
+   "offers": 179,
+   "img": 0,
+   "desc": 179
+  },
+  "جملة ماركت (فتح الله)": {
+   "offers": 40,
+   "img": 0,
+   "desc": 40
+  },
+  "TOWN TEAM": {
+   "offers": 300,
+   "img": 300,
+   "desc": 300
+  },
+  "ANTI BASIC": {
+   "offers": 54,
+   "img": 54,
+   "desc": 54
+  },
+  "ELBAYAT ELMASRY": {
+   "offers": 31,
+   "img": 31,
+   "desc": 31
+  },
+  "SHAGHAFF": {
+   "offers": 17,
+   "img": 17,
+   "desc": 17
+  },
+  "SUTRA": {
+   "offers": 80,
+   "img": 80,
+   "desc": 80
+  },
+  "WYA": {
+   "offers": 30,
+   "img": 30,
+   "desc": 30
+  },
+  "SHE STORE": {
+   "offers": 5,
+   "img": 5,
+   "desc": 5
+  },
+  "CHIC": {
+   "offers": 36,
+   "img": 36,
+   "desc": 36
+  },
+  "DALY DRESS": {
+   "offers": 300,
+   "img": 300,
+   "desc": 300
+  },
+  "OKHTEIN": {
+   "offers": 233,
+   "img": 233,
+   "desc": 233
+  },
+  "Modish": {
+   "offers": 57,
+   "img": 57,
+   "desc": 57
+  },
+  "PHILAN": {
+   "offers": 6,
+   "img": 6,
+   "desc": 6
+  },
+  "HEKA": {
+   "offers": 23,
+   "img": 23,
+   "desc": 23
+  },
+  "CREATIVE": {
+   "offers": 31,
+   "img": 31,
+   "desc": 31
+  },
+  "PHARAONIC": {
+   "offers": 12,
+   "img": 12,
+   "desc": 12
+  },
+  "QADIM": {
+   "offers": 25,
+   "img": 25,
+   "desc": 25
+  },
+  "ASHYA": {
+   "offers": 46,
+   "img": 46,
+   "desc": 46
+  },
+  "10UP": {
+   "offers": 9,
+   "img": 9,
+   "desc": 9
+  },
+  "AORS": {
+   "offers": 22,
+   "img": 22,
+   "desc": 22
+  },
+  "AXIS": {
+   "offers": 16,
+   "img": 16,
+   "desc": 16
+  },
+  "AYM": {
+   "offers": 95,
+   "img": 95,
+   "desc": 95
+  },
+  "DOCKLAND": {
+   "offers": 139,
+   "img": 139,
+   "desc": 139
+  },
+  "EL KHORDAWATY": {
+   "offers": 300,
+   "img": 300,
+   "desc": 300
+  },
+  "ELVIRA": {
+   "offers": 21,
+   "img": 21,
+   "desc": 21
+  },
+  "FABY": {
+   "offers": 10,
+   "img": 10,
+   "desc": 10
+  },
+  "FB1TZ1 JJ": {
+   "offers": 6,
+   "img": 6,
+   "desc": 6
+  },
+  "GANOFFICIAL": {
+   "offers": 58,
+   "img": 58,
+   "desc": 58
+  },
+  "GONATIVE": {
+   "offers": 300,
+   "img": 299,
+   "desc": 300
+  },
+  "JAITHEBRAND": {
+   "offers": 17,
+   "img": 17,
+   "desc": 17
+  },
+  "NORIEG": {
+   "offers": 41,
+   "img": 41,
+   "desc": 41
+  },
+  "NOVARONLINESTORE": {
+   "offers": 17,
+   "img": 17,
+   "desc": 17
+  },
+  "OLIVEEGYPT": {
+   "offers": 112,
+   "img": 112,
+   "desc": 112
+  },
+  "ROYAL TEXT": {
+   "offers": 75,
+   "img": 75,
+   "desc": 75
+  },
+  "SEERAH": {
+   "offers": 38,
+   "img": 38,
+   "desc": 38
+  },
+  "STATELY": {
+   "offers": 24,
+   "img": 24,
+   "desc": 24
+  },
+  "VOGYSTORE": {
+   "offers": 9,
+   "img": 9,
+   "desc": 9
+  },
+  "CAESAR": {
+   "offers": 300,
+   "img": 300,
+   "desc": 300
+  },
+  "FUNKIFY": {
+   "offers": 300,
+   "img": 300,
+   "desc": 300
+  },
+  "KHOTWH": {
+   "offers": 300,
+   "img": 300,
+   "desc": 300
+  },
+  "SNUGGS EGYPT": {
+   "offers": 300,
+   "img": 299,
+   "desc": 300
+  },
+  "TIE HOUSE": {
+   "offers": 300,
+   "img": 300,
+   "desc": 300
+  },
+  "2S EGYPT": {
+   "offers": 300,
+   "img": 300,
+   "desc": 300
+  },
+  "ANDORA": {
+   "offers": 300,
+   "img": 300,
+   "desc": 300
+  },
+  "طلبات": {
+   "offers": 246,
+   "img": 0,
+   "desc": 246
+  }
+ },
+ "with_img": 6177,
+ "with_desc": 7084,
+ "search": {
+  "أرز": 104,
+  "لبن": 34,
+  "مرتبة": 2,
+  "سرير": 1,
+  "زبادي": 18,
+  "شاي": 27,
+  "سكر": 38,
+  "زيت": 87,
+  "حفاضات": 4,
+  "شامبو": 8
+ },
+ "cats": {
+  "ألبان وأجبان": 469,
+  "مكونات طبخ": 443,
+  "منظفات": 81,
+  "مستلزمات منزل": 23,
+  "مشروبات": 126,
+  "معلبات": 36,
+  "سناكس وحلويات": 122,
+  "بقالة": 91,
+  "بيض": 58,
+  "دواجن ولحوم": 45,
+  "عناية شخصية": 23,
+  "خضار وفاكهة": 47,
+  "مجمدات": 23,
+  "إلكترونيات": 288,
+  "أطعمة طازجة": 28,
+  "أطفال": 3,
+  "أجهزة منزلية": 42,
+  "shoes": 360,
+  "مراتب وأثاث": 100,
+  "فرع": 40,
+  "accessories": 183,
+  "clothes": 843,
+  "ملابس": 3609,
+  "مخبوزات": 1
+ }
+}

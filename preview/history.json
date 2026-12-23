@@ -1,0 +1,3633 @@
+[
+{
+"t": "2025-12-31T00:00:00+02:00",
+"gold21": 3297.53,
+"gold24": 3949.22,
+"usd": 47.7182,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2025-12-31",
+"kind": "daily"
+},
+{
+"t": "2026-01-01T00:00:00+02:00",
+"gold21": 3399.23,
+"gold24": 3807.75,
+"usd": 47.7032,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-01",
+"kind": "daily"
+},
+{
+"t": "2026-01-02T00:00:00+02:00",
+"gold21": 3292.42,
+"gold24": 3860.59,
+"usd": 47.6627,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-02",
+"kind": "daily"
+},
+{
+"t": "2026-01-03T00:00:00+02:00",
+"gold21": 3464.93,
+"gold24": 3902.83,
+"usd": 47.7784,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-03",
+"kind": "daily"
+},
+{
+"t": "2026-01-04T00:00:00+02:00",
+"gold21": 3312.27,
+"gold24": 3817.42,
+"usd": 47.7006,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-04",
+"kind": "daily"
+},
+{
+"t": "2026-01-05T00:00:00+02:00",
+"gold21": 3295.73,
+"gold24": 3897.43,
+"usd": 47.8883,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-05",
+"kind": "daily"
+},
+{
+"t": "2026-01-06T00:00:00+02:00",
+"gold21": 3379.61,
+"gold24": 3959.82,
+"usd": 47.3243,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-06",
+"kind": "daily"
+},
+{
+"t": "2026-01-07T00:00:00+02:00",
+"gold21": 3299.23,
+"gold24": 3813.81,
+"usd": 47.2575,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-07",
+"kind": "daily"
+},
+{
+"t": "2026-01-08T00:00:00+02:00",
+"gold21": 3473.02,
+"gold24": 3863.17,
+"usd": 47.2509,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-08",
+"kind": "daily"
+},
+{
+"t": "2026-01-09T00:00:00+02:00",
+"gold21": 3370.68,
+"gold24": 3789.56,
+"usd": 47.2398,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-09",
+"kind": "daily"
+},
+{
+"t": "2026-01-10T00:00:00+02:00",
+"gold21": 3343.45,
+"gold24": 3770.17,
+"usd": 47.395,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-10",
+"kind": "daily"
+},
+{
+"t": "2026-01-11T00:00:00+02:00",
+"gold21": 3407.02,
+"gold24": 3982.48,
+"usd": 47.2723,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-11",
+"kind": "daily"
+},
+{
+"t": "2026-01-12T00:00:00+02:00",
+"gold21": 3321.89,
+"gold24": 3967.43,
+"usd": 47.3033,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-12",
+"kind": "daily"
+},
+{
+"t": "2026-01-13T00:00:00+02:00",
+"gold21": 3462.6,
+"gold24": 3866.64,
+"usd": 47.1561,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-13",
+"kind": "daily"
+},
+{
+"t": "2026-01-14T00:00:00+02:00",
+"gold21": 3297.08,
+"gold24": 3762.51,
+"usd": 47.0997,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-14",
+"kind": "daily"
+},
+{
+"t": "2026-01-15T00:00:00+02:00",
+"gold21": 3381.04,
+"gold24": 3922.48,
+"usd": 47.3082,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-15",
+"kind": "daily"
+},
+{
+"t": "2026-01-16T00:00:00+02:00",
+"gold21": 3390.91,
+"gold24": 3775.21,
+"usd": 47.2488,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-16",
+"kind": "daily"
+},
+{
+"t": "2026-01-17T00:00:00+02:00",
+"gold21": 3476.29,
+"gold24": 3829.79,
+"usd": 47.101,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-17",
+"kind": "daily"
+},
+{
+"t": "2026-01-18T00:00:00+02:00",
+"gold21": 3467.85,
+"gold24": 3781.53,
+"usd": 47.2098,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-18",
+"kind": "daily"
+},
+{
+"t": "2026-01-19T00:00:00+02:00",
+"gold21": 3447.43,
+"gold24": 3875.03,
+"usd": 47.077,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-19",
+"kind": "daily"
+},
+{
+"t": "2026-01-20T00:00:00+02:00",
+"gold21": 3337.2,
+"gold24": 3807.53,
+"usd": 47.4244,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-20",
+"kind": "daily"
+},
+{
+"t": "2026-01-21T00:00:00+02:00",
+"gold21": 3498.75,
+"gold24": 3862.9,
+"usd": 47.4674,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-21",
+"kind": "daily"
+},
+{
+"t": "2026-01-22T00:00:00+02:00",
+"gold21": 3375.71,
+"gold24": 3918.94,
+"usd": 47.3935,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-22",
+"kind": "daily"
+},
+{
+"t": "2026-01-23T00:00:00+02:00",
+"gold21": 3358.44,
+"gold24": 3789.93,
+"usd": 47.073,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-23",
+"kind": "daily"
+},
+{
+"t": "2026-01-24T00:00:00+02:00",
+"gold21": 3420.22,
+"gold24": 3788.65,
+"usd": 47.1031,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-24",
+"kind": "daily"
+},
+{
+"t": "2026-01-25T00:00:00+02:00",
+"gold21": 3390.09,
+"gold24": 3906.57,
+"usd": 47.1299,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-25",
+"kind": "daily"
+},
+{
+"t": "2026-01-26T00:00:00+02:00",
+"gold21": 3427.85,
+"gold24": 3850.09,
+"usd": 46.9373,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-26",
+"kind": "daily"
+},
+{
+"t": "2026-01-27T00:00:00+02:00",
+"gold21": 3337.37,
+"gold24": 3803.15,
+"usd": 47.0641,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-27",
+"kind": "daily"
+},
+{
+"t": "2026-01-28T00:00:00+02:00",
+"gold21": 3518.83,
+"gold24": 3982.13,
+"usd": 47.0016,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-28",
+"kind": "daily"
+},
+{
+"t": "2026-01-29T00:00:00+02:00",
+"gold21": 3470.71,
+"gold24": 3836.83,
+"usd": 46.8259,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-29",
+"kind": "daily"
+},
+{
+"t": "2026-01-30T00:00:00+02:00",
+"gold21": 3507.93,
+"gold24": 3892.05,
+"usd": 46.85,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-30",
+"kind": "daily"
+},
+{
+"t": "2026-01-31T00:00:00+02:00",
+"gold21": 3503.94,
+"gold24": 3864.45,
+"usd": 47.1217,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-01-31",
+"kind": "daily"
+},
+{
+"t": "2026-02-01T00:00:00+02:00",
+"gold21": 3443.71,
+"gold24": 3891.13,
+"usd": 46.9639,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-01",
+"kind": "daily"
+},
+{
+"t": "2026-02-02T00:00:00+02:00",
+"gold21": 3387.88,
+"gold24": 3918.69,
+"usd": 47.1031,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-02",
+"kind": "daily"
+},
+{
+"t": "2026-02-03T00:00:00+02:00",
+"gold21": 3526.04,
+"gold24": 3851.97,
+"usd": 47.0942,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-03",
+"kind": "daily"
+},
+{
+"t": "2026-02-04T00:00:00+02:00",
+"gold21": 3401.14,
+"gold24": 3919.76,
+"usd": 46.9785,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-04",
+"kind": "daily"
+},
+{
+"t": "2026-02-05T00:00:00+02:00",
+"gold21": 3417.88,
+"gold24": 3805.62,
+"usd": 46.8966,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-05",
+"kind": "daily"
+},
+{
+"t": "2026-02-06T00:00:00+02:00",
+"gold21": 3447.88,
+"gold24": 3973.12,
+"usd": 46.8878,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-06",
+"kind": "daily"
+},
+{
+"t": "2026-02-07T00:00:00+02:00",
+"gold21": 3436.59,
+"gold24": 3986.96,
+"usd": 46.7311,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-07",
+"kind": "daily"
+},
+{
+"t": "2026-02-08T00:00:00+02:00",
+"gold21": 3473.56,
+"gold24": 3897.06,
+"usd": 46.9104,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-08",
+"kind": "daily"
+},
+{
+"t": "2026-02-09T00:00:00+02:00",
+"gold21": 3502.08,
+"gold24": 4044.23,
+"usd": 46.7698,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-09",
+"kind": "daily"
+},
+{
+"t": "2026-02-10T00:00:00+02:00",
+"gold21": 3343.69,
+"gold24": 4035.75,
+"usd": 46.8629,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-10",
+"kind": "daily"
+},
+{
+"t": "2026-02-11T00:00:00+02:00",
+"gold21": 3349.35,
+"gold24": 3965.43,
+"usd": 46.796,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-11",
+"kind": "daily"
+},
+{
+"t": "2026-02-12T00:00:00+02:00",
+"gold21": 3381.49,
+"gold24": 3846.57,
+"usd": 46.7639,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-12",
+"kind": "daily"
+},
+{
+"t": "2026-02-13T00:00:00+02:00",
+"gold21": 3518.32,
+"gold24": 4029.16,
+"usd": 46.8471,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-13",
+"kind": "daily"
+},
+{
+"t": "2026-02-14T00:00:00+02:00",
+"gold21": 3410.72,
+"gold24": 4048.83,
+"usd": 46.6161,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-14",
+"kind": "daily"
+},
+{
+"t": "2026-02-15T00:00:00+02:00",
+"gold21": 3524.55,
+"gold24": 3926.14,
+"usd": 46.7538,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-15",
+"kind": "daily"
+},
+{
+"t": "2026-02-16T00:00:00+02:00",
+"gold21": 3420.17,
+"gold24": 3949.5,
+"usd": 46.6798,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-16",
+"kind": "daily"
+},
+{
+"t": "2026-02-17T00:00:00+02:00",
+"gold21": 3428.73,
+"gold24": 3844.14,
+"usd": 46.7227,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-17",
+"kind": "daily"
+},
+{
+"t": "2026-02-18T00:00:00+02:00",
+"gold21": 3544,
+"gold24": 3995.03,
+"usd": 46.9356,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-18",
+"kind": "daily"
+},
+{
+"t": "2026-02-19T00:00:00+02:00",
+"gold21": 3495.64,
+"gold24": 3912.64,
+"usd": 46.914,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-19",
+"kind": "daily"
+},
+{
+"t": "2026-02-20T00:00:00+02:00",
+"gold21": 3543.83,
+"gold24": 3956.01,
+"usd": 47.5029,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-20",
+"kind": "daily"
+},
+{
+"t": "2026-02-21T00:00:00+02:00",
+"gold21": 3491.98,
+"gold24": 3992.38,
+"usd": 47.5328,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-21",
+"kind": "daily"
+},
+{
+"t": "2026-02-22T00:00:00+02:00",
+"gold21": 3540.74,
+"gold24": 3919.62,
+"usd": 47.5729,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-22",
+"kind": "daily"
+},
+{
+"t": "2026-02-23T00:00:00+02:00",
+"gold21": 3553.07,
+"gold24": 3886.46,
+"usd": 47.4791,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-23",
+"kind": "daily"
+},
+{
+"t": "2026-02-24T00:00:00+02:00",
+"gold21": 3530.67,
+"gold24": 4013.59,
+"usd": 47.7554,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-24",
+"kind": "daily"
+},
+{
+"t": "2026-02-25T00:00:00+02:00",
+"gold21": 3431.73,
+"gold24": 4004.55,
+"usd": 47.8142,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-25",
+"kind": "daily"
+},
+{
+"t": "2026-02-26T00:00:00+02:00",
+"gold21": 3432.41,
+"gold24": 3982.32,
+"usd": 47.981,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-26",
+"kind": "daily"
+},
+{
+"t": "2026-02-27T00:00:00+02:00",
+"gold21": 3417.85,
+"gold24": 3918.49,
+"usd": 47.9472,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-27",
+"kind": "daily"
+},
+{
+"t": "2026-02-28T00:00:00+02:00",
+"gold21": 3406.19,
+"gold24": 3894.54,
+"usd": 47.493,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-02-28",
+"kind": "daily"
+},
+{
+"t": "2026-03-01T00:00:00+02:00",
+"gold21": 3488.97,
+"gold24": 4009.72,
+"usd": 47.7307,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-01",
+"kind": "daily"
+},
+{
+"t": "2026-03-02T00:00:00+02:00",
+"gold21": 3574.42,
+"gold24": 4085.05,
+"usd": 48.2121,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-02",
+"kind": "daily"
+},
+{
+"t": "2026-03-03T00:00:00+02:00",
+"gold21": 3671.39,
+"gold24": 4195.88,
+"usd": 49.2168,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-03",
+"kind": "daily"
+},
+{
+"t": "2026-03-04T00:00:00+02:00",
+"gold21": 7205,
+"gold24": 8235,
+"usd": 49.8817,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-04",
+"kind": "daily"
+},
+{
+"t": "2026-03-05T00:00:00+02:00",
+"gold21": 7135,
+"gold24": 8155,
+"usd": 50.1886,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-05",
+"kind": "daily"
+},
+{
+"t": "2026-03-06T00:00:00+02:00",
+"gold21": 7195,
+"gold24": 8222.5,
+"usd": 50.1019,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-06",
+"kind": "daily"
+},
+{
+"t": "2026-03-07T00:00:00+02:00",
+"gold21": 7225,
+"gold24": 8257.5,
+"usd": 50.3023,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-07",
+"kind": "daily"
+},
+{
+"t": "2026-03-08T00:00:00+02:00",
+"gold21": 7455,
+"gold24": 8520,
+"usd": 50.2249,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-08",
+"kind": "daily"
+},
+{
+"t": "2026-03-09T00:00:00+02:00",
+"gold21": 7450,
+"gold24": 8515,
+"usd": 50.8143,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-09",
+"kind": "daily"
+},
+{
+"t": "2026-03-10T00:00:00+02:00",
+"gold21": 7450,
+"gold24": 8515,
+"usd": 52.7878,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-10",
+"kind": "daily"
+},
+{
+"t": "2026-03-11T00:00:00+02:00",
+"gold21": 7445,
+"gold24": 8507.5,
+"usd": 51.9891,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-11",
+"kind": "daily"
+},
+{
+"t": "2026-03-12T00:00:00+02:00",
+"gold21": 7395,
+"gold24": 8452.5,
+"usd": 51.8785,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-12",
+"kind": "daily"
+},
+{
+"t": "2026-03-13T00:00:00+02:00",
+"gold21": 7385,
+"gold24": 8440,
+"usd": 52.355,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-13",
+"kind": "daily"
+},
+{
+"t": "2026-03-14T00:00:00+02:00",
+"gold21": 7385,
+"gold24": 8440,
+"usd": 52.2516,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-14",
+"kind": "daily"
+},
+{
+"t": "2026-03-15T00:00:00+02:00",
+"gold21": 7365,
+"gold24": 8417.5,
+"usd": 52.3583,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-15",
+"kind": "daily"
+},
+{
+"t": "2026-03-16T00:00:00+02:00",
+"gold21": 7295,
+"gold24": 8335,
+"usd": 52.618,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-16",
+"kind": "daily"
+},
+{
+"t": "2026-03-17T00:00:00+02:00",
+"gold21": 7285,
+"gold24": 8325,
+"usd": 52.4068,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-17",
+"kind": "daily"
+},
+{
+"t": "2026-03-18T00:00:00+02:00",
+"gold21": 7165,
+"gold24": 8190,
+"usd": 52.2546,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-18",
+"kind": "daily"
+},
+{
+"t": "2026-03-19T00:00:00+02:00",
+"gold21": 7110,
+"gold24": 8127.5,
+"usd": 52.2532,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-19",
+"kind": "daily"
+},
+{
+"t": "2026-03-20T00:00:00+02:00",
+"gold21": 6975,
+"gold24": 7970,
+"usd": 52.2448,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-20",
+"kind": "daily"
+},
+{
+"t": "2026-03-21T00:00:00+02:00",
+"gold21": 6860,
+"gold24": 7840,
+"usd": 52.2361,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-21",
+"kind": "daily"
+},
+{
+"t": "2026-03-22T00:00:00+02:00",
+"gold21": 6875,
+"gold24": 7857.5,
+"usd": 52.3082,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-22",
+"kind": "daily"
+},
+{
+"t": "2026-03-23T00:00:00+02:00",
+"gold21": 6850,
+"gold24": 7827.5,
+"usd": 51.9731,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-23",
+"kind": "daily"
+},
+{
+"t": "2026-03-24T00:00:00+02:00",
+"gold21": 6795,
+"gold24": 7765,
+"usd": 52.3382,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-24",
+"kind": "daily"
+},
+{
+"t": "2026-03-25T00:00:00+02:00",
+"gold21": 6805,
+"gold24": 7777.5,
+"usd": 52.5851,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-25",
+"kind": "daily"
+},
+{
+"t": "2026-03-26T00:00:00+02:00",
+"gold21": 6765,
+"gold24": 7730,
+"usd": 52.5304,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-26",
+"kind": "daily"
+},
+{
+"t": "2026-03-27T00:00:00+02:00",
+"gold21": 6840,
+"gold24": 7817.5,
+"usd": 52.7027,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-27",
+"kind": "daily"
+},
+{
+"t": "2026-03-28T00:00:00+02:00",
+"gold21": 6905,
+"gold24": 7892.5,
+"usd": 52.6421,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-28",
+"kind": "daily"
+},
+{
+"t": "2026-03-29T00:00:00+02:00",
+"gold21": 6915,
+"gold24": 7902.5,
+"usd": 52.7199,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-29",
+"kind": "daily"
+},
+{
+"t": "2026-03-30T00:00:00+02:00",
+"gold21": 7025,
+"gold24": 8027.5,
+"usd": 52.8894,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-30",
+"kind": "daily"
+},
+{
+"t": "2026-03-31T00:00:00+02:00",
+"gold21": 7275,
+"gold24": 8315,
+"usd": 54.4478,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-03-31",
+"kind": "daily"
+},
+{
+"t": "2026-04-01T00:00:00+02:00",
+"gold21": 7205,
+"gold24": 8235,
+"usd": 54.5329,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-01",
+"kind": "daily"
+},
+{
+"t": "2026-04-02T00:00:00+02:00",
+"gold21": 7125,
+"gold24": 8142.5,
+"usd": 53.5419,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-02",
+"kind": "daily"
+},
+{
+"t": "2026-04-03T00:00:00+02:00",
+"gold21": 7155,
+"gold24": 8177.5,
+"usd": 54.2968,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-03",
+"kind": "daily"
+},
+{
+"t": "2026-04-04T00:00:00+02:00",
+"gold21": 7125,
+"gold24": 8142.5,
+"usd": 54.3348,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-04",
+"kind": "daily"
+},
+{
+"t": "2026-04-05T00:00:00+02:00",
+"gold21": 7050,
+"gold24": 8057.5,
+"usd": 54.3463,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-05",
+"kind": "daily"
+},
+{
+"t": "2026-04-06T00:00:00+02:00",
+"gold21": 7105,
+"gold24": 8120,
+"usd": 54.3707,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-06",
+"kind": "daily"
+},
+{
+"t": "2026-04-07T00:00:00+02:00",
+"gold21": 7200,
+"gold24": 8230,
+"usd": 54.3173,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-07",
+"kind": "daily"
+},
+{
+"t": "2026-04-08T00:00:00+02:00",
+"gold21": 7165,
+"gold24": 8187.5,
+"usd": 54.6926,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-08",
+"kind": "daily"
+},
+{
+"t": "2026-04-09T00:00:00+02:00",
+"gold21": 7160,
+"gold24": 8182.5,
+"usd": 53.2442,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-09",
+"kind": "daily"
+},
+{
+"t": "2026-04-10T00:00:00+02:00",
+"gold21": 7155,
+"gold24": 8177.5,
+"usd": 53.0886,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-10",
+"kind": "daily"
+},
+{
+"t": "2026-04-11T00:00:00+02:00",
+"gold21": 7130,
+"gold24": 8150,
+"usd": 53.1086,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-11",
+"kind": "daily"
+},
+{
+"t": "2026-04-12T00:00:00+02:00",
+"gold21": 7125,
+"gold24": 8142.5,
+"usd": 53.1086,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-12",
+"kind": "daily"
+},
+{
+"t": "2026-04-13T00:00:00+02:00",
+"gold21": 7105,
+"gold24": 8120,
+"usd": 53.3044,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-13",
+"kind": "daily"
+},
+{
+"t": "2026-04-14T00:00:00+02:00",
+"gold21": 7145,
+"gold24": 8165,
+"usd": 53.1332,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-14",
+"kind": "daily"
+},
+{
+"t": "2026-04-15T00:00:00+02:00",
+"gold21": 7050,
+"gold24": 8057.5,
+"usd": 52.4248,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-15",
+"kind": "daily"
+},
+{
+"t": "2026-04-16T00:00:00+02:00",
+"gold21": 6975,
+"gold24": 7972.5,
+"usd": 51.9606,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-16",
+"kind": "daily"
+},
+{
+"t": "2026-04-17T00:00:00+02:00",
+"gold21": 7020,
+"gold24": 8022.5,
+"usd": 51.7667,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-17",
+"kind": "daily"
+},
+{
+"t": "2026-04-18T00:00:00+02:00",
+"gold21": 7020,
+"gold24": 8022.5,
+"usd": 51.8842,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-18",
+"kind": "daily"
+},
+{
+"t": "2026-04-19T00:00:00+02:00",
+"gold21": 7000,
+"gold24": 8000,
+"usd": 51.8842,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-19",
+"kind": "daily"
+},
+{
+"t": "2026-04-20T00:00:00+02:00",
+"gold21": 7005,
+"gold24": 8005,
+"usd": 51.9908,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-20",
+"kind": "daily"
+},
+{
+"t": "2026-04-21T00:00:00+02:00",
+"gold21": 6940,
+"gold24": 7932.5,
+"usd": 52.0008,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-21",
+"kind": "daily"
+},
+{
+"t": "2026-04-22T00:00:00+02:00",
+"gold21": 6955,
+"gold24": 7947.5,
+"usd": 51.7462,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-22",
+"kind": "daily"
+},
+{
+"t": "2026-04-23T00:00:00+02:00",
+"gold21": 6960,
+"gold24": 7952.5,
+"usd": 52.0056,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-23",
+"kind": "daily"
+},
+{
+"t": "2026-04-24T00:00:00+02:00",
+"gold21": 6975,
+"gold24": 7972.5,
+"usd": 52.624,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-24",
+"kind": "daily"
+},
+{
+"t": "2026-04-25T00:00:00+02:00",
+"gold21": 6985,
+"gold24": 7982.5,
+"usd": 52.5724,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-25",
+"kind": "daily"
+},
+{
+"t": "2026-04-26T00:00:00+02:00",
+"gold21": 6995,
+"gold24": 7992.5,
+"usd": 52.5724,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-26",
+"kind": "daily"
+},
+{
+"t": "2026-04-27T00:00:00+02:00",
+"gold21": 6970,
+"gold24": 7967.5,
+"usd": 52.5531,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-27",
+"kind": "daily"
+},
+{
+"t": "2026-04-28T00:00:00+02:00",
+"gold21": 6885,
+"gold24": 7867.5,
+"usd": 52.5512,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-28",
+"kind": "daily"
+},
+{
+"t": "2026-04-29T00:00:00+02:00",
+"gold21": 6825,
+"gold24": 7800,
+"usd": 52.8376,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-29",
+"kind": "daily"
+},
+{
+"t": "2026-04-30T00:00:00+02:00",
+"gold21": 6940,
+"gold24": 7932.5,
+"usd": 53.0159,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-04-30",
+"kind": "daily"
+},
+{
+"t": "2026-05-01T00:00:00+02:00",
+"gold21": 6935,
+"gold24": 7925,
+"usd": 53.6103,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-01",
+"kind": "daily"
+},
+{
+"t": "2026-05-02T00:00:00+02:00",
+"gold21": 6940,
+"gold24": 7932.5,
+"usd": 53.6397,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-02",
+"kind": "daily"
+},
+{
+"t": "2026-05-03T00:00:00+02:00",
+"gold21": 6925,
+"gold24": 7915,
+"usd": 53.6397,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-03",
+"kind": "daily"
+},
+{
+"t": "2026-05-04T00:00:00+02:00",
+"gold21": 6855,
+"gold24": 7835,
+"usd": 53.5835,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-04",
+"kind": "daily"
+},
+{
+"t": "2026-05-05T00:00:00+02:00",
+"gold21": 6860,
+"gold24": 7840,
+"usd": 53.5298,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-05",
+"kind": "daily"
+},
+{
+"t": "2026-05-06T00:00:00+02:00",
+"gold21": 6950,
+"gold24": 7942.5,
+"usd": 53.6201,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-06",
+"kind": "daily"
+},
+{
+"t": "2026-05-07T00:00:00+02:00",
+"gold21": 7000,
+"gold24": 8000,
+"usd": 52.6969,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-07",
+"kind": "daily"
+},
+{
+"t": "2026-05-08T00:00:00+02:00",
+"gold21": 7010,
+"gold24": 8012.5,
+"usd": 52.7196,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-08",
+"kind": "daily"
+},
+{
+"t": "2026-05-09T00:00:00+02:00",
+"gold21": 6970,
+"gold24": 7967.5,
+"usd": 52.7447,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-09",
+"kind": "daily"
+},
+{
+"t": "2026-05-10T00:00:00+02:00",
+"gold21": 6975,
+"gold24": 7972.5,
+"usd": 52.7447,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-10",
+"kind": "daily"
+},
+{
+"t": "2026-05-11T00:00:00+02:00",
+"gold21": 6975,
+"gold24": 7972.5,
+"usd": 52.9168,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-11",
+"kind": "daily"
+},
+{
+"t": "2026-05-12T00:00:00+02:00",
+"gold21": 6985,
+"gold24": 7982.5,
+"usd": 52.8228,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-12",
+"kind": "daily"
+},
+{
+"t": "2026-05-13T00:00:00+02:00",
+"gold21": 6950,
+"gold24": 7942.5,
+"usd": 52.9203,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-13",
+"kind": "daily"
+},
+{
+"t": "2026-05-14T00:00:00+02:00",
+"gold21": 6925,
+"gold24": 7915,
+"usd": 52.9208,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-14",
+"kind": "daily"
+},
+{
+"t": "2026-05-15T00:00:00+02:00",
+"gold21": 6850,
+"gold24": 7827.5,
+"usd": 52.8857,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-15",
+"kind": "daily"
+},
+{
+"t": "2026-05-16T00:00:00+02:00",
+"gold21": 6830,
+"gold24": 7807.5,
+"usd": 52.8797,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-16",
+"kind": "daily"
+},
+{
+"t": "2026-05-17T00:00:00+02:00",
+"gold21": 6850,
+"gold24": 7827.5,
+"usd": 52.8964,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-17",
+"kind": "daily"
+},
+{
+"t": "2026-05-18T00:00:00+02:00",
+"gold21": 6865,
+"gold24": 7847.5,
+"usd": 52.868,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-18",
+"kind": "daily"
+},
+{
+"t": "2026-05-19T00:00:00+02:00",
+"gold21": 6800,
+"gold24": 7772.5,
+"usd": 53.3225,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-19",
+"kind": "daily"
+},
+{
+"t": "2026-05-20T00:00:00+02:00",
+"gold21": 6830,
+"gold24": 7807.5,
+"usd": 53.0922,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-20",
+"kind": "daily"
+},
+{
+"t": "2026-05-21T00:00:00+02:00",
+"gold21": 6815,
+"gold24": 7787.5,
+"usd": 53.4223,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-21",
+"kind": "daily"
+},
+{
+"t": "2026-05-22T00:00:00+02:00",
+"gold21": 6795,
+"gold24": 7767.5,
+"usd": 52.9181,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-22",
+"kind": "daily"
+},
+{
+"t": "2026-05-23T00:00:00+02:00",
+"gold21": 6810,
+"gold24": 7782.5,
+"usd": 53.0936,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-23",
+"kind": "daily"
+},
+{
+"t": "2026-05-24T00:00:00+02:00",
+"gold21": 6805,
+"gold24": 7777.5,
+"usd": 52.9279,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-24",
+"kind": "daily"
+},
+{
+"t": "2026-05-25T00:00:00+02:00",
+"gold21": 6835,
+"gold24": 7812.5,
+"usd": 52.427,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-25",
+"kind": "daily"
+},
+{
+"t": "2026-05-26T00:00:00+02:00",
+"gold21": 6790,
+"gold24": 7760,
+"usd": 52.2231,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-26",
+"kind": "daily"
+},
+{
+"t": "2026-05-27T00:00:00+02:00",
+"gold21": 6740,
+"gold24": 7702.5,
+"usd": 52.2182,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-27",
+"kind": "daily"
+},
+{
+"t": "2026-05-28T00:00:00+02:00",
+"gold21": 6745,
+"gold24": 7707.5,
+"usd": 52.2305,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-28",
+"kind": "daily"
+},
+{
+"t": "2026-05-29T00:00:00+02:00",
+"gold21": 6745,
+"gold24": 7707.5,
+"usd": 52.2339,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-29",
+"kind": "daily"
+},
+{
+"t": "2026-05-30T00:00:00+02:00",
+"gold21": 6750,
+"gold24": 7712.5,
+"usd": 52.2639,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-30",
+"kind": "daily"
+},
+{
+"t": "2026-05-31T00:00:00+02:00",
+"gold21": 6750,
+"gold24": 7712.5,
+"usd": 52.2774,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-05-31",
+"kind": "daily"
+},
+{
+"t": "2026-06-01T00:00:00+02:00",
+"gold21": 6675,
+"gold24": 7627.5,
+"usd": 52.3777,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-01",
+"kind": "daily"
+},
+{
+"t": "2026-06-02T00:00:00+02:00",
+"gold21": 6630,
+"gold24": 7577.5,
+"usd": 52.0097,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-02",
+"kind": "daily"
+},
+{
+"t": "2026-06-03T00:00:00+02:00",
+"gold21": 6595,
+"gold24": 7537.5,
+"usd": 51.8705,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-03",
+"kind": "daily"
+},
+{
+"t": "2026-06-04T00:00:00+02:00",
+"gold21": 6615,
+"gold24": 7560,
+"usd": 51.9408,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-04",
+"kind": "daily"
+},
+{
+"t": "2026-06-05T00:00:00+02:00",
+"gold21": 6435,
+"gold24": 7355,
+"usd": 51.8182,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-05",
+"kind": "daily"
+},
+{
+"t": "2026-06-06T00:00:00+02:00",
+"gold21": 6455,
+"gold24": 7377.5,
+"usd": 52.0944,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-06",
+"kind": "daily"
+},
+{
+"t": "2026-06-07T00:00:00+02:00",
+"gold21": 6415,
+"gold24": 7332.5,
+"usd": 51.7955,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-07",
+"kind": "daily"
+},
+{
+"t": "2026-06-08T00:00:00+02:00",
+"gold21": 6425,
+"gold24": 7342.5,
+"usd": 51.8887,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-08",
+"kind": "daily"
+},
+{
+"t": "2026-06-09T00:00:00+02:00",
+"gold21": 6325,
+"gold24": 7227.5,
+"usd": 52.1569,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-09",
+"kind": "daily"
+},
+{
+"t": "2026-06-10T00:00:00+02:00",
+"gold21": 6025,
+"gold24": 6885,
+"usd": 51.7151,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-10",
+"kind": "daily"
+},
+{
+"t": "2026-06-11T00:00:00+02:00",
+"gold21": 6245,
+"gold24": 7137.5,
+"usd": 51.8203,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-11",
+"kind": "daily"
+},
+{
+"t": "2026-06-12T00:00:00+02:00",
+"gold21": 6215,
+"gold24": 7102.5,
+"usd": 51.9826,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-12",
+"kind": "daily"
+},
+{
+"t": "2026-06-13T00:00:00+02:00",
+"gold21": 6255,
+"gold24": 7147.5,
+"usd": 51.8994,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-13",
+"kind": "daily"
+},
+{
+"t": "2026-06-14T00:00:00+02:00",
+"gold21": 6225,
+"gold24": 7115,
+"usd": 51.8871,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-14",
+"kind": "daily"
+},
+{
+"t": "2026-06-15T00:00:00+02:00",
+"gold21": 6255,
+"gold24": 7147.5,
+"usd": 51.4064,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-15",
+"kind": "daily"
+},
+{
+"t": "2026-06-16T00:00:00+02:00",
+"gold21": 6225,
+"gold24": 7115,
+"usd": 50.3824,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-16",
+"kind": "daily"
+},
+{
+"t": "2026-06-17T00:00:00+02:00",
+"gold21": 6135,
+"gold24": 7012.5,
+"usd": 50.2202,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-17",
+"kind": "daily"
+},
+{
+"t": "2026-06-18T00:00:00+02:00",
+"gold21": 6065,
+"gold24": 6932.5,
+"usd": 49.9136,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-18",
+"kind": "daily"
+},
+{
+"t": "2026-06-19T00:00:00+02:00",
+"gold21": 6025,
+"gold24": 6885,
+"usd": 49.9223,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-19",
+"kind": "daily"
+},
+{
+"t": "2026-06-20T00:00:00+02:00",
+"gold21": 5995,
+"gold24": 6852.5,
+"usd": 49.9003,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-20",
+"kind": "daily"
+},
+{
+"t": "2026-06-21T00:00:00+02:00",
+"gold21": 5950,
+"gold24": 6800,
+"usd": 49.9212,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-21",
+"kind": "daily"
+},
+{
+"t": "2026-06-22T00:00:00+02:00",
+"gold21": 5915,
+"gold24": 6760,
+"usd": 49.9484,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-22",
+"kind": "daily"
+},
+{
+"t": "2026-06-23T00:00:00+02:00",
+"gold21": 5805,
+"gold24": 6635,
+"usd": 49.809,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-23",
+"kind": "daily"
+},
+{
+"t": "2026-06-24T00:00:00+02:00",
+"gold21": 5625,
+"gold24": 6427.5,
+"usd": 49.722,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-24",
+"kind": "daily"
+},
+{
+"t": "2026-06-25T00:00:00+02:00",
+"gold21": 5675,
+"gold24": 6485,
+"usd": 49.6201,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-25",
+"kind": "daily"
+},
+{
+"t": "2026-06-26T00:00:00+02:00",
+"gold21": 5745,
+"gold24": 6565,
+"usd": 49.5182,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-26",
+"kind": "daily"
+},
+{
+"t": "2026-06-27T00:00:00+02:00",
+"gold21": 5755,
+"gold24": 6577.5,
+"usd": 49.5244,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-27",
+"kind": "daily"
+},
+{
+"t": "2026-06-28T00:00:00+02:00",
+"gold21": 5755,
+"gold24": 6577.5,
+"usd": 49.5247,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-28",
+"kind": "daily"
+},
+{
+"t": "2026-06-29T00:00:00+02:00",
+"gold21": 5625,
+"gold24": 6427.5,
+"usd": 49.4753,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-29",
+"kind": "daily"
+},
+{
+"t": "2026-06-30T00:00:00+02:00",
+"gold21": 5675,
+"gold24": 6485,
+"usd": 49.2015,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-06-30",
+"kind": "daily"
+},
+{
+"t": "2026-07-01T00:00:00+02:00",
+"gold21": 5675,
+"gold24": 6485,
+"usd": 49.226,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-01",
+"kind": "daily"
+},
+{
+"t": "2026-07-02T00:00:00+02:00",
+"gold21": 5775,
+"gold24": 6600,
+"usd": 49.0907,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-02",
+"kind": "daily"
+},
+{
+"t": "2026-07-03T00:00:00+02:00",
+"gold21": 5895,
+"gold24": 6737.5,
+"usd": 49.0974,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-03",
+"kind": "daily"
+},
+{
+"t": "2026-07-04T00:00:00+02:00",
+"gold21": 5875,
+"gold24": 6715,
+"usd": 49.2837,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-04",
+"kind": "daily"
+},
+{
+"t": "2026-07-05T00:00:00+02:00",
+"gold21": 5850,
+"gold24": 6685,
+"usd": 49.1221,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-05",
+"kind": "daily"
+},
+{
+"t": "2026-07-06T00:00:00+02:00",
+"gold21": 5825,
+"gold24": 6657.5,
+"usd": 49.122,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-06",
+"kind": "daily"
+},
+{
+"t": "2026-07-07T00:00:00+02:00",
+"gold21": 5790,
+"gold24": 6617.5,
+"usd": 48.85,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-07",
+"kind": "daily"
+},
+{
+"t": "2026-07-08T00:00:00+02:00",
+"gold21": 5785,
+"gold24": 6612.5,
+"usd": 48.8065,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-08",
+"kind": "daily"
+},
+{
+"t": "2026-07-09T00:00:00+02:00",
+"gold21": 5825,
+"gold24": 6657.5,
+"usd": 49.6212,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-09",
+"kind": "daily"
+},
+{
+"t": "2026-07-10T00:00:00+02:00",
+"gold21": 5795,
+"gold24": 6622.5,
+"usd": 49.6154,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-10",
+"kind": "daily"
+},
+{
+"t": "2026-07-11T00:00:00+02:00",
+"gold21": 5840,
+"gold24": 6672.5,
+"usd": 49.6323,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-11",
+"kind": "daily"
+},
+{
+"t": "2026-07-12T00:00:00+02:00",
+"gold21": 5855,
+"gold24": 6692.5,
+"usd": 49.6979,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-12",
+"kind": "daily"
+},
+{
+"t": "2026-07-13T00:00:00+02:00",
+"gold21": 5805,
+"gold24": 6635,
+"usd": 49.8021,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-13",
+"kind": "daily"
+},
+{
+"t": "2026-07-14T00:00:00+02:00",
+"gold21": 5845,
+"gold24": 6680,
+"usd": 50.2412,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-14",
+"kind": "daily"
+},
+{
+"t": "2026-07-15T00:00:00+02:00",
+"gold21": 5835,
+"gold24": 6667.5,
+"usd": 50.7174,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-15",
+"kind": "daily"
+},
+{
+"t": "2026-07-16T00:00:00+02:00",
+"gold21": 5770,
+"gold24": 6592.5,
+"usd": 50.5437,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-16",
+"kind": "daily"
+},
+{
+"t": "2026-07-17T00:00:00+02:00",
+"gold21": 5795,
+"gold24": 6622.5,
+"usd": 50.4735,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-17",
+"kind": "daily"
+},
+{
+"t": "2026-07-18T00:00:00+02:00",
+"gold21": 5795,
+"gold24": 6622.5,
+"usd": 50.4992,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-18",
+"kind": "daily"
+},
+{
+"t": "2026-07-19T00:00:00+02:00",
+"gold21": 5830,
+"gold24": 6662.5,
+"usd": 50.5444,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-19",
+"kind": "daily"
+},
+{
+"t": "2026-07-20T00:00:00+02:00",
+"gold21": 5825,
+"gold24": 6657.5,
+"usd": 50.6075,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-20",
+"kind": "daily"
+},
+{
+"t": "2026-07-21T00:00:00+02:00",
+"gold21": 5875,
+"gold24": 6715,
+"usd": 51.0861,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-21",
+"kind": "daily"
+},
+{
+"t": "2026-07-22T00:00:00+02:00",
+"gold21": 5985,
+"gold24": 6840,
+"usd": 51.0191,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-22",
+"kind": "daily"
+},
+{
+"t": "2026-07-23T00:00:00+02:00",
+"gold21": 5945,
+"gold24": 6795,
+"usd": 51.2991,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-23",
+"kind": "daily"
+},
+{
+"t": "2026-07-24T00:00:00+02:00",
+"gold21": 5945,
+"gold24": 6795,
+"usd": 51.2986,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-24",
+"kind": "daily"
+},
+{
+"t": "2026-07-25T00:00:00+02:00",
+"gold21": 5975,
+"gold24": 6827.5,
+"usd": 51.3598,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-25",
+"kind": "daily"
+},
+{
+"t": "2026-07-26T00:00:00+02:00",
+"gold21": 5972.5,
+"gold24": 6825,
+"usd": 51.3425,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-26",
+"kind": "daily"
+},
+{
+"t": "2026-07-27T00:00:00+02:00",
+"gold21": 5925,
+"gold24": 6772.5,
+"usd": 51.2828,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-27",
+"kind": "daily"
+},
+{
+"t": "2026-07-28T00:00:00+02:00",
+"gold21": 5835,
+"gold24": 6667.5,
+"usd": 50.7212,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-28",
+"kind": "daily"
+},
+{
+"t": "2026-07-29T00:00:00+02:00",
+"gold21": 5875,
+"gold24": 6715,
+"usd": 50.5068,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-29",
+"kind": "daily"
+},
+{
+"t": "2026-07-30T00:00:00+02:00",
+"gold21": 5935,
+"gold24": 6782.5,
+"usd": 50.6693,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-30",
+"kind": "daily"
+},
+{
+"t": "2026-07-31T00:00:00+02:00",
+"gold21": 5925,
+"gold24": 6772.5,
+"usd": 51.0829,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-07-31",
+"kind": "daily"
+},
+{
+"t": "2026-08-01T00:00:00+02:00",
+"gold21": 5915,
+"gold24": 6760,
+"usd": 51.153,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-01",
+"kind": "daily"
+},
+{
+"t": "2026-08-02T00:00:00+02:00",
+"gold21": 5855,
+"gold24": 6692.5,
+"usd": 51.1438,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-02",
+"kind": "daily"
+},
+{
+"t": "2026-08-03T00:00:00+02:00",
+"gold21": 5815,
+"gold24": 6645,
+"usd": 51.4663,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-03",
+"kind": "daily"
+},
+{
+"t": "2026-08-04T00:00:00+02:00",
+"gold21": 5845,
+"gold24": 6680,
+"usd": 50.129,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-04",
+"kind": "daily"
+},
+{
+"t": "2026-08-05T00:00:00+02:00",
+"gold21": 5935,
+"gold24": 6782.5,
+"usd": 50.2128,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-05",
+"kind": "daily"
+},
+{
+"t": "2026-08-06T00:00:00+02:00",
+"gold21": 5935,
+"gold24": 6782.5,
+"usd": 49.8216,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-06",
+"kind": "daily"
+},
+{
+"t": "2026-08-07T00:00:00+02:00",
+"gold21": 6065,
+"gold24": 6932.5,
+"usd": 49.6911,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-07",
+"kind": "daily"
+},
+{
+"t": "2026-08-08T00:00:00+02:00",
+"gold21": 6095,
+"gold24": 6965,
+"usd": 49.6914,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-08",
+"kind": "daily"
+},
+{
+"t": "2026-08-09T00:00:00+02:00",
+"gold21": 6085,
+"gold24": 6955,
+"usd": 49.784,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-09",
+"kind": "daily"
+},
+{
+"t": "2026-08-10T00:00:00+02:00",
+"gold21": 6210,
+"gold24": 7097.5,
+"usd": 49.892,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-10",
+"kind": "daily"
+},
+{
+"t": "2026-08-11T00:00:00+02:00",
+"gold21": 6260,
+"gold24": 7155,
+"usd": 49.8984,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-11",
+"kind": "daily"
+},
+{
+"t": "2026-08-12T00:00:00+02:00",
+"gold21": 6295,
+"gold24": 7195,
+"usd": 50.181,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-12",
+"kind": "daily"
+},
+{
+"t": "2026-08-13T00:00:00+02:00",
+"gold21": 6240,
+"gold24": 7132.5,
+"usd": 50.2157,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-13",
+"kind": "daily"
+},
+{
+"t": "2026-08-14T00:00:00+02:00",
+"gold21": 6225,
+"gold24": 7115,
+"usd": 50.1787,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-14",
+"kind": "daily"
+},
+{
+"t": "2026-08-15T00:00:00+02:00",
+"gold21": 6235,
+"gold24": 7125,
+"usd": 49.9608,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-15",
+"kind": "daily"
+},
+{
+"t": "2026-08-16T00:00:00+02:00",
+"gold21": 6215,
+"gold24": 7102.5,
+"usd": 50.2568,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-16",
+"kind": "daily"
+},
+{
+"t": "2026-08-17T00:00:00+02:00",
+"gold21": 6215,
+"gold24": 7102.5,
+"usd": 49.8526,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-17",
+"kind": "daily"
+},
+{
+"t": "2026-08-18T00:00:00+02:00",
+"gold21": 6175,
+"gold24": 7057.5,
+"usd": 50.1941,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-18",
+"kind": "daily"
+},
+{
+"t": "2026-08-19T00:00:00+02:00",
+"gold21": 6395,
+"gold24": 7307.5,
+"usd": null,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": null,
+"kind": "daily"
+},
+{
+"t": "2026-08-20T00:00:00+02:00",
+"gold21": 6425,
+"gold24": 7342.5,
+"usd": 50.6515,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-20",
+"kind": "daily"
+},
+{
+"t": "2026-08-21T00:00:00+02:00",
+"gold21": 6575,
+"gold24": 7515,
+"usd": 50.8782,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-21",
+"kind": "daily"
+},
+{
+"t": "2026-08-22T00:00:00+02:00",
+"gold21": 6575,
+"gold24": 7515,
+"usd": 50.8723,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-22",
+"kind": "daily"
+},
+{
+"t": "2026-08-23T00:00:00+02:00",
+"gold21": 6580,
+"gold24": 7520,
+"usd": 50.8756,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-23",
+"kind": "daily"
+},
+{
+"t": "2026-08-24T00:00:00+02:00",
+"gold21": 6605,
+"gold24": 7547.5,
+"usd": 50.9138,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-24",
+"kind": "daily"
+},
+{
+"t": "2026-08-25T00:00:00+02:00",
+"gold21": 6555,
+"gold24": 7492.5,
+"usd": 50.8164,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-25",
+"kind": "daily"
+},
+{
+"t": "2026-08-26T00:00:00+02:00",
+"gold21": 6460,
+"gold24": 7382.5,
+"usd": 50.3792,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-26",
+"kind": "daily"
+},
+{
+"t": "2026-08-27T00:00:00+02:00",
+"gold21": 6475,
+"gold24": 7400,
+"usd": 50.2403,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-27",
+"kind": "daily"
+},
+{
+"t": "2026-08-28T00:00:00+02:00",
+"gold21": 6325,
+"gold24": 7227.5,
+"usd": 50.2398,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-28",
+"kind": "daily"
+},
+{
+"t": "2026-08-29T00:00:00+02:00",
+"gold21": 6275,
+"gold24": 7172.5,
+"usd": 50.0973,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-29",
+"kind": "daily"
+},
+{
+"t": "2026-08-30T00:00:00+02:00",
+"gold21": 6300,
+"gold24": 7200,
+"usd": 50.0312,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-30",
+"kind": "daily"
+},
+{
+"t": "2026-08-31T00:00:00+02:00",
+"gold21": 6310,
+"gold24": 7212.5,
+"usd": 50.7373,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-08-31",
+"kind": "daily"
+},
+{
+"t": "2026-09-01T00:00:00+02:00",
+"gold21": 6185,
+"gold24": 7067.5,
+"usd": 50.9204,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-01",
+"kind": "daily"
+},
+{
+"t": "2026-09-02T00:00:00+02:00",
+"gold21": 6275,
+"gold24": 7172.5,
+"usd": 50.9125,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-02",
+"kind": "daily"
+},
+{
+"t": "2026-09-03T00:00:00+02:00",
+"gold21": 6375,
+"gold24": 7285,
+"usd": 51.0581,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-03",
+"kind": "daily"
+},
+{
+"t": "2026-09-04T00:00:00+02:00",
+"gold21": 6315,
+"gold24": 7217.5,
+"usd": 50.9556,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-04",
+"kind": "daily"
+},
+{
+"t": "2026-09-05T00:00:00+02:00",
+"gold21": 6310,
+"gold24": 7212.5,
+"usd": 50.9219,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-05",
+"kind": "daily"
+},
+{
+"t": "2026-09-06T00:00:00+02:00",
+"gold21": 6305,
+"gold24": 7205,
+"usd": 50.9311,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-06",
+"kind": "daily"
+},
+{
+"t": "2026-09-07T00:00:00+02:00",
+"gold21": 6290,
+"gold24": 7187.5,
+"usd": 50.9476,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-07",
+"kind": "daily"
+},
+{
+"t": "2026-09-08T00:00:00+02:00",
+"gold21": 6255,
+"gold24": 7147.5,
+"usd": 50.9235,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-08",
+"kind": "daily"
+},
+{
+"t": "2026-09-09T00:00:00+02:00",
+"gold21": 6290,
+"gold24": 7187.5,
+"usd": 51.0229,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-09",
+"kind": "daily"
+},
+{
+"t": "2026-09-10T00:00:00+02:00",
+"gold21": 6230,
+"gold24": 7120,
+"usd": 51.1933,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-10",
+"kind": "daily"
+},
+{
+"t": "2026-09-11T00:00:00+02:00",
+"gold21": 6250,
+"gold24": 7142.5,
+"usd": 51.3603,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-11",
+"kind": "daily"
+},
+{
+"t": "2026-09-12T00:00:00+02:00",
+"gold21": 6255,
+"gold24": 7147.5,
+"usd": 51.3752,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-12",
+"kind": "daily"
+},
+{
+"t": "2026-09-13T00:00:00+02:00",
+"gold21": 6260,
+"gold24": 7152.5,
+"usd": 51.3607,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-13",
+"kind": "daily"
+},
+{
+"t": "2026-09-14T00:00:00+02:00",
+"gold21": 6195,
+"gold24": 7080,
+"usd": 51.3683,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-14",
+"kind": "daily"
+},
+{
+"t": "2026-09-15T00:00:00+02:00",
+"gold21": 6230,
+"gold24": 7120,
+"usd": 51.7056,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-15",
+"kind": "daily"
+},
+{
+"t": "2026-09-16T00:00:00+02:00",
+"gold21": 6245,
+"gold24": 7137.5,
+"usd": 51.9012,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-16",
+"kind": "daily"
+},
+{
+"t": "2026-09-17T00:00:00+02:00",
+"gold21": 6330,
+"gold24": 7232.5,
+"usd": 52.1988,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-17",
+"kind": "daily"
+},
+{
+"t": "2026-09-18T00:00:00+02:00",
+"gold21": 6370,
+"gold24": 7280,
+"usd": 52.1252,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-18",
+"kind": "daily"
+},
+{
+"t": "2026-09-19T00:00:00+02:00",
+"gold21": 6370,
+"gold24": 7280,
+"usd": 52.2124,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-19",
+"kind": "daily"
+},
+{
+"t": "2026-09-20T00:00:00+02:00",
+"gold21": 6355,
+"gold24": 7262.5,
+"usd": 52.134,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-20",
+"kind": "daily"
+},
+{
+"t": "2026-09-21T00:00:00+02:00",
+"gold21": 6310,
+"gold24": 7212.5,
+"usd": 52.0449,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-21",
+"kind": "daily"
+},
+{
+"t": "2026-09-22T00:00:00+02:00",
+"gold21": 6290,
+"gold24": 7187.5,
+"usd": 51.9142,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-22",
+"kind": "daily"
+},
+{
+"t": "2026-09-23T00:00:00+02:00",
+"gold21": 6205,
+"gold24": 7092.5,
+"usd": 51.6283,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-23",
+"kind": "daily"
+},
+{
+"t": "2026-09-24T00:00:00+02:00",
+"gold21": 6210,
+"gold24": 7097.5,
+"usd": 51.4171,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-24",
+"kind": "daily"
+},
+{
+"t": "2026-09-25T00:00:00+02:00",
+"gold21": 6220,
+"gold24": 7107.5,
+"usd": 51.7805,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-25",
+"kind": "daily"
+},
+{
+"t": "2026-09-26T00:00:00+02:00",
+"gold21": 6210,
+"gold24": 7097.5,
+"usd": 51.8123,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-26",
+"kind": "daily"
+},
+{
+"t": "2026-09-27T00:00:00+02:00",
+"gold21": 6215,
+"gold24": 7102.5,
+"usd": 51.783,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-27",
+"kind": "daily"
+},
+{
+"t": "2026-09-28T00:00:00+02:00",
+"gold21": 6075,
+"gold24": 6942.5,
+"usd": 51.7507,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-28",
+"kind": "daily"
+},
+{
+"t": "2026-09-29T00:00:00+02:00",
+"gold21": 6110,
+"gold24": 6982.5,
+"usd": 52.0502,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-29",
+"kind": "daily"
+},
+{
+"t": "2026-09-30T00:00:00+02:00",
+"gold21": 6100,
+"gold24": 6972.5,
+"usd": 52.0995,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-09-30",
+"kind": "daily"
+},
+{
+"t": "2026-10-01T00:00:00+02:00",
+"gold21": 6130,
+"gold24": 7007.5,
+"usd": 51.9878,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-01",
+"kind": "daily"
+},
+{
+"t": "2026-10-02T00:00:00+02:00",
+"gold21": 6120,
+"gold24": 6992.5,
+"usd": 52.3151,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-02",
+"kind": "daily"
+},
+{
+"t": "2026-10-03T00:00:00+02:00",
+"gold21": 6125,
+"gold24": 7000,
+"usd": 52.2161,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-03",
+"kind": "daily"
+},
+{
+"t": "2026-10-04T00:00:00+02:00",
+"gold21": 6110,
+"gold24": 6982.5,
+"usd": 52.3123,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-04",
+"kind": "daily"
+},
+{
+"t": "2026-10-05T00:00:00+02:00",
+"gold21": 6120,
+"gold24": 6992.5,
+"usd": 52.6452,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-05",
+"kind": "daily"
+},
+{
+"t": "2026-10-06T00:00:00+02:00",
+"gold21": 6145,
+"gold24": 7022.5,
+"usd": 52.4281,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-06",
+"kind": "daily"
+},
+{
+"t": "2026-10-07T00:00:00+02:00",
+"gold21": 6090,
+"gold24": 6960,
+"usd": 52.3154,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-07",
+"kind": "daily"
+},
+{
+"t": "2026-10-08T00:00:00+02:00",
+"gold21": 6100,
+"gold24": 6972.5,
+"usd": 52.3727,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-08",
+"kind": "daily"
+},
+{
+"t": "2026-10-09T00:00:00+02:00",
+"gold21": 6145,
+"gold24": 7022.5,
+"usd": 52.3713,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-09",
+"kind": "daily"
+},
+{
+"t": "2026-10-10T00:00:00+02:00",
+"gold21": 6140,
+"gold24": 7017.5,
+"usd": 52.3999,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-10",
+"kind": "daily"
+},
+{
+"t": "2026-10-11T00:00:00+02:00",
+"gold21": 6170,
+"gold24": 7052.5,
+"usd": 52.3884,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-11",
+"kind": "daily"
+},
+{
+"t": "2026-10-12T00:00:00+02:00",
+"gold21": 6155,
+"gold24": 7032.5,
+"usd": 52.5822,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-12",
+"kind": "daily"
+},
+{
+"t": "2026-10-13T00:00:00+02:00",
+"gold21": 6160,
+"gold24": 7040,
+"usd": 52.6722,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-13",
+"kind": "daily"
+},
+{
+"t": "2026-10-14T00:00:00+02:00",
+"gold21": 6115,
+"gold24": 6987.5,
+"usd": 52.8191,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-14",
+"kind": "daily"
+},
+{
+"t": "2026-10-15T00:00:00+02:00",
+"gold21": 6220,
+"gold24": 7107.5,
+"usd": 53.1018,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-15",
+"kind": "daily"
+},
+{
+"t": "2026-10-16T00:00:00+02:00",
+"gold21": 6230,
+"gold24": 7120,
+"usd": 53.4373,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-16",
+"kind": "daily"
+},
+{
+"t": "2026-10-17T00:00:00+02:00",
+"gold21": 6255,
+"gold24": 7147.5,
+"usd": 53.1606,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-17",
+"kind": "daily"
+},
+{
+"t": "2026-10-18T00:00:00+02:00",
+"gold21": 6250,
+"gold24": 7142.5,
+"usd": 53.4609,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-18",
+"kind": "daily"
+},
+{
+"t": "2026-10-19T00:00:00+02:00",
+"gold21": 6245,
+"gold24": 7137.5,
+"usd": 53.4108,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-19",
+"kind": "daily"
+},
+{
+"t": "2026-10-20T00:00:00+02:00",
+"gold21": 6270,
+"gold24": 7167.5,
+"usd": 54.4543,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-20",
+"kind": "daily"
+},
+{
+"t": "2026-10-21T00:00:00+02:00",
+"gold21": 6290,
+"gold24": 7187.5,
+"usd": 54.4991,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-21",
+"kind": "daily"
+},
+{
+"t": "2026-10-22T00:00:00+02:00",
+"gold21": 6270,
+"gold24": 7167.5,
+"usd": 54.378,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-22",
+"kind": "daily"
+},
+{
+"t": "2026-10-23T00:00:00+02:00",
+"gold21": 6270,
+"gold24": 7167.5,
+"usd": 55.3011,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-23",
+"kind": "daily"
+},
+{
+"t": "2026-10-24T00:00:00+02:00",
+"gold21": 6260,
+"gold24": 7152.5,
+"usd": 55.0791,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-24",
+"kind": "daily"
+},
+{
+"t": "2026-10-25T00:00:00+02:00",
+"gold21": 6270,
+"gold24": 7167.5,
+"usd": 55.2196,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-25",
+"kind": "daily"
+},
+{
+"t": "2026-10-26T00:00:00+02:00",
+"gold21": 6320,
+"gold24": 7222.5,
+"usd": 54.9893,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-26",
+"kind": "daily"
+},
+{
+"t": "2026-10-27T00:00:00+02:00",
+"gold21": 6370,
+"gold24": 7280,
+"usd": 56.2717,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-27",
+"kind": "daily"
+},
+{
+"t": "2026-10-28T00:00:00+02:00",
+"gold21": 6385,
+"gold24": 7297.5,
+"usd": 56.1196,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-28",
+"kind": "daily"
+},
+{
+"t": "2026-10-29T00:00:00+02:00",
+"gold21": 6325,
+"gold24": 7227.5,
+"usd": 56.115,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-29",
+"kind": "daily"
+},
+{
+"t": "2026-10-30T00:00:00+02:00",
+"gold21": 6180,
+"gold24": 7062.5,
+"usd": 55.9974,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-30",
+"kind": "daily"
+},
+{
+"t": "2026-10-31T00:00:00+02:00",
+"gold21": 6145,
+"gold24": 7022.5,
+"usd": 55.8789,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-10-31",
+"kind": "daily"
+},
+{
+"t": "2026-11-01T00:00:00+02:00",
+"gold21": 6115,
+"gold24": 6987.5,
+"usd": 55.9968,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-01",
+"kind": "daily"
+},
+{
+"t": "2026-11-02T00:00:00+02:00",
+"gold21": 6140,
+"gold24": 7017.5,
+"usd": 55.8317,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-02",
+"kind": "daily"
+},
+{
+"t": "2026-11-03T00:00:00+02:00",
+"gold21": 6130,
+"gold24": 7007.5,
+"usd": 55.441,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-03",
+"kind": "daily"
+},
+{
+"t": "2026-11-04T00:00:00+02:00",
+"gold21": 6225,
+"gold24": 7112.5,
+"usd": 55.3399,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-04",
+"kind": "daily"
+},
+{
+"t": "2026-11-05T00:00:00+02:00",
+"gold21": 6240,
+"gold24": 7132.5,
+"usd": 54.6573,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-05",
+"kind": "daily"
+},
+{
+"t": "2026-11-06T00:00:00+02:00",
+"gold21": 6195,
+"gold24": 7080,
+"usd": 53.8414,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-06",
+"kind": "daily"
+},
+{
+"t": "2026-11-07T00:00:00+02:00",
+"gold21": 6200,
+"gold24": 7087.5,
+"usd": 53.8464,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-07",
+"kind": "daily"
+},
+{
+"t": "2026-11-08T00:00:00+02:00",
+"gold21": 6200,
+"gold24": 7085,
+"usd": 53.8523,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-08",
+"kind": "daily"
+},
+{
+"t": "2026-11-09T00:00:00+02:00",
+"gold21": 6260,
+"gold24": 7152.5,
+"usd": 53.724,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-09",
+"kind": "daily"
+},
+{
+"t": "2026-11-10T00:00:00+02:00",
+"gold21": 6130,
+"gold24": 7007.5,
+"usd": 53.979,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-10",
+"kind": "daily"
+},
+{
+"t": "2026-11-11T00:00:00+02:00",
+"gold21": 6095,
+"gold24": 6967.5,
+"usd": 53.3217,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-11",
+"kind": "daily"
+},
+{
+"t": "2026-11-12T00:00:00+02:00",
+"gold21": 5925,
+"gold24": 6772.5,
+"usd": 53.5523,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-12",
+"kind": "daily"
+},
+{
+"t": "2026-11-13T00:00:00+02:00",
+"gold21": 5950,
+"gold24": 6800,
+"usd": 53.4356,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-13",
+"kind": "daily"
+},
+{
+"t": "2026-11-14T00:00:00+02:00",
+"gold21": 5835,
+"gold24": 6670,
+"usd": 53.5019,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-14",
+"kind": "daily"
+},
+{
+"t": "2026-11-15T00:00:00+02:00",
+"gold21": 5935,
+"gold24": 6782.5,
+"usd": 53.4521,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-15",
+"kind": "daily"
+},
+{
+"t": "2026-11-16T00:00:00+02:00",
+"gold21": 5890,
+"gold24": 6732.5,
+"usd": 53.7104,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-16",
+"kind": "daily"
+},
+{
+"t": "2026-11-17T00:00:00+02:00",
+"gold21": 5880,
+"gold24": 6720,
+"usd": 53.6819,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-17",
+"kind": "daily"
+},
+{
+"t": "2026-11-18T00:00:00+02:00",
+"gold21": 5730,
+"gold24": 6547.5,
+"usd": 53.7393,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-18",
+"kind": "daily"
+},
+{
+"t": "2026-11-19T00:00:00+02:00",
+"gold21": 5655,
+"gold24": 6462.5,
+"usd": 53.834,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-19",
+"kind": "daily"
+},
+{
+"t": "2026-11-20T00:00:00+02:00",
+"gold21": 5435,
+"gold24": 6212.5,
+"usd": 53.8198,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-20",
+"kind": "daily"
+},
+{
+"t": "2026-11-21T00:00:00+02:00",
+"gold21": 5490,
+"gold24": 6272.5,
+"usd": 53.5242,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-21",
+"kind": "daily"
+},
+{
+"t": "2026-11-22T00:00:00+02:00",
+"gold21": 5540,
+"gold24": 6330,
+"usd": 53.8156,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-22",
+"kind": "daily"
+},
+{
+"t": "2026-11-23T00:00:00+02:00",
+"gold21": 5660,
+"gold24": 6467.5,
+"usd": 54.4179,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-23",
+"kind": "daily"
+},
+{
+"t": "2026-11-24T00:00:00+02:00",
+"gold21": 5535,
+"gold24": 6325,
+"usd": 54.192,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-24",
+"kind": "daily"
+},
+{
+"t": "2026-11-25T00:00:00+02:00",
+"gold21": 5605,
+"gold24": 6405,
+"usd": 54.2126,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-25",
+"kind": "daily"
+},
+{
+"t": "2026-11-26T00:00:00+02:00",
+"gold21": 5630,
+"gold24": 6435,
+"usd": 54.6795,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-26",
+"kind": "daily"
+},
+{
+"t": "2026-11-27T00:00:00+02:00",
+"gold21": 5785,
+"gold24": 6612.5,
+"usd": 54.8252,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-27",
+"kind": "daily"
+},
+{
+"t": "2026-11-28T00:00:00+02:00",
+"gold21": 5790,
+"gold24": 6617.5,
+"usd": 54.537,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-28",
+"kind": "daily"
+},
+{
+"t": "2026-11-29T00:00:00+02:00",
+"gold21": 5790,
+"gold24": 6617.5,
+"usd": 54.8117,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-29",
+"kind": "daily"
+},
+{
+"t": "2026-11-30T00:00:00+02:00",
+"gold21": 5765,
+"gold24": 6587.5,
+"usd": 54.6448,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-11-30",
+"kind": "daily"
+},
+{
+"t": "2026-12-01T00:00:00+02:00",
+"gold21": 5720,
+"gold24": 6537.5,
+"usd": 53.9449,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-01",
+"kind": "daily"
+},
+{
+"t": "2026-12-02T00:00:00+02:00",
+"gold21": 5750,
+"gold24": 6572.5,
+"usd": 53.8411,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-02",
+"kind": "daily"
+},
+{
+"t": "2026-12-03T00:00:00+02:00",
+"gold21": 5795,
+"gold24": 6622.5,
+"usd": null,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": null,
+"kind": "daily"
+},
+{
+"t": "2026-12-04T00:00:00+02:00",
+"gold21": 5840,
+"gold24": 6672.5,
+"usd": 53.8256,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-04",
+"kind": "daily"
+},
+{
+"t": "2026-12-05T00:00:00+02:00",
+"gold21": 5900,
+"gold24": 6742.5,
+"usd": 53.8953,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-05",
+"kind": "daily"
+},
+{
+"t": "2026-12-06T00:00:00+02:00",
+"gold21": 5900,
+"gold24": 6742.5,
+"usd": 53.9224,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-06",
+"kind": "daily"
+},
+{
+"t": "2026-12-07T00:00:00+02:00",
+"gold21": 5910,
+"gold24": 6752.5,
+"usd": 53.9186,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-07",
+"kind": "daily"
+},
+{
+"t": "2026-12-08T00:00:00+02:00",
+"gold21": 5935,
+"gold24": 6782.5,
+"usd": 54.1171,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-08",
+"kind": "daily"
+},
+{
+"t": "2026-12-09T00:00:00+02:00",
+"gold21": 5955,
+"gold24": 6805,
+"usd": 54.0742,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-09",
+"kind": "daily"
+},
+{
+"t": "2026-12-10T00:00:00+02:00",
+"gold21": 5900,
+"gold24": 6742.5,
+"usd": 54.241,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-10",
+"kind": "daily"
+},
+{
+"t": "2026-12-11T00:00:00+02:00",
+"gold21": 5915,
+"gold24": 6760,
+"usd": 54.238,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-11",
+"kind": "daily"
+},
+{
+"t": "2026-12-12T00:00:00+02:00",
+"gold21": 5885,
+"gold24": 6725,
+"usd": 54.2641,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-12",
+"kind": "daily"
+},
+{
+"t": "2026-12-13T00:00:00+02:00",
+"gold21": 5890,
+"gold24": 6732.5,
+"usd": 54.0151,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-13",
+"kind": "daily"
+},
+{
+"t": "2026-12-14T00:00:00+02:00",
+"gold21": 5840,
+"gold24": 6672.5,
+"usd": 54.3175,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-14",
+"kind": "daily"
+},
+{
+"t": "2026-12-15T00:00:00+02:00",
+"gold21": 5840,
+"gold24": 6672.5,
+"usd": 54.2388,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-15",
+"kind": "daily"
+},
+{
+"t": "2026-12-16T00:00:00+02:00",
+"gold21": 5800,
+"gold24": 6627.5,
+"usd": 54.2106,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-16",
+"kind": "daily"
+},
+{
+"t": "2026-12-17T00:00:00+02:00",
+"gold21": 5825,
+"gold24": 6657.5,
+"usd": 54.1889,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-17",
+"kind": "daily"
+},
+{
+"t": "2026-12-18T00:00:00+02:00",
+"gold21": 5790,
+"gold24": 6617.5,
+"usd": 54.1506,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-18",
+"kind": "daily"
+},
+{
+"t": "2026-12-19T00:00:00+02:00",
+"gold21": 5780,
+"gold24": 6607.5,
+"usd": 54.2864,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-19",
+"kind": "daily"
+},
+{
+"t": "2026-12-20T00:00:00+02:00",
+"gold21": 5770,
+"gold24": 6592.5,
+"usd": 54.1538,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-20",
+"kind": "daily"
+},
+{
+"t": "2026-12-21T00:00:00+02:00",
+"gold21": 5715,
+"gold24": 6532.5,
+"usd": 54.2468,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-21",
+"kind": "daily"
+},
+{
+"t": "2026-12-22T00:00:00+02:00",
+"gold21": 5620,
+"gold24": 6422.5,
+"usd": 53.9498,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-22",
+"kind": "daily"
+},
+{
+"t": "2026-12-23T00:00:00+02:00",
+"gold21": 5620,
+"gold24": 6422.5,
+"usd": 53.8006,
+"source": "goldinegypt.com/api/gold-prices/history",
+"source_url": "https://www.goldinegypt.com/tools/price-history",
+"usd_source": "currency-api@2026-12-23",
+"kind": "daily"
+},
+{
+"t": "2026-12-23T08:43:01+02:00",
+"gold21": 5635.0,
+"gold24": 6440.0,
+"usd": 53.8267,
+"source": "market.isagha.com/prices",
+"source_time": null,
+"usd_source": "open.er-api.com",
+"usd_source_time": "Wed, 23 Dec 2026 00:02:31 +0000",
+"kind": "intraday",
+"changed_at": "2026-12-23T08:43:01+02:00"
+},
+{
+"t": "2026-12-23T11:53:19+02:00",
+"gold21": 5635.0,
+"gold24": 6440.0,
+"usd": 53.8267,
+"source": "market.isagha.com/prices",
+"source_time": "23 ديسمبر 2026 - 11:52 ص",
+"usd_source": "open.er-api.com",
+"usd_source_time": "Wed, 23 Dec 2026 00:02:31 +0000",
+"kind": "intraday",
+"changed_at": "2026-12-23T11:53:19+02:00",
+"gold21_gie": 5632.5,
+"gold24_gie": 6437.5,
+"gold21_gie_sell": 5645,
+"gold24_gie_sell": 6450,
+"gold_gie_source": "goldinegypt.com/api/gold-prices",
+"gold_gie_source_time": "2026-12-23T09:30:05.180Z"
+},
+{
+"t": "2026-12-23T12:23:08+02:00",
+"gold21": 5645.0,
+"gold24": 6451.5,
+"usd": 53.8267,
+"source": "market.isagha.com/prices",
+"source_time": "23 ديسمبر 2026 - 12:21 م",
+"usd_source": "open.er-api.com",
+"usd_source_time": "Wed, 23 Dec 2026 00:02:31 +0000",
+"kind": "intraday",
+"changed_at": "2026-12-23T12:23:08+02:00",
+"gold21_gie": 5635,
+"gold24_gie": 6440,
+"gold21_gie_sell": 5650,
+"gold24_gie_sell": 6455,
+"gold_gie_source": "goldinegypt.com/api/gold-prices",
+"gold_gie_source_time": "2026-12-23T10:00:07.291Z",
+"static_since": "2026-12-23T12:23:08+02:00",
+"last_checked": "2026-12-23T12:23:08+02:00",
+"unchanged_checks": 8
+}
+]
