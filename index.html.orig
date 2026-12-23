@@ -1228,7 +1228,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   </section>
 
   <section id="panel-initiatives" hidden>
-    <div class="filters"><div class="resultcount" id="initMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="initChips"></div>
+    <div class="filters"><div class="resultcount" id="initMeta" style="margin:0 0 6px;font-weight:800"></div><button type="button" id="initFiltersBtn" aria-expanded="false" style="width:100%;margin:0 0 6px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:40px">الفلاتر ▾</button><div class="chips" id="initChips" style="display:none"></div>
       <div class="row2" style="margin:8px 0">
         <select id="initiativesSort" aria-label="ترتيب المبادرات"><option value="default">الافتراضي</option><option value="new">الأحدث</option><option value="old">الأقدم</option><option value="complete">الأكمل</option></select>
       </div>
@@ -4712,9 +4712,19 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     arabize(host);
   }
 
-  var INITF={entity:"all",kind:"all",status:"all"};
+  var INITF={entity:"all",kind:"all",status:"all",dl:"all"};
   var INIT_L={ministry:"وزارة",government:"حكومية",central_bank:"البنك المركزي",bank:"بنك",private:"شركة خاصة",ngo:"جمعية/مؤسسة",international:"منظمة دولية"};
   var KIND_L2={training:"تدريب",funding:"تمويل مشروعات",grant:"منحة",aid:"دعم عيني"};
+  var INIT_DL_L={opennow:"مفتوح دلوقتي",soon:"بيقفل في ٧ أيام",late:"عدّى ميعاده",none:"مفيش ميعاد"};
+  function initDl(r){
+    if(r.status==="closed") return "late";
+    if(!r.deadline) return "none";
+    var t=Date.parse(r.deadline); if(isNaN(t)) return "none";
+    var d=t-Date.now();
+    if(d<0) return "late";
+    if(d<=7*86400000) return "soon";
+    return "opennow";
+  }
   var BEN_L={youth:"شباب",graduates:"خريجين",women:"نساء",children:"أطفال",families:"أسر أولى بالرعاية",disabled:"ذوو إعاقة"};
   var COV_L={"gov-wide":"الجمهورية",online:"أونلاين",cairo:"القاهرة",matariya:"المطرية والمناطق"};
   function initFacet(items,groups,active){
@@ -4778,9 +4788,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       var groups=[
         {k:"entity",label:"الجهة",get:function(r){return r.organizer_type;},map:INIT_L},
         {k:"kind",label:"النوع",get:function(r){return r.kind;},map:KIND_L2},
-        {k:"status",label:"الحالة",get:function(r){return r.status||"unknown";},map:{open:"مفتوح",closed:"مقفول",unknown:"مش معلن"}}
+        {k:"status",label:"الحالة",get:function(r){return r.status||"unknown";},map:{open:"مفتوح",closed:"مقفول",unknown:"مش معلن"}},
+        {k:"dl",label:"التقديم",get:function(r){return initDl(r);},map:INIT_DL_L}
       ];
       var cur=list.filter(function(r){
+        if(INITF.dl!=="all" && initDl(r)!==INITF.dl) return false;
         return (INITF.entity==="all"||r.organizer_type===INITF.entity)
           && (INITF.kind==="all"||r.kind===INITF.kind)
           && (INITF.status==="all"||(r.status||"unknown")===INITF.status);
@@ -4789,12 +4801,13 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       if(meta) meta.textContent = fmt(cur.length)+" مبادرة"+(INITF.entity!=="all"||INITF.kind!=="all"||INITF.status!=="all"?" مطابقة للفلتر":"");
       if(chips){
         chips.innerHTML="";
+        chips.style.flexDirection="column"; chips.style.gap="2px"; chips.style.width="100%"; chips.style.maxWidth="100%";
         var fc=initFacet(list,groups,INITF);
         groups.forEach(function(g){
           var vals=fc[g.k]||{__all:0};
           var keys=Object.keys(vals).filter(function(k){return k!=="__all";}).sort(function(a,b){return (vals[b]||0)-(vals[a]||0);});
           if(!keys.length) return;
-          var row=el("div","fgroup"); row.appendChild(el("span","flabel",g.label));
+          var row=el("div","fgroup"); row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;scroll-snap-type:none"; row.appendChild(el("span","flabel",g.label));
           var ac=el("button","chip"+(INITF[g.k]==="all"?" active":""),"الكل"+fmt((fc[g.k]||{}).__all||0));
           ac.type="button"; ac.onclick=function(){ INITF[g.k]="all"; renderInitiatives(); }; row.appendChild(ac);
           keys.forEach(function(v){
@@ -5724,7 +5737,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     /* باقي تباب الفلاتر */
     GSVF={cat:"all",online:"all",ent:"all"};
     HLTHF={kind:"all",org:"all",status:"all",cov:"all",aud:"all",cost:"all"};
-    INITF={entity:"all",kind:"all",status:"all"};
+    INITF={entity:"all",kind:"all",status:"all",dl:"all"};
     JWF={kind:"all",karat:"all",shop:"all",wt:"all",disc:"all",sort:"default",shown:60};
     NF={date:"all",scope:"all",cat:"all",src:"all",q:"",shown:30};
     GOLDF={kind:"all",karat:"all",sort:"default"};
@@ -5875,6 +5888,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     try{ var ssv=localStorage.getItem("aq_sort_shoes"); if(ssv){ ssort.value=ssv; } }catch(e){}
     ssort.onchange=function(){ try{ localStorage.setItem("aq_sort_shoes",this.value); }catch(e){} renderShoes(state.gender||"all"); };
   }
+  var ifb=$("initFiltersBtn"), ichipsEl=$("initChips");
+  if(ifb && ichipsEl){ ifb.onclick=function(){ var open=ichipsEl.style.display!=="none"; ichipsEl.style.display=open?"none":"flex"; ifb.setAttribute("aria-expanded",open?"false":"true"); ifb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
   var hfb=$("healthFiltersBtn"), hchipsEl=$("healthChips");
   if(hfb && hchipsEl){ hfb.onclick=function(){ var open=hchipsEl.style.display!=="none"; hchipsEl.style.display=open?"none":"flex"; hfb.setAttribute("aria-expanded",open?"false":"true"); hfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
   var nfb=$("newsFiltersBtn"), nchipsEl=$("newsChips");
