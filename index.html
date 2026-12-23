@@ -674,7 +674,6 @@
   <div class="card reqnote" id="reqNote" hidden></div>
   <section id="panel-apts">
     <div class="filters">
-      <div class="chips" id="areaChips"></div>
       <div class="chips" id="facetChips" style="display:none"></div>
       <div id="facetTree" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:4px 0 10px"></div>
       <div id="aptFields"></div>
@@ -905,7 +904,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1411-9daa95";
+  var BUILD = "2026-12-23-1414-6df4f7";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1447,7 +1446,7 @@
       if(keys.length<1) return;
       var row=el("div","fgroup");
       row.appendChild(el("span","flabel",g.label));
-      var allChip=el("button","chip"+(APTF[g.k]==="all"?" active":""),"الكل "+fmt(pool.length));
+      var allChip=el("button","chip"+(APTF[g.k]==="all"?" active":""),"الكل "+fmt((state.data&&state.data.apartments&&state.data.apartments.length)||pool.length));
       allChip.type="button"; allChip.onclick=function(){ APTF[g.k]="all"; renderAptFieldChips(); renderApts(); };
       row.appendChild(allChip);
       keys.forEach(function(v){
@@ -4910,7 +4909,8 @@
         a.addEventListener("click",function(ev){
           var KEYA={gov:"govsvc",init:"initiatives"};
           var t=document.querySelector('.tab[data-tab="'+(KEYA[sc.key]||sc.key)+'"]');
-          if(t){ ev.preventDefault(); document.documentElement.removeAttribute("data-home"); document.body.classList.remove("wallmode"); t.dispatchEvent(new MouseEvent("click",{bubbles:true})); t.scrollIntoView({block:"center",behavior:"smooth"}); }
+          if(t){ ev.preventDefault(); document.documentElement.removeAttribute("data-home"); document.body.classList.remove("wallmode"); t.dispatchEvent(new MouseEvent("click",{bubbles:true}));
+            setTimeout(function(){ var pn=document.getElementById("panel-"+(sc.key||"")); if(!pn){ var KEYA2={gov:"govsvc",init:"initiatives"}; pn=document.getElementById("panel-"+(KEYA2[sc.key]||sc.key)); } if(pn) pn.scrollIntoView({behavior:"smooth",block:"start"}); },220); }
         });
         host.appendChild(a);
       });
