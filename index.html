@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>شقق ووظائف وعروض تسوق — بحث ومقارنة في مكان واحد</title>
-<meta name="description" content="موقع واحد يجمع لك شقق للبيع، ووظائف، وعروض تسوق من أكبر المتاجر في مصر. تبحث مرة واحدة، تشوف السعر في كل متجر، وتقارن وتعرف الأرخص — مع تحديث مستمر للأسعار.">
+<title>لاقيهالي — دوّر مرة. شوف الكل.</title>
+<meta name="description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="شقق ووظائف وعروض تسوق — بحث ومقارنة أسعار">
-<meta property="og:description" content="موقع واحد يجمع شقق للبيع، ووظائف، وعروض تسوق من أكبر المتاجر في مصر. ابحث مرة واحدة، قارن الأسعار، واعرف الأرخص.">
+<meta property="og:title" content="لاقيهالي — دوّر مرة. شوف الكل.">
+<meta property="og:description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
 <meta property="og:image" content="https://ilaaltalathum.codeberg.page/aqar-wazaef/img/aq-001-1.webp">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="شقق ووظائف وعروض تسوق — بحث ومقارنة أسعار">
-<meta name="twitter:description" content="موقع واحد يجمع شقق للبيع، ووظائف، وعروض تسوق من أكبر المتاجر في مصر. ابحث مرة واحدة، قارن الأسعار، واعرف الأرخص.">
+<meta name="twitter:title" content="لاقيهالي — دوّر مرة. شوف الكل.">
+<meta name="twitter:description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
 <meta name="twitter:image" content="https://ilaaltalathum.codeberg.page/aqar-wazaef/img/aq-001-1.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,6 +265,9 @@
   .restop .ititle{font-weight:800;font-size:1rem;line-height:1.5}
   .resprice{font-size:1.15rem;font-weight:800;color:#0b6b63;white-space:nowrap;font-variant-numeric:tabular-nums}
   .resacts{display:flex;gap:8px;margin-top:2px}
+  .brand{font-size:2.1rem;letter-spacing:-.5px}
+  .tagline{font-size:1rem;color:#ffd79a;font-weight:700;margin-top:2px}
+  .sig{font-weight:800;color:#0b6b63}
   .goalbox{margin:14px auto 0;max-width:1120px;padding:16px 18px}
   .goaltitle{font-weight:800;color:var(--brand);font-size:.95rem;margin-bottom:6px}
   .goaltext{margin:0 0 10px;line-height:1.85;color:#334155;font-size:.95rem}
@@ -300,8 +303,9 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <h1>شقق للبيع ووظايف</h1>
-    <div class="sub">كل اللي بتدور عليه في مكان واحد — شقق للبيع، وظائف، وعروض تسوق. ابحث مرة واحدة، قارن الأسعار، واعرف الأرخص.</div>
+    <h1 class="brand">لاقيهالي</h1>
+    <div class="tagline">دوّر مرة. شوف الكل.</div>
+    <div class="sub">لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.</div>
     <div class="gsearch">
       <input type="search" id="qg" placeholder="ابحث في المتاجر: زبادي، أرز، لبن، جبنة…" aria-label="بحث في المتاجر">
       <button type="button" id="goSearchG">بحث</button>
@@ -428,6 +432,7 @@
 </main>
 
 <footer>
+    <p class="sig">لاقيهالي — كل رقم على الموقع له مصدره ووقته.</p>
   <div class="wrap">
     <p>كل البيانات متجمّعة من إعلانات منشورة على مواقع الإعلانات ولوحات الوظائف، وكل كارت مرفق بلينك الإعلان الأصلي.</p>
     <p>الأسعار والتفاصيل مسؤولية المُعلن، ويُستحسن التأكد من الإعلان قبل أي معاينة أو تعاقد.</p>
