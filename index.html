@@ -612,7 +612,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0904-e02017";
+  var BUILD = "2026-12-23-0907-32bfc0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2514,9 +2514,12 @@
     var chips=$("clothesChips");
     if(chips){
       chips.innerHTML="";
+      var gc=window.__CLOTH_ITEMS__||[];
+      function gcount(k){ if(!k||k==="all") return gc.length; return gc.filter(function(x){ return x.gender===k || x.gender==="unisex"; }).length; }
       [{k:"all",l:"الكل"},{k:"men",l:"رجالي"},{k:"women",l:"حريمي"},{k:"kids",l:"أطفالي"}].forEach(function(c){
         var b=el("button","chip"+(gender===c.k?" active":""),c.l);
-        b.type="button"; b.onclick=function(){ state.gender=c.k; renderClothes(c.k); };
+        b.type="button"; b.appendChild(el("span","cnt",String(gcount(c.k))));
+        b.onclick=function(){ state.gender=c.k; renderClothes(c.k); };
         chips.appendChild(b);
       });
     }
@@ -2538,7 +2541,8 @@
           shopRow.appendChild(g2);
         }
       }
-      var items=allC.filter(function(x){ return (gender==="all" || x.gender===gender) && (CLOTHF.shop==="all" || x.shop===CLOTHF.shop); });
+      window.__CLOTH_ITEMS__=allC;
+      var items=allC.filter(function(x){ return (gender==="all" || x.gender===gender || x.gender==="unisex") && (CLOTHF.shop==="all" || x.shop===CLOTHF.shop); });
       var shown=state.clothesShown||60;
       box.innerHTML="";
       if(!items.length){ box.innerHTML='<div class="empty">مفيش قطع في القسم ده.</div>'; }
