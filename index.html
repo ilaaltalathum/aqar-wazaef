@@ -746,7 +746,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1155-84fbeb";
+  var BUILD = "2026-12-23-1158-beaae4";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1149,7 +1149,14 @@
 
 
   function digits(x){ return String(x||"").replace(/[^0-9]/g,""); }
-  function hasImg(r){ return !!(r&&(r.img||r.thumb||r.photo||r.image||r.pic||(r.images&&r.images.length)||(r.imgs&&r.imgs.length))); }
+  function aptHasImg(r){ return !!(r&&r.link&&APT_GAL[r.link]&&APT_GAL[r.link].length); }
+  function hasImg(r){
+    if(!r) return false;
+    if(r.id&&String(r.id).indexOf("aq-")===0) return aptHasImg(r);
+    if(r.img||r.thumb||r.photo||r.image||r.pic) return true;
+    var a=r.images||r.imgs; if(a&&a.length) return true;
+    return false;
+  }
   function completeScore(r){
     if(!r) return 0;
     var s=0;
