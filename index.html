@@ -452,6 +452,7 @@
   <section id="panel-jobs" hidden>
     <div class="filters">
       <div class="chips" id="typeChips"></div>
+      <div id="jobFields"></div>
       <div class="row2">
         <input type="search" id="qj" placeholder="دوّر في الوظايف: Oracle، APEX، DBA…" aria-label="بحث في الوظايف">
         <button type="button" id="goJobs" class="btnsearch">بحث</button>
@@ -580,7 +581,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0758-06781b";
+  var BUILD = "2026-12-23-0801-bb35b0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1152,6 +1153,42 @@
       box.appendChild(b);
     });
   }
+  var JOBF={mode:"all",country:"all",accepts:"all"};
+  var MODE_L={remote:"ريموت",onsite:"أون سايت",hybrid:"هايبرد"};
+  function jobDeadlineBadge(x){
+    if(!x.deadline) return null;
+    var d=new Date(x.deadline); if(isNaN(d.getTime())) return null;
+    var days=Math.ceil((d - new Date())/86400000);
+    var b=el("span","badge", (days<=1?"آخر ميعاد ":"آخر ميعاد ")+govDate(x.deadline));
+    b.style.background = days<=1 ? "#fee2e2" : (days<=7 ? "#fef3c7" : "#e2e8f0");
+    b.style.color = days<=1 ? "#b91c1c" : (days<=7 ? "#92400e" : "#334155");
+    return b;
+  }
+  function renderJobFieldChips(){
+    var host=$("jobFields"); if(!host) return;
+    host.innerHTML="";
+    var all=(state.data&&state.data.jobs)||[];
+    var groups=[
+      {k:"mode",label:"مكان العمل",get:function(r){return r.work_mode;},map:MODE_L},
+      {k:"country",label:"البلد",get:function(r){return r.country;},map:{}},
+      {k:"accepts",label:"بتقبل مصريين",get:function(r){ if(r.accepts_egypt===true) return "yes"; if(r.accepts_egypt===false) return "no"; return "unknown"; },map:{yes:"أيوه",no:"لأ",unknown:"مش معلن"}}
+    ];
+    groups.forEach(function(g){
+      var vals={}; all.forEach(function(r){ var v=g.get(r); if(v) vals[v]=(vals[v]||0)+1; });
+      if(Object.keys(vals).length<2) return;
+      var row=el("div","fgroup");
+      row.appendChild(el("span","flabel",g.label));
+      var ac=el("button","chip"+(JOBF[g.k]==="all"?" active":""),"الكل"+fmt(all.length));
+      ac.type="button"; ac.onclick=function(){ JOBF[g.k]="all"; renderJobFieldChips(); renderJobs(); };
+      row.appendChild(ac);
+      Object.keys(vals).forEach(function(v){
+        var b=el("button","chip"+(JOBF[g.k]===v?" active":""),(g.map[v]||v)+fmt(vals[v]));
+        b.type="button"; b.onclick=function(){ JOBF[g.k]=v; renderJobFieldChips(); renderJobs(); };
+        row.appendChild(b);
+      });
+      host.appendChild(row);
+    });
+  }
   function jobCard(j){
     var c=el("article","card");
     var top=el("div","top");
@@ -1159,7 +1196,16 @@
     if(j.location) top.appendChild(el("span","badge",j.location));
     c.appendChild(top);
     c.appendChild(el("div","price",j.title));
-    c.appendChild(el("div","posted","نُشر: "+(j.posted?postedLabel(j.posted):"تاريخ الإعلان مش متاح من المصدر")));
+    if(j.work_mode) c.appendChild(el("span","badge",MODE_L[j.work_mode]||j.work_mode));
+    if(j.country) c.appendChild(el("div","posted","البلد: "+j.country+(j.city?(" · "+j.city):"")));
+    c.appendChild(el("div","posted","بتقبل مصريين: "+(j.accepts_egypt===true?"أيوه":(j.accepts_egypt===false?"لأ":"مش معلن"))));
+    if(j.experience_years) c.appendChild(el("div","posted","الخبرة: "+fmtN(j.experience_years)+" سنة"));
+    if(j.salary_min||j.salary_max){
+      var cur=j.salary_currency||"";
+      c.appendChild(el("div","posted","الراتب: "+(j.salary_min?fmtN(j.salary_min):"?")+(j.salary_max?(" – "+fmtN(j.salary_max)):"")+" "+cur));
+    } else c.appendChild(el("div","posted","الراتب: مش معلن"));
+    var dlb=jobDeadlineBadge(j); if(dlb) c.appendChild(dlb); else c.appendChild(el("div","posted","آخر ميعاد: مش معلن"));
+    c.appendChild(relLine("نازل", j.posted_at||j.posted, "المصدر مش بينشر تاريخ الإعلان"));
     var comp=el("div","meta"); var s=el("span"); s.appendChild(el("b",null,j.company||"")); comp.appendChild(s); c.appendChild(comp);
     var jt=(j.note||"").trim();
     var jd=el("p","desc"+(jt?"":" empty"), jt||"مفيش وصف في الإعلان");
@@ -1262,15 +1308,25 @@
     box.appendChild(add);
   }
   function renderJobs(){
+    renderJobFieldChips();
+    if(state.data&&state.data.jobs){
+      state.data.jobs=state.data.jobs.filter(function(r){return true;});
+    }
     setTimeout(function(){ var b=$("jobs"); if(b){ TABTOTAL.jobs=b.querySelectorAll("article.card").length; updateTabCounts(); } },0);
     var box=$("jobs"); box.innerHTML="";
     var list=(state.data.jobs||[]).filter(function(j){return state.type==="all"||(j.type||"أخرى")===state.type;});
     if(state.roles.length) list=list.filter(function(j){return state.roles.some(function(r){return jobMatchesRole(j,r);});});
+    if(JOBF.mode!=="all") list=list.filter(function(j){ return j.work_mode===JOBF.mode; });
+    if(JOBF.country!=="all") list=list.filter(function(j){ return j.country===JOBF.country; });
+    if(JOBF.accepts!=="all") list=list.filter(function(j){
+      var v=(j.accepts_egypt===true)?"yes":((j.accepts_egypt===false)?"no":"unknown");
+      return v===JOBF.accepts;
+    });
     var qj=norm(state.qj);
     if(qj) list=list.filter(function(j){ return norm((j.title||"")+" "+(j.company||"")+" "+(j.note||"")+" "+(j.location||"")).indexOf(qj)>=0; });
     list.forEach(function(j){box.appendChild(jobCard(j));});
     $("jobsEmpty").hidden=list.length>0;
-    $("n-jobs").textContent="("+String((state.data.jobs||[]).length)+")";
+    TABTOTAL.jobs=(state.data.jobs||[]).length; updateTabCounts();
   }
 
   function norm(s){

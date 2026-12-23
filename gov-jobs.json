@@ -21,7 +21,20 @@
     "logo_url": "https://www.cbe.org.eg/-/media/project/cbe/navigation/header/cbe-logo.svg",
     "logo_local": "logos/gov-cbe-senior-exchange.webp",
     "verification": "verified",
-    "id": "gov-cbe-senior-exchange"
+    "id": "gov-cbe-senior-exchange",
+    "work_mode": "onsite",
+    "contract_type": null,
+    "country": "Egypt",
+    "city": "القاهرة",
+    "in_egypt": true,
+    "accepts_egypt": true,
+    "experience_years": 5,
+    "seniority": "senior",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": "2026-12-17",
+    "deadline": "2026-12-24"
   },
   {
     "title": "Senior Microsoft Systems Administrator (MS SCCM/SCOM)",
@@ -45,7 +58,20 @@
     "logo_url": "https://www.cbe.org.eg/-/media/project/cbe/navigation/header/cbe-logo.svg",
     "logo_local": "logos/gov-cbe-senior-sccm.webp",
     "verification": "verified",
-    "id": "gov-cbe-senior-sccm"
+    "id": "gov-cbe-senior-sccm",
+    "work_mode": "onsite",
+    "contract_type": null,
+    "country": "Egypt",
+    "city": "القاهرة",
+    "in_egypt": true,
+    "accepts_egypt": true,
+    "experience_years": 5,
+    "seniority": "senior",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": "2026-12-17",
+    "deadline": "2026-12-24"
   },
   {
     "title": "Senior Microsoft Systems Administrator (Active Directory)",
@@ -69,7 +95,20 @@
     "logo_url": "https://www.cbe.org.eg/-/media/project/cbe/navigation/header/cbe-logo.svg",
     "logo_local": "logos/gov-cbe-senior-ad.webp",
     "verification": "verified",
-    "id": "gov-cbe-senior-ad"
+    "id": "gov-cbe-senior-ad",
+    "work_mode": "onsite",
+    "contract_type": null,
+    "country": "Egypt",
+    "city": "القاهرة",
+    "in_egypt": true,
+    "accepts_egypt": true,
+    "experience_years": 5,
+    "seniority": "senior",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": "2026-12-17",
+    "deadline": "2026-12-24"
   },
   {
     "title": "معلم حصة – مادة اللغة الإنجليزية",
@@ -93,7 +132,20 @@
     "logo_url": "https://moe.gov.eg/wwwroot/images/logo.png",
     "logo_local": "logos/gov-moe-hourly-english.webp",
     "verification": "verified",
-    "id": "gov-moe-hourly-english"
+    "id": "gov-moe-hourly-english",
+    "work_mode": "onsite",
+    "contract_type": "contract",
+    "country": "Egypt",
+    "city": null,
+    "in_egypt": true,
+    "accepts_egypt": true,
+    "experience_years": null,
+    "seniority": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": "2026-12-17",
+    "deadline": "2026-12-31"
   },
   {
     "title": "معلم حصة – مادة اللغة العربية",
@@ -117,6 +169,19 @@
     "logo_url": "https://moe.gov.eg/wwwroot/images/logo.png",
     "logo_local": "logos/gov-moe-hourly-arabic.webp",
     "verification": "verified",
-    "id": "gov-moe-hourly-arabic"
+    "id": "gov-moe-hourly-arabic",
+    "work_mode": "onsite",
+    "contract_type": "contract",
+    "country": "Egypt",
+    "city": null,
+    "in_egypt": true,
+    "accepts_egypt": true,
+    "experience_years": null,
+    "seniority": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": "2027-01-10",
+    "deadline": "2027-01-24"
   }
 ]

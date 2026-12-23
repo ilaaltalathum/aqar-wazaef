@@ -26,7 +26,19 @@
       "https://www.linkedin.com/feed/update/urn:li:activity:7538181427658543104"
     ],
     "logo_local": "logos/nti-hireready-2027-01.webp",
-    "logo_url": "https://www.nti.sci.eg/images/logo.png"
+    "logo_url": "https://www.nti.sci.eg/images/logo.png",
+    "work_mode": "onsite",
+    "contract_type": null,
+    "country": "Egypt",
+    "in_egypt": true,
+    "accepts_egypt": true,
+    "experience_years": null,
+    "seniority": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": null,
+    "deadline": "2026-12-25"
   },
   {
     "id": "mcit-digilians-3",
@@ -54,7 +66,19 @@
       "https://mcit.gov.eg/en/Human_Capacity/MCIT/Digilians_Initiative"
     ],
     "logo_local": "logos/mcit-digilians-3.webp",
-    "logo_url": "https://mcit.gov.eg/Images/newlogoAr.png"
+    "logo_url": "https://mcit.gov.eg/Images/newlogoAr.png",
+    "work_mode": "onsite",
+    "contract_type": null,
+    "country": "Egypt",
+    "in_egypt": true,
+    "accepts_egypt": true,
+    "experience_years": null,
+    "seniority": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": null,
+    "deadline": "2026-12-31"
   },
   {
     "id": "oracle-apex-foundations",
@@ -79,7 +103,19 @@
     "verification": "verified",
     "sources": [],
     "logo_local": "logos/oracle-apex-foundations.webp",
-    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Oracle_logo.svg/500px-Oracle_logo.svg.png"
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Oracle_logo.svg/500px-Oracle_logo.svg.png",
+    "work_mode": "remote",
+    "contract_type": null,
+    "country": null,
+    "in_egypt": null,
+    "accepts_egypt": null,
+    "experience_years": null,
+    "seniority": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": null,
+    "deadline": null
   },
   {
     "id": "iti-maharatech-python-basics",
@@ -107,7 +143,19 @@
       "https://maharatech.gov.eg/login/signup.php"
     ],
     "logo_local": "logos/iti-maharatech-python-basics.webp",
-    "logo_url": "https://maharatech.gov.eg/pluginfile.php/1/theme_edumy/headerlogo1/1796795200/logoEN.png"
+    "logo_url": "https://maharatech.gov.eg/pluginfile.php/1/theme_edumy/headerlogo1/1796795200/logoEN.png",
+    "work_mode": "remote",
+    "contract_type": null,
+    "country": "Egypt",
+    "in_egypt": true,
+    "accepts_egypt": true,
+    "experience_years": null,
+    "seniority": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": null,
+    "deadline": null
   },
   {
     "id": "cisco-python-essentials-1",
@@ -132,7 +180,19 @@
     "verification": "verified",
     "sources": [],
     "logo_local": "logos/cisco-python-essentials-1.webp",
-    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/500px-Cisco_logo_blue_2016.svg.png"
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/500px-Cisco_logo_blue_2016.svg.png",
+    "work_mode": "remote",
+    "contract_type": null,
+    "country": null,
+    "in_egypt": null,
+    "accepts_egypt": null,
+    "experience_years": null,
+    "seniority": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": null,
+    "deadline": null
   },
   {
     "id": "google-ml-crash-course",
@@ -157,7 +217,19 @@
     "verification": "verified",
     "sources": [],
     "logo_local": "logos/google-ml-crash-course.webp",
-    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/500px-Google_2015_logo.svg.png"
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/500px-Google_2015_logo.svg.png",
+    "work_mode": "remote",
+    "contract_type": null,
+    "country": null,
+    "in_egypt": null,
+    "accepts_egypt": null,
+    "experience_years": null,
+    "seniority": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": null,
+    "deadline": null
   },
   {
     "id": "ms-learn-python-fundamentals",
@@ -184,7 +256,19 @@
       "https://learn.microsoft.com/en-us/training/support/faq"
     ],
     "logo_local": "logos/ms-learn-python-fundamentals.webp",
-    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Microsoft_logo_%282012%29.svg/500px-Microsoft_logo_%282012%29.svg.png"
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Microsoft_logo_%282012%29.svg/500px-Microsoft_logo_%282012%29.svg.png",
+    "work_mode": "remote",
+    "contract_type": null,
+    "country": null,
+    "in_egypt": null,
+    "accepts_egypt": null,
+    "experience_years": null,
+    "seniority": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": null,
+    "deadline": null
   },
   {
     "id": "aws-educate",
@@ -211,7 +295,20 @@
       "https://aws.amazon.com/blogs/training-and-certification/aws-educate-expands-access-to-free-cloud-education/"
     ],
     "logo_local": "logos/aws-educate.webp",
-    "logo_url": "https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png"
+    "logo_url": "https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png",
+    "work_mode": "remote",
+    "contract_type": null,
+    "country": null,
+    "in_egypt": null,
+    "accepts_egypt": true,
+    "experience_years": null,
+    "seniority": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": null,
+    "deadline": null,
+    "filters_note": "AWS تعلن صراحةً إن البرنامج متاح في أكثر من ٢٠٠ دولة، فمسجّل true."
   },
   {
     "id": "itida-gigs",
@@ -236,7 +333,19 @@
     "verification": "verified",
     "sources": [],
     "logo_local": "logos/itida-gigs.webp",
-    "logo_url": "https://www.itida.gov.eg/Style%20Library/LINKDev/Img/itidaLogo.jpg"
+    "logo_url": "https://www.itida.gov.eg/Style%20Library/LINKDev/Img/itidaLogo.jpg",
+    "work_mode": null,
+    "contract_type": null,
+    "country": "Egypt",
+    "in_egypt": true,
+    "accepts_egypt": true,
+    "experience_years": null,
+    "seniority": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": null,
+    "deadline": null
   },
   {
     "id": "itida-train-to-hire",
@@ -261,6 +370,18 @@
     "verification": "verified",
     "sources": [],
     "logo_local": "logos/itida-train-to-hire.webp",
-    "logo_url": "https://www.itida.gov.eg/Style%20Library/LINKDev/Img/itidaLogo.jpg"
+    "logo_url": "https://www.itida.gov.eg/Style%20Library/LINKDev/Img/itidaLogo.jpg",
+    "work_mode": "remote",
+    "contract_type": null,
+    "country": "Egypt",
+    "in_egypt": true,
+    "accepts_egypt": true,
+    "experience_years": null,
+    "seniority": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "posted_at": null,
+    "deadline": "2026-12-19"
   }
 ]
