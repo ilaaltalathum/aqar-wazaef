@@ -903,7 +903,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1439-4c6ed1";
+  var BUILD = "2026-12-23-1441-9bb4f1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1352,7 +1352,7 @@
   }
   function gallery(r){
     var full=(r.link&&APT_GAL[r.link])||null;
-    var imgs=(full&&full.length)?full:(r.imgs||[]).map(function(x){ return /^https?:/i.test(x)?x:("img/"+x); });
+    var imgs=(full&&full.length)?full:(r.imgs||[]).map(function(x){ return /^https?:/i.test(x)?x:(DATA_BASE+(x.indexOf("img/")===0?x:("img/"+x))); });
     if(!imgs.length) return aptPh(r);
     var wrap=el("div","galwrap");
     var g=el("div","gal");
@@ -1654,9 +1654,10 @@
     var box=$("apts");
     var needN=(COUNTS&&COUNTS.apts)?COUNTS.apts:1;
     var have=(state.data&&state.data.apartments)?state.data.apartments.length:0;
-    if(have<needN){
+    if(!have){
       box.innerHTML="";
-      var lw=el("div","empty","بيحمّل الشقق… ("+fmt(have)+" من "+fmt(needN)+")");
+      var lw=el("div","empty","الشقق مش محمّلة — اضغط لإعادة المحاولة");
+      lw.style.cursor="pointer"; lw.onclick=function(){ location.reload(); };
       box.appendChild(lw); if($("aptsEmpty")) $("aptsEmpty").hidden=true; return;
     }
     box.innerHTML="";
@@ -4333,6 +4334,14 @@
       var items=(j&&j.items)||[];
       if(!items.length) return null;
       var mapped=items.map(function(x){
+        if(x.id!==undefined){
+          return {id:String(x.id),title:x.title||"",price:x.price,area:x.area_name,sub_area:x.sub_area,
+                  deal:x.deal,rent_period:x.rent_period,property_type:x.type,kind:x.kind,status:x.status,
+                  posted_at:x.posted_at,size_m2:x.area,rooms:x.rooms,baths:x.baths,finish:x.finish,
+                  floor:x.floor,payment:x.payment,image_count:x.image_count,desc:x.description,
+                  link:x.source_url||null,source:x.source,imgs:(x.images||[]),location:x.area_name,_split:true,
+                  ppm:(x.price&&x.area)?Math.round(x.price/x.area):null};
+        }
         return {id:x.i,title:x.t,price:x.p,area:x.a,sub_area:x.s,deal:x.d,rent_period:x.rp,
                 property_type:x.ty,kind:x.k,status:x.st,posted_at:x.pa,size_m2:x.m2,rooms:x.r,finish:x.f,
                 baths:x.b,furnished:x.fu,payment:x.pm,floor:x.fl,image_count:x.ic,
@@ -4429,7 +4438,7 @@
   var KIND_L={standard:"عادي",duplex:"دوبليكس"};
   var FINISH_L={finished:"متشطب",semi_finished:"نص تشطيب",red_brick:"طوب أحمر"};
   var PAY_L={cash:"كاش",installment:"تقسيط"};
-  var COUNTS={"apts": 1664, "jobs": 12, "offers": 37101, "cmp": 163, "fx": 10, "gold": 5, "clothes": 31742, "shoes": 88, "housing": 2, "courses": 10, "jewel": 19393, "used": 0, "govjobs": 5, "news": 60}; /* COUNT_HINT */
+  var COUNTS={"apts": 1297, "jobs": 12, "offers": 37101, "cmp": 163, "fx": 10, "gold": 5, "clothes": 31742, "shoes": 88, "housing": 2, "courses": 10, "jewel": 19393, "used": 0, "govjobs": 5, "news": 60}; /* COUNT_HINT */
   function updateTabCounts(){
     ["apts","jobs","govjobs","offers","cmp","fx","gold","jewel","clothes","shoes","housing","courses","news","used"].forEach(function(t){
       var e=document.getElementById("n-"+t); if(!e) return;
@@ -4901,7 +4910,7 @@
         a.setAttribute("data-skey",sc.key);
         a.setAttribute("aria-label",sc.name+" — "+(sc.count===null||sc.count===undefined?"مش معلن":sc.count));
         if(sc.newest_img){
-          var im=document.createElement("img"); im.src=encodeURI(sc.newest_img); im.alt=""; im.loading="lazy";
+          var im=document.createElement("img"); im.src=DATA_BASE+encodeURI(sc.newest_img); im.alt=""; im.loading="lazy";
           im.referrerPolicy="no-referrer"; im.onerror=function(){ this.remove(); a.classList.add("nop"); };
           a.appendChild(im);
         }
