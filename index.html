@@ -490,7 +490,8 @@
   .goalbtn{display:none;margin-inline-start:8px;border:1px solid var(--line);background:#fff;color:var(--brand-2);font-family:inherit;font-weight:700;font-size:.72rem;padding:4px 10px;border-radius:999px;cursor:pointer}
   .morewrap{grid-column:1/-1;display:flex;justify-content:center;padding:6px 0 2px}
   .grid>button.pbtn{grid-column:1/-1;justify-self:center;margin:8px 0}
-  .fgroup{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin:4px 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:2px 0 4px;scrollbar-width:thin}
+  .fgroup{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin:4px 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:2px 0 4px;scrollbar-width:none;-ms-overflow-style:none}
+  .fgroup::-webkit-scrollbar{display:none;height:0}
   @media(min-width:760px){
     .fgroup{flex-wrap:wrap;overflow:visible;align-items:flex-start;gap:6px 8px}
     .fgroup .flabel{flex:0 0 120px;width:120px}
@@ -838,7 +839,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1238-23a3c4";
+  var BUILD = "2026-12-23-1240-554dd9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
