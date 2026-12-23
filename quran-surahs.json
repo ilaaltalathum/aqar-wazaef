@@ -1,0 +1,919 @@
+{
+ "source": "https://www.mp3quran.net/api/v3/suwar?language=ar and ?language=en",
+ "fetched_at": "2026-12-23T16:29:00+02:00",
+ "count": 114,
+ "suwar": [
+  {
+   "number": 1,
+   "name_ar": "الفاتحة",
+   "name_en": "Al-Fatihah",
+   "type": "makki",
+   "start_page": 1,
+   "end_page": 1
+  },
+  {
+   "number": 2,
+   "name_ar": "البقرة",
+   "name_en": "Al-Baqarah",
+   "type": "madani",
+   "start_page": 2,
+   "end_page": 49
+  },
+  {
+   "number": 3,
+   "name_ar": "آل عمران",
+   "name_en": "Aal Imran",
+   "type": "madani",
+   "start_page": 50,
+   "end_page": 76
+  },
+  {
+   "number": 4,
+   "name_ar": "النساء",
+   "name_en": "An-Nisa'",
+   "type": "madani",
+   "start_page": 77,
+   "end_page": 106
+  },
+  {
+   "number": 5,
+   "name_ar": "المائدة",
+   "name_en": "Al-Ma'idah",
+   "type": "madani",
+   "start_page": 106,
+   "end_page": 127
+  },
+  {
+   "number": 6,
+   "name_ar": "الأنعام",
+   "name_en": "Al-An'am",
+   "type": "makki",
+   "start_page": 128,
+   "end_page": 150
+  },
+  {
+   "number": 7,
+   "name_ar": "الأعراف",
+   "name_en": "Al-A'raf",
+   "type": "makki",
+   "start_page": 151,
+   "end_page": 176
+  },
+  {
+   "number": 8,
+   "name_ar": "الأنفال",
+   "name_en": "Al-Anfal",
+   "type": "madani",
+   "start_page": 177,
+   "end_page": 186
+  },
+  {
+   "number": 9,
+   "name_ar": "التوبة",
+   "name_en": "At-Taubah",
+   "type": "madani",
+   "start_page": 187,
+   "end_page": 207
+  },
+  {
+   "number": 10,
+   "name_ar": "يونس",
+   "name_en": "Yunus",
+   "type": "makki",
+   "start_page": 208,
+   "end_page": 221
+  },
+  {
+   "number": 11,
+   "name_ar": "هود",
+   "name_en": "Hood",
+   "type": "makki",
+   "start_page": 221,
+   "end_page": 235
+  },
+  {
+   "number": 12,
+   "name_ar": "يوسف",
+   "name_en": "Yusuf",
+   "type": "makki",
+   "start_page": 235,
+   "end_page": 248
+  },
+  {
+   "number": 13,
+   "name_ar": "الرعد",
+   "name_en": "Ar-Ra'd",
+   "type": "madani",
+   "start_page": 249,
+   "end_page": 255
+  },
+  {
+   "number": 14,
+   "name_ar": "إبراهيم",
+   "name_en": "Ibrahim",
+   "type": "makki",
+   "start_page": 255,
+   "end_page": 261
+  },
+  {
+   "number": 15,
+   "name_ar": "الحجر",
+   "name_en": "Al-Hijr",
+   "type": "makki",
+   "start_page": 262,
+   "end_page": 267
+  },
+  {
+   "number": 16,
+   "name_ar": "النحل",
+   "name_en": "An-Nahl",
+   "type": "makki",
+   "start_page": 267,
+   "end_page": 281
+  },
+  {
+   "number": 17,
+   "name_ar": "الإسراء",
+   "name_en": "Al-Isra",
+   "type": "makki",
+   "start_page": 282,
+   "end_page": 293
+  },
+  {
+   "number": 18,
+   "name_ar": "الكهف",
+   "name_en": "Al-Kahf",
+   "type": "makki",
+   "start_page": 293,
+   "end_page": 304
+  },
+  {
+   "number": 19,
+   "name_ar": "مريم",
+   "name_en": "Maryam",
+   "type": "makki",
+   "start_page": 305,
+   "end_page": 312
+  },
+  {
+   "number": 20,
+   "name_ar": "طه",
+   "name_en": "Ta Ha",
+   "type": "makki",
+   "start_page": 312,
+   "end_page": 321
+  },
+  {
+   "number": 21,
+   "name_ar": "الأنبياء",
+   "name_en": "Al-Anbiya'",
+   "type": "makki",
+   "start_page": 322,
+   "end_page": 331
+  },
+  {
+   "number": 22,
+   "name_ar": "الحج",
+   "name_en": "Al-Hajj",
+   "type": "madani",
+   "start_page": 332,
+   "end_page": 341
+  },
+  {
+   "number": 23,
+   "name_ar": "المؤمنون",
+   "name_en": "Al-Mu'minun",
+   "type": "makki",
+   "start_page": 342,
+   "end_page": 349
+  },
+  {
+   "number": 24,
+   "name_ar": "النور",
+   "name_en": "An-Nur",
+   "type": "madani",
+   "start_page": 350,
+   "end_page": 359
+  },
+  {
+   "number": 25,
+   "name_ar": "الفرقان",
+   "name_en": "Al-Furqan",
+   "type": "makki",
+   "start_page": 359,
+   "end_page": 366
+  },
+  {
+   "number": 26,
+   "name_ar": "الشعراء",
+   "name_en": "Ash-Shu'ara'",
+   "type": "makki",
+   "start_page": 367,
+   "end_page": 376
+  },
+  {
+   "number": 27,
+   "name_ar": "النمل",
+   "name_en": "An-Naml",
+   "type": "makki",
+   "start_page": 377,
+   "end_page": 385
+  },
+  {
+   "number": 28,
+   "name_ar": "القصص",
+   "name_en": "Al-Qasas",
+   "type": "makki",
+   "start_page": 385,
+   "end_page": 396
+  },
+  {
+   "number": 29,
+   "name_ar": "العنكبوت",
+   "name_en": "Al-'Ankabut",
+   "type": "makki",
+   "start_page": 396,
+   "end_page": 404
+  },
+  {
+   "number": 30,
+   "name_ar": "الروم",
+   "name_en": "Ar Room",
+   "type": "makki",
+   "start_page": 404,
+   "end_page": 410
+  },
+  {
+   "number": 31,
+   "name_ar": "لقمان",
+   "name_en": "Luqman",
+   "type": "makki",
+   "start_page": 411,
+   "end_page": 414
+  },
+  {
+   "number": 32,
+   "name_ar": "السجدة",
+   "name_en": "As Sajdah",
+   "type": "makki",
+   "start_page": 415,
+   "end_page": 417
+  },
+  {
+   "number": 33,
+   "name_ar": "الأحزاب",
+   "name_en": "Al Ahzab",
+   "type": "madani",
+   "start_page": 418,
+   "end_page": 427
+  },
+  {
+   "number": 34,
+   "name_ar": "سبأ",
+   "name_en": "Saba'",
+   "type": "makki",
+   "start_page": 428,
+   "end_page": 434
+  },
+  {
+   "number": 35,
+   "name_ar": "فاطر",
+   "name_en": "Fatir",
+   "type": "makki",
+   "start_page": 434,
+   "end_page": 440
+  },
+  {
+   "number": 36,
+   "name_ar": "يس",
+   "name_en": "Ya Sin",
+   "type": "makki",
+   "start_page": 440,
+   "end_page": 445
+  },
+  {
+   "number": 37,
+   "name_ar": "الصافات",
+   "name_en": "As-Saffat",
+   "type": "makki",
+   "start_page": 446,
+   "end_page": 452
+  },
+  {
+   "number": 38,
+   "name_ar": "ص",
+   "name_en": "Sad",
+   "type": "makki",
+   "start_page": 453,
+   "end_page": 458
+  },
+  {
+   "number": 39,
+   "name_ar": "الزمر",
+   "name_en": "Az-Zumar",
+   "type": "makki",
+   "start_page": 458,
+   "end_page": 467
+  },
+  {
+   "number": 40,
+   "name_ar": "غافر",
+   "name_en": "Ghafir",
+   "type": "makki",
+   "start_page": 467,
+   "end_page": 476
+  },
+  {
+   "number": 41,
+   "name_ar": "فصلت",
+   "name_en": "Fussilat",
+   "type": "makki",
+   "start_page": 477,
+   "end_page": 482
+  },
+  {
+   "number": 42,
+   "name_ar": "الشورى",
+   "name_en": "Ash-Shura",
+   "type": "makki",
+   "start_page": 483,
+   "end_page": 489
+  },
+  {
+   "number": 43,
+   "name_ar": "الزخرف",
+   "name_en": "Az-Zukhruf",
+   "type": "makki",
+   "start_page": 489,
+   "end_page": 495
+  },
+  {
+   "number": 44,
+   "name_ar": "الدّخان",
+   "name_en": "Ad-Dukhan",
+   "type": "makki",
+   "start_page": 496,
+   "end_page": 498
+  },
+  {
+   "number": 45,
+   "name_ar": "الجاثية",
+   "name_en": "Al-Jathiya",
+   "type": "makki",
+   "start_page": 499,
+   "end_page": 502
+  },
+  {
+   "number": 46,
+   "name_ar": "الأحقاف",
+   "name_en": "Al-Ahqaf",
+   "type": "makki",
+   "start_page": 502,
+   "end_page": 506
+  },
+  {
+   "number": 47,
+   "name_ar": "محمد",
+   "name_en": "Muhammad",
+   "type": "madani",
+   "start_page": 507,
+   "end_page": 510
+  },
+  {
+   "number": 48,
+   "name_ar": "الفتح",
+   "name_en": "Al-Fath",
+   "type": "madani",
+   "start_page": 511,
+   "end_page": 515
+  },
+  {
+   "number": 49,
+   "name_ar": "الحجرات",
+   "name_en": "Al-Hujurat",
+   "type": "madani",
+   "start_page": 515,
+   "end_page": 517
+  },
+  {
+   "number": 50,
+   "name_ar": "ق",
+   "name_en": "Qaf",
+   "type": "makki",
+   "start_page": 518,
+   "end_page": 520
+  },
+  {
+   "number": 51,
+   "name_ar": "الذاريات",
+   "name_en": "Az-Zariyat",
+   "type": "makki",
+   "start_page": 520,
+   "end_page": 523
+  },
+  {
+   "number": 52,
+   "name_ar": "الطور",
+   "name_en": "At-Tur",
+   "type": "makki",
+   "start_page": 523,
+   "end_page": 525
+  },
+  {
+   "number": 53,
+   "name_ar": "النجم",
+   "name_en": "An-Najm",
+   "type": "makki",
+   "start_page": 526,
+   "end_page": 528
+  },
+  {
+   "number": 54,
+   "name_ar": "القمر",
+   "name_en": "Al-Qamar",
+   "type": "makki",
+   "start_page": 528,
+   "end_page": 531
+  },
+  {
+   "number": 55,
+   "name_ar": "الرحمن",
+   "name_en": "Ar-Rahman",
+   "type": "madani",
+   "start_page": 531,
+   "end_page": 534
+  },
+  {
+   "number": 56,
+   "name_ar": "الواقعة",
+   "name_en": "Al-Waqi'ah",
+   "type": "makki",
+   "start_page": 534,
+   "end_page": 537
+  },
+  {
+   "number": 57,
+   "name_ar": "الحديد",
+   "name_en": "Al-Hadid",
+   "type": "madani",
+   "start_page": 537,
+   "end_page": 541
+  },
+  {
+   "number": 58,
+   "name_ar": "المجادلة",
+   "name_en": "Al-Mujadilah",
+   "type": "madani",
+   "start_page": 542,
+   "end_page": 545
+  },
+  {
+   "number": 59,
+   "name_ar": "الحشر",
+   "name_en": "Al-Hashr",
+   "type": "madani",
+   "start_page": 545,
+   "end_page": 548
+  },
+  {
+   "number": 60,
+   "name_ar": "الممتحنة",
+   "name_en": "Al-Mumtahinah",
+   "type": "madani",
+   "start_page": 549,
+   "end_page": 551
+  },
+  {
+   "number": 61,
+   "name_ar": "الصف",
+   "name_en": "As-Saff",
+   "type": "madani",
+   "start_page": 551,
+   "end_page": 552
+  },
+  {
+   "number": 62,
+   "name_ar": "الجمعة",
+   "name_en": "Al-Jumu'ah",
+   "type": "madani",
+   "start_page": 553,
+   "end_page": 554
+  },
+  {
+   "number": 63,
+   "name_ar": "المنافقون",
+   "name_en": "Al-Munafiqun",
+   "type": "madani",
+   "start_page": 554,
+   "end_page": 555
+  },
+  {
+   "number": 64,
+   "name_ar": "التغابن",
+   "name_en": "At-Taghabun",
+   "type": "madani",
+   "start_page": 556,
+   "end_page": 557
+  },
+  {
+   "number": 65,
+   "name_ar": "الطلاق",
+   "name_en": "At-Talaq",
+   "type": "madani",
+   "start_page": 558,
+   "end_page": 559
+  },
+  {
+   "number": 66,
+   "name_ar": "التحريم",
+   "name_en": "At-Tahrim",
+   "type": "madani",
+   "start_page": 560,
+   "end_page": 561
+  },
+  {
+   "number": 67,
+   "name_ar": "الملك",
+   "name_en": "Al-Mulk",
+   "type": "makki",
+   "start_page": 562,
+   "end_page": 564
+  },
+  {
+   "number": 68,
+   "name_ar": "القلم",
+   "name_en": "Al-Qalam",
+   "type": "makki",
+   "start_page": 564,
+   "end_page": 566
+  },
+  {
+   "number": 69,
+   "name_ar": "الحاقة",
+   "name_en": "Al-Haqqah",
+   "type": "makki",
+   "start_page": 566,
+   "end_page": 568
+  },
+  {
+   "number": 70,
+   "name_ar": "المعارج",
+   "name_en": "Al-Ma'arij",
+   "type": "makki",
+   "start_page": 568,
+   "end_page": 570
+  },
+  {
+   "number": 71,
+   "name_ar": "نوح",
+   "name_en": "Nooh",
+   "type": "makki",
+   "start_page": 570,
+   "end_page": 571
+  },
+  {
+   "number": 72,
+   "name_ar": "الجن",
+   "name_en": "Al-Jinn",
+   "type": "makki",
+   "start_page": 572,
+   "end_page": 573
+  },
+  {
+   "number": 73,
+   "name_ar": "المزمل",
+   "name_en": "Al-Muzzammil",
+   "type": "makki",
+   "start_page": 574,
+   "end_page": 575
+  },
+  {
+   "number": 74,
+   "name_ar": "المدثر",
+   "name_en": "Al-Muddaththir",
+   "type": "makki",
+   "start_page": 575,
+   "end_page": 577
+  },
+  {
+   "number": 75,
+   "name_ar": "القيامة",
+   "name_en": "Al-Qiyamah",
+   "type": "makki",
+   "start_page": 577,
+   "end_page": 578
+  },
+  {
+   "number": 76,
+   "name_ar": "الإنسان",
+   "name_en": "Al-Insan",
+   "type": "madani",
+   "start_page": 578,
+   "end_page": 580
+  },
+  {
+   "number": 77,
+   "name_ar": "المرسلات",
+   "name_en": "Al-Mursalat",
+   "type": "makki",
+   "start_page": 580,
+   "end_page": 581
+  },
+  {
+   "number": 78,
+   "name_ar": "النبأ",
+   "name_en": "An-Naba'",
+   "type": "makki",
+   "start_page": 582,
+   "end_page": 583
+  },
+  {
+   "number": 79,
+   "name_ar": "النازعات",
+   "name_en": "An-Nazi'at",
+   "type": "makki",
+   "start_page": 583,
+   "end_page": 584
+  },
+  {
+   "number": 80,
+   "name_ar": "عبس",
+   "name_en": "Abasa",
+   "type": "makki",
+   "start_page": 585,
+   "end_page": 586
+  },
+  {
+   "number": 81,
+   "name_ar": "التكوير",
+   "name_en": "At-Takwir",
+   "type": "makki",
+   "start_page": 586,
+   "end_page": 586
+  },
+  {
+   "number": 82,
+   "name_ar": "الإنفطار",
+   "name_en": "Al-Infitar",
+   "type": "makki",
+   "start_page": 587,
+   "end_page": 587
+  },
+  {
+   "number": 83,
+   "name_ar": "المطففين",
+   "name_en": "Al-Mutaffifin",
+   "type": "makki",
+   "start_page": 587,
+   "end_page": 589
+  },
+  {
+   "number": 84,
+   "name_ar": "الإنشقاق",
+   "name_en": "Al-Inshiqaq",
+   "type": "makki",
+   "start_page": 589,
+   "end_page": 590
+  },
+  {
+   "number": 85,
+   "name_ar": "البروج",
+   "name_en": "Al-Buruj",
+   "type": "makki",
+   "start_page": 590,
+   "end_page": 590
+  },
+  {
+   "number": 86,
+   "name_ar": "الطارق",
+   "name_en": "At-Tariq",
+   "type": "makki",
+   "start_page": 591,
+   "end_page": 591
+  },
+  {
+   "number": 87,
+   "name_ar": "الأعلى",
+   "name_en": "Al-A'la",
+   "type": "makki",
+   "start_page": 591,
+   "end_page": 592
+  },
+  {
+   "number": 88,
+   "name_ar": "الغاشية",
+   "name_en": "Al-Ghashiyah",
+   "type": "makki",
+   "start_page": 592,
+   "end_page": 593
+  },
+  {
+   "number": 89,
+   "name_ar": "الفجر",
+   "name_en": "Al-Fajr",
+   "type": "makki",
+   "start_page": 593,
+   "end_page": 594
+  },
+  {
+   "number": 90,
+   "name_ar": "البلد",
+   "name_en": "Al-Balad",
+   "type": "makki",
+   "start_page": 594,
+   "end_page": 595
+  },
+  {
+   "number": 91,
+   "name_ar": "الشمس",
+   "name_en": "Ash-Shams",
+   "type": "makki",
+   "start_page": 595,
+   "end_page": 595
+  },
+  {
+   "number": 92,
+   "name_ar": "الليل",
+   "name_en": "Al-Lail",
+   "type": "makki",
+   "start_page": 595,
+   "end_page": 596
+  },
+  {
+   "number": 93,
+   "name_ar": "الضحى",
+   "name_en": "Ad-Duha",
+   "type": "makki",
+   "start_page": 596,
+   "end_page": 596
+  },
+  {
+   "number": 94,
+   "name_ar": "الشرح",
+   "name_en": "Ash-Sharh",
+   "type": "makki",
+   "start_page": 596,
+   "end_page": 597
+  },
+  {
+   "number": 95,
+   "name_ar": "التين",
+   "name_en": "At-Tin",
+   "type": "makki",
+   "start_page": 597,
+   "end_page": 597
+  },
+  {
+   "number": 96,
+   "name_ar": "العلق",
+   "name_en": "Al-'Alaq",
+   "type": "makki",
+   "start_page": 597,
+   "end_page": 598
+  },
+  {
+   "number": 97,
+   "name_ar": "القدر",
+   "name_en": "Al-Qadr",
+   "type": "makki",
+   "start_page": 598,
+   "end_page": 598
+  },
+  {
+   "number": 98,
+   "name_ar": "البينة",
+   "name_en": "Al-Baiyinah",
+   "type": "madani",
+   "start_page": 598,
+   "end_page": 599
+  },
+  {
+   "number": 99,
+   "name_ar": "الزلزلة",
+   "name_en": "Az-Zalzalah",
+   "type": "madani",
+   "start_page": 599,
+   "end_page": 599
+  },
+  {
+   "number": 100,
+   "name_ar": "العاديات",
+   "name_en": "Al-'Adiyat",
+   "type": "makki",
+   "start_page": 599,
+   "end_page": 600
+  },
+  {
+   "number": 101,
+   "name_ar": "القارعة",
+   "name_en": "Al-Qari'ah",
+   "type": "makki",
+   "start_page": 600,
+   "end_page": 600
+  },
+  {
+   "number": 102,
+   "name_ar": "التكاثر",
+   "name_en": "At-Takathur",
+   "type": "makki",
+   "start_page": 600,
+   "end_page": 600
+  },
+  {
+   "number": 103,
+   "name_ar": "العصر",
+   "name_en": "Al-'Asr",
+   "type": "makki",
+   "start_page": 601,
+   "end_page": 601
+  },
+  {
+   "number": 104,
+   "name_ar": "الهمزة",
+   "name_en": "Al-Humazah",
+   "type": "makki",
+   "start_page": 601,
+   "end_page": 601
+  },
+  {
+   "number": 105,
+   "name_ar": "الفيل",
+   "name_en": "Al-Fil",
+   "type": "makki",
+   "start_page": 601,
+   "end_page": 601
+  },
+  {
+   "number": 106,
+   "name_ar": "قريش",
+   "name_en": "Quraish",
+   "type": "makki",
+   "start_page": 602,
+   "end_page": 602
+  },
+  {
+   "number": 107,
+   "name_ar": "الماعون",
+   "name_en": "Al-Ma'un",
+   "type": "makki",
+   "start_page": 602,
+   "end_page": 602
+  },
+  {
+   "number": 108,
+   "name_ar": "الكوثر",
+   "name_en": "Al-Kauthar",
+   "type": "makki",
+   "start_page": 602,
+   "end_page": 602
+  },
+  {
+   "number": 109,
+   "name_ar": "الكافرون",
+   "name_en": "Al-Kafirun",
+   "type": "makki",
+   "start_page": 603,
+   "end_page": 603
+  },
+  {
+   "number": 110,
+   "name_ar": "النصر",
+   "name_en": "An-Nasr",
+   "type": "madani",
+   "start_page": 603,
+   "end_page": 603
+  },
+  {
+   "number": 111,
+   "name_ar": "المسد",
+   "name_en": "Al-Masad",
+   "type": "makki",
+   "start_page": 603,
+   "end_page": 603
+  },
+  {
+   "number": 112,
+   "name_ar": "الإخلاص",
+   "name_en": "Al-Ikhlas",
+   "type": "makki",
+   "start_page": 604,
+   "end_page": 604
+  },
+  {
+   "number": 113,
+   "name_ar": "الفلق",
+   "name_en": "Al-Falaq",
+   "type": "makki",
+   "start_page": 604,
+   "end_page": 604
+  },
+  {
+   "number": 114,
+   "name_ar": "الناس",
+   "name_en": "An-Nas",
+   "type": "makki",
+   "start_page": 604,
+   "end_page": 604
+  }
+ ]
+}

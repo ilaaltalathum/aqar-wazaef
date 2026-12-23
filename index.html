@@ -696,6 +696,7 @@
   <button class="tab" data-tab="news" type="button">أخبار <span class="cnt" id="n-news"></span></button>
   <button class="tab" data-tab="used" type="button">مستعمل <span class="cnt" id="n-used"></span></button>
   <button class="tab" data-tab="radio" type="button">راديو <span class="cnt" id="n-radio"></span></button>
+  <button class="tab" data-tab="islamic" type="button">إسلامي <span class="cnt" id="n-islamic"></span></button>
 </nav></div>
 
 <main class="wrap">
@@ -849,6 +850,18 @@
     <div class="grid" id="radioBody"></div>
   </section>
 
+  <section id="panel-islamic" hidden>
+    <div class="filters">
+      <div class="row2">
+        <input type="search" id="islQ" placeholder="دوّر على شيخ بالاسم…" aria-label="بحث عن شيخ">
+        <button type="button" id="islBack" class="btnsearch" hidden>كل المشايخ</button>
+      </div>
+      <div class="chips" id="islChips"></div>
+      <div class="resultcount" id="islMeta">بيتحمّل…</div>
+    </div>
+    <div class="grid" id="islBody"></div>
+  </section>
+
   <section id="panel-courses" hidden>
     <div class="filters"><div class="chips" id="coursesChips"></div><div class="resultcount" id="coursesMeta"></div></div>
     <div class="grid" id="coursesBody"></div>
@@ -945,7 +958,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1654-fe5998";
+  var BUILD = "2026-12-23-1659-f89ec5";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5598,6 +5611,75 @@
   if(sel) sel.onchange=function(){ CUR=this.value; fetchStations(); };
   if(q) q.addEventListener("input",function(){ clearTimeout(q._t); q._t=setTimeout(render,180); });
   window.addEventListener("aq-lang",function(){ fillCountries(); fillTags(); render(); });
+})();
+</script>
+<script>
+(function(){
+  var panel=document.getElementById("panel-islamic"); if(!panel) return;
+  var q=document.getElementById("islQ"), body=document.getElementById("islBody"), meta=document.getElementById("islMeta"),
+      chips=document.getElementById("islChips"), back=document.getElementById("islBack");
+  var RECITERS=[], SUWAR=[], CUR=null, STARTED=false;
+  function L(){ try{ return localStorage.getItem("aq_lang")==="en"?"en":"ar"; }catch(e){ return "ar"; } }
+  function T(ar,en){ return L()==="en"?en:ar; }
+  function name(o){ return L()==="en"?(o.name_en||o.name_ar):(o.name_ar||o.name_en); }
+  function fmtN(n){ var s=String(n); return L()==="en"?s:s.replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function setMeta(t){ if(meta) meta.textContent=t; }
+  function load(){
+    return Promise.all([
+      fetch("quran-reciters.json",{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }),
+      fetch("quran-surahs.json",{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+    ]).then(function(a){
+      RECITERS=(a[0]&&(a[0].reciters||a[0].sheikhs))||[]; SUWAR=(a[1]&&a[1].suwar)||[];
+      renderList();
+    }).catch(function(){ setMeta(T("القرآن مش متاح دلوقتي","Quran unavailable right now")); });
+  }
+  function clearChips(){ if(chips) chips.innerHTML=""; }
+  function renderList(){
+    CUR=null; if(back) back.hidden=true; clearChips();
+    if(!body) return;
+    var nq=(q&&q.value||"").trim().toLowerCase();
+    var rows=RECITERS.filter(function(r){ return !nq || String(r.name_ar||"").toLowerCase().indexOf(nq)>=0 || String(r.name_en||"").toLowerCase().indexOf(nq)>=0; });
+    body.innerHTML="";
+    setMeta(fmtN(rows.length)+" "+T("شيخ","reciters"));
+    if(!rows.length){ var e=document.createElement("div"); e.className="empty"; e.textContent=T("مفيش شيخ بالاسم ده","No reciter matches"); body.appendChild(e); return; }
+    var frag=document.createDocumentFragment();
+    rows.forEach(function(r){
+      var card=document.createElement("article"); card.className="card";
+      var h=document.createElement("div"); h.className="ctitle"; h.textContent=name(r); card.appendChild(h);
+      var rw=document.createElement("div"); rw.className="pnote"; rw.textContent=L()==="en"?(r.rewaya_en||r.rewaya||""):(r.rewaya||""); card.appendChild(rw);
+      var row=document.createElement("div"); row.className="cfoot";
+      var b=document.createElement("button"); b.type="button"; b.className="go"; b.textContent=T("السور","Surahs");
+      b.onclick=function(){ renderSurahs(r); }; row.appendChild(b);
+      card.appendChild(row); frag.appendChild(card);
+    });
+    body.appendChild(frag);
+  }
+  function renderSurahs(r){
+    CUR=r; if(back) back.hidden=false; clearChips();
+    body.innerHTML="";
+    var list=(r.surah_list&&r.surah_list.length)?r.surah_list:SUWAR.map(function(x){ return x.number; });
+    setMeta(name(r)+" · "+fmtN(list.length)+" "+T("سورة","surahs"));
+    var frag=document.createDocumentFragment();
+    list.forEach(function(num){
+      var su=SUWAR.filter(function(x){ return x.number===num; })[0];
+      var card=document.createElement("article"); card.className="card";
+      var h=document.createElement("div"); h.className="ctitle"; h.textContent=fmtN(num)+". "+(su?name(su):num); card.appendChild(h);
+      var row=document.createElement("div"); row.className="cfoot";
+      var b=document.createElement("button"); b.type="button"; b.className="go"; b.textContent=T("استمع","Listen");
+      b.onclick=function(){
+        var pad=("00"+num).slice(-3), url=r.server+pad+".mp3";
+        if(window.__aqPlay) window.__aqPlay(name(r)+" — "+(su?name(su):num), url, []);
+        try{ localStorage.setItem("aq_last_surah", JSON.stringify({r:r.name_ar, n:num, at:Date.now()})); }catch(e){}
+      };
+      row.appendChild(b); card.appendChild(row); frag.appendChild(card);
+    });
+    body.appendChild(frag);
+  }
+  function boot(){ if(STARTED) return; STARTED=true; load(); }
+  document.querySelectorAll('.tab[data-tab="islamic"]').forEach(function(t){ t.addEventListener("click",boot); });
+  if(q) q.addEventListener("input",function(){ clearTimeout(q._t); q._t=setTimeout(function(){ if(CUR) renderList(); else renderList(); },200); });
+  if(back) back.onclick=function(){ if(q) q.value=""; renderList(); };
+  window.addEventListener("aq-lang",function(){ if(CUR) renderSurahs(CUR); else renderList(); });
 })();
 </script>
 </body>
