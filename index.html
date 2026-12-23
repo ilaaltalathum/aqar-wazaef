@@ -856,7 +856,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1303-09c6e6";
+  var BUILD = "2026-12-23-1305-35cd67";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4907,7 +4907,7 @@
     function leaveWall(){ document.body.classList.remove("wallmode"); }
     document.addEventListener("click",function(ev){
       var t=ev.target.closest? ev.target.closest(".tab,.stile"):null;
-      if(t && (ev.isTrusted || ev.__nav)) leaveWall();
+      if(t && (ev.isTrusted || ev.__nav)){ document.documentElement.removeAttribute("data-home"); leaveWall(); }
     },true);
     var all=document.getElementById("navlist");
     if(all){ document.addEventListener("click",function(ev){
