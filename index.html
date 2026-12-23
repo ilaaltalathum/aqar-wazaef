@@ -133,6 +133,23 @@
   .gsearch button{border:0;background:var(--accent);color:#fff;font-family:inherit;font-weight:800;font-size:.9rem;padding:10px 20px;border-radius:12px;cursor:pointer}
   nav.tabs{display:flex;flex-wrap:nowrap;gap:8px;margin:14px auto 0;padding:2px 2px 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
   nav.tabs::-webkit-scrollbar{display:none;height:0;width:0}
+  #tickerBar{height:38px;overflow:hidden;background:var(--card);border-block:1px solid var(--line);position:relative}
+  #tickerBar .tickertrack{display:flex;align-items:center;gap:26px;white-space:nowrap;padding:9px 0;font-size:.82rem;font-weight:700;animation:tickmove 48s linear infinite;will-change:transform}
+  #tickerBar:hover .tickertrack,#tickerBar:active .tickertrack,#tickerBar:focus-within .tickertrack{animation-play-state:paused}
+  #tickerBar a{color:var(--ink);text-decoration:none}
+  #tickerBar a:hover{text-decoration:underline}
+  #tickerBar .tdot{color:var(--brand);font-size:1rem;line-height:1}
+  @keyframes tickmove{from{transform:translateX(0)}to{transform:translateX(50%)}}
+  @media (prefers-reduced-motion: reduce){#tickerBar .tickertrack{animation:none;overflow-x:auto;display:flex}}
+  html[data-theme="dark"] #tickerBar{background:#1A2029;color:#E6E8EA}
+  html[data-theme="dark"] #tickerBar a{color:#E6E8EA}
+  .fxcode{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--muted);opacity:.85}
+  .fxcalcrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .fxcalcrow input,.fxcalcrow select{font-family:inherit;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+  .fxcalcrow input{flex:1 1 120px;min-width:0}
+  .fxcalcrow select{flex:0 1 150px}
+  #fxCalcOut{font-size:1.35rem;font-weight:900;margin:6px 0 2px}
+  #fxCalcMeta{font-size:.75rem;color:var(--muted)}
   .tabsfade{position:relative}
   .tabsfade::before,.tabsfade::after{content:"";position:absolute;top:0;bottom:10px;width:26px;pointer-events:none;z-index:2}
   .tabsfade::before{inset-inline-start:0;background:linear-gradient(to left,rgba(0,0,0,0),var(--bg))}
@@ -506,6 +523,7 @@
   </div>
 </section>
 
+<div id="tickerBar" hidden aria-label="آخر الأخبار والعروض"><div class="tickertrack" id="tickerTrack"></div></div>
 <div class="tabsfade"><nav class="tabs wrap" role="tablist">
   <button class="tab active" data-tab="apts" type="button">عقارات وأراضي <span class="cnt" id="n-apts"></span></button>
   <button class="tab" data-tab="jobs" type="button">وظايف <span class="cnt" id="n-jobs"></span></button>
@@ -620,6 +638,18 @@
 
   <section id="panel-fx" hidden>
     <div class="filters"><div class="resultcount" id="fxMeta"></div></div>
+    <div class="card" id="fxCalc" hidden>
+      <div class="storehead"><div class="storename">حاسبة تحويل</div><span class="badge">تحويل لحظي</span></div>
+      <div class="fxcalcrow">
+        <input id="fxAmt" type="text" inputmode="decimal" value="١٠٠٠" aria-label="المبلغ">
+        <select id="fxFrom" aria-label="من عملة"></select>
+        <button type="button" class="chip" id="fxSwap" aria-label="اعكس العملتين">⇄ اعكس</button>
+        <select id="fxTo" aria-label="إلى عملة"></select>
+      </div>
+      <div id="fxCalcOut">—</div>
+      <div id="fxCalcMeta"></div>
+      <div class="fxcalcrow"><button type="button" class="chip" id="fxCopy">انسخ النتيجة</button></div>
+    </div>
     <div class="grid" id="fxBody"></div>
     <div class="card" id="fxHist" style="margin-top:10px"></div>
   </section>
@@ -746,7 +776,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1200-27ef0f";
+  var BUILD = "2026-12-23-1205-5c8bba";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2686,7 +2716,7 @@
       Object.keys(j.rates).forEach(function(k){
         var r=j.rates[k];
         var c=el("article","card");
-        var h=el("div","cmprowh"); h.appendChild(el("div",null,r.name)); h.appendChild(el("span","badge",r.bank?"البنك المركزي":"سعر السوق"));
+        var h=el("div","cmprowh"); h.appendChild(el("div",null,r.name)); var _cd=el("span","fxcode",k); h.appendChild(_cd); h.appendChild(el("span","badge",r.bank?"البنك المركزي":"سعر السوق"));
         c.appendChild(h);
         var big=el("div","price",fmtMoney(r.egp_per)+" لكل ١ "+k); c.appendChild(big);
         var fx=el("div","fxline","١ جنيه = "+fxAmt(r.per_egp)+" "+k); c.appendChild(fx);
@@ -4445,11 +4475,88 @@
 <script>
 (function(){
   var b=document.getElementById("ofiltersBtn"), p=document.getElementById("panel-offers");
-  if(!b||!p) return;
-  b.addEventListener("click",function(){
-    var open=p.classList.toggle("ofull");
-    b.textContent=open?"أقل فلاتر ▴":"كل الفلاتر ▾";
-  });
+  if(b&&p){ b.addEventListener("click",function(){ var open=p.classList.toggle("ofull"); b.textContent=open?"أقل فلاتر ▴":"كل الفلاتر ▾"; }); }
+
+  function arNum(x,dec){
+    var n=Number(x); if(!isFinite(n)) return "—";
+    var f=n.toFixed(dec===undefined?2:dec).split(".");
+    f[0]=f[0].replace(/\B(?=(\d{3})+(?!\d))/g,"٬");
+    var out=f.join("٫");
+    return out.replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+  }
+  function parseNum(v){
+    var m={"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9","٫":".","٬":"","،":""};
+    var t=String(v||"").replace(/[٠-٩٫٬،]/g,function(c){ return m[c]!==undefined?m[c]:c; }).replace(/[^0-9.]/g,"");
+    var n=parseFloat(t); return isFinite(n)?n:null;
+  }
+
+  function initTicker(){
+    var bar=document.getElementById("tickerBar"), tr=document.getElementById("tickerTrack");
+    if(!bar||!tr) return;
+    fetch("ticker.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok? r.json():null; }).then(function(j){
+      var items=(j&&j.items)||[];
+      if(!items.length){ bar.hidden=true; return; }
+      tr.innerHTML="";
+      var twice=items.concat(items);
+      twice.forEach(function(it,i){
+        if(i){ tr.appendChild(document.createElement("span")).className="tdot"; tr.lastChild.textContent="•"; }
+        var a=document.createElement("a"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; a.textContent=it.text;
+        tr.appendChild(a);
+      });
+      bar.hidden=false;
+    }).catch(function(){ bar.hidden=true; });
+  }
+  if(window.requestIdleCallback) requestIdleCallback(initTicker,{timeout:2500}); else setTimeout(initTicker,1500);
+
+  var FXJ=null;
+  function fxOptions(sel,cur){
+    var codes=Object.keys(FXJ.rates).filter(function(k){ return FXJ.rates[k] && FXJ.rates[k].per_egp; });
+    if(codes.indexOf("EGP")<0) codes.unshift("EGP");
+    sel.innerHTML="";
+    codes.forEach(function(k){
+      var nm=(FXJ.rates[k]&&FXJ.rates[k].name)||"الجنيه المصري";
+      var o=document.createElement("option"); o.value=k; o.textContent=nm+" ("+k+")";
+      if(k===cur) o.selected=true; sel.appendChild(o);
+    });
+  }
+  function perEgp(code){ if(code==="EGP") return 1; var r=FXJ&&FXJ.rates&&FXJ.rates[code]; return r&&r.per_egp? r.per_egp:null; }
+  function fxRun(){
+    if(!FXJ) return;
+    var out=document.getElementById("fxCalcOut"), meta=document.getElementById("fxCalcMeta");
+    var amt=parseNum(document.getElementById("fxAmt").value);
+    var F=document.getElementById("fxFrom").value, T=document.getElementById("fxTo").value;
+    var pf=perEgp(F), pt=perEgp(T);
+    if(amt===null||amt<=0){ out.textContent="اكتب مبلغ صحيح"; meta.textContent=""; return; }
+    if(pf===null||pt===null){ out.textContent="سعر "+((pf===null)?F:T)+" مش متاح دلوقتي"; meta.textContent=""; return; }
+    var res=(amt/pf)*pt;
+    out.textContent=arNum(res,2)+" "+T;
+    var when=FXJ.as_of? new Date(FXJ.as_of).toLocaleString("ar-EG",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}) : "—";
+    meta.innerHTML="";
+    meta.appendChild(document.createTextNode("بسعر قراءة "+when+" · المصدر: "));
+    var a=document.createElement("a"); a.href=FXJ.source_url||"https://open.er-api.com/v6/EGP"; a.target="_blank"; a.rel="noopener nofollow";
+    a.textContent=FXJ.source||"سعر السوق"; a.style.cssText="color:var(--brand);font-weight:800;text-decoration:underline";
+    meta.appendChild(a);
+  }
+  function initFxCalc(){
+    var box=document.getElementById("fxCalc"); if(!box) return;
+    fetch("currencies.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok? r.json():null; }).then(function(j){
+      if(!j||!j.rates){ box.hidden=true; return; }
+      FXJ=j;
+      var from=document.getElementById("fxFrom"), to=document.getElementById("fxTo");
+      fxOptions(from,"USD"); fxOptions(to,"EGP");
+      box.hidden=false;
+      ["fxAmt","fxFrom","fxTo"].forEach(function(id){ var e=document.getElementById(id); e.addEventListener("input",fxRun); e.addEventListener("change",fxRun); });
+      document.getElementById("fxSwap").addEventListener("click",function(){
+        var a=from.value; from.value=to.value; to.value=a; fxRun();
+      });
+      document.getElementById("fxCopy").addEventListener("click",function(){
+        var txt=document.getElementById("fxCalcOut").textContent;
+        try{ navigator.clipboard.writeText(txt); this.textContent="اتنسخ ✓"; var self=this; setTimeout(function(){ self.textContent="انسخ النتيجة"; },1600); }catch(e){}
+      });
+      fxRun();
+    }).catch(function(){ box.hidden=true; });
+  }
+  if(window.requestIdleCallback) requestIdleCallback(initFxCalc,{timeout:2500}); else setTimeout(initFxCalc,1200);
 })();
 </script>
 
