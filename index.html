@@ -294,7 +294,10 @@
   .offerrow .nm{min-width:0;display:flex;flex-direction:column;gap:2px}
   .offerrow .ititle{font-weight:700;font-size:.88rem;line-height:1.45;unicode-bidi:plaintext;overflow-wrap:anywhere}
   .offerrow .ostore{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);unicode-bidi:plaintext;margin-top:1px;font-variant-numeric:tabular-nums}
-  .offerrow .pr{font-size:1.08rem;font-weight:900;color:var(--brand-2);white-space:nowrap;unicode-bidi:isolate;text-align:end;line-height:1.3}
+  .offerrow .pr{font-size:1.08rem;font-weight:900;color:var(--brand-2);white-space:nowrap;unicode-bidi:isolate;text-align:end;line-height:1.3;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+  .offerrow .pr .disc{display:inline-block}
+  .offerrow .fxline{grid-column:1/-1;margin-top:2px}
+  .grid > *:empty{display:none !important}
   .offerrow .pr .old{display:block;font-size:.68rem;font-weight:600}
   .offerrow .acts{grid-column:2/4;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:4px}
   .offerrow .cmp{grid-column:1/-1}
@@ -819,7 +822,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1231-e2ad3c";
+  var BUILD = "2026-12-23-1233-d1d5f0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
