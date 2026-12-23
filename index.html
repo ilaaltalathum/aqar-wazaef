@@ -247,6 +247,8 @@
   .cmpwarn{margin-top:8px;background:#fffbeb;border:1px solid #f0d9a8;border-radius:12px;padding:6px 10px;font-size:.82rem;color:#8a5a00}
   .tagref{font-size:.7rem;background:#fef3c7;color:#8a5a00;border-radius:999px;padding:1px 8px;font-weight:700}
   .tagcheap{font-size:.7rem;background:#0b6b63;color:#fff;border-radius:999px;padding:1px 8px;font-weight:700}
+  .fxnote{font-size:.78rem;color:#64748b}
+  .fxline{font-size:.78rem;color:#64748b;font-variant-numeric:tabular-nums;margin-top:2px}
   .cmpunit{font-size:.78rem;color:#64748b;font-variant-numeric:tabular-nums}
   .cmpline.best{background:#ecfdf5;font-weight:700;color:#065f46}
   .cmplink{color:#0f766e;text-decoration:none}
@@ -383,6 +385,7 @@
   <div class="wrap">
     <p>كل البيانات متجمّعة من إعلانات منشورة على مواقع الإعلانات ولوحات الوظائف، وكل كارت مرفق بلينك الإعلان الأصلي.</p>
     <p>الأسعار والتفاصيل مسؤولية المُعلن، ويُستحسن التأكد من الإعلان قبل أي معاينة أو تعاقد.</p>
+    <p class="fxnote" id="fxNote"></p>
     <p id="footStamp"></p>
   </div>
 </footer>
@@ -502,9 +505,21 @@
         if(!/[0-9]/.test(t.nodeValue)) return;
         var pn=t.parentNode;
         if(pn && pn.getAttribute && pn.getAttribute("dir")==="auto" && !/[\u0600-\u06FF]/.test(t.nodeValue)) return;
+        if(pn && pn.closest && pn.closest('[dir="ltr"],[data-num="1"]')) return;
         t.nodeValue=ar(t.nodeValue);
       });
     }catch(e){}
+  }
+  var FX={sar:0.0698, usd:0.0186, date:"2026-12-23"};
+  function money(n){
+    if(n===null||n===undefined||n==="") return "—";
+    var v=Number(n); if(!isFinite(v)) return "—";
+    return v.toFixed(2);
+  }
+  function fxLine(egp){
+    if(egp===null||egp===undefined||!isFinite(Number(egp))||Number(egp)<=0) return "";
+    var v=Number(egp);
+    return "\u2248 "+(v*FX.sar).toFixed(2)+" \u0631.\u0633 \u00b7 \u2248 "+(v*FX.usd).toFixed(2)+" $";
   }
   function fmt(n){
     if(n===null||n===undefined||n==="") return "—";
@@ -692,7 +707,7 @@
     if(r.posted) top.appendChild(el("span","posted",r.posted));
     c.appendChild(top);
 
-    var p=el("div","price",fmt(r.price));
+    var p=el("div","price",money(r.price));
     p.appendChild(el("small",null,"جنيه"));
     c.appendChild(p);
 
@@ -1058,8 +1073,8 @@
       var b=planFor(c.n), q=(c.qty||1);
       var row=el("div","cartitem");
       var nm=el("div","nm"); nm.textContent=c.item||c.n; nm.setAttribute("dir","auto"); row.appendChild(nm);
-      var pr=el("div","pr"); pr.appendChild(document.createTextNode((b?fmt(b.price):"—")+" ج.م")); row.appendChild(pr);
-      var st=el("div","st",(b?b.store:"مفيش سعر معروف")+(q>1?(" · "+fmt(b?b.price*q:0)+" ج.م × "+ar(q)):""));
+      var pr=el("div","pr"); pr.appendChild(document.createTextNode((b?money(b.price):"—")+" ج.م")); row.appendChild(pr);
+      var st=el("div","st",(b?b.store:"مفيش سعر معروف")+(q>1?(" · "+money(b?b.price*q:0)+" ج.م × "+ar(q)):""));
       st.style.gridColumn="1/-1";
       var sp=sparkFor(c.n); if(sp) st.appendChild(sp);
       row.appendChild(st);
@@ -1178,11 +1193,11 @@
     rows.forEach(function(r,i){
       var b=el("span","cmpseg"+(i===0?" best":""));
       b.style.flexGrow=String(Math.max(1,Math.round(100/rows.length)));
-      b.title=r.store+" — "+fmt(r.price)+" ج.م";
+      b.title=r.store+" — "+money(r.price)+" ج.م";
       bar.appendChild(b);
     });
     wrap.appendChild(bar);
-    var lbl=el("div","cmplbl","الأرخص: "+rows[0].store+" — "+fmt(rows[0].price)+" ج.م");
+    var lbl=el("div","cmplbl","الأرخص: "+rows[0].store+" — "+money(rows[0].price)+" ج.م");
     wrap.appendChild(lbl);
     var why=el("div","cmpwhy","مطابقة: ماركة + نوع + حجم (±٥٪)");
     wrap.appendChild(why);
@@ -1192,9 +1207,9 @@
     rows.forEach(function(r,i){
       var line=el("div","cmpline"+(i===0?" best":""));
       line.appendChild(el("span","cmpstore",r.store));
-      var pr=el("b",null,fmt(r.price)+" ج.م"); line.appendChild(pr);
+      var pr=el("b",null,money(r.price)+" ج.م"); line.appendChild(pr);
       var up=unitPrice(r.price,r.sz);
-      if(up){ var ups=el("span","cmpunit",fmt(Math.round(up*100)/100)+" ج.م/"+(r.sz.dim==="mass"?"كجم":"لتر")); line.appendChild(ups); }
+      if(up){ var ups=el("span","cmpunit",money(up)+" ج.م/"+(r.sz.dim==="mass"?"كجم":"لتر")); line.appendChild(ups); }
       if(r.url){ var a=el("a","cmplink","↗"); a.href=r.url; a.target="_blank"; a.rel="noopener nofollow"; line.appendChild(a); }
       tbl.appendChild(line);
     });
@@ -1220,11 +1235,15 @@
     nm.appendChild(meta);
     r.appendChild(nm);
     var pr=el("div","pr");
-    pr.appendChild(bdi(fmt(o.price)));
+    pr.appendChild(bdi(money(o.price)));
     pr.appendChild(document.createTextNode("\u00A0ج.م"));
-    if(o.old && o.old>o.price){ var od=el("span","old"); od.appendChild(bdi(fmt(o.old))); pr.appendChild(od); }
+    if(o.old && o.old>o.price){ var od=el("span","old"); od.appendChild(bdi(money(o.old))); pr.appendChild(od); }
     if(o.disc){ var ds=el("span","disc","خصم "); ds.appendChild(bdi(fmt(o.disc)+"٪")); pr.appendChild(ds); }
     r.appendChild(pr);
+    if(!o.ref && o.skind!=="ref"){
+      var fl=fxLine(o.price);
+      if(fl){ var fxe=el("div","fxline",fl); fxe.setAttribute("data-num","1"); fxe.setAttribute("dir","ltr"); r.appendChild(fxe); }
+    }
     var acts=el("div","acts");
     if(!o.ref && o.skind!=="ref"){
       var addBtn=el("button","addbtn","+");
@@ -1412,7 +1431,7 @@
         if(cheapest!==null && state.cat!=="all"){
           var s1=el("span","cheapchip");
           s1.appendChild(document.createTextNode("أرخص في القسم: "));
-          s1.appendChild(el("b",null,fmt(cheapest)+" ج.م"));
+          s1.appendChild(el("b",null,money(cheapest)+" ج.م"));
           stats.appendChild(s1);
         }
         var last=mine.map(function(o){return o.seen||"";}).sort().pop();
@@ -1486,7 +1505,24 @@
     el2.textContent = changed ? ("تم التحديث · ⁦"+t+"⁩") : ("تم التحديث · ⁦"+t+"⁩ · مفيش جديد");
     el2.style.background="rgba(255,255,255,.16)";
   }
-  var CROSS=null;
+  var CROSS=null, FXLOADED=false;
+  function loadFx(){
+    if(FXLOADED) return Promise.resolve(FX);
+    return fetch("fx.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){ if(j&&j.sar&&j.usd){ FX={sar:+j.sar, usd:+j.usd, date:j.date||FX.date}; } FXLOADED=true; })
+      .catch(function(){ FXLOADED=true; })
+      .then(function(){ renderFxNote(); return FX; });
+  }
+  function fxDateLabel(iso){
+    var t=String(iso||""); var m=parseInt(t.slice(5,7),10), d=parseInt(t.slice(8,10),10);
+    var months=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    if(!m||!d) return "";
+    return d+" "+(months[m-1]||"");
+  }
+  function renderFxNote(){
+    var n=$("fxNote"); if(!n) return;
+    n.textContent="أسعار الصرف: "+fxDateLabel(FX.date)+" · ١ ج.م = "+FX.sar.toFixed(4)+" ر.س = "+FX.usd.toFixed(4)+" $";
+  }
   function loadCross(){
     if(CROSS) return Promise.resolve(CROSS);
     return fetch("cross.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
@@ -1567,7 +1603,8 @@
         if(isCheap) top.appendChild(el("span","tagcheap","الأرخص"));
         else if(p.ref) top.appendChild(el("span","tagref","مرجع"));
         cell.appendChild(top);
-        var v=el("div","cmpv",fmt(p.price)+" ج.م"); cell.appendChild(v);
+        var v=el("div","cmpv",money(p.price)+" ج.م"); cell.appendChild(v);
+        if(!p.ref){ var fxl=fxLine(p.price); if(fxl){ var fe=el("div","cmpt",fxl); fe.setAttribute("data-num","1"); fe.setAttribute("dir","ltr"); cell.appendChild(fe); } }
         var t=el("div","cmpt","قراءة: "+seenLabel(p.seen)); cell.appendChild(t);
         g.appendChild(cell);
       });
@@ -1658,6 +1695,7 @@
   $("pf").onchange=function(){state.priceBand=this.value; renderApts();};
   loadCart(); renderCartBtn();
   loadHist().then(function(){ if(isCartOpen()) renderCartPanel(); });
+  loadFx().then(function(){ renderStores(); renderCatChips(); renderOffers(); if(CROSS) renderCmp(); });
   $("cartBtn").onclick=openCart;
   $("cartClose").onclick=closeCart;
   $("cartScrim").onclick=closeCart;
