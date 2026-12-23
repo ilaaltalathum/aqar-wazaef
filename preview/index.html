@@ -903,7 +903,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1441-9bb4f1";
+  var BUILD = "2026-12-23-1443-b5970e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1351,7 +1351,7 @@
     wrap.appendChild(ph); return wrap;
   }
   function gallery(r){
-    var full=(r.link&&APT_GAL[r.link])||null;
+    var full=(r.link&&APT_GAL[r.link])?APT_GAL[r.link].map(function(x){ return DATA_BASE+x; }):null;
     var imgs=(full&&full.length)?full:(r.imgs||[]).map(function(x){ return /^https?:/i.test(x)?x:(DATA_BASE+(x.indexOf("img/")===0?x:("img/"+x))); });
     if(!imgs.length) return aptPh(r);
     var wrap=el("div","galwrap");
