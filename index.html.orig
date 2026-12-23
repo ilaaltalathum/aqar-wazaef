@@ -1014,6 +1014,13 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 @media(prefers-reduced-motion:reduce){
   .hp-sheet,.hdr-scrim{transition:none!important}
 }
+  #panel-islamic .filters{gap:4px;padding-top:0;padding-bottom:2px;}
+  #panel-islamic .filters > input{margin-bottom:0 !important;}
+  #panel-islamic #islMeta{margin:0;}
+  #panel-islamic #qs-islamic{display:none !important;}
+  #islChips{width:100%;max-width:100%;flex-direction:column;gap:2px;}
+  #islChips .fgroup{width:100%;max-width:100%;box-sizing:border-box;flex-wrap:wrap !important;overflow:visible !important;white-space:normal !important;}
+  #islChips .fgroup .chip{white-space:nowrap;max-width:100%;min-height:44px;}
   #panel-hajj .filters{gap:4px;padding-top:0;padding-bottom:2px;}
   #panel-hajj .filters > input{margin-bottom:0 !important;}
   #panel-hajj #hajjMeta{margin:0;}
@@ -1462,11 +1469,12 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         <select id="islReciter" aria-label="اختار القارئ"></select>
         <button type="button" id="islBack" class="btnsearch">المشايخ</button>
       </div>
-      <div class="chips" id="islChips"></div>
-      <div class="row2">
-        <input type="search" id="islQ" placeholder="دوّر على سورة بالاسم…" aria-label="بحث في السور">
+      <button type="button" id="islFiltersBtn" aria-expanded="false" style="width:100%;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:44px">الفلاتر ▾</button>
+      <div class="chips" id="islChips" style="display:none"></div>
+      <div class="row2" style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap">
+        <input type="search" id="islQ" placeholder="دوّر على سورة بالاسم…" aria-label="بحث في السور" style="flex:1 1 auto;min-width:0;min-height:44px">
+        <div class="resultcount" id="islMeta" style="flex:0 0 auto;margin:0;white-space:nowrap">بيتحمّل…</div>
       </div>
-      <div class="resultcount" id="islMeta">بيتحمّل…</div>
     </div>
     <div class="grid" id="islBody"></div>
   </section>
@@ -1601,7 +1609,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0039-4b7f18";
+  var BUILD = "2026-12-24-0043-88662e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8243,6 +8251,7 @@ var FXOFF=(function(){
   var q=document.getElementById("islQ"), body=document.getElementById("islBody"), meta=document.getElementById("islMeta"),
       chips=document.getElementById("islChips"), back=document.getElementById("islBack"), sel=document.getElementById("islReciter");
   var RECITERS=[], SHEIKHS=[], SUWAR=[], CUR=null, MODE="surahs", STARTED=false;
+  var ISLF={type:"all", juz:"all"};
   var LS_REC="aq_quran_reciter", LS_DUR="aq_quran_dur", LS_LAST="aq_last_surah";
   var DUR={}, AUD=null, ST={n:0,url:"",state:"idle"}, SW=false, DRAG=false;
   function L(){ try{ return localStorage.getItem("aq_lang")==="en"?"en":"ar"; }catch(e){ return "ar"; } }
@@ -8311,6 +8320,43 @@ var FXOFF=(function(){
       b.onclick=function(){ setReciter(r.moshaf_id); };
       chips.appendChild(b);
     });
+    if(MODE==="surahs" && SUWAR.length){
+      var all=SUWAR;
+      function sJuz(x){ var pg=x.start_page||1; if(pg<=200) return "j1"; if(pg<=400) return "j2"; return "j3"; }
+      function sType(x){ return x.type==="makki"?"makki":"madani"; }
+      function sPass(x,skip){
+        if(skip!=="type" && ISLF.type!=="all" && sType(x)!==ISLF.type) return false;
+        if(skip!=="juz" && ISLF.juz!=="all" && sJuz(x)!==ISLF.juz) return false;
+        return true;
+      }
+      function rowFor(label){
+        var row=document.createElement("div"); row.className="fgroup";
+        row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;scroll-snap-type:none";
+        var sp=document.createElement("span"); sp.className="flabel"; sp.textContent=label;
+        row.appendChild(sp); chips.appendChild(row); return row;
+      }
+      function addGroup(label,key,get,map){
+        var vals={};
+        all.forEach(function(x){ if(!sPass(x,key)) return; var v=get(x); vals[v]=(vals[v]||0)+1; });
+        var keys=Object.keys(vals); if(keys.length<2) return;
+        var row=rowFor(label);
+        var n0=all.filter(function(x){ return sPass(x,key); }).length;
+        var ac=document.createElement("button"); ac.type="button"; ac.className="chip"+(ISLF[key]==="all"?" active":"");
+        ac.textContent=T("الكل","All")+" "+fmtN(n0);
+        ac.onclick=function(){ ISLF[key]="all"; fillChips(); renderSurahs(); };
+        row.appendChild(ac);
+        keys.sort(function(a,b){ return vals[b]-vals[a]; }).forEach(function(v){
+          var n=vals[v]||0;
+          var b=document.createElement("button"); b.type="button";
+          b.className="chip"+(ISLF[key]===v?" active":""); b.textContent=(map[v]||v)+" "+fmtN(n);
+          if(!n && ISLF[key]!==v){ b.disabled=true; b.style.opacity=".45"; }
+          else b.onclick=function(){ ISLF[key]=v; fillChips(); renderSurahs(); };
+          row.appendChild(b);
+        });
+      }
+      addGroup(T("نوع السورة","Revelation"),"type",sType,{makki:T("مكية","Makki"),madani:T("مدنية","Madani")});
+      addGroup(T("الجزء","Juz"),"juz",sJuz,{j1:T("١–١٠","1–10"),j2:T("١١–٢٠","11–20"),j3:T("٢١–٣٠","21–30")});
+    }
     try{
       var on=chips.querySelector(".chip.active");
       if(on){ var cr=chips.getBoundingClientRect(), br=on.getBoundingClientRect();
@@ -8327,12 +8373,14 @@ var FXOFF=(function(){
     if(!CUR){ setMeta(T("القرآن مش متاح دلوقتي","Quran unavailable right now")); return; }
     var nq=((q&&q.value)||"").trim().toLowerCase();
     var list=SUWAR.slice().sort(function(a,b){ return a.number-b.number; });
+    if(ISLF.type!=="all") list=list.filter(function(x){ return (x.type==="makki"?"makki":"madani")===ISLF.type; });
+    if(ISLF.juz!=="all") list=list.filter(function(x){ var pg=x.start_page||1; var j=(pg<=200)?"j1":((pg<=400)?"j2":"j3"); return j===ISLF.juz; });
     if(nq) list=list.filter(function(s){
       return String(s.number).indexOf(nq)>=0 ||
         String(s.name_ar||"").toLowerCase().indexOf(nq)>=0 ||
         String(s.name_en||"").toLowerCase().indexOf(nq)>=0;
     });
-    setMeta(fmtN(list.length)+" "+T("سورة","surahs")+" · "+T("القارئ","Reciter")+": "+nm(CUR));
+    setMeta(fmtN(list.length)+" "+T("سورة","surahs")+(list.length<SUWAR.length?(" "+T("من","of")+" "+fmtN(SUWAR.length)):"")+" · "+T("القارئ","Reciter")+": "+nm(CUR));
     var h=[];
     list.forEach(function(s){
       var n=s.number, url=urlFor(CUR,n), d=durOf(CUR,n);
@@ -8513,6 +8561,8 @@ var FXOFF=(function(){
     if(MODE==="surahs"){ renderReciters(); }
     else { if(q) q.value=""; renderSurahs(); }
   };
+  var ifb=document.getElementById("islFiltersBtn"), ich=document.getElementById("islChips");
+  if(ifb&&ich){ ifb.onclick=function(){ var open=ich.style.display!=="none"; ich.style.display=open?"none":"flex"; ifb.setAttribute("aria-expanded",open?"false":"true"); ifb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
   if(q) q.addEventListener("input",function(){ clearTimeout(q._t); q._t=setTimeout(function(){ if(MODE==="surahs") renderSurahs(); else renderReciters(); },180); });
   window.__islStop=stop;
   window.addEventListener("aq-lang",function(){
