@@ -905,7 +905,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1553-e4fee3";
+  var BUILD = "2026-12-23-1600-afcc05";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4454,6 +4454,18 @@
   var FINISH_L={finished:"متشطب",semi_finished:"نص تشطيب",red_brick:"طوب أحمر"};
   var PAY_L={cash:"كاش",installment:"تقسيط"};
   var COUNTS={"apts": 1294, "jobs": 12, "offers": 37101, "cmp": 163, "fx": 10, "gold": 5, "clothes": 31742, "shoes": 88, "housing": 2, "courses": 10, "jewel": 19393, "used": 0, "govjobs": 5, "news": 60}; /* COUNT_HINT */
+  function syncWallCounts(){
+    var host=document.getElementById("swall"); if(!host) return;
+    var live={apts:(state.data&&state.data.apartments)?state.data.apartments.length:null,
+              jobs:(state.data&&state.data.jobs)?state.data.jobs.length:null};
+    [].slice.call(host.querySelectorAll(".stile[data-skey]")).forEach(function(a){
+      var k=a.getAttribute("data-skey");
+      var n=(live[k]!==undefined&&live[k]!==null)?live[k]:TABTOTAL[k];
+      if(typeof n!=="number") return;
+      var cn=a.querySelector(".scnt"); if(cn) cn.textContent=fmt(n);
+    });
+  }
+  window.__syncWall=syncWallCounts;
   function updateTabCounts(){
     ["apts","jobs","govjobs","offers","cmp","fx","gold","jewel","clothes","shoes","housing","courses","news","used"].forEach(function(t){
       var e=document.getElementById("n-"+t); if(!e) return;
@@ -4463,6 +4475,7 @@
     });
     if(typeof writeHash==="function") writeHash();
     if(typeof refreshClearButtons==="function") refreshClearButtons();
+    try{ syncWallCounts(); }catch(e){}
   }
   function loadAptGal(){
     fetch("apt-gal.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
@@ -4936,6 +4949,8 @@
         host.appendChild(a);
       });
       host.hidden=false;
+      try{ syncWallCounts(); }catch(e){}
+      setTimeout(function(){ try{ syncWallCounts(); }catch(e){} },1500);
     }).catch(function(){});
   }
   setTimeout(initWall,600);
