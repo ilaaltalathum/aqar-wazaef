@@ -1099,7 +1099,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-2232-cecfe1";
+  var BUILD = "2026-12-23-2235-49bda1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4078,16 +4078,17 @@
       return;
     }
     host.innerHTML="";
-    var btn=el("button","pbtn","فروع "+BRANCHES.store+" ("+fmt((BRANCHES.branches||[]).length)+") "+(BRANCHES_OPEN?"▴":"▾"));
+    var _bl=(BRANCHES.offers||BRANCHES.branches||[]);
+    var btn=el("button","pbtn","فروع "+(BRANCHES.name||BRANCHES.store||"المتاجر")+" ("+fmt(_bl.length)+") "+(BRANCHES_OPEN?"▴":"▾"));
     btn.type="button";
     btn.onclick=function(){ BRANCHES_OPEN=!BRANCHES_OPEN; renderBranches(); };
     host.appendChild(btn);
     if(!BRANCHES_OPEN) return;
     var wrap=el("div","branchlist");
-    (BRANCHES.branches||[]).forEach(function(b){
+    _bl.forEach(function(b){
       var row=el("div","branchrow");
-      row.appendChild(el("div","bname",b.name||""));
-      if(b.address) row.appendChild(el("div","posted",b.address));
+      row.appendChild(el("div","bname",b.item||b.name||""));
+      if(b.address||b.desc) row.appendChild(el("div","posted",b.address||b.desc));
       if(b.phone){ var a=el("a","go alt","اتصل"); a.href="tel:"+String(b.phone).replace(/\s+/g,""); row.appendChild(a); }
       row.appendChild(el("div","posted","التوصيل: "+(b.delivery||"مش معلن")));
       wrap.appendChild(row);
