@@ -247,6 +247,8 @@
   .cmpwarn{margin-top:8px;background:#fffbeb;border:1px solid #f0d9a8;border-radius:12px;padding:6px 10px;font-size:.82rem;color:#8a5a00}
   .tagref{font-size:.7rem;background:#fef3c7;color:#8a5a00;border-radius:999px;padding:1px 8px;font-weight:700}
   .tagcheap{font-size:.7rem;background:#0b6b63;color:#fff;border-radius:999px;padding:1px 8px;font-weight:700}
+  .reqnote{grid-column:1/-1;font-size:.9rem;line-height:1.7;border-color:#bce8e0;background:#f2fbf9}
+  .reqnote.bad{border-color:#f3c9c9;background:#fff5f5}
   .fxnote{font-size:.78rem;color:#64748b}
   .fxline{font-size:.78rem;color:#64748b;font-variant-numeric:tabular-nums;margin-top:2px}
   .cmpunit{font-size:.78rem;color:#64748b;font-variant-numeric:tabular-nums}
@@ -304,6 +306,7 @@
 </nav>
 
 <main class="wrap">
+  <div class="card reqnote" id="reqNote" hidden></div>
   <section id="panel-apts">
     <div class="filters">
       <div class="chips" id="areaChips"></div>
@@ -430,10 +433,34 @@
     if(state.tab==="offers"){ return {kind:"offers", scope: state.store==="all" ? "all" : state.store}; }
     return {kind:"jobs", scope: (state.roles&&state.roles.length)? state.roles.join("، ") : "all"};
   }
-  function fileRequest(kindScope, q){
-    var body={kind:kindScope, query:q||null, note:"طلب من زرار التحديث"};
-    return fetch(SB_URL+"/rest/v1/search_requests",{method:"POST",headers:sbHeaders(),body:JSON.stringify(body)})
-      .then(function(r){ return r.ok; }).catch(function(){ return false; });
+  function fileRequest(kind, q, scope){
+    var body={kind:kind||"all", query:q||null, note:scope?("scope: "+scope):"طلب من زرار التحديث"};
+    return fetch(SB_URL+"/rest/v1/search_requests",{method:"POST",headers:Object.assign({Prefer:"return=representation"},sbHeaders()),body:JSON.stringify(body)})
+      .then(function(r){
+        return r.text().then(function(t){
+          var id=null; try{ var j=JSON.parse(t); id=(j&&j[0]&&j[0].id)||null; }catch(e){}
+          return {ok:r.ok, status:r.status, id:id, body:String(t||"").slice(0,240)};
+        });
+      })
+      .catch(function(e){ return {ok:false, status:0, id:null, body:String((e&&e.message)||e)}; });
+  }
+  function showReq(r, label, scopeTxt){
+    var n=$("reqNote"); if(!n) return;
+    n.hidden=false;
+    n.className="card reqnote"+(r&&r.ok?"":" bad");
+    n.innerHTML="";
+    var t=clockNow();
+    var head=el("div",null,(r&&r.ok)
+      ? ("الطلب اتسجل في السيرفر"+(r.id?(" — رقم "+ar(r.id)):"")+" · "+t)
+      : ("الطلب فشل — كود "+(r?r.status:"?")+" · "+t));
+    head.style.fontWeight="800";
+    n.appendChild(head);
+    var sub=el("div",null,(r&&r.ok)
+      ? ("القسم: "+label+(scopeTxt?(" · "+scopeTxt):"")+" — النتايج بتتجمع وبتظهر هنا لما تنزل؛ الصفحة بتقرأ آخر البيانات كل مرة تفتحها.")
+      : ("السبب: "+String((r&&r.body)||"مفيش رد من السيرفر").slice(0,160)));
+    sub.style.color="#475569";
+    n.appendChild(sub);
+    arabize(n);
   }
   function sbFileRequest(){
     var body={kind:"all", query:(state.tab==="offers"? (state.qo||""):(state.q||"")) || null, note:"طلب من زرار التحديث"};
@@ -1719,7 +1746,7 @@
   qo.oninput=function(){clearTimeout(qot); var v=this.value; qot=setTimeout(function(){
     state.qo=v;
     var nv=norm(v);
-    if(nv.length>=2 && nv!==lastLoggedQ){ lastLoggedQ=nv; fileRequest("search|"+v.trim(), v.trim()); }
+    if(nv.length>=2 && nv!==lastLoggedQ){ lastLoggedQ=nv; fileRequest("search", v.trim(), "offers"); }
     if(norm(v) && state.store!=="all"){ state.store="all"; renderStores(); }
     if(norm(v) && state.cat!=="all"){ state.cat="all"; renderCatChips(); }
     renderOffers();
@@ -1729,21 +1756,23 @@
   var qc=$("qcmp"); if(qc){ qc.onkeydown=function(e){ if(e.key==="Enter"){ state.cmpQ=this.value; renderCmp(); } }; qc.oninput=function(){ state.cmpQ=this.value; renderCmp(); }; }
   function doRefresh(all){
     var sc=currentScope();
-    var ks=all ? (sc.kind+"|all") : (sc.kind+"|"+sc.scope);
+    var ks=all ? "all" : sc.scope;
     var p=load({});
-    var req=fileRequest(ks, state.tab==="offers"? state.qo : (state.tab==="apts"? state.q : ""));
+    var q=state.tab==="offers"? state.qo : (state.tab==="apts"? state.q : "");
+    var req=fileRequest(all?"all":sc.kind, q, ks);
     Promise.all([p,req,sbFresh(),sbOffersMeta()]).then(function(res){
-      var filed=res[1], fresh=res[2];
+      var filed=res[1]&&res[1].ok, fresh=res[2];
+      showReq(res[1], (state.tab==="jobs"?"وظايف":(state.tab==="offers"?"عروض التسوق":"شقق")), all?"كل الأقسام":sc.scope);
       localStorage.setItem(LS_LASTCHECK, new Date().toISOString());
       var el2=$("checked");
       if(el2){
         var t=clockNow();
         el2.textContent = filed
-          ? ("طلبك اتسجل ("+ks+") — آخر تحديث: "+"\u2066"+t+"\u2069")
+          ? ("طلبك اتسجل ("+(res[1]&&res[1].id?("#"+res[1].id):ks)+") — آخر تحديث: "+"\u2066"+t+"\u2069")
           : ("تم التحديث · "+"\u2066"+t+"\u2069");
         if(fresh>0) el2.textContent += " · جديد: "+fmt(fresh);
       }
-      toast(filed ? "طلبك اتسجل — النتيجة تظهر لما تفتح الصفحة تاني" : "اتحدث");
+      toast(filed ? "طلبك اتسجل — النتايج بتيجي خلال دقايق" : "الطلب فشل — شوف الرسالة فوق");
     });
   }
   if($("refreshAll")) $("refreshAll").onclick=function(){ doRefresh(true); };
