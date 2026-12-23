@@ -1046,6 +1046,17 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #coursesChips .fgroup .chip{white-space:nowrap;max-width:100%;}
   #coursesChips .chip{min-height:44px;}
   #panel-courses .filters > .chips{margin:0;}
+  #panel-govjobs .filters > input,#panel-govsvc .filters > input{margin-bottom:0 !important;}
+  #panel-govjobs .filters > .chips,#panel-govsvc .filters > .chips{width:100%;max-width:100%;flex-direction:column;gap:2px;}
+  #govChips .fgroup,#gsvcChips .fgroup{width:100%;max-width:100%;box-sizing:border-box;flex-wrap:wrap !important;overflow:visible !important;white-space:normal !important;}
+  #govChips .fgroup .chip,#gsvcChips .fgroup .chip{white-space:nowrap;max-width:100%;min-height:44px;}
+  #panel-govjobs .filters .chip,#panel-govsvc .filters .chip{min-height:44px;}
+  #panel-govjobs .filters select,#panel-govsvc .filters select{min-height:44px;}
+  #panel-govjobs #qs-govjobs,#panel-govsvc #qs-govsvc{display:none !important;}
+  #panel-govjobs .row2,#panel-govsvc .row2{flex-wrap:nowrap;align-items:center;margin:0 !important;}
+  #goldCount{flex-wrap:nowrap !important;overflow:hidden;}
+  #goldCount > span:first-child{white-space:nowrap;}
+  #goldMeta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 </style>
 </head>
 <body>
@@ -1277,7 +1288,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   </section>
 
   <section id="panel-govjobs" hidden>
-    <div class="filters"><div class="resultcount" id="govMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="govChips"></div>
+    <div class="filters" style="gap:4px;padding-top:0;padding-bottom:2px"><div class="resultcount" id="govMeta" style="margin:0;font-weight:800"></div><button type="button" id="govFiltersBtn" aria-expanded="false" style="width:100%;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:44px">الفلاتر ▾</button><div class="chips" id="govChips" style="display:none"></div>
       <div class="row2" style="margin:8px 0">
         <select id="govjobsSort" aria-label="ترتيب وظايف حكومية"><option value="default">الافتراضي</option><option value="old">أقرب ميعاد</option><option value="new">الأحدث</option><option value="complete">الأكمل</option></select>
       </div>
@@ -1304,7 +1315,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   </section>
 
   <section id="panel-govsvc" hidden>
-    <div class="filters"><div class="resultcount" id="gsvcMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="gsvcChips"></div>
+    <div class="filters" style="gap:4px;padding-top:0;padding-bottom:2px"><div class="resultcount" id="gsvcMeta" style="margin:0;font-weight:800"></div><button type="button" id="gsvcFiltersBtn" aria-expanded="false" style="width:100%;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:44px">الفلاتر ▾</button><div class="chips" id="gsvcChips" style="display:none"></div>
       <div class="row2" style="margin:8px 0">
         <select id="govsvcSort" aria-label="ترتيب الخدمات"><option value="default">الافتراضي</option><option value="complete">الأكمل</option></select>
       </div></div>
@@ -1359,7 +1370,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   </section>
 
   <section id="panel-gold" hidden>
-    <div class="filters"><div class="chips" id="goldChips"></div><div class="resultcount" id="goldCount"></div><div class="resultcount" id="goldMeta"></div></div>
+    <div class="filters" style="gap:4px;padding-top:0;padding-bottom:2px"><button type="button" id="goldFiltersBtn" aria-expanded="false" style="width:100%;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:44px">الفلاتر ▾</button><div class="chips" id="goldChips" style="display:none"></div><div class="resultcount" id="goldCount"></div><div class="resultcount" id="goldMeta"></div></div>
     <div class="grid" id="goldBody"></div>
     <div class="card" id="goldChart" style="margin-top:10px"></div>
     <div class="card" id="goldHist" style="margin-top:10px"></div>
@@ -1620,7 +1631,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0046-229ddf";
+  var BUILD = "2026-12-24-0056-769e90";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3851,7 +3862,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       Object.keys(j.rates).forEach(function(k){
         var r=j.rates[k];
         var isBank=!!(r.bank||(k==="EUR"&&eurR));
-        var _fr=(fj.rates&&fj.rates[k])||null;
+        var _fr=(fj.rates&&(fj.rates[k]||fj.rates[String(k).toLowerCase()]||fj.rates[String(k).toUpperCase()]))||null;
         var _buy=(_fr&&typeof _fr.buy==="number")?_fr.buy:null, _sell=(_fr&&typeof _fr.sell==="number")?_fr.sell:null;
         all.push({code:k,name:r.name,egp:r.egp_per,perEgp:r.per_egp,bank:isBank,buy:_buy,sell:_sell,eur:(k==="EUR"&&eurR)?eurR:null});
       });
@@ -3904,10 +3915,13 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           }
           c.appendChild(ns);
         } else {
-          var _v=(FX_SIDE==="buy"&&r.buy!=null)?r.buy:((r.sell!=null)?r.sell:r.egp_per);
+          var _side=(FX_SIDE==="buy")?c2.buy:c2.sell;
+          var _hasSide=(_side!=null&&isFinite(_side));
+          var _v=_hasSide?_side:r.egp_per;
           var _pe=(_v&&_v>0)?(1/_v):r.per_egp;
           c.appendChild(el("div","price",fmtMoney(_v)+" لكل ١ "+k));
-          c.appendChild(el("div","fxline",(FX_SIDE==="buy"?"سعر الشراء":"سعر البيع")+" · ١ جنيه = "+fxAmt(_pe)+" "+k));
+          var _lab=_hasSide?((FX_SIDE==="buy")?"سعر الشراء (آي صاغة)":"سعر البيع (آي صاغة)"):"سعر السوق (مفيش شراء/بيع منشور للعملة دي)";
+          c.appendChild(el("div","fxline",_lab+" · ١ جنيه = "+fxAmt(_pe)+" "+k));
         }
         box.appendChild(c);
       });
@@ -3915,7 +3929,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       if(gc){
         gc.innerHTML="";
         gc.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:4px 0 0";
-        gc.appendChild(el("span",null,fmt(cur.length)+" من "+fmt(all.length)+" عملة"+(cur.length<all.length?" · مطابق للفلتر":"")));
+        var _withSide=all.filter(function(x){ return x.buy!=null&&x.sell!=null; }).length;
+        gc.appendChild(el("span",null,fmt(cur.length)+" من "+fmt(all.length)+" عملة"+(cur.length<all.length?" · مطابق للفلتر":"")+" · بيع/شراء منشور لـ"+fmt(_withSide)));
         [["sell","بيع"],["buy","شراء"]].forEach(function(sd){ var b=document.createElement("button"); b.type="button";
           b.className="chip"+(FX_SIDE===sd[0]?" active":""); b.textContent=sd[1];
           b.onclick=function(){ FX_SIDE=sd[0]; try{ localStorage.setItem("aq_fx_side",sd[0]); }catch(e){} renderFx(); };
@@ -4049,7 +4064,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       .then(function(j){ GCHART.all=(j&&j.points)?j.points:(j||[]); draw(); })
       .catch(function(){ host.innerHTML='<div class="posted">مش قادرين نقرأ بيانات الرسم دلوقتي.</div>'; });
   }
-  var GOLDF={kind:"all",karat:"all",sort:"default"};
+  var GOLDF={kind:"all",karat:"all",sort:"default",wt:"all",coin:"all",price:"all"};
   function goldCards(j){
     var out=[], order=["24","22","21","18","14"];
     order.forEach(function(k){
@@ -4059,6 +4074,18 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     });
     if(j.pound) out.push({kind:"pound",karat:"21",title:"جنيه الذهب",badge:"٨ جرام عيار ٢١",sell:j.pound.sell,buy:j.pound.buy});
     if(j.ounce_usd) out.push({kind:"ounce",karat:null,title:"أونصة الذهب",badge:"دولار",usd:j.ounce_usd.sell,usdBuy:j.ounce_usd.buy});
+    (j.types||[]).forEach(function(t){
+      var n=Number(t.count)||0;
+      if(!n) return; /* ليرة الذهب: صفر عروض — مش بتظهر ومفيش شريحة ليها */
+      out.push({
+        kind:(t.kind==="bar")?"bar":"coin",
+        karat:(t.karat===null||t.karat===undefined)?null:String(t.karat),
+        tkey:t.key, tlabel:t.label||t.key, wt:(t.weight_g===null||t.weight_g===undefined)?null:Number(t.weight_g),
+        count:n, minP:(t.min_price===null||t.min_price===undefined)?null:Number(t.min_price),
+        maxP:(t.max_price===null||t.max_price===undefined)?null:Number(t.max_price),
+        sample:(t.samples&&t.samples[0]&&t.samples[0].url)||null
+      });
+    });
     return out;
   }
   function renderGold(){
@@ -4066,12 +4093,28 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     loadJson("gold.json").then(function(j){
       GOLD=j;
       var all=goldCards(j);
+      function gWt(c){ if(c.kind!=="bar"||c.wt===null) return null; return c.wt<=0.5?"w1":(c.wt<=5?"w2":"w3"); }
+      function gPrice(c){
+        var v=(c.minP!=null)?c.minP:((c.kind==="ounce")?null:c.sell);
+        if(v===null||v===undefined) return null;
+        if(v<5000) return "p1"; if(v<25000) return "p2"; if(v<60000) return "p3"; return "p4";
+      }
       var groups=[
-        {k:"kind",label:"النوع",get:function(c){return c.kind;},map:{gram:"جرام",pound:"جنيه",ounce:"أونصة"}},
-        {k:"karat",label:"العيار",get:function(c){return c.karat;},map:{}}
+        {k:"kind",label:"الفئة",get:function(c){return c.kind;},map:{gram:"جرام",pound:"جنيه",ounce:"أونصة",bar:"سبائك",coin:"جنيهات"}},
+        {k:"karat",label:"العيار",get:function(c){return c.karat;},map:{}},
+        {k:"wt",label:"الوزن (سبائك)",get:gWt,map:{w1:"أقل من ١ جم",w2:"١–٥ جم",w3:"أكبر من ٥ جم"}},
+        {k:"coin",label:"فئة الجنيه (بالعروض)",get:function(c){ return (c.kind==="coin"&&c.tkey)?c.tkey:null; },map:{},weight:function(c){ return Number(c.count)||0; }},
+        {k:"price",label:"مدى السعر",get:gPrice,map:{p1:"أقل من ٥ آلاف",p2:"٥–٢٥ ألف",p3:"٢٥–٦٠ ألف",p4:"٦٠ ألف وأكتر"}}
       ];
+      var COINL={};
+      (j.types||[]).forEach(function(t){ if(t.kind==="coin") COINL[t.key]=t.label||t.key; });
       var cur=all.filter(function(c){
-        return (GOLDF.kind==="all"||c.kind===GOLDF.kind) && (GOLDF.karat==="all"||c.karat===GOLDF.karat);
+        if(GOLDF.kind!=="all" && c.kind!==GOLDF.kind) return false;
+        if(GOLDF.karat!=="all" && String(c.karat)!==String(GOLDF.karat)) return false;
+        if(GOLDF.wt!=="all" && gWt(c)!==GOLDF.wt) return false;
+        if(GOLDF.coin!=="all" && c.tkey!==GOLDF.coin) return false;
+        if(GOLDF.price!=="all" && gPrice(c)!==GOLDF.price) return false;
+        return true;
       });
       var egp=function(c){ return (c.kind==="ounce")?null:c.sell; };
       if(GOLDF.sort==="price-asc") cur.sort(function(a,b){ var A=egp(a),B=egp(b); if(A===null) return 1; if(B===null) return -1; return A-B; });
@@ -4079,23 +4122,28 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       else if(GOLDF.sort==="karat") cur.sort(function(a,b){ return (Number(b.karat)||0)-(Number(a.karat)||0); });
       if(chips){
         chips.innerHTML="";
-        chips.style.cssText="display:flex;flex-direction:column;gap:2px;width:100%;max-width:100%;min-width:0";
+        chips.style.cssText="display:"+(window.__goldOpen?"flex":"none")+";flex-direction:column;gap:2px;width:100%;max-width:100%;min-width:0";
         var fc=initFacet(all,groups,GOLDF);
         groups.forEach(function(g){
           var vals=fc[g.k]||{__all:0};
+          if(g.k==="coin" && GOLDF.kind!=="coin") return;
           var keys=Object.keys(vals).filter(function(k){return k!=="__all";});
           if(g.k==="karat") keys.sort(function(a,b){ return Number(b)-Number(a); });
           else keys.sort(function(a,b){ return (vals[b]||0)-(vals[a]||0); });
           if(keys.length<2) return;
           var row=el("div","fgroup");
           row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;flex-wrap:wrap;overflow:visible;gap:5px;margin:0";
+          row.appendChild(el("span","flabel",g.label));
+          var _sum=0; keys.forEach(function(v){ _sum+=(g.weight?keys.filter(function(x){return x===v;}).reduce(function(acc,x){ var cc=all.filter(function(c2){ return g.get(c2)===x; }); return acc+(g.weight?cc.reduce(function(a2,c3){return a2+(g.weight(c3)||0);},0):(vals[x]||0)); },0):(vals[v]||0)); });
           var ac=el("button","chip"+(GOLDF[g.k]==="all"?" active":""),"الكل"); ac.type="button";
           ac.style.cssText="font-size:.74rem;padding:4px 7px;min-height:44px";
-          ac.appendChild(el("span","cnt",String(vals.__all||0)));
+          ac.appendChild(el("span","cnt",String(_sum)));
           ac.onclick=function(){ GOLDF[g.k]="all"; renderGold(); }; row.appendChild(ac);
           keys.forEach(function(v){
             var n=vals[v]||0;
-            var b=el("button","chip"+(GOLDF[g.k]===v?" active":""),(g.map[v]||arD(v))); b.type="button";
+            if(g.weight){ n=all.filter(function(c2){ return g.get(c2)===v; }).reduce(function(a2,c3){ return a2+(g.weight(c3)||0); },0); }
+            var lab=(g.k==="coin")?(COINL[v]||v):(g.k==="karat"?("عيار "+arD(v)):(g.map[v]||arD(v)));
+            var b=el("button","chip"+(GOLDF[g.k]===v?" active":""),lab); b.type="button";
             b.style.cssText="font-size:.74rem;padding:4px 7px;min-height:44px";
             b.appendChild(el("span","cnt",String(n)));
             if(!n && GOLDF[g.k]!==v){ b.disabled=true; b.style.opacity=".45"; }
@@ -4111,7 +4159,14 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         var h=el("div","cmprowh");
         h.appendChild(el("div",null,c2.title)); h.appendChild(el("span","badge",c2.badge));
         c.appendChild(h);
-        if(c2.kind==="ounce"){
+        if(c2.tkey){
+          var rng="";
+          if(c2.minP!==null&&c2.maxP!==null) rng=(c2.minP===c2.maxP)?fmtMoney(c2.minP):("من "+fmtMoney(c2.minP)+" لـ "+fmtMoney(c2.maxP));
+          else rng="السعر مش منشور";
+          c.appendChild(el("div","price",rng));
+          c.appendChild(el("div","cmpt",fmt(c2.count)+" عرض في السوق"+(c2.wt!==null?(" · "+arD(String(c2.wt))+" جم"):"")+(c2.karat?(" · عيار "+arD(c2.karat)):"")));
+          if(c2.sample){ var sl=el("a","go alt","أمثلة الأسعار ↗"); sl.href=c2.sample; sl.target="_blank"; sl.rel="noopener nofollow"; c.appendChild(sl); }
+        } else if(c2.kind==="ounce"){
           c.appendChild(el("div","price",arD(Number(c2.usd).toFixed(2))+" دولار"));
           if(c2.usdBuy!==null&&c2.usdBuy!==undefined) c.appendChild(el("div","cmpt","شراء: "+arD(Number(c2.usdBuy).toFixed(2))+" دولار"));
         } else {
@@ -4137,6 +4192,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         gc.appendChild(sel);
       }
       metaLine("goldMeta", j.as_of, j.source, j.source_url);
+      try{ var _gc=$("goldCount"), _gm=$("goldMeta"); if(_gc&&_gm&&_gm.parentNode!==_gc){ _gc.appendChild(_gm); _gm.style.cssText="font-size:.72rem;margin:0;color:var(--muted)"; } }catch(e){}
       loadJson("gold-history.json").then(function(h){
         var gh=$("goldHist"); if(gh) gh.hidden=true;
       renderGoldChart();
@@ -5136,13 +5192,15 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         }
         var st2={all:authPool.length,open:0,upcoming:0,closed:0};
         authPool.forEach(function(x){ if(st2[x.status]!=null) st2[x.status]++; });
+        var srow=el("div","fgroup"); srow.appendChild(el("span","flabel","الحالة"));
         [{k:"all",l:"الكل"},{k:"open",l:"مفتوح"},{k:"upcoming",l:"قريب"},{k:"closed",l:"مقفول"}].forEach(function(c){
           var n=st2[c.k]||0;
           var b=el("button","chip"+(m===c.k?" active":""),c.l+fmt(n)); b.type="button";
           if(!n&&m!==c.k){ b.disabled=true; b.style.opacity=".45"; }
           else b.onclick=function(){ state.govMode=c.k; renderGovJobs(c.k); };
-          chips.appendChild(b);
+          srow.appendChild(b);
         });
+        chips.appendChild(srow);
       }
       var items=genericSort(all.filter(function(x){ return (m==="all"||x.status===m) && (GOVF.auth==="all"||x.authority===GOVF.auth); }),"govjobs",{date:["apply_closes_at","apply_opens_at"],fields:["title","authority","grade","qualification","salary","apply_url","description"]});
       box.innerHTML="";
@@ -5183,7 +5241,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         if(x.source_url){ var s2=el("a","go alt","صفحة المصدر ↗"); s2.href=x.source_url; s2.target="_blank"; s2.rel="noopener nofollow"; c.appendChild(s2); }
         box.appendChild(c);
       });
-      if(meta) meta.textContent=fmt(items.length)+" وظيفة معروضة من "+fmt(all.length)+" · "+fmt(st.open)+" مفتوح · "+fmt(st.upcoming)+" قريب"+(st.closed?(" · "+fmt(st.closed)+" مقفول"):"");
+      var _tot=Math.max((all||[]).length,(items||[]).length,st.open+st.upcoming+st.closed);
+      if(meta) meta.textContent=fmt(items.length)+" وظيفة معروضة من "+fmt(_tot)+" · "+fmt(st.open)+" مفتوح · "+fmt(st.upcoming)+" قريب"+(st.closed?(" · "+fmt(st.closed)+" مقفول"):"");
       TABTOTAL.govjobs=all.length; updateTabCounts();
       arabize(box);
     }
@@ -9174,6 +9233,34 @@ var FXOFF=(function(){
   renderLive();
 })();
 
+</script>
+<script>
+(function(){
+  function wire(btnId,chipsId){
+    var b=document.getElementById(btnId), c=document.getElementById(chipsId);
+    if(!b||!c) return;
+    b.onclick=function(){
+      var open=c.style.display!=="none";
+      c.style.display=open?"none":"flex";
+      b.setAttribute("aria-expanded",open?"false":"true");
+      b.textContent=open?"الفلاتر ▾":"الفلاتر ▴";
+    };
+  }
+  wire("govFiltersBtn","govChips");
+  wire("gsvcFiltersBtn","gsvcChips");
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById("goldFiltersBtn"), c=document.getElementById("goldChips");
+  if(!b||!c) return;
+  b.onclick=function(){
+    window.__goldOpen=!window.__goldOpen;
+    c.style.display=window.__goldOpen?"flex":"none";
+    b.setAttribute("aria-expanded",window.__goldOpen?"true":"false");
+    b.textContent=window.__goldOpen?"الفلاتر ▴":"الفلاتر ▾";
+  };
+})();
 </script>
 </body>
 </html>

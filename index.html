@@ -803,6 +803,42 @@
   #shSheet .fxsFoot{position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,248,248,0),var(--bg,#f6f8f8) 40%)}
   #shSheet .fxsFoot .fxbtn{width:100%;justify-content:center;min-height:46px;font-size:.95rem}
 </style>
+<style id="fxhj-css">
+  /* ===== FX filters — hajj tab ===== */
+  #panel-hajj #hajjChips{display:none !important}
+  #panel-hajj #hajjSort{display:none !important}
+  #panel-hajj .filters{gap:8px}
+  #panel-hajj .fxquick{width:100%;flex-wrap:wrap;overflow:visible;row-gap:8px;-webkit-mask-image:none;mask-image:none}
+  #panel-hajj .fxrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #panel-hajj .fxrow .fxbtn{flex:0 0 auto}
+  #panel-hajj .fxrow #hajjFiltersBtn{width:100% !important;flex:1 1 100%;margin:0 !important;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px}
+  #panel-hajj #hajjMeta{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.55}
+  #panel-hajj .fxrow #hajjFiltersBtn .badge2{background:var(--brand);color:#fff;border-radius:999px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900;padding:0 5px;margin-inline-start:6px}
+  #panel-hajj .fxnote{font-size:.76rem;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  #panel-hajj #hajjBody .fxempty{grid-column:1/-1;margin:8px auto 0;max-width:520px;padding:0 4px}
+  #panel-hajj .fxhist{display:flex;align-items:flex-end;gap:3px;height:34px;margin:2px 0 8px;direction:ltr}
+  #panel-hajj .fxhist i{flex:1 1 auto;background:#cfe9e4;border-radius:2px 2px 0 0;min-height:2px;display:block}
+  #panel-hajj .fxhist i.hot{background:var(--brand)}
+  #hjSheet{position:fixed;inset:0;z-index:320;display:none}
+  #hjSheet.on{display:block}
+  #hjSheet .fxsBack{position:absolute;inset:0;background:rgba(8,20,18,.5)}
+  #hjSheet .fxsBody{position:absolute;left:0;right:0;bottom:0;top:6%;background:var(--bg,#f6f8f8);border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+  #hjSheet .fxsHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg,#f6f8f8);border-radius:20px 20px 0 0;z-index:2}
+  #hjSheet .fxsHead b{font-size:1rem}
+  #hjSheet .fxsList{overflow:auto;padding:10px 12px 96px;flex:1;-webkit-overflow-scrolling:touch}
+  #hjSheet .fxg{margin:0 0 14px}
+  #hjSheet .fxg>h4{margin:0 0 8px;font-size:.8rem;font-weight:900;color:var(--muted)}
+  #hjSheet .fxgchips{display:flex;flex-wrap:wrap;gap:8px}
+  #hjSheet .fxc{min-height:42px}
+  #hjSheet .fxbox{border-radius:14px}
+  #hjSheet .fxsFoot{position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,248,248,0),var(--bg,#f6f8f8) 40%)}
+  #hjSheet .fxsFoot .fxbtn{width:100%;justify-content:center;min-height:46px;font-size:.95rem}
+  #hjSheet select{font-family:inherit;font-size:.88rem;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+  @media (max-width:360px){
+    #panel-hajj .fxsum .fxc .lbl{max-width:30vw}
+    #panel-hajj .fxc{font-size:.75rem;padding:7px 9px}
+  }
+</style>
 <script>
 (function(){try{
   var t=localStorage.getItem("aq_theme")||"auto";
@@ -1461,6 +1497,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 
   <section id="panel-hajj" hidden>
     <div class="filters">
+      <div class="fxsum" id="hjSum" hidden></div>
+      <div class="fxrow"><button type="button" id="hjOpen" class="fxbtn">الفلاتر &#9662;</button></div>
+      <div class="fxquick" id="hjQuick"></div>
+      <div class="fxbox" id="hjPrice"></div>
       <div class="row2" id="hajjRow">
         <input type="search" id="hajjQ" placeholder="دوّر على شركة أو فندق…" aria-label="بحث في الحج والعمرة">
         <select id="hajjSort" aria-label="ترتيب الباقات">
@@ -1476,6 +1516,14 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     </div>
     <div class="pnote" id="hajjNote" style="margin:6px 0 10px;font-size:.78rem"></div>
     <div class="grid" id="hajjBody" style="padding-bottom:150px"></div>
+    <div class="fxsheet" id="hjSheet" aria-hidden="true">
+      <div class="fxsBack" id="hjSheetBack"></div>
+      <div class="fxsBody" role="dialog" aria-label="كل فلاتر الحج والعمرة">
+        <div class="fxsHead"><b>فلاتر الحج والعمرة</b><button type="button" class="fxbtn" id="hjSheetX">اقفل &#10005;</button></div>
+        <div class="fxsList" id="hjSheetList"></div>
+        <div class="fxsFoot"><button type="button" class="fxbtn pri" id="hjSheetDone">وريني النتايج</button></div>
+      </div>
+    </div>
     <div id="hajjExtra" style="max-width:900px;margin:14px auto"></div>
   </section>
 
@@ -1631,7 +1679,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0056-769e90";
+  var BUILD = "2026-12-24-0101-6c65dc";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8863,11 +8911,12 @@ var FXOFF=(function(){
       if(srt==="stars-desc") return (b.makkah_hotel_stars||0)-(a.makkah_hotel_stars||0);
       return (a.price_egp||1e12)-(b.price_egp||1e12);
     });
+    try{ if(window.__FXHJ) rows=window.__FXHJ.apply(rows); }catch(e){}
     if(meta) meta.textContent=fmtN(rows.length)+" "+T("باقة من","packages of")+" "+fmtN(pk.length)+" · "+fmtN((D.companies||[]).length)+" "+T("شركة","companies")+" · "+fmtN((D.hotels||[]).length)+" "+T("فندق مكة","Makkah hotels");
     body.innerHTML="";
     if(!rows.length){ var e=document.createElement("div"); e.className="empty"; e.textContent=T("مفيش باقات مطابقة","No matching packages"); body.appendChild(e); }
     var frag=document.createDocumentFragment();
-    rows.slice(0,80).forEach(function(x){
+    rows.slice(0,400).forEach(function(x){
       var c=document.createElement("article"); c.className="card";
       var h=document.createElement("h3"); h.className="ctitle"; h.textContent=(x.company_name||"—")+(x.license_conflict?" ⚠":""); c.appendChild(h);
       var pr=document.createElement("div"); pr.className="price"; pr.textContent=money(x.price_egp); c.appendChild(pr);
@@ -8921,7 +8970,9 @@ var FXOFF=(function(){
       if(hj.current_season){ var p2=document.createElement("div"); p2.className="pnote"; p2.textContent=T("موسم: ","Season: ")+hj.current_season; box.appendChild(p2); }
       extra.appendChild(box);
     }
+    try{ if(window.__FXHJ) window.__FXHJ.afterRender(); }catch(e){}
   }
+  try{ window.__fxHajj={ D:function(){ return D; }, render:render }; }catch(e){}
   function boot(){ if(STARTED) return; STARTED=true; load(); }
   document.querySelectorAll('.tab[data-tab="hajj"]').forEach(function(t){ t.addEventListener("click",boot); });
   var hfb=document.getElementById("hajjFiltersBtn"), hch=document.getElementById("hajjChips");
@@ -8930,6 +8981,392 @@ var FXOFF=(function(){
   if(sortSel) sortSel.onchange=render;
   window.addEventListener("aq-lang",render);
 })();
+
+/* ===================== FXHJ — new filter experience (hajj / umrah tab) ===================== */
+var FXHJ=(function(){
+  var STORE="aq_hajj_flt_v1";
+  var built=false, D=null, dragging=false, userTouched=false, savedSnap=null, baseSnap=null, ready=false;
+  var PMIN=33000, PMAX=135000, pc=[];
+  var S={prMin:null,prMax:null,dist:{},stars:{},dur:{},air:{},co:null,sort:"price-asc"};
+  function $(id){ return document.getElementById(id); }
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function nz(v){ return (v===null||v===undefined||v===""||isNaN(v))?null:Number(v); }
+  function arDigits(v){ return String(v).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function num(n){ var v=Math.round(Number(n)); if(isNaN(v)) return "—"; return arDigits(String(v).replace(/\B(?=(\d{3})+(?!\d))/g,",")); }
+  function eg(v){ return num(v)+" ج.م"; }
+  function pk(){ return (D&&D.packages)||[]; }
+  function cos(){ return (D&&D.companies)||[]; }
+  function nts(x){ return (nz(x.makkah_nights)||0)+(nz(x.madinah_nights)||0); }
+  function anySet(o){ for(var k in o){ if(o[k]) return true; } return false; }
+  var DIST=[
+    {k:"d500", l:"أقل من ٥٠٠ م من الحرم", s:"قريب من الحرم", t:function(x){ var d=nz(x.makkah_distance_m); return d!=null&&d<=500; }},
+    {k:"d1200",l:"٥٠٠ م – ١٫٢ كم", s:"٥٠٠ م – ١٫٢ كم", t:function(x){ var d=nz(x.makkah_distance_m); return d!=null&&d>500&&d<=1200; }},
+    {k:"d2000",l:"١٫٢ – ٢ كم", s:"١٫٢ – ٢ كم", t:function(x){ var d=nz(x.makkah_distance_m); return d!=null&&d>1200&&d<=2000; }},
+    {k:"dfar", l:"أبعد من ٢ كم", s:"أبعد من ٢ كم", t:function(x){ var d=nz(x.makkah_distance_m); return d!=null&&d>2000; }}
+  ];
+  var DURS=[
+    {k:"n7", l:"حتى ٧ ليالي", t:function(x){ return nts(x)<=7; }},
+    {k:"n12",l:"٨–١٢ ليلة", t:function(x){ var n=nts(x); return n>7&&n<=12; }},
+    {k:"n13",l:"أكتر من ١٢ ليلة", t:function(x){ return nts(x)>12; }}
+  ];
+  var STARS=[{k:"5",l:"٥ نجوم"},{k:"4",l:"٤ نجوم"},{k:"3",l:"٣ نجوم"},{k:"2",l:"نجمتين"}];
+  function starOk(x,k){
+    var st=nz(x.makkah_hotel_stars);
+    if(k==="unk") return st==null;
+    return st!=null && st===Number(k);
+  }
+  function airKey(x){ return x.airline?String(x.airline):"unk"; }
+  function airList(){
+    var m={},order=[];
+    pk().forEach(function(x){ var k=airKey(x); if(!m[k]){ m[k]={k:k,l:(k==="unk"?"مش معلن":k),n:0}; order.push(k); } m[k].n++; });
+    return order.map(function(k){ return m[k]; }).sort(function(a,b){ return b.n-a.n; });
+  }
+  function emptyOf(key){ return (key==="dist"||key==="stars"||key==="dur"||key==="air")?{}:null; }
+  function match(x){
+    var p=nz(x.price_egp);
+    if(S.prMin!=null && (p==null||p<S.prMin)) return false;
+    if(S.prMax!=null && (p==null||p>S.prMax)) return false;
+    if(anySet(S.dist)){ var okD=false; for(var i=0;i<DIST.length;i++){ if(S.dist[DIST[i].k]&&DIST[i].t(x)){ okD=true; break; } } if(!okD) return false; }
+    if(anySet(S.stars)){ var okS=false; for(var j=0;j<STARS.length;j++){ if(S.stars[STARS[j].k]&&starOk(x,STARS[j].k)){ okS=true; break; } } if(!okS) return false; }
+    if(anySet(S.dur)){ var okN=false; for(var q=0;q<DURS.length;q++){ if(S.dur[DURS[q].k]&&DURS[q].t(x)){ okN=true; break; } } if(!okN) return false; }
+    if(anySet(S.air) && !S.air[airKey(x)]) return false;
+    if(S.co && String(x.company_name||"")!==S.co) return false;
+    return true;
+  }
+  function sorter(a,b){
+    if(S.sort==="price-desc") return (nz(b.price_egp)||0)-(nz(a.price_egp)||0);
+    if(S.sort==="dist"){ var da=nz(a.makkah_distance_m), db=nz(b.makkah_distance_m); return (da==null?1e9:da)-(db==null?1e9:db); }
+    if(S.sort==="stars") return (nz(b.makkah_hotel_stars)||0)-(nz(a.makkah_hotel_stars)||0);
+    if(S.sort==="dur") return nts(b)-nts(a);
+    return (nz(a.price_egp)||1e12)-(nz(b.price_egp)||1e12);
+  }
+  function countOpt(key,opt){
+    var bak=S[key]; S[key]=emptyOf(key);
+    var n=pk().filter(function(x){ return match(x)&&(!opt||opt.t(x)); }).length;
+    S[key]=bak; return n;
+  }
+  function countPrice(max){ var a=S.prMin,b=S.prMax; S.prMin=null; S.prMax=max; var n=pk().filter(match).length; S.prMin=a; S.prMax=b; return n; }
+  function total(){ return pk().length; }
+  function matched(){ return pk().filter(match).length; }
+  function priceLbl(){
+    var lo=nz(S.prMin), hi=nz(S.prMax);
+    if(lo==null&&hi==null) return "أي سعر · اسحب";
+    if(lo!=null&&hi!=null) return eg(lo)+" – "+eg(hi);
+    if(hi!=null) return "لحد "+eg(hi);
+    return "من "+eg(lo);
+  }
+  function activeCount(){ var n=0; if(S.prMin!=null||S.prMax!=null) n++; for(var i=0;i<DIST.length;i++){ if(S.dist[DIST[i].k]) n++; } for(var j=0;j<STARS.length;j++){ if(S.stars[STARS[j].k]) n++; } for(var q=0;q<DURS.length;q++){ if(S.dur[DURS[q].k]) n++; } for(var k in S.air){ if(S.air[k]) n++; } if(S.co) n++; return n; }
+  function snap(){ return {prMin:S.prMin,prMax:S.prMax,dist:JSON.parse(JSON.stringify(S.dist)),stars:JSON.parse(JSON.stringify(S.stars)),dur:JSON.parse(JSON.stringify(S.dur)),air:JSON.parse(JSON.stringify(S.air)),co:S.co,sort:S.sort}; }
+  function applySnap(o){
+    if(!o) return;
+    S.prMin=nz(o.prMin); S.prMax=nz(o.prMax);
+    S.dist=(o.dist&&typeof o.dist==="object")?o.dist:{}; S.stars=(o.stars&&typeof o.stars==="object")?o.stars:{};
+    S.dur=(o.dur&&typeof o.dur==="object")?o.dur:{}; S.air=(o.air&&typeof o.air==="object")?o.air:{};
+    S.co=o.co||null; S.sort=o.sort||"price-asc";
+  }
+  function save(){ if(!userTouched) return; try{ if(!activeCount()) return; localStorage.setItem(STORE,JSON.stringify(snap())); }catch(e){} }
+  function loadSaved(){ try{ var v=localStorage.getItem(STORE); if(!v) return null; var o=JSON.parse(v); return (o&&typeof o==="object")?o:null; }catch(e){ return null; } }
+  function clearAll(){
+    S.prMin=null; S.prMax=null; S.dist={}; S.stars={}; S.dur={}; S.air={}; S.co=null;
+    paint(); rerender();
+  }
+  function measure(){
+    var ps=pk().map(function(x){ return nz(x.price_egp); }).filter(function(p){ return p!=null&&p>0; });
+    if(!ps.length) return;
+    PMIN=Math.floor(Math.min.apply(null,ps)/1000)*1000;
+    PMAX=Math.ceil(Math.max.apply(null,ps)/1000)*1000;
+    if(PMAX<=PMIN) PMAX=PMIN+1000;
+    ready=true;
+  }
+  function fromPos(p){ var v=PMIN+(PMAX-PMIN)*(p/1000); return Math.round(v/500)*500; }
+  function toPos(v){ if(v==null) return null; return Math.max(0,Math.min(1000,Math.round((Number(v)-PMIN)/(PMAX-PMIN)*1000))); }
+  function mkDual(cfg){
+    var root=el("div","fxdual"), track=el("div","fxtrack"), fill=el("div","fxfill"); track.appendChild(fill);
+    var i1=document.createElement("input"), i2=document.createElement("input");
+    i1.type="range"; i2.type="range"; i1.min=0;i2.min=0;i1.max=1000;i2.max=1000;i1.step=1;i2.step=1;
+    i1.setAttribute("aria-label","أقل سعر"); i2.setAttribute("aria-label","أعلى سعر");
+    root.appendChild(track); root.appendChild(i1); root.appendChild(i2);
+    function pf(){ var a=+i1.value,b=+i2.value; if(a>b){ var t=a;a=b;b=t; } fill.style.left=(a/10)+"%"; fill.style.width=((b-a)/10)+"%"; }
+    function fire(){ pf(); cfg.onInput(fromPos(+i1.value), fromPos(+i2.value)); }
+    i1.addEventListener("input",function(){ if(+i1.value>+i2.value-20) i1.value=String(Math.max(0,+i2.value-20)); fire(); });
+    i2.addEventListener("input",function(){ if(+i2.value<+i1.value+20) i2.value=String(Math.min(1000,+i1.value+20)); fire(); });
+    var o={root:root};
+    o.set=function(lo,hi){ var a=toPos(lo), b=toPos(hi); i1.value=(a==null)?"0":String(a); i2.value=(b==null)?"1000":String(b); pf(); };
+    return o;
+  }
+  var pt=null;
+  function paintSoon(){ if(pt) return; pt=setTimeout(function(){ pt=null; rerender(); },160); }
+  function rerender(){
+    var r=(window.__fxHajj&&window.__fxHajj.render);
+    if(typeof r==="function"){ try{ r(); return; }catch(e){} }
+    afterRender();
+  }
+  function build(){
+    if(built) return;
+    var host=$("hjPrice"); if(!host) return;
+    built=true; host.innerHTML="";
+    var head=el("div","fxhead"); head.appendChild(el("span","fxlab","الميزانية للباقة"));
+    var val=el("span","fxval",priceLbl()); head.appendChild(val); host.appendChild(head);
+    var c=mkDual({onInput:function(lo,hi){
+      S.prMin=(lo>PMIN)?lo:null; S.prMax=(hi<PMAX)?hi:null;
+      val.textContent=priceLbl(); if(pc[1]) pc[1].val.textContent=priceLbl();
+      paintSoon();
+    }});
+    pc[0]={c:c,val:val}; host.appendChild(c.root); paint();
+  }
+  function paint(){
+    pc.forEach(function(x){ if(x&&x.c) x.c.set(nz(S.prMin),nz(S.prMax)); if(x&&x.val) x.val.textContent=priceLbl(); });
+  }
+  function chips(){
+    var out=[];
+    if(S.prMin!=null||S.prMax!=null) out.push({t:"السعر: "+priceLbl().replace(" · اسحب",""), off:function(){ S.prMin=null; S.prMax=null; }});
+    DIST.forEach(function(d){ if(S.dist[d.k]) out.push({t:d.l, off:function(){ S.dist[d.k]=false; }}); });
+    STARS.forEach(function(s){ if(S.stars[s.k]) out.push({t:s.l, off:function(){ S.stars[s.k]=false; }}); });
+    DURS.forEach(function(d){ if(S.dur[d.k]) out.push({t:d.l, off:function(){ S.dur[d.k]=false; }}); });
+    airList().forEach(function(a){ if(S.air[a.k]) out.push({t:a.l, off:function(){ S.air[a.k]=false; }}); });
+    if(S.co) out.push({t:S.co, off:function(){ S.co=null; }});
+    return out;
+  }
+  function renderSummary(){
+    var host=$("hjSum"); if(!host) return;
+    var items=chips(); host.innerHTML="";
+    if(!items.length){ host.hidden=true; return; }
+    host.hidden=false;
+    var clr=el("button","fxc clr","مسح"); clr.type="button"; clr.setAttribute("aria-label","مسح كل الفلاتر");
+    clr.onclick=function(){ clearAll(); toast("اتمسحت الفلاتر"); };
+    host.appendChild(clr);
+    var list=el("div","fxsumlist"), shown=items, extra=0;
+    if(items.length>3){ shown=items.slice(0,2); extra=items.length-2; }
+    shown.forEach(function(it){
+      var b=el("button","fxc on"); b.type="button"; b.setAttribute("aria-label","شيل الفلتر: "+it.t);
+      b.appendChild(el("span","lbl",it.t)); b.appendChild(el("span","x","\u00D7"));
+      b.onclick=function(){ it.off(); paint(); rerender(); };
+      list.appendChild(b);
+    });
+    if(extra>0){ var m=el("button","fxc on","+"+num(extra)+" فلتر \u25BE"); m.type="button"; m.setAttribute("aria-label","كل الفلاتر"); m.onclick=openSheet; list.appendChild(m); }
+    host.appendChild(list);
+  }
+  function renderQuick(){
+    var host=$("hjQuick"); if(!host) return;
+    host.innerHTML="";
+    if(!total()){ host.appendChild(el("span","fxc ghost","بيتحمّل…")); return; }
+    var saved=baseSnap;
+    if(saved && JSON.stringify(saved)!==JSON.stringify(snap())){
+      var r=el("button","fxc ghost","زي آخر مرة"); r.type="button"; r.appendChild(el("span","n","\u21BA"));
+      r.onclick=function(){ applySnap(saved); paint(); rerender(); toast("رجّعنا آخر فلتر"); };
+      host.appendChild(r);
+    }
+    var sug=[];
+    if(!S.dist.d500){ sug.push({t:DIST[0].s,n:countOpt("dist",DIST[0]),on:function(){ S.dist.d500=true; }}); }
+    if(S.prMax==null||S.prMax>45000){ sug.push({t:"لحد ٤٥ ألف",n:countPrice(45000),on:function(){ S.prMin=null; S.prMax=45000; }}); }
+    if(!S.stars["5"]){ sug.push({t:"٥ نجوم",n:countOpt("stars",{t:function(x){ return nz(x.makkah_hotel_stars)===5; }}),on:function(){ S.stars["5"]=true; }}); }
+    if(!S.dur.n7){ sug.push({t:"حتى ٧ ليالي",n:countOpt("dur",DURS[0]),on:function(){ S.dur.n7=true; }}); }
+    var al=airList().filter(function(a){ return a.n>=10; })[0];
+    if(al && !S.air[al.k]){ sug.push({t:al.l,n:countOpt("air",{t:function(x){ return airKey(x)===al.k; }}),on:function(){ S.air[al.k]=true; }}); }
+    sug.filter(function(s){ return s.n>0; }).slice(0,3).forEach(function(s){
+      var b=el("button","fxc"); b.type="button";
+      b.appendChild(document.createTextNode(s.t)); b.appendChild(el("span","n",num(s.n)));
+      b.onclick=function(){ s.on(); paint(); rerender(); };
+      host.appendChild(b);
+    });
+  }
+  function renderOpen(){
+    var b=$("hajjFiltersBtn")||$("hjOpen"); if(!b) return;
+    b.innerHTML=""; b.appendChild(document.createTextNode("الفلاتر \u25BE"));
+    var k=activeCount(); if(k){ b.appendChild(el("span","badge2",num(k))); }
+  }
+  function adoptSiteBtn(){
+    try{
+      var tb=$("hajjFiltersBtn"); if(!tb) return;
+      tb.onclick=function(e){ if(e&&e.preventDefault) e.preventDefault(); openSheet(); };
+      tb.setAttribute("aria-expanded","false");
+      var row=document.querySelector("#panel-hajj .fxrow");
+      if(row && tb.parentNode!==row){ row.appendChild(tb); }
+      var mine=$("hjOpen"); if(mine&&mine.parentNode) mine.parentNode.removeChild(mine);
+    }catch(e){}
+  }
+  function group(host,title,render){
+    var g=el("div","fxg"); g.appendChild(el("h4",null,title));
+    var box=el("div","fxgchips"); g.appendChild(box); render(box); host.appendChild(g);
+  }
+  function hist(){
+    var wrap=el("div","fxhist");
+    var n=12, arr=[], lo=PMIN, span=(PMAX-PMIN);
+    for(var i=0;i<n;i++){ arr.push(0); }
+    pk().forEach(function(x){ var p=nz(x.price_egp); if(p==null) return; var idx=Math.min(n-1,Math.max(0,Math.floor((p-lo)/span*n))); arr[idx]++; });
+    var mx=Math.max.apply(null,arr.concat([1]));
+    for(var i=0;i<n;i++){
+      var b0=lo+span*i/n, b1=lo+span*(i+1)/n;
+      var inRange=(S.prMin==null||b1>=S.prMin)&&(S.prMax==null||b0<=S.prMax);
+      var bar=document.createElement("i");
+      bar.style.height=Math.max(2,Math.round(arr[i]/mx*100))+"%";
+      if(inRange) bar.className="hot";
+      wrap.appendChild(bar);
+    }
+    return wrap;
+  }
+  function buildSheet(){
+    var list=$("hjSheetList"); if(!list) return;
+    list.innerHTML="";
+    var g1=el("div","fxg"); g1.appendChild(el("h4",null,"الميزانية — سعر الباقة بالجنيه"));
+    var box=el("div","fxbox"); box.appendChild(hist());
+    var head=el("div","fxhead"); head.appendChild(el("span","fxlab","من / إلى"));
+    var val=el("span","fxval",priceLbl()); head.appendChild(val); box.appendChild(head);
+    var c2=mkDual({onInput:function(lo,hi){
+      S.prMin=(lo>PMIN)?lo:null; S.prMax=(hi<PMAX)?hi:null;
+      val.textContent=priceLbl(); if(pc[0]) pc[0].val.textContent=priceLbl();
+      if(pc[0]) pc[0].c.set(nz(S.prMin),nz(S.prMax));
+      buildSheet(); rerender();
+    }});
+    c2.set(nz(S.prMin),nz(S.prMax)); pc[1]={c:c2,val:val}; box.appendChild(c2.root);
+    g1.appendChild(box); list.appendChild(g1);
+    group(list,"فندق مكة بعيد عن الحرم قد إيه",function(b){
+      DIST.forEach(function(d){
+        var n=countOpt("dist",d), on=!!S.dist[d.k];
+        if(!n && !on) return;
+        var btn=el("button","fxc"+(on?" on":"")); btn.type="button";
+        btn.appendChild(document.createTextNode(d.l)); btn.appendChild(el("span","n",num(n)));
+        btn.onclick=function(){ S.dist[d.k]=!S.dist[d.k]; buildSheet(); paint(); rerender(); };
+        b.appendChild(btn);
+      });
+    });
+    group(list,"نجوم فندق مكة",function(b){
+      STARS.concat([{k:"unk",l:"مش معلن"}]).forEach(function(s){
+        var n=countOpt("stars",{t:function(x){ return starOk(x,s.k); }}), on=!!S.stars[s.k];
+        if(!n && !on) return;
+        var btn=el("button","fxc"+(on?" on":"")); btn.type="button";
+        btn.appendChild(document.createTextNode(s.l)); btn.appendChild(el("span","n",num(n)));
+        btn.onclick=function(){ S.stars[s.k]=!S.stars[s.k]; buildSheet(); paint(); rerender(); };
+        b.appendChild(btn);
+      });
+    });
+    group(list,"مدة الرحلة",function(b){
+      DURS.forEach(function(d){
+        var n=countOpt("dur",d), on=!!S.dur[d.k];
+        if(!n && !on) return;
+        var btn=el("button","fxc"+(on?" on":"")); btn.type="button";
+        btn.appendChild(document.createTextNode(d.l)); btn.appendChild(el("span","n",num(n)));
+        btn.onclick=function(){ S.dur[d.k]=!S.dur[d.k]; buildSheet(); paint(); rerender(); };
+        b.appendChild(btn);
+      });
+    });
+    group(list,"الطيران",function(b){
+      airList().forEach(function(a){
+        var n=countOpt("air",{t:function(x){ return airKey(x)===a.k; }}), on=!!S.air[a.k];
+        if(!n && !on) return;
+        var btn=el("button","fxc"+(on?" on":"")); btn.type="button";
+        btn.appendChild(document.createTextNode(a.l)); btn.appendChild(el("span","n",num(n)));
+        btn.onclick=function(){ S.air[a.k]=!S.air[a.k]; buildSheet(); paint(); rerender(); };
+        b.appendChild(btn);
+      });
+    });
+    group(list,"الشركة",function(b){
+      var all=el("button","fxc"+(!S.co?" on":"")); all.type="button";
+      all.appendChild(document.createTextNode("كل الشركات")); all.appendChild(el("span","n",num(countOpt("co",null))));
+      all.onclick=function(){ S.co=null; buildSheet(); paint(); rerender(); }; b.appendChild(all);
+      cos().forEach(function(co){
+        var nm=co.name_ar||"";
+        var n=countOpt("co",{t:function(x){ return String(x.company_name||"")===nm; }}), on=(S.co===nm);
+        if(!n && !on) return;
+        var btn=el("button","fxc"+(on?" on":"")); btn.type="button";
+        btn.appendChild(document.createTextNode(nm)); btn.appendChild(el("span","n",num(n)));
+        btn.onclick=function(){ S.co=on?null:nm; buildSheet(); paint(); rerender(); };
+        b.appendChild(btn);
+      });
+    });
+    var gs=el("div","fxg"); gs.appendChild(el("h4",null,"الترتيب"));
+    var sel=document.createElement("select"); sel.setAttribute("aria-label","ترتيب الباقات");
+    [["price-asc","الأرخص أول"],["price-desc","الأغلى أول"],["dist","الأقرب للحرم"],["stars","أعلى نجوم"],["dur","الأطول مدة"]].forEach(function(o){
+      var op=document.createElement("option"); op.value=o[0]; op.textContent=o[1]; if(S.sort===o[0]) op.selected=true; sel.appendChild(op);
+    });
+    sel.onchange=function(){ S.sort=this.value; var s1=$("hajjSort"); if(s1) s1.value=this.value; buildSheet(); paint(); rerender(); };
+    gs.appendChild(sel); list.appendChild(gs);
+    var done=$("hjSheetDone"); if(done) done.textContent="وريني "+num(matched())+" باقة";
+  }
+  function openSheet(){ var s=$("hjSheet"); if(!s) return; buildSheet(); s.classList.add("on"); document.body.classList.add("fxlock"); }
+  function closeSheet(){ var s=$("hjSheet"); if(!s) return; s.classList.remove("on"); document.body.classList.remove("fxlock"); }
+  function toast(msg){
+    try{
+      var t=document.createElement("div"); t.textContent=msg;
+      t.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:400;background:#0f172a;color:#fff;font:800 .82rem/1.4 inherit;padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transition:opacity .2s";
+      document.body.appendChild(t); requestAnimationFrame(function(){ t.style.opacity="1"; });
+      setTimeout(function(){ t.style.opacity="0"; setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },260); },1600);
+    }catch(e){}
+  }
+  function renderEmpty(host){
+    host.innerHTML="";
+    var wrap=el("div",null,""); wrap.className="fxempty";
+    wrap.appendChild(el("div",null,"مفيش باقات بالفلاتر دي."));
+    var tips=[];
+    if(S.prMax!=null){ var cand=Math.round(Number(S.prMax)*1.25/500)*500; if(cand<=PMAX+500) tips.push({t:"أوسّع الميزانية لحد "+eg(cand), act:function(){ S.prMax=cand; }}); }
+    var best=null;
+    chips().forEach(function(c){
+      var s=snap(); c.off(); var n=matched(); applySnap(s);
+      if(!best||n>best.n) best={n:n,t:c.t,act:c.off};
+    });
+    if(best&&best.n>0) tips.push({t:"شيل «"+best.t+"» \u2192 "+num(best.n)+" باقة", act:best.act});
+    tips.slice(0,2).forEach(function(tp){
+      var b=el("button","fxbtn",tp.t); b.type="button"; b.onclick=function(){ tp.act(); paint(); rerender(); }; wrap.appendChild(b);
+    });
+    var clr=el("button","fxbtn pri","مسح كل الفلاتر"); clr.type="button"; clr.onclick=function(){ clearAll(); }; wrap.appendChild(clr);
+    host.appendChild(wrap);
+  }
+  function afterRender(){
+    if(!built){ build(); }
+    if(!D){ try{ var g=(window.__fxHajj&&window.__fxHajj.D)?window.__fxHajj.D():null; if(g){ D=g; measure(); } }catch(e){} }
+    var tt=total(), m=tt?matched():0;
+    var drawn=document.querySelectorAll("#hajjBody .card").length;
+    var meta=$("hajjMeta");
+    if(meta){
+      meta.textContent="";
+      if(!tt) meta.textContent="بيتحمّل الباقات…";
+      else if(!m) meta.textContent="مفيش نتايج — ٠ من "+num(tt)+" باقة";
+      else if(drawn<m) meta.textContent="بتشوف "+num(drawn)+" من "+num(m)+" باقة";
+      else meta.textContent=num(m)+" باقة"+(m<tt?(" · من "+num(tt)):"");
+    }
+    var body=$("hajjBody");
+    if(body && tt && !m) renderEmpty(body);
+    adoptSiteBtn();
+    renderSummary(); renderQuick(); renderOpen(); save();
+  }
+  function loadData(){
+    if(D) return Promise.resolve(D);
+    return fetch("hajj.json",{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+      .then(function(j){
+        if(j&&!D){ D=j; measure(); }
+        if(built){ paint(); }
+        renderSummary(); renderQuick(); renderOpen();
+        return D;
+      });
+  }
+  function init(){
+    baseSnap=loadSaved(); savedSnap=baseSnap;
+    if(baseSnap) applySnap(baseSnap);
+    build();
+    var mark=function(e){ try{ if(e.target&&e.target.closest&&e.target.closest("#panel-hajj .filters,#hjSheet")) userTouched=true; }catch(err){} };
+    document.addEventListener("click",mark,true);
+    document.addEventListener("input",mark,true);
+    var op=$("hjOpen"); if(op) op.onclick=openSheet;
+    var d=$("hjSheetDone"); if(d) d.onclick=closeSheet;
+    var b=$("hjSheetBack"); if(b) b.onclick=closeSheet;
+    var x=$("hjSheetX"); if(x) x.onclick=closeSheet;
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
+    document.addEventListener("pointerdown",function(e){ if(e.target&&e.target.type==="range") dragging=true; },true);
+    document.addEventListener("pointerup",function(){ if(dragging){ dragging=false; paint(); } },true);
+    loadData();
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+  var API={
+    afterRender:afterRender,
+    apply:function(rows){ try{ return (rows||[]).filter(match).sort(sorter); }catch(e){ return rows; } },
+    clearAll:clearAll, openSheet:openSheet,
+    count:function(){ return matched(); }, state:function(){ return snap(); },
+    reset:function(){ clearAll(); }, domain:function(){ return {min:PMIN,max:PMAX}; }
+  };
+  try{ window.__FXHJ=API; }catch(e){}
+  return API;
+})();
+
 </script>
 <script id="hdr-v2-js">
 (function(){
