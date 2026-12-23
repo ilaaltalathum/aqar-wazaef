@@ -746,7 +746,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1158-beaae4";
+  var BUILD = "2026-12-23-1200-27ef0f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1369,6 +1369,7 @@
     var list=aptFiltered();
     var RANK={active:0,active_older_check:1,unverified:2,gone:3};
     list=list.slice().sort(function(a,b){ return (RANK[a.status]===undefined?1:RANK[a.status])-(RANK[b.status]===undefined?1:RANK[b.status]); });
+    list.sort(byCompleteness);
     var CAP=state.aptShown||24;
     list.slice(0,CAP).forEach(function(r){box.appendChild(aptCard(r));});
     if(list.length>CAP){
