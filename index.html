@@ -186,7 +186,8 @@
   #secbar button{border:0;background:var(--brand);color:#fff;font-family:inherit;font-weight:900;font-size:.8rem;padding:7px 14px;border-radius:999px;cursor:pointer}
   html[data-theme="dark"] #secbar{background:#1a2029;border-color:#2a3340}
   html[data-theme="dark"] #secbar .secnow{color:#e6e8ea}
-  .chips:empty,.filters:empty,.resultcount:empty,#liveOut:empty,#liveProg:empty,#cmpCount:empty,#aptFields:empty,#branchBox:empty,#cmpBox:empty{display:none !important}
+  #panel-news #qs-news{display:none!important}
+.chips:empty,.filters:empty,.resultcount:empty,#liveOut:empty,#liveProg:empty,#cmpCount:empty,#aptFields:empty,#branchBox:empty,#cmpBox:empty{display:none !important}
   #swall .stile .snm{font-size:.95rem}
   #swall .stile .scnt{font-size:1.45rem}
   @media(max-width:640px){#actionbar{display:none !important}.actionbar{display:none !important}}
@@ -318,6 +319,8 @@
   }
   select{flex:0 0 auto}
   input[type=search]{flex:1 1 180px}
+  /* جوه شريط الفلاتر (flex column) الـflex-basis بيتحوّل لطول رأسي — نثبّته */
+  .filters input[type=search]{flex:0 0 auto;height:44px;min-height:44px;box-sizing:border-box}
   .ititle,.odesc{overflow-wrap:anywhere}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;min-width:0}
   @media(max-width:420px){.grid{grid-template-columns:1fr}}
@@ -1252,6 +1255,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 
   <section id="panel-news" hidden>
     <div class="filters"><div class="resultcount" id="newsMeta" style="margin:0 0 6px;font-weight:800"></div>
+      <input type="search" id="newsQ" placeholder="دوّر في الأخبار: عنوان، ملخص، مصدر…" aria-label="بحث في الأخبار" style="width:100%;margin:0 0 8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.86rem">
       <div class="row2" style="margin:0 0 8px">
         <select id="newsSort" aria-label="ترتيب الأخبار">
           <option value="default">الأهم والأحدث</option>
@@ -1260,7 +1264,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           <option value="complete">الأكمل</option>
         </select>
       </div>
-      <div class="chips" id="newsChips"></div></div>
+      <button type="button" id="newsFiltersBtn" aria-expanded="false" style="width:100%;margin:0 0 6px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:40px">الفلاتر ▾</button>
+      <div class="chips" id="newsChips" style="display:none"></div></div>
     <div class="grid" id="newsBody"></div>
   </section>
 
@@ -1540,7 +1545,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0020-5dfb0c";
+  var BUILD = "2026-12-24-0022-1f38c4";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4054,7 +4059,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       try{ refreshClearButtons(); }catch(e){}
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل أسعار الذهب دلوقتي.</div>'; });
   }
-  var NEWS=null, NF={date:"all",scope:"all",cat:"all",src:"all",shown:30};
+  var NEWS=null, NF={date:"all",scope:"all",cat:"all",src:"all",q:"",shown:30};
   function newsDay(x){ return String(x.published_at||"").slice(0,10); }
   function newsPass(x){
     var today=newsDay({published_at:new Date().toISOString()});
@@ -4072,6 +4077,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     if(NF.scope!=="all" && (x.scope||"local")!==NF.scope) return false;
     if(NF.cat!=="all" && (x.category||"")!==NF.cat) return false;
     if(NF.src!=="all" && (x.source_name||"")!==NF.src) return false;
+    if(NF.q){
+      var hay=norm((x.title||"")+" "+(x.summary||"")+" "+(x.source_name||"")+" "+(x.category||""));
+      if(hay.indexOf(norm(NF.q))<0) return false;
+    }
     return true;
   }
   function newsSortMode(){ try{ return localStorage.getItem("aq_sort_news")||"default"; }catch(e){ return "default"; } }
@@ -4092,6 +4101,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       else cur.sort(function(a,b){ var ia=a.importance||0, ib=b.importance||0; if(ib!==ia) return ib-ia; return String(b.published_at||"").localeCompare(String(a.published_at||"")); });
       if(chips){
         chips.innerHTML="";
+        chips.style.flexDirection="column"; chips.style.gap="2px"; chips.style.width="100%"; chips.style.maxWidth="100%"; chips.style.minWidth="0";
         /* أعداد كل شريحة من نفس المصدر اللي بيرسم: نحط الفلتر بتاعها ونشيله ونسأل newsPass */
         function poolFor(key,val){
           var saved=NF[key]; NF[key]=val;
@@ -4127,10 +4137,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         var srcs={}; poolFor("src","all").forEach(function(x){ var k=x.source_name||""; if(k) srcs[k]=(srcs[k]||0)+1; });
         var g3=el("div","fgroup"); g3.appendChild(el("span","flabel","المصدر"));
         var sa=el("button","chip"+(NF.src==="all"?" active":""),"الكل"); sa.type="button"; sa.appendChild(el("span","cnt",String(poolFor("src","all").length))); sa.onclick=function(){ NF.src="all"; renderNews(); }; g3.appendChild(sa);
-        Object.keys(srcs).sort(function(a,b){ return srcs[b]-srcs[a]; }).slice(0,12).forEach(function(k){
+        Object.keys(srcs).sort(function(a,b){ return srcs[b]-srcs[a]; }).forEach(function(k){
           var b=el("button","chip"+(NF.src===k?" active":""),k); b.type="button"; b.appendChild(el("span","cnt",String(srcs[k]))); b.onclick=function(){ NF.src=k; renderNews(); }; g3.appendChild(b);
         });
         chips.appendChild(g3);
+        [].slice.call(chips.children).forEach(function(r){ r.style.cssText="width:100%;max-width:100%;box-sizing:border-box;scroll-snap-type:none"; var lb=r.querySelector(".flabel"); if(lb){ lb.style.position="sticky"; lb.style.right="0"; lb.style.background="var(--bg,#f6f8f7)"; lb.style.zIndex="2"; lb.style.paddingInlineEnd="6px"; } r.scrollLeft=0; });
       }
       if(meta) meta.textContent=(cur.length>NF.shown?(fmt(NF.shown)+" من "+fmt(cur.length)):fmt(cur.length))+" خبر"+(NF.date==="today"?" النهاردة":"");
       box.innerHTML="";
@@ -5699,7 +5710,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     HLTHF={kind:"all",org:"all",status:"all",cov:"all"};
     INITF={entity:"all",kind:"all",status:"all"};
     JWF={kind:"all",karat:"all",shop:"all",wt:"all",disc:"all",sort:"default",shown:60};
-    NF={date:"all",scope:"all",cat:"all",src:"all",shown:30};
+    NF={date:"all",scope:"all",cat:"all",src:"all",q:"",shown:30};
     GOLDF={kind:"all",karat:"all",sort:"default"};
     FXF={src:"all",sort:"default"};
     state.type="all"; state.roles=[]; state.gender="all"; state.shoeGender="all";
@@ -5711,7 +5722,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     renderChips(); renderTypeChips(); renderRoleChips(); renderStores(); renderCatChips(); renderDiscChips(); renderRangeChips();
     try{ CLOTHF={shop:"all"}; state.gender="all"; state.shoeGender="all"; }catch(e){}
     try{ JWF={kind:"all",karat:"all",shop:"all",wt:"all",disc:"all",sort:"default",shown:60}; }catch(e){}
-    try{ NF={date:"all",scope:"all",cat:"all",src:"all",shown:30}; }catch(e){}
+    try{ NF={date:"all",scope:"all",cat:"all",src:"all",q:"",shown:30}; }catch(e){}
     try{ GOVF={auth:"all"}; COURSEF={cost:"all",mode:"all",status:"all"}; JOBF={mode:"all",country:"all",accepts:"all"}; }catch(e){}
     renderClothes("all"); renderCourses("all"); renderGovJobs("all"); renderOffers();
     try{ renderJewel("all"); }catch(e){}
@@ -5848,6 +5859,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     try{ var ssv=localStorage.getItem("aq_sort_shoes"); if(ssv){ ssort.value=ssv; } }catch(e){}
     ssort.onchange=function(){ try{ localStorage.setItem("aq_sort_shoes",this.value); }catch(e){} renderShoes(state.gender||"all"); };
   }
+  var nfb=$("newsFiltersBtn"), nchipsEl=$("newsChips");
+  if(nfb && nchipsEl){ nfb.onclick=function(){ var open=nchipsEl.style.display!=="none"; nchipsEl.style.display=open?"none":"flex"; nfb.setAttribute("aria-expanded",open?"false":"true"); nfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
+  var nq=$("newsQ");
+  if(nq){ var nqt=null; nq.addEventListener("input",function(){ var v=this.value; clearTimeout(nqt); nqt=setTimeout(function(){ NF.q=v; NF.shown=30; renderNews(); },180); }); }
   var nsort=$("newsSort");
   if(nsort){
     try{ var nsv=localStorage.getItem("aq_sort_news"); if(nsv){ nsort.value=nsv; } }catch(e){}
@@ -5947,7 +5962,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     var b=document.getElementById("introBtn"), a=document.getElementById("introAudio");
     if(!b||!a) return;
     a.style.display="block";
-    a.onerror=function(){ b.textContent="التعريف الصوتي جاي"; b.disabled=true; b.style.opacity=".7"; a.style.display="none"; };
+    var _aerr=0;
+    a.onerror=function(){ b.disabled=false; b.style.opacity="1"; b.textContent="استمع للتعريف"; a.style.display="none"; if(_aerr++<2){ setTimeout(function(){ try{ a.style.display="block"; a.load(); }catch(e){} },900); } };
     b.onclick=function(){
       a.style.display="block";
       try{ if(!a.currentSrc || a.networkState===3 || a.readyState===0){ a.load(); } }catch(e){}
@@ -7386,7 +7402,7 @@ var FXOFF=(function(){
       if(!box || !host) return;
       var inp=document.createElement("input");
       inp.type="search"; inp.id="qs-"+id; inp.placeholder="دوّر جوه القسم ده…"; inp.setAttribute("aria-label","بحث في القسم");
-      inp.style.cssText="width:100%;height:44px;min-height:44px;max-height:44px;flex:0 0 auto;box-sizing:border-box;margin:0 0 8px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.86rem";
+      inp.style.cssText="width:100%;margin:0 0 8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.86rem";
       box.insertBefore(inp, box.firstChild);
       var t=null;
       inp.addEventListener("input",function(){
