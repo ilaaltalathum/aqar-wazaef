@@ -45,8 +45,9 @@
   html[data-theme="dark"] select option{background:#1a2029;color:#e6e8ea}
   html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]),html[data-theme="dark"] textarea{background:#1a2029 !important;color:#e6e8ea !important;border:1px solid #2a3340 !important}
   html[data-theme="dark"] input::placeholder{color:#8b949e}
+  @media (min-width:701px){ #allFiltersBtn{display:none !important} }
   @media (max-width:700px){
-    #allFiltersBtn{display:inline-block}
+    #allFiltersBtn{display:inline-block !important}
     #aptFields .fgroup:nth-of-type(n+5){display:none}
     body.fsheet #aptFields{position:fixed;inset:0;z-index:260;background:var(--bg);overflow:auto;padding:14px 12px 80px;margin:0}
     body.fsheet #aptFields .fgroup{display:flex !important}
@@ -278,7 +279,7 @@
     .actionbar .btn-cart{order:3;font-size:.8rem;padding:10px 14px;background:var(--brand)}
     .actionbar .btn-cart.has{background:var(--accent)}
     header.top{padding:14px 0 12px}
-    nav.tabs{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;margin:10px -2px 0;padding:0 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+    nav.tabs,nav.tabs.wrap{display:flex !important;flex-wrap:nowrap !important;gap:6px;overflow-x:auto !important;overflow-y:hidden;margin:10px -2px 0;padding:0 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;max-width:none}
     nav.tabs .tab{flex:0 0 auto;width:auto;text-align:center;padding:8px 14px;font-size:.76rem;white-space:nowrap;line-height:1.15;scroll-snap-align:start}
     nav.tabs .tab .cnt{font-size:.66rem}
     .status{flex-wrap:wrap;overflow:visible;margin-top:8px;gap:6px}
@@ -490,7 +491,7 @@
     <div class="filters">
       <div class="chips" id="areaChips"></div>
       <div id="aptFields"></div>
-      <button id="allFiltersBtn" type="button" style="display:none;margin:6px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:.82rem;padding:8px 14px;border-radius:999px">كل الفلاتر</button>
+      <button id="allFiltersBtn" type="button" style="margin:6px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:.82rem;padding:8px 14px;border-radius:999px;display:none">كل الفلاتر</button>
       <div id="fsheetBack" style="display:none"></div>
       <div class="row2">
         <select id="sort" aria-label="ترتيب">
@@ -703,7 +704,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1131-723ebc";
+  var BUILD = "2026-12-23-1133-266f0d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
