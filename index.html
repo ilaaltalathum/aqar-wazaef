@@ -140,6 +140,7 @@
 
   .galwrap{position:relative;margin:0 0 8px}
   .aptc{padding:10px 12px 12px;content-visibility:auto;contain-intrinsic-size:auto 520px}
+  @media (max-width:700px){ .goalbox{margin-bottom:6px} .goalbox p{margin:4px 0} .goalbox ul{margin:4px 0} }
   #jewelBody .price,#clothesBody .price,#offersBody .price{white-space:normal;word-break:break-word;line-height:1.25;font-size:1.05rem}
   #jewelBody .ititle{font-size:.86rem;line-height:1.4}
   .gal img,.resgal img{aspect-ratio:4/3;width:100%;height:auto;object-fit:cover}
@@ -279,7 +280,9 @@
     .actionbar .btn-cart{order:3;font-size:.8rem;padding:10px 14px;background:var(--brand)}
     .actionbar .btn-cart.has{background:var(--accent)}
     header.top{padding:14px 0 12px}
-    nav.tabs,nav.tabs.wrap{display:flex !important;flex-wrap:nowrap !important;gap:6px;overflow-x:auto !important;overflow-y:hidden;margin:10px -2px 0;padding:0 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;max-width:none}
+    nav.tabs,nav.tabs.wrap{display:flex !important;flex-wrap:nowrap !important;gap:6px;overflow-x:auto !important;overflow-y:hidden;margin:10px 0 0;padding:0 16px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;max-width:none;scroll-padding-inline:16px}
+    nav.tabs .tab:first-child{margin-inline-start:0}
+    nav.tabs .tab:last-child{margin-inline-end:16px}
     nav.tabs .tab{flex:0 0 auto;width:auto;text-align:center;padding:8px 14px;font-size:.76rem;white-space:nowrap;line-height:1.15;scroll-snap-align:start}
     nav.tabs .tab .cnt{font-size:.66rem}
     .status{flex-wrap:wrap;overflow:visible;margin-top:8px;gap:6px}
@@ -704,7 +707,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1133-266f0d";
+  var BUILD = "2026-12-23-1134-573b19";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2504,8 +2507,9 @@
     if(d.apartments_updated) parts.push("الشقق: "+dateLabel(d.apartments_updated));
     if(d.jobs_updated) parts.push("الوظايف: "+dateLabel(d.jobs_updated));
     var txt="آخر تحديث — "+(parts.join(" · ")||"—");
-    $("stamp").textContent=txt;
-    $("footStamp").textContent=txt;
+    var shortTxt="آخر تحديث: "+(d.apartments_updated?dateLabel(d.apartments_updated):"—");
+    var st=$("stamp"); st.textContent=shortTxt; st.title=txt;
+    var fs=$("footStamp"); if(fs){ fs.textContent=txt; }
   }
   function setChecked(ok, changed){
     var t=clockNow();
