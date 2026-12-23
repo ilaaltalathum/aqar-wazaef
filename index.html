@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لاقيهالي — دوّر مرة. شوف الكل.</title>
-<meta name="description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق وأسعار العملات والذهب في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
+<meta name="description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق وأسعار العملات والذهب والمشغولات والملابس والأحذية في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="لاقيهالي — دوّر مرة. شوف الكل.">
-<meta property="og:description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق وأسعار العملات والذهب في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
+<meta property="og:description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق وأسعار العملات والذهب والمشغولات والملابس والأحذية في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
 <meta property="og:image" content="https://ilaaltalathum.codeberg.page/aqar-wazaef/img/aq-001-1.webp">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="لاقيهالي — دوّر مرة. شوف الكل.">
-<meta name="twitter:description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق وأسعار العملات والذهب في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
+<meta name="twitter:description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق وأسعار العملات والذهب والمشغولات والملابس والأحذية في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
 <meta name="twitter:image" content="https://ilaaltalathum.codeberg.page/aqar-wazaef/img/aq-001-1.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -327,6 +327,7 @@
   if(d) document.documentElement.setAttribute("data-theme","dark");
 }catch(e){}})();
 </script>
+<link rel="manifest" href="manifest.json">
 </head>
 <body>
 <header class="top">
@@ -336,7 +337,7 @@
       <button type="button" class="hbtn" id="themeBtn" aria-label="الوضع الليلي">☾ ليلي</button>
     </div>
     <div class="tagline">دوّر مرة. شوف الكل.</div>
-    <div class="sub">شقق للبيع · وظايف · عروض تسوق · عملات · ذهب — كله في مكان واحد.</div>
+    <div class="sub">شقق للبيع · وظايف · عروض تسوق · مقارنة أسعار · عملات · ذهب · مشغولات · ملابس · أحذية — كله في مكان واحد.</div>
     <div class="gsearch">
       <input type="search" id="qg" placeholder="ابحث في المتاجر: زبادي، أرز، لبن، جبنة…" aria-label="بحث في المتاجر">
       <button type="button" id="goSearchG">بحث</button>
@@ -499,6 +500,7 @@
 
 <footer>
     <p class="sig">لاقيهالي — كل رقم على الموقع له مصدره ووقته.</p>
+    <p class="fxnote">الأقسام: شقق للبيع · وظايف · عروض تسوق · مقارنة أسعار · عملات · ذهب · مشغولات (ذهب/ألماس/فضة) · ملابس · أحذية.</p>
   <div class="wrap">
     <p>كل البيانات متجمّعة من إعلانات منشورة على مواقع الإعلانات ولوحات الوظائف، وكل كارت مرفق بلينك الإعلان الأصلي.</p>
     <p>الأسعار والتفاصيل مسؤولية المُعلن، ويُستحسن التأكد من الإعلان قبل أي معاينة أو تعاقد.</p>
@@ -1987,7 +1989,7 @@
       })
       .catch(function(){ host.hidden=true; });
   }
-  var CURR=null, GOLD=null, JEWEL=null;
+  var CROSS=null, CURR=null, GOLD=null, JEWEL=null;
   function loadJson(f){
     return fetch(f+"?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); });
   }
@@ -2296,6 +2298,15 @@
       });
   }
 
+  function goTab(name){
+    var btn=document.querySelector('.tab[data-tab="'+name+'"]');
+    if(btn) btn.click();
+  }
+  if(location.hash){
+    var h=location.hash.replace("#","");
+    if(document.querySelector('.tab[data-tab="'+h+'"]')) setTimeout(function(){ goTab(h); },400);
+  }
+  window.addEventListener("hashchange",function(){ var h=location.hash.replace("#",""); if(h) goTab(h); });
   document.querySelectorAll(".tab").forEach(function(t){
     t.onclick=function(){
       state.tab=t.getAttribute("data-tab");
