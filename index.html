@@ -1620,7 +1620,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0044-6f87d9";
+  var BUILD = "2026-12-24-0046-229ddf";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8217,7 +8217,7 @@ var FXOFF=(function(){
     });
     if(sel.querySelector('[value="'+CUR+'"]')) sel.value=CUR;
   }
-  var TAG_AR={"quran":"قرآن","arabic":"عربي","islam":"إسلام","islamic":"إسلامي","religious":"ديني","egypt":"مصري","eg":"مصري","middle-east":"شرق أوسط","classics":"كلاسيك","music":"موسيقى","القرآن":"قرآن","القرآن الكريم":"قرآن","اسلامي":"إسلامي","دين":"ديني"};
+  var TAG_AR={"quran":"قرآن","arabic":"عربي","islam":"إسلام","islamic":"إسلامي","religious":"ديني","egypt":"مصري","eg":"مصري","middle-east":"شرق أوسط","classics":"كلاسيك","music":"موسيقى","القرآن":"قرآن","القرآن الكريم":"قرآن","اسلامي":"إسلامي","دين":"ديني","hussary":"الحصري","hussari":"الحصري","minshawi":"المنشاوي","abdulbasit":"عبد الباسط","afasy":"العفاسي","afasi":"العفاسي","murattal":"مرتل","mojawwad":"مجوّد","tajweed":"تجويد","reciter":"قارئ","recitation":"تلاوة","hafs":"حفص","egyptian":"مصري","cairo":"القاهرة","religion":"ديني","classical":"كلاسيك","pop":"بوب","arabic pop":"بوب عربي","arabic music":"موسيقى عربية","oriental":"شرقي","romance":"رومانسي","classic hits":"كلاسيك هيتس","hits":"هيتس","mahraganat":"مهرجانات","radiodrama":"دراما","radio drama":"دراما","library":"مكتبة","uploads":"مرفوعات"};
   function labOf(t){ t=String(t||"").trim().toLowerCase(); if(!t) return ""; return TAG_AR[t]||t; }
   function labelsOf(x){
     var seen={}, out=[];
@@ -8242,7 +8242,9 @@ var FXOFF=(function(){
     sorted.slice(0,lim).forEach(function(l){
       var n=groups[l]||0;
       var b=document.createElement("button"); b.type="button"; b.className="chip"+(CURTAG===l?" active":"");
-      b.textContent=l+" "+n;
+      var lsp=document.createElement("span");
+      if(/^[A-Za-z0-9 ._-]+$/.test(l)) lsp.setAttribute("data-num","1");
+      lsp.textContent=l; b.appendChild(lsp); b.appendChild(document.createTextNode(" "+n));
       if(!n && CURTAG!==l){ b.disabled=true; b.style.opacity=".45"; }
       else b.onclick=function(){ CURTAG=(CURTAG===l?"":l); fillTags(); render(); };
       row.appendChild(b);
