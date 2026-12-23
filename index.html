@@ -1620,7 +1620,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0043-6d0971";
+  var BUILD = "2026-12-24-0044-6f87d9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3839,6 +3839,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     }).catch(function(){ renderHistory(host,{hist:[],pick:"usd_egp",label:"تغير الدولار"}); });
   }
   var FXF={src:"all",sort:"default"};
+  var FX_SIDE=(function(){ try{ return localStorage.getItem("aq_fx_side")==="buy"?"buy":"sell"; }catch(e){ return "sell"; } })();
   function renderFx(){
     var box=$("fxBody"), chips=$("fxChips"); if(!box) return;
     Promise.all([loadJson("currencies.json"), loadJson("fx.json").catch(function(){ return null; })]).then(function(arr){
@@ -3850,7 +3851,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       Object.keys(j.rates).forEach(function(k){
         var r=j.rates[k];
         var isBank=!!(r.bank||(k==="EUR"&&eurR));
-        all.push({code:k,name:r.name,egp:r.egp_per,perEgp:r.per_egp,bank:isBank,eur:(k==="EUR"&&eurR)?eurR:null});
+        var _fr=(fj.rates&&fj.rates[k])||null;
+        var _buy=(_fr&&typeof _fr.buy==="number")?_fr.buy:null, _sell=(_fr&&typeof _fr.sell==="number")?_fr.sell:null;
+        all.push({code:k,name:r.name,egp:r.egp_per,perEgp:r.per_egp,bank:isBank,buy:_buy,sell:_sell,eur:(k==="EUR"&&eurR)?eurR:null});
       });
       var groups=[{k:"src",label:"المصدر",get:function(c){return c.bank?"bank":"market";},map:{bank:"البنك المركزي",market:"سعر السوق"}}];
       var cur=all.filter(function(c){ return FXF.src==="all" || (c.bank?"bank":"market")===FXF.src; });
@@ -3901,8 +3904,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           }
           c.appendChild(ns);
         } else {
-          c.appendChild(el("div","price",fmtMoney(r.egp_per)+" لكل ١ "+k));
-          c.appendChild(el("div","fxline","١ جنيه = "+fxAmt(r.per_egp)+" "+k));
+          var _v=(FX_SIDE==="buy"&&r.buy!=null)?r.buy:((r.sell!=null)?r.sell:r.egp_per);
+          var _pe=(_v&&_v>0)?(1/_v):r.per_egp;
+          c.appendChild(el("div","price",fmtMoney(_v)+" لكل ١ "+k));
+          c.appendChild(el("div","fxline",(FX_SIDE==="buy"?"سعر الشراء":"سعر البيع")+" · ١ جنيه = "+fxAmt(_pe)+" "+k));
         }
         box.appendChild(c);
       });
@@ -3911,6 +3916,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         gc.innerHTML="";
         gc.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:4px 0 0";
         gc.appendChild(el("span",null,fmt(cur.length)+" من "+fmt(all.length)+" عملة"+(cur.length<all.length?" · مطابق للفلتر":"")));
+        [["sell","بيع"],["buy","شراء"]].forEach(function(sd){ var b=document.createElement("button"); b.type="button";
+          b.className="chip"+(FX_SIDE===sd[0]?" active":""); b.textContent=sd[1];
+          b.onclick=function(){ FX_SIDE=sd[0]; try{ localStorage.setItem("aq_fx_side",sd[0]); }catch(e){} renderFx(); };
+          gc.appendChild(b); });
         var sel=document.createElement("select"); sel.id="fxSort"; sel.setAttribute("aria-label","ترتيب العملات");
         sel.style.cssText="font-family:inherit;font-size:.78rem;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:34px;margin-inline-start:auto";
         [{k:"default",l:"الترتيب: الافتراضي"},{k:"price-desc",l:"الأغلى (جنيه/وحدة)"},{k:"price-asc",l:"الأرخص (جنيه/وحدة)"},{k:"name",l:"أبجدي"}].forEach(function(o){
