@@ -1367,7 +1367,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   </section>
 
   <section id="panel-gold" hidden>
-    <div class="filters"><div class="chips" id="goldChips"></div><div class="resultcount" id="goldCount"></div><div class="resultcount" id="goldMeta"></div></div>
+    <div class="filters" style="gap:4px;padding-top:0;padding-bottom:2px"><button type="button" id="goldFiltersBtn" aria-expanded="false" style="width:100%;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:44px">الفلاتر ▾</button><div class="chips" id="goldChips" style="display:none"></div><div class="resultcount" id="goldCount"></div><div class="resultcount" id="goldMeta"></div></div>
     <div class="grid" id="goldBody"></div>
     <div class="card" id="goldChart" style="margin-top:10px"></div>
     <div class="card" id="goldHist" style="margin-top:10px"></div>
@@ -1628,7 +1628,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0048-3c2e14";
+  var BUILD = "2026-12-24-0051-8903a9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4057,7 +4057,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       .then(function(j){ GCHART.all=(j&&j.points)?j.points:(j||[]); draw(); })
       .catch(function(){ host.innerHTML='<div class="posted">مش قادرين نقرأ بيانات الرسم دلوقتي.</div>'; });
   }
-  var GOLDF={kind:"all",karat:"all",sort:"default"};
+  var GOLDF={kind:"all",karat:"all",sort:"default",wt:"all",coin:"all",price:"all"};
   function goldCards(j){
     var out=[], order=["24","22","21","18","14"];
     order.forEach(function(k){
@@ -4067,6 +4067,18 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     });
     if(j.pound) out.push({kind:"pound",karat:"21",title:"جنيه الذهب",badge:"٨ جرام عيار ٢١",sell:j.pound.sell,buy:j.pound.buy});
     if(j.ounce_usd) out.push({kind:"ounce",karat:null,title:"أونصة الذهب",badge:"دولار",usd:j.ounce_usd.sell,usdBuy:j.ounce_usd.buy});
+    (j.types||[]).forEach(function(t){
+      var n=Number(t.count)||0;
+      if(!n) return; /* ليرة الذهب: صفر عروض — مش بتظهر ومفيش شريحة ليها */
+      out.push({
+        kind:(t.kind==="bar")?"bar":"coin",
+        karat:(t.karat===null||t.karat===undefined)?null:String(t.karat),
+        tkey:t.key, tlabel:t.label||t.key, wt:(t.weight_g===null||t.weight_g===undefined)?null:Number(t.weight_g),
+        count:n, minP:(t.min_price===null||t.min_price===undefined)?null:Number(t.min_price),
+        maxP:(t.max_price===null||t.max_price===undefined)?null:Number(t.max_price),
+        sample:(t.samples&&t.samples[0]&&t.samples[0].url)||null
+      });
+    });
     return out;
   }
   function renderGold(){
@@ -4074,12 +4086,28 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     loadJson("gold.json").then(function(j){
       GOLD=j;
       var all=goldCards(j);
+      function gWt(c){ if(c.kind!=="bar"||c.wt===null) return null; return c.wt<=0.5?"w1":(c.wt<=5?"w2":"w3"); }
+      function gPrice(c){
+        var v=(c.minP!==null)?c.minP:((c.kind==="ounce")?null:c.sell);
+        if(v===null||v===undefined) return null;
+        if(v<5000) return "p1"; if(v<25000) return "p2"; if(v<60000) return "p3"; return "p4";
+      }
       var groups=[
-        {k:"kind",label:"النوع",get:function(c){return c.kind;},map:{gram:"جرام",pound:"جنيه",ounce:"أونصة"}},
-        {k:"karat",label:"العيار",get:function(c){return c.karat;},map:{}}
+        {k:"kind",label:"الفئة",get:function(c){return c.kind;},map:{gram:"جرام",pound:"جنيه",ounce:"أونصة",bar:"سبائك",coin:"جنيهات"}},
+        {k:"karat",label:"العيار",get:function(c){return c.karat;},map:{}},
+        {k:"wt",label:"الوزن (سبائك)",get:gWt,map:{w1:"أقل من ١ جم",w2:"١–٥ جم",w3:"أكبر من ٥ جم"}},
+        {k:"coin",label:"فئة الجنيه",get:function(c){ return (c.kind==="coin"&&c.tkey)?c.tkey:null; },map:{}},
+        {k:"price",label:"مدى السعر",get:gPrice,map:{p1:"أقل من ٥ آلاف",p2:"٥–٢٥ ألف",p3:"٢٥–٦٠ ألف",p4:"٦٠ ألف وأكتر"}}
       ];
+      var COINL={};
+      (j.types||[]).forEach(function(t){ if(t.kind==="coin") COINL[t.key]=t.label||t.key; });
       var cur=all.filter(function(c){
-        return (GOLDF.kind==="all"||c.kind===GOLDF.kind) && (GOLDF.karat==="all"||c.karat===GOLDF.karat);
+        if(GOLDF.kind!=="all" && c.kind!==GOLDF.kind) return false;
+        if(GOLDF.karat!=="all" && String(c.karat)!==String(GOLDF.karat)) return false;
+        if(GOLDF.wt!=="all" && gWt(c)!==GOLDF.wt) return false;
+        if(GOLDF.coin!=="all" && c.tkey!==GOLDF.coin) return false;
+        if(GOLDF.price!=="all" && gPrice(c)!==GOLDF.price) return false;
+        return true;
       });
       var egp=function(c){ return (c.kind==="ounce")?null:c.sell; };
       if(GOLDF.sort==="price-asc") cur.sort(function(a,b){ var A=egp(a),B=egp(b); if(A===null) return 1; if(B===null) return -1; return A-B; });
@@ -4087,7 +4115,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       else if(GOLDF.sort==="karat") cur.sort(function(a,b){ return (Number(b.karat)||0)-(Number(a.karat)||0); });
       if(chips){
         chips.innerHTML="";
-        chips.style.cssText="display:flex;flex-direction:column;gap:2px;width:100%;max-width:100%;min-width:0";
+        chips.style.cssText="display:"+(window.__goldOpen?"flex":"none")+";flex-direction:column;gap:2px;width:100%;max-width:100%;min-width:0";
         var fc=initFacet(all,groups,GOLDF);
         groups.forEach(function(g){
           var vals=fc[g.k]||{__all:0};
@@ -4097,13 +4125,15 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           if(keys.length<2) return;
           var row=el("div","fgroup");
           row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;flex-wrap:wrap;overflow:visible;gap:5px;margin:0";
+          row.appendChild(el("span","flabel",g.label));
           var ac=el("button","chip"+(GOLDF[g.k]==="all"?" active":""),"الكل"); ac.type="button";
           ac.style.cssText="font-size:.74rem;padding:4px 7px;min-height:44px";
           ac.appendChild(el("span","cnt",String(vals.__all||0)));
           ac.onclick=function(){ GOLDF[g.k]="all"; renderGold(); }; row.appendChild(ac);
           keys.forEach(function(v){
             var n=vals[v]||0;
-            var b=el("button","chip"+(GOLDF[g.k]===v?" active":""),(g.map[v]||arD(v))); b.type="button";
+            var lab=(g.k==="coin")?(COINL[v]||v):(g.k==="karat"?("عيار "+arD(v)):(g.map[v]||arD(v)));
+            var b=el("button","chip"+(GOLDF[g.k]===v?" active":""),lab); b.type="button";
             b.style.cssText="font-size:.74rem;padding:4px 7px;min-height:44px";
             b.appendChild(el("span","cnt",String(n)));
             if(!n && GOLDF[g.k]!==v){ b.disabled=true; b.style.opacity=".45"; }
@@ -4119,7 +4149,14 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         var h=el("div","cmprowh");
         h.appendChild(el("div",null,c2.title)); h.appendChild(el("span","badge",c2.badge));
         c.appendChild(h);
-        if(c2.kind==="ounce"){
+        if(c2.tkey){
+          var rng="";
+          if(c2.minP!==null&&c2.maxP!==null) rng=(c2.minP===c2.maxP)?fmtMoney(c2.minP):("من "+fmtMoney(c2.minP)+" لـ "+fmtMoney(c2.maxP));
+          else rng="السعر مش منشور";
+          c.appendChild(el("div","price",rng));
+          c.appendChild(el("div","cmpt",fmt(c2.count)+" عرض في السوق"+(c2.wt!==null?(" · "+arD(String(c2.wt))+" جم"):"")+(c2.karat?(" · عيار "+arD(c2.karat)):"")));
+          if(c2.sample){ var sl=el("a","go alt","أمثلة الأسعار ↗"); sl.href=c2.sample; sl.target="_blank"; sl.rel="noopener nofollow"; c.appendChild(sl); }
+        } else if(c2.kind==="ounce"){
           c.appendChild(el("div","price",arD(Number(c2.usd).toFixed(2))+" دولار"));
           if(c2.usdBuy!==null&&c2.usdBuy!==undefined) c.appendChild(el("div","cmpt","شراء: "+arD(Number(c2.usdBuy).toFixed(2))+" دولار"));
         } else {
@@ -9200,6 +9237,18 @@ var FXOFF=(function(){
   }
   wire("govFiltersBtn","govChips");
   wire("gsvcFiltersBtn","gsvcChips");
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById("goldFiltersBtn"), c=document.getElementById("goldChips");
+  if(!b||!c) return;
+  b.onclick=function(){
+    window.__goldOpen=!window.__goldOpen;
+    c.style.display=window.__goldOpen?"flex":"none";
+    b.setAttribute("aria-expanded",window.__goldOpen?"true":"false");
+    b.textContent=window.__goldOpen?"الفلاتر ▴":"الفلاتر ▾";
+  };
 })();
 </script>
 </body>
