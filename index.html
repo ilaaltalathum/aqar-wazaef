@@ -1099,7 +1099,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-2235-49bda1";
+  var BUILD = "2026-12-23-2239-6a8aba";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2243,7 +2243,7 @@
           .then(function(t){
             var rows=(t&&t.offers)||[];
             rows.forEach(function(o){
-              var target=state.data.stores.filter(function(y){ return y.name===o.store; })[0];
+              var target=state.data.stores.filter(function(y){ return y.name===(o.store||o.sname); })[0];
               if(target){ target.offers.push(o); }
             });
             state.data.stores.forEach(function(st){ st._partial=true; });
