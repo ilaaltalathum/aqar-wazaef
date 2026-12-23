@@ -537,6 +537,7 @@
   <section id="panel-offers" hidden>
     <div class="filters">
       <div id="branchBox"></div>
+      <div id="cmpBox"></div>
       <div class="row2">
         <input type="search" id="qo" placeholder="اكتب اسم صنف: لبن، زيت، رز… وشوف الأرخص في كل المتاجر" aria-label="بحث في العروض">
         <button type="button" id="goSearch" class="btnsearch">بحث</button>
@@ -590,7 +591,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0811-5cd2ea";
+  var BUILD = "2026-12-23-0812-3f4e8c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2487,6 +2488,38 @@
     var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
     return fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear()); }
   var BRANCHES=null, BRANCHES_OPEN=false;
+  var CMPBOX=null, CMPBOX_OPEN=false;
+  function renderCmpBox(){
+    var host=$("cmpBox"); if(!host) return;
+    if(!CMPBOX){
+      fetch("offers/compare.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;})
+        .then(function(j){ if(!j) return; CMPBOX=j; renderCmpBox(); }).catch(function(){});
+      return;
+    }
+    host.innerHTML="";
+    var items=(CMPBOX.items||[]);
+    var btn=el("button","pbtn","الأرخص فين — "+fmt(items.length)+" مقارنة "+(CMPBOX_OPEN?"▴":"▾"));
+    btn.type="button"; btn.onclick=function(){ CMPBOX_OPEN=!CMPBOX_OPEN; renderCmpBox(); };
+    host.appendChild(btn);
+    if(!CMPBOX_OPEN) return;
+    var wrap=el("div","branchlist");
+    items.slice(0,60).forEach(function(it){
+      var row=el("div","branchrow");
+      row.appendChild(el("div","bname",it.name+(it.unit?(" · "+it.unit):"")));
+      var big=it.pct>30;
+      var tag=el("span","badge",(it.n||0)+" متاجر"); if(big){ tag.style.cssText="background:#fee2e2;color:#b91c1c"; }
+      row.appendChild(tag);
+      if(big) row.appendChild(el("span","badge src","فرق كبير"));
+      row.appendChild(el("div","posted","أرخص: "+it.cheap_store+" — "+fmtMoney(it.cheap)));
+      if(it.max) row.appendChild(el("div","posted","أغلى: "+fmtMoney(it.max)));
+      row.appendChild(el("div","posted","الفرق: "+fmtMoney(it.spread)+(it.pct?(" ("+fmtN(it.pct)+"٪)"):"")));
+      row.appendChild(el("div","posted",it.date?("تاريخ السعر: "+it.date):"تاريخ السعر مش متاح"));
+      wrap.appendChild(row);
+    });
+    if(items.length>60) wrap.appendChild(el("div","posted","بيان أول ٦٠ مقارنة من "+fmt(items.length)+" — الباقي في الملف الكامل."));
+    host.appendChild(wrap);
+    arabize(host);
+  }
   function renderBranches(){
     var host=$("branchBox"); if(!host) return;
     if(!BRANCHES){
@@ -3013,7 +3046,7 @@
       state.tab=t.getAttribute("data-tab");
       document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x===t);});
       document.querySelectorAll('section[id^="panel-"]').forEach(function(pn){ pn.hidden = (pn.id !== "panel-"+state.tab); });
-      if(state.tab==="offers"){ renderBranches(); ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); }); }
+      if(state.tab==="offers"){ renderBranches(); renderCmpBox(); ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); }); }
       if(state.tab==="cmp"){ loadCross().then(function(){ renderCmp(); }); }
       if(state.tab==="apts"){ renderResults(); }
       if(state.tab==="fx"){ renderFx(); }
