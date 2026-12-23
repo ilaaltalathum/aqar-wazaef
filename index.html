@@ -134,6 +134,21 @@
   nav.tabs{display:flex;flex-wrap:nowrap;gap:8px;margin:14px auto 0;padding:2px 2px 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
   nav.tabs::-webkit-scrollbar{display:none;height:0;width:0}
   nav.tabs{display:none !important}
+  #navfab{position:fixed;inset-inline-end:12px;bottom:78px;z-index:140;width:48px;height:48px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:1.25rem;line-height:1;cursor:pointer;box-shadow:0 12px 28px -14px rgba(8,38,36,.65);display:flex;align-items:center;justify-content:center}
+  @media(max-width:520px){#navfab{width:44px;height:44px;bottom:72px;inset-inline-end:8px;border-radius:12px}}
+  #navdrawer{position:fixed;inset-block:0;inset-inline-end:0;width:min(85vw,340px);z-index:160;background:var(--card);border-inline-start:1px solid var(--line);transform:translateX(102%);transition:transform .22s ease;overflow-y:auto;padding:14px 12px 80px;box-shadow:-18px 0 40px -30px rgba(0,0,0,.6)}
+  html[dir="rtl"] #navdrawer{transform:translateX(-102%)}
+  #navdrawer.open{transform:translateX(0)}
+  #navdrawer .dhead{font-weight:900;font-size:.95rem;margin:2px 4px 10px;color:var(--ink)}
+  #navdrawer a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:800;font-size:.9rem;border:1px solid transparent}
+  #navdrawer a:hover{background:var(--chip)}
+  #navdrawer a.cur{border-color:var(--brand);background:var(--chip)}
+  #navdrawer a .dc{font-size:.78rem;font-weight:800;color:var(--muted)}
+  #navback{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.45);display:none}
+  #navback.open{display:block}
+  html[data-theme="dark"] #navdrawer{background:#1a2029;border-color:#2a3340}
+  html[data-theme="dark"] #navdrawer a{color:#e6e8ea}
+  html[data-theme="dark"] #navdrawer a:hover,html[data-theme="dark"] #navdrawer a.cur{background:#232c36}
   #secbar{position:sticky;top:0;z-index:120;display:none;align-items:center;justify-content:space-between;gap:10px;width:min(100% - 24px,1600px);margin:8px auto;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 24px -20px rgba(8,38,36,.6)}
   #secbar.show{display:flex}
   #secbar .secnow{font-weight:900;font-size:.92rem;color:var(--ink)}
@@ -545,6 +560,9 @@
 <div id="tickerBar" hidden aria-label="آخر الأخبار والعروض"><div class="tickertrack" id="tickerTrack"></div></div>
 <div id="swall" hidden aria-label="أقسام الموقع"></div>
 <div id="secbar"><span class="secnow" id="secnow">عقارات وأراضي</span><button type="button" id="secback">الأقسام ▴</button></div>
+<button type="button" id="navfab" aria-label="كل الأقسام" aria-expanded="false">☰</button>
+<div id="navback"></div>
+<aside id="navdrawer" aria-label="كل الأقسام"><div class="dhead">كل الأقسام</div><div id="navlist"></div></aside>
 <div class="tabsfade"><nav class="tabs wrap" role="tablist">
   <button class="tab active" data-tab="apts" type="button">عقارات وأراضي <span class="cnt" id="n-apts"></span></button>
   <button class="tab" data-tab="jobs" type="button">وظايف <span class="cnt" id="n-jobs"></span></button>
@@ -797,7 +815,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1214-c8e26a";
+  var BUILD = "2026-12-23-1217-69ba2a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4607,6 +4625,37 @@
     }).catch(function(){ host.hidden=true; });
   }
   if(window.requestIdleCallback) requestIdleCallback(initWall,{timeout:3000}); else setTimeout(initWall,1800);
+
+  // right drawer nav
+  (function(){
+    var fab=document.getElementById("navfab"), dr=document.getElementById("navdrawer"),
+        bk=document.getElementById("navback"), list=document.getElementById("navlist");
+    if(!fab||!dr||!list) return;
+    function build(){
+      list.innerHTML="";
+      var all=document.createElement("a"); all.href="#all"; all.innerHTML='<span>الكل</span><span class="dc">الرئيسية</span>';
+      all.addEventListener("click",function(ev){ ev.preventDefault(); close(); var w=document.getElementById("swall"); if(w) w.scrollIntoView({behavior:"smooth",block:"start"}); });
+      list.appendChild(all);
+      [].slice.call(document.querySelectorAll(".tab")).forEach(function(t){
+        var key=t.getAttribute("data-tab");
+        var cnt=(t.querySelector(".cnt")||{}).textContent||"";
+        var nm=t.textContent.replace(cnt,"").trim();
+        var a=document.createElement("a"); a.href="#"+key; a.setAttribute("data-dkey",key);
+        var s1=document.createElement("span"); s1.textContent=nm; a.appendChild(s1);
+        var s2=document.createElement("span"); s2.className="dc"; s2.textContent=cnt; a.appendChild(s2);
+        a.addEventListener("click",function(ev){ ev.preventDefault(); close(); t.click(); mark(key); window.scrollTo({top:Math.max(0,(document.getElementById("swall")||{offsetTop:0}).offsetTop+220),behavior:"smooth"}); });
+        list.appendChild(a);
+      });
+      mark(location.hash.replace("#","").split("?")[0]||"apts");
+    }
+    function mark(key){ [].slice.call(list.querySelectorAll("a[data-dkey]")).forEach(function(a){ a.classList.toggle("cur", a.getAttribute("data-dkey")===key); }); }
+    function open(){ dr.classList.add("open"); bk.classList.add("open"); fab.setAttribute("aria-expanded","true"); }
+    function close(){ dr.classList.remove("open"); bk.classList.remove("open"); fab.setAttribute("aria-expanded","false"); }
+    fab.addEventListener("click",function(){ if(dr.classList.contains("open")) close(); else { build(); open(); } });
+    bk.addEventListener("click",close);
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape") close(); });
+    document.addEventListener("click",function(ev){ var t=ev.target.closest? ev.target.closest(".tab"):null; if(t) mark(t.getAttribute("data-tab")); },true);
+  })();
 
   // sticky section bar + wall as the only nav
   (function(){
