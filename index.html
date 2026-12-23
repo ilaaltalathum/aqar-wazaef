@@ -594,7 +594,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0846-db14c7";
+  var BUILD = "2026-12-23-0848-a23dd9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2487,7 +2487,7 @@
     });
   }
   var CLOTHF={shop:"all"};
-  var SHOP_L={noon:"نون",lcwaikiki:"LC Waikiki"};
+  var SHOP_L={noon:"نون",lcwaikiki:"LC Waikiki",townteam:"TOWN TEAM"};
   function renderClothes(gender){
     var chips=$("clothesChips");
     if(chips){
@@ -2531,7 +2531,15 @@
           var ph=el("div","othumb ph","مفيش صورة"); ph.style.cssText="width:100%;height:150px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#64748b;background:#eef2f0"; c.appendChild(ph);
         }
         var t=el("div","ititle",it.title||""); t.setAttribute("dir","auto"); c.appendChild(t);
-        c.appendChild(el("div","ostore",(it.shop||"")+(it.cat?(" · "+it.cat):"")+(it.size?(" · مقاس "+it.size):"")));
+        c.appendChild(el("div","ostore",(SHOP_L[it.shop]||it.shop||"")+(it.cat?(" · "+it.cat):"")+(it.size?(" · مقاس "+it.size):"")));
+        if(it.desc && it.desc.trim() && it.desc.trim()!==(it.title||"").trim() && it.desc.indexOf("مش متاح")<0){
+          var dsc2=el("div","odesc",it.desc.trim());
+          dsc2.style.cssText="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.5";
+          var more2=el("button","pbtn","اقرأ المزيد"); more2.type="button";
+          more2.onclick=function(){ var open=dsc2.style.webkitLineClamp==="unset"; dsc2.style.webkitLineClamp=open?"2":"unset"; more2.textContent=open?"اقرأ المزيد":"أقل"; };
+          c.appendChild(dsc2); c.appendChild(more2);
+        }
+        if(it.imgN && it.imgN>1){ c.appendChild(el("div","cmpt","صور المنتج على المتجر: "+ar(it.imgN))); }
         c.appendChild(el("div","price",fmtMoney(it.price)));
         c.appendChild(el("div","fxline",fmtFx(it.price)));
         if(it.was && it.was>it.price){ c.appendChild(el("div","cmpt","كان "+fmtMoney(it.was)+(it.disc?(" · خصم "+ar(Math.round(it.disc))+"٪"):""))); }
