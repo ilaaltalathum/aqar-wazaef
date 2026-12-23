@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لاقيهالي — دوّر مرة. شوف الكل.</title>
-<meta name="description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
+<meta name="description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق وأسعار العملات والذهب في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="لاقيهالي — دوّر مرة. شوف الكل.">
-<meta property="og:description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
+<meta property="og:description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق وأسعار العملات والذهب في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
 <meta property="og:image" content="https://ilaaltalathum.codeberg.page/aqar-wazaef/img/aq-001-1.webp">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="لاقيهالي — دوّر مرة. شوف الكل.">
-<meta name="twitter:description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
+<meta name="twitter:description" content="لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق وأسعار العملات والذهب في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.">
 <meta name="twitter:image" content="https://ilaaltalathum.codeberg.page/aqar-wazaef/img/aq-001-1.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -305,7 +305,7 @@
   <div class="wrap">
     <h1 class="brand">لاقيهالي</h1>
     <div class="tagline">دوّر مرة. شوف الكل.</div>
-    <div class="sub">لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.</div>
+    <div class="sub">شقق للبيع · وظايف · عروض تسوق · عملات · ذهب — كله في مكان واحد.</div>
     <div class="gsearch">
       <input type="search" id="qg" placeholder="ابحث في المتاجر: زبادي، أرز، لبن، جبنة…" aria-label="بحث في المتاجر">
       <button type="button" id="goSearchG">بحث</button>
@@ -327,12 +327,13 @@
 
 <section class="card goalbox" aria-label="هدف الموقع">
   <div class="goaltitle">هدف الموقع</div>
-  <p class="goaltext">هدفنا إن البحث عن حاجة يبقى دقيقة واحدة، مش ساعة. الموقع بيجمع الشقق والوظايف وعروض التسوق في مكان واحد، وبيعرض السعر في كل متجر جنب بعضه — عشان تختار وأنت شايف، مش وأنت بتخمّن.</p>
+  <p class="goaltext">هدفنا إن البحث عن حاجة يبقى دقيقة واحدة، مش ساعة. الموقع بيجمع الشقق والوظايف وعروض التسوق وأسعار العملات والذهب في مكان واحد، وبيعرض السعر في كل متجر جنب بعضه — عشان تختار وأنت شايف، مش وأنت بتخمّن.</p>
   <div class="goalcards">
     <div class="goalc"><b>مش بتلف على ٦ مواقع</b><span>بتدوّر مرة واحدة وتشوف الكل.</span></div>
     <div class="goalc"><b>كل سعر جنبه اتأكدنا منه إمتى</b><span>مفيش رقم من غير وقته.</span></div>
     <div class="goalc"><b>الأرخص بيتحسب مع التوصيل</b><span>السلة بتقولك توفّر كام لو اشتريت من كل متجر حاجته.</span></div>
     <div class="goalc"><b>مفيش أسعار من عندنا</b><span>كل رقم له مصدره، ولو اتغير بيبان.</span></div>
+    <div class="goalc"><b>العملات والذهب بسعر اليوم</b><span>محدّث مع كل ضغطة تحديث.</span></div>
   </div>
 </section>
 
@@ -1046,13 +1047,38 @@
       state.data.stores=d.stores||[]; state.data.offers_updated=d.updated; offersLoaded=true;
     });
   }
-  var offersPromise=null;
+  var offersPromise=null, splitStarted=false;
+  function absUrl(u){ try{ return new URL(u, document.baseURI).href; }catch(e){ return u; } }
+  function loadOffersSplit(){
+    if(splitStarted) return offersPromise||Promise.resolve();
+    splitStarted=true;
+    var idx=null;
+    offersPromise=fetch("offers/index.json?v="+encodeURIComponent(BUILD),{cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(function(j){
+        idx=j;
+        state.data.stores=(j.stores||[]).map(function(x){ return {name:x.name,offers:[],verified:x.verified,note:x.note,url:x.url,_file:x.file,_count:x.count}; });
+        renderStores(); renderCatChips(); renderOffers();
+        var jobs=(j.stores||[]).map(function(x){
+          return fetch(x.file+"?v="+encodeURIComponent(BUILD),{cache:"no-store"})
+            .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+            .then(function(sd){
+              var target=state.data.stores.filter(function(y){ return y.name===sd.name; })[0];
+              if(target){ target.offers=sd.offers||[]; }
+              renderStores(); renderCatChips(); renderOffers();
+            })
+            .catch(function(){ /* one store failing must not break the page */ });
+        });
+        return Promise.allSettled ? Promise.allSettled(jobs) : Promise.all(jobs);
+      })
+      .then(function(){ offersLoaded=true; renderStores(); renderCatChips(); renderOffers(); })
+      .catch(function(e){ offersPromise=null; throw e; });
+    return offersPromise;
+  }
   function ensureOffers(){
-    if(stores().length){ offersLoaded=true; return Promise.resolve(); }
+    if(stores().length && stores().some(function(x){return (x.offers||[]).length;})){ offersLoaded=true; return Promise.resolve(); }
     var done=function(){ renderStores(); renderCatChips(); renderOffers(); };
-    if(offersPromise) return offersPromise.then(done);
-    offersPromise=fetchOffers().then(function(){ offersPromise=null; return done(); }).catch(function(e){ offersPromise=null; throw e; });
-    return offersPromise.catch(function(e){
+    return loadOffersSplit().then(done).catch(function(e){
       console.error(e);
       var box=$("storeChips");
       if(box && !stores().length){ box.innerHTML='<div class="empty">مش قادرين نحمّل العروض دلوقتي — اضغط «تحديث» أو حاول تاني بعد شوية.</div>'; }
@@ -1846,9 +1872,10 @@
         if(j.status){ host.appendChild(el("p","desc",j.status)); }
         (j.items||[]).slice(0,24).forEach(function(it){
           var row=el("div","resrow");
-          if(it.img){
+          var imgsList=(it.images&&it.images.length)?it.images:(it.img?[it.img]:[]);
+          if(imgsList.length){
             var im2=document.createElement("img");
-            im2.src=it.img; im2.alt=""; im2.loading="lazy"; im2.decoding="async";
+            im2.src=absUrl(imgsList[0]); im2.alt=""; im2.loading="lazy"; im2.decoding="async";
             im2.style.cssText="width:100%;height:150px;object-fit:cover;border-radius:14px;background:#eef2f0";
             im2.onerror=function(){ this.style.display="none"; };
             row.appendChild(im2);
