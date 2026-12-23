@@ -570,7 +570,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0746-c444b1";
+  var BUILD = "2026-12-23-0748-98ab63";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2633,6 +2633,28 @@
       e.textContent=fmt(n);
     });
   }
+  function primeCounts(){
+    function c(url, pick){
+      fetch(url+"?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
+        .then(function(j){ if(!j) return; var n=pick(j); if(typeof n==="number"){ TABTOTAL[url.split("/").pop().split(".")[0]]=n; } updateTabCounts(); }).catch(function(){});
+    }
+    fetch("offers/index.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
+      .then(function(j){ TABTOTAL.offers=(j.stores||[]).reduce(function(a,x){return a+(x.count||0);},0); updateTabCounts(); }).catch(function(){});
+    fetch("cross.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
+      .then(function(j){ TABTOTAL.cmp=(j.rows||[]).length; updateTabCounts(); }).catch(function(){});
+    fetch("currencies.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
+      .then(function(j){ TABTOTAL.fx=Object.keys(j.rates||{}).length; updateTabCounts(); }).catch(function(){});
+    fetch("gold.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
+      .then(function(j){ var n=(j.karats||[]).length||(j.items||[]).length||0; TABTOTAL.gold=n; updateTabCounts(); }).catch(function(){});
+    fetch("clothes.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
+      .then(function(j){ TABTOTAL.clothes=(j.items||[]).length; updateTabCounts(); }).catch(function(){});
+    fetch("shoes.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
+      .then(function(j){ TABTOTAL.shoes=(j.items||[]).length; updateTabCounts(); }).catch(function(){});
+    fetch("gov-housing.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
+      .then(function(j){ TABTOTAL.housing=(j.items||[]).length; updateTabCounts(); }).catch(function(){});
+    fetch("courses.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
+      .then(function(j){ TABTOTAL.courses=(Array.isArray(j)?j:(j.items||[])).length; updateTabCounts(); }).catch(function(){});
+  }
   function goTab(name){
     var btn=document.querySelector('.tab[data-tab="'+name+'"]');
     if(btn) btn.click();
@@ -2668,6 +2690,7 @@
   loadHist().then(function(){ if(isCartOpen()) renderCartPanel(); });
   loadFx().then(function(){ renderStores(); renderCatChips(); renderOffers(); if(CROSS) renderCmp(); });
   renderResults();
+  primeCounts();
   $("cartBtn").onclick=openCart;
   $("cartClose").onclick=closeCart;
   $("cartScrim").onclick=closeCart;
