@@ -1631,7 +1631,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0053-bd0603";
+  var BUILD = "2026-12-24-0056-769e90";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3862,7 +3862,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       Object.keys(j.rates).forEach(function(k){
         var r=j.rates[k];
         var isBank=!!(r.bank||(k==="EUR"&&eurR));
-        var _fr=(fj.rates&&fj.rates[k])||null;
+        var _fr=(fj.rates&&(fj.rates[k]||fj.rates[String(k).toLowerCase()]||fj.rates[String(k).toUpperCase()]))||null;
         var _buy=(_fr&&typeof _fr.buy==="number")?_fr.buy:null, _sell=(_fr&&typeof _fr.sell==="number")?_fr.sell:null;
         all.push({code:k,name:r.name,egp:r.egp_per,perEgp:r.per_egp,bank:isBank,buy:_buy,sell:_sell,eur:(k==="EUR"&&eurR)?eurR:null});
       });
@@ -4100,7 +4100,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         if(v<5000) return "p1"; if(v<25000) return "p2"; if(v<60000) return "p3"; return "p4";
       }
       var groups=[
-        {k:"kind",label:"الفئة",get:function(c){return c.kind==="coin"?null:c.kind;},map:{gram:"جرام",pound:"جنيه",ounce:"أونصة",bar:"سبائك"}},
+        {k:"kind",label:"الفئة",get:function(c){return c.kind;},map:{gram:"جرام",pound:"جنيه",ounce:"أونصة",bar:"سبائك",coin:"جنيهات"}},
         {k:"karat",label:"العيار",get:function(c){return c.karat;},map:{}},
         {k:"wt",label:"الوزن (سبائك)",get:gWt,map:{w1:"أقل من ١ جم",w2:"١–٥ جم",w3:"أكبر من ٥ جم"}},
         {k:"coin",label:"فئة الجنيه (بالعروض)",get:function(c){ return (c.kind==="coin"&&c.tkey)?c.tkey:null; },map:{},weight:function(c){ return Number(c.count)||0; }},
@@ -4126,6 +4126,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         var fc=initFacet(all,groups,GOLDF);
         groups.forEach(function(g){
           var vals=fc[g.k]||{__all:0};
+          if(g.k==="coin" && GOLDF.kind!=="coin") return;
           var keys=Object.keys(vals).filter(function(k){return k!=="__all";});
           if(g.k==="karat") keys.sort(function(a,b){ return Number(b)-Number(a); });
           else keys.sort(function(a,b){ return (vals[b]||0)-(vals[a]||0); });
