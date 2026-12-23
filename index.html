@@ -967,7 +967,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1707-08af99";
+  var BUILD = "2026-12-23-1709-711b59";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5702,10 +5702,10 @@
   function write(a){ try{ localStorage.setItem(KEY,JSON.stringify(a.slice(0,300))); }catch(e){} updateCount(); }
   function updateCount(){ var n=read().length; var e=document.getElementById("n-fav"); if(e) e.textContent=n?String(n):""; }
   function cardKey(card){
-    var a=card.querySelector("a[href]");
-    if(a&&a.href) return a.href;
-    var t=(card.querySelector(".ctitle")||{}).textContent||card.textContent.slice(0,40);
-    return location.pathname+"#"+encodeURIComponent(t.trim().slice(0,60));
+    var hs=[].slice.call(card.querySelectorAll("a[href]")).map(function(a){ return a.getAttribute("href")||""; })
+             .filter(function(h){ return /^https?:\/\//i.test(h); });
+    if(hs.length) return hs[0];
+    return location.origin+location.pathname+"#"+encodeURIComponent(cardTitle(card));
   }
   function cardTitle(card){
     var t=card.querySelector(".ctitle,.apttitle,.jobtitle,h3,h4,h2,.name,.pname,.storename,.ocard-name");
