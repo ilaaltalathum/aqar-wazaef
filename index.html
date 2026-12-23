@@ -24,6 +24,23 @@
     --brand:#0b6b63; --brand-2:#074540; --accent:#e08a00; --chip:#ecf5f3;
     --radius:20px; --shadow:0 1px 2px rgba(8,38,36,.05), 0 16px 36px -20px rgba(8,38,36,.3);
   }
+  html[data-theme="dark"]{
+    --bg:#0e1a19; --card:#162524; --ink:#e8f2f0; --muted:#9db4b2; --line:#233634;
+    --brand:#2fb3a4; --brand-2:#0b3d38; --accent:#f0a93a; --chip:#1b2f2d;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 16px 36px -20px rgba(0,0,0,.75);
+  }
+  html[data-theme="dark"] .card,html[data-theme="dark"] .cmpprice,html[data-theme="dark"] .goalc{background:var(--card);border-color:var(--line)}
+  html[data-theme="dark"] .chip{background:var(--chip);color:#d6e6e3;border-color:var(--line)}
+  html[data-theme="dark"] .chip.active{background:var(--brand);color:#04211d;border-color:var(--brand)}
+  html[data-theme="dark"] .cmpline.best{background:#12332f;color:#7fe3d2}
+  html[data-theme="dark"] .cmpprice.cheap{background:#12332f;border-color:#2fb3a4}
+  html[data-theme="dark"] .cmpprice.ref,html[data-theme="dark"] .cmpwarn,html[data-theme="dark"] .cmpcheckcard{background:#33290f;border-color:#7a5c14;color:#f3d79a}
+  html[data-theme="dark"] .tagref{background:#4a3a12;color:#f3d79a}
+  html[data-theme="dark"] .goalc span,html[data-theme="dark"] .cmpwhy,html[data-theme="dark"] .cmpt,html[data-theme="dark"] .seenlbl{color:var(--muted)}
+  html[data-theme="dark"] .goaltext{color:#c9dcda}
+  html[data-theme="dark"] .cartpanel{background:var(--card)}
+  html[data-theme="dark"] .btn-refresh{background:#162524;color:#cfe9e5}
+  html[data-theme="dark"] .reqnote{background:#122a27;border-color:#25443f}
   /* strip any host chrome so the page stands alone */
   .t-Header,.t-Footer,#t_Footer,.t-Body-nav,.t-BreadcrumbRegion,.apex-page-title,
   #apexDevToolbar,.a-DevToolbar,.t-Body-header,#t_Header{display:none!important}
@@ -271,6 +288,8 @@
   .joblogo{overflow:hidden}
   .joblogo{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
   .othumb.ph{display:flex;align-items:center;justify-content:center}
+  .hdrbtns{display:flex;gap:6px;margin-top:8px}
+  .hbtn{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer}
   .brand{font-size:2.1rem;letter-spacing:-.5px}
   .tagline{font-size:1rem;color:#ffd79a;font-weight:700;margin-top:2px}
   .sig{font-weight:800;color:#0b6b63}
@@ -305,11 +324,23 @@
   }
   .toast.show{opacity:.96;transform:none}
 </style>
+<script>
+(function(){try{
+  var t=localStorage.getItem("aq_theme")||"auto";
+  var d=t==="dark"||(t==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  if(d) document.documentElement.setAttribute("data-theme","dark");
+  document.documentElement.setAttribute("data-theme-mode",t);
+}catch(e){}})();
+</script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <h1 class="brand">لاقيهالي</h1>
+    <div class="hdrbtns">
+      <button type="button" class="hbtn" id="themeBtn" aria-label="الوضع الليلي">☾ ليلي</button>
+      <button type="button" class="hbtn" id="langBtn" aria-label="اللغة">عربي</button>
+    </div>
     <div class="tagline">دوّر مرة. شوف الكل.</div>
     <div class="sub">لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.</div>
     <div class="gsearch">
@@ -2152,6 +2183,24 @@
   var os=$("osort"); if(os){ os.onchange=function(){state.osort=this.value; renderOffers();}; }
   var gj=$("goJobs"); if(gj){ gj.onclick=function(){ state.qj=$("qj").value; renderJobs(); }; }
   var qjEl=$("qj"); if(qjEl){ qjEl.onkeydown=function(e){ if(e.key==="Enter"){ state.qj=this.value; renderJobs(); } }; qjEl.oninput=function(){ state.qj=this.value; renderJobs(); }; }
+  function applyTheme(t){
+    try{ localStorage.setItem("aq_theme",t); }catch(e){}
+    var d=t==="dark"||(t==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+    if(d) document.documentElement.setAttribute("data-theme","dark");
+    else document.documentElement.removeAttribute("data-theme");
+    document.documentElement.setAttribute("data-theme-mode",t);
+    var b=$("themeBtn"); if(b) b.textContent = d? "☀ نهاري" : "☾ ليلي";
+  }
+  (function(){
+    var b=$("themeBtn"); if(!b) return;
+    b.onclick=function(){
+      var cur=localStorage.getItem("aq_theme")||"auto";
+      var next = cur==="auto" ? "dark" : (cur==="dark" ? "light" : "auto");
+      applyTheme(next);
+      toast(next==="auto"?"تلقائي — بيتبع إعداد الجهاز":(next==="dark"?"الوضع الليلي":"الوضع النهاري"));
+    };
+    applyTheme(localStorage.getItem("aq_theme")||"auto");
+  })();
   var lr=$("liveRefresh"); if(lr){ lr.onclick=doLiveRefresh; }
   var gc=$("goCmp"); if(gc){ gc.onclick=function(){ state.cmpQ=$("qcmp").value; state.cmpShown=12; renderCmp(); }; }
   var qc=$("qcmp"); if(qc){ qc.onkeydown=function(e){ if(e.key==="Enter"){ state.cmpQ=this.value; renderCmp(); } }; qc.oninput=function(){ state.cmpQ=this.value; renderCmp(); }; }
