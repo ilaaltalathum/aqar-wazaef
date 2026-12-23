@@ -346,6 +346,7 @@
   .fgroup{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
   .flabel{font-size:.72rem;font-weight:800;color:var(--muted);min-width:52px}
   .aptdet{margin-top:4px}
+  .langbtn{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-weight:800;font-size:.78rem;padding:6px 12px;border-radius:999px;cursor:pointer;margin-inline-start:6px}
 </style>
 <script>
 (function(){try{
@@ -361,6 +362,7 @@
   <div class="wrap">
     <h1 class="brand">لاقيهالي</h1>
     <div class="hdrbtns">
+      <button type="button" id="langBtn" class="langbtn" aria-label="تغيير اللغة">EN</button>
       <button type="button" class="hbtn" id="themeBtn" aria-label="الوضع الليلي">☾ ليلي</button>
     </div>
     <div class="tagline">دوّر مرة. شوف الكل.</div>
@@ -581,7 +583,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0803-7d4ab5";
+  var BUILD = "2026-12-23-0803-1d49de";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2861,6 +2863,35 @@
       });
   }
 
+  var I18N=null, LANG="ar";
+  function applyLangStrings(){
+    if(!I18N) return;
+    var d=I18N[LANG]||I18N.ar;
+    document.querySelectorAll(".tab").forEach(function(t){
+      var k="tab."+t.getAttribute("data-tab"); var v=d[k]; if(!v) return;
+      var cnt=t.querySelector(".cnt");
+      t.textContent=v; if(cnt){ t.appendChild(document.createTextNode(" ")); t.appendChild(cnt); }
+    });
+    function set(id,key,attr){
+      var e=document.getElementById(id); if(!e||!d[key]) return;
+      if(attr) e.setAttribute(attr,d[key]); else e.textContent=d[key];
+    }
+    set("goSearchG","btn.search"); set("refreshLabel","btn.refresh"); set("refreshAll","btn.refreshAll");
+    set("qg","ph.stores","placeholder"); set("qj","ph.jobs","placeholder"); set("qused","ph.used","placeholder");
+    set("goalBtn","btn.goal"); set("langBtn","btn.lang");
+    var gt=document.querySelector(".goaltitle");
+    if(gt){ var b=gt.querySelector("#goalBtn"); gt.textContent=d["hdr.goal"]; if(b){ gt.appendChild(document.createTextNode(" ")); gt.appendChild(b); } }
+    var cb=document.getElementById("cartBtn");
+    if(cb){ var n=cb.textContent.match(/[٠-٩\d]+/); cb.textContent=(d["btn.cart"]||"")+" ("+(n?n[0]:"٠")+")"; }
+    document.documentElement.lang=(LANG==="en"?"en":"ar");
+    document.documentElement.dir=(LANG==="en"?"ltr":"rtl");
+  }
+  function setLang(l){
+    LANG=(l==="en")?"en":"ar";
+    try{ localStorage.setItem("aq_lang",LANG); }catch(e){}
+    applyLangStrings();
+    updateTabCounts();
+  }
   var TABTOTAL={};
   var APTF={deal:"all",ptype:"all",kind:"all",finish:"all"};
   var DEAL_L={sale:"تمليك",rent:"إيجار"};
@@ -2935,6 +2966,10 @@
   loadCart(); renderCartBtn();
   loadHist().then(function(){ if(isCartOpen()) renderCartPanel(); });
   loadFx().then(function(){ renderStores(); renderCatChips(); renderOffers(); if(CROSS) renderCmp(); });
+  fetch("i18n.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;})
+    .then(function(j){ if(j){ I18N=j; try{ LANG=localStorage.getItem("aq_lang")||"ar"; }catch(e){} applyLangStrings(); } }).catch(function(){});
+  var lb=document.getElementById("langBtn");
+  if(lb) lb.onclick=function(){ setLang(LANG==="en"?"ar":"en"); };
   renderResults();
   primeCounts();
   $("cartBtn").onclick=openCart;
