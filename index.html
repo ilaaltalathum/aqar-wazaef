@@ -563,7 +563,6 @@
       <a id="hGold" class="hchip" href="#gold">الدهب <b>—</b></a>
       <span id="hNew" class="hchip">جديد من آخر زيارة <b>—</b></span>
     </div>
-    <p class="tagline2" style="margin:6px auto 0;max-width:640px;font-size:.95rem;line-height:1.6;color:rgba(255,255,255,.92)">كل اللي بتدوّر عليه في مكان واحد: عقارات وأراضي ووظايف وأسعار وعروض وأخبار — بلينك الأصل، وبمصدر وتاريخ لكل رقم.</p>
     <div class="hdrbtns">
       <button type="button" id="langBtn" class="langbtn" aria-label="تغيير اللغة">EN</button>
       <button type="button" class="hbtn" id="themeBtn" aria-label="الوضع الليلي">☾ ليلي</button>
@@ -877,7 +876,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1321-6ab499";
+  var BUILD = "2026-12-23-1323-20412f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4883,7 +4882,7 @@
     var g=document.getElementById("hGold"), n=document.getElementById("hNew");
     fetch("gold.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){
       if(!g||!j) return;
-      var v=j.k21||j.gold21||(j.prices&&j.prices.k21);
+      var k=j.karat||{}, v=(k["21"]&&k["21"].sell)||j.k21||j.gold21;
       if(v){ g.innerHTML="الدهب ٢١ <b>"+Number(v).toLocaleString("ar-EG")+"</b>"; g.href=j.source_url||"#gold"; }
     }).catch(function(){});
     try{
