@@ -1014,7 +1014,28 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 @media(prefers-reduced-motion:reduce){
   .hp-sheet,.hdr-scrim{transition:none!important}
 }
+  #panel-islamic .filters{gap:4px;padding-top:0;padding-bottom:2px;}
+  #panel-islamic .filters > input{margin-bottom:0 !important;}
+  #panel-islamic #islMeta{margin:0;}
+  #panel-islamic #qs-islamic{display:none !important;}
+  #islChips{width:100%;max-width:100%;flex-direction:column;gap:2px;}
+  #islChips .fgroup{width:100%;max-width:100%;box-sizing:border-box;flex-wrap:wrap !important;overflow:visible !important;white-space:normal !important;}
+  #islChips .fgroup .chip{white-space:nowrap;max-width:100%;min-height:44px;}
+  #panel-hajj .filters{gap:4px;padding-top:0;padding-bottom:2px;}
+  #panel-hajj .filters > input{margin-bottom:0 !important;}
+  #panel-hajj #hajjMeta{margin:0;}
+  #panel-hajj #qs-hajj{display:none !important;}
+  #hajjChips{width:100%;max-width:100%;}
+  #hajjChips .fgroup{width:100%;max-width:100%;box-sizing:border-box;flex-wrap:wrap !important;overflow:visible !important;white-space:normal !important;}
+  #hajjChips .fgroup .chip{white-space:nowrap;max-width:100%;min-height:44px;}
 #secbar{display:none!important}
+  #panel-courses .filters > input{margin-bottom:0 !important;}
+  #panel-courses .filters{gap:4px;padding-top:0;padding-bottom:2px;}
+  #panel-courses .filters > .chip.clearf{display:none;}
+  #coursesChips .fgroup{width:100%;max-width:100%;box-sizing:border-box;flex-wrap:wrap !important;overflow:visible !important;white-space:normal !important;}
+  #coursesChips .fgroup .chip{white-space:nowrap;max-width:100%;}
+  #coursesChips .chip{min-height:44px;}
+  #panel-courses .filters > .chips{margin:0;}
 </style>
 </head>
 <body>
@@ -1427,10 +1448,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           <option value="stars-desc">أعلى نجوم فندق</option>
         </select>
       </div>
-      <div class="chips" id="hajjChips"></div>
+      <button type="button" id="hajjFiltersBtn" aria-expanded="false" style="width:100%;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:44px">الفلاتر ▾</button>
+      <div class="chips" id="hajjChips" style="display:none"></div>
       <div class="resultcount" id="hajjMeta">بيتحمّل…</div>
-      <div class="pnote" id="hajjNote" style="margin-top:6px;font-size:.78rem"></div>
     </div>
+    <div class="pnote" id="hajjNote" style="margin:6px 0 10px;font-size:.78rem"></div>
     <div class="grid" id="hajjBody" style="padding-bottom:150px"></div>
     <div id="hajjExtra" style="max-width:900px;margin:14px auto"></div>
   </section>
@@ -1447,19 +1469,21 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         <select id="islReciter" aria-label="اختار القارئ"></select>
         <button type="button" id="islBack" class="btnsearch">المشايخ</button>
       </div>
-      <div class="chips" id="islChips"></div>
-      <div class="row2">
-        <input type="search" id="islQ" placeholder="دوّر على سورة بالاسم…" aria-label="بحث في السور">
+      <button type="button" id="islFiltersBtn" aria-expanded="false" style="width:100%;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:44px">الفلاتر ▾</button>
+      <div class="chips" id="islChips" style="display:none"></div>
+      <div class="row2" style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap">
+        <input type="search" id="islQ" placeholder="دوّر على سورة بالاسم…" aria-label="بحث في السور" style="flex:1 1 auto;min-width:0;min-height:44px">
+        <div class="resultcount" id="islMeta" style="flex:0 0 auto;margin:0;white-space:nowrap">بيتحمّل…</div>
       </div>
-      <div class="resultcount" id="islMeta">بيتحمّل…</div>
     </div>
     <div class="grid" id="islBody"></div>
   </section>
 
   <section id="panel-courses" hidden>
-    <div class="filters"><div class="chips" id="coursesChips"></div><div class="resultcount" id="coursesMeta"></div>
-      <div class="row2" style="margin:8px 0">
-        <select id="coursesSort" aria-label="ترتيب الكورسات"><option value="default">الافتراضي</option><option value="old">أقرب ميعاد</option><option value="new">الأحدث</option><option value="complete">الأكمل</option></select>
+    <div class="filters" style="gap:6px"><button type="button" id="coursesFiltersBtn" aria-expanded="false" style="width:100%;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:44px">الفلاتر ▾</button><div class="chips" id="coursesChips" style="display:none"></div>
+      <div class="row2" style="margin:0;display:flex;align-items:center;gap:8px;flex-wrap:nowrap">
+        <div class="resultcount" id="coursesMeta" style="margin:0;flex:1 1 auto;min-width:0"></div>
+        <select id="coursesSort" aria-label="ترتيب الكورسات" style="flex:0 0 auto;max-width:52%;min-height:44px"><option value="default">الافتراضي</option><option value="old">أقرب ميعاد</option><option value="new">الأحدث</option><option value="complete">الأكمل</option></select>
       </div>
 </div>
     <div class="grid" id="coursesBody"></div>
@@ -1585,7 +1609,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0039-4b7f18";
+  var BUILD = "2026-12-24-0043-88662e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5200,43 +5224,107 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
     return fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear()); }
   var COURSE_WARN={"mcit-digilians-3":"البوابة مش متاحة وقت الفحص — جرّب تاني"};
-  var COURSEF={cost:"all",mode:"all",status:"all"};
+  var COURSEF={cost:"all",mode:"all",status:"all",field:"all",dur:"all"}; var CF_ALL=false;
   var CMODE_L={online:"أونلاين",onsite:"حضوري",hybrid:"مختلط"};
   var CSTAT_L={open:"مفتوح",upcoming:"قريب",closed:"مقفول"};
+  var CDUR_L={short:"ساعات (أقل من ١٠)",long:"ساعات (١٠+)",months:"بالشهور",none:"مش مذكور"};
+  function courseFields(x){
+    return String(x.field||"").split("·").map(function(t){ return t.trim(); }).filter(Boolean);
+  }
+  function courseDur(x){
+    var d=String(x.duration||"").trim();
+    if(!d) return "none";
+    var latin=d.replace(/[٠-٩]/g,function(c){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(c)); });
+    if(/شهر|أشهر|شهرًا/.test(d)) return "months";
+    if(/ساعة|ساعات|دقيقة|دقائق/.test(d)){
+      var m=latin.match(/[0-9]+/);
+      if(!m) return "short";
+      var n=parseInt(m[0],10);
+      if(/ساعة|ساعات/.test(d)) return n<10?"short":"long";
+      return "short";
+    }
+    return "none";
+  }
+  function courseMatch(x, skip){
+    var paid=(x.cost==="paid"||x.paid===true);
+    if(skip!=="cost" && COURSEF.cost!=="all" && ((COURSEF.cost==="paid")!==paid)) return false;
+    if(skip!=="mode" && COURSEF.mode!=="all" && x.mode!==COURSEF.mode) return false;
+    if(skip!=="status" && COURSEF.status!=="all" && x.status!==COURSEF.status) return false;
+    if(skip!=="field" && COURSEF.field!=="all" && courseFields(x).indexOf(COURSEF.field)<0) return false;
+    if(skip!=="dur" && COURSEF.dur!=="all" && courseDur(x)!==COURSEF.dur) return false;
+    return true;
+  }
   function renderCourses(mode){
+    var cfb=$("coursesFiltersBtn"), cch=$("coursesChips");
+    if(cfb && cch && !cfb.dataset.wired){ cfb.dataset.wired="1"; cfb.onclick=function(){ var open=cch.style.display!=="none"; cch.style.display=open?"none":"flex"; cfb.setAttribute("aria-expanded",open?"false":"true"); cfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
     var chips=$("coursesChips");
     function buildChips(all){
       if(!chips) return;
       chips.innerHTML="";
-      var groups=[
+      chips.style.flexDirection="column"; chips.style.gap="2px"; chips.style.width="100%"; chips.style.maxWidth="100%";
+      function rowFor(label){
+        var row=el("div","fgroup");
+        row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;scroll-snap-type:none";
+        row.appendChild(el("span","flabel",label));
+        chips.appendChild(row);
+        return row;
+      }
+      function allChip(row,key){
+        var n=all.filter(function(x){ return courseMatch(x,key); }).length;
+        var ac=el("button","chip"+(COURSEF[key]==="all"?" active":""),"الكل"+fmt(n));
+        ac.type="button"; ac.onclick=function(){ COURSEF[key]="all"; renderCourses(mode); };
+        row.appendChild(ac);
+      }
+      var single=[
         {k:"cost",label:"السعر",get:function(x){return (x.cost==="paid"||x.paid===true)?"paid":"free";},map:{free:"مجاني",paid:"بمقابل"}},
         {k:"mode",label:"النوع",get:function(x){return x.mode||null;},map:CMODE_L},
-        {k:"status",label:"الحالة",get:function(x){return x.status||null;},map:CSTAT_L}
+        {k:"status",label:"الحالة",get:function(x){return x.status||null;},map:CSTAT_L},
+        {k:"dur",label:"المدة",get:function(x){return courseDur(x);},map:CDUR_L}
       ];
-      groups.forEach(function(g){
-        var vals={}; all.forEach(function(x){ var v=g.get(x); if(v) vals[v]=(vals[v]||0)+1; });
-        if(Object.keys(vals).length<2) return;
-        var row=el("div","fgroup"); row.appendChild(el("span","flabel",g.label));
-        var ac=el("button","chip"+(COURSEF[g.k]==="all"?" active":""),"الكل"+fmt(all.length));
-        ac.type="button"; ac.onclick=function(){ COURSEF[g.k]="all"; renderCourses(mode); }; row.appendChild(ac);
-        Object.keys(vals).forEach(function(v){
-          var b=el("button","chip"+(COURSEF[g.k]===v?" active":""),(g.map[v]||v)+fmt(vals[v]));
-          b.type="button"; b.onclick=function(){ COURSEF[g.k]=v; renderCourses(mode); }; row.appendChild(b);
+      single.forEach(function(g){
+        var vals={};
+        all.forEach(function(x){ if(!courseMatch(x,g.k)) return; var v=g.get(x); if(v) vals[v]=(vals[v]||0)+1; });
+        var keys=Object.keys(vals);
+        if(keys.length<2) return;
+        var row=rowFor(g.label);
+        allChip(row,g.k);
+        keys.sort(function(a,b){ return vals[b]-vals[a]; }).forEach(function(v){
+          var n=vals[v]||0;
+          var b=el("button","chip"+(COURSEF[g.k]===v?" active":""),(g.map[v]||v)+fmt(n));
+          b.type="button";
+          if(!n && COURSEF[g.k]!==v){ b.disabled=true; b.style.opacity=".45"; }
+          else b.onclick=function(){ COURSEF[g.k]=v; renderCourses(mode); };
+          row.appendChild(b);
         });
-        chips.appendChild(row);
       });
+      var topics={};
+      all.forEach(function(x){ if(!courseMatch(x,"field")) return; courseFields(x).forEach(function(t){ topics[t]=(topics[t]||0)+1; }); });
+      var tkeys=Object.keys(topics);
+      if(tkeys.length>=2){
+        var trow=rowFor("المجال");
+        allChip(trow,"field");
+        var tlim=CF_ALL?tkeys.length:8;
+        tkeys.sort(function(a,b){ return topics[b]-topics[a]; }).slice(0,tlim).forEach(function(t){
+          var n=topics[t]||0;
+          var lab=t.length>22?(t.slice(0,20)+"…"):t;
+          var b=el("button","chip"+(COURSEF.field===t?" active":""),lab+fmt(n));
+          b.type="button"; b.title=t;
+          if(!n && COURSEF.field!==t){ b.disabled=true; b.style.opacity=".45"; }
+          else b.onclick=function(){ COURSEF.field=t; renderCourses(mode); };
+          trow.appendChild(b);
+        });
+        if(tkeys.length>8){
+          var xb=el("button","chip",CF_ALL?"أقل ▴":("كل المجالات"+fmt(tkeys.length)+" ▾"));
+          xb.type="button"; xb.onclick=function(){ CF_ALL=!CF_ALL; renderCourses(mode); };
+          trow.appendChild(xb);
+        }
+      }
     }
     var box=$("coursesBody"); if(!box) return;
     loadJson("courses.json").then(function(j){
       var all=Array.isArray(j)?j:(j.items||[]);
       buildChips(all);
-      var items0=all.filter(function(x){
-        var paid=(x.cost==="paid"||x.paid===true);
-        if(COURSEF.cost!=="all" && ((COURSEF.cost==="paid")!==paid)) return false;
-        if(COURSEF.mode!=="all" && x.mode!==COURSEF.mode) return false;
-        if(COURSEF.status!=="all" && x.status!==COURSEF.status) return false;
-        return true;
-      });
+      var items0=all.filter(function(x){ return courseMatch(x,null); });
       var items=genericSort(items0,"courses",{date:["apply_closes_at","apply_opens_at"],fields:["title","provider","field","duration","mode","city","cost","apply_url","description"]});
       box.innerHTML="";
       if(!items.length){ box.innerHTML='<div class="empty">مفيش برامج في القسم ده دلوقتي.</div>'; }
@@ -5266,7 +5354,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         c.appendChild(el("div","posted","اتأكدنا منه: "+arDate(x.checked_at)));
         box.appendChild(c);
       });
-      var m=$("coursesMeta"); if(m) m.textContent=fmt(items.length)+" برنامج";
+      var m=$("coursesMeta"); if(m) m.textContent=fmt(items.length)+" برنامج"+(items.length<all.length?(" من "+fmt(all.length)):"");
       arabize(box);
     }).catch(function(){ box.innerHTML='<div class="empty">مفيش بيانات كورسات متاحة دلوقتي.</div>'; });
   }
@@ -5773,7 +5861,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     state.subAreas=[]; state.fRooms=[]; state.fFinish=[]; state.fDeal=[]; state.aptShown=24; state.sort="new";
     JOBF={mode:"all",country:"all",accepts:"all"};
     CLOTHF={shop:"all"};
-    COURSEF={cost:"all",mode:"all",status:"all"};
+    COURSEF={cost:"all",mode:"all",status:"all",field:"all",dur:"all"}; CF_ALL=false;
     GOVF={auth:"all"};
     state.discMin=0; state.cat="all"; state.store="all"; state.qo=""; state.qj=""; state.q="";
     state.pmin=null; state.pmax=null; state.sinceDays=0; state.priceBand="all"; state.ppmBand="all";
@@ -5799,7 +5887,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     try{ CLOTHF={shop:"all"}; state.gender="all"; state.shoeGender="all"; }catch(e){}
     try{ JWF={kind:"all",karat:"all",shop:"all",wt:"all",disc:"all",sort:"default",shown:60}; }catch(e){}
     try{ NF={date:"all",scope:"all",cat:"all",src:"all",q:"",shown:30}; }catch(e){}
-    try{ GOVF={auth:"all"}; COURSEF={cost:"all",mode:"all",status:"all"}; JOBF={mode:"all",country:"all",accepts:"all"}; }catch(e){}
+    try{ GOVF={auth:"all"}; COURSEF={cost:"all",mode:"all",status:"all",field:"all",dur:"all"}; CF_ALL=false; JOBF={mode:"all",country:"all",accepts:"all"}; }catch(e){}
     renderClothes("all"); renderCourses("all"); renderGovJobs("all"); renderOffers();
     try{ renderJewel("all"); }catch(e){}
     try{ renderNews(); }catch(e){}
@@ -8163,6 +8251,7 @@ var FXOFF=(function(){
   var q=document.getElementById("islQ"), body=document.getElementById("islBody"), meta=document.getElementById("islMeta"),
       chips=document.getElementById("islChips"), back=document.getElementById("islBack"), sel=document.getElementById("islReciter");
   var RECITERS=[], SHEIKHS=[], SUWAR=[], CUR=null, MODE="surahs", STARTED=false;
+  var ISLF={type:"all", juz:"all"};
   var LS_REC="aq_quran_reciter", LS_DUR="aq_quran_dur", LS_LAST="aq_last_surah";
   var DUR={}, AUD=null, ST={n:0,url:"",state:"idle"}, SW=false, DRAG=false;
   function L(){ try{ return localStorage.getItem("aq_lang")==="en"?"en":"ar"; }catch(e){ return "ar"; } }
@@ -8231,6 +8320,43 @@ var FXOFF=(function(){
       b.onclick=function(){ setReciter(r.moshaf_id); };
       chips.appendChild(b);
     });
+    if(MODE==="surahs" && SUWAR.length){
+      var all=SUWAR;
+      function sJuz(x){ var pg=x.start_page||1; if(pg<=200) return "j1"; if(pg<=400) return "j2"; return "j3"; }
+      function sType(x){ return x.type==="makki"?"makki":"madani"; }
+      function sPass(x,skip){
+        if(skip!=="type" && ISLF.type!=="all" && sType(x)!==ISLF.type) return false;
+        if(skip!=="juz" && ISLF.juz!=="all" && sJuz(x)!==ISLF.juz) return false;
+        return true;
+      }
+      function rowFor(label){
+        var row=document.createElement("div"); row.className="fgroup";
+        row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;scroll-snap-type:none";
+        var sp=document.createElement("span"); sp.className="flabel"; sp.textContent=label;
+        row.appendChild(sp); chips.appendChild(row); return row;
+      }
+      function addGroup(label,key,get,map){
+        var vals={};
+        all.forEach(function(x){ if(!sPass(x,key)) return; var v=get(x); vals[v]=(vals[v]||0)+1; });
+        var keys=Object.keys(vals); if(keys.length<2) return;
+        var row=rowFor(label);
+        var n0=all.filter(function(x){ return sPass(x,key); }).length;
+        var ac=document.createElement("button"); ac.type="button"; ac.className="chip"+(ISLF[key]==="all"?" active":"");
+        ac.textContent=T("الكل","All")+" "+fmtN(n0);
+        ac.onclick=function(){ ISLF[key]="all"; fillChips(); renderSurahs(); };
+        row.appendChild(ac);
+        keys.sort(function(a,b){ return vals[b]-vals[a]; }).forEach(function(v){
+          var n=vals[v]||0;
+          var b=document.createElement("button"); b.type="button";
+          b.className="chip"+(ISLF[key]===v?" active":""); b.textContent=(map[v]||v)+" "+fmtN(n);
+          if(!n && ISLF[key]!==v){ b.disabled=true; b.style.opacity=".45"; }
+          else b.onclick=function(){ ISLF[key]=v; fillChips(); renderSurahs(); };
+          row.appendChild(b);
+        });
+      }
+      addGroup(T("نوع السورة","Revelation"),"type",sType,{makki:T("مكية","Makki"),madani:T("مدنية","Madani")});
+      addGroup(T("الجزء","Juz"),"juz",sJuz,{j1:T("١–١٠","1–10"),j2:T("١١–٢٠","11–20"),j3:T("٢١–٣٠","21–30")});
+    }
     try{
       var on=chips.querySelector(".chip.active");
       if(on){ var cr=chips.getBoundingClientRect(), br=on.getBoundingClientRect();
@@ -8247,12 +8373,14 @@ var FXOFF=(function(){
     if(!CUR){ setMeta(T("القرآن مش متاح دلوقتي","Quran unavailable right now")); return; }
     var nq=((q&&q.value)||"").trim().toLowerCase();
     var list=SUWAR.slice().sort(function(a,b){ return a.number-b.number; });
+    if(ISLF.type!=="all") list=list.filter(function(x){ return (x.type==="makki"?"makki":"madani")===ISLF.type; });
+    if(ISLF.juz!=="all") list=list.filter(function(x){ var pg=x.start_page||1; var j=(pg<=200)?"j1":((pg<=400)?"j2":"j3"); return j===ISLF.juz; });
     if(nq) list=list.filter(function(s){
       return String(s.number).indexOf(nq)>=0 ||
         String(s.name_ar||"").toLowerCase().indexOf(nq)>=0 ||
         String(s.name_en||"").toLowerCase().indexOf(nq)>=0;
     });
-    setMeta(fmtN(list.length)+" "+T("سورة","surahs")+" · "+T("القارئ","Reciter")+": "+nm(CUR));
+    setMeta(fmtN(list.length)+" "+T("سورة","surahs")+(list.length<SUWAR.length?(" "+T("من","of")+" "+fmtN(SUWAR.length)):"")+" · "+T("القارئ","Reciter")+": "+nm(CUR));
     var h=[];
     list.forEach(function(s){
       var n=s.number, url=urlFor(CUR,n), d=durOf(CUR,n);
@@ -8433,6 +8561,8 @@ var FXOFF=(function(){
     if(MODE==="surahs"){ renderReciters(); }
     else { if(q) q.value=""; renderSurahs(); }
   };
+  var ifb=document.getElementById("islFiltersBtn"), ich=document.getElementById("islChips");
+  if(ifb&&ich){ ifb.onclick=function(){ var open=ich.style.display!=="none"; ich.style.display=open?"none":"flex"; ifb.setAttribute("aria-expanded",open?"false":"true"); ifb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
   if(q) q.addEventListener("input",function(){ clearTimeout(q._t); q._t=setTimeout(function(){ if(MODE==="surahs") renderSurahs(); else renderReciters(); },180); });
   window.__islStop=stop;
   window.addEventListener("aq-lang",function(){
@@ -8528,6 +8658,7 @@ var FXOFF=(function(){
       q=document.getElementById("hajjQ"), sortSel=document.getElementById("hajjSort"), chips=document.getElementById("hajjChips"),
       extra=document.getElementById("hajjExtra");
   var D=null, STARTED=false, CURCO="all";
+  var HAJJF={co:"all",stars:"all",nights:"all",price:"all",airline:"all"}; var HJ_ALL=false;
   function L(){ try{ return localStorage.getItem("aq_lang")==="en"?"en":"ar"; }catch(e){ return "ar"; } }
   function T(ar,en){ return L()==="en"?en:ar; }
   function fmtN(n){ var s=String(n==null?"":n); return L()==="en"?s:s.replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
@@ -8537,17 +8668,68 @@ var FXOFF=(function(){
     return fetch("hajj.json",{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
       .then(function(j){ D=j; render(); });
   }
+  var HSTARS_L={"5":"٥ نجوم","4":"٤ نجوم","3":"٣ نجوم","2":"٢ نجوم","none":"غير مذكور"};
+  var HNIGHTS_L={short:"٧ ليالي أو أقل",mid:"٨–١٠ ليالي",long:"١١+ ليلة",none:"غير مذكور"};
+  var HPRICE_L={p1:"أقل من ٦٠ ألف",p2:"٦٠–١٠٠ ألف",p3:"١٠٠ ألف وأكتر",none:"غير مذكور"};
+  function hNights(x){ var t=(x.makkah_nights||0)+(x.madinah_nights||0); if(!t) return "none"; if(t<=7) return "short"; if(t<=10) return "mid"; return "long"; }
+  function hPrice(x){ var v=x.price_egp; if(!v) return "none"; if(v<60000) return "p1"; if(v<100000) return "p2"; return "p3"; }
+  function hStars(x){ var v=x.makkah_hotel_stars; return (v===null||v===undefined||v==="")?"none":String(v); }
+  function hPass(x,skip){
+    if(skip!=="co" && HAJJF.co!=="all" && x.company_name!==HAJJF.co) return false;
+    if(skip!=="stars" && HAJJF.stars!=="all" && hStars(x)!==HAJJF.stars) return false;
+    if(skip!=="nights" && HAJJF.nights!=="all" && hNights(x)!==HAJJF.nights) return false;
+    if(skip!=="price" && HAJJF.price!=="all" && hPrice(x)!==HAJJF.price) return false;
+    if(skip!=="airline" && HAJJF.airline!=="all" && (x.airline||"none")!==HAJJF.airline) return false;
+    return true;
+  }
   function companiesChips(){
-    if(!chips||!D) return; chips.innerHTML="";
-    var all=document.createElement("button"); all.type="button"; all.className="chip"+(CURCO==="all"?" active":"");
-    all.textContent=T("كل الشركات","All companies")+" "+fmtN((D.companies||[]).length);
-    all.onclick=function(){ CURCO="all"; companiesChips(); render(); }; chips.appendChild(all);
-    (D.companies||[]).slice(0,14).forEach(function(c){
-      var b=document.createElement("button"); b.type="button"; b.className="chip"+(CURCO===c.name_ar?" active":"");
-      b.textContent=c.name_ar+" "+fmtN(c.packages_count||0);
-      b.onclick=function(){ CURCO=(CURCO===c.name_ar?"all":c.name_ar); companiesChips(); render(); };
-      chips.appendChild(b);
-    });
+    if(!chips||!D) return;
+    var all=(D.packages||[]);
+    chips.innerHTML="";
+    chips.style.flexDirection="column"; chips.style.gap="2px"; chips.style.width="100%"; chips.style.maxWidth="100%";
+    function rowFor(label){
+      var row=document.createElement("div"); row.className="fgroup";
+      row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;scroll-snap-type:none";
+      var sp=document.createElement("span"); sp.className="flabel"; sp.textContent=label; row.appendChild(sp);
+      chips.appendChild(row); return row;
+    }
+    function allChip(row,key){
+      var n=all.filter(function(x){ return hPass(x,key); }).length;
+      var b=document.createElement("button"); b.type="button"; b.className="chip"+(HAJJF[key]==="all"?" active":"");
+      b.textContent=T("الكل","All")+" "+fmtN(n);
+      b.onclick=function(){ HAJJF[key]="all"; companiesChips(); render(); };
+      row.appendChild(b);
+    }
+    function addRow(label,key,get,map,limit){
+      var vals={};
+      all.forEach(function(x){ if(!hPass(x,key)) return; var v=get(x); if(v===undefined||v===null||v==="") v="none"; vals[v]=(vals[v]||0)+1; });
+      var keys=Object.keys(vals);
+      if(keys.length<2) return;
+      var row=rowFor(label);
+      allChip(row,key);
+      var sorted=keys.sort(function(a,b){ return vals[b]-vals[a]; });
+      var lim=(key==="co"&&!HJ_ALL)?Math.min(limit||8,sorted.length):sorted.length;
+      sorted.slice(0,lim).forEach(function(v){
+        var n=vals[v]||0;
+        var b=document.createElement("button"); b.type="button";
+        b.className="chip"+(HAJJF[key]===v?" active":"");
+        b.textContent=(map[v]||v)+" "+fmtN(n);
+        if(!n && HAJJF[key]!==v){ b.disabled=true; b.style.opacity=".45"; }
+        else b.onclick=function(){ HAJJF[key]=v; companiesChips(); render(); };
+        row.appendChild(b);
+      });
+      if(key==="co" && sorted.length>(limit||8)){
+        var xb=document.createElement("button"); xb.type="button"; xb.className="chip";
+        xb.textContent=HJ_ALL?"أقل ▴":(T("كل الشركات","All companies")+" "+fmtN(sorted.length)+" ▾");
+        xb.onclick=function(){ HJ_ALL=!HJ_ALL; companiesChips(); render(); };
+        row.appendChild(xb);
+      }
+    }
+    addRow(T("الشركة","Company"),"co",function(x){ return x.company_name||"none"; },{},8);
+    addRow(T("نجوم الفندق","Hotel stars"),"stars",hStars,HSTARS_L,0);
+    addRow(T("مدة الرحلة","Trip length"),"nights",hNights,HNIGHTS_L,0);
+    addRow(T("السعر","Price"),"price",hPrice,HPRICE_L,0);
+    addRow(T("الطيران","Airline"),"airline",function(x){ return x.airline||"none"; },{none:T("غير مذكور","Not stated")},6);
   }
   function render(){
     if(!D||!body) return;
@@ -8556,7 +8738,7 @@ var FXOFF=(function(){
     var pk=(D.packages||[]).slice();
     var nq=(q&&q.value||"").trim().toLowerCase();
     var rows=pk.filter(function(x){
-      if(CURCO!=="all" && x.company_name!==CURCO) return false;
+      if(!hPass(x,null)) return false;
       if(!nq) return true;
       return (String(x.company_name||"")+" "+String(x.makkah_hotel||"")).toLowerCase().indexOf(nq)>=0;
     });
@@ -8628,6 +8810,8 @@ var FXOFF=(function(){
   }
   function boot(){ if(STARTED) return; STARTED=true; load(); }
   document.querySelectorAll('.tab[data-tab="hajj"]').forEach(function(t){ t.addEventListener("click",boot); });
+  var hfb=document.getElementById("hajjFiltersBtn"), hch=document.getElementById("hajjChips");
+  if(hfb&&hch){ hfb.onclick=function(){ var open=hch.style.display!=="none"; hch.style.display=open?"none":"flex"; hfb.setAttribute("aria-expanded",open?"false":"true"); hfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
   if(q) q.addEventListener("input",function(){ clearTimeout(q._t); q._t=setTimeout(render,200); });
   if(sortSel) sortSel.onchange=render;
   window.addEventListener("aq-lang",render);
