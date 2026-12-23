@@ -1,6 +1,6 @@
 {
  "ar": {
-  "tab.apts": "شقق",
+  "tab.apts": "عقارات وأراضي",
   "tab.jobs": "وظايف",
   "tab.govjobs": "وظايف حكومية",
   "tab.offers": "عروض",
@@ -25,7 +25,7 @@
   "hdr.goal": "هدف الموقع"
  },
  "en": {
-  "tab.apts": "Flats",
+  "tab.apts": "Property",
   "tab.jobs": "Jobs",
   "tab.govjobs": "Gov jobs",
   "tab.offers": "Offers",
