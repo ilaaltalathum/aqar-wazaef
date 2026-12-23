@@ -668,7 +668,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1039-8db4eb";
+  var BUILD = "2026-12-23-1041-8e5af1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1192,9 +1192,12 @@
     var p=el("div","price",fmtMoney(r.price));
     p.setAttribute("title",String(r.price)+" ج.م"); p.setAttribute("data-num","1");
     c.appendChild(p);
-    var when=r.posted_at?(relAge(r.posted_at)||arDate(r.posted_at)):(r.posted_label||r.posted||"مش معلن");
-    var meta1=el("div","aptmeta","أعلن: "+when+" · "+(r.source||"مش معلن"));
-    c.appendChild(meta1);
+    var lbl=(r.posted_label||"").trim();
+    var when=lbl||(r.posted_at?(relAge(r.posted_at)||arDate(r.posted_at)):"مش معلن");
+    c.appendChild(el("div","aptmeta","أعلن: "+when+" · "+(r.source||"مش معلن")));
+    var pd="تاريخ النشر مش معلن";
+    if(r.posted_at){ var pdt=new Date(r.posted_at); if(!isNaN(pdt.getTime())) pd=(r.posted_precision==="day")?arDate(r.posted_at):(arDate(r.posted_at)+" · "+fmt(pdt.getHours())+":"+("0"+pdt.getMinutes()).slice(-2)); }
+    c.appendChild(el("div","aptmeta","نُشر: "+pd));
     var txt=(r.desc||"").trim();
     c.appendChild(el("p","desc"+(txt?" open":" empty"), txt?("الوصف: "+txt):"الوصف: مش معلن"));
     function num(v){ return v!==null&&v!==undefined&&v!==""&&!isNaN(Number(v)); }
