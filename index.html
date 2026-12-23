@@ -856,7 +856,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1300-7db77f";
+  var BUILD = "2026-12-23-1303-09c6e6";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4812,7 +4812,7 @@
         a.appendChild(inn);
         a.addEventListener("click",function(ev){
           var t=document.querySelector('.tab[data-tab="'+sc.key+'"]');
-          if(t){ ev.preventDefault(); t.click(); t.scrollIntoView({block:"center",behavior:"smooth"}); }
+          if(t){ ev.preventDefault(); t.dispatchEvent(new MouseEvent("click",{bubbles:true})); t.scrollIntoView({block:"center",behavior:"smooth"}); }
         });
         host.appendChild(a);
       });
@@ -4907,7 +4907,7 @@
     function leaveWall(){ document.body.classList.remove("wallmode"); }
     document.addEventListener("click",function(ev){
       var t=ev.target.closest? ev.target.closest(".tab,.stile"):null;
-      if(t) leaveWall();
+      if(t && (ev.isTrusted || ev.__nav)) leaveWall();
     },true);
     var all=document.getElementById("navlist");
     if(all){ document.addEventListener("click",function(ev){
@@ -4935,7 +4935,7 @@
         var a=document.createElement("a"); a.href="#"+key; a.setAttribute("data-dkey",key);
         var s1=document.createElement("span"); s1.textContent=nm; a.appendChild(s1);
         var s2=document.createElement("span"); s2.className="dc"; s2.textContent=cnt; a.appendChild(s2);
-        a.addEventListener("click",function(ev){ ev.preventDefault(); close(); t.click(); mark(key); window.scrollTo({top:Math.max(0,(document.getElementById("swall")||{offsetTop:0}).offsetTop+220),behavior:"smooth"}); });
+        a.addEventListener("click",function(ev){ ev.preventDefault(); ev.__nav=true; close(); var _e=new MouseEvent("click",{bubbles:true}); t.dispatchEvent(_e); mark(key); window.scrollTo({top:Math.max(0,(document.getElementById("swall")||{offsetTop:0}).offsetTop+220),behavior:"smooth"}); });
         list.appendChild(a);
       });
       mark(location.hash.replace("#","").split("?")[0]||"apts");
