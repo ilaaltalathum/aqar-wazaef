@@ -876,7 +876,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1325-026ed4";
+  var BUILD = "2026-12-23-1328-9a732e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4918,7 +4918,9 @@
 
   // generic per-tab search (delegated: works even if a panel re-renders)
   (function(){
+    var PIDA={initiatives:"init",govsvc:"gov",apts:"apt"};
     function applyFilter(panelId, q){
+      panelId=PIDA[panelId]||panelId;
       var panel=document.getElementById("panel-"+panelId); if(!panel) return 0;
       var host=panel.querySelector(".grid")||panel.querySelector('[id$="Body"]')||panel;
       var nq=String(q||"").toLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[\u0623\u0625\u0622]/g,"ا").replace(/\u0649/g,"ي").replace(/\u0629/g,"ه").replace(/\s+/g," ").trim();
@@ -4937,6 +4939,26 @@
       clearTimeout(el._t); el._t=setTimeout(function(){ applyFilter(pid, el.value); },120);
     },true);
     window.__tabFilter=applyFilter;
+    // zero-count chips are not clickable, anywhere, after any render
+    (function(){
+      var t=null;
+      function zero(c){
+        if(c.disabled) return true;
+        var tx=(c.textContent||"").replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660);}).trim();
+        var m=tx.match(/(\d[\d,\.]*)\s*$/); if(!m) return false;
+        var n=parseInt(m[1].replace(/[^\d]/g,""),10);
+        return n===0;
+      }
+      function pass(){
+        [].slice.call(document.querySelectorAll(".chip")).forEach(function(c){
+          if(/^الكل/.test((c.textContent||"").trim())) return;
+          if(zero(c)){ c.disabled=true; c.style.opacity=".45"; c.style.cursor="default"; }
+        });
+      }
+      new MutationObserver(function(){ clearTimeout(t); t=setTimeout(pass,150); }).observe(document.body,{childList:true,subtree:true});
+      document.addEventListener("click",function(){ setTimeout(pass,200); },true);
+      setTimeout(pass,1500);
+    })();
     var ids=["jobs","govjobs","initiatives","health","govsvc","gold","jewel","clothes","shoes","housing","courses","news","used","cmp"];
     var map={"jobs":"jobs","cmp":"cmpBody","govjobs":"govJobsBody","initiatives":"initBody","health":"healthBody","govsvc":"gsvcBody","gold":"goldBody","jewel":"jewelBody","clothes":"clothesBody","shoes":"shoesBody","housing":"housingBody","courses":"coursesBody","news":"newsBody","used":"usedBody"};
     ids.forEach(function(id){
