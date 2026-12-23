@@ -903,7 +903,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1507-44e456";
+  var BUILD = "2026-12-23-1509-b28cc7";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1989,13 +1989,23 @@
   function ensureStoreFull(name){
     if(!name||name==="all") return Promise.resolve();
     var st=state.data.stores.filter(function(y){ return y.name===name; })[0];
-    if(!st || !st._partial || st._loading) return Promise.resolve();
+    if(!st) return Promise.resolve();
+    if(st._full) return Promise.resolve();
+    if(st._loading) return st._loadingP||Promise.resolve();
+    if(!st._file){
+      return loadJson("offers/index.json").then(function(j){
+        var m=((j&&j.stores)||[]).filter(function(x){ return x.name===st.name; })[0];
+        if(m&&m.file){ st._file=m.file; st._count=m.count; }
+        return ensureStoreFull(name);
+      }).catch(function(){});
+    }
     st._loading=true;
-    return fetch(st._file+"?v="+encodeURIComponent(BUILD),{cache:"no-store"})
+    st._loadingP=fetch(st._file+"?v="+encodeURIComponent(BUILD),{cache:"no-store"})
       .then(function(r){ return r.ok?r.json():null; })
-      .then(function(sd){ if(sd){ st.offers=sd.offers||[]; st._partial=false; } })
-      .catch(function(){})
+      .then(function(sd){ if(sd){ var arr=sd.offers||sd.items||[]; st.offers=arr; st._count=arr.length; st._partial=false; st._full=true; } })
+      .catch(function(e){ console.warn("store load",name,e); })
       .then(function(){ st._loading=false; renderStores(); renderCatChips(); renderOffers(); });
+    return st._loadingP;
   }
   function ensureOffers(){
     if(stores().length && stores().some(function(x){return (x.offers||[]).length;})){ offersLoaded=true; return Promise.resolve(); }
