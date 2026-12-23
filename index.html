@@ -1009,8 +1009,12 @@
     }catch(e){ var hh=d.getHours(), mm=d.getMinutes(); return (((hh%12)||12)+"")+":"+((mm<10?"0":"")+mm)+(hh<12?" ص":" م"); }
   }
   var DATA_URL = "data.json";
+  function APT_INDEX_URL(){
+    try{ var q=new URLSearchParams(location.search).get("aptidx"); if(q && /^apt\/[A-Za-z0-9._-]+\.json$/.test(q)) return q; }catch(e){}
+    return "apt/index.json";
+  }
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1911-d453a8";
+  var BUILD = "2026-12-23-1915-d3dbd6";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4465,7 +4469,7 @@
   }
   var APT_SPLIT=false;
   function loadAptIndex(){
-    return loadJson("apt/index.json").then(function(j){
+    return loadJson(APT_INDEX_URL()).then(function(j){
       var items=(j&&j.items)||[];
       if(!items.length) return null;
       var mapped=items.map(function(x){
