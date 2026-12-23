@@ -343,6 +343,9 @@
   .goalbtn{display:none;margin-inline-start:8px;border:1px solid var(--line);background:#fff;color:var(--brand-2);font-family:inherit;font-weight:700;font-size:.72rem;padding:4px 10px;border-radius:999px;cursor:pointer}
   .morewrap{grid-column:1/-1;display:flex;justify-content:center;padding:6px 0 2px}
   .grid>button.pbtn{grid-column:1/-1;justify-self:center;margin:8px 0}
+  .fgroup{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+  .flabel{font-size:.72rem;font-weight:800;color:var(--muted);min-width:52px}
+  .aptdet{margin-top:4px}
 </style>
 <script>
 (function(){try{
@@ -414,6 +417,7 @@
   <section id="panel-apts">
     <div class="filters">
       <div class="chips" id="areaChips"></div>
+      <div id="aptFields"></div>
       <div class="row2">
         <select id="sort" aria-label="ترتيب">
           <option value="price-asc">الأرخص سعرًا</option>
@@ -576,7 +580,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0757-99d896";
+  var BUILD = "2026-12-23-0758-06781b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -824,6 +828,13 @@
     return "\u2248 "+fxAmt(u)+" دولار \u00b7 \u2248 "+fxAmt(sr)+" ريال";
   }
   function fxLine(egp){ return fmtFx(egp); }
+  function fmtN(n){
+    if(n===null||n===undefined||n==="") return "";
+    var x=Number(n); if(isNaN(x)) return "";
+    var parts=String(Math.round(x*100)/100).split(".");
+    parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,"٬");
+    return ar(parts.join("."));
+  }
   function fmt(n){
     if(n===null||n===undefined||n==="") return "—";
     return ar(Number(n).toLocaleString("en-US",{useGrouping:false,maximumFractionDigits:2}));
@@ -942,6 +953,10 @@
       var pb=PB[state.ppmBand];
       list=list.filter(function(r){ var v=r.ppm; return v!==null&&v!==undefined&&v>=pb[0]&&v<pb[1]; });
     }
+    if(APTF.deal!=="all") list=list.filter(function(r){ return r.deal===APTF.deal; });
+    if(APTF.ptype!=="all") list=list.filter(function(r){ return r.property_type===APTF.ptype; });
+    if(APTF.kind!=="all") list=list.filter(function(r){ return r.apartment_kind===APTF.kind; });
+    if(APTF.finish!=="all") list=list.filter(function(r){ return r.finish===APTF.finish; });
     if(state.q){
       var q=state.q.trim().toLowerCase();
       list=list.filter(function(r){
@@ -1002,6 +1017,33 @@
     return row;
   }
   var APT_CHECKED=null;
+  function renderAptFieldChips(){
+    var host=$("aptFields"); if(!host) return;
+    host.innerHTML="";
+    var all=(state.data&&state.data.apartments)||[];
+    var groups=[
+      {k:"deal", label:"العقار", map:DEAL_L, get:function(r){return r.deal;}},
+      {k:"ptype", label:"النوع", map:PTYPE_L, get:function(r){return r.property_type;}},
+      {k:"kind", label:"الشقة", map:KIND_L, get:function(r){return r.apartment_kind;}},
+      {k:"finish", label:"التشطيب", map:FINISH_L, get:function(r){return r.finish;}}
+    ];
+    groups.forEach(function(g){
+      var vals={}; all.forEach(function(r){ var v=g.get(r); if(v) vals[v]=(vals[v]||0)+1; });
+      var keys=Object.keys(vals);
+      if(keys.length<1) return;
+      var row=el("div","fgroup");
+      row.appendChild(el("span","flabel",g.label));
+      var allChip=el("button","chip"+(APTF[g.k]==="all"?" active":""),"الكل"+fmt(all.length));
+      allChip.type="button"; allChip.onclick=function(){ APTF[g.k]="all"; renderAptFieldChips(); renderApts(); };
+      row.appendChild(allChip);
+      keys.forEach(function(v){
+        var b=el("button","chip"+(APTF[g.k]===v?" active":""),(g.map[v]||v)+fmt(vals[v]));
+        b.type="button"; b.onclick=function(){ APTF[g.k]=v; renderAptFieldChips(); renderApts(); };
+        row.appendChild(b);
+      });
+      host.appendChild(row);
+    });
+  }
   function aptCard(r){
     var c=el("article","card");
     var gal=gallery(r); if(gal) c.appendChild(gal);
@@ -1016,6 +1058,10 @@
 
     c.appendChild(p);
 
+    if(r.deal) c.appendChild(el("div","badge "+(r.deal==="rent"?"src":"hire"), DEAL_L[r.deal]||r.deal));
+    if(r.property_type) c.appendChild(el("div","posted","نوع العقار: "+(PTYPE_L[r.property_type]||r.property_type)));
+    if(r.apartment_kind) c.appendChild(el("div","posted","الشقة: "+(KIND_L[r.apartment_kind]||r.apartment_kind)));
+    if(r.finish) c.appendChild(el("div","posted","التشطيب: "+(FINISH_L[r.finish]||r.finish)));
     var meta=el("div","meta");
     var m1=el("span"); m1.appendChild(el("b",null,fmt(r.size_m2))); m1.appendChild(document.createTextNode(" م²")); meta.appendChild(m1);
     if(r.ppm){var m2=el("span"); m2.appendChild(el("b",null,fmt(r.ppm))); m2.appendChild(document.createTextNode(" جنيه/م²")); meta.appendChild(m2);}
@@ -1044,6 +1090,31 @@
       c.appendChild(mb);
     }
 
+    var det=[];
+    if(r.payment) det.push("الدفع: "+(PAY_L[r.payment]||r.payment));
+    if(r.down_payment) det.push("المقدم: "+fmtN(r.down_payment)+" ج.م");
+    if(r.down_payment_pct) det.push("نسبة المقدم: "+fmtN(r.down_payment_pct)+"٪");
+    if(r.year_built) det.push("سنة البناء: "+fmtN(r.year_built));
+    if(r.meters) det.push("العداد: "+r.meters);
+    if(r.furnished!==null&&r.furnished!==undefined) det.push("مفروش: "+(r.furnished?"أيوه":"لأ"));
+    if(r.rent_period) det.push("مدة الإيجار: "+r.rent_period);
+    if(r.deposit) det.push("التأمين: "+fmtN(r.deposit)+" ج.م");
+    if(r.floor!==null&&r.floor!==undefined) det.push("الدور: "+fmtN(r.floor));
+    if(r.ground_floor!==null&&r.ground_floor!==undefined) det.push("أرضي: "+(r.ground_floor?"أيوه":"لأ"));
+    if(r.elevator!==null&&r.elevator!==undefined) det.push("مصعد: "+(r.elevator?"فيه":"مفيش"));
+    if(r.garage!==null&&r.garage!==undefined) det.push("جراج: "+(r.garage?"فيه":"مفيش"));
+    if(r.compound_security!==null&&r.compound_security!==undefined) det.push("كومباوند وأمن: "+(r.compound_security?"فيه":"مفيش"));
+    if(r.orientation) det.push("الواجهة: "+r.orientation);
+    if(r.tenanted) det.push("الوحدة مؤجرة");
+    if(r.shop_area) det.push("مساحة المحل: "+fmtN(r.shop_area)+" م²");
+    if(r.shop_street!==null&&r.shop_street!==undefined) det.push("على الشارع: "+(r.shop_street?"أيوه":"لأ"));
+    if(det.length){
+      var db=el("div","aptdet"); db.hidden=true;
+      det.forEach(function(t){ db.appendChild(el("div","posted",t)); });
+      var dt=el("button","more","تفاصيل أكتر"); dt.type="button";
+      dt.onclick=function(){ db.hidden=!db.hidden; dt.textContent=db.hidden?"تفاصيل أكتر":"أقل"; };
+      c.appendChild(dt); c.appendChild(db);
+    }
     var foot=el("div","foot");
     foot.appendChild(relLine("نازل", r.posted||r.posted_at, "المصدر مش بينشر تاريخ الإعلان"));
     foot.appendChild(relLine("آخر تأكيد", r.checked_at||r.seen||r.updated_at||APT_CHECKED, "مش متاح"));
@@ -1055,6 +1126,7 @@
   }
 
   function renderApts(){
+    renderAptFieldChips();
     setTimeout(function(){ TABTOTAL.apts=aptFiltered().length; updateTabCounts(); },0);
     if(state.data&&state.data.apartments_updated) APT_CHECKED=state.data.apartments_updated;
     var box=$("apts"); box.innerHTML="";
@@ -2618,7 +2690,7 @@
   }
   function renderAll(){
     var y=window.scrollY;
-    renderChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers(); arabizeBody(); setStamp(); updateTabCounts(); setTimeout(updateTabCounts,1500);
+    renderChips(); renderAptFieldChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers(); arabizeBody(); setStamp(); updateTabCounts(); setTimeout(updateTabCounts,1500);
     arabize(document.body);
     window.scrollTo(0,y);
   }
@@ -2686,6 +2758,12 @@
   }
 
   var TABTOTAL={};
+  var APTF={deal:"all",ptype:"all",kind:"all",finish:"all"};
+  var DEAL_L={sale:"تمليك",rent:"إيجار"};
+  var PTYPE_L={apartment:"شقة",shop:"محل",house:"منزل"};
+  var KIND_L={standard:"عادي",duplex:"دوبليكس"};
+  var FINISH_L={finished:"متشطب",semi_finished:"نص تشطيب",red_brick:"طوب أحمر"};
+  var PAY_L={cash:"كاش",installment:"تقسيط"};
   function updateTabCounts(){
     ["apts","jobs","govjobs","offers","cmp","fx","gold","jewel","clothes","shoes","housing","courses","used"].forEach(function(t){
       var e=document.getElementById("n-"+t); if(!e) return;
@@ -2848,7 +2926,7 @@
     $("build").textContent = "الإصدار: " + (isNaN(bd.getTime()) ? BUILD : arDate(bd));
   }
   state.data={apartments:[],jobs:[],stores:[]};
-  renderChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers();
+  renderChips(); renderAptFieldChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers();
   load({initial:true,silent:true});
   loadRemote();
   setInterval(function(){load({silent:true});}, 12*60*60*1000);
