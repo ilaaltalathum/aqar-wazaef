@@ -581,7 +581,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0801-bb35b0";
+  var BUILD = "2026-12-23-0803-e7e756";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1064,11 +1064,12 @@
     if(r.apartment_kind) c.appendChild(el("div","posted","الشقة: "+(KIND_L[r.apartment_kind]||r.apartment_kind)));
     if(r.finish) c.appendChild(el("div","posted","التشطيب: "+(FINISH_L[r.finish]||r.finish)));
     var meta=el("div","meta");
-    var m1=el("span"); m1.appendChild(el("b",null,fmt(r.size_m2))); m1.appendChild(document.createTextNode(" م²")); meta.appendChild(m1);
-    if(r.ppm){var m2=el("span"); m2.appendChild(el("b",null,fmt(r.ppm))); m2.appendChild(document.createTextNode(" جنيه/م²")); meta.appendChild(m2);}
-    if(r.rooms){var m3=el("span"); m3.appendChild(el("b",null,fmt(r.rooms))); m3.appendChild(document.createTextNode(" غرف")); meta.appendChild(m3);}
-    if(r.baths){var m4=el("span"); m4.appendChild(el("b",null,fmt(r.baths))); m4.appendChild(document.createTextNode(" حمام")); meta.appendChild(m4);}
-    if(r.down){var m5=el("span"); m5.appendChild(document.createTextNode("مقدم ")); m5.appendChild(el("b",null,fmt(r.down))); meta.appendChild(m5);}
+    function num(v){ return v!==null&&v!==undefined&&v!==""&&!isNaN(Number(v)); }
+    if(num(r.size_m2)){var m1=el("span"); m1.appendChild(el("b",null,fmtN(r.size_m2))); m1.appendChild(document.createTextNode(" م²")); meta.appendChild(m1);}
+    if(num(r.ppm)){var m2=el("span"); m2.appendChild(el("b",null,fmtN(r.ppm))); m2.appendChild(document.createTextNode(" جنيه/م²")); meta.appendChild(m2);}
+    if(num(r.rooms)){var m3=el("span"); m3.appendChild(el("b",null,fmtN(r.rooms))); m3.appendChild(document.createTextNode(" غرف")); meta.appendChild(m3);}
+    if(num(r.baths)){var m4=el("span"); m4.appendChild(el("b",null,fmtN(r.baths))); m4.appendChild(document.createTextNode(" حمام")); meta.appendChild(m4);}
+    if(r.down&&!isNaN(Number(r.down))){var m5=el("span"); m5.appendChild(document.createTextNode("مقدم ")); m5.appendChild(el("b",null,fmtN(r.down))); meta.appendChild(m5);}
     c.appendChild(meta);
     c.appendChild(contactRow(r));
 
