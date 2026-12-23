@@ -24,23 +24,6 @@
     --brand:#0b6b63; --brand-2:#074540; --accent:#e08a00; --chip:#ecf5f3;
     --radius:20px; --shadow:0 1px 2px rgba(8,38,36,.05), 0 16px 36px -20px rgba(8,38,36,.3);
   }
-  html[data-theme="dark"]{
-    --bg:#0e1a19; --card:#162524; --ink:#e8f2f0; --muted:#9db4b2; --line:#233634;
-    --brand:#2fb3a4; --brand-2:#0b3d38; --accent:#f0a93a; --chip:#1b2f2d;
-    --shadow:0 1px 2px rgba(0,0,0,.5), 0 16px 36px -20px rgba(0,0,0,.75);
-  }
-  html[data-theme="dark"] .card,html[data-theme="dark"] .cmpprice,html[data-theme="dark"] .goalc{background:var(--card);border-color:var(--line)}
-  html[data-theme="dark"] .chip{background:var(--chip);color:#d6e6e3;border-color:var(--line)}
-  html[data-theme="dark"] .chip.active{background:var(--brand);color:#04211d;border-color:var(--brand)}
-  html[data-theme="dark"] .cmpline.best{background:#12332f;color:#7fe3d2}
-  html[data-theme="dark"] .cmpprice.cheap{background:#12332f;border-color:#2fb3a4}
-  html[data-theme="dark"] .cmpprice.ref,html[data-theme="dark"] .cmpwarn,html[data-theme="dark"] .cmpcheckcard{background:#33290f;border-color:#7a5c14;color:#f3d79a}
-  html[data-theme="dark"] .tagref{background:#4a3a12;color:#f3d79a}
-  html[data-theme="dark"] .goalc span,html[data-theme="dark"] .cmpwhy,html[data-theme="dark"] .cmpt,html[data-theme="dark"] .seenlbl{color:var(--muted)}
-  html[data-theme="dark"] .goaltext{color:#c9dcda}
-  html[data-theme="dark"] .cartpanel{background:var(--card)}
-  html[data-theme="dark"] .btn-refresh{background:#162524;color:#cfe9e5}
-  html[data-theme="dark"] .reqnote{background:#122a27;border-color:#25443f}
   /* strip any host chrome so the page stands alone */
   .t-Header,.t-Footer,#t_Footer,.t-Body-nav,.t-BreadcrumbRegion,.apex-page-title,
   #apexDevToolbar,.a-DevToolbar,.t-Body-header,#t_Header{display:none!important}
@@ -282,14 +265,6 @@
   .restop .ititle{font-weight:800;font-size:1rem;line-height:1.5}
   .resprice{font-size:1.15rem;font-weight:800;color:#0b6b63;white-space:nowrap;font-variant-numeric:tabular-nums}
   .resacts{display:flex;gap:8px;margin-top:2px}
-  .othumb.ph.noph{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
-  .nophlab{font-size:.78rem;color:#64748b}
-  .jobhead{display:flex;gap:10px;align-items:center;margin-bottom:6px}
-  .joblogo{overflow:hidden}
-  .joblogo{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-  .othumb.ph{display:flex;align-items:center;justify-content:center}
-  .hdrbtns{display:flex;gap:6px;margin-top:8px}
-  .hbtn{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer}
   .brand{font-size:2.1rem;letter-spacing:-.5px}
   .tagline{font-size:1rem;color:#ffd79a;font-weight:700;margin-top:2px}
   .sig{font-weight:800;color:#0b6b63}
@@ -324,23 +299,11 @@
   }
   .toast.show{opacity:.96;transform:none}
 </style>
-<script>
-(function(){try{
-  var t=localStorage.getItem("aq_theme")||"auto";
-  var d=t==="dark"||(t==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
-  if(d) document.documentElement.setAttribute("data-theme","dark");
-  document.documentElement.setAttribute("data-theme-mode",t);
-}catch(e){}})();
-</script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <h1 class="brand">لاقيهالي</h1>
-    <div class="hdrbtns">
-      <button type="button" class="hbtn" id="themeBtn" aria-label="الوضع الليلي">☾ ليلي</button>
-      <button type="button" class="hbtn" id="langBtn" aria-label="اللغة">عربي</button>
-    </div>
     <div class="tagline">دوّر مرة. شوف الكل.</div>
     <div class="sub">لاقيهالي بيجمع لك الشقق والوظايف وعروض التسوق في مكان واحد — تدوّر مرة، تشوف السعر في كل متجر، وتعرف الأرخص. وكل رقم على الموقع ليه مصدره ووقته.</div>
     <div class="gsearch">
@@ -668,7 +631,7 @@
   function fmtFx(egp){
     var v=Number(egp);
     if(!isFinite(v)||v<=0) return "";
-    return "\u2248 "+fxAmt(v*FX.usd)+" دولار \u00b7 \u2248 "+fxAmt(v*FX.sar)+" ريال";
+    return "\u2248 "+fxAmt(v*FX.sar)+" ر.س \u00b7 \u2248 "+fxAmt(v*FX.usd)+" $";
   }
   function money(n){ return fmtMoney(n).replace(/ ج\.م$/,""); }
   function amount(n){ return fmtMoney(n).replace(/ ج\.م$/,""); }
@@ -852,17 +815,7 @@
   }
   function aptCard(r){
     var c=el("article","card");
-    var gal=gallery(r);
-    if(gal) c.appendChild(gal);
-    else {
-      var noph=el("div","othumb ph noph");
-      noph.innerHTML=ICONS.box;
-      noph.style.cssText="width:100%;height:120px;border-radius:14px;margin-bottom:8px;background:#e8efed";
-      noph.title="مفيش صور للإعلان ده";
-      var lab=el("span","nophlab","مفيش صور للإعلان");
-      noph.appendChild(lab);
-      c.appendChild(noph);
-    }
+    var gal=gallery(r); if(gal) c.appendChild(gal);
     var top=el("div","top");
     top.appendChild(el("span","badge area",r.area||""));
     if(r.source) top.appendChild(el("span","badge src",r.source));
@@ -944,27 +897,10 @@
     if(j.type) top.appendChild(el("span","badge "+(j.type.indexOf("عقد")>=0?"contract":"hire"),j.type));
     if(j.location) top.appendChild(el("span","badge",j.location));
     c.appendChild(top);
-    var jh=el("div","jobhead");
-    var av=el("div","joblogo");
-    if(j.logo_url){
-      var lg=document.createElement("img");
-      lg.src=j.logo_url; lg.alt=""; lg.loading="lazy"; lg.decoding="async"; lg.setAttribute("referrerpolicy","no-referrer");
-      lg.onerror=function(){ this.parentNode.innerHTML=ICONS.job; this.parentNode.style.background=PHC[(String(j.company||"?").charCodeAt(0)||0)%PHC.length]; };
-      lg.style.cssText="width:100%;height:100%;object-fit:contain;border-radius:10px;background:#fff";
-      av.style.background="#fff"; av.appendChild(lg);
-    } else {
-      av.innerHTML=ICONS.job;
-      av.style.background=PHC[(String(j.company||"?").charCodeAt(0)||0)%PHC.length];
-    }
-    jh.appendChild(av);
-    var jt2=el("div","price",j.title); jt2.style.flex="1";
-    jh.appendChild(jt2);
-    c.appendChild(jh);
-    var when = j.posted_at ? postedLabel(j.posted_at) : (j.posted ? postedLabel(j.posted) : (j.posted_label || ""));
-    c.appendChild(el("div","posted", when ? ("نُشر: "+when) : "تاريخ الإعلان مش متاح من المصدر"));
-    if(j.salary){ var sal=el("div","meta"); var sp=el("span"); sp.appendChild(el("b",null,"الراتب: ")); sp.appendChild(document.createTextNode(String(j.salary))); sal.appendChild(sp); c.appendChild(sal); }
+    c.appendChild(el("div","price",j.title));
+    c.appendChild(el("div","posted","نُشر: "+(j.posted?postedLabel(j.posted):"تاريخ الإعلان مش متاح من المصدر")));
     var comp=el("div","meta"); var s=el("span"); s.appendChild(el("b",null,j.company||"")); comp.appendChild(s); c.appendChild(comp);
-    var jt=(j.description||j.note||"").trim();
+    var jt=(j.note||"").trim();
     var jd=el("p","desc"+(jt?"":" empty"), jt||"مفيش وصف في الإعلان");
     c.appendChild(jd);
     if(jt.length>110){
@@ -1106,13 +1042,8 @@
       state.data.stores=d.stores||[]; state.data.offers_updated=d.updated; offersLoaded=true;
     });
   }
-  var offersPromise=null, offersTries=0;
+  var offersPromise=null;
   function ensureOffers(){
-    offersTries++;
-    if(offersTries>3 && !stores().length){
-      var bx=$("storeChips");
-      if(bx) bx.innerHTML='<div class="empty">مش قادرين نحمّل العروض دلوقتي — اضغط «تحديث» أو حاول تاني بعد شوية.</div>';
-    }
     if(stores().length){ offersLoaded=true; return Promise.resolve(); }
     var done=function(){ renderStores(); renderCatChips(); renderOffers(); };
     if(offersPromise) return offersPromise.then(done);
@@ -1155,38 +1086,16 @@
     if(o.img){
       var im=document.createElement("img");
       im.className="othumb"; im.src=o.img; im.alt=""; im.loading="eager"; im.decoding="async"; im.setAttribute("referrerpolicy","no-referrer");
-      im.onerror=function(){ var fb=phBlock(letter,o.category); if(this.parentNode) this.parentNode.replaceChild(fb,this); };
+      im.onerror=function(){ var fb=phBlock(letter); if(this.parentNode) this.parentNode.replaceChild(fb,this); };
       return im;
     }
-    return phBlock(letter,o.category);
+    var fb=phBlock(letter); fb.style.background="#e5e7eb"; fb.style.color="#6b7280";
+    return fb;
   }
-  var ICONS={
-    bed:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><path d="M3 18h18"/><path d="M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg>',
-    bottle:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M9 3h6"/><path d="M10 3v3l-2 3v9a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V9l-2-3V3"/></svg>',
-    basket:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16l-1.5 9a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7L4 9Z"/><path d="M8 9l2-5M16 9l-2-5"/></svg>',
-    spray:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M8 9h7v11H8z"/><path d="M10 9V6h3"/><path d="M17 7h3M17 4h3M17 10h3"/></svg>',
-    device:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>',
-    shirt:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M9 4l3 2 3-2 4 3-2 3v9H7v-9L5 7z"/></svg>',
-    box:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8"/><path d="M12 12v8"/></svg>',
-    job:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>'
-  };
-  function iconFor(cat){
-    var t=String(cat||"");
-    if(/مراتب|أثاث|مفروشات|سرير|كنب/.test(t)) return "bed";
-    if(/ألبان|أجبان|مشروب|عصير|مياه|قهوة|شاي/.test(t)) return "bottle";
-    if(/منظف|عناية|شامبو|صابون/.test(t)) return "spray";
-    if(/إلكترون|موبايل|لابتوب|شاشة|جهاز|أدوات مطبخ/.test(t)) return "device";
-    if(/ملابس|أطفال/.test(t)) return "shirt";
-    if(/بقالة|سناكس|معلبات|خضار|فاكهة|دواجن|لحوم|مخبوز|مجمد|أسماك|بيض|مكونات/.test(t)) return "basket";
-    return "box";
-  }
-  function phBlock(letter, cat){
-    var key=iconFor(cat);
-    var b=el("div","othumb ph");
-    b.innerHTML=ICONS[key]||ICONS.box;
-    var code=(String(cat||letter||"?").charCodeAt(0))||0;
+  function phBlock(letter){
+    var b=el("div","othumb ph",letter);
+    var code=letter.charCodeAt(0)||0;
     b.style.background=PHC[code%PHC.length];
-    b.title="مفيش صورة — "+(cat||"صنف");
     return b;
   }
   var STORE_SEARCH={
@@ -1459,7 +1368,7 @@
     r.appendChild(pr);
     if(!o.ref && o.skind!=="ref"){
       var fl=fxLine(o.price);
-      if(fl){ var fxe=el("div","fxline",fl);  r.appendChild(fxe); }
+      if(fl){ var fxe=el("div","fxline",fl); fxe.setAttribute("data-num","1"); fxe.setAttribute("dir","ltr"); r.appendChild(fxe); }
     }
     var acts=el("div","acts");
     if(!o.ref && o.skind!=="ref"){
@@ -1942,7 +1851,7 @@
           row.appendChild(top);
           var meta=el("div","ostore",(it.area||"")+(it.size?(" · "+it.size+" م٢"):"")+(it.source?(" · "+it.source):"")+(it.read_at?(" · أُعلن: "+postedLabel(it.read_at)):" · تاريخ الإعلان مش متاح"));
           row.appendChild(meta);
-          var fl2=fxLine(it.price); if(fl2){ var fe2=el("div","fxline",fl2);  row.appendChild(fe2); }
+          var fl2=fxLine(it.price); if(fl2){ var fe2=el("div","fxline",fl2); fe2.setAttribute("data-num","1"); fe2.setAttribute("dir","ltr"); row.appendChild(fe2); }
           var acts=el("div","resacts");
           if(it.url){ var a=el("a","go","الإعلان ↗"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; acts.appendChild(a); }
           else acts.appendChild(el("span","badge","مفيش لينك"));
@@ -1969,7 +1878,7 @@
   }
   function renderFxNote(){
     var n=$("fxNote"); if(!n) return;
-    n.textContent="سعر الصرف: الدولار "+arD((1/FX.usd).toFixed(2))+" جنيه · الريال "+arD((1/FX.sar).toFixed(2))+" جنيه — "+fxDateLabel(FX.date);
+    n.textContent="أسعار الصرف: "+fxDateLabel(FX.date)+" · ١ ج.م = "+FX.sar.toFixed(4)+" ر.س = "+FX.usd.toFixed(4)+" $";
   }
   function loadCross(){
     if(CROSS) return Promise.resolve(CROSS);
@@ -2058,7 +1967,7 @@
         else { v=el("div","cmpv",""); v.appendChild(document.createTextNode(fmtMoney(p.price))); }
         cell.appendChild(v);
         if(!p.url){ var nl=el("div","cmpt","مفيش لينك"); cell.appendChild(nl); }
-        if(!p.ref){ var fxl=fxLine(p.price); if(fxl){ var fe=el("div","cmpt",fxl);  cell.appendChild(fe); } }
+        if(!p.ref){ var fxl=fxLine(p.price); if(fxl){ var fe=el("div","cmpt",fxl); fe.setAttribute("data-num","1"); fe.setAttribute("dir","ltr"); cell.appendChild(fe); } }
         var t=el("div","cmpt","قراءة: "+seenLabel(p.seen)); cell.appendChild(t);
         g.appendChild(cell);
       });
@@ -2188,24 +2097,6 @@
   var os=$("osort"); if(os){ os.onchange=function(){state.osort=this.value; renderOffers();}; }
   var gj=$("goJobs"); if(gj){ gj.onclick=function(){ state.qj=$("qj").value; renderJobs(); }; }
   var qjEl=$("qj"); if(qjEl){ qjEl.onkeydown=function(e){ if(e.key==="Enter"){ state.qj=this.value; renderJobs(); } }; qjEl.oninput=function(){ state.qj=this.value; renderJobs(); }; }
-  function applyTheme(t){
-    try{ localStorage.setItem("aq_theme",t); }catch(e){}
-    var d=t==="dark"||(t==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
-    if(d) document.documentElement.setAttribute("data-theme","dark");
-    else document.documentElement.removeAttribute("data-theme");
-    document.documentElement.setAttribute("data-theme-mode",t);
-    var b=$("themeBtn"); if(b) b.textContent = d? "☀ نهاري" : "☾ ليلي";
-  }
-  (function(){
-    var b=$("themeBtn"); if(!b) return;
-    b.onclick=function(){
-      var cur=localStorage.getItem("aq_theme")||"auto";
-      var next = cur==="auto" ? "dark" : (cur==="dark" ? "light" : "auto");
-      applyTheme(next);
-      toast(next==="auto"?"تلقائي — بيتبع إعداد الجهاز":(next==="dark"?"الوضع الليلي":"الوضع النهاري"));
-    };
-    applyTheme(localStorage.getItem("aq_theme")||"auto");
-  })();
   var lr=$("liveRefresh"); if(lr){ lr.onclick=doLiveRefresh; }
   var gc=$("goCmp"); if(gc){ gc.onclick=function(){ state.cmpQ=$("qcmp").value; state.cmpShown=12; renderCmp(); }; }
   var qc=$("qcmp"); if(qc){ qc.onkeydown=function(e){ if(e.key==="Enter"){ state.cmpQ=this.value; renderCmp(); } }; qc.oninput=function(){ state.cmpQ=this.value; renderCmp(); }; }
