@@ -928,7 +928,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1635-573880";
+  var BUILD = "2026-12-23-1637-017768";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5385,6 +5385,8 @@
     var tomorrow=false;
     if(!nxt){ nxt="Fajr"; nxtM=mins(cache.timings.Fajr)+1440; tomorrow=true; }
     var diff=nxtM-cur, hh=Math.floor(diff/60), mm=diff%60;
+    var num=function(n){ return (L()==="en")?String(n):String(n).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); };
+    hh=num(hh); mm=num(mm);
     var nm=NAMES[nxt]?(L()==="en"?NAMES[nxt][1]:NAMES[nxt][0]):nxt;
     var rem=T("فاضل "+hh+" ساعة "+mm+" دقيقة","in "+hh+"h "+mm+"m");
     var base=T("الصلاة الجاية: ","Next: ")+nm+" — "+rem+(tomorrow?T(" (بكرة)"," (tomorrow)"):"");
