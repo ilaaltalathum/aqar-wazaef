@@ -1,0 +1,47 @@
+{
+ "at": "2026-12-23T07:30:35+02:00",
+ "total": 27,
+ "passed": [
+  "dark-mode",
+  "area-filter",
+  "search",
+  "sort",
+  "refresh",
+  "cart",
+  "compare",
+  "lightbox",
+  "lightbox-nav",
+  "pwa-manifest",
+  "fx-equivalents",
+  "posted-age",
+  "card-stack",
+  "tab-apts",
+  "tab-jobs",
+  "tab-offers",
+  "tab-cmp",
+  "tab-fx",
+  "tab-gold",
+  "tab-jewel",
+  "tab-clothes",
+  "tab-shoes",
+  "tab-gov",
+  "tab-courses",
+  "tab-used"
+ ],
+ "failed": [
+  {
+   "id": "lang-toggle",
+   "required": true,
+   "missing": [
+    "setLang"
+   ]
+  },
+  {
+   "id": "tab-hajj",
+   "required": false,
+   "missing": [
+    "data-tab=\"hajj\""
+   ]
+  }
+ ]
+}
