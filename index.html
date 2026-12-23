@@ -243,6 +243,7 @@
   .cmpv{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums}
   .cmpt{font-size:.72rem;color:#94a3b8;font-variant-numeric:tabular-nums}
   .cmprowh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-weight:800;font-size:1.02rem}
+  .cmpcheckcard{border-color:#f0d9a8;background:#fffdf5}
   .cmpwarn{margin-top:8px;background:#fffbeb;border:1px solid #f0d9a8;border-radius:12px;padding:6px 10px;font-size:.82rem;color:#8a5a00}
   .tagref{font-size:.7rem;background:#fef3c7;color:#8a5a00;border-radius:999px;padding:1px 8px;font-weight:700}
   .tagcheap{font-size:.7rem;background:#0b6b63;color:#fff;border-radius:999px;padding:1px 8px;font-weight:700}
@@ -1485,8 +1486,8 @@
     var mode=state.cmpMode||"3";
     var chips=$("cmpChips"); chips.innerHTML="";
     var defs=[
-      {k:"3", label:"٣ متاجر وأكتر", n:rows.filter(function(r){return r.n>=3;}).length},
-      {k:"2", label:"متجرين", n:rows.filter(function(r){return r.n===2;}).length},
+      {k:"3", label:"٣ متاجر وأكتر", n:rows.filter(function(r){return r.n>=3 && !r.check;}).length},
+      {k:"2", label:"متجرين", n:rows.filter(function(r){return r.n===2 && !r.check;}).length},
       {k:"check", label:"يحتاج تحقق", n:rows.filter(function(r){return r.check;}).length}
     ];
     defs.forEach(function(d){
@@ -1504,7 +1505,7 @@
     if(cc){ cc.hidden=false; cc.textContent=fmt(list.length)+" صنف"+(mode==="check"?" · أسعار مختلفة جدًا":" · مرتب بالأرخص"); }
     if(!list.length){ box.appendChild(el("div","empty","مفيش أصناف في القسم ده.")); arabizeBody(); return; }
     list.forEach(function(r){
-      var c=el("article","card");
+      var c=el("article","card"+(mode==="check"?" cmpcheckcard":""));
       var h=el("div","cmprowh");
       var nm=el("div",null,r.item); nm.setAttribute("dir","auto");
       h.appendChild(nm);
