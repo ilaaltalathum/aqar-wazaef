@@ -1,7 +1,8 @@
 import json,io,sys,subprocess,re
 CASES=[(10,0.19,0.70),(37.25,0.69,2.60),(99,1.84,6.91),(250,4.65,17.45),(1000,18.58,69.79),(6440,119.66,449.45),(45080,837.59,3146.09),(6300000,117054,439677)]
 s=io.open('index.html',encoding='utf-8').read()
-js=re.findall(r'<script>(.*?)</script>', s, re.S)[-1]
+blocks=re.findall(r'<script>(.*?)</script>', s, re.S)
+js=[b for b in blocks if 'var FX={sar:' in b][0]
 blk=js[js.index('  var FX={sar:'):js.index('  function fmt(n){')]
 prog=blk+"""
 var CASES=%s;
