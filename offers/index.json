@@ -1,1 +1,387 @@
-{"updated":"","stores":[{"name":"نون","file":"offers/noon.json","count":2423,"rows":2423,"verified":true,"note":"أسعار صفحة المتجر الرسمية","url":"https://www.noon.com/egypt-ar/","verifiedCount":2423},{"name":"نون مينتس — ٢٠ دقيقة","file":"offers/noon_express.json","count":1993,"rows":1993,"verified":true,"note":"٢٠ دقيقة","url":"https://www.noon.com/egypt-ar/","verifiedCount":1993},{"name":"كارفور","file":"offers/carrefour.json","count":566,"rows":566,"verified":true,"note":"٣ أنواع توصيل: بموعد · سريع ١٢٠ دقيقة · فوري ٤٥ دقيقة","url":"https://www.carrefour.com.eg/","verifiedCount":566},{"name":"كازيون","file":"offers/kazyon.json","count":69,"rows":69,"verified":true,"note":"أسعار الفلاير الرسمي","url":"https://kazyon.com/","verifiedCount":69,"delivers":true,"evidence":"تأكيد أحمد المباشر ٢٣ ديسمبر ٢٠٢٦ + ٤ فروع ٠٫٤–١ كم من المطرية"},{"name":"٢بي","file":"offers/2b.json","count":296,"rows":296,"verified":true,"note":"إلكترونيات — لاب توب · جيمنج · موبايلات · تابلت","url":"https://2b.com.eg/ar/","verifiedCount":296},{"name":"بريدفاست","file":"offers/breakfast.json","count":49,"rows":49,"verified":true,"note":"","url":"https://breadfast.com/","verifiedCount":1},{"name":"الهنا ماركت","file":"offers/alhana.json","count":10,"rows":10,"verified":true,"note":"","url":"","verifiedCount":10},{"name":"جوميا","file":"offers/jumia.json","count":474,"rows":474,"verified":true,"note":"أسعار صفحة المتجر الرسمية","url":"https://www.jumia.com.eg/","verifiedCount":474},{"name":"أمازون مصر","file":"offers/amazon.json","count":457,"rows":457,"verified":false,"note":"المنتجات اللي عندها صورة وسعر بس","url":"https://www.amazon.eg/","verifiedCount":457},{"name":"طلبات مارت","file":"offers/talabat_mart.json","count":179,"rows":179,"verified":false,"note":"أسعار غير مؤكدة من تطبيق طلبات","url":"https://www.talabat.com/egypt/grocery","verifiedCount":0},{"name":"جملة ماركت (فتح الله)","file":"offers/gomla.json","count":40,"rows":40,"verified":false,"note":"فروع بس — مش أسعار","url":"https://gomlamarket.com/","verifiedCount":0},{"name":"TOWN TEAM","file":"offers/TOWN TEAM.json","count":1250,"rows":1250,"verified":false,"note":"","url":"","verifiedCount":1250},{"name":"ANTI BASIC","file":"offers/ANTI BASIC.json","count":54,"rows":54,"verified":false,"note":"","url":"","verifiedCount":54},{"name":"ELBAYAT ELMASRY","file":"offers/ELBAYAT ELMASRY.json","count":31,"rows":31,"verified":false,"note":"","url":"","verifiedCount":31},{"name":"SHAGHAFF","file":"offers/SHAGHAFF.json","count":17,"rows":17,"verified":false,"note":"","url":"","verifiedCount":17},{"name":"SUTRA","file":"offers/SUTRA.json","count":80,"rows":80,"verified":false,"note":"","url":"","verifiedCount":80},{"name":"WYA","file":"offers/WYA.json","count":30,"rows":30,"verified":false,"note":"","url":"","verifiedCount":30},{"name":"SHE STORE","file":"offers/SHE STORE.json","count":5,"rows":5,"verified":false,"note":"","url":"","verifiedCount":5},{"name":"CHIC","file":"offers/CHIC.json","count":36,"rows":36,"verified":false,"note":"","url":"","verifiedCount":36},{"name":"DALY DRESS","file":"offers/DALY DRESS.json","count":1000,"rows":1000,"verified":false,"note":"","url":"","verifiedCount":1000},{"name":"OKHTEIN","file":"offers/OKHTEIN.json","count":233,"rows":233,"verified":false,"note":"","url":"","verifiedCount":233},{"name":"Modish","file":"offers/Modish.json","count":57,"rows":57,"verified":false,"note":"","url":"","verifiedCount":57},{"name":"PHILAN","file":"offers/PHILAN.json","count":6,"rows":6,"verified":false,"note":"","url":"","verifiedCount":6},{"name":"HEKA","file":"offers/HEKA.json","count":23,"rows":23,"verified":false,"note":"","url":"","verifiedCount":23},{"name":"CREATIVE","file":"offers/CREATIVE.json","count":31,"rows":31,"verified":false,"note":"","url":"","verifiedCount":31},{"name":"PHARAONIC","file":"offers/PHARAONIC.json","count":12,"rows":12,"verified":false,"note":"","url":"","verifiedCount":12},{"name":"QADIM","file":"offers/QADIM.json","count":25,"rows":25,"verified":false,"note":"","url":"","verifiedCount":25},{"name":"ASHYA","file":"offers/ASHYA.json","count":46,"rows":46,"verified":false,"note":"","url":"","verifiedCount":46},{"name":"10UP","file":"offers/10UP.json","count":9,"rows":9,"verified":false,"note":"","url":"","verifiedCount":9},{"name":"AORS","file":"offers/AORS.json","count":22,"rows":22,"verified":false,"note":"","url":"","verifiedCount":22},{"name":"AXIS","file":"offers/AXIS.json","count":16,"rows":16,"verified":false,"note":"","url":"","verifiedCount":16},{"name":"AYM","file":"offers/AYM.json","count":95,"rows":95,"verified":false,"note":"","url":"","verifiedCount":95},{"name":"DOCKLAND","file":"offers/DOCKLAND.json","count":139,"rows":139,"verified":false,"note":"","url":"","verifiedCount":139},{"name":"EL KHORDAWATY","file":"offers/EL KHORDAWATY.json","count":330,"rows":330,"verified":false,"note":"","url":"","verifiedCount":330},{"name":"ELVIRA","file":"offers/ELVIRA.json","count":21,"rows":21,"verified":false,"note":"","url":"","verifiedCount":21},{"name":"FABY","file":"offers/FABY.json","count":10,"rows":10,"verified":false,"note":"","url":"","verifiedCount":10},{"name":"FB1TZ1 JJ","file":"offers/FB1TZ1 JJ.json","count":6,"rows":6,"verified":false,"note":"","url":"","verifiedCount":6},{"name":"GANOFFICIAL","file":"offers/GANOFFICIAL.json","count":58,"rows":58,"verified":false,"note":"","url":"","verifiedCount":58},{"name":"GONATIVE","file":"offers/GONATIVE.json","count":466,"rows":466,"verified":false,"note":"","url":"","verifiedCount":466},{"name":"JAITHEBRAND","file":"offers/JAITHEBRAND.json","count":17,"rows":17,"verified":false,"note":"","url":"","verifiedCount":17},{"name":"NORIEG","file":"offers/NORIEG.json","count":41,"rows":41,"verified":false,"note":"","url":"","verifiedCount":41},{"name":"NOVARONLINESTORE","file":"offers/NOVARONLINESTORE.json","count":17,"rows":17,"verified":false,"note":"","url":"","verifiedCount":17},{"name":"OLIVEEGYPT","file":"offers/OLIVEEGYPT.json","count":112,"rows":112,"verified":false,"note":"","url":"","verifiedCount":112},{"name":"ROYAL TEXT","file":"offers/ROYAL TEXT.json","count":75,"rows":75,"verified":false,"note":"","url":"","verifiedCount":75},{"name":"SEERAH","file":"offers/SEERAH.json","count":38,"rows":38,"verified":false,"note":"","url":"","verifiedCount":38},{"name":"STATELY","file":"offers/STATELY.json","count":24,"rows":24,"verified":false,"note":"","url":"","verifiedCount":24},{"name":"VOGYSTORE","file":"offers/VOGYSTORE.json","count":9,"rows":9,"verified":false,"note":"","url":"","verifiedCount":9},{"name":"CAESAR","file":"offers/CAESAR.json","count":2179,"rows":2179,"verified":false,"note":"","url":"","verifiedCount":2179},{"name":"FUNKIFY","file":"offers/FUNKIFY.json","count":2997,"rows":2997,"verified":false,"note":"","url":"","verifiedCount":2997},{"name":"KHOTWH","file":"offers/KHOTWH.json","count":6000,"rows":6000,"verified":false,"note":"","url":"","verifiedCount":6000},{"name":"SNUGGS EGYPT","file":"offers/SNUGGS EGYPT.json","count":2683,"rows":2683,"verified":false,"note":"","url":"","verifiedCount":2683},{"name":"TIE HOUSE","file":"offers/TIE HOUSE.json","count":5999,"rows":5999,"verified":false,"note":"","url":"","verifiedCount":5999},{"name":"2S EGYPT","file":"offers/2S EGYPT.json","count":3000,"rows":3000,"verified":false,"note":"","url":"","verifiedCount":3000},{"name":"ANDORA","file":"offers/ANDORA.json","count":3000,"rows":3000,"verified":false,"note":"","url":"","verifiedCount":3000},{"name":"طلبات","file":"offers/talabat.json","count":246,"rows":246,"verified":false,"note":"أسعار مرجعية من تطبيق طلبات — مش سعر بيع حي","url":"https://www.talabat.com/egypt/grocery","verifiedCount":0}],"total":37101}
+[
+ {
+  "id": "khotwh",
+  "name": "KHOTWH",
+  "count": 5817,
+  "_file": "offers/store-khotwh.json",
+  "_partial": false
+ },
+ {
+  "id": "tie-house",
+  "name": "TIE HOUSE",
+  "count": 3187,
+  "_file": "offers/store-tie-house.json",
+  "_partial": false
+ },
+ {
+  "id": "andora",
+  "name": "ANDORA",
+  "count": 2995,
+  "_file": "offers/store-andora.json",
+  "_partial": false
+ },
+ {
+  "id": "funkify",
+  "name": "FUNKIFY",
+  "count": 2931,
+  "_file": "offers/store-funkify.json",
+  "_partial": false
+ },
+ {
+  "id": "2s-egypt",
+  "name": "2S EGYPT",
+  "count": 2842,
+  "_file": "offers/store-2s-egypt.json",
+  "_partial": false
+ },
+ {
+  "id": "snuggs-egypt",
+  "name": "SNUGGS EGYPT",
+  "count": 2676,
+  "_file": "offers/store-snuggs-egypt.json",
+  "_partial": false
+ },
+ {
+  "id": "noon",
+  "name": "noon",
+  "count": 2314,
+  "_file": "offers/store-noon.json",
+  "_partial": false
+ },
+ {
+  "id": "noon-express",
+  "name": "noon_express",
+  "count": 1984,
+  "_file": "offers/store-noon-express.json",
+  "_partial": false
+ },
+ {
+  "id": "amazon",
+  "name": "amazon",
+  "count": 1667,
+  "_file": "offers/store-amazon.json",
+  "_partial": false
+ },
+ {
+  "id": "caesar",
+  "name": "CAESAR",
+  "count": 1192,
+  "_file": "offers/store-caesar.json",
+  "_partial": false
+ },
+ {
+  "id": "daly-dress",
+  "name": "DALY DRESS",
+  "count": 912,
+  "_file": "offers/store-daly-dress.json",
+  "_partial": false
+ },
+ {
+  "id": "town-team",
+  "name": "TOWN TEAM",
+  "count": 895,
+  "_file": "offers/store-town-team.json",
+  "_partial": false
+ },
+ {
+  "id": "carrefour",
+  "name": "carrefour",
+  "count": 560,
+  "_file": "offers/store-carrefour.json",
+  "_partial": false
+ },
+ {
+  "id": "gonative",
+  "name": "GONATIVE",
+  "count": 463,
+  "_file": "offers/store-gonative.json",
+  "_partial": false
+ },
+ {
+  "id": "el-khordawaty",
+  "name": "EL KHORDAWATY",
+  "count": 330,
+  "_file": "offers/store-el-khordawaty.json",
+  "_partial": false
+ },
+ {
+  "id": "jumia",
+  "name": "jumia",
+  "count": 318,
+  "_file": "offers/store-jumia.json",
+  "_partial": false
+ },
+ {
+  "id": "2b",
+  "name": "2b",
+  "count": 296,
+  "_file": "offers/store-2b.json",
+  "_partial": false
+ },
+ {
+  "id": "talabat-ref",
+  "name": "talabat_ref",
+  "count": 246,
+  "_file": "offers/store-talabat-ref.json",
+  "_partial": false
+ },
+ {
+  "id": "talabat-mart",
+  "name": "talabat_mart",
+  "count": 179,
+  "_file": "offers/store-talabat-mart.json",
+  "_partial": false
+ },
+ {
+  "id": "dockland",
+  "name": "DOCKLAND",
+  "count": 137,
+  "_file": "offers/store-dockland.json",
+  "_partial": false
+ },
+ {
+  "id": "okhtein",
+  "name": "OKHTEIN",
+  "count": 134,
+  "_file": "offers/store-okhtein.json",
+  "_partial": false
+ },
+ {
+  "id": "oliveegypt",
+  "name": "OLIVEEGYPT",
+  "count": 112,
+  "_file": "offers/store-oliveegypt.json",
+  "_partial": false
+ },
+ {
+  "id": "sutra",
+  "name": "SUTRA",
+  "count": 80,
+  "_file": "offers/store-sutra.json",
+  "_partial": false
+ },
+ {
+  "id": "kazyon",
+  "name": "kazyon",
+  "count": 68,
+  "_file": "offers/store-kazyon.json",
+  "_partial": false
+ },
+ {
+  "id": "aym",
+  "name": "AYM",
+  "count": 62,
+  "_file": "offers/store-aym.json",
+  "_partial": false
+ },
+ {
+  "id": "royal-text",
+  "name": "ROYAL TEXT",
+  "count": 62,
+  "_file": "offers/store-royal-text.json",
+  "_partial": false
+ },
+ {
+  "id": "ganofficial",
+  "name": "GANOFFICIAL",
+  "count": 58,
+  "_file": "offers/store-ganofficial.json",
+  "_partial": false
+ },
+ {
+  "id": "modish",
+  "name": "Modish",
+  "count": 57,
+  "_file": "offers/store-modish.json",
+  "_partial": false
+ },
+ {
+  "id": "anti-basic",
+  "name": "ANTI BASIC",
+  "count": 54,
+  "_file": "offers/store-anti-basic.json",
+  "_partial": false
+ },
+ {
+  "id": "breadfast",
+  "name": "breadfast",
+  "count": 48,
+  "_file": "offers/store-breadfast.json",
+  "_partial": false
+ },
+ {
+  "id": "ashya",
+  "name": "ASHYA",
+  "count": 46,
+  "_file": "offers/store-ashya.json",
+  "_partial": false
+ },
+ {
+  "id": "norieg",
+  "name": "NORIEG",
+  "count": 41,
+  "_file": "offers/store-norieg.json",
+  "_partial": false
+ },
+ {
+  "id": "gomla-market",
+  "name": "جملة ماركت",
+  "count": 40,
+  "_file": "offers/store-gomla-market.json",
+  "_partial": false
+ },
+ {
+  "id": "seerah",
+  "name": "SEERAH",
+  "count": 38,
+  "_file": "offers/store-seerah.json",
+  "_partial": false
+ },
+ {
+  "id": "chic",
+  "name": "CHIC",
+  "count": 36,
+  "_file": "offers/store-chic.json",
+  "_partial": false
+ },
+ {
+  "id": "elbayat-elmasry",
+  "name": "ELBAYAT ELMASRY",
+  "count": 31,
+  "_file": "offers/store-elbayat-elmasry.json",
+  "_partial": false
+ },
+ {
+  "id": "wya",
+  "name": "WYA",
+  "count": 30,
+  "_file": "offers/store-wya.json",
+  "_partial": false
+ },
+ {
+  "id": "creative",
+  "name": "CREATIVE",
+  "count": 29,
+  "_file": "offers/store-creative.json",
+  "_partial": false
+ },
+ {
+  "id": "qadim",
+  "name": "QADIM",
+  "count": 25,
+  "_file": "offers/store-qadim.json",
+  "_partial": false
+ },
+ {
+  "id": "stately",
+  "name": "STATELY",
+  "count": 24,
+  "_file": "offers/store-stately.json",
+  "_partial": false
+ },
+ {
+  "id": "heka",
+  "name": "HEKA",
+  "count": 23,
+  "_file": "offers/store-heka.json",
+  "_partial": false
+ },
+ {
+  "id": "aors",
+  "name": "AORS",
+  "count": 22,
+  "_file": "offers/store-aors.json",
+  "_partial": false
+ },
+ {
+  "id": "elvira",
+  "name": "ELVIRA",
+  "count": 21,
+  "_file": "offers/store-elvira.json",
+  "_partial": false
+ },
+ {
+  "id": "shaghaff",
+  "name": "SHAGHAFF",
+  "count": 17,
+  "_file": "offers/store-shaghaff.json",
+  "_partial": false
+ },
+ {
+  "id": "jaithebrand",
+  "name": "JAITHEBRAND",
+  "count": 17,
+  "_file": "offers/store-jaithebrand.json",
+  "_partial": false
+ },
+ {
+  "id": "novaronlinestore",
+  "name": "NOVARONLINESTORE",
+  "count": 17,
+  "_file": "offers/store-novaronlinestore.json",
+  "_partial": false
+ },
+ {
+  "id": "axis",
+  "name": "AXIS",
+  "count": 16,
+  "_file": "offers/store-axis.json",
+  "_partial": false
+ },
+ {
+  "id": "pharaonic",
+  "name": "PHARAONIC",
+  "count": 12,
+  "_file": "offers/store-pharaonic.json",
+  "_partial": false
+ },
+ {
+  "id": "alhana",
+  "name": "alhana",
+  "count": 10,
+  "_file": "offers/store-alhana.json",
+  "_partial": false
+ },
+ {
+  "id": "faby",
+  "name": "FABY",
+  "count": 10,
+  "_file": "offers/store-faby.json",
+  "_partial": false
+ },
+ {
+  "id": "10up",
+  "name": "10UP",
+  "count": 9,
+  "_file": "offers/store-10up.json",
+  "_partial": false
+ },
+ {
+  "id": "vogystore",
+  "name": "VOGYSTORE",
+  "count": 9,
+  "_file": "offers/store-vogystore.json",
+  "_partial": false
+ },
+ {
+  "id": "philan",
+  "name": "PHILAN",
+  "count": 6,
+  "_file": "offers/store-philan.json",
+  "_partial": false
+ },
+ {
+  "id": "fb1tz1-jj",
+  "name": "FB1TZ1 JJ",
+  "count": 6,
+  "_file": "offers/store-fb1tz1-jj.json",
+  "_partial": false
+ },
+ {
+  "id": "she-store",
+  "name": "SHE STORE",
+  "count": 5,
+  "_file": "offers/store-she-store.json",
+  "_partial": false
+ }
+]

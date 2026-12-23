@@ -1,0 +1,37 @@
+{
+ "generated_at": "2026-12-23T15:11:00+02:00",
+ "total_offers": 33216,
+ "stores": 55,
+ "top5": [
+  {
+   "id": "khotwh",
+   "name": "KHOTWH",
+   "count": 5817
+  },
+  {
+   "id": "tie-house",
+   "name": "TIE HOUSE",
+   "count": 3187
+  },
+  {
+   "id": "andora",
+   "name": "ANDORA",
+   "count": 2995
+  },
+  {
+   "id": "funkify",
+   "name": "FUNKIFY",
+   "count": 2931
+  },
+  {
+   "id": "2s-egypt",
+   "name": "2S EGYPT",
+   "count": 2842
+  }
+ ],
+ "mismatches": [],
+ "missing_links": 986,
+ "sum_matches_total": true,
+ "source": "offers-master.csv (33216 rows)",
+ "note": "per-store split; no prices or names changed"
+}
