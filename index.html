@@ -1458,7 +1458,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-2348-29769d";
+  var BUILD = "2026-12-23-2353-8cf538";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -7164,6 +7164,7 @@ var FXAPT=(function(){
     if(prev){ var c=cardOf(prev); if(c){ var m=c.querySelector('[data-role="more"]'); if(m) m.hidden=true; } paintCard(prev,"idle"); }
   }
   function play(n){
+    if(!CUR){ try{ CUR=preferred(112)||RECITERS[0]||null; }catch(e){} }
     if(!CUR) return;
     var url=urlFor(CUR,n);
     if(!url){ setState("err"); return; }
