@@ -125,7 +125,7 @@
     min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);
   }
-  .card .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.74rem}
+  .card .top{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex-wrap:nowrap;font-size:.74rem}
   .badge{background:var(--chip);color:#334155;padding:3px 9px;border-radius:999px;font-weight:700;white-space:nowrap;font-size:1rem;font-variant-numeric:tabular-nums}
   .badge.area{background:#e6fffb;color:var(--brand-2)}
   .badge.src{background:#fef3c7;color:#92400e}
@@ -133,7 +133,7 @@
   .badge.contract{background:#e0e7ff;color:#3730a3}
   .price{font-size:1.5rem;font-weight:900;letter-spacing:-.6px;color:var(--brand-2);unicode-bidi:isolate}
   .price small{font-size:.78rem;font-weight:600;color:var(--muted);margin-inline-start:4px}
-  .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:#334155}
+  .meta{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex-wrap:nowrap;font-size:.82rem;color:#334155;width:100%}
   .meta span{display:inline-flex;align-items:center;gap:4px}
   .meta b{font-weight:800;color:var(--brand-2);font-size:1.3rem;letter-spacing:.3px;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
   .cheapchip{background:#e7fbf6;border:1px solid #bce8e0;border-radius:999px;padding:5px 14px;font-size:1.25rem;font-weight:700;color:#0b6b63;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -141,18 +141,18 @@
   .desc.open{display:block;-webkit-line-clamp:unset;overflow:visible}
   .desc.empty{color:#94a3b8;font-style:normal}
   .more{border:0;background:none;color:var(--brand);font-family:inherit;font-size:.78rem;font-weight:700;padding:0;cursor:pointer;align-self:flex-start}
-  .loc{font-size:.78rem;color:#475569;display:flex;gap:4px;align-items:flex-start}
+  .loc{font-size:.78rem;color:#475569;display:flex;flex-direction:column;gap:2px;align-items:flex-start;width:100%}
   .loc b{font-weight:700;color:#334155}
-  .card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
+  .card .foot{margin-top:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding-top:6px}
   .posted{font-size:.75rem;color:var(--muted)}
   .go{
-    display:inline-flex;align-items:center;gap:5px;background:var(--brand);color:#fff;
+    display:flex;width:100%;justify-content:center;align-items:center;gap:5px;background:var(--brand);color:#fff;
     font-size:.8rem;font-weight:700;padding:7px 13px;border-radius:999px;
   }
   .go.alt{background:var(--accent)}
   .old{color:#94a3b8;text-decoration:line-through;font-size:.85rem;margin-inline-start:6px}
   .disc{background:#fee2e2;color:#b91c1c;font-weight:800;font-size:.72rem;padding:2px 7px;border-radius:999px}
-  .storename{font-weight:800;font-size:.95rem;display:flex;align-items:center;gap:8px;unicode-bidi:plaintext}
+  .storename{font-weight:800;font-size:.95rem;display:flex;align-items:center;gap:8px;unicode-bidi:plaintext;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
   .savatar{width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.82rem;flex:0 0 auto}
   .storehead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 
@@ -910,7 +910,6 @@
     var top=el("div","top");
     top.appendChild(el("span","badge area",r.area||""));
     if(r.source) top.appendChild(el("span","badge src",r.source));
-    top.appendChild(el("span","posted",r.posted?("أُعلن: "+postedLabel(r.posted)):"تاريخ الإعلان مش متاح"));
     c.appendChild(top);
 
     var p=el("div","price",fmtMoney(r.price));
@@ -2187,29 +2186,54 @@
       arabize(box);
     }).catch(function(){ box.innerHTML='<div class="empty">مفيش بيانات إسكان متاحة دلوقتي.</div>'; });
   }
+  function arDate(v){ if(!v) return ""; var d=new Date(v); if(isNaN(d.getTime())) return "";
+    var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    return fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear()); }
+  var COURSE_WARN={"mcit-digilians-3":"البوابة مش متاحة وقت الفحص — جرّب تاني"};
   function renderCourses(mode){
     var chips=$("coursesChips");
     if(chips){ chips.innerHTML="";
-      [{k:"free",l:"مجاني"},{k:"paid",l:"بمقابل"}].forEach(function(c){
+      [{k:"free",l:"مجاني"},{k:"paid",l:"بمقابل"},{k:"all",l:"الكل"}].forEach(function(c){
         var b=el("button","chip"+(mode===c.k?" active":""),c.l); b.type="button";
         b.onclick=function(){ renderCourses(c.k); }; chips.appendChild(b);
       });
     }
     var box=$("coursesBody"); if(!box) return;
     loadJson("courses.json").then(function(j){
-      var items=(j.items||[]).filter(function(x){ return (x.paid?"paid":"free")===mode; });
+      var all=Array.isArray(j)?j:(j.items||[]);
+      var items=all.filter(function(x){
+        var paid=(x.cost==="paid"||x.paid===true);
+        return mode==="all" ? true : (mode==="paid" ? paid : !paid);
+      });
       box.innerHTML="";
       if(!items.length){ box.innerHTML='<div class="empty">مفيش برامج في القسم ده دلوقتي.</div>'; }
       items.forEach(function(x){
         var c=el("article","card");
         c.appendChild(el("div","ititle",x.title||""));
         c.appendChild(el("div","ostore",(x.provider||"")+(x.field?(" · "+x.field):"")));
-        if(x.mode) c.appendChild(el("div","cmpt",x.mode));
-        c.appendChild(el("div","posted",(x.status==="open"?"مفتوح للتقديم":(x.status==="soon"?"قريب":"مقفول"))+(x.certificate?" · بشهادة":" · بدون شهادة")));
-        if(x.apply_url){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
+        var bits=[]; if(x.duration) bits.push(x.duration);
+        if(x.mode==="onsite") bits.push("حضوري"); else if(x.mode==="online") bits.push("أونلاين"); else if(x.mode==="hybrid") bits.push("مختلط"); else if(x.mode) bits.push(x.mode);
+        if(x.city) bits.push(x.city);
+        if(bits.length) c.appendChild(el("div","posted",bits.join(" · ")));
+        c.appendChild(el("div","posted",(x.cost==="paid")?"بمقابل":"مجاني"));
+        var dl="";
+        if(x.status==="closed") dl="التقديم مقفول"+(x.apply_closes_at?(" · كان لحد "+arDate(x.apply_closes_at)):"");
+        else if(x.apply_closes_at) dl="التقديم لحد "+arDate(x.apply_closes_at);
+        else dl="التسجيل مستمر";
+        c.appendChild(el("div","posted",dl));
+        if(x.status==="closed") c.appendChild(el("span","badge src","مغلق"));
+        if(x.eligibility){ var e1=el("p","desc",x.eligibility); c.appendChild(e1); }
+        if(x.description){ var d1=el("p","desc",x.description); c.appendChild(d1); }
+        if(COURSE_WARN[x.id]) c.appendChild(el("div","cmpwarn",COURSE_WARN[x.id]));
+        if(x.apply_url && x.status!=="closed"){
+          var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a);
+        }
+        var src=x.source_url||(x.sources&&x.sources[0]);
+        if(src){ var s2=el("a","go alt","صفحة المصدر ↗"); s2.href=src; s2.target="_blank"; s2.rel="noopener nofollow"; c.appendChild(s2); }
+        c.appendChild(el("div","posted","اتأكدنا منه: "+arDate(x.checked_at)));
         box.appendChild(c);
       });
-      var m=$("coursesMeta"); if(m) m.textContent=fmt(items.length)+" برنامج · المصدر: "+(j.source||"");
+      var m=$("coursesMeta"); if(m) m.textContent=fmt(items.length)+" برنامج";
       arabize(box);
     }).catch(function(){ box.innerHTML='<div class="empty">مفيش بيانات كورسات متاحة دلوقتي.</div>'; });
   }
