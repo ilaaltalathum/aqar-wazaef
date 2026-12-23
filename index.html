@@ -876,7 +876,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1335-666439";
+  var BUILD = "2026-12-23-1337-02105b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3166,14 +3166,14 @@
           var b=el("button","chip"+(NF.scope===c.k?" active":""),c.l); b.type="button"; b.onclick=function(){ NF.scope=c.k; renderNews(); }; g1.appendChild(b);
         });
         chips.appendChild(g1);
-        var cats={}; all.forEach(function(x){ var k=x.category||""; if(k) cats[k]=(cats[k]||0)+1; });
+        var cats={}; cur.forEach(function(x){ var k=x.category||""; if(k) cats[k]=(cats[k]||0)+1; });
         var g2=el("div","fgroup"); g2.appendChild(el("span","flabel","الفئة"));
         var ca=el("button","chip"+(NF.cat==="all"?" active":""),"الكل"); ca.type="button"; ca.onclick=function(){ NF.cat="all"; renderNews(); }; g2.appendChild(ca);
         Object.keys(cats).forEach(function(k){
           var b=el("button","chip"+(NF.cat===k?" active":""),k+" "+fmt(cats[k])); b.type="button"; b.onclick=function(){ NF.cat=k; renderNews(); }; g2.appendChild(b);
         });
         chips.appendChild(g2);
-        var srcs={}; all.forEach(function(x){ var k=x.source_name||""; if(k) srcs[k]=(srcs[k]||0)+1; });
+        var srcs={}; cur.forEach(function(x){ var k=x.source_name||""; if(k) srcs[k]=(srcs[k]||0)+1; });
         var g3=el("div","fgroup"); g3.appendChild(el("span","flabel","المصدر"));
         var sa=el("button","chip"+(NF.src==="all"?" active":""),"الكل"); sa.type="button"; sa.onclick=function(){ NF.src="all"; renderNews(); }; g3.appendChild(sa);
         Object.keys(srcs).slice(0,12).forEach(function(k){
@@ -3181,7 +3181,7 @@
         });
         chips.appendChild(g3);
       }
-      if(meta) meta.textContent=fmt(cur.length)+" خبر"+(NF.date==="today"?" النهاردة":"");
+      if(meta) meta.textContent=(cur.length>NF.shown?(fmt(NF.shown)+" من "+fmt(cur.length)):fmt(cur.length))+" خبر"+(NF.date==="today"?" النهاردة":"");
       box.innerHTML="";
       if(!cur.length){ box.appendChild(el("div","empty","مفيش أخبار مطابقة للفلتر ده.")); arabizeBody(); return; }
       cur.slice(0,NF.shown).forEach(function(x){
