@@ -1106,8 +1106,13 @@
       state.data.stores=d.stores||[]; state.data.offers_updated=d.updated; offersLoaded=true;
     });
   }
-  var offersPromise=null;
+  var offersPromise=null, offersTries=0;
   function ensureOffers(){
+    offersTries++;
+    if(offersTries>3 && !stores().length){
+      var bx=$("storeChips");
+      if(bx) bx.innerHTML='<div class="empty">مش قادرين نحمّل العروض دلوقتي — اضغط «تحديث» أو حاول تاني بعد شوية.</div>';
+    }
     if(stores().length){ offersLoaded=true; return Promise.resolve(); }
     var done=function(){ renderStores(); renderCatChips(); renderOffers(); };
     if(offersPromise) return offersPromise.then(done);
