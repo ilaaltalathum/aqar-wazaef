@@ -800,6 +800,7 @@
         </select>
       </div>
     </div>
+    <div class="resultcount" id="jobsMeta"></div>
     <div class="grid" id="jobs"></div>
     <div class="empty" id="jobsEmpty" hidden>مفيش وظايف في القسم ده.</div>
   </section>
@@ -1099,7 +1100,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-2335-0357b6";
+  var BUILD = "2026-12-23-2337-c66177";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2191,7 +2192,10 @@
     var list=sortJobs(jobsFiltered());
     list.forEach(function(j){box.appendChild(jobCard(j));});
     var _je=$("jobsEmpty"); if(_je) _je.hidden=list.length>0;
-    TABTOTAL.jobs=(state.data.jobs||[]).length; updateTabCounts();
+    var _jt=(state.data.jobs||[]).length;
+    var _jm=$("jobsMeta");
+    if(_jm) _jm.textContent=fmt(list.length)+" وظيفة معروضة"+(_jt!==list.length?(" من "+fmt(_jt)+" · مطابقة للفلتر"):"");
+    TABTOTAL.jobs=_jt; updateTabCounts();
   }
 
   function norm(s){
@@ -3617,12 +3621,17 @@
   var JWL={}; /* shop|kind -> items */
   function jwImg(u){ if(!u) return ""; try{ return encodeURI(decodeURI(u)); }catch(e){ return encodeURI(u); } }
   function jwShops(){ return ((state.jewelMeta||{}).shops)||[]; }
+  var __jwPaintT=null;
+  function jwRepaint(){
+    if(__jwPaintT) return;
+    __jwPaintT=setTimeout(function(){ __jwPaintT=null; try{ renderJewel(); }catch(e){} }, 700);
+  }
   function jwLoadOne(shop,kind){
     var k=shop+"|"+kind;
     if(JWL[k]) return Promise.resolve();
-    return fetch("jewelry/"+shop+"-"+kind+".json?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
+    return fetch("jewelry/"+shop+"-"+kind+".json?v="+encodeURIComponent(BUILD))
       .then(function(r){ return r.ok?r.json():null; })
-      .then(function(j){ JWL[k]=(j&&j.items)?j.items:[]; })
+      .then(function(j){ JWL[k]=(j&&j.items)?j.items:[]; if(JWF.loading) jwRepaint(); })
       .catch(function(){ JWL[k]=[]; });
   }
   function jwShopKinds(shop){
@@ -3688,11 +3697,15 @@
       if(meta){
         var totalAll=(meta2.shops||[]).reduce(function(a2,s){return a2+(s.count||0);},0);
         if(JWF.shop==="all"){
-          meta.textContent = "بتشوف "+fmt(Math.min(JWF.shown||60,cur.length))+" من "+fmt(cur.length)+" قطعة"+(JWF.kind==="all"&&JWF.karat==="all"&&JWF.wt==="all"&&JWF.disc==="all"?(" · الكتالوج كله "+fmt(totalAll)+" — اختار محل أو نوع تشوفه كله"):"")+" · اضغط شوف المزيد";
+          var _allFilters=(JWF.kind==="all"&&JWF.karat==="all"&&JWF.wt==="all"&&JWF.disc==="all");
+          meta.textContent = _allFilters
+            ? ("عيّنة "+fmt(cur.length)+" من الكتالوج ("+fmt(totalAll)+") — بتشوف "+fmt(Math.min(JWF.shown||60,cur.length))+" منها · اختار نوع أو محل تشوفه كله")
+            : ("بتشوف "+fmt(Math.min(JWF.shown||60,cur.length))+" من "+fmt(cur.length)+" قطعة · اضغط شوف المزيد");
         } else {
           var lbl=(meta2.shops.filter(function(s){return s.key===JWF.shop;})[0]||{}).label||"";
           meta.textContent = fmt(cur.length)+" قطعة معروضة من "+fmt(totalAll)+" · "+lbl;
         }
+        if(JWF.loading) meta.textContent="بيحمّل "+JWF.loading+"… "+fmt(cur.length)+" قطعة وصلوا لحد دلوقتي · بتشوف "+fmt(Math.min(JWF.shown||60,cur.length));
       }
       if(chips){
         chips.innerHTML="";
@@ -3702,7 +3715,7 @@
         var g1=el("div","fgroup"); g1.appendChild(el("span","flabel","النوع"));
         [{k:"all",l:"الكل",n:tot},{k:"gold",l:"ذهب",n:totK.gold},{k:"diamond",l:"ألماس",n:totK.diamond},{k:"silver",l:"فضة",n:totK.silver}].forEach(function(c){
           var b=el("button","chip"+(JWF.kind===c.k?" active":""),c.l+fmt(c.n));
-          b.type="button"; b.onclick=function(){ JWF.kind=c.k; JWF.shown=60; ensureJewelKind(c.k).then(function(){ renderJewel(); }); }; g1.appendChild(b);
+          b.type="button"; b.onclick=function(){ JWF.kind=c.k; JWF.shown=60; JWF.loading=c.l; try{ renderJewel(); }catch(e){} ensureJewelKind(c.k).then(function(){ JWF.loading=null; renderJewel(); }); }; g1.appendChild(b);
         });
         chips.appendChild(g1);
         var g2=el("div","fgroup"); g2.appendChild(el("span","flabel","العيار"));
@@ -3744,7 +3757,7 @@
         var collapsed=shops.length>10 && !state.jwShopsOpen;
         (collapsed?shops.slice(0,10):shops).forEach(function(s){
           var b=el("button","chip"+(JWF.shop===s.key?" active":""),(s.label||s.key)+fmt(s.count||0));
-          b.type="button"; b.onclick=function(){ JWF.shop=s.key; JWF.shown=60; ensureJewelShop(s.key).then(function(){ renderJewel(); }); }; g5.appendChild(b);
+          b.type="button"; b.onclick=function(){ JWF.shop=s.key; JWF.shown=60; JWF.loading=(s.label||s.key); try{ renderJewel(); }catch(e){} ensureJewelShop(s.key).then(function(){ JWF.loading=null; renderJewel(); }); }; g5.appendChild(b);
         });
         if(shops.length>10){
           var tg=el("button","chip"+(state.jwShopsOpen?" active":""),(state.jwShopsOpen?"اقفل المحلات":("كل المحلات ("+ar(shops.length)+")")));
@@ -4501,15 +4514,18 @@
         mode=(state.housingMode&&state.housingMode!=="auto")?state.housingMode:(["open","upcoming","closed"].filter(function(m2){ return st[m2]>0; })[0]||"open");
       }
       state.housingMode=mode;
+      var nonEmpty=["open","upcoming","closed"].filter(function(k){ return (st[k]||0)>0; });
       if(chips){ chips.innerHTML="";
-        [{k:"open",l:"مفتوح للتقديم"},{k:"upcoming",l:"قريب"},{k:"closed",l:"أرشيف"}].forEach(function(c){
-          var n=st[c.k]||0;
-          var b=el("button","chip"+(mode===c.k?" active":""),c.l); b.type="button";
-          b.appendChild(el("span","cnt",String(n)));
-          if(!n&&mode!==c.k){ b.disabled=true; b.style.opacity=".45"; b.style.cursor="default"; }
-          else b.onclick=function(){ state.housingUser=true; renderHousing(c.k); };
-          chips.appendChild(b);
-        });
+        if(nonEmpty.length>1){
+          [{k:"open",l:"مفتوح للتقديم"},{k:"upcoming",l:"قريب"},{k:"closed",l:"أرشيف"}].forEach(function(c){
+            var n=st[c.k]||0;
+            var b=el("button","chip"+(mode===c.k?" active":""),c.l); b.type="button";
+            b.appendChild(el("span","cnt",String(n)));
+            if(!n&&mode!==c.k){ b.disabled=true; b.style.opacity=".45"; b.style.cursor="default"; }
+            else b.onclick=function(){ state.housingUser=true; renderHousing(c.k); };
+            chips.appendChild(b);
+          });
+        }
       }
       var items=genericSort(allH.filter(function(x){ var s=(x.status||"open"); if(s==="soon") s="upcoming"; return s===mode; }),"housing",{date:["deadline","open_at"],price:["price_from"],fields:["title","authority","city","unit_types","price_from","payment","deadline","apply_url"]});
       box.innerHTML="";
