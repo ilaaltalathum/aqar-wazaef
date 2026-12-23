@@ -594,7 +594,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0848-a23dd9";
+  var BUILD = "2026-12-23-0850-8fbd90";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1465,7 +1465,7 @@
     stores().forEach(function(st){
       (st.offers||[]).forEach(function(o){
         if(!includeRef && o.ref) return;
-        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img,sec:o.sec,skind:o.skind,slabel:o.slabel,sdate:o.sdate,desc:o.desc,sname:o.sname,dmode:o.dmode,dfee:o.dfee,ref:!!o.ref,unv:!!o.unv,urlNote:o.urlNote});
+        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img,sec:o.sec,skind:o.skind,slabel:o.slabel,sdate:o.sdate,desc:o.desc,sname:o.sname,dmode:o.dmode,dfee:o.dfee,ref:!!o.ref,unv:!!o.unv,urlNote:o.urlNote,branch:!!o.branch});
       });
     });
     return out;
@@ -1767,6 +1767,10 @@
     }
     nm.appendChild(meta);
     r.appendChild(nm);
+    if(o.branch){
+      var bn=el("div","pr","فرع"); pr=bn; r.appendChild(pr);
+      return r;
+    }
     var pr=el("div","pr");
     pr.appendChild(document.createTextNode(fmtMoney(o.price)));
 
