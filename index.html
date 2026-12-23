@@ -112,7 +112,8 @@
   @media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
 
   .galwrap{position:relative;margin:0 0 8px}
-  .aptc{padding:10px 12px 12px}
+  .aptc{padding:10px 12px 12px;content-visibility:auto;contain-intrinsic-size:auto 520px}
+  .gal img,.resgal img{aspect-ratio:4/3;width:100%;height:auto;object-fit:cover}
   .apttitle{font-size:.95rem;font-weight:900;line-height:1.45;margin:2px 0 4px;color:var(--ink)}
   .aptmeta{font-size:.78rem;color:var(--muted);line-height:1.7;margin:2px 0}
   .aptgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:6px 0 4px}
@@ -668,7 +669,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1047-645efb";
+  var BUILD = "2026-12-23-1049-fb2b59";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1086,7 +1087,8 @@
     var g=el("div","gal");
     imgs.forEach(function(src,i){
       var im=document.createElement("img");
-      if(i===0){ im.src=src; im.loading="eager"; }
+      im.width=400; im.height=300; im.decoding="async";
+      if(i===0){ im.src=src; im.loading="lazy"; }
       else { im.setAttribute("data-src",src); im.loading="lazy"; im.className="lazyimg"; }
       im.alt=""; 
       im.onerror=function(){ this.style.display="none"; };
@@ -1239,6 +1241,8 @@
     return !!(state.selectedAreas.length || (state.priceBand&&state.priceBand!=="all") || (state.ppmBand&&state.ppmBand!=="all") || any || (state.q&&state.q.trim()));
   }
   function renderApts(){
+    var fsig=JSON.stringify([APTF,state.selectedAreas,state.priceBand,state.ppmBand,state.q,state.sort]);
+    if(fsig!==state._aptSig){ state._aptSig=fsig; state.aptShown=24; }
     renderAptFieldChips(); if(typeof renderChips==="function") renderChips();
     var rs=$("aptResults"); if(rs && aptFiltersActive()) rs.hidden=true;
     setTimeout(function(){ TABTOTAL.apts=aptFiltered().length; updateTabCounts(); },0);
@@ -1253,7 +1257,18 @@
     }
     box.innerHTML="";
     var list=aptFiltered();
-    list.forEach(function(r){box.appendChild(aptCard(r));});
+    var CAP=state.aptShown||24;
+    list.slice(0,CAP).forEach(function(r){box.appendChild(aptCard(r));});
+    if(list.length>CAP){
+      var more=el("button","pbtn","شوف المزيد (+"+fmt(Math.min(24,list.length-CAP))+")");
+      more.type="button"; more.id="aptMoreBtn"; more.style.cssText="display:block;margin:10px auto 16px";
+      more.onclick=function(){ state.aptShown=(state.aptShown||24)+24; renderApts(); };
+      box.appendChild(more);
+      if(window.IntersectionObserver && !state.aptIO){
+        state.aptIO=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ state.aptShown=(state.aptShown||24)+24; renderApts(); } }); },{rootMargin:"300px"});
+      }
+      if(state.aptIO) state.aptIO.observe(more);
+    }
     $("aptsEmpty").hidden = list.length>0;
     $("n-apts").textContent = "⁦("+fmt((state.data.apartments||[]).length)+")⁩";
     if(typeof refreshClearButtons==="function") refreshClearButtons();
