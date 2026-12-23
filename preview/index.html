@@ -903,7 +903,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1437-8fc706";
+  var BUILD = "2026-12-23-1439-4c6ed1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1799,8 +1799,9 @@
     }
     var foot=el("div","foot");
     foot.appendChild(el("span","posted",""));
-    var a=el("a","go alt",j.apply_url?"قدّم على الوظيفة ↗":"الوظيفة الأصلية ↗");
-    a.href=(j.apply_url||j.url||"#"); a.target="_blank"; a.rel="noopener nofollow";
+    var _jl=j.link||j.source_url||j.apply_url||j.url||"";
+    var a=el("a","go alt",_jl?"قدّم على الوظيفة ↗":"الوظيفة الأصلية ↗");
+    a.href=(_jl||"#"); a.target="_blank"; a.rel="noopener nofollow";
     foot.appendChild(a); c.appendChild(foot);
     return c;
   }
@@ -1907,7 +1908,7 @@
   function renderJobs(){
     renderJobFieldChips(); if(typeof renderTypeChips==="function") renderTypeChips(); if(typeof renderRoleChips==="function") renderRoleChips();
     if(state.data&&state.data.jobs){
-      state.data.jobs=state.data.jobs.filter(function(r){return true;});
+      state.data.jobs=state.data.jobs.filter(function(r){ return (r.status||"active")!=="withdrawn" && (r.status||"active")!=="closed"; });
     }
     setTimeout(function(){ var b=$("jobs"); if(b){ TABTOTAL.jobs=b.querySelectorAll("article.card").length; updateTabCounts(); } },0);
     var box=$("jobs"); box.innerHTML="";
