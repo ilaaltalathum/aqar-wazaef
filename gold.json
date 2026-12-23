@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23T22:56:00+02:00",
+ "as_of": "2026-12-23T23:59:00+02:00",
  "source": "iSagha",
  "source_url": "https://market.isagha.com/prices",
  "karat": {
@@ -29,8 +29,444 @@
   "sell": 45000.0
  },
  "ounce_usd": {
-  "buy": 3621.03,
-  "sell": 3621.37
+  "buy": 3625.49,
+  "sell": 3626.09
  },
- "note": "شراء = سعر التاجر لما يشتري منك · بيع = سعر التاجر لما يبيع لك"
+ "note": "شراء = سعر التاجر لما يشتري منك · بيع = سعر التاجر لما يبيع لك",
+ "types": [
+  {
+   "key": "bar_0_1g",
+   "label": "سبيكة 0.1 جرام",
+   "kind": "bar",
+   "karat": 24,
+   "weight_g": 0.1,
+   "count": 2,
+   "min_price": 835.0,
+   "max_price": 905.0,
+   "samples": [
+    {
+     "title": "سبيكة ذهب عيار 24 من DJM",
+     "price": 835.0,
+     "shop": "مجوهرات العسلى",
+     "url": "https://market.isagha.com/products/9272"
+    },
+    {
+     "title": "سبيكة ذهب عيار 24 من egy",
+     "price": 905.0,
+     "shop": "iSagha",
+     "url": "https://market.isagha.com/products/9177"
+    }
+   ]
+  },
+  {
+   "key": "bar_0_25g",
+   "label": "سبيكة 0.25 جرام",
+   "kind": "bar",
+   "karat": 24,
+   "weight_g": 0.25,
+   "count": 1,
+   "min_price": 2130.0,
+   "max_price": 2130.0,
+   "samples": [
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 2130.0,
+     "shop": "مجوهرات النبيل",
+     "url": "https://market.isagha.com/products/9227"
+    }
+   ]
+  },
+  {
+   "key": "bar_0_5g",
+   "label": "سبيكة 0.5 جرام",
+   "kind": "bar",
+   "karat": 24,
+   "weight_g": 0.5,
+   "count": 3,
+   "min_price": 3425.0,
+   "max_price": 4160.0,
+   "samples": [
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 4160.0,
+     "shop": "مجوهرات النبيل",
+     "url": "https://market.isagha.com/products/9228"
+    },
+    {
+     "title": "سبيكة ذهب عيار 24 من KH",
+     "price": 3440.0,
+     "shop": "KH",
+     "url": "https://market.isagha.com/products/9300"
+    },
+    {
+     "title": "سبيكة ذهب عيار 24 من KH",
+     "price": 3425.0,
+     "shop": "مجوهرات العسلى",
+     "url": "https://market.isagha.com/products/9273"
+    }
+   ]
+  },
+  {
+   "key": "bar_1_35g",
+   "label": "سبيكة 1.35 جرام",
+   "kind": "bar",
+   "karat": 24,
+   "weight_g": 1.35,
+   "count": 1,
+   "min_price": 9245.0,
+   "max_price": 9245.0,
+   "samples": [
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 9245.0,
+     "shop": "iSagha",
+     "url": "https://market.isagha.com/products/9369"
+    }
+   ]
+  },
+  {
+   "key": "bar_2_5g",
+   "label": "سبيكة 2.5 جرام",
+   "kind": "bar",
+   "karat": 24,
+   "weight_g": 2.5,
+   "count": 3,
+   "min_price": 16375.0,
+   "max_price": 16865.0,
+   "samples": [
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 16865.0,
+     "shop": "آل حسن",
+     "url": "https://market.isagha.com/products/9200"
+    },
+    {
+     "title": "سبيكة ذهب عيار 24",
+     "price": 16375.0,
+     "shop": "iSagha",
+     "url": "https://market.isagha.com/products/8524"
+    },
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 16865.0,
+     "shop": "آل حسن",
+     "url": "https://market.isagha.com/products/9199"
+    }
+   ]
+  },
+  {
+   "key": "bar_5_0g",
+   "label": "سبيكة 5 جرام",
+   "kind": "bar",
+   "karat": 24,
+   "weight_g": 5.0,
+   "count": 4,
+   "min_price": 32720.0,
+   "max_price": 33730.0,
+   "samples": [
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 32970.0,
+     "shop": "آل حسن",
+     "url": "https://market.isagha.com/products/1526"
+    },
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 33730.0,
+     "shop": "آل حسن",
+     "url": "https://market.isagha.com/products/3564"
+    },
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 33225.0,
+     "shop": "كنوز",
+     "url": "https://market.isagha.com/products/9151"
+    }
+   ]
+  },
+  {
+   "key": "bar_5_35g",
+   "label": "سبيكة 5.35 جرام",
+   "kind": "bar",
+   "karat": 24,
+   "weight_g": 5.35,
+   "count": 2,
+   "min_price": 35280.0,
+   "max_price": 35820.0,
+   "samples": [
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 35820.0,
+     "shop": "كنوز",
+     "url": "https://market.isagha.com/products/9152"
+    },
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 35280.0,
+     "shop": "مجوهرات المدينة المنورة",
+     "url": "https://market.isagha.com/products/9130"
+    }
+   ]
+  },
+  {
+   "key": "bar_10_0g",
+   "label": "سبيكة 10 جرام",
+   "kind": "bar",
+   "karat": 24,
+   "weight_g": 10.0,
+   "count": 3,
+   "min_price": 65385.0,
+   "max_price": 65790.0,
+   "samples": [
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 65790.0,
+     "shop": "آل حسن",
+     "url": "https://market.isagha.com/products/171"
+    },
+    {
+     "title": "سبيكة ذهب عيار 24 من KH",
+     "price": 65385.0,
+     "shop": "KH",
+     "url": "https://market.isagha.com/products/9298"
+    },
+    {
+     "title": "سبيكة ذهب عيار 24 من ماستر جولد Master gold",
+     "price": 65740.0,
+     "shop": "كنوز",
+     "url": "https://market.isagha.com/products/9070"
+    }
+   ]
+  },
+  {
+   "key": "bar_20_0g",
+   "label": "سبيكة 20 جرام",
+   "kind": "bar",
+   "karat": 24,
+   "weight_g": 20.0,
+   "count": 1,
+   "min_price": 131575.0,
+   "max_price": 131575.0,
+   "samples": [
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 131575.0,
+     "shop": "آل حسن",
+     "url": "https://market.isagha.com/products/172"
+    }
+   ]
+  },
+  {
+   "key": "bar_31_1g",
+   "label": "سبيكة 31.1 جرام",
+   "kind": "bar",
+   "karat": 24,
+   "weight_g": 31.1,
+   "count": 1,
+   "min_price": 201960.0,
+   "max_price": 201960.0,
+   "samples": [
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 201960.0,
+     "shop": "آل حسن",
+     "url": "https://market.isagha.com/products/8956"
+    }
+   ]
+  },
+  {
+   "key": "bar_50_0g",
+   "label": "سبيكة 50 جرام",
+   "kind": "bar",
+   "karat": 24,
+   "weight_g": 50.0,
+   "count": 3,
+   "min_price": 328630.0,
+   "max_price": 328680.0,
+   "samples": [
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 328680.0,
+     "shop": "مجوهرات النبيل",
+     "url": "https://market.isagha.com/products/9358"
+    },
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 328630.0,
+     "shop": "آل حسن",
+     "url": "https://market.isagha.com/products/9119"
+    },
+    {
+     "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
+     "price": 328630.0,
+     "shop": "آل حسن",
+     "url": "https://market.isagha.com/products/185"
+    }
+   ]
+  },
+  {
+   "key": "pound",
+   "label": "جنيه ذهب",
+   "kind": "coin",
+   "karat": 21,
+   "count": 8,
+   "min_price": 45655.0,
+   "max_price": 46260.0,
+   "samples": [
+    {
+     "title": "جنيه ذهب عيار 21 من ملاك وبشرى MB",
+     "price": 45935.0,
+     "url": "https://market.isagha.com/products/8509"
+    },
+    {
+     "title": "جنيه ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
+     "price": 45855.0,
+     "url": "https://market.isagha.com/products/9217"
+    },
+    {
+     "title": "جنيه ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
+     "price": 45855.0,
+     "url": "https://market.isagha.com/products/9218"
+    }
+   ],
+   "list_url": "https://market.isagha.com/products?category=22"
+  },
+  {
+   "key": "half_pound",
+   "label": "نصف جنيه",
+   "kind": "coin",
+   "karat": 21,
+   "count": 7,
+   "min_price": 22820.0,
+   "max_price": 23335.0,
+   "samples": [
+    {
+     "title": "نصف جنيه ذهب عيار 21 من بي تي سي BTC",
+     "price": 23130.0,
+     "url": "https://market.isagha.com/products/1698"
+    },
+    {
+     "title": "نصف جنيه ذهب عيار 21 من ملاك وبشرى MB",
+     "price": 23130.0,
+     "url": "https://market.isagha.com/products/8511"
+    },
+    {
+     "title": "نصف جنيه ذهب عيار 21 من لازوردى Lazurde",
+     "price": 23335.0,
+     "url": "https://market.isagha.com/products/9395"
+    }
+   ],
+   "list_url": "https://market.isagha.com/products?category=28"
+  },
+  {
+   "key": "quarter_pound",
+   "label": "ربع جنيه",
+   "kind": "coin",
+   "karat": 21,
+   "count": 8,
+   "min_price": 11365.0,
+   "max_price": 13650.0,
+   "samples": [
+    {
+     "title": "ربع جنيه ذهب عيار 21 من بي تي سي BTC",
+     "price": 13650.0,
+     "url": "https://market.isagha.com/products/9012"
+    },
+    {
+     "title": "ربع جنيه ذهب عيار 21 من بي تي سي BTC",
+     "price": 11670.0,
+     "url": "https://market.isagha.com/products/52"
+    },
+    {
+     "title": "ربع جنيه ذهب عيار 21 من ملاك وبشرى MB",
+     "price": 11670.0,
+     "url": "https://market.isagha.com/products/8510"
+    }
+   ],
+   "list_url": "https://market.isagha.com/products?category=25"
+  },
+  {
+   "key": "eighth_pound",
+   "label": "ثمن جنيه",
+   "kind": "coin",
+   "karat": 21,
+   "count": 1,
+   "min_price": 5760.0,
+   "max_price": 5760.0,
+   "samples": [
+    {
+     "title": "ثُمن جنيه ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
+     "price": 5760.0,
+     "url": "https://market.isagha.com/products/9213"
+    }
+   ],
+   "list_url": "https://market.isagha.com/products?category=103"
+  },
+  {
+   "key": "tenth_pound",
+   "label": "عشر جنيه",
+   "kind": "coin",
+   "karat": 21,
+   "count": 2,
+   "min_price": 4625.0,
+   "max_price": 4630.0,
+   "samples": [
+    {
+     "title": "عُشر جنية ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
+     "price": 4630.0,
+     "url": "https://market.isagha.com/products/9297"
+    },
+    {
+     "title": "عُشر جنية ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
+     "price": 4625.0,
+     "url": "https://market.isagha.com/products/9357"
+    }
+   ],
+   "list_url": "https://market.isagha.com/products?category=104"
+  },
+  {
+   "key": "five_pounds",
+   "label": "خمسة جنيه",
+   "kind": "coin",
+   "karat": 21,
+   "count": 6,
+   "min_price": 228705.0,
+   "max_price": 229475.0,
+   "samples": [
+    {
+     "title": "خمسة جنيه ذهب عيار 21 من بي تي سي BTC",
+     "price": 229475.0,
+     "url": "https://market.isagha.com/products/9019"
+    },
+    {
+     "title": "خمسة جنيه ذهب عيار 21 من بي تي سي BTC",
+     "price": 228705.0,
+     "url": "https://market.isagha.com/products/3547"
+    },
+    {
+     "title": "خمسة جنيه ذهب عيار 21 من بي تي سي BTC",
+     "price": 228705.0,
+     "url": "https://market.isagha.com/products/3546"
+    }
+   ],
+   "list_url": "https://market.isagha.com/products?category=67"
+  },
+  {
+   "key": "lira",
+   "label": "ليرة ذهب",
+   "kind": "coin",
+   "karat": null,
+   "count": 0,
+   "min_price": null,
+   "max_price": null,
+   "note": "مفيش سعر منشور على أي مصدر قدرت أقراه (آي صاغة والجلا مش بيبيعوا ليرات)"
+  }
+ ],
+ "types_source": "iSagha marketplace listings",
+ "types_source_url": "https://market.isagha.com/products?category=gold-bars",
+ "types_read_at": "2026-12-24T00:32+02:00",
+ "types_note": "كل نوع: عدد العروض المنشورة + أقل وأعلى سعر منشور (مش متوسط ومش محسوب من وزن) + أمثلة بلينكها",
+ "missing": [
+  "lira: مفيش سعر منشور على مصدر قدرت أقراه"
+ ]
 }
