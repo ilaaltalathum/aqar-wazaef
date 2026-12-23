@@ -44,7 +44,7 @@
   #apexDevToolbar,.a-DevToolbar,.t-Body-header,#t_Header{display:none!important}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
-  body{padding-bottom:104px}
+  body{padding-bottom:150px}
   body{
     background:var(--bg); color:var(--ink);
     font-family:"Cairo","Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
@@ -230,7 +230,7 @@
   .card{transition:transform .18s ease, box-shadow .18s ease}
   @media(hover:hover){ .card:hover{transform:translateY(-2px);box-shadow:0 20px 40px -24px rgba(8,38,36,.4)} }
   @media(max-width:640px){
-    body{padding-bottom:124px}
+    body{padding-bottom:170px}
     .cartpanel{top:auto;left:0;right:0;width:100%;max-height:88vh;border-radius:24px 24px 0 0;transform:translateY(104%)}
     .cartpanel.open{transform:none}
     .actionbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;gap:8px;align-items:center;padding:8px 10px 10px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(8,38,36,.5)}
@@ -281,9 +281,9 @@
   .resgal img{width:100%;flex:0 0 100%;height:170px;object-fit:cover;border-radius:14px;scroll-snap-align:start;background:#eef2f0}
   .resgalcnt{font-size:.75rem;color:#64748b;margin-top:2px;font-variant-numeric:tabular-nums}
   .resrow{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid #eef2f0}
-  .restop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-  .restop .ititle{font-weight:800;font-size:1rem;line-height:1.5}
-  .resprice{font-size:1.15rem;font-weight:800;color:#0b6b63;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .restop{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;align-items:stretch;width:100%}
+  .restop .ititle{font-weight:800;font-size:1rem;line-height:1.5;width:100%;overflow-wrap:anywhere}
+  .resprice{font-size:1.15rem;font-weight:800;color:#0b6b63;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;unicode-bidi:isolate;width:100%}
   .resacts{display:flex;gap:8px;margin-top:2px}
   .hdrbtns{display:flex;gap:6px;margin-top:8px}
   .hbtn{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer}
@@ -560,7 +560,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0735-3ff061";
+  var BUILD = "2026-12-23-0736-2991b1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2058,11 +2058,11 @@
             });
             row.appendChild(gal);
             if(imgsList.length>1){
-              var cnt=el("div","resgalcnt","١ / "+ar(imgsList.length));
+              var cnt=el("div","resgalcnt",ar(1)+" من "+ar(imgsList.length));
               row.appendChild(cnt);
               gal.addEventListener("scroll",function(){
                 var i=Math.round(gal.scrollLeft/Math.max(1,gal.clientWidth))+1;
-                cnt.textContent=ar(Math.min(imgsList.length,Math.max(1,i)))+" / "+ar(imgsList.length);
+                cnt.textContent=ar(Math.min(imgsList.length,Math.max(1,i)))+" من "+ar(imgsList.length);
               },{passive:true});
             }
           }
