@@ -707,7 +707,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1134-573b19";
+  var BUILD = "2026-12-23-1134-58e76f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1290,7 +1290,7 @@
       var oth=arr.filter(function(x){return x.property_type==="other";}).length;
       var resi=tot-oth;
       ac.textContent="";
-      ac.appendChild(document.createTextNode(fmt(resi)+" إعلان"+(stt.active_today?(" · "+fmt(stt.active_today)+" متأكدين النهاردة"):"")+(stt.unverified?(" · "+fmt(stt.unverified)+" مصدرهم محظور عن الفحص"):"")));
+      ac.appendChild(document.createTextNode(fmt(tot)+" إعلان ("+fmt(resi)+" سكني ومحلات وأراضي + "+fmt(oth)+" أخرى)"+(stt.active_today?(" · "+fmt(stt.active_today)+" متأكدين النهاردة"):"")));
       if(oth){ var sl=document.createElement("div"); sl.style.cssText="font-weight:600;font-size:.8rem;opacity:.75;margin-top:2px"; sl.textContent="+ "+fmt(oth)+" أخرى (مكاتب ومخازن ومصانع وعيادات)"; ac.appendChild(sl); }
     }
     var fsig=JSON.stringify([APTF,state.selectedAreas,state.priceBand,state.ppmBand,state.q,state.sort]);
@@ -2768,7 +2768,7 @@
       arabize(box);
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل أسعار الذهب دلوقتي.</div>'; });
   }
-  var NEWS=null, NF={date:"today",scope:"all",cat:"all",src:"all",shown:30};
+  var NEWS=null, NF={date:"all",scope:"all",cat:"all",src:"all",shown:30};
   function newsDay(x){ return String(x.published_at||"").slice(0,10); }
   function newsPass(x){
     var today=newsDay({published_at:new Date().toISOString()});
