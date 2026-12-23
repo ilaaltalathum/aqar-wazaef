@@ -839,7 +839,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1240-554dd9";
+  var BUILD = "2026-12-23-1243-43d83a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1140,7 +1140,7 @@
 
   function counts(){
     var c={};
-    aptFiltered(["area"]).forEach(function(r){ var a=r.area; if(a) c[a]=(c[a]||0)+1; });
+    aptFiltered(["area"]).forEach(function(r){ var a=r.area; if(a){ var k=norm(a); c[k]=(c[k]||0)+1; } });
     return c;
   }
 
@@ -1157,7 +1157,7 @@
     box.appendChild(all);
     areaList().forEach(function(a){
       var on=state.selectedAreas.indexOf(a)>=0;
-      var n=c[a]||0;
+      var n=c[norm(a)]||0;
       var b=el("button","chip"+(on?" active":""),a);
       b.type="button";
       b.appendChild(el("span","cnt",fmt(n)));
@@ -1205,7 +1205,7 @@
     skip=skip||[];
     function on(k){ return skip.indexOf(k)<0; }
     var list=(state.data.apartments||[]).slice();
-    if(on("area")&&state.selectedAreas.length) list=list.filter(function(r){return state.selectedAreas.indexOf(r.area)>=0;});
+    if(on("area")&&state.selectedAreas.length){ var _sel=state.selectedAreas.map(norm); list=list.filter(function(r){ return _sel.indexOf(norm(r.area))>=0; }); }
     var BANDS={b1:[0,500000],b2:[500000,750000],b3:[750000,1000000],b4:[1000000,Infinity]};
     if(on("price")&&state.priceBand && state.priceBand!=="all"){
       var bb=BANDS[state.priceBand];
@@ -1436,13 +1436,23 @@
     var ac=$("aptCounts");
     if(ac){
       var stt=(state.data&&state.data.apartments_status)||{};
-      var tot=(state.data&&state.data.apartments)?state.data.apartments.length:0;
       var arr=(state.data&&state.data.apartments)||[];
+      var shown=(typeof aptFiltered==="function")? aptFiltered().length : arr.length;
+      var tot=arr.length;
       var oth=arr.filter(function(x){return x.property_type==="other";}).length;
       var resi=tot-oth;
       ac.textContent="";
-      ac.appendChild(document.createTextNode(fmt(tot)+" إعلان ("+fmt(resi)+" سكني ومحلات وأراضي + "+fmt(oth)+" أخرى)"+(stt.active_today?(" · "+fmt(stt.active_today)+" متأكدين النهاردة"):"")));
-      if(oth){ var sl=document.createElement("div"); sl.style.cssText="font-weight:600;font-size:.8rem;opacity:.75;margin-top:2px"; sl.textContent="+ "+fmt(oth)+" أخرى (مكاتب ومخازن ومصانع وعيادات)"; ac.appendChild(sl); }
+      if(aptFiltersActive()){
+        ac.appendChild(document.createTextNode(fmt(shown)+" من "+fmt(tot)+" إعلان بعد الفلتر"));
+        var clr=document.createElement("button");
+        clr.type="button"; clr.textContent="امسح الفلاتر"; clr.className="chip";
+        clr.style.cssText="margin-inline-start:8px;height:28px;font-size:.74rem";
+        clr.onclick=function(){ state.selectedAreas=[]; state.q=""; state.priceBand="all"; state.ppmBand="all"; APT_FKEYS.forEach(function(k){APTF[k]="all";}); var qq=$("q"); if(qq) qq.value=""; var pm=$("pmf"); if(pm) pm.value="all"; var pf=$("pf"); if(pf) pf.value="all"; renderApts(); };
+        ac.appendChild(clr);
+      } else {
+        ac.appendChild(document.createTextNode(fmt(tot)+" إعلان ("+fmt(resi)+" سكني ومحلات وأراضي + "+fmt(oth)+" أخرى)"+(stt.active_today?(" · "+fmt(stt.active_today)+" متأكدين النهاردة"):"")));
+        if(oth){ var sl=document.createElement("div"); sl.style.cssText="font-weight:600;font-size:.8rem;opacity:.75;margin-top:2px"; sl.textContent="+ "+fmt(oth)+" أخرى (مكاتب ومخازن ومصانع وعيادات)"; ac.appendChild(sl); }
+      }
     }
     var fsig=JSON.stringify([APTF,state.selectedAreas,state.priceBand,state.ppmBand,state.q,state.sort]);
     if(fsig!==state._aptSig){ state._aptSig=fsig; state.aptShown=24; }
@@ -1494,7 +1504,7 @@
       }
       emp.hidden = list.length>0;
     }
-    $("n-apts").textContent = "⁦("+fmt((state.data.apartments||[]).length)+")⁩";
+    $("n-apts").textContent = "⁦("+fmt(list.length)+")⁩";
     if(typeof refreshClearButtons==="function") refreshClearButtons();
   }
 
