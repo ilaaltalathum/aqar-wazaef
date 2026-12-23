@@ -669,7 +669,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1049-fb2b59";
+  var BUILD = "2026-12-23-1051-b2167c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2509,9 +2509,19 @@
   function loadJson(f){
     return fetch(f+"?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); });
   }
-  function metaLine(elId, asOf, src){
+  function metaLine(elId, asOf, src, url){
     var e=$(elId); if(!e) return;
-    e.textContent="آخر تحديث: "+seenLabel(asOf)+(src?(" · المصدر: "+src):"");
+    e.textContent="";
+    e.appendChild(document.createTextNode("آخر تحديث: "+seenLabel(asOf)));
+    if(src){
+      e.appendChild(document.createTextNode(" · المصدر: "));
+      if(url && String(url).indexOf("http")===0){
+        var a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener nofollow"; a.textContent=src;
+        a.style.cssText="color:var(--brand);font-weight:800;text-decoration:underline";
+        e.appendChild(a);
+      } else { e.appendChild(document.createTextNode(src)); }
+    }
+    if(asOf){ var t=document.createElement("span"); t.textContent=" · مقروء "+seenLabel(asOf); t.style.cssText="opacity:.75"; e.appendChild(t); }
   }
   function renderFxHist(){
     var host=$("fxHist"); if(!host) return;
@@ -2662,7 +2672,7 @@
       var oh=el("div","cmprowh"); oh.appendChild(el("div",null,"أونصة الذهب")); oh.appendChild(el("span","badge","دولار"));
       oc.appendChild(oh); oc.appendChild(el("div","price",arD(j.ounce_usd.sell.toFixed(2))+" دولار"));
       box.appendChild(oc);
-      metaLine("goldMeta", j.as_of, j.source);
+      metaLine("goldMeta", j.as_of, j.source, j.source_url);
       loadJson("gold-history.json").then(function(h){
         var gh=$("goldHist"); if(gh) gh.hidden=true;
       renderGoldChart();
