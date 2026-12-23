@@ -331,6 +331,8 @@
   .lbcnt{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.94);color:#0b1a19;font-weight:800;font-size:.9rem;padding:7px 16px;border-radius:999px;z-index:302;font-variant-numeric:tabular-nums}
   .lbcnt[hidden]{display:none}
   body.lblock{overflow:hidden}
+  #panel-apts .filters{position:sticky;top:0;z-index:60;background:var(--bg,#f6f8f8);padding:6px 0 8px;margin:0 0 8px}
+  @media(min-width:900px){#panel-apts .filters{top:0}}
 </style>
 <script>
 (function(){try{
@@ -399,7 +401,6 @@
 <main class="wrap">
   <div class="card reqnote" id="reqNote" hidden></div>
   <section id="panel-apts">
-    <article class="card" id="aptResults" hidden></article>
     <div class="filters">
       <div class="chips" id="areaChips"></div>
       <div class="row2">
@@ -428,7 +429,8 @@
         <input type="search" id="q" placeholder="دور بكلمة: شارع، وصف، حي…" aria-label="بحث">
       </div>
     </div>
-    <div class="grid" id="apts"></div>
+        <article class="card" id="aptResults" hidden></article>
+<div class="grid" id="apts"></div>
     <div class="empty" id="aptsEmpty" hidden>مفيش نتايج بالفلتر ده.</div>
   </section>
 
