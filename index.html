@@ -279,6 +279,7 @@
   #pbPop .pblist button{display:block;width:100%;text-align:start;border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:.82rem;padding:6px 8px;border-radius:8px;cursor:pointer}
   #pbPop .pblist button:hover{background:rgba(15,118,110,.12)}
   @media(max-width:560px){#prayerBar{font-size:.72rem;gap:6px;padding:4px 8px;flex-wrap:wrap;white-space:normal;justify-content:space-between}#prayerBar .pbnext{flex:1 1 100%;order:3;font-size:.7rem}}
+  #swall[hidden]{display:none !important}
   #swall{scroll-margin-top:12px}
   .tabsfade::before,.tabsfade::after{content:"";position:absolute;top:0;bottom:10px;width:26px;pointer-events:none;z-index:2}
   .tabsfade::before{inset-inline-start:0;background:linear-gradient(to left,rgba(0,0,0,0),var(--bg))}
@@ -996,7 +997,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1724-3918f9";
+  var BUILD = "2026-12-23-1726-c57287";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
