@@ -16,13 +16,21 @@ top=[o for o in top if o.get('url') and o.get('disc') or o.get('discount')]
 top.sort(key=lambda o:-(o.get('disc') or o.get('discount') or 0))
 for o in top[:3]:
     items.append({"kind":"offer","text":(o.get('item') or '')+" — خصم "+str(round(o.get('disc') or o.get('discount') or 0))+"٪"+((" في "+o['store']) if o.get('store') else ""),"url":o['url'],"ts":o.get('seen') or ''})
-h=load('gold-history.json',{}) or {}
-pts=h.get('readings') or (h if isinstance(h,list) else [])
+h=load('history.json',{}) or load('gold-history.json',{}) or {}
+pts=(h.get('readings') if isinstance(h,dict) else h) or []
 if len(pts)>=2:
-    a,b=pts[-2],pts[-1]
-    for k,lab in (("k21","عيار ٢١"),("k24","عيار ٢٤")):
-        if a.get(k) and b.get(k) and a[k]!=b[k]:
-            items.append({"kind":"price","text":lab+": "+format(int(b[k]),",")+" ج.م","url":"https://market.isagha.com/prices","ts":b.get('at') or ''})
+    b=pts[-1]
+    for k,lab in (("gold21","عيار ٢١"),("gold24","عيار ٢٤"),("k21","عيار ٢١"),("k24","عيار ٢٤")):
+        cur=b.get(k)
+        if not cur: continue
+        prev=None
+        for r in reversed(pts[:-1]):
+            if r.get(k) and r[k]!=cur:
+                prev=r; break
+        if not prev: continue
+        pct=(cur-prev[k])/prev[k]*100.0
+        arrow="زاد" if pct>0 else "نزل"
+        items.append({"kind":"price","text":"الدهب "+arrow+" "+("%.2f" % abs(pct))+"٪ — "+lab+" بقى "+format(int(cur),",")+" ج.م","url":"https://market.isagha.com/prices","ts":b.get('at') or ''})
 d=load('data.json',{}) or {}
 apts=[a for a in (d.get('apartments') or []) if a.get('link') and a.get('price')]
 apts.sort(key=lambda a:str(a.get('posted_at') or ''), reverse=True)
