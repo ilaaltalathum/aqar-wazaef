@@ -513,7 +513,7 @@
       <span class="stamp" id="checked">آخر فحص: —</span>
       <span class="stamp" id="build">build —</span>
       <div class="actionbar" id="actionbar">
-        <button class="btn-refresh" id="refresh" type="button"><span class="spin"></span><span id="refreshLabel">تحديث</span></button>
+        <button class="btn-refresh" id="refresh" type="button"><span class="spin"></span><span id="refreshLabel">تحديث البيانات</span></button>
         <button class="btn-all" id="refreshAll" type="button">تحديث الكل</button>
         <button class="btn-cart" id="cartBtn" type="button">السلة (٠)</button>
       </div>
@@ -789,7 +789,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1211-e53381";
+  var BUILD = "2026-12-23-1214-700727";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4057,7 +4057,15 @@
         if(embedded()) offersLoaded=true;
         if(keepStores && keepStores.length){ state.data.stores = keepStores; }
         else if(!silent){ offersLoaded=false; }
-        var finish=function(){ renderAll(); setChecked(true, changed); if(!silent) toast("تم التحديث"); };
+        var finish=function(){
+          renderAll(); setChecked(true, changed);
+          if(!silent){
+            var now=new Date();
+            var hh=now.getHours(), mm=now.getMinutes();
+            var tstr=ar(((hh%12)||12)+"")+":"+ar((mm<10?"0":"")+mm)+(hh<12?" ص":" م");
+            toast(changed? ("اتحدّث "+tstr+" · فيه جديد") : ("اتحدّث "+tstr+" · مفيش جديد"));
+          }
+        };
         if(embedded()){ offersLoaded=true; finish(); }
         else { return fetchOffers().then(finish).catch(function(e){ console.error(e); finish(); }); }
       })
@@ -4067,7 +4075,7 @@
         console.error(e);
       })
       .then(function(){
-        btn.classList.remove("loading"); $("refreshLabel").textContent="تحديث";
+        btn.classList.remove("loading"); $("refreshLabel").textContent="تحديث البيانات";
       });
   }
 
@@ -4084,7 +4092,8 @@
       var e=document.getElementById(id); if(!e||!d[key]) return;
       if(attr) e.setAttribute(attr,d[key]); else e.textContent=d[key];
     }
-    set("goSearchG","btn.search"); set("refreshLabel","btn.refresh"); set("refreshAll","btn.refreshAll");
+    set("goSearchG","btn.search"); set("refreshLabel","btn.refresh");
+    var _rl=$("refreshLabel"); if(_rl && LANG==="ar") _rl.textContent="تحديث البيانات"; set("refreshAll","btn.refreshAll");
     set("qg","ph.stores","placeholder"); set("qj","ph.jobs","placeholder"); set("qused","ph.used","placeholder");
     set("goalBtn","btn.goal"); set("langBtn","btn.lang");
     var gt=document.querySelector(".goaltitle");
@@ -4353,8 +4362,27 @@
       toast(filed ? "طلبك اتسجل — النتايج بتيجي خلال دقايق" : "الطلب فشل — شوف الرسالة فوق");
     });
   }
-  if($("refreshAll")) $("refreshAll").onclick=function(){ doRefresh(true); };
-  $("refresh").onclick=function(){ doRefresh(false); };
+  // --- auto refresh: 10 min while open, and on focus/visibility after 60s ---
+  var LAST_LOAD_AT=Date.now(), REFRESHING=false;
+  function busy(){
+    var a=document.activeElement;
+    if(a && (a.tagName==="INPUT"||a.tagName==="SELECT"||a.tagName==="TEXTAREA")) return true;
+    var lb=document.getElementById("lightbox")||document.querySelector(".lb");
+    if(lb && lb.offsetParent!==null) return true;
+    return false;
+  }
+  function softRefresh(reason){
+    if(REFRESHING||busy()) return;
+    if(Date.now()-LAST_LOAD_AT < 60000 && reason!=="timer") return;
+    REFRESHING=true;
+    var y=window.scrollY;
+    load({silent:true}).then(function(){ window.scrollTo(0,y); LAST_LOAD_AT=Date.now(); REFRESHING=false; })
+      .catch(function(){ REFRESHING=false; });
+  }
+  setInterval(function(){ softRefresh("timer"); }, 600000);
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden) softRefresh("visible"); });
+  window.addEventListener("focus",function(){ softRefresh("focus"); });
+  $("refresh").onclick=function(){ LAST_LOAD_AT=Date.now(); doRefresh(false); };
   var __old_refresh=function(){
     var p=load({});
     var req=sbFileRequest();
