@@ -855,7 +855,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1256-06b147";
+  var BUILD = "2026-12-23-1258-c43d0e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2741,6 +2741,9 @@
         if(last){ var s2=el("span"); s2.appendChild(document.createTextNode("آخر سحب: "+String(last).slice(0,10))); stats.appendChild(s2); }
         c.appendChild(stats);
         if(st.note){ var nt=el("p","desc",st.note); nt.style.webkitLineClamp="3"; c.appendChild(nt); }
+        var oc=$("offersCount");
+        if(oc && qn){ oc.hidden=false; oc.textContent=fmt(mine.length)+" نتيجة لـ«"+String(state.qo).trim()+"»"+(state.store!=="all"?(" في "+state.store):""); }
+        else if(oc){ oc.hidden=true; }
         var shownCount=(state.store!=="all") ? Math.max(24, state.offShow||24) : (anyOffFilter?12:6);
         var offs=mine.slice().sort(byCompleteness).sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount);
         var moreN=Math.max(0, mine.length-shownCount);
@@ -4849,8 +4852,8 @@
 
   // generic per-tab search for panels that had none
   (function(){
-    var ids=["govjobs","initiatives","health","govsvc","gold","jewel","clothes","shoes","housing","courses","news","used"];
-    var map={"govjobs":"govJobsBody","initiatives":"initBody","health":"healthBody","govsvc":"gsvcBody","gold":"goldBody","jewel":"jewelBody","clothes":"clothesBody","shoes":"shoesBody","housing":"housingBody","courses":"coursesBody","news":"newsBody","used":"usedBody"};
+    var ids=["jobs","govjobs","initiatives","health","govsvc","gold","jewel","clothes","shoes","housing","courses","news","used","cmp"];
+    var map={"jobs":"jobs","cmp":"cmpBody","govjobs":"govJobsBody","initiatives":"initBody","health":"healthBody","govsvc":"gsvcBody","gold":"goldBody","jewel":"jewelBody","clothes":"clothesBody","shoes":"shoesBody","housing":"housingBody","courses":"coursesBody","news":"newsBody","used":"usedBody"};
     ids.forEach(function(id){
       var panel=document.getElementById("panel-"+id); if(!panel) return;
       var host=document.getElementById(map[id]||"");
