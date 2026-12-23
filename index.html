@@ -409,6 +409,7 @@
   <button class="tab" data-tab="jobs" type="button">وظايف <span class="cnt" id="n-jobs"></span></button>
   <button class="tab" data-tab="govjobs" type="button">وظايف حكومية <span class="cnt" id="n-govjobs"></span></button>
   <button class="tab" data-tab="initiatives" type="button">مبادرات <span class="cnt" id="n-init"></span></button>
+  <button class="tab" data-tab="health" type="button">الصحة <span class="cnt" id="n-health"></span></button>
   <button class="tab" data-tab="offers" type="button">عروض <span class="cnt" id="n-offers"></span></button>
   <button class="tab" data-tab="cmp" type="button">مقارنة <span class="cnt" id="n-cmp"></span></button>
   <button class="tab" data-tab="fx" type="button">عملات <span class="cnt" id="n-fx"></span></button>
@@ -480,6 +481,11 @@
   <section id="panel-initiatives" hidden>
     <div class="filters"><div class="resultcount" id="initMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="initChips"></div></div>
     <div class="grid" id="initBody"></div>
+  </section>
+
+  <section id="panel-health" hidden>
+    <div class="filters"><div class="resultcount" id="healthMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="healthChips"></div></div>
+    <div class="grid" id="healthBody"></div>
   </section>
 
   <section id="panel-cmp" hidden>
@@ -600,7 +606,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0901-8cf697";
+  var BUILD = "2026-12-23-0902-c90b3e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2781,6 +2787,79 @@
       .then(function(j){ state.init=(j&&j.items)?j.items:(j||[]); paint(state.init); var nn=$("n-init"); if(nn) nn.textContent="("+fmt(state.init.length)+")"; })
       .catch(function(){ box.innerHTML='<div class="empty">مش قادرين نقرأ المبادرات دلوقتي — جرّب تاني.</div>'; });
   }
+
+  var HLTHF={kind:"all",org:"all",status:"all",cov:"all"};
+  var HKIND_L={screening:"فحص مبكر",clinic:"عيادة/قافلة",awareness:"توعية",vaccination:"تطعيم",campaign:"حملة قومية",medicine:"نواقص أدوية"};
+  var HORG_L={mohp:"وزارة الصحة",government:"حكومية",public_authority:"هيئة حكومية",health_org:"جمعية صحية",government_hospital:"مستشفى حكومي"};
+  var HCOV_L={"gov-wide":"الجمهورية",cairo:"القاهرة",matariya:"المطرية والمناطق",unknown:"مش معلن"};
+  function renderHealth(){
+    var box=$("healthBody"), chips=$("healthChips"), meta=$("healthMeta");
+    if(!box) return;
+    function paint(list){
+      var groups=[
+        {k:"kind",label:"النوع",get:function(r){return r.kind||"unknown";},map:HKIND_L},
+        {k:"org",label:"الجهة",get:function(r){return r.organizer_type||"unknown";},map:HORG_L},
+        {k:"status",label:"الحالة",get:function(r){return r.status||"unknown";},map:{ongoing:"جاري",ended:"منتهي",unknown:"مش معلن"}},
+        {k:"cov",label:"التغطية",get:function(r){return r.coverage||"unknown";},map:HCOV_L}
+      ];
+      var cur=list.filter(function(r){
+        return (HLTHF.kind==="all"||(r.kind||"unknown")===HLTHF.kind)
+          && (HLTHF.org==="all"||(r.organizer_type||"unknown")===HLTHF.org)
+          && (HLTHF.status==="all"||(r.status||"unknown")===HLTHF.status)
+          && (HLTHF.cov==="all"||(r.coverage||"unknown")===HLTHF.cov);
+      });
+      if(meta) meta.textContent = fmt(cur.length)+" إعلان صحي"+(HLTHF.kind!=="all"||HLTHF.org!=="all"||HLTHF.status!=="all"||HLTHF.cov!=="all"?" مطابق للفلتر":"");
+      if(chips){
+        chips.innerHTML="";
+        var fc=initFacet(list,groups,HLTHF);
+        groups.forEach(function(g){
+          var vals=fc[g.k]||{__all:0};
+          var keys=Object.keys(vals).filter(function(k){return k!=="__all";}).sort(function(a,b){return (vals[b]||0)-(vals[a]||0);});
+          if(!keys.length) return;
+          var row=el("div","fgroup"); row.appendChild(el("span","flabel",g.label));
+          var ac=el("button","chip"+(HLTHF[g.k]==="all"?" active":""),"الكل"+fmt(cur.length));
+          ac.type="button"; ac.onclick=function(){ HLTHF[g.k]="all"; renderHealth(); }; row.appendChild(ac);
+          keys.forEach(function(v){
+            var n=vals[v]||0;
+            var b=el("button","chip"+(HLTHF[g.k]===v?" active":""),(g.map[v]||v)+fmt(n));
+            b.type="button";
+            if(!n){ b.disabled=true; b.style.opacity=".45"; b.style.cursor="default"; }
+            else b.onclick=function(){ HLTHF[g.k]=v; renderHealth(); };
+            row.appendChild(b);
+          });
+          chips.appendChild(row);
+        });
+      }
+      box.innerHTML="";
+      if(!cur.length){ box.innerHTML='<div class="empty">مفيش إعلانات صحية في القسم ده.</div>'; return; }
+      cur.forEach(function(x){
+        var c=el("article","card");
+        c.appendChild(el("div","ititle",x.title||""));
+        c.appendChild(el("div","ostore",(x.organizer||"")+(x.organizer_type?(" · "+(HORG_L[x.organizer_type]||x.organizer_type)):"")));
+        if(x.kind) c.appendChild(el("div","posted","النوع: "+(HKIND_L[x.kind]||x.kind)));
+        if(x.status==="ongoing") c.appendChild(el("span","badge hire","جاري"));
+        else if(x.status==="ended") c.appendChild(el("span","badge contract","منتهي"+(x.end_date?(" · "+govDate(x.end_date)):"")));
+        else c.appendChild(el("span","badge src","مش معلن"));
+        if(x.start_date) c.appendChild(el("div","posted","يبدأ: "+govDate(x.start_date)));
+        if(x.end_date) c.appendChild(el("div","posted","ينتهي: "+govDate(x.end_date)));
+        c.appendChild(el("div","posted","التغطية: "+(HCOV_L[x.coverage||"unknown"]||"مش معلن")));
+        if(x.place) c.appendChild(el("div","posted","المكان: "+x.place));
+        c.appendChild(el("div","posted","التكلفة: "+(x.cost==="free"?"مجاني":(x.cost==="paid"?"بمدفوع":"مش معلن"))));
+        if(x.registration){ var rg=el("div","odesc",x.registration); rg.setAttribute("dir","auto"); rg.style.cssText="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.55"; c.appendChild(rg); }
+        var acts=el("div","acts");
+        var u=x.apply_url||x.source_url;
+        if(u){ var a1=el("a","go",x.apply_url?"قدّم ↗":"التفاصيل ↗"); a1.href=u; a1.target="_blank"; a1.rel="noopener nofollow"; acts.appendChild(a1); }
+        if(acts.children.length) c.appendChild(acts);
+        box.appendChild(c);
+      });
+      arabizeBody();
+    }
+    if(state.health){ paint(state.health); return; }
+    fetch("health.json?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){ state.health=(j&&j.items)?j.items:(j||[]); paint(state.health); var nn=$("n-health"); if(nn) nn.textContent="("+fmt(state.health.length)+")"; })
+      .catch(function(){ box.innerHTML='<div class="empty">مش قادرين نقرأ إعلانات الصحة دلوقتي.</div>'; });
+  }
   function renderGovJobs(mode){
     var box=$("govBody"), chips=$("govChips"), meta=$("govMeta");
     function paint(){
@@ -3382,6 +3461,7 @@
       if(state.tab==="housing"){ renderHousing(state.housingMode||"auto"); }
       if(state.tab==="govjobs"){ renderGovJobs(state.govMode||"all"); }
       if(state.tab==="initiatives"){ renderInitiatives(); }
+      if(state.tab==="health"){ renderHealth(); }
       if(state.tab==="courses"){ renderCourses("free"); }
       if(state.tab==="used"){ /* waits for search */ }
       addClearButtons();
@@ -3391,6 +3471,7 @@
   if($("goalBtn")) $("goalBtn").onclick=function(){ var g=document.querySelector(".goalbox"); var open=g.classList.toggle("open"); this.textContent=open?"اقفل":"إيه ده؟"; };
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
   $("pf").onchange=function(){state.priceBand=this.value; renderApts();};
+  try{ fetch("health.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){ state.health=(j&&j.items)?j.items:(j||[]); var hn=$("n-health"); if(hn) hn.textContent="("+fmt(state.health.length)+")"; }).catch(function(){}); }catch(e){}
   try{ fetch("initiatives.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){ state.init=(j&&j.items)?j.items:(j||[]); var nn=$("n-init"); if(nn) nn.textContent="("+fmt(state.init.length)+")"; }).catch(function(){}); }catch(e){}
   loadCart(); renderCartBtn();
   loadHist().then(function(){ if(isCartOpen()) renderCartPanel(); });
