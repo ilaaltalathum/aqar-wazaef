@@ -1019,7 +1019,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1954-0045ce";
+  var BUILD = "2026-12-23-1956-ff4fd1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3949,7 +3949,7 @@
         c.appendChild(el("div","ostore",(x.organizer||"")+(x.organizer_type?(" · "+(INIT_L[x.organizer_type]||x.organizer_type)):"")));
         if(x.kind) c.appendChild(el("div","posted","النوع: "+(KIND_L2[x.kind]||x.kind)));
         if(x.status==="open"){ c.appendChild(el("span","badge hire","مفتوح")); }
-        else if(x.status==="closed"){ c.appendChild(el("span","badge contract","مقفول"+(x.deadline?(" · "+govDate(x.deadline)):""))); }
+        else if(x.status==="closed"){ c.appendChild(el("span","badge contract","مقفول"+(x.deadline?(" · "+govDate(x.deadline)):""))); if(x.deadline && aqPastDate(x.deadline)){ c.appendChild(expiredTag()); dimExpired(c); } }
         else { c.appendChild(el("span","badge src","مش معلن")); }
         if(x.status==="open" && x.deadline && aqPastDate(x.deadline)){
           c.appendChild(expiredTag()); dimExpired(c);
