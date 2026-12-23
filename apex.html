@@ -465,11 +465,11 @@
   }
   function renderJobs(){
     var box=$("jobs"); box.innerHTML="";
-    var list=(state.data.jobs||[]).filter(function(j){return state.type==="all"||(j.type||"أخرى")===state.type;});
+    var list=(state.data.jobs||[]).filter(function(j){ return !j.status || j.status==="active"; }).filter(function(j){return state.type==="all"||(j.type||"أخرى")===state.type;});
     if(state.roles.length) list=list.filter(function(j){return state.roles.some(function(r){return jobMatchesRole(j,r);});});
     list.forEach(function(j){box.appendChild(jobCard(j));});
     $("jobsEmpty").hidden=list.length>0;
-    $("n-jobs").textContent="("+String((state.data.jobs||[]).length)+")";
+    $("n-jobs").textContent="("+String((state.data.jobs||[]).filter(function(j){return !j.status||j.status==="active";}).length)+")";
   }
 
   function norm(s){
@@ -650,6 +650,22 @@
         var changed = (sig!==lastSig);
         var keepStores = (silent && offersLoaded) ? (state.data.stores||[]) : null;
         lastSig=sig; state.data=d;
+        if(!window.__apexAptMerge){
+          window.__apexAptMerge=true;
+          fetch("apt/index.json",{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+            var items=(j&&j.items)||[];
+            if(!items.length) return;
+            state.data.apartments=items.map(function(x){
+              return {id:String(x.id), title:x.title||"", price:x.price, area:x.area_name, sub_area:x.sub_area,
+                      deal:x.deal, rent_period:x.rent_period, property_type:x.type, kind:x.kind, status:x.status,
+                      posted_at:x.posted_at, size_m2:x.area, rooms:x.rooms, baths:x.baths, finish:x.finish,
+                      floor:x.floor, payment:x.payment, desc:x.description, link:x.source_url||null,
+                      source:x.source, imgs:(x.images||[]), location:x.area_name};
+            });
+            state.data.apartments_updated=j.generated_at||state.data.apartments_updated;
+            try{ renderAll(); }catch(e){ console.warn("apex merge render",e); }
+          }).catch(function(){});
+        }
         if(embedded()) offersLoaded=true;
         if(keepStores && keepStores.length){ state.data.stores = keepStores; }
         else if(!silent){ offersLoaded=false; }
