@@ -516,6 +516,7 @@
   <section id="panel-gold" hidden>
     <div class="filters"><div class="resultcount" id="goldMeta"></div></div>
     <div class="grid" id="goldBody"></div>
+    <div class="card" id="goldChart" style="margin-top:10px"></div>
     <div class="card" id="goldHist" style="margin-top:10px"></div>
   </section>
 
@@ -612,7 +613,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0953-161e0f";
+  var BUILD = "2026-12-23-0958-1e5abf";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2457,6 +2458,58 @@
     host.appendChild(el("div","posted",fmt(pts.length)+" قراءة · آخر قراءة "+seenLabel(pts[pts.length-1].at)));
     arabize(host);
   }
+  var GCHART={range:"year",pick:"gold21"};
+  function renderGoldChart(){
+    var host=$("goldChart"); if(!host) return;
+    function draw(){
+      var rng=GCHART.range, pick=GCHART.pick;
+      var cut={ "24h":86400e3, "7d":7*86400e3, "30d":30*86400e3, "year":370*86400e3 }[rng]||370*86400e3;
+      var now=Date.now();
+      var pts=(GCHART.all||[]).filter(function(r){
+        var t=Date.parse(r.t); if(isNaN(t)) return false;
+        if(rng==="24h" && r.kind!=="intraday") return false;
+        return (now-t)<=cut && r[pick]!==null && r[pick]!==undefined;
+      });
+      host.innerHTML="";
+      var head=el("div","storehead");
+      head.appendChild(el("div","storename","تغيّر السعر — "+(pick==="gold21"?"عيار ٢١":(pick==="gold24"?"عيار ٢٤":"الدولار"))));
+      var srcTxt = pts.length? (pts[pts.length-1].source||"") : "";
+      head.appendChild(el("span","badge",srcTxt.indexOf("isagha")>=0?"آي صاغة":(srcTxt?"goldinegypt":"—")));
+      host.appendChild(head);
+      var r1=el("div","fgroup");
+      [["24h","٢٤ ساعة"],["7d","٧ أيام"],["30d","٣٠ يوم"],["year","سنة"]].forEach(function(r){
+        var b=el("button","chip"+(rng===r[0]?" active":""),r[1]); b.type="button";
+        b.onclick=function(){ GCHART.range=r[0]; draw(); }; r1.appendChild(b);
+      });
+      host.appendChild(r1);
+      var r2=el("div","fgroup");
+      [["gold21","عيار ٢١"],["gold24","عيار ٢٤"],["usd","الدولار"]].forEach(function(r){
+        var b=el("button","chip"+(pick===r[0]?" active":""),r[1]); b.type="button";
+        b.onclick=function(){ GCHART.pick=r[0]; draw(); }; r2.appendChild(b);
+      });
+      host.appendChild(r2);
+      if(pts.length<3){
+        var msg=(rng==="24h")?"لسه بنجمع بيانات — الرسم يظهر بعد ٢٤ ساعة من التسجيل":("مفيش نقط كفاية في الفترة دي ("+fmt(pts.length)+" نقطة)");
+        host.appendChild(el("div","posted",msg));
+        arabize(host); return;
+      }
+      var vals=pts.map(function(r){ return Number(r[pick]); });
+      var first=vals[0], last=vals[vals.length-1], diff=last-first;
+      var pct=first?((diff/first)*100):0;
+      var chg=el("div","posted",(diff>0?"▲ +":(diff<0?"▼ −":"— "))+fmtN(Math.abs(pct).toFixed(2))+"٪ · من "+fmtN(first)+" لـ "+fmtN(last)+" ج.م");
+      chg.style.fontWeight="800"; chg.style.color=diff>0?"#0a7a4f":(diff<0?"#b91c1c":"#475569");
+      host.appendChild(chg);
+      var box2=el("div","sparkbox"); box2.innerHTML=sparkSVG(vals,Math.min(760,Math.max(280,window.innerWidth-80)),110);
+      host.appendChild(box2);
+      host.appendChild(el("div","posted",fmt(pts.length)+" نقطة · آخر نقطة "+seenLabel(pts[pts.length-1].t)+" · المصدر: "+(pts[pts.length-1].source||"—")));
+      arabize(host);
+    }
+    if(GCHART.all){ draw(); return; }
+    fetch("history.json?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){ GCHART.all=(j&&j.points)?j.points:(j||[]); draw(); })
+      .catch(function(){ host.innerHTML='<div class="posted">مش قادرين نقرأ بيانات الرسم دلوقتي.</div>'; });
+  }
   function renderGold(){
     var box=$("goldBody"); if(!box) return;
     loadJson("gold.json").then(function(j){
@@ -2484,6 +2537,7 @@
       metaLine("goldMeta", j.as_of, j.source);
       loadJson("gold-history.json").then(function(h){
         renderHistory($("goldHist"),{hist:(h&&h.readings)||[],pick:"k21",label:"تغير عيار ٢١",range:window.__goldRange||"24h"});
+      renderGoldChart();
       }).catch(function(){ renderHistory($("goldHist"),{hist:[],pick:"k21",label:"تغير عيار ٢١"}); });
       arabize(box);
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل أسعار الذهب دلوقتي.</div>'; });
@@ -2525,7 +2579,15 @@
       if(JWF.shop==="all"){ pool=(meta2.items||[]).slice(); }
       else { pool=(JW_CACHE[JWF.shop]||[]).slice(); }
       var cur=pool.filter(jwPass);
-      if(meta) meta.textContent = fmt(cur.length)+" قطعة"+(JWF.shop==="all"?" (من الفهرس — اختار محل تشوف كله)":" · "+((meta2.shops.filter(function(s){return s.key===JWF.shop;})[0]||{}).label||""));
+      if(meta){
+        var totalAll=(meta2.shops||[]).reduce(function(a2,s){return a2+(s.count||0);},0);
+        if(JWF.shop==="all"){
+          meta.textContent = fmt(totalAll)+" قطعة · بتحمّل أول ٨ قطع لكل محل — اختار محل تشوف كله"+(JWF.kind!=="all"||JWF.karat!=="all"||JWF.wt!=="all"||JWF.disc!=="all"?(" · الفلتر مطابق على "+fmt(cur.length)):"");
+        } else {
+          var lbl=(meta2.shops.filter(function(s){return s.key===JWF.shop;})[0]||{}).label||"";
+          meta.textContent = fmt(cur.length)+" قطعة معروضة من "+fmt(totalAll)+" · "+lbl;
+        }
+      }
       if(chips){
         chips.innerHTML="";
         var totK={gold:0,diamond:0,silver:0}, tot=0;
