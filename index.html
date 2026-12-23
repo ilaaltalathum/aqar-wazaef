@@ -876,7 +876,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1323-20412f";
+  var BUILD = "2026-12-23-1325-026ed4";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4916,8 +4916,27 @@
     a.addEventListener("ended",function(){ if(btn) btn.textContent="استمع للتعريف"; });
   })();
 
-  // generic per-tab search for panels that had none
+  // generic per-tab search (delegated: works even if a panel re-renders)
   (function(){
+    function applyFilter(panelId, q){
+      var panel=document.getElementById("panel-"+panelId); if(!panel) return 0;
+      var host=panel.querySelector(".grid")||panel.querySelector('[id$="Body"]')||panel;
+      var nq=String(q||"").toLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[\u0623\u0625\u0622]/g,"ا").replace(/\u0649/g,"ي").replace(/\u0629/g,"ه").replace(/\s+/g," ").trim();
+      var shown=0;
+      [].slice.call(host.children).forEach(function(c){
+        if(!nq){ c.style.display=""; shown++; return; }
+        var t=String(c.textContent||"").toLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[\u0623\u0625\u0622]/g,"ا").replace(/\u0649/g,"ي").replace(/\u0629/g,"ه").replace(/\s+/g," ");
+        var ok=t.indexOf(nq)>=0;
+        c.style.display=ok?"":"none"; if(ok) shown++;
+      });
+      return shown;
+    }
+    document.addEventListener("input",function(ev){
+      var el=ev.target; if(!el||!el.id||el.id.indexOf("qs-")!==0) return;
+      var pid=el.id.slice(3);
+      clearTimeout(el._t); el._t=setTimeout(function(){ applyFilter(pid, el.value); },120);
+    },true);
+    window.__tabFilter=applyFilter;
     var ids=["jobs","govjobs","initiatives","health","govsvc","gold","jewel","clothes","shoes","housing","courses","news","used","cmp"];
     var map={"jobs":"jobs","cmp":"cmpBody","govjobs":"govJobsBody","initiatives":"initBody","health":"healthBody","govsvc":"gsvcBody","gold":"goldBody","jewel":"jewelBody","clothes":"clothesBody","shoes":"shoesBody","housing":"housingBody","courses":"coursesBody","news":"newsBody","used":"usedBody"};
     ids.forEach(function(id){
