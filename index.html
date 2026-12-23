@@ -624,7 +624,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1027-11753e";
+  var BUILD = "2026-12-23-1029-fa13b9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2396,7 +2396,11 @@
     el2.style.background="rgba(255,255,255,.16)";
   }
   function renderResults(){
-    var host=$("aptResults"); if(!host) return Promise.resolve();
+    var host=$("aptResults");
+    if(host){ host.innerHTML=""; host.hidden=true; }
+    return Promise.resolve();
+    /* legacy results panel removed by request */
+    if(!host) return Promise.resolve();
     return fetch("results/apartments.json?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
       .then(function(j){
