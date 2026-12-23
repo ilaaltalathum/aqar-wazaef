@@ -739,6 +739,15 @@
         <input type="search" id="q" placeholder="دور بكلمة: شارع، وصف، حي…" aria-label="بحث">
       </div>
     </div>
+        <div class="row2" style="margin:0 0 8px">
+          <select id="aptSort" aria-label="ترتيب العقارات">
+            <option value="new">الأحدث</option>
+            <option value="old">الأقدم</option>
+            <option value="price-asc">الأرخص</option>
+            <option value="price-desc">الأغلى</option>
+            <option value="complete">الأكمل</option>
+          </select>
+        </div>
         <div id="aptCounts" class="resultcount" style="margin:0 0 8px;font-weight:900"></div>
         <article class="card" id="aptResults" hidden></article>
 <div class="grid" id="apts"></div>
@@ -967,7 +976,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1711-a97f61";
+  var BUILD = "2026-12-23-1714-e30d84";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1360,9 +1369,18 @@
       });
     }
     var s=state.sort;
+    var ts=function(x){ var d=x&&x.posted_at?Date.parse(x.posted_at):NaN; return isNaN(d)?null:d; };
     list.sort(byCompleteness);
     list.sort(function(a,b){
       function v(x,k){var n=x[k]; return (n===null||n===undefined)?Infinity:n;}
+      if(s==="new"||s==="old"){
+        var da=ts(a), db=ts(b);
+        if(da===null&&db===null) return 0;
+        if(da===null) return 1;
+        if(db===null) return -1;
+        return s==="new" ? (db-da) : (da-db);
+      }
+      if(s==="complete") return 0;
       if(s==="price-asc") return v(a,"price")-v(b,"price");
       if(s==="price-desc") return (b.price||0)-(a.price||0);
       if(s==="size-desc") return (b.size_m2||0)-(a.size_m2||0);
@@ -1688,6 +1706,11 @@
     host.style.display=items.length?"flex":"none";
   }
 
+  (function(){
+    var sel=document.getElementById("aptSort"); if(!sel) return;
+    try{ var sv=localStorage.getItem("aq_sort_apts"); if(sv){ state.sort=sv; sel.value=sv; } }catch(e){}
+    sel.onchange=function(){ state.sort=this.value; try{ localStorage.setItem("aq_sort_apts",this.value); }catch(e){} state.aptShown=24; renderApts(); };
+  })();
   function renderApts(){
     var ac=$("aptCounts");
     if(ac){
