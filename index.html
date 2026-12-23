@@ -277,6 +277,8 @@
   .reqnote{grid-column:1/-1;font-size:.9rem;line-height:1.7;border-color:#bce8e0;background:#f2fbf9}
   .reqnote.bad{border-color:#f3c9c9;background:#fff5f5}
   .seenlbl{font-size:.75rem;color:#94a3b8;margin-inline-start:6px}
+  .galcount{position:absolute;inset-inline-start:10px;bottom:10px;border:0;background:rgba(8,38,36,.82);color:#fff;font-family:inherit;font-size:.75rem;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer;z-index:3}
+  .galwrap{position:relative}
   .resgal{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px}
   .resgal img{width:100%;flex:0 0 100%;height:170px;object-fit:cover;border-radius:14px;scroll-snap-align:start;background:#eef2f0}
   .resgalcnt{font-size:.75rem;color:#64748b;margin-top:2px;font-variant-numeric:tabular-nums}
@@ -616,7 +618,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1014-f88afb";
+  var BUILD = "2026-12-23-1015-b7dbf7";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1036,6 +1038,12 @@
     });
     wrap.appendChild(g);
     if(imgs.length>1){
+      var bd=el("button","galcount","+"+fmt(imgs.length-1)+" صورة");
+      bd.type="button"; bd.setAttribute("aria-label","افتح معرض الصور");
+      bd.onclick=function(e){ e.preventDefault(); e.stopPropagation(); var f=g.querySelector("img"); if(f&&window.__lb) window.__lb.open(f); };
+      wrap.appendChild(bd);
+    }
+    if(imgs.length>1){
       var prev=el("button","gnav prev","\u2039"), next=el("button","gnav next","\u203A");
       prev.type="button"; next.type="button";
       prev.setAttribute("aria-label","السابق"); next.setAttribute("aria-label","التالي");
@@ -1146,17 +1154,8 @@
     c.appendChild(lw);
 
     var txt=(r.desc||"").trim();
-    var d=el("p","desc"+(txt?"":" empty"), txt||"مفيش وصف في الإعلان");
+    var d=el("p","desc"+(txt?" open":" empty"), txt||"مفيش وصف في الإعلان");
     c.appendChild(d);
-    if(txt){
-      var mb=el("button","more","المزيد");
-      mb.type="button";
-      mb.onclick=function(){
-        var open=d.classList.toggle("open");
-        mb.textContent=open?"أقل":"المزيد";
-      };
-      c.appendChild(mb);
-    }
 
     var det=[];
     if(r.payment) det.push("الدفع: "+(PAY_L[r.payment]||r.payment));
@@ -1177,11 +1176,9 @@
     if(r.shop_area) det.push("مساحة المحل: "+fmtN(r.shop_area)+" م²");
     if(r.shop_street!==null&&r.shop_street!==undefined) det.push("على الشارع: "+(r.shop_street?"أيوه":"لأ"));
     if(det.length){
-      var db=el("div","aptdet"); db.hidden=true;
+      var db=el("div","aptdet");
       det.forEach(function(t){ db.appendChild(el("div","posted",t)); });
-      var dt=el("button","more","تفاصيل أكتر"); dt.type="button";
-      dt.onclick=function(){ db.hidden=!db.hidden; dt.textContent=db.hidden?"تفاصيل أكتر":"أقل"; };
-      c.appendChild(dt); c.appendChild(db);
+      c.appendChild(db);
     }
     var foot=el("div","foot");
     foot.appendChild(relLine("نازل", r.posted||r.posted_at, "المصدر مش بينشر تاريخ الإعلان"));
