@@ -747,6 +747,32 @@
   #ofSheet .fxsFoot{position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,248,248,0),var(--bg,#f6f8f8) 40%)}
   #ofSheet .fxsFoot .fxbtn{width:100%;justify-content:center;min-height:46px;font-size:.95rem}
 </style>
+<style id="fxcl-css">
+  /* ===== FX filters — offers tab ===== */
+  #panel-clothes #clothesChips,#panel-clothes #clothesShops{display:none !important}
+  #panel-clothes #clothesSortRow{display:none !important}
+  #panel-clothes .filters{gap:8px}
+  #panel-clothes .chip.clearf,#panel-apts .chip.clearf,#panel-offers .chip.clearf{display:none !important}
+  #panel-clothes .fxquick{width:100%}
+  #panel-clothes .fxrow{display:flex;gap:8px;align-items:center}
+  #panel-clothes .fxrow{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
+  #panel-clothes .fxrow .fxbtn{flex:0 0 auto}
+  #panel-clothes #qo{flex:1 1 auto;min-width:0}
+  #panel-clothes .fxquick{flex:0 0 auto;width:100%}
+  #clSheet{position:fixed;inset:0;z-index:320;display:none}
+  #clSheet.on{display:block}
+  #clSheet .fxsBack{position:absolute;inset:0;background:rgba(8,20,18,.5)}
+  #clSheet .fxsBody{position:absolute;left:0;right:0;bottom:0;top:6%;background:var(--bg,#f6f8f8);border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+  #clSheet .fxsHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg,#f6f8f8);border-radius:20px 20px 0 0}
+  #clSheet .fxsHead b{font-size:1rem}
+  #clSheet .fxsList{overflow:auto;padding:10px 12px 90px;flex:1}
+  #clSheet .fxg{margin:0 0 14px}
+  #clSheet .fxg>h4{margin:0 0 8px;font-size:.8rem;font-weight:900;color:var(--muted)}
+  #clSheet .fxgchips{display:flex;flex-wrap:wrap;gap:8px}
+  #clSheet .fxc{min-height:40px}
+  #clSheet .fxsFoot{position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,248,248,0),var(--bg,#f6f8f8) 40%)}
+  #clSheet .fxsFoot .fxbtn{width:100%;justify-content:center;min-height:46px;font-size:.95rem}
+</style>
 <script>
 (function(){try{
   var t=localStorage.getItem("aq_theme")||"auto";
@@ -1282,8 +1308,13 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   </section>
 
   <section id="panel-clothes" hidden>
-    <div class="filters"><div class="chips" id="clothesChips"></div><div id="clothesShops"></div>
-      <div class="row2" style="margin:8px 0">
+    <div class="filters">
+      <div class="fxsum" id="clSum" hidden></div>
+      <div class="fxrow"><button type="button" id="clOpen" class="fxbtn">كل الفلاتر</button></div>
+      <div class="fxquick" id="clQuick"></div>
+      <div class="fxbox" id="clPrice"></div>
+      <div class="chips" id="clothesChips" style="display:none"></div><div id="clothesShops" style="display:none"></div>
+      <div class="row2" id="clothesSortRow" style="margin:8px 0;display:none">
         <select id="clothesSort" aria-label="ترتيب الملابس">
           <option value="default">الترتيب الافتراضي</option>
           <option value="price-asc">الأرخص</option>
@@ -1294,6 +1325,14 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       </div>
       <div class="resultcount" id="clothesMeta"></div></div>
     <div class="grid" id="clothesBody"></div>
+    <div class="fxsheet" id="clSheet" aria-hidden="true">
+      <div class="fxsBack" id="clSheetBack"></div>
+      <div class="fxsBody" role="dialog" aria-label="كل فلاتر الملابس">
+        <div class="fxsHead"><b>فلاتر الملابس</b><button type="button" class="fxbtn" id="clSheetX">اقفل ✕</button></div>
+        <div class="fxsList" id="clSheetList"></div>
+        <div class="fxsFoot"><button type="button" class="fxbtn pri" id="clSheetDone">وريني النتايج</button></div>
+      </div>
+    </div>
   </section>
 
   <section id="panel-shoes" hidden>
@@ -1501,7 +1540,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0008-cd9f2d";
+  var BUILD = "2026-12-24-0020-5dfb0c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4347,7 +4386,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   var CLOTHF={shop:"all"};
   var CLOTHCACHE={}, CLOTHTRY={};
   function clothSortMode(){ if(state.clothSort) return state.clothSort; try{ return localStorage.getItem("aq_sort_clothes")||"default"; }catch(e){ return "default"; } }
-  function clothLoadedShops(){ return Object.keys(CLOTHCACHE).length; }
+  function clothLoadedShops(){ try{ var m={}; (clothesMeta().shops||[]).forEach(function(s){ m[s.key]=1; }); return Object.keys(CLOTHCACHE).filter(function(k){ return m[k]; }).length; }catch(e){ return 0; } }
   function clothLoadOrder(){
     var a=(clothesMeta().shops||[]).slice();
     a.sort(function(x,y){ return (x.count||0)-(y.count||0); });
@@ -4430,6 +4469,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     });
   }
   function renderClothes(gender){
+    renderClothesCore(gender);
+    try{ if(typeof FXCL!=="undefined") FXCL.afterRender(); }catch(e){ console.error("fxcl",e); }
+  }
+  function renderClothesCore(gender){
     var chips=$("clothesChips");
     var box=$("clothesBody"); if(!box) return;
     loadJson("clothes.json").then(function(j){
@@ -4471,15 +4514,15 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       var totAll=(meta.shops||[]).reduce(function(a,s){return a+(s.count||0);},0);
       function paint(){
       var items=(shopSel==="all") ? clothFeed(gender) : (CLOTHCACHE[shopSel]||[]).filter(function(x){ return (gender==="all" || x.gender===gender || x.gender==="unisex"); });
+      if(typeof FXCL!=="undefined"){ items=items.filter(function(x){ try{ return FXCL.passOne(x); }catch(e){ return true; } }); }
       items=sortClothes(items);
       box.innerHTML="";
-      if(!items.length){ box.innerHTML='<div class="empty">مفيش قطع في القسم ده.</div>'; arabizeBody(); return; }
+      if(!items.length){ box.innerHTML='<div class="empty">مفيش قطع في القسم ده.</div>'; arabizeBody(); try{ if(typeof FXCL!=="undefined") FXCL.afterRender(); }catch(e){} return; }
       var noteTxt = (shopSel==="all")
-        ? ("بتشوف "+fmt(Math.min(shown,items.length))+" من "+fmt(items.length)+" محمّل · "+fmt(totAll)+" إجمالي · "+ar(clothLoadedShops())+" متجر من "+ar((meta.shops||[]).length)+(clothSortMode()!=="default"?" — الترتيب على اللي اتحمّل لحد دلوقتي":""))
-        : ("بتشوف "+fmt(Math.min(shown,items.length))+" من "+fmt(items.length));
+        ? "" : "";
       var cm=$("clothesMeta"); if(cm) cm.textContent=fmt(items.length)+" قطعة مطابقة"+(shopSel==="all"?" في اللي اتحمّل":"")+(items.length>shown?(" · بتشوف "+fmt(shown)):"");
       try{ renderClothesChipsOnly(gender); }catch(e){}
-      box.appendChild(el("div","resultcount",noteTxt));
+      if(noteTxt) box.appendChild(el("div","resultcount",noteTxt));
       items.slice(0,shown).forEach(function(it){
         var c=el("article","card");
         var imgs=it.images||[];
@@ -4521,6 +4564,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       }
       arabizeBody();
       try{ refreshClearButtons(); }catch(e){}
+      try{ if(typeof FXCL!=="undefined") FXCL.afterRender(); }catch(e){}
       }
       if(shopSel==="all"){ ensureClothesPool(Math.max(shown, clothSortMode()!=="default"?600:shown), gender, function(){ paint(); }); }
       else { paint(); }
@@ -6493,6 +6537,274 @@ var FXAPT=(function(){
           isActive:aptActive, renderEmpty:renderEmpty, calcDomain:function(){ calcDomain(); },
           paint:function(){ paintSliders(); }, openSheet:openSheet, save:save};
 })();
+
+/* ===================== FXCL — new filter experience (clothes tab) ===================== */
+var FXCL=(function(){
+  var STORE="aq_cl_flt_v1";
+  var built=false, price=null, dragging=false, userTouched=false, savedSnap=null, D={pMax:3000};
+  function nz(v){ return (v===null||v===undefined||v===""||isNaN(v))?null:Number(v); }
+  function eg(v){ if(v===null||v===undefined) return "—"; return fmt(Math.round(Number(v)))+" ج.م"; }
+  function shops(){ try{ return (state.clothesMeta&&state.clothesMeta.shops)||[]; }catch(e){ return []; } }
+  function shopTotal(){ var t=0; shops().forEach(function(s){ t+=(s.count||0); }); return t; }
+  function gTotals(){ var t={all:0,men:0,women:0,kids:0}; shops().forEach(function(s){ var g=s.g||{}; t.men+=(g.men||0); t.women+=(g.women||0); t.kids+=(g.kids||0); t.all+=(s.count||0); }); return t; }
+  function loaded(){ try{ return clothFeed("all")||[]; }catch(e){ return []; } }
+  function poolNow(){ try{ var g=state.gender||"all"; return clothFeed(g)||[]; }catch(e){ return []; } }
+  function shopName(key){ var s=shops().filter(function(x){ return x.key===key; })[0]; return s?(s.label||s.key):key; }
+  function priceLbl(){
+    var lo=nz(state.clPrMin), hi=nz(state.clPrMax);
+    if(lo==null&&hi==null) return "أي سعر · اسحب";
+    if(lo!=null&&hi!=null) return eg(lo)+" – "+eg(hi);
+    if(hi!=null) return "حتى "+eg(hi);
+    return "من "+eg(lo);
+  }
+  var SMART=[
+    {k:"photos", label:"بالصور", test:function(o){ return !!(o.images&&o.images.length); }},
+    {k:"disc",   label:"عليه خصم", test:function(o){ return !!(o.was&&o.price&&o.was>o.price); }},
+    {k:"disc30", label:"خصم ٣٠٪+", test:function(o){ return (o.disc||0)>=30 || (o.was&&o.price&&(1-o.price/o.was)>=0.3); }},
+    {k:"link",   label:"فيه لينك", test:function(o){ return !!o.url; }},
+    {k:"size",   label:"بمقاسات", test:function(o){ return !!(o.size&&String(o.size).trim()); }}
+  ];
+  function smartOn(k){ return !!(state.clSmart&&state.clSmart[k]); }
+  function anySmart(){ return !!(state.clSmart&&Object.keys(state.clSmart).some(function(k){ return state.clSmart[k]; })); }
+  function passOne(o){
+    for(var i=0;i<SMART.length;i++){ var s=SMART[i]; if(smartOn(s.k)&&!s.test(o)) return false; }
+    var p=nz(o.price);
+    if(nz(state.clPrMin)!=null && (p===null||p<Number(state.clPrMin))) return false;
+    if(nz(state.clPrMax)!=null && (p===null||p>Number(state.clPrMax))) return false;
+    if((state.clDisc||0)>0){
+      var d=(o.disc||0)||((o.was&&o.price&&o.was>o.price)?((1-o.price/o.was)*100):0);
+      if(d<state.clDisc) return false;
+    }
+    return true;
+  }
+  function anyPrice(){ return nz(state.clPrMin)!=null||nz(state.clPrMax)!=null; }
+  function snap(){ return {g:state.gender||"all", sh:(CLOTHF&&CLOTHF.shop)||"all", pr:[nz(state.clPrMin),nz(state.clPrMax)], d:(state.clDisc||0), sm:JSON.parse(JSON.stringify(state.clSmart||{}))}; }
+  function hasAny(sn){ if(!sn) return false; return (sn.g!=="all")||(sn.sh!=="all")||sn.pr[0]!=null||sn.pr[1]!=null||(sn.d>0)||Object.keys(sn.sm||{}).some(function(k){ return sn.sm[k]; }); }
+  function applySnap(o){
+    if(!o) return;
+    state.gender=o.g||"all"; if(CLOTHF) CLOTHF.shop=o.sh||"all";
+    state.clPrMin=(o.pr&&o.pr[0]!=null)?Number(o.pr[0]):null; state.clPrMax=(o.pr&&o.pr[1]!=null)?Number(o.pr[1]):null;
+    state.clDisc=Number(o.d||0);
+    state.clSmart={}; SMART.forEach(function(s){ if(o.sm&&o.sm[s.k]) state.clSmart[s.k]=true; });
+  }
+  function clearAll(){
+    state.gender="all"; if(CLOTHF) CLOTHF.shop="all";
+    state.clPrMin=null; state.clPrMax=null; state.clDisc=0; state.clSmart={}; state.clothesShown=60;
+    paint(); renderClothes(state.gender||"all");
+  }
+  function save(){ if(!userTouched) return; try{ var sn=snap(); if(!hasAny(sn)) return; savedSnap=sn; localStorage.setItem(STORE,JSON.stringify(sn)); }catch(e){} }
+  function loadSaved(){ try{ var v=localStorage.getItem(STORE); if(!v) return null; var o=JSON.parse(v); return (o&&typeof o==="object")?o:null; }catch(e){ return null; } }
+  var LOGMIN=10;
+  function calc(){ var ps=loaded().map(function(o){ return nz(o.price); }).filter(function(p){ return p!==null&&p>0; }).sort(function(a,b){return a-b;}); D.pMax=ps.length?Math.max(100,Math.ceil(ps[Math.floor(ps.length*0.95)]/50)*50):3000; }
+  function fromPos(p){ if(p<=0) return 0; if(p>=1000) return D.pMax; var lo=Math.log(LOGMIN), hi=Math.log(D.pMax); if(hi<=lo) return D.pMax*p/1000; return Math.round(Math.exp(lo+(hi-lo)*p/1000)); }
+  function toPos(v){ if(!(v>0)) return 0; var lo=Math.log(LOGMIN), hi=Math.log(D.pMax); if(hi<=lo) return 0; return Math.max(0,Math.min(1000,(Math.log(Math.max(LOGMIN,v))-lo)/(hi-lo)*1000)); }
+  function mkDual(cfg){
+    var root=el("div","fxdual"), track=el("div","fxtrack"), fill=el("div","fxfill"); track.appendChild(fill);
+    var i1=document.createElement("input"), i2=document.createElement("input");
+    i1.type="range"; i2.type="range"; i1.min=0;i2.min=0;i1.max=1000;i2.max=1000;i1.step=1;i2.step=1;
+    i1.setAttribute("aria-label",cfg.label+" من"); i2.setAttribute("aria-label",cfg.label+" إلى");
+    root.appendChild(track); root.appendChild(i1); root.appendChild(i2);
+    function pf(){ var a=+i1.value,b=+i2.value; if(a>b){var t=a;a=b;b=t;} fill.style.left=(a/10)+"%"; fill.style.width=((b-a)/10)+"%"; }
+    function fire(){ pf(); cfg.onInput(cfg.fromPos(+i1.value), cfg.fromPos(+i2.value)); }
+    i1.addEventListener("input",function(){ if(+i1.value>+i2.value-6) i1.value=String(Math.max(0,+i2.value-6)); fire(); });
+    i2.addEventListener("input",function(){ if(+i2.value<+i1.value+6) i2.value=String(Math.min(1000,+i1.value+6)); fire(); });
+    var o={root:root};
+    o.set=function(lo,hi){ i1.value=(lo==null)?"0":String(Math.max(0,Math.min(1000,Math.round(cfg.toPos(lo))))); i2.value=(hi==null)?"1000":String(Math.max(0,Math.min(1000,Math.round(cfg.toPos(hi))))); pf(); };
+    return o;
+  }
+  var pt=null;
+  function paintSoon(){ if(pt) return; pt=setTimeout(function(){ pt=null; renderClothes(state.gender||"all"); },150); }
+  function build(){
+    if(built) return; built=true;
+    var host=$("clPrice"); if(!host) return;
+    host.innerHTML="";
+    var head=el("div","fxhead"); head.appendChild(el("span","fxlab","السعر"));
+    var val=el("span","fxval",priceLbl()); head.appendChild(val); host.appendChild(head);
+    price=mkDual({label:"السعر", fromPos:fromPos, toPos:toPos, onInput:function(lo,hi){
+      state.clPrMin=(lo>0)?lo:null; state.clPrMax=(hi<D.pMax)?hi:null; val.textContent=priceLbl(); paintSoon();
+    }});
+    host.appendChild(price.root); host._val=val; paint();
+  }
+  function paint(){
+    if(dragging) return;
+    if(price) price.set(nz(state.clPrMin), nz(state.clPrMax));
+    var b=$("clPrice"); if(b&&b._val) b._val.textContent=priceLbl();
+  }
+  function chips(){
+    var out=[];
+    if((state.gender||"all")!=="all") out.push({t:({men:"رجالي",women:"حريمي",kids:"أطفالي"})[state.gender]||state.gender, off:function(){ state.gender="all"; }});
+    if(CLOTHF&&CLOTHF.shop&&CLOTHF.shop!=="all") out.push({t:"متجر: "+shopName(CLOTHF.shop), off:function(){ CLOTHF.shop="all"; }});
+    if(anyPrice()) out.push({t:priceLbl().replace(" · اسحب",""), off:function(){ state.clPrMin=null; state.clPrMax=null; }});
+    if((state.clDisc||0)>0) out.push({t:"خصم "+fmt(state.clDisc)+"٪+", off:function(){ state.clDisc=0; }});
+    SMART.forEach(function(s){ if(smartOn(s.k)) out.push({t:s.label, off:function(){ state.clSmart[s.k]=false; }}); });
+    return out;
+  }
+  function renderSummary(){
+    var host=$("clSum"); if(!host) return;
+    var items=chips(); host.innerHTML="";
+    if(!items.length){ host.hidden=true; return; }
+    host.hidden=false;
+    var clr=el("button","fxc clr","مسح"); clr.type="button"; clr.setAttribute("aria-label","مسح كل الفلاتر"); clr.onclick=clearAll;
+    host.appendChild(clr);
+    var list=el("div","fxsumlist");
+    var shown=items, extra=0;
+    if(items.length>3){ shown=items.slice(0,2); extra=items.length-2; }
+    shown.forEach(function(it){
+      var b=el("button","fxc on"); b.type="button"; b.setAttribute("aria-label","شيل الفلتر: "+it.t);
+      b.appendChild(el("span","lbl",it.t)); b.appendChild(el("span","x","\u00D7"));
+      b.onclick=function(){ it.off(); paint(); renderClothes(state.gender||"all"); };
+      list.appendChild(b);
+    });
+    if(extra>0){ var m=el("button","fxc on","+"+fmt(extra)+" فلتر \u25BE"); m.type="button"; m.onclick=openSheet; list.appendChild(m); }
+    host.appendChild(list);
+  }
+  function renderQuick(){
+    var host=$("clQuick"); if(!host) return;
+    host.innerHTML="";
+    var g=gTotals();
+    [["all","الكل",g.all],["men","رجالي",g.men],["women","حريمي",g.women],["kids","أطفالي",g.kids]].forEach(function(x){
+      if(!x[2]) return;
+      var b=el("button","fxc"+((state.gender||"all")===x[0]?" on":"")); b.type="button";
+      b.appendChild(document.createTextNode(x[1])); b.appendChild(el("span","n",fmt(x[2])));
+      b.onclick=function(){ state.gender=x[0]; state.clothesShown=60; renderClothes(x[0]); };
+      host.appendChild(b);
+    });
+    var pool=poolNow();
+    SMART.forEach(function(s){
+      if(smartOn(s.k)) return;
+      var n=0; pool.forEach(function(o){ if(s.test(o)) n++; });
+      if(!n) return;
+      var b=el("button","fxc"); b.type="button";
+      b.appendChild(document.createTextNode(s.label)); b.appendChild(el("span","n",fmt(n)));
+      b.onclick=function(){ state.clSmart=state.clSmart||{}; state.clSmart[s.k]=true; renderClothes(state.gender||"all"); };
+      host.appendChild(b);
+    });
+    var saved=savedSnap||loadSaved();
+    if(saved && JSON.stringify(saved)!==JSON.stringify(snap())){
+      var r=el("button","fxc ghost","زي آخر مرة"); r.type="button"; r.appendChild(el("span","n","\u21BA"));
+      r.onclick=function(){ applySnap(saved); paint(); renderClothes(state.gender||"all"); toast("رجّعنا آخر فلتر"); };
+      host.insertBefore(r,host.firstChild);
+    }
+    var note=el("span","fxc ghost"); note.style.pointerEvents="none"; note.style.opacity=".75";
+    note.textContent="على المحمّل "+fmt(loaded().length)+" من "+fmt(shopTotal());
+    host.appendChild(note);
+  }
+  function renderOpen(){ var b=$("clOpen"); if(!b) return; b.innerHTML=""; b.appendChild(document.createTextNode("كل الفلاتر")); var k=chips().length; if(k){ var s=el("span","badge2",fmt(k)); b.appendChild(s); } }
+  function group(host,title,items,render){
+    if(!items||!items.length) return;
+    var g=el("div","fxg"); g.appendChild(el("h4",null,title));
+    var box=el("div","fxgchips"); g.appendChild(box); render(box); host.appendChild(g);
+  }
+  function buildSheet(){
+    var list=$("clSheetList"); if(!list) return;
+    list.innerHTML="";
+    var g=gTotals();
+    group(list,"النوع",[{v:"all",l:"الكل",n:g.all},{v:"men",l:"رجالي",n:g.men},{v:"women",l:"حريمي",n:g.women},{v:"kids",l:"أطفالي",n:g.kids}],function(box){
+      [{v:"all",l:"الكل",n:g.all},{v:"men",l:"رجالي",n:g.men},{v:"women",l:"حريمي",n:g.women},{v:"kids",l:"أطفالي",n:g.kids}].forEach(function(it){
+        if(!it.n) return;
+        var on=(state.gender||"all")===it.v;
+        var b=el("button","fxc"+(on?" on":"")); b.type="button";
+        b.appendChild(document.createTextNode(it.l)); b.appendChild(el("span","n",fmt(it.n)));
+        b.onclick=function(){ state.gender=it.v; state.clothesShown=60; renderClothes(it.v); buildSheet(); };
+        box.appendChild(b);
+      });
+    });
+    var shs=shops().slice().sort(function(a,b){ return (b.count||0)-(a.count||0); }).slice(0,18);
+    group(list,"المتجر — إجمالي قطعه",shs,function(box){
+      var all=el("button","fxc"+((!CLOTHF.shop||CLOTHF.shop==="all")?" on":"")); all.type="button";
+      all.appendChild(document.createTextNode("كل المتاجر")); all.appendChild(el("span","n",fmt(shopTotal())));
+      all.onclick=function(){ if(CLOTHF) CLOTHF.shop="all"; state.clothesShown=60; renderClothes(state.gender||"all"); buildSheet(); };
+      box.appendChild(all);
+      shs.forEach(function(it){
+        var on=(CLOTHF.shop===it.key);
+        var b=el("button","fxc"+(on?" on":"")); b.type="button";
+        b.appendChild(document.createTextNode(it.label||it.key)); b.appendChild(el("span","n",fmt(it.count||0)));
+        b.onclick=function(){ if(CLOTHF) CLOTHF.shop=on?"all":it.key; state.clothesShown=60;
+          try{ ensureClothesShop(it.key).then(function(){ renderClothes(state.gender||"all"); buildSheet(); }); }catch(e){ renderClothes(state.gender||"all"); }
+        };
+        box.appendChild(b);
+      });
+    });
+    var discs=[10,20,30,50];
+    group(list,"الخصم",discs,function(box){
+      discs.forEach(function(d){
+        var on=(state.clDisc||0)===d;
+        var n=poolNow().filter(function(o){ var dd=(o.disc||0)||((o.was&&o.price&&o.was>o.price)?((1-o.price/o.was)*100):0); return dd>=d; }).length;
+        var b=el("button","fxc"+(on?" on":"")); b.type="button";
+        b.appendChild(document.createTextNode(fmt(d)+"٪+")); b.appendChild(el("span","n",fmt(n)));
+        b.onclick=function(){ state.clDisc=on?0:d; renderClothes(state.gender||"all"); buildSheet(); };
+        box.appendChild(b);
+      });
+    });
+    var gso=el("div","fxg"); gso.appendChild(el("h4",null,"الترتيب"));
+    var sel=document.createElement("select"); sel.setAttribute("aria-label","ترتيب الملابس");
+    [["default","الافتراضي"],["price-asc","الأرخص"],["price-desc","الأغلى"],["disc","أكبر خصم"],["complete","الأكمل"]].forEach(function(o){
+      var op=document.createElement("option"); op.value=o[0]; op.textContent=o[1];
+      try{ if((localStorage.getItem("aq_sort_clothes")||"default")===o[0]) op.selected=true; }catch(e){}
+      sel.appendChild(op);
+    });
+    sel.onchange=function(){ try{ localStorage.setItem("aq_sort_clothes",this.value); }catch(e){} var s1=$("clothesSort"); if(s1){ s1.value=this.value; } renderClothes(state.gender||"all"); };
+    gso.appendChild(sel); list.appendChild(gso);
+    var done=$("clSheetDone"); if(done) done.textContent="وريني "+fmt(poolNow().filter(passOne).length)+" قطعة";
+  }
+  function openSheet(){ var s=$("clSheet"); if(!s) return; buildSheet(); s.classList.add("on"); document.body.classList.add("fxlock"); }
+  function closeSheet(){ var s=$("clSheet"); if(!s) return; s.classList.remove("on"); document.body.classList.remove("fxlock"); }
+  function renderEmpty(host){
+    host.innerHTML="";
+    var wrap=el("div",null,""); wrap.className="fxempty";
+    wrap.appendChild(el("div",null,"مفيش قطع بالفلاتر دي."));
+    var tips=[];
+    if(nz(state.clPrMax)!=null){ var cand=Math.round(Number(state.clPrMax)*1.2); tips.push({t:"أوسّع السعر لحد "+eg(cand), act:function(){ state.clPrMax=cand; }}); }
+    var best=null;
+    chips().forEach(function(c){ var s=snap(); c.off(); var n=poolNow().filter(passOne).length; applySnap(s); if(!best||n>best.n) best={n:n,t:c.t,act:c.off}; });
+    if(best&&best.n>0) tips.push({t:"شيل «"+best.t+"» → "+fmt(best.n)+" قطعة", act:best.act});
+    tips.slice(0,3).forEach(function(tp){ var b=el("button","fxbtn",tp.t); b.type="button"; b.onclick=function(){ tp.act(); paint(); renderClothes(state.gender||"all"); }; wrap.appendChild(b); });
+    var clr=el("button","fxbtn pri","مسح كل الفلاتر"); clr.type="button"; clr.onclick=clearAll; wrap.appendChild(clr);
+    host.appendChild(wrap);
+  }
+  var retry=0;
+  function afterRender(){
+    if(!built){ calc(); build(); }
+    if(!shops().length && retry<10){ retry++; setTimeout(function(){ try{ afterRender(); }catch(e){} }, 400); return; }
+    try{
+      var qs=document.getElementById("qs-clothes");
+      if(qs && qs.parentNode && qs.parentNode.classList && qs.parentNode.classList.contains("filters")){
+        var panel=document.getElementById("panel-clothes");
+        if(panel) panel.insertBefore(qs, document.getElementById("clothesBody"));
+      }
+    }catch(e){}
+    var meta=$("clothesMeta");
+    var total=shopTotal();
+    var drawn=document.querySelectorAll("#clothesBody .card").length;
+    var filtered=poolNow().filter(passOne).length;
+    if(meta){
+      meta.textContent="";
+      if(!total) meta.textContent="الملابس لسه بتحمّل…";
+      else if(!filtered) meta.textContent="مفيش نتايج — ٠ من "+fmt(poolNow().length)+" محمّل";
+      else { var line=(drawn<filtered)?("بتشوف "+fmt(drawn)+" من "+fmt(filtered)+" قطعة"):(fmt(filtered)+" قطعة"); if(filtered<total) line+=" · من "+fmt(total)+" إجمالي"; meta.textContent=line; }
+    }
+    var body=$("clothesBody");
+    if(body && !document.querySelectorAll("#clothesBody .card").length && filtered===0 && total) renderEmpty(body);
+    renderSummary(); renderQuick(); renderOpen(); save();
+  }
+  function init(){
+    savedSnap=loadSaved();
+    var mark=function(e){ try{ if(e.target&&e.target.closest&&e.target.closest("#panel-clothes .filters,#clSheet")) userTouched=true; }catch(err){} };
+    document.addEventListener("click",mark,true);
+    document.addEventListener("input",mark,true);
+    var op=$("clOpen"); if(op) op.onclick=openSheet;
+    var d=$("clSheetDone"); if(d) d.onclick=closeSheet;
+    var b=$("clSheetBack"); if(b) b.onclick=closeSheet;
+    var x=$("clSheetX"); if(x) x.onclick=closeSheet;
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
+    document.addEventListener("pointerdown",function(e){ if(e.target&&e.target.type==="range") dragging=true; },true);
+    document.addEventListener("pointerup",function(){ if(dragging){ dragging=false; paint(); } },true);
+    try{ window.__FXCL={ state:function(){ return snap(); }, count:function(){ return poolNow().filter(passOne).length; }, reset:function(){ clearAll(); }, domain:function(){ return D; } }; }catch(e){}
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+  return {afterRender:afterRender, passOne:passOne, clearAll:clearAll, openSheet:openSheet};
+})();
+
 
 /* ===================== FXOFF — new filter experience (offers tab) ===================== */
 var FXOFF=(function(){
