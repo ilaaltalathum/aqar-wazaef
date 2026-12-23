@@ -1,0 +1,72 @@
+{
+ "source": "https://de1.api.radio-browser.info/json/tags and /json/tags/<tag>",
+ "fetched_at": "2026-12-23T16:35:00+02:00",
+ "how_verified": "exact tag names and station counts read from /json/tags/<name>; /json/stations/bytag/<name>?limit=5&hidebroken=true&order=clickcount&reverse=true checked for each tag and returns results with Access-Control-Allow-Origin: *",
+ "filter_note": "Radio Browser tags are free text. Use name_en exactly as given; the aliases are extra exact tags that return more stations for the same idea.",
+ "tags": [
+  {
+   "key": "quran",
+   "name_en": "quran",
+   "name_ar": "قرآن",
+   "stations": 242,
+   "aliases": [
+    {
+     "name_en": "islamic",
+     "name_ar": "إسلامي",
+     "stations": 271
+    }
+   ]
+  },
+  {
+   "key": "news",
+   "name_en": "news",
+   "name_ar": "أخبار",
+   "stations": 3091
+  },
+  {
+   "key": "music",
+   "name_en": "music",
+   "name_ar": "موسيقى",
+   "stations": 4025
+  },
+  {
+   "key": "sport",
+   "name_en": "sport",
+   "name_ar": "رياضة",
+   "stations": 169,
+   "aliases": [
+    {
+     "name_en": "sports",
+     "name_ar": "رياضة",
+     "stations": 373
+    }
+   ]
+  },
+  {
+   "key": "culture",
+   "name_en": "culture",
+   "name_ar": "ثقافة",
+   "stations": 365
+  },
+  {
+   "key": "kids",
+   "name_en": "kids",
+   "name_ar": "أطفال",
+   "stations": 109,
+   "aliases": [
+    {
+     "name_en": "children",
+     "name_ar": "أطفال",
+     "stations": 108
+    }
+   ]
+  }
+ ],
+ "stations_endpoint_template": "https://de1.api.radio-browser.info/json/stations/bytag/{name_en}?limit=60&hidebroken=true&order=clickcount&reverse=true",
+ "bycountry_endpoint_template": "https://de1.api.radio-browser.info/json/stations/bycountry/{country_code}?limit=60&hidebroken=true&order=clickcount&reverse=true",
+ "cors": {
+  "open": true,
+  "header": "Access-Control-Allow-Origin: *",
+  "expose": "Access-Control-Expose-Headers: *"
+ }
+}

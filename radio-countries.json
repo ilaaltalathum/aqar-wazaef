@@ -1,0 +1,1119 @@
+{
+ "source": "https://de1.api.radio-browser.info/json/countries",
+ "arabic_names_source": "Unicode CLDR (ar territories)",
+ "fetched_at": "2026-12-23T16:29:00+02:00",
+ "filter": "stationcount >= 5",
+ "count": 185,
+ "countries": [
+  {
+   "code": "US",
+   "name_en": "The United States Of America",
+   "name_ar": "الولايات المتحدة",
+   "stations": 12546
+  },
+  {
+   "code": "DE",
+   "name_en": "Germany",
+   "name_ar": "ألمانيا",
+   "stations": 6869
+  },
+  {
+   "code": "FR",
+   "name_en": "France",
+   "name_ar": "فرنسا",
+   "stations": 3190
+  },
+  {
+   "code": "BR",
+   "name_en": "Brazil",
+   "name_ar": "البرازيل",
+   "stations": 2849
+  },
+  {
+   "code": "CN",
+   "name_en": "China",
+   "name_ar": "الصين",
+   "stations": 2652
+  },
+  {
+   "code": "RU",
+   "name_en": "The Russian Federation",
+   "name_ar": "روسيا",
+   "stations": 2454
+  },
+  {
+   "code": "GB",
+   "name_en": "The United Kingdom Of Great Britain And Northern Ireland",
+   "name_ar": "المملكة المتحدة",
+   "stations": 2443
+  },
+  {
+   "code": "GR",
+   "name_en": "Greece",
+   "name_ar": "اليونان",
+   "stations": 2098
+  },
+  {
+   "code": "MX",
+   "name_en": "Mexico",
+   "name_ar": "المكسيك",
+   "stations": 1913
+  },
+  {
+   "code": "IT",
+   "name_en": "Italy",
+   "name_ar": "إيطاليا",
+   "stations": 1823
+  },
+  {
+   "code": "ES",
+   "name_en": "Spain",
+   "name_ar": "إسبانيا",
+   "stations": 1790
+  },
+  {
+   "code": "AU",
+   "name_en": "Australia",
+   "name_ar": "أستراليا",
+   "stations": 1727
+  },
+  {
+   "code": "CA",
+   "name_en": "Canada",
+   "name_ar": "كندا",
+   "stations": 1701
+  },
+  {
+   "code": "CO",
+   "name_en": "Colombia",
+   "name_ar": "كولومبيا",
+   "stations": 1409
+  },
+  {
+   "code": "NL",
+   "name_en": "The Netherlands",
+   "name_ar": "هولندا",
+   "stations": 1350
+  },
+  {
+   "code": "AR",
+   "name_en": "Argentina",
+   "name_ar": "الأرجنتين",
+   "stations": 1241
+  },
+  {
+   "code": "PL",
+   "name_en": "Poland",
+   "name_ar": "بولندا",
+   "stations": 1043
+  },
+  {
+   "code": "IN",
+   "name_en": "India",
+   "name_ar": "الهند",
+   "stations": 943
+  },
+  {
+   "code": "RO",
+   "name_en": "Romania",
+   "name_ar": "رومانيا",
+   "stations": 934
+  },
+  {
+   "code": "TR",
+   "name_en": "Türkiye",
+   "name_ar": "تركيا",
+   "stations": 798
+  },
+  {
+   "code": "CL",
+   "name_en": "Chile",
+   "name_ar": "تشيلي",
+   "stations": 752
+  },
+  {
+   "code": "CH",
+   "name_en": "Switzerland",
+   "name_ar": "سويسرا",
+   "stations": 722
+  },
+  {
+   "code": "PH",
+   "name_en": "The Philippines",
+   "name_ar": "الفلبين",
+   "stations": 692
+  },
+  {
+   "code": "AE",
+   "name_en": "The United Arab Emirates",
+   "name_ar": "الإمارات العربية المتحدة",
+   "stations": 661
+  },
+  {
+   "code": "ID",
+   "name_en": "Indonesia",
+   "name_ar": "إندونيسيا",
+   "stations": 655
+  },
+  {
+   "code": "BE",
+   "name_en": "Belgium",
+   "name_ar": "بلجيكا",
+   "stations": 603
+  },
+  {
+   "code": "PT",
+   "name_en": "Portugal",
+   "name_ar": "البرتغال",
+   "stations": 549
+  },
+  {
+   "code": "PE",
+   "name_en": "Peru",
+   "name_ar": "بيرو",
+   "stations": 500
+  },
+  {
+   "code": "VE",
+   "name_en": "Bolivarian Republic Of Venezuela",
+   "name_ar": "فنزويلا",
+   "stations": 490
+  },
+  {
+   "code": "AT",
+   "name_en": "Austria",
+   "name_ar": "النمسا",
+   "stations": 443
+  },
+  {
+   "code": "RS",
+   "name_en": "Serbia",
+   "name_ar": "صربيا",
+   "stations": 397
+  },
+  {
+   "code": "BG",
+   "name_en": "Bulgaria",
+   "name_ar": "بلغاريا",
+   "stations": 385
+  },
+  {
+   "code": "HU",
+   "name_en": "Hungary",
+   "name_ar": "هنغاريا",
+   "stations": 379
+  },
+  {
+   "code": "UA",
+   "name_en": "Ukraine",
+   "name_ar": "أوكرانيا",
+   "stations": 342
+  },
+  {
+   "code": "CZ",
+   "name_en": "Czechia",
+   "name_ar": "التشيك",
+   "stations": 325
+  },
+  {
+   "code": "EC",
+   "name_en": "Ecuador",
+   "name_ar": "الإكوادور",
+   "stations": 318
+  },
+  {
+   "code": "HR",
+   "name_en": "Croatia",
+   "name_ar": "كرواتيا",
+   "stations": 304
+  },
+  {
+   "code": "DK",
+   "name_en": "Denmark",
+   "name_ar": "الدانمرك",
+   "stations": 298
+  },
+  {
+   "code": "UY",
+   "name_en": "Uruguay",
+   "name_ar": "أورغواي",
+   "stations": 279
+  },
+  {
+   "code": "SE",
+   "name_en": "Sweden",
+   "name_ar": "السويد",
+   "stations": 265
+  },
+  {
+   "code": "NZ",
+   "name_en": "New Zealand",
+   "name_ar": "نيوزيلندا",
+   "stations": 239
+  },
+  {
+   "code": "ZA",
+   "name_en": "South Africa",
+   "name_ar": "جنوب أفريقيا",
+   "stations": 239
+  },
+  {
+   "code": "IE",
+   "name_en": "Ireland",
+   "name_ar": "أيرلندا",
+   "stations": 238
+  },
+  {
+   "code": "KW",
+   "name_en": "Kuwait",
+   "name_ar": "الكويت",
+   "stations": 207
+  },
+  {
+   "code": "UG",
+   "name_en": "Uganda",
+   "name_ar": "أوغندا",
+   "stations": 199
+  },
+  {
+   "code": "NO",
+   "name_en": "Norway",
+   "name_ar": "النرويج",
+   "stations": 195
+  },
+  {
+   "code": "GH",
+   "name_en": "Ghana",
+   "name_ar": "غانا",
+   "stations": 178
+  },
+  {
+   "code": "BA",
+   "name_en": "Bosnia And Herzegovina",
+   "name_ar": "البوسنة والهرسك",
+   "stations": 177
+  },
+  {
+   "code": "IL",
+   "name_en": "Israel",
+   "name_ar": "إسرائيل",
+   "stations": 173
+  },
+  {
+   "code": "TW",
+   "name_en": "Taiwan, Republic Of China",
+   "name_ar": "تايوان",
+   "stations": 173
+  },
+  {
+   "code": "LV",
+   "name_en": "Latvia",
+   "name_ar": "لاتفيا",
+   "stations": 167
+  },
+  {
+   "code": "DO",
+   "name_en": "The Dominican Republic",
+   "name_ar": "جمهورية الدومينيكان",
+   "stations": 164
+  },
+  {
+   "code": "NP",
+   "name_en": "Nepal",
+   "name_ar": "نيبال",
+   "stations": 157
+  },
+  {
+   "code": "SK",
+   "name_en": "Slovakia",
+   "name_ar": "سلوفاكيا",
+   "stations": 153
+  },
+  {
+   "code": "FI",
+   "name_en": "Finland",
+   "name_ar": "فنلندا",
+   "stations": 152
+  },
+  {
+   "code": "BO",
+   "name_en": "Bolivia",
+   "name_ar": "بوليفيا",
+   "stations": 148
+  },
+  {
+   "code": "PY",
+   "name_en": "Paraguay",
+   "name_ar": "باراغواي",
+   "stations": 143
+  },
+  {
+   "code": "KE",
+   "name_en": "Kenya",
+   "name_ar": "كينيا",
+   "stations": 142
+  },
+  {
+   "code": "HN",
+   "name_en": "Honduras",
+   "name_ar": "هندوراس",
+   "stations": 141
+  },
+  {
+   "code": "JP",
+   "name_en": "Japan",
+   "name_ar": "اليابان",
+   "stations": 141
+  },
+  {
+   "code": "TH",
+   "name_en": "Thailand",
+   "name_ar": "تايلاند",
+   "stations": 141
+  },
+  {
+   "code": "SI",
+   "name_en": "Slovenia",
+   "name_ar": "سلوفينيا",
+   "stations": 140
+  },
+  {
+   "code": "EE",
+   "name_en": "Estonia",
+   "name_ar": "إستونيا",
+   "stations": 130
+  },
+  {
+   "code": "LB",
+   "name_en": "Lebanon",
+   "name_ar": "لبنان",
+   "stations": 127
+  },
+  {
+   "code": "LT",
+   "name_en": "Lithuania",
+   "name_ar": "ليتوانيا",
+   "stations": 117
+  },
+  {
+   "code": "AL",
+   "name_en": "Albania",
+   "name_ar": "ألبانيا",
+   "stations": 108
+  },
+  {
+   "code": "NG",
+   "name_en": "Nigeria",
+   "name_ar": "نيجيريا",
+   "stations": 107
+  },
+  {
+   "code": "MD",
+   "name_en": "The Republic Of Moldova",
+   "name_ar": "مولدوفا",
+   "stations": 104
+  },
+  {
+   "code": "KR",
+   "name_en": "The Republic Of Korea",
+   "name_ar": "كوريا الجنوبية",
+   "stations": 102
+  },
+  {
+   "code": "AF",
+   "name_en": "Afghanistan",
+   "name_ar": "أفغانستان",
+   "stations": 98
+  },
+  {
+   "code": "MY",
+   "name_en": "Malaysia",
+   "name_ar": "ماليزيا",
+   "stations": 98
+  },
+  {
+   "code": "SV",
+   "name_en": "El Salvador",
+   "name_ar": "السلفادور",
+   "stations": 98
+  },
+  {
+   "code": "DZ",
+   "name_en": "Algeria",
+   "name_ar": "الجزائر",
+   "stations": 97
+  },
+  {
+   "code": "GT",
+   "name_en": "Guatemala",
+   "name_ar": "غواتيمالا",
+   "stations": 89
+  },
+  {
+   "code": "CY",
+   "name_en": "Cyprus",
+   "name_ar": "قبرص",
+   "stations": 83
+  },
+  {
+   "code": "LK",
+   "name_en": "Sri Lanka",
+   "name_ar": "سريلانكا",
+   "stations": 80
+  },
+  {
+   "code": "PA",
+   "name_en": "Panama",
+   "name_ar": "بنما",
+   "stations": 77
+  },
+  {
+   "code": "ZM",
+   "name_en": "Zambia",
+   "name_ar": "زامبيا",
+   "stations": 77
+  },
+  {
+   "code": "PK",
+   "name_en": "Pakistan",
+   "name_ar": "باكستان",
+   "stations": 75
+  },
+  {
+   "code": "TZ",
+   "name_en": "United Republic Of Tanzania",
+   "name_ar": "تنزانيا",
+   "stations": 72
+  },
+  {
+   "code": "EG",
+   "name_en": "Egypt",
+   "name_ar": "مصر",
+   "stations": 71
+  },
+  {
+   "code": "MA",
+   "name_en": "Morocco",
+   "name_ar": "المغرب",
+   "stations": 70
+  },
+  {
+   "code": "NI",
+   "name_en": "Nicaragua",
+   "name_ar": "نيكاراغوا",
+   "stations": 70
+  },
+  {
+   "code": "AO",
+   "name_en": "Angola",
+   "name_ar": "أنغولا",
+   "stations": 69
+  },
+  {
+   "code": "HK",
+   "name_en": "Hong Kong",
+   "name_ar": "هونغ كونغ الصينية (منطقة إدارية خاصة)",
+   "stations": 69
+  },
+  {
+   "code": "SG",
+   "name_en": "Singapore",
+   "name_ar": "سنغافورة",
+   "stations": 68
+  },
+  {
+   "code": "JM",
+   "name_en": "Jamaica",
+   "name_ar": "جامايكا",
+   "stations": 67
+  },
+  {
+   "code": "MW",
+   "name_en": "Malawi",
+   "name_ar": "ملاوي",
+   "stations": 61
+  },
+  {
+   "code": "BY",
+   "name_en": "Belarus",
+   "name_ar": "بيلاروس",
+   "stations": 60
+  },
+  {
+   "code": "SN",
+   "name_en": "Senegal",
+   "name_ar": "السنغال",
+   "stations": 60
+  },
+  {
+   "code": "TN",
+   "name_en": "Tunisia",
+   "name_ar": "تونس",
+   "stations": 59
+  },
+  {
+   "code": "CI",
+   "name_en": "Coted Ivoire",
+   "name_ar": "ساحل العاج",
+   "stations": 58
+  },
+  {
+   "code": "CR",
+   "name_en": "Costa Rica",
+   "name_ar": "كوستاريكا",
+   "stations": 58
+  },
+  {
+   "code": "HT",
+   "name_en": "Haiti",
+   "name_ar": "هايتي",
+   "stations": 57
+  },
+  {
+   "code": "MK",
+   "name_en": "Republic Of North Macedonia",
+   "name_ar": "مقدونيا الشمالية",
+   "stations": 55
+  },
+  {
+   "code": "ME",
+   "name_en": "Montenegro",
+   "name_ar": "الجبل الأسود",
+   "stations": 53
+  },
+  {
+   "code": "AZ",
+   "name_en": "Azerbaijan",
+   "name_ar": "أذربيجان",
+   "stations": 51
+  },
+  {
+   "code": "CM",
+   "name_en": "Cameroon",
+   "name_ar": "الكاميرون",
+   "stations": 51
+  },
+  {
+   "code": "KZ",
+   "name_en": "Kazakhstan",
+   "name_ar": "كازاخستان",
+   "stations": 51
+  },
+  {
+   "code": "RE",
+   "name_en": "Reunion",
+   "name_ar": "روينيون",
+   "stations": 50
+  },
+  {
+   "code": "LU",
+   "name_en": "Luxembourg",
+   "name_ar": "لوكسمبورغ",
+   "stations": 49
+  },
+  {
+   "code": "PR",
+   "name_en": "Puerto Rico",
+   "name_ar": "بورتوريكو",
+   "stations": 48
+  },
+  {
+   "code": "SA",
+   "name_en": "Saudi Arabia",
+   "name_ar": "المملكة العربية السعودية",
+   "stations": 47
+  },
+  {
+   "code": "IS",
+   "name_en": "Iceland",
+   "name_ar": "آيسلندا",
+   "stations": 40
+  },
+  {
+   "code": "VN",
+   "name_en": "Vietnam",
+   "name_ar": "فيتنام",
+   "stations": 40
+  },
+  {
+   "code": "GE",
+   "name_en": "Georgia",
+   "name_ar": "جورجيا",
+   "stations": 32
+  },
+  {
+   "code": "BD",
+   "name_en": "Bangladesh",
+   "name_ar": "بنغلاديش",
+   "stations": 31
+  },
+  {
+   "code": "ET",
+   "name_en": "Ethiopia",
+   "name_ar": "إثيوبيا",
+   "stations": 30
+  },
+  {
+   "code": "JO",
+   "name_en": "Jordan",
+   "name_ar": "الأردن",
+   "stations": 29
+  },
+  {
+   "code": "CU",
+   "name_en": "Cuba",
+   "name_ar": "كوبا",
+   "stations": 28
+  },
+  {
+   "code": "MT",
+   "name_en": "Malta",
+   "name_ar": "مالطا",
+   "stations": 28
+  },
+  {
+   "code": "GP",
+   "name_en": "Guadeloupe",
+   "name_ar": "غوادلوب",
+   "stations": 27
+  },
+  {
+   "code": "SR",
+   "name_en": "Suriname",
+   "name_ar": "سورينام",
+   "stations": 27
+  },
+  {
+   "code": "ZW",
+   "name_en": "Zimbabwe",
+   "name_ar": "زيمبابوي",
+   "stations": 27
+  },
+  {
+   "code": "MG",
+   "name_en": "Madagascar",
+   "name_ar": "مدغشقر",
+   "stations": 26
+  },
+  {
+   "code": "MQ",
+   "name_en": "Martinique",
+   "name_ar": "جزر المارتينيك",
+   "stations": 26
+  },
+  {
+   "code": "CV",
+   "name_en": "Cabo Verde",
+   "name_ar": "الرأس الأخضر",
+   "stations": 25
+  },
+  {
+   "code": "IR",
+   "name_en": "Islamic Republic Of Iran",
+   "name_ar": "إيران",
+   "stations": 25
+  },
+  {
+   "code": "CD",
+   "name_en": "The Democratic Republic Of The Congo",
+   "name_ar": "الكونغو - كينشاسا",
+   "stations": 24
+  },
+  {
+   "code": "CW",
+   "name_en": "Curacao",
+   "name_ar": "كوراساو",
+   "stations": 24
+  },
+  {
+   "code": "IQ",
+   "name_en": "Iraq",
+   "name_ar": "العراق",
+   "stations": 24
+  },
+  {
+   "code": "ML",
+   "name_en": "Mali",
+   "name_ar": "مالي",
+   "stations": 23
+  },
+  {
+   "code": "MO",
+   "name_en": "Macao",
+   "name_ar": "منطقة ماكاو الإدارية الخاصة",
+   "stations": 23
+  },
+  {
+   "code": "SY",
+   "name_en": "Syrian Arab Republic",
+   "name_ar": "سوريا",
+   "stations": 23
+  },
+  {
+   "code": "TT",
+   "name_en": "Trinidad And Tobago",
+   "name_ar": "ترينيداد وتوباغو",
+   "stations": 21
+  },
+  {
+   "code": "NA",
+   "name_en": "Namibia",
+   "name_ar": "ناميبيا",
+   "stations": 20
+  },
+  {
+   "code": "RW",
+   "name_en": "Rwanda",
+   "name_ar": "رواندا",
+   "stations": 18
+  },
+  {
+   "code": "AW",
+   "name_en": "Aruba",
+   "name_ar": "أروبا",
+   "stations": 17
+  },
+  {
+   "code": "BJ",
+   "name_en": "Benin",
+   "name_ar": "بنين",
+   "stations": 17
+  },
+  {
+   "code": "FJ",
+   "name_en": "Fiji",
+   "name_ar": "فيجي",
+   "stations": 17
+  },
+  {
+   "code": "MC",
+   "name_en": "Monaco",
+   "name_ar": "موناكو",
+   "stations": 17
+  },
+  {
+   "code": "QA",
+   "name_en": "Qatar",
+   "name_ar": "قطر",
+   "stations": 17
+  },
+  {
+   "code": "UM",
+   "name_en": "The United States Minor Outlying Islands",
+   "name_ar": "جزر الولايات المتحدة النائية",
+   "stations": 17
+  },
+  {
+   "code": "BB",
+   "name_en": "Barbados",
+   "name_ar": "بربادوس",
+   "stations": 16
+  },
+  {
+   "code": "BH",
+   "name_en": "Bahrain",
+   "name_ar": "البحرين",
+   "stations": 16
+  },
+  {
+   "code": "GY",
+   "name_en": "Guyana",
+   "name_ar": "غيانا",
+   "stations": 16
+  },
+  {
+   "code": "MU",
+   "name_en": "Mauritius",
+   "name_ar": "موريشيوس",
+   "stations": 16
+  },
+  {
+   "code": "SD",
+   "name_en": "The Sudan",
+   "name_ar": "السودان",
+   "stations": 16
+  },
+  {
+   "code": "TG",
+   "name_en": "Togo",
+   "name_ar": "توغو",
+   "stations": 15
+  },
+  {
+   "code": "XK",
+   "name_en": "Kosovo",
+   "name_ar": "كوسوفو",
+   "stations": 15
+  },
+  {
+   "code": "YE",
+   "name_en": "Yemen",
+   "name_ar": "اليمن",
+   "stations": 15
+  },
+  {
+   "code": "DM",
+   "name_en": "Dominica",
+   "name_ar": "دومينيكا",
+   "stations": 14
+  },
+  {
+   "code": "MZ",
+   "name_en": "Mozambique",
+   "name_ar": "موزمبيق",
+   "stations": 14
+  },
+  {
+   "code": "OM",
+   "name_en": "Oman",
+   "name_ar": "عُمان",
+   "stations": 14
+  },
+  {
+   "code": "AM",
+   "name_en": "Armenia",
+   "name_ar": "أرمينيا",
+   "stations": 13
+  },
+  {
+   "code": "GD",
+   "name_en": "Grenada",
+   "name_ar": "غرينادا",
+   "stations": 13
+  },
+  {
+   "code": "LC",
+   "name_en": "Saint Lucia",
+   "name_ar": "سانت لوسيا",
+   "stations": 13
+  },
+  {
+   "code": "VA",
+   "name_en": "The Holy See",
+   "name_ar": "الفاتيكان",
+   "stations": 13
+  },
+  {
+   "code": "KH",
+   "name_en": "Cambodia",
+   "name_ar": "كمبوديا",
+   "stations": 12
+  },
+  {
+   "code": "BM",
+   "name_en": "Bermuda",
+   "name_ar": "برمودا",
+   "stations": 11
+  },
+  {
+   "code": "FO",
+   "name_en": "The Faroe Islands",
+   "name_ar": "جزر فارو",
+   "stations": 11
+  },
+  {
+   "code": "GU",
+   "name_en": "Guam",
+   "name_ar": "غوام",
+   "stations": 11
+  },
+  {
+   "code": "KY",
+   "name_en": "The Cayman Islands",
+   "name_ar": "جزر كايمان",
+   "stations": 11
+  },
+  {
+   "code": "MN",
+   "name_en": "Mongolia",
+   "name_ar": "منغوليا",
+   "stations": 11
+  },
+  {
+   "code": "UZ",
+   "name_en": "Uzbekistan",
+   "name_ar": "أوزبكستان",
+   "stations": 11
+  },
+  {
+   "code": "AS",
+   "name_en": "American Samoa",
+   "name_ar": "ساموا الأمريكية",
+   "stations": 10
+  },
+  {
+   "code": "BQ",
+   "name_en": "Bonaire",
+   "name_ar": "هولندا الكاريبية",
+   "stations": 10
+  },
+  {
+   "code": "BS",
+   "name_en": "The Bahamas",
+   "name_ar": "جزر البهاما",
+   "stations": 10
+  },
+  {
+   "code": "KP",
+   "name_en": "The Democratic Peoples Republic Of Korea",
+   "name_ar": "كوريا الشمالية",
+   "stations": 10
+  },
+  {
+   "code": "VC",
+   "name_en": "Saint Vincent And The Grenadines",
+   "name_ar": "سانت فنسنت وجزر غرينادين",
+   "stations": 10
+  },
+  {
+   "code": "IM",
+   "name_en": "Isle Of Man",
+   "name_ar": "جزيرة مان",
+   "stations": 9
+  },
+  {
+   "code": "PS",
+   "name_en": "State Of Palestine",
+   "name_ar": "الأراضي الفلسطينية",
+   "stations": 9
+  },
+  {
+   "code": "AD",
+   "name_en": "Andorra",
+   "name_ar": "أندورا",
+   "stations": 8
+  },
+  {
+   "code": "AQ",
+   "name_en": "Antarctica",
+   "name_ar": "أنتاركتيكا",
+   "stations": 8
+  },
+  {
+   "code": "BW",
+   "name_en": "Botswana",
+   "name_ar": "بوتسوانا",
+   "stations": 8
+  },
+  {
+   "code": "KG",
+   "name_en": "Kyrgyzstan",
+   "name_ar": "قيرغيزستان",
+   "stations": 8
+  },
+  {
+   "code": "LR",
+   "name_en": "Liberia",
+   "name_ar": "ليبيريا",
+   "stations": 8
+  },
+  {
+   "code": "NC",
+   "name_en": "New Caledonia",
+   "name_ar": "كاليدونيا الجديدة",
+   "stations": 8
+  },
+  {
+   "code": "VI",
+   "name_en": "US Virgin Islands",
+   "name_ar": "جزر فيرجن الأمريكية",
+   "stations": 8
+  },
+  {
+   "code": "BI",
+   "name_en": "Burundi",
+   "name_ar": "بوروندي",
+   "stations": 7
+  },
+  {
+   "code": "GN",
+   "name_en": "Guinea",
+   "name_ar": "غينيا",
+   "stations": 7
+  },
+  {
+   "code": "KM",
+   "name_en": "The Comoros",
+   "name_ar": "جزر القمر",
+   "stations": 7
+  },
+  {
+   "code": "MM",
+   "name_en": "Myanmar",
+   "name_ar": "ميانمار (بورما)",
+   "stations": 7
+  },
+  {
+   "code": "AG",
+   "name_en": "Antigua And Barbuda",
+   "name_ar": "أنتيغوا وبربودا",
+   "stations": 6
+  },
+  {
+   "code": "ER",
+   "name_en": "Eritrea",
+   "name_ar": "إريتريا",
+   "stations": 6
+  },
+  {
+   "code": "GI",
+   "name_en": "Gibraltar",
+   "name_ar": "جبل طارق",
+   "stations": 6
+  },
+  {
+   "code": "GL",
+   "name_en": "Greenland",
+   "name_ar": "غرينلاند",
+   "stations": 6
+  },
+  {
+   "code": "LI",
+   "name_en": "Liechtenstein",
+   "name_ar": "ليختنشتاين",
+   "stations": 6
+  },
+  {
+   "code": "LY",
+   "name_en": "Libya",
+   "name_ar": "ليبيا",
+   "stations": 6
+  },
+  {
+   "code": "PF",
+   "name_en": "French Polynesia",
+   "name_ar": "بولينيزيا الفرنسية",
+   "stations": 6
+  },
+  {
+   "code": "SC",
+   "name_en": "Seychelles",
+   "name_ar": "سيشل",
+   "stations": 6
+  },
+  {
+   "code": "AI",
+   "name_en": "Anguilla",
+   "name_ar": "أنغويلا",
+   "stations": 5
+  },
+  {
+   "code": "CG",
+   "name_en": "The Congo",
+   "name_ar": "الكونغو - برازافيل",
+   "stations": 5
+  },
+  {
+   "code": "SM",
+   "name_en": "San Marino",
+   "name_ar": "سان مارينو",
+   "stations": 5
+  },
+  {
+   "code": "TJ",
+   "name_en": "Tajikistan",
+   "name_ar": "طاجيكستان",
+   "stations": 5
+  }
+ ]
+}
