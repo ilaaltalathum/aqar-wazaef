@@ -1585,7 +1585,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0036-fdbdc4";
+  var BUILD = "2026-12-24-0038-90ed31";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5683,7 +5683,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     fetch("currencies.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
       .then(function(j){ var n=Object.keys(j.rates||{}).length; if(n>0){TOTAL.fx=TABTOTAL.fx=n;} updateTabCounts(); }).catch(function(){});
     fetch("gold.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
-      .then(function(j){ var n=(j.karat&&typeof j.karat==="object")?Object.keys(j.karat).length:((j.karats||[]).length||0); if(n>0){TOTAL.gold=TABTOTAL.gold=n;} updateTabCounts(); }).catch(function(){});
+      .then(function(j){ var nt=(j&&j.types&&typeof j.types==="object")?Object.keys(j.types).length:0; var n=nt>0?nt:((j.karat&&typeof j.karat==="object")?Object.keys(j.karat).length:((j.karats||[]).length||0)); if(n>0){TOTAL.gold=TABTOTAL.gold=n;} updateTabCounts(); }).catch(function(){});
     fetch("clothes/index.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
       .then(function(j){ var n=(typeof j.total==="number")?j.total:(j.stores||[]).reduce(function(a,x){return a+(x.count||0);},0); if(n){ TOTAL.clothes=n; } updateTabCounts(); }).catch(function(){});
     fetch("jewelry.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
