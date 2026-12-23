@@ -1002,7 +1002,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1739-ca2d13";
+  var BUILD = "2026-12-23-1741-e402e6";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5936,6 +5936,88 @@
   if(q) q.addEventListener("input",function(){ clearTimeout(q._t); q._t=setTimeout(render,200); });
   if(sortSel) sortSel.onchange=render;
   window.addEventListener("aq-lang",render);
+})();
+</script>
+<script>
+(function(){
+  var PANELS=["jobs","govjobs","initiatives","health","govsvc","news","cmp","fx","gold","jewel","clothes","shoes","housing","courses","used","radio","islamic","hajj","fav"];
+  var ARD="٠١٢٣٤٥٦٧٨٩";
+  function L(){ try{ return localStorage.getItem("aq_lang")==="en"?"en":"ar"; }catch(e){ return "ar"; } }
+  function T(ar,en){ return L()==="en"?en:ar; }
+  function toNum(t){
+    if(!t) return null;
+    var x=String(t).replace(/[٠-٩]/g,function(d){ return String(ARD.indexOf(d)); }).replace(/[٬,]/g,"").replace(/[^0-9.]/g,"");
+    var n=parseFloat(x); return isFinite(n)?n:null;
+  }
+  function cardPrice(c){ var e=c.querySelector(".price,.pprice,.oprice,.cost"); return e?toNum(e.textContent):null; }
+  function cardDate(c){
+    var t=c.getAttribute("data-date"); if(t){ var d=Date.parse(t); if(!isNaN(d)) return d; }
+    var txt=c.textContent||"";
+    var m=txt.match(/(\d{4})-(\d{2})-(\d{2})/); if(m){ var d2=Date.parse(m[1]+"-"+m[2]+"-"+m[3]); if(!isNaN(d2)) return d2; }
+    var months={"يناير":0,"فبراير":1,"مارس":2,"أبريل":3,"ابريل":3,"مايو":4,"يونيو":5,"يوليو":6,"أغسطس":7,"اغسطس":7,"سبتمبر":8,"أكتوبر":9,"اكتوبر":9,"نوفمبر":10,"ديسمبر":11};
+    var m2=txt.match(/([٠-٩\d]{1,2})\s+([\u0600-\u06FF]{3,})[^٠-٩\d]{0,6}([٠-٩\d]{4})/);
+    if(m2){ var day=toNum(m2[1]), mon=months[m2[2]], yr=toNum(m2[3]);
+      if(day!=null&&mon!=null&&yr!=null){ var d3=new Date(yr,mon,day); if(!isNaN(d3.getTime())) return d3.getTime(); } }
+    return null;
+  }
+  function completeness(c){
+    var score=0;
+    score+=(c.querySelectorAll("img").length?2:0);
+    score+=(c.textContent||"").replace(/\s/g,"").length/40;
+    score+=(c.querySelectorAll(".pnote,.aptmeta,.ctitle").length);
+    return score;
+  }
+  function sortCards(grid,mode){
+    var cards=[].slice.call(grid.children).filter(function(n){ return n.tagName==="ARTICLE"||(n.classList&&n.classList.contains("card")); });
+    if(cards.length<2) return;
+    var keyed=cards.map(function(c,i){ return {c:c,i:i,p:cardPrice(c),d:cardDate(c),k:completeness(c)}; });
+    keyed.sort(function(a,b){
+      if(mode==="price-asc"||mode==="price-desc"){
+        if(a.p===null&&b.p===null) return a.i-b.i;
+        if(a.p===null) return 1; if(b.p===null) return -1;
+        return mode==="price-asc"?(a.p-b.p):(b.p-a.p);
+      }
+      if(mode==="new"||mode==="old"){
+        if(a.d===null&&b.d===null) return a.i-b.i;
+        if(a.d===null) return 1; if(b.d===null) return -1;
+        return mode==="new"?(b.d-a.d):(a.d-b.d);
+      }
+      if(mode==="complete") return b.k-a.k||a.i-b.i;
+      return a.i-b.i;
+    });
+    var frag=document.createDocumentFragment();
+    keyed.forEach(function(o){ frag.appendChild(o.c); });
+    grid.appendChild(frag);
+  }
+  function ensureBar(pid){
+    var panel=document.getElementById("panel-"+pid); if(!panel) return null;
+    var grid=panel.querySelector(".grid"); if(!grid) return null;
+    var bar=panel.querySelector(".aqsort");
+    if(!bar){
+      var filters=panel.querySelector(".filters")||panel;
+      bar=document.createElement("div"); bar.className="aqsort"; bar.style.cssText="display:flex;gap:8px;margin:0 0 8px;align-items:center";
+      var sel=document.createElement("select"); sel.className="aqsortsel"; sel.setAttribute("aria-label","ترتيب");
+      [["new",T("الأحدث","Newest")],["old",T("الأقدم","Oldest")],["price-asc",T("الأرخص","Cheapest")],["price-desc",T("الأغلى","Most expensive")],["complete",T("الأكمل","Most complete")]].forEach(function(o){
+        var op=document.createElement("option"); op.value=o[0]; op.textContent=o[1]; sel.appendChild(op);
+      });
+      sel.style.cssText="padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem";
+      bar.appendChild(sel); filters.insertBefore(bar, filters.firstChild);
+      try{ var saved=localStorage.getItem("aq_sort_"+pid); if(saved) sel.value=saved; }catch(e){}
+      sel.onchange=function(){ try{ localStorage.setItem("aq_sort_"+pid,this.value); }catch(e){} sortCards(grid,this.value); };
+      try{
+        var mo=new MutationObserver(function(){ sortCards(grid,sel.value); });
+        mo.observe(grid,{childList:true});
+      }catch(e){}
+    }
+    return {grid:grid, sel:bar.querySelector(".aqsortsel")};
+  }
+  function boot(){
+    PANELS.forEach(function(pid){ try{ ensureBar(pid); }catch(e){} });
+    ["apts","offers"].forEach(function(pid){ /* already have their own selects */ });
+  }
+  document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click",function(){ setTimeout(boot,400); }); });
+  setTimeout(boot,2500);
+  window.addEventListener("aq-lang",function(){ document.querySelectorAll(".aqsort").forEach(function(b){ b.remove(); }); boot(); });
 })();
 </script>
 </body>
