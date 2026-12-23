@@ -276,6 +276,9 @@
   .reqnote{grid-column:1/-1;font-size:.9rem;line-height:1.7;border-color:#bce8e0;background:#f2fbf9}
   .reqnote.bad{border-color:#f3c9c9;background:#fff5f5}
   .seenlbl{font-size:.75rem;color:#94a3b8;margin-inline-start:6px}
+  .resgal{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px}
+  .resgal img{width:100%;flex:0 0 100%;height:170px;object-fit:cover;border-radius:14px;scroll-snap-align:start;background:#eef2f0}
+  .resgalcnt{font-size:.75rem;color:#64748b;margin-top:2px;font-variant-numeric:tabular-nums}
   .resrow{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid #eef2f0}
   .restop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
   .restop .ititle{font-weight:800;font-size:1rem;line-height:1.5}
@@ -1932,11 +1935,22 @@
           var row=el("div","resrow");
           var imgsList=(it.images&&it.images.length)?it.images:(it.img?[it.img]:[]);
           if(imgsList.length){
-            var im2=document.createElement("img");
-            im2.src=absUrl(imgsList[0]); im2.alt=""; im2.loading="lazy"; im2.decoding="async";
-            im2.style.cssText="width:100%;height:150px;object-fit:cover;border-radius:14px;background:#eef2f0";
-            im2.onerror=function(){ this.style.display="none"; };
-            row.appendChild(im2);
+            var gal=el("div","resgal");
+            imgsList.forEach(function(src,idx){
+              var im2=document.createElement("img");
+              im2.src=absUrl(src); im2.alt=""; im2.loading=(idx===0?"eager":"lazy"); im2.decoding="async";
+              im2.onerror=function(){ this.style.display="none"; };
+              gal.appendChild(im2);
+            });
+            row.appendChild(gal);
+            if(imgsList.length>1){
+              var cnt=el("div","resgalcnt","١ / "+ar(imgsList.length));
+              row.appendChild(cnt);
+              gal.addEventListener("scroll",function(){
+                var i=Math.round(gal.scrollLeft/Math.max(1,gal.clientWidth))+1;
+                cnt.textContent=ar(Math.min(imgsList.length,Math.max(1,i)))+" / "+ar(imgsList.length);
+              },{passive:true});
+            }
           }
           var top=el("div","restop");
           var ttl=el("div","ititle",it.title||"شقة"); ttl.setAttribute("dir","auto"); top.appendChild(ttl);
