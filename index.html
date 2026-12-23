@@ -546,6 +546,7 @@
       <div class="resultcount" id="liveOut" hidden></div>
       <div class="chips" id="storeChips"></div>
       <div class="chips" id="catChips"></div>
+      <div class="chips" id="discChips"></div>
       <div class="chips" id="priceChips"></div>
       <div class="chips" id="timeChips"></div>
       <div class="resultcount" id="offersCount" hidden></div>
@@ -589,7 +590,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0809-7d9d3c";
+  var BUILD = "2026-12-23-0809-b7403a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2035,6 +2036,8 @@
       var cut=Date.now()-days*86400000;
       list=list.filter(function(o){ return o.seen && Date.parse(o.seen)>=cut; });
     }
+    var dmin=state.discMin||0;
+    if(dmin>0) list=list.filter(function(o){ return (o.disc||0)>=dmin; });
     var ts=function(o){ return o.seen?Date.parse(o.seen):0; };
     list.sort(function(a,b){
       if(sort==="price-asc"||sort==="price") return (a.price||1e12)-(b.price||1e12);
@@ -2045,8 +2048,21 @@
     });
     return list;
   }
+  function renderDiscChips(){
+    var host=$("discChips"); if(!host) return;
+    host.innerHTML="";
+    var all=allOffers(true).filter(function(o){return !o.ref;});
+    var defs=[{k:0,l:"كل العروض"},{k:10,l:"خصم ١٠٪+"},{k:25,l:"خصم ٢٥٪+"},{k:50,l:"خصم ٥٠٪+"}];
+    defs.forEach(function(d){
+      var n=d.k===0?all.length:all.filter(function(o){return (o.disc||0)>=d.k;}).length;
+      var b=el("button","chip"+((state.discMin||0)===d.k?" active":""),d.l+fmt(n));
+      b.type="button"; b.onclick=function(){ state.discMin=d.k; renderDiscChips(); renderOffers(); };
+      host.appendChild(b);
+    });
+  }
   function renderOffers(){
     stampStores();
+    renderDiscChips();
     renderRangeChips();
     var box=$("offers"); box.innerHTML="";
     var newest=null;
