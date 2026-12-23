@@ -1130,6 +1130,7 @@
     return Object.keys(per).map(function(k){return per[k];});
   }
   function compareStrip(o){
+    if(o && (o.ref || o.skind==="ref")) return null;
     var others=sameProduct(o);
     if(!others.length) return null;
     var z=szOf(o);
