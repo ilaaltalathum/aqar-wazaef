@@ -548,7 +548,7 @@
   function fxLine(egp){
     if(egp===null||egp===undefined||!isFinite(Number(egp))||Number(egp)<=0) return "";
     var v=Number(egp);
-    return "\u2248 "+(v*FX.sar).toFixed(2)+" \u0631.\u0633 \u00b7 \u2248 "+(v*FX.usd).toFixed(2)+" $";
+    return "\u2248 "+(v*FX.sar).toFixed(2)+" SAR \u00b7 \u2248 "+(v*FX.usd).toFixed(2)+" USD";
   }
   function fmt(n){
     if(n===null||n===undefined||n==="") return "—";
