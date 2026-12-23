@@ -240,7 +240,8 @@
   .cmpprice.cheap{border-color:#0b6b63;background:#ecfdf5;box-shadow:inset 0 0 0 1px #0b6b63}
   .cmpprice.ref{background:#fffbeb;border-color:#f0d9a8}
   .cmps{font-size:.8rem;color:#64748b;display:flex;justify-content:space-between;gap:6px;align-items:center}
-  .cmpv{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums}
+  .cmpv{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums;color:#0b6b63;text-decoration:none;display:block}
+  a.cmpv:hover{text-decoration:underline}
   .cmpt{font-size:.72rem;color:#94a3b8;font-variant-numeric:tabular-nums}
   .cmprowh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-weight:800;font-size:1.02rem}
   .cmpcheckcard{border-color:#f0d9a8;background:#fffdf5}
@@ -308,6 +309,7 @@
 <main class="wrap">
   <div class="card reqnote" id="reqNote" hidden></div>
   <section id="panel-apts">
+    <article class="card" id="aptResults" hidden></article>
     <div class="filters">
       <div class="chips" id="areaChips"></div>
       <div class="row2">
@@ -1532,6 +1534,36 @@
     el2.textContent = changed ? ("تم التحديث · ⁦"+t+"⁩") : ("تم التحديث · ⁦"+t+"⁩ · مفيش جديد");
     el2.style.background="rgba(255,255,255,.16)";
   }
+  function renderResults(){
+    var host=$("aptResults"); if(!host) return Promise.resolve();
+    return fetch("results/apartments.json?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){
+        host.innerHTML="";
+        if(!j || !j.count || !(j.items||[]).length){ host.hidden=true; return; }
+        host.hidden=false;
+        var head=el("div","storehead");
+        head.appendChild(el("div","storename","نتايج طلبك: "+(j.scope||"")));
+        head.appendChild(el("span","badge",fmt(j.count)+" إعلان"));
+        host.appendChild(head);
+        host.appendChild(el("p","desc","آخر تحديث: "+seenLabel(j.updated_at)+" · مرتب من الأرخص"));
+        (j.items||[]).slice(0,24).forEach(function(it){
+          var row=el("div","offerrow");
+          var nm=el("div","nm");
+          var ttl=el("div","ititle",it.title||"شقة"); ttl.setAttribute("dir","auto"); nm.appendChild(ttl);
+          var meta=el("div","ostore",(it.area||"")+(it.size?(" · "+fmt(it.size)+" م٢"):"")+(it.source?(" · "+it.source):""));
+          nm.appendChild(meta); row.appendChild(nm);
+          var pr=el("div","pr"); pr.appendChild(bdi(money(it.price))); pr.appendChild(document.createTextNode("\u00A0ج.م")); row.appendChild(pr);
+          var acts=el("div","acts");
+          if(it.url){ var a=el("a","go","الإعلان ↗"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; acts.appendChild(a); }
+          else acts.appendChild(el("span","badge","مفيش لينك"));
+          row.appendChild(acts);
+          host.appendChild(row);
+        });
+        arabize(host);
+      })
+      .catch(function(){ host.hidden=true; });
+  }
   var CROSS=null, FXLOADED=false;
   function loadFx(){
     if(FXLOADED) return Promise.resolve(FX);
@@ -1630,7 +1662,11 @@
         if(isCheap) top.appendChild(el("span","tagcheap","الأرخص"));
         else if(p.ref) top.appendChild(el("span","tagref","مرجع"));
         cell.appendChild(top);
-        var v=el("div","cmpv",money(p.price)+" ج.م"); cell.appendChild(v);
+        var v;
+        if(p.url){ v=el("a","cmpv",""); v.href=p.url; v.target="_blank"; v.rel="noopener nofollow"; v.appendChild(bdi(money(p.price))); v.appendChild(document.createTextNode(" ج.م")); }
+        else { v=el("div","cmpv",""); v.appendChild(bdi(money(p.price))); v.appendChild(document.createTextNode(" ج.م")); }
+        cell.appendChild(v);
+        if(!p.url){ var nl=el("div","cmpt","مفيش لينك"); cell.appendChild(nl); }
         if(!p.ref){ var fxl=fxLine(p.price); if(fxl){ var fe=el("div","cmpt",fxl); fe.setAttribute("data-num","1"); fe.setAttribute("dir","ltr"); cell.appendChild(fe); } }
         var t=el("div","cmpt","قراءة: "+seenLabel(p.seen)); cell.appendChild(t);
         g.appendChild(cell);
@@ -1716,6 +1752,7 @@
       if($("panel-cmp")) $("panel-cmp").hidden = state.tab!=="cmp";
       if(state.tab==="offers"){ ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); }); }
       if(state.tab==="cmp"){ loadCross().then(function(){ renderCmp(); }); }
+      if(state.tab==="apts"){ renderResults(); }
     };
   });
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
@@ -1723,6 +1760,7 @@
   loadCart(); renderCartBtn();
   loadHist().then(function(){ if(isCartOpen()) renderCartPanel(); });
   loadFx().then(function(){ renderStores(); renderCatChips(); renderOffers(); if(CROSS) renderCmp(); });
+  renderResults();
   $("cartBtn").onclick=openCart;
   $("cartClose").onclick=closeCart;
   $("cartScrim").onclick=closeCart;
