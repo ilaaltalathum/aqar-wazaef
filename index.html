@@ -250,6 +250,11 @@
   .tagcheap{font-size:.7rem;background:#0b6b63;color:#fff;border-radius:999px;padding:1px 8px;font-weight:700}
   .reqnote{grid-column:1/-1;font-size:.9rem;line-height:1.7;border-color:#bce8e0;background:#f2fbf9}
   .reqnote.bad{border-color:#f3c9c9;background:#fff5f5}
+  .resrow{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid #eef2f0}
+  .restop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .restop .ititle{font-weight:800;font-size:1rem;line-height:1.5}
+  .resprice{font-size:1.15rem;font-weight:800;color:#0b6b63;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .resacts{display:flex;gap:8px;margin-top:2px}
   .fxnote{font-size:.78rem;color:#64748b}
   .fxline{font-size:.78rem;color:#64748b;font-variant-numeric:tabular-nums;margin-top:2px}
   .cmpunit{font-size:.78rem;color:#64748b;font-variant-numeric:tabular-nums}
@@ -1561,14 +1566,18 @@
         host.appendChild(head);
         host.appendChild(el("p","desc","آخر تحديث: "+seenLabel(j.updated_at)+" · مرتب من الأرخص"));
         (j.items||[]).slice(0,24).forEach(function(it){
-          var row=el("div","offerrow");
-          var nm=el("div","nm");
-          var ttl=el("div","ititle",it.title||"شقة"); ttl.setAttribute("dir","auto"); nm.appendChild(ttl);
-          var meta=el("div","ostore",(it.area||"")+(it.size?(" · "+fmt(it.size)+" م٢"):"")+(it.source?(" · "+it.source):""));
-          nm.appendChild(meta); row.appendChild(nm);
-          var pr=el("div","pr"); pr.appendChild(bdi(amount(it.price))); pr.appendChild(document.createTextNode("\u00A0ج.م")); pr.setAttribute("title",String(it.price)+" ج.م"); row.appendChild(pr);
+          var row=el("div","resrow");
+          var top=el("div","restop");
+          var ttl=el("div","ititle",it.title||"شقة"); ttl.setAttribute("dir","auto"); top.appendChild(ttl);
+          var pr=el("div","resprice",""); pr.setAttribute("data-num","1"); pr.setAttribute("dir","ltr");
+          pr.appendChild(document.createTextNode(amount(it.price)+" ج.م"));
+          pr.setAttribute("title",String(it.price)+" ج.م");
+          top.appendChild(pr);
+          row.appendChild(top);
+          var meta=el("div","ostore",(it.area||"")+(it.size?(" · "+it.size+" م٢"):"")+(it.source?(" · "+it.source):""));
+          row.appendChild(meta);
           var fl2=fxLine(it.price); if(fl2){ var fe2=el("div","fxline",fl2); fe2.setAttribute("data-num","1"); fe2.setAttribute("dir","ltr"); row.appendChild(fe2); }
-          var acts=el("div","acts");
+          var acts=el("div","resacts");
           if(it.url){ var a=el("a","go","الإعلان ↗"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; acts.appendChild(a); }
           else acts.appendChild(el("span","badge","مفيش لينك"));
           row.appendChild(acts);
