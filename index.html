@@ -624,7 +624,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1023-143f3c";
+  var BUILD = "2026-12-23-1024-56d2ba";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1094,7 +1094,8 @@
     var host=$("aptFields"); if(!host) return;
     host.innerHTML="";
     var all=(state.data&&state.data.apartments)||[];
-    if(!all.length){
+    var need=(COUNTS&&COUNTS.apts)?COUNTS.apts:1;
+    if(!all.length || all.length<need){
       var lr=el("div","fgroup"); lr.appendChild(el("span","flabel","بيحمّل…"));
       host.appendChild(lr); return;
     }
@@ -1222,7 +1223,15 @@
     var rs=$("aptResults"); if(rs && aptFiltersActive()) rs.hidden=true;
     setTimeout(function(){ TABTOTAL.apts=aptFiltered().length; updateTabCounts(); },0);
     if(state.data&&state.data.apartments_updated) APT_CHECKED=state.data.apartments_updated;
-    var box=$("apts"); box.innerHTML="";
+    var box=$("apts");
+    var needN=(COUNTS&&COUNTS.apts)?COUNTS.apts:1;
+    var have=(state.data&&state.data.apartments)?state.data.apartments.length:0;
+    if(have<needN){
+      box.innerHTML="";
+      var lw=el("div","empty","بيحمّل الشقق… ("+fmt(have)+" من "+fmt(needN)+")");
+      box.appendChild(lw); if($("aptsEmpty")) $("aptsEmpty").hidden=true; return;
+    }
+    box.innerHTML="";
     var list=aptFiltered();
     list.forEach(function(r){box.appendChild(aptCard(r));});
     $("aptsEmpty").hidden = list.length>0;
