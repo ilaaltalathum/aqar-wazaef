@@ -346,6 +346,11 @@
 
   <section id="panel-cmp" hidden>
     <div class="filters">
+      <div class="row2">
+        <input type="search" id="qcmp" placeholder="اكتب اسم صنف: أرز، لبن، مسحوق…" aria-label="بحث في المقارنة">
+        <button type="button" id="goCmp" class="btnsearch">بحث</button>
+      </div>
+      <div class="chips" id="cmpStoreChips"></div>
       <div class="chips" id="cmpChips"></div>
       <div class="resultcount" id="cmpCount" hidden></div>
     </div>
@@ -466,7 +471,7 @@
   function lsAdd(k,val){ var a=lsGet(k); if(a.map(norm).indexOf(norm(val))<0){ a.push(val); lsSet(k,a);} return a; }
   function lsDel(k,val){ var a=lsGet(k).filter(function(z){return norm(z)!==norm(val);}); lsSet(k,a); return a; }
   var AREAS = ["المطرية","الزيتون","العبور","الفسطاط"];
-  var state = {tab:"apts", ppmBand:"all", priceBand:"all", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", refPage:0, cmpMode:"3", data:null};
+  var state = {tab:"apts", ppmBand:"all", priceBand:"all", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", refPage:0, cmpMode:"3", cmpQ:"", cmpStore:"all", data:null};
 
   function $(id){return document.getElementById(id);}
   var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
@@ -1495,13 +1500,36 @@
   function renderCmp(){
     var box=$("cmpBody"); if(!box) return;
     box.innerHTML="";
-    var rows=(CROSS&&CROSS.rows)||[];
+    var rows0=(CROSS&&CROSS.rows)||[];
+    var q=norm(state.cmpQ||"");
+    var rows=q? rows0.filter(function(r){ return hit(r.item,q); }) : rows0.slice();
     var mode=state.cmpMode||"3";
+    var stSel=state.cmpStore||"all";
+    var hasStore=function(r,name){
+      return r.prices.some(function(p){
+        if(name==="طلبات") return p.ref;
+        return p.store===name && !p.ref;
+      });
+    };
+    var names=[];
+    rows0.forEach(function(r){ r.prices.forEach(function(p){ var nm=p.ref?"طلبات":p.store; if(names.indexOf(nm)<0) names.push(nm); }); });
+    var sc=$("cmpStoreChips");
+    if(sc){
+      sc.innerHTML="";
+      var mk=function(k,label,n){
+        var b=el("button","chip"+(stSel===k?" active":""),label);
+        b.type="button"; b.appendChild(el("span","cnt",String(n)));
+        b.onclick=function(){ state.cmpStore=k; renderCmp(); };
+        sc.appendChild(b);
+      };
+      mk("all","كل المتاجر",rows.length);
+      names.forEach(function(nm){ mk(nm,nm,rows.filter(function(r){return hasStore(r,nm);}).length); });
+    }
     var chips=$("cmpChips"); chips.innerHTML="";
     var defs=[
-      {k:"3", label:"٣ متاجر وأكتر", n:rows.filter(function(r){return r.n>=3 && !r.check;}).length},
-      {k:"2", label:"متجرين", n:rows.filter(function(r){return r.n===2 && !r.check;}).length},
-      {k:"check", label:"يحتاج تحقق", n:rows.filter(function(r){return r.check;}).length}
+      {k:"3", label:"٣ متاجر وأكتر", n:rows.filter(function(r){return (!stSel||stSel==="all"||hasStore(r,stSel)) && r.n>=3 && !r.check;}).length},
+      {k:"2", label:"متجرين", n:rows.filter(function(r){return (!stSel||stSel==="all"||hasStore(r,stSel)) && r.n===2 && !r.check;}).length},
+      {k:"check", label:"يحتاج تحقق", n:rows.filter(function(r){return (!stSel||stSel==="all"||hasStore(r,stSel)) && r.check;}).length}
     ];
     defs.forEach(function(d){
       var b=el("button","chip"+(mode===d.k?" active":""),d.label);
@@ -1510,13 +1538,17 @@
       chips.appendChild(b);
     });
     var list=rows.filter(function(r){
+      if(stSel!=="all" && !hasStore(r,stSel)) return false;
       if(mode==="check") return r.check;
       if(mode==="2") return r.n===2 && !r.check;
       return r.n>=3 && !r.check;
     });
     var cc=$("cmpCount");
     if(cc){ cc.hidden=false; cc.textContent=fmt(list.length)+" صنف"+(mode==="check"?" · أسعار مختلفة جدًا":" · مرتب بالأرخص"); }
-    if(!list.length){ box.appendChild(el("div","empty","مفيش أصناف في القسم ده.")); arabizeBody(); return; }
+    if(!list.length){
+      var msg=(state.cmpQ? ("مفيش نتايج لـ«"+String(state.cmpQ).trim()+"»") : "مفيش أصناف")+(stSel!=="all"?(" في "+stSel):"")+" في القسم ده — جرّب كلمة تانية أو «كل المتاجر».";
+      box.appendChild(el("div","empty",msg)); arabizeBody(); return;
+    }
     list.forEach(function(r){
       var c=el("article","card"+(mode==="check"?" cmpcheckcard":""));
       var h=el("div","cmprowh");
@@ -1653,6 +1685,8 @@
     renderOffers();
   },160);};
   var os=$("osort"); if(os){ os.onchange=function(){state.osort=this.value; renderOffers();}; }
+  var gc=$("goCmp"); if(gc){ gc.onclick=function(){ state.cmpQ=$("qcmp").value; renderCmp(); }; }
+  var qc=$("qcmp"); if(qc){ qc.onkeydown=function(e){ if(e.key==="Enter"){ state.cmpQ=this.value; renderCmp(); } }; qc.oninput=function(){ state.cmpQ=this.value; renderCmp(); }; }
   function doRefresh(all){
     var sc=currentScope();
     var ks=all ? (sc.kind+"|all") : (sc.kind+"|"+sc.scope);
