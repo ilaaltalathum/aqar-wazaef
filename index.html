@@ -433,6 +433,7 @@
   .tagline{font-size:1rem;color:#ffd79a;font-weight:700;margin-top:2px}
   .sig{font-weight:800;color:#0b6b63}
   .goalbox{margin:10px auto 0;width:min(100% - 2rem,1560px);max-width:none;padding:12px 16px}
+  @media(max-width:700px){ #facetTree{display:none} body.fsheet #facetTree{display:block} }
   #ofiltersBtn{display:none}
   @media(min-width:901px){
     #ofiltersBtn{display:inline-flex;align-items:center;gap:6px;margin:6px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:.82rem;padding:8px 14px;border-radius:999px;cursor:pointer}
@@ -602,6 +603,8 @@
   <section id="panel-apts">
     <div class="filters">
       <div class="chips" id="areaChips"></div>
+      <div class="chips" id="facetChips" style="display:none"></div>
+      <div id="facetTree" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:4px 0 10px"></div>
       <div id="aptFields"></div>
       <button id="allFiltersBtn" type="button" style="margin:6px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:.82rem;padding:8px 14px;border-radius:999px;display:none">كل الفلاتر</button>
       <div id="fsheetBack" style="display:none"></div>
@@ -829,7 +832,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1246-0b73c7";
+  var BUILD = "2026-12-23-1248-b9c747";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -924,7 +927,7 @@
   function lsAdd(k,val){ var a=lsGet(k); if(a.map(norm).indexOf(norm(val))<0){ a.push(val); lsSet(k,a);} return a; }
   function lsDel(k,val){ var a=lsGet(k).filter(function(z){return norm(z)!==norm(val);}); lsSet(k,a); return a; }
   var AREAS = ["المطرية","الزيتون","العبور","الفسطاط"];
-  var state = {tab:"apts", ppmBand:"all", priceBand:"all", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", refPage:0, qj:"", cmpMode:"all", cmpQ:"", cmpStore:"all", cmpShown:12, pmin:null, pmax:null, sinceDays:0, cmpSort:"diff", data:null};
+  var state = {tab:"apts", ppmBand:"all", priceBand:"all", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", refPage:0, qj:"", cmpMode:"all", cmpQ:"", cmpStore:"all", cmpShown:12, subAreas:[], fRooms:[], fFinish:[], fDeal:[], pmin:null, pmax:null, sinceDays:0, cmpSort:"diff", data:null};
 
   function $(id){return document.getElementById(id);}
   var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
@@ -1196,6 +1199,10 @@
     function on(k){ return skip.indexOf(k)<0; }
     var list=(state.data.apartments||[]).slice();
     if(on("area")&&state.selectedAreas.length){ var _sel=state.selectedAreas.map(norm); list=list.filter(function(r){ return _sel.indexOf(norm(r.area))>=0; }); }
+    if(on("sub")&&state.subAreas.length){ var _sb=state.subAreas.map(norm); list=list.filter(function(r){ var v=r.sub_area||r.zone; return v && _sb.indexOf(norm(v))>=0; }); }
+    if(on("frooms")&&state.fRooms.length){ var _rm=state.fRooms.map(norm); list=list.filter(function(r){ return r.rooms!==null&&r.rooms!==undefined && _rm.indexOf(norm(r.rooms))>=0; }); }
+    if(on("ffinish")&&state.fFinish.length){ var _fi=state.fFinish.map(norm); list=list.filter(function(r){ return _fi.indexOf(norm(r.finish))>=0; }); }
+    if(on("fdeal")&&state.fDeal.length){ var _dl=state.fDeal.map(norm); list=list.filter(function(r){ return _dl.indexOf(norm(r.deal))>=0; }); }
     var BANDS={b1:[0,500000],b2:[500000,750000],b3:[750000,1000000],b4:[1000000,Infinity]};
     if(on("price")&&state.priceBand && state.priceBand!=="all"){
       var bb=BANDS[state.priceBand];
@@ -1422,6 +1429,104 @@
     var any=APT_FKEYS.some(function(k){ return APTF[k]!=="all"; });
     return !!(state.selectedAreas.length || (state.priceBand&&state.priceBand!=="all") || (state.ppmBand&&state.ppmBand!=="all") || any || (state.q&&state.q.trim()));
   }
+  // ---- faceted filter tree (data-driven, counts = union in group, intersect across groups) ----
+  function facetPool(skipKeys){
+    // reuse aptFiltered but skip the groups we're counting for
+    return aptFiltered(skipKeys);
+  }
+  function cntOf(list, fn){ var n=0; list.forEach(function(r){ if(fn(r)) n++; }); return n; }
+  function buildFacets(){
+    var base=aptFiltered(["area","sub","frooms","ffinish","fdeal"]);
+    var data=(state.data&&state.data.apartments)||[];
+    var areas={}, subs={}, rooms={}, fin={}, deal={};
+    data.forEach(function(r){ if(r.area) areas[norm(r.area)]=(areas[norm(r.area)]||0)+1; });
+    // counts as-if-added (intersect with all other active filters)
+    var out={area:[],sub:[],rooms:[],finish:[],deal:[]};
+    Object.keys(areas).forEach(function(k){
+      var nm=(data.filter(function(r){return norm(r.area)===k;})[0]||{}).area||k;
+      var n=cntOf(base,function(r){ return norm(r.area)===k; });
+      out.area.push({k:k,label:nm,n:n,sel:state.selectedAreas.map(norm).indexOf(k)>=0});
+    });
+    out.area.sort(function(a,b){ return b.n-a.n; });
+    // sub areas only for selected areas (or all when none)
+    var selA=state.selectedAreas.map(norm);
+    var subBase=aptFiltered(["sub","frooms","ffinish","fdeal"]);
+    data.forEach(function(r){
+      var v=r.sub_area||r.zone; if(!v) return;
+      if(selA.length && selA.indexOf(norm(r.area))<0) return;
+      var k=norm(v); if(!subs[k]) subs[k]={label:v,area:r.area};
+    });
+    Object.keys(subs).forEach(function(k){
+      out.sub.push({k:k,label:subs[k].label,n:cntOf(subBase,function(r){return norm(r.sub_area||r.zone)===k;}),sel:state.subAreas.map(norm).indexOf(k)>=0});
+    });
+    out.sub.sort(function(a,b){return b.n-a.n;});
+    var rBase=aptFiltered(["frooms","ffinish","fdeal"]);
+    var rSeen={}, fSeen={}, dSeen={};
+    data.forEach(function(r){ if(r.rooms!==null&&r.rooms!==undefined) rSeen[norm(r.rooms)]=1; if(r.finish) fSeen[norm(r.finish)]=1; if(r.deal) dSeen[norm(r.deal)]=1; });
+    Object.keys(rSeen).forEach(function(k){ out.rooms.push({k:k,label:k+" غرف",n:cntOf(rBase,function(r){return norm(r.rooms)===k;}),sel:state.fRooms.map(norm).indexOf(k)>=0}); });
+    Object.keys(fSeen).forEach(function(k){ out.finish.push({k:k,label:(FINISH_L[k]||k),n:cntOf(rBase,function(r){return norm(r.finish)===k;}),sel:state.fFinish.map(norm).indexOf(k)>=0}); });
+    Object.keys(dSeen).forEach(function(k){ out.deal.push({k:k,label:(DEAL_L[k]||k),n:cntOf(rBase,function(r){return norm(r.deal)===k;}),sel:state.fDeal.map(norm).indexOf(k)>=0}); });
+    out.rooms.sort(function(a,b){return parseFloat(a.k)-parseFloat(b.k);});
+    return out;
+  }
+  function renderFacetTree(){
+    var host=$("facetTree"); if(!host) return;
+    var f=buildFacets();
+    host.innerHTML="";
+    function group(title,items,apply,openByDefault){
+      if(!items.length) return;
+      var d=document.createElement("details");
+      if(openByDefault||items.some(function(i){return i.sel;})) d.open=true;
+      var sm=document.createElement("summary");
+      sm.textContent=title; sm.style.cssText="cursor:pointer;font-weight:900;font-size:.86rem;padding:6px 2px";
+      d.appendChild(sm);
+      var box=document.createElement("div");
+      box.style.cssText="display:flex;flex-wrap:wrap;gap:10px;padding:4px 2px 10px";
+      items.slice(0,40).forEach(function(it){
+        var b=document.createElement("button");
+        b.type="button"; b.className="chip"+(it.sel?" active":"");
+        b.style.cssText="min-height:38px;padding:8px 14px";
+        b.appendChild(document.createTextNode(it.label));
+        var c=document.createElement("span"); c.className="cnt"; c.textContent=String(it.n); b.appendChild(c);
+        if(it.n===0 && !it.sel){ b.disabled=true; b.style.opacity=".4"; }
+        b.onclick=function(){ apply(it.k); };
+        box.appendChild(b);
+      });
+      d.appendChild(box);
+      host.appendChild(d);
+    }
+    function toggle(arrKey,k){ var i=state[arrKey].map(norm).indexOf(k); if(i>=0) state[arrKey].splice(i,1); else state[arrKey].push(k); renderApts(); }
+    group("المنطقة",f.area,function(k){ var i=state.selectedAreas.map(norm).indexOf(k); if(i>=0) state.selectedAreas.splice(i,1); else { var lbl=f.area.filter(function(x){return x.k===k;})[0].label; state.selectedAreas.push(lbl);} state.subAreas=[]; renderApts(); },true);
+    group("الحي / المنطقة الفرعية",f.sub,function(k){ toggle("subAreas",k); },false);
+    group("الغرف",f.rooms,function(k){ toggle("fRooms",k); },false);
+    group("التشطيب",f.finish,function(k){ toggle("fFinish",k); },false);
+    group("تمليك / إيجار",f.deal,function(k){ toggle("fDeal",k); },false);
+  }
+  function renderFacetChips(){
+    var host=$("facetChips"); if(!host) return;
+    host.innerHTML="";
+    var items=[];
+    state.selectedAreas.forEach(function(a){ items.push({t:a,rm:function(){ var i=state.selectedAreas.indexOf(a); if(i>=0) state.selectedAreas.splice(i,1); state.subAreas=[]; renderApts(); }}); });
+    state.subAreas.forEach(function(a){ items.push({t:a,rm:function(){ var i=state.subAreas.indexOf(a); if(i>=0) state.subAreas.splice(i,1); renderApts(); }}); });
+    state.fRooms.forEach(function(a){ items.push({t:a+" غرف",rm:function(){ var i=state.fRooms.indexOf(a); if(i>=0) state.fRooms.splice(i,1); renderApts(); }}); });
+    state.fFinish.forEach(function(a){ items.push({t:(FINISH_L[a]||a),rm:function(){ var i=state.fFinish.indexOf(a); if(i>=0) state.fFinish.splice(i,1); renderApts(); }}); });
+    state.fDeal.forEach(function(a){ items.push({t:(DEAL_L[a]||a),rm:function(){ var i=state.fDeal.indexOf(a); if(i>=0) state.fDeal.splice(i,1); renderApts(); }}); });
+    items.forEach(function(it){
+      var b=document.createElement("button"); b.type="button"; b.className="chip active";
+      b.style.cssText="min-height:36px;padding:7px 12px";
+      b.appendChild(document.createTextNode(it.t));
+      var x=document.createElement("span"); x.className="x"; x.textContent="\u00D7"; x.style.cssText="margin-inline-start:6px;cursor:pointer"; b.appendChild(x);
+      b.onclick=it.rm; host.appendChild(b);
+    });
+    if(items.length){
+      var clr=document.createElement("button"); clr.type="button"; clr.className="chip"; clr.textContent="مسح الكل";
+      clr.style.cssText="min-height:36px;padding:7px 12px;font-weight:900";
+      clr.onclick=function(){ state.selectedAreas=[]; state.subAreas=[]; state.fRooms=[]; state.fFinish=[]; state.fDeal=[]; renderApts(); };
+      host.appendChild(clr);
+    }
+    host.style.display=items.length?"flex":"none";
+  }
+
   function renderApts(){
     var ac=$("aptCounts");
     if(ac){
@@ -1447,6 +1552,7 @@
     var fsig=JSON.stringify([APTF,state.selectedAreas,state.priceBand,state.ppmBand,state.q,state.sort]);
     if(fsig!==state._aptSig){ state._aptSig=fsig; state.aptShown=24; }
     renderAptFieldChips(); if(typeof renderChips==="function") renderChips();
+    try{ renderFacetTree(); renderFacetChips(); }catch(e){ console.error("facet",e); }
     var rs=$("aptResults"); if(rs && aptFiltersActive()) rs.hidden=true;
     setTimeout(function(){ TABTOTAL.apts=aptFiltered().length; updateTabCounts(); },0);
     if(state.data&&state.data.apartments_updated) APT_CHECKED=state.data.apartments_updated;
