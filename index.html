@@ -545,10 +545,21 @@
     var v=Number(n); if(!isFinite(v)) return "—";
     return v.toFixed(2);
   }
+  function amount(n){
+    if(n===null||n===undefined||n==="") return "\u2014";
+    var v=Number(n); if(!isFinite(v)) return "\u2014";
+    if(Math.abs(v)<1000) return v.toFixed(2);
+    var m=Math.floor(v/1000000), k=Math.floor((v%1000000)/1000), r=Math.round(v%1000);
+    var parts=[];
+    if(m) parts.push(m+" مليون");
+    if(k) parts.push(k+" ألف");
+    if(r) parts.push(String(r));
+    return parts.join(" و");
+  }
   function fxLine(egp){
     if(egp===null||egp===undefined||!isFinite(Number(egp))||Number(egp)<=0) return "";
     var v=Number(egp);
-    return "\u2248 "+(v*FX.sar).toFixed(2)+" SAR \u00b7 \u2248 "+(v*FX.usd).toFixed(2)+" USD";
+    return "\u2248 "+amount(v*FX.sar)+" SAR \u00b7 \u2248 "+amount(v*FX.usd)+" USD";
   }
   function fmt(n){
     if(n===null||n===undefined||n==="") return "—";
@@ -736,7 +747,9 @@
     if(r.posted) top.appendChild(el("span","posted",r.posted));
     c.appendChild(top);
 
-    var p=el("div","price",money(r.price));
+    var p=el("div","price",amount(r.price));
+    p.setAttribute("title",String(r.price)+" ج.م");
+    p.setAttribute("data-num","1");
     p.appendChild(el("small",null,"جنيه"));
     c.appendChild(p);
 
@@ -1226,7 +1239,7 @@
       bar.appendChild(b);
     });
     wrap.appendChild(bar);
-    var lbl=el("div","cmplbl","الأرخص: "+rows[0].store+" — "+money(rows[0].price)+" ج.م");
+    var lbl=el("div","cmplbl","الأرخص: "+rows[0].store+" — "+amount(rows[0].price)+" ج.م");
     wrap.appendChild(lbl);
     var why=el("div","cmpwhy","مطابقة: ماركة + نوع + حجم (±٥٪)");
     wrap.appendChild(why);
@@ -1264,7 +1277,7 @@
     nm.appendChild(meta);
     r.appendChild(nm);
     var pr=el("div","pr");
-    pr.appendChild(bdi(money(o.price)));
+    pr.appendChild(bdi(amount(o.price)));
     pr.appendChild(document.createTextNode("\u00A0ج.م"));
     if(o.old && o.old>o.price){ var od=el("span","old"); od.appendChild(bdi(money(o.old))); pr.appendChild(od); }
     if(o.disc){ var ds=el("span","disc","خصم "); ds.appendChild(bdi(fmt(o.disc)+"٪")); pr.appendChild(ds); }
@@ -1553,7 +1566,8 @@
           var ttl=el("div","ititle",it.title||"شقة"); ttl.setAttribute("dir","auto"); nm.appendChild(ttl);
           var meta=el("div","ostore",(it.area||"")+(it.size?(" · "+fmt(it.size)+" م٢"):"")+(it.source?(" · "+it.source):""));
           nm.appendChild(meta); row.appendChild(nm);
-          var pr=el("div","pr"); pr.appendChild(bdi(money(it.price))); pr.appendChild(document.createTextNode("\u00A0ج.م")); row.appendChild(pr);
+          var pr=el("div","pr"); pr.appendChild(bdi(amount(it.price))); pr.appendChild(document.createTextNode("\u00A0ج.م")); pr.setAttribute("title",String(it.price)+" ج.م"); row.appendChild(pr);
+          var fl2=fxLine(it.price); if(fl2){ var fe2=el("div","fxline",fl2); fe2.setAttribute("data-num","1"); fe2.setAttribute("dir","ltr"); row.appendChild(fe2); }
           var acts=el("div","acts");
           if(it.url){ var a=el("a","go","الإعلان ↗"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; acts.appendChild(a); }
           else acts.appendChild(el("span","badge","مفيش لينك"));
@@ -1663,8 +1677,8 @@
         else if(p.ref) top.appendChild(el("span","tagref","مرجع"));
         cell.appendChild(top);
         var v;
-        if(p.url){ v=el("a","cmpv",""); v.href=p.url; v.target="_blank"; v.rel="noopener nofollow"; v.appendChild(bdi(money(p.price))); v.appendChild(document.createTextNode(" ج.م")); }
-        else { v=el("div","cmpv",""); v.appendChild(bdi(money(p.price))); v.appendChild(document.createTextNode(" ج.م")); }
+        if(p.url){ v=el("a","cmpv",""); v.href=p.url; v.target="_blank"; v.rel="noopener nofollow"; v.appendChild(bdi(amount(p.price))); v.appendChild(document.createTextNode(" ج.م")); }
+        else { v=el("div","cmpv",""); v.appendChild(bdi(amount(p.price))); v.appendChild(document.createTextNode(" ج.م")); }
         cell.appendChild(v);
         if(!p.url){ var nl=el("div","cmpt","مفيش لينك"); cell.appendChild(nl); }
         if(!p.ref){ var fxl=fxLine(p.price); if(fxl){ var fe=el("div","cmpt",fxl); fe.setAttribute("data-num","1"); fe.setAttribute("dir","ltr"); cell.appendChild(fe); } }
