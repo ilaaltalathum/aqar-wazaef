@@ -45,7 +45,17 @@
   html[data-theme="dark"] select option{background:#1a2029;color:#e6e8ea}
   html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]),html[data-theme="dark"] textarea{background:#1a2029 !important;color:#e6e8ea !important;border:1px solid #2a3340 !important}
   html[data-theme="dark"] input::placeholder{color:#8b949e}
-  @media (min-width:701px){ #allFiltersBtn{display:none !important} }
+  @media (min-width:701px){
+    #allFiltersBtn{display:inline-block !important}
+    #aptFields .fgroup:nth-of-type(n+5){display:none}
+    body.fsheet #aptFields .fgroup{display:flex !important}
+    body.fsheet #fsheetBack{display:block;position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.45)}
+    body.fsheet #aptFields{position:fixed;inset:0;z-index:260;background:var(--bg);overflow:auto;padding:14px 12px 80px;margin:0}
+    body.fsheet #fsheetBar{display:flex}
+  }
+  @media (min-width:701px){
+    #fsheetBar{position:fixed;inset-inline:0;bottom:0;z-index:270;display:none;gap:8px;padding:10px;background:var(--card);border-top:1px solid var(--line)}
+  }
   @media (max-width:700px){
     #allFiltersBtn{display:inline-block !important}
     #aptFields .fgroup:nth-of-type(n+5){display:none}
@@ -121,7 +131,12 @@
   .gsearch{display:flex;gap:8px;margin-top:12px;background:rgba(255,255,255,.14);padding:6px;border-radius:16px}
   .gsearch input{flex:1 1 auto;border:0;background:#fff;color:var(--ink);font-family:inherit;font-size:.9rem;padding:10px 14px;border-radius:12px;min-width:0}
   .gsearch button{border:0;background:var(--accent);color:#fff;font-family:inherit;font-weight:800;font-size:.9rem;padding:10px 20px;border-radius:12px;cursor:pointer}
-  nav.tabs{display:flex;flex-wrap:nowrap;gap:8px;margin:14px auto 0;padding:2px 2px 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  nav.tabs{display:flex;flex-wrap:nowrap;gap:8px;margin:14px auto 0;padding:2px 2px 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+  nav.tabs::-webkit-scrollbar{display:none;height:0;width:0}
+  .tabsfade{position:relative}
+  .tabsfade::before,.tabsfade::after{content:"";position:absolute;top:0;bottom:10px;width:26px;pointer-events:none;z-index:2}
+  .tabsfade::before{inset-inline-start:0;background:linear-gradient(to left,rgba(0,0,0,0),var(--bg))}
+  .tabsfade::after{inset-inline-end:0;background:linear-gradient(to right,rgba(0,0,0,0),var(--bg))}
   nav.tabs .tab{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
   .tab{
     flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);
@@ -491,7 +506,7 @@
   </div>
 </section>
 
-<nav class="tabs wrap" role="tablist">
+<div class="tabsfade"><nav class="tabs wrap" role="tablist">
   <button class="tab active" data-tab="apts" type="button">عقارات وأراضي <span class="cnt" id="n-apts"></span></button>
   <button class="tab" data-tab="jobs" type="button">وظايف <span class="cnt" id="n-jobs"></span></button>
   <button class="tab" data-tab="govjobs" type="button">وظايف حكومية <span class="cnt" id="n-govjobs"></span></button>
@@ -509,7 +524,7 @@
   <button class="tab" data-tab="courses" type="button">كورسات <span class="cnt" id="n-courses"></span></button>
   <button class="tab" data-tab="news" type="button">أخبار <span class="cnt" id="n-news"></span></button>
   <button class="tab" data-tab="used" type="button">مستعمل <span class="cnt" id="n-used"></span></button>
-</nav>
+</nav></div>
 
 <main class="wrap">
   <div class="card reqnote" id="reqNote" hidden></div>
@@ -731,7 +746,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1154-e462ed";
+  var BUILD = "2026-12-23-1155-84fbeb";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1118,6 +1133,7 @@
       });
     }
     var s=state.sort;
+    list.sort(byCompleteness);
     list.sort(function(a,b){
       function v(x,k){var n=x[k]; return (n===null||n===undefined)?Infinity:n;}
       if(s==="price-asc") return v(a,"price")-v(b,"price");
@@ -1133,6 +1149,17 @@
 
 
   function digits(x){ return String(x||"").replace(/[^0-9]/g,""); }
+  function hasImg(r){ return !!(r&&(r.img||r.thumb||r.photo||r.image||r.pic||(r.images&&r.images.length)||(r.imgs&&r.imgs.length))); }
+  function completeScore(r){
+    if(!r) return 0;
+    var s=0;
+    if(hasImg(r)) s+=8;
+    if(r.price||r.new_price||r.price_now) s+=4;
+    if((r.desc&&String(r.desc).trim().length>20)||(r.title&&String(r.title).length>20)) s+=2;
+    if(r.read_at||r.last_verified_at||r.price_read_at||r.last_seen_at||r.posted_at||r.date) s+=1;
+    return s;
+  }
+  function byCompleteness(a,b){ return completeScore(b)-completeScore(a); }
   var APT_GAL={};
   function aptPh(r){
     var wrap=el("div","galwrap");
@@ -1905,6 +1932,7 @@
     });
     rows=expanded;
     if(rows.length<2) return null;
+    rows.sort(byCompleteness);
     rows.sort(function(a,b){ return a.price-b.price; });
     var wrap=el("div","cmp");
     var bar=el("div","cmpbar");
@@ -2351,6 +2379,7 @@
     var dmin=state.discMin||0;
     if(dmin>0) list=list.filter(function(o){ return (o.disc||0)>=dmin; });
     var ts=function(o){ return o.seen?Date.parse(o.seen):0; };
+    list.sort(byCompleteness);
     list.sort(function(a,b){
       if(sort==="price-asc"||sort==="price") return (a.price||1e12)-(b.price||1e12);
       if(sort==="price-desc") return (b.price||0)-(a.price||0);
@@ -2460,7 +2489,7 @@
         c.appendChild(stats);
         if(st.note){ var nt=el("p","desc",st.note); nt.style.webkitLineClamp="3"; c.appendChild(nt); }
         var shownCount=(state.store!=="all") ? Math.max(24, state.offShow||24) : (anyOffFilter?12:6);
-        var offs=mine.slice().sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount);
+        var offs=mine.slice().sort(byCompleteness).sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount);
         var moreN=Math.max(0, mine.length-shownCount);
         offs.forEach(function(o){ c.appendChild(offerRow(o,false)); });
         var foot=el("div","foot");
