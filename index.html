@@ -594,7 +594,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0836-d79712";
+  var BUILD = "2026-12-23-0838-ea4397";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2930,6 +2930,7 @@
     var rows=q? rows0.filter(function(r){ return hit(r.item,q); }) : rows0.slice();
     var mode=state.cmpMode||"all";
     var stSel=state.cmpStore||"all";
+    var modeOk=function(r){ if(mode==="all") return true; if(mode==="check") return !!r.check; if(mode==="2") return r.n===2 && !r.check; return r.n>=3 && !r.check; };
     var hasStore=function(r,name){
       return r.prices.some(function(p){
         if(name==="طلبات") return p.ref;
@@ -2947,8 +2948,8 @@
         b.onclick=function(){ state.cmpStore=k; state.cmpShown=12; renderCmp(); };
         sc.appendChild(b);
       };
-      mk("all","كل المتاجر",rows.length);
-      names.forEach(function(nm){ mk(nm,nm,rows.filter(function(r){return hasStore(r,nm);}).length); });
+      mk("all","كل المتاجر",rows.filter(modeOk).length);
+      names.forEach(function(nm){ mk(nm,nm,rows.filter(function(r){return modeOk(r)&&hasStore(r,nm);}).length); });
     }
     var chips=$("cmpChips"); chips.innerHTML="";
     var defs=[
