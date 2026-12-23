@@ -903,7 +903,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1502-d389ee";
+  var BUILD = "2026-12-23-1507-44e456";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1915,7 +1915,7 @@
     var box=$("jobs"); box.innerHTML="";
     var list=jobsFiltered();
     list.forEach(function(j){box.appendChild(jobCard(j));});
-    $("jobsEmpty").hidden=list.length>0;
+    var _je=$("jobsEmpty"); if(_je) _je.hidden=list.length>0;
     TABTOTAL.jobs=(state.data.jobs||[]).length; updateTabCounts();
   }
 
@@ -4580,7 +4580,7 @@
       if(state.tab==="offers"){ renderBranches(); renderCmpBox(); var stb=$("storesToggle"); if(stb&&!stb._wired){ stb._wired=true; stb.onclick=toggleStoresPage; } ensureOffers().then(function(){ renderStores(); renderCatChips(); renderOffers(); }); }
       if(state.tab==="news"){ renderNews(); }
       if(state.tab==="cmp"){ loadCross().then(function(){ renderCmp(); }); }
-      if(state.tab==="apts"){ renderResults(); }
+      if(state.tab==="apts"){ renderApts(); }
       if(state.tab==="fx"){ renderFx(); }
       if(state.tab==="gold"){ renderGold(); }
       if(state.tab==="jewel"){ renderJewel(state.jewelCat||"all"); }
