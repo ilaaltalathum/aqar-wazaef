@@ -686,7 +686,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1111-d6b371";
+  var BUILD = "2026-12-23-1113-95936a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1923,12 +1923,14 @@
       acts.appendChild(addBtn);
     }
     var url=(o.url||"").trim();
+    var fellBack=false;
     if(!url){
       var tpl=STORE_SEARCH[o.store||""];
-      if(tpl && o.item) url=tpl.replace("{q}", encodeURIComponent(o.item));
+      if(tpl && o.item){ url=tpl.replace("{q}", encodeURIComponent(o.item)); fellBack=true; }
+      else if((o.storeUrl||"").indexOf("http")===0){ url=o.storeUrl; fellBack=true; }
     }
     if(url){
-      var lbl = (o.url||"").trim() ? (o.sec ? "القسم في المتجر ↗" : "العرض ↗") : "دور عليه في المتجر ↗";
+      var lbl = (o.url||"").trim() ? (o.sec ? "القسم في المتجر ↗" : "العرض ↗") : (fellBack ? (STORE_SEARCH[o.store||""] ? "دور عليه في المتجر ↗" : "افتح المتجر ↗") : "العرض ↗");
       var a=el("a","go", lbl);
       a.href=url; a.target="_blank"; a.rel="noopener nofollow";
       a.title=(o.item||"")+(o.sec?" — بيفتح قسم المتجر":"");
