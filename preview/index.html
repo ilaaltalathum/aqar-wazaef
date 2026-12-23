@@ -903,7 +903,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1518-3d2ce2";
+  var BUILD = "2026-12-23-1520-b7b8de";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4968,7 +4968,7 @@
       if(!useSections(secs)){ console.error("WALL: sections fetch returned none"); }
     }).catch(function(e){ console.error("WALL fetch failed:",e&&e.message); });
   }
-  if(window.requestIdleCallback) requestIdleCallback(initWall,{timeout:3000}); else setTimeout(initWall,1800);
+  setTimeout(initWall,600);
   // safety net: never leave the page blank if the wall fails to build
   setTimeout(function(){
     var h=document.getElementById("swall");
