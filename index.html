@@ -1310,7 +1310,12 @@
     }
     var meta=el("div","ostore");
     if(showStore && o.store) meta.appendChild(document.createTextNode(o.store));
-    if(o.seen){ var rl=el("span","seenlbl","آخر قراءة للسعر: "+priceReadLabel(o.seen)); meta.appendChild(rl); }
+    if(o.seen){
+      var ago=Math.max(0,Math.round((Date.now()-Date.parse(o.seen))/60000));
+      var agoTxt = ago<60 ? ("من "+ar(ago)+" دقيقة") : (ago<1440 ? ("من "+ar(Math.round(ago/60))+" ساعة") : ("من "+ar(Math.round(ago/1440))+" يوم"));
+      var rl=el("span","seenlbl","اتأكدنا منه "+agoTxt+" · "+priceReadLabel(o.seen));
+      meta.appendChild(rl);
+    }
     if(o.ref || o.skind==="ref"){
       var rb=el("span","badge ref","مرجع: طلبات"+(o.sdate?(" · "+o.sdate):""));
       meta.appendChild(rb);
@@ -1382,6 +1387,8 @@
     var box=$("catChips"); if(!box) return;
     box.innerHTML="";
     var pool=allOffers().filter(function(o){ return state.store==="all" || o.store===state.store; });
+    var qq=norm(state.qo);
+    if(qq) pool=pool.filter(function(o){ return hit(o.item,qq)||hit(o.store,qq); });
     var cats={}; pool.forEach(function(o){ if(o.category) cats[o.category]=(cats[o.category]||0)+1; });
     var EXTRA=["موبايلات","لابتوبات","شاشات وتلفزيونات","أجهزة منزلية","أدوات مطبخ","إلكترونيات"];
     EXTRA.forEach(function(k){ if(!cats[k]) cats[k]=0; });
@@ -1705,9 +1712,17 @@
         if(last){ var s2=el("span"); s2.appendChild(document.createTextNode("آخر سحب: "+String(last).slice(0,10))); stats.appendChild(s2); }
         c.appendChild(stats);
         if(st.note){ var nt=el("p","desc",st.note); nt.style.webkitLineClamp="3"; c.appendChild(nt); }
-        var offs=mine.slice().sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,catSel?12:6);
+        var shownCount=catSel?12:6;
+        var offs=mine.slice().sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount);
+        var moreN=Math.max(0, mine.length-shownCount);
         offs.forEach(function(o){ c.appendChild(offerRow(o,false)); });
         var foot=el("div","foot");
+        if(moreN>0 && state.store==="all"){
+          var mb=el("button","go","المزيد ("+fmt(moreN)+")");
+          mb.type="button";
+          mb.onclick=function(){ state.store=st.name; renderStores(); renderOffers(); };
+          foot.appendChild(mb);
+        }
         if(st.url){ var a=el("a","go","المتجر ↗"); a.href=st.url; a.target="_blank"; a.rel="noopener nofollow"; foot.appendChild(a); }
         c.appendChild(foot);
         box.appendChild(c);
@@ -2028,8 +2043,7 @@
     state.qo=v;
     var nv=norm(v);
     if(nv.length>=2 && nv!==lastLoggedQ){ lastLoggedQ=nv; fileRequest("search", v.trim(), "offers"); }
-    if(norm(v) && state.store!=="all"){ state.store="all"; renderStores(); }
-    if(norm(v) && state.cat!=="all"){ state.cat="all"; renderCatChips(); }
+
     renderOffers();
   },160);};
   var os=$("osort"); if(os){ os.onchange=function(){state.osort=this.value; renderOffers();}; }
