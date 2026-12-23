@@ -855,7 +855,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1253-0bb308";
+  var BUILD = "2026-12-23-1256-06b147";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1609,7 +1609,12 @@
       if(list.length===0){
         var ar0=(state.selectedAreas||[]);
         emp.innerHTML="";
-        if(ar0.length){
+        if(state.q && state.q.trim()){
+          emp.appendChild(document.createTextNode("مفيش نتايج للبحث «"+state.q.trim()+"»"+(ar0.length?(" في "+ar0.join("، ")):"")+"."));
+          var bq=el("button","pbtn","امسح البحث"); bq.type="button"; bq.style.cssText="display:block;margin:10px auto 0";
+          bq.onclick=function(){ state.q=""; var qq=$("q"); if(qq) qq.value=""; renderApts(); };
+          emp.appendChild(bq);
+        } else if(ar0.length){
           emp.appendChild(document.createTextNode("مفيش إعلانات في "+ar0.join("، ")+" لسه — بنجيبها دلوقتي، ارجع بعد شوية."));
           var b1=el("button","pbtn","شوف كل المناطق"); b1.type="button"; b1.style.cssText="display:block;margin:10px auto 0";
           b1.onclick=function(){ state.selectedAreas=[]; renderApts(); renderAreaChips&&renderAreaChips(); };
@@ -4373,7 +4378,9 @@
             days:(state.sinceDays||0)>0?"on":"all"};
   }
   function writeHash(){
+    var APTONLY=["area","sub","rooms2","finish2","deal2","price","ppm","q","sort","ptype","kind","floor","payment","status","down"];
     var f=filterState(), p=new URLSearchParams();
+    if(state.tab!=="apts"){ APTONLY.forEach(function(k){ delete f[k]; }); }
     Object.keys(f).forEach(function(k){
       var v=f[k];
       if(v===undefined||v===null) return;
