@@ -267,6 +267,8 @@
   #prayerBar .pbnext{opacity:.95;overflow:hidden;text-overflow:ellipsis}
   #prayerBar .pbsep{opacity:.4}
   #prayerBar .pbcity{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:.74rem;padding:3px 10px;border-radius:999px;cursor:pointer}
+  #prayerBar .pbplay{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:.72rem;padding:3px 9px;border-radius:999px;cursor:pointer;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #prayerBar .pbplay.on{background:var(--brand);color:#fff;border-color:var(--brand)}
   #pbPop{position:absolute;z-index:190;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -24px rgba(0,0,0,.5);padding:8px;width:240px;display:none}
   #pbPop.open{display:block}
   #pbPop input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:.82rem;background:var(--bg);color:var(--ink);margin:0 0 6px}
@@ -628,6 +630,8 @@
   <span class="pbsep">·</span>
   <span id="pbNext" class="pbnext">مواقيت الصلاة…</span>
   <button type="button" id="pbCity" class="pbcity">القاهرة</button>
+  <button type="button" id="pbPlay" class="pbplay" aria-label="تشغيل إذاعة القرآن">▶ إذاعة القرآن</button>
+  <audio id="aqAudio" preload="none"></audio>
   <div id="pbPop" role="dialog" aria-label="اختيار المدينة">
     <input type="search" id="pbSearch" placeholder="دوّر على مدينة…" aria-label="بحث عن مدينة">
     <div class="pblist" id="pbList"></div>
@@ -928,7 +932,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1637-017768";
+  var BUILD = "2026-12-23-1641-bfadba";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5420,6 +5424,39 @@
         renderNext(); tickClock();
       });
   }
+  // unified audio player: one sound at a time
+  var audioEl=document.getElementById("aqAudio"), playBtn=document.getElementById("pbPlay");
+  var RADIO=null, RADIOI=0, playingName=null;
+  function radioLabel(){
+    if(!playBtn) return;
+    if(playingName){ playBtn.classList.add("on"); playBtn.textContent="■ "+playingName; }
+    else { playBtn.classList.remove("on"); playBtn.textContent="▶ "+T("إذاعة القرآن","Quran Radio"); }
+  }
+  window.__aqStop=function(){ try{ audioEl.pause(); audioEl.removeAttribute("src"); audioEl.load(); }catch(e){} playingName=null; radioLabel(); };
+  window.__aqPlay=function(name,url,fallbacks){
+    if(!audioEl) return;
+    try{ audioEl.pause(); }catch(e){}
+    audioEl.src=url; playingName=name;
+    var fb=(fallbacks||[]).slice();
+    audioEl.onerror=function(){ if(fb.length){ var nx=fb.shift(); audioEl.src=nx; audioEl.play().catch(function(){}); } };
+    var pr=audioEl.play();
+    if(pr&&pr.catch) pr.catch(function(){ if(fb.length){ var nx=fb.shift(); audioEl.src=nx; audioEl.play().catch(function(){}); } });
+    radioLabel();
+  };
+  function loadRadio(){
+    if(RADIO) return Promise.resolve(RADIO);
+    return fetch("quran-radio.json?v="+encodeURIComponent(document.documentElement.getAttribute("data-build")||""),{cache:"no-store"})
+      .then(function(r){ return r.ok?r.json():null; }).then(function(j){ RADIO=j; return j; }).catch(function(){ return null; });
+  }
+  if(playBtn) playBtn.onclick=function(){
+    if(playingName){ window.__aqStop(); return; }
+    loadRadio().then(function(j){
+      if(!j){ playBtn.textContent=T("الإذاعة مش متاحة دلوقتي","Radio unavailable"); return; }
+      var nm=(L()==="en"?(j.station_name_en||"Quran Radio"):(j.station_name_ar||"إذاعة القرآن"));
+      window.__aqPlay(nm, j.primary, (j.fallbacks||[]).slice());
+    });
+  };
+  window.addEventListener("aq-lang",function(){ radioLabel(); });
   cityBtn.onclick=function(ev){ ev.stopPropagation(); fillList(searchEl.value); pop.classList.toggle("open");
     if(pop.classList.contains("open")){ var rc=cityBtn.getBoundingClientRect(); pop.style.top=(rc.bottom+window.scrollY+6)+"px"; pop.style.left=Math.max(8,Math.min(rc.left+window.scrollX, window.innerWidth-250))+"px"; searchEl.focus(); } };
   searchEl.addEventListener("input",function(){ fillList(this.value); });
