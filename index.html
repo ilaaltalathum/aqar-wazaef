@@ -713,10 +713,33 @@
     if(t>=3&&t<=10) return fmt(t)+" "+many;
     return fmt(t)+" "+generic;
   }
+  function parseArRel(txt){
+    if(!txt) return null;
+    var t=String(txt).trim();
+    if(!t) return null;
+    var m=t.match(/(\d+)\s*([^\s]+)/), n=m?parseInt(m[1],10):null, w=m?m[2]:t;
+    var mult=null;
+    if(/ثاني|ثوان/.test(w)) mult=1/60;
+    else if(/دقيق|دقائق/.test(w)) mult=1;
+    else if(/ساع/.test(w)) mult=60;
+    else if(/يوم|أيام|ايام/.test(w)) mult=1440;
+    else if(/سبوع|سابيع/.test(w)) mult=10080;
+    else if(/شهر|أشهر|شهور/.test(w)) mult=43200;
+    else if(/سن/.test(w)) mult=525600;
+    if(mult===null) return null;
+    if(n===null) n=/(تين|ين)$/.test(w)?2:1;
+    return Math.round(n*mult);
+  }
   function relAge(ts){
     if(!ts) return "";
     var d=(ts instanceof Date)?ts:new Date(ts);
-    if(isNaN(d.getTime())) return "";
+    if(isNaN(d.getTime())){
+      var wm=String(ts).match(/(\d+)\s*\S*سبوع\S*/);
+      if(wm){ var wn=parseInt(wm[1],10); if(wn===1) return "من أسبوع"; if(wn===2) return "من أسبوعين"; return "من "+fmt(wn)+" أسابيع"; }
+      var pm=parseArRel(ts);
+      if(pm==null) return "";
+      d=new Date(Date.now()-pm*60000);
+    }
     var now=new Date(), mins=Math.floor((now-d.getTime())/60000);
     if(mins<0) mins=0;
     var dateOnly=/^\d{4}-\d{2}-\d{2}$/.test(String(ts).trim());
@@ -725,11 +748,17 @@
     var hrs=Math.floor(mins/60);
     if(mins<1440) return "من "+arPlural(hrs,"ساعة","ساعتين","ساعات","ساعة");
     var days=Math.floor(mins/1440);
+    if(days===7) return "من أسبوع";
+    if(days===14) return "من أسبوعين";
     if(days<30) return "من "+arPlural(days,"يوم","يومين","أيام","يوم");
     if(days<365){ var mo=Math.floor(days/30); return "من "+arPlural(mo,"شهر","شهرين","شهور","شهر"); }
     var yr=Math.floor(days/365); return "من "+arPlural(yr,"سنة","سنتين","سنين","سنة");
   }
   function relLine(label, ts, fallback){
+    if(ts && isNaN(new Date(ts).getTime())){
+      var pm=parseArRel(ts);
+      if(pm!=null) ts=new Date(Date.now()-pm*60000).toISOString();
+    }
     var t=relAge(ts);
     var e=el("div","rel", label+": "+(t||fallback));
     if(ts) e.setAttribute("data-ts", String(ts));
@@ -954,6 +983,7 @@
     }
     return row;
   }
+  var APT_CHECKED=null;
   function aptCard(r){
     var c=el("article","card");
     var gal=gallery(r); if(gal) c.appendChild(gal);
@@ -998,7 +1028,7 @@
 
     var foot=el("div","foot");
     foot.appendChild(relLine("نازل", r.posted||r.posted_at, "المصدر مش بينشر تاريخ الإعلان"));
-    foot.appendChild(relLine("آخر تأكيد", r.checked_at||r.seen||r.updated_at, "مش متاح"));
+    foot.appendChild(relLine("آخر تأكيد", r.checked_at||r.seen||r.updated_at||APT_CHECKED, "مش متاح"));
     var a=el("a","go","الإعلان الأصلي ↗");
     a.href=r.link; a.target="_blank"; a.rel="noopener nofollow";
     foot.appendChild(a);
@@ -1007,6 +1037,7 @@
   }
 
   function renderApts(){
+    if(state.data&&state.data.apartments_updated) APT_CHECKED=state.data.apartments_updated;
     var box=$("apts"); box.innerHTML="";
     var list=aptFiltered();
     list.forEach(function(r){box.appendChild(aptCard(r));});
