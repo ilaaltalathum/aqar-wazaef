@@ -1391,7 +1391,8 @@
         nm.appendChild(av);
         nm.appendChild(document.createTextNode((st.name||"")+(st.verified?" \u2705":"")));
         head.appendChild(nm);
-        head.appendChild(el("span","badge", st.placeholder ? "قريبًا" : (String(mine.length)+" عرض")));
+        var badgeN = refsOnly ? allMine.filter(function(o){return o.ref;}).length : mine.length;
+        head.appendChild(el("span","badge", st.placeholder ? "قريبًا" : (String(badgeN)+" عرض")));
         c.appendChild(head);
         if(refsOnly){
           c.appendChild(el("p","desc","أسعار تطبيق طلبات مش لحظية — اتنقلت لقسم «أسعار مرجعية (مش لحظية)» تحت، ومش داخلة في الأرخص ولا السلة."));
@@ -1426,7 +1427,7 @@
       });
       var refs=[];
       stores().forEach(function(st){ (st.offers||[]).forEach(function(o){ if(o.ref) refs.push(o); }); });
-      if(refs.length && state.store==="all"){
+      if(refs.length && (state.store==="all" || state.store==="طلبات")){
         refs.sort(function(a,b){ return Date.parse(b.seen||0)-Date.parse(a.seen||0); });
         var rc=el("article","card refcard");
         rc.style.gridColumn="1/-1";
