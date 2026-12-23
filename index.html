@@ -996,7 +996,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1721-851d64";
+  var BUILD = "2026-12-23-1724-3918f9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4760,7 +4760,7 @@
   document.querySelectorAll(".tab").forEach(function(t){
     t.onclick=function(){
       state.tab=t.getAttribute("data-tab");
-      try{ document.body.classList.remove("wallmode"); document.documentElement.removeAttribute("data-home"); }catch(e){}
+      try{ document.body.classList.remove("wallmode"); document.documentElement.removeAttribute("data-home"); var _sw=document.getElementById("swall"); if(_sw) _sw.hidden=true; }catch(e){}
       document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x===t);});
       document.querySelectorAll('section[id^="panel-"]').forEach(function(pn){ pn.hidden = (pn.id !== "panel-"+state.tab); });
       if(state.tab==="jobs"){ renderTypeChips(); renderRoleChips(); renderJobs(); }
