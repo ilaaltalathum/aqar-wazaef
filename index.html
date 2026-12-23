@@ -1099,7 +1099,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-2311-d607a0";
+  var BUILD = "2026-12-23-2313-c9500e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3519,9 +3519,18 @@
       else cur.sort(function(a,b){ var ia=a.importance||0, ib=b.importance||0; if(ib!==ia) return ib-ia; return String(b.published_at||"").localeCompare(String(a.published_at||"")); });
       if(chips){
         chips.innerHTML="";
+        /* أعداد كل شريحة من نفس المصدر اللي بيرسم: نحط الفلتر بتاعها ونشيله ونسأل newsPass */
+        function poolFor(key,val){
+          var saved=NF[key]; NF[key]=val;
+          var out=all.filter(newsPass);
+          NF[key]=saved; return out;
+        }
         var g0=el("div","fgroup"); g0.appendChild(el("span","flabel","التاريخ"));
         [{k:"today",l:"النهاردة"},{k:"yday",l:"أمس"},{k:"7",l:"آخر ٧ أيام"},{k:"30",l:"آخر ٣٠ يوم"},{k:"all",l:"الكل"}].forEach(function(c){
-          var b=el("button","chip"+(NF.date===c.k?" active":""),c.l); b.type="button"; b.onclick=function(){ NF.date=c.k; NF.shown=30; renderNews(); }; g0.appendChild(b);
+          var n=poolFor("date",c.k).length;
+          var b=el("button","chip"+(NF.date===c.k?" active":""),c.l); b.type="button";
+          b.appendChild(el("span","cnt",String(n)));
+          b.onclick=function(){ NF.date=c.k; NF.shown=30; renderNews(); }; g0.appendChild(b);
         });
         var di=document.createElement("input"); di.type="date"; di.value=(NF.date.indexOf("d:")===0?NF.date.slice(2):"");
         di.onchange=function(){ if(di.value){ NF.date="d:"+di.value; NF.shown=30; renderNews(); } };
@@ -3529,21 +3538,24 @@
         g0.appendChild(di); chips.appendChild(g0);
         var g1=el("div","fgroup"); g1.appendChild(el("span","flabel","النطاق"));
         [{k:"all",l:"الكل"},{k:"local",l:"محلي"},{k:"world",l:"عالمي"}].forEach(function(c){
-          var b=el("button","chip"+(NF.scope===c.k?" active":""),c.l); b.type="button"; b.onclick=function(){ NF.scope=c.k; renderNews(); }; g1.appendChild(b);
+          var n=poolFor("scope",c.k).length;
+          var b=el("button","chip"+(NF.scope===c.k?" active":""),c.l); b.type="button";
+          b.appendChild(el("span","cnt",String(n)));
+          b.onclick=function(){ NF.scope=c.k; renderNews(); }; g1.appendChild(b);
         });
         chips.appendChild(g1);
-        var cats={}; cur.forEach(function(x){ var k=x.category||""; if(k) cats[k]=(cats[k]||0)+1; });
+        var cats={}; poolFor("cat","all").forEach(function(x){ var k=x.category||""; if(k) cats[k]=(cats[k]||0)+1; });
         var g2=el("div","fgroup"); g2.appendChild(el("span","flabel","الفئة"));
-        var ca=el("button","chip"+(NF.cat==="all"?" active":""),"الكل"); ca.type="button"; ca.onclick=function(){ NF.cat="all"; renderNews(); }; g2.appendChild(ca);
+        var ca=el("button","chip"+(NF.cat==="all"?" active":""),"الكل"); ca.type="button"; ca.appendChild(el("span","cnt",String(poolFor("cat","all").length))); ca.onclick=function(){ NF.cat="all"; renderNews(); }; g2.appendChild(ca);
         Object.keys(cats).forEach(function(k){
-          var b=el("button","chip"+(NF.cat===k?" active":""),k+" "+fmt(cats[k])); b.type="button"; b.onclick=function(){ NF.cat=k; renderNews(); }; g2.appendChild(b);
+          var b=el("button","chip"+(NF.cat===k?" active":""),k); b.type="button"; b.appendChild(el("span","cnt",String(cats[k]))); b.onclick=function(){ NF.cat=k; renderNews(); }; g2.appendChild(b);
         });
         chips.appendChild(g2);
-        var srcs={}; cur.forEach(function(x){ var k=x.source_name||""; if(k) srcs[k]=(srcs[k]||0)+1; });
+        var srcs={}; poolFor("src","all").forEach(function(x){ var k=x.source_name||""; if(k) srcs[k]=(srcs[k]||0)+1; });
         var g3=el("div","fgroup"); g3.appendChild(el("span","flabel","المصدر"));
-        var sa=el("button","chip"+(NF.src==="all"?" active":""),"الكل"); sa.type="button"; sa.onclick=function(){ NF.src="all"; renderNews(); }; g3.appendChild(sa);
-        Object.keys(srcs).slice(0,12).forEach(function(k){
-          var b=el("button","chip"+(NF.src===k?" active":""),k+" "+fmt(srcs[k])); b.type="button"; b.onclick=function(){ NF.src=k; renderNews(); }; g3.appendChild(b);
+        var sa=el("button","chip"+(NF.src==="all"?" active":""),"الكل"); sa.type="button"; sa.appendChild(el("span","cnt",String(poolFor("src","all").length))); sa.onclick=function(){ NF.src="all"; renderNews(); }; g3.appendChild(sa);
+        Object.keys(srcs).sort(function(a,b){ return srcs[b]-srcs[a]; }).slice(0,12).forEach(function(k){
+          var b=el("button","chip"+(NF.src===k?" active":""),k); b.type="button"; b.appendChild(el("span","cnt",String(srcs[k]))); b.onclick=function(){ NF.src=k; renderNews(); }; g3.appendChild(b);
         });
         chips.appendChild(g3);
       }
