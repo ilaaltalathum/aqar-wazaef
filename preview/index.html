@@ -905,7 +905,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1600-b1ead2";
+  var BUILD = "2026-12-23-1602-ae50ca";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1971,6 +1971,7 @@
         updateTabCounts();
         state.data.stores=slist.map(function(x){ return {name:x.name,offers:[],verified:x.verified,note:x.note,url:x.url,_file:(x._file||x.file),_count:x.count}; });
         renderStores(); renderCatChips(); renderOffers();
+        try{ syncWallCounts(); }catch(e){}
         /* load a small top-offers sample for the "all stores" view, and fetch each store's file only when opened */
         return fetch("offers/top.json?v="+encodeURIComponent(BUILD),{cache:"no-store"})
           .then(function(r){ return r.ok?r.json():null; })
@@ -4463,7 +4464,7 @@
     [].slice.call(host.querySelectorAll(".stile[data-skey]")).forEach(function(a){
       var k=a.getAttribute("data-skey");
       var n=(live[k]!==undefined&&live[k]!==null)?live[k]:TABTOTAL[k];
-      if(typeof n!=="number") return;
+      if(typeof n!=="number" || n<=0) return;
       var cn=a.querySelector(".scnt"); if(cn) cn.textContent=fmt(n);
     });
   }
