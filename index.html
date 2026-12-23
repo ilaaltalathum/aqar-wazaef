@@ -284,6 +284,8 @@
   #panel-hajj #hajjRow input{flex:1 1 auto;min-width:0}
   #panel-hajj #hajjRow select{flex:0 0 auto;max-width:46%}
   #panel-hajj #hajjBody{padding-bottom:160px}
+  #swall .stile .sicow{position:absolute;top:10px;inset-inline-start:10px;width:38px;height:38px;color:#fff;opacity:.92;display:block}
+  #swall .stile .sicow .sico{width:38px;height:38px;display:block}
   #swall[hidden]{display:none !important}
   #swall{scroll-margin-top:12px}
   .tabsfade::before,.tabsfade::after{content:"";position:absolute;top:0;bottom:10px;width:26px;pointer-events:none;z-index:2}
@@ -385,7 +387,8 @@
   .age.stale{background:#e2e8f0;color:#475569}
   .lastround{font-size:.78rem;font-weight:700;color:var(--muted);margin:2px 0 8px}
   .othumb{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:0 0 46px;background:#eef2f7}
-  .othumb.ph{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:.9rem;width:28px;height:28px;border-radius:9px;opacity:.85}
+  .card.scard{content-visibility:auto;contain-intrinsic-size:auto 460px}
+  .othumb.ph{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:1.05rem;width:48px;height:48px;border-radius:10px;opacity:.9;flex:0 0 48px}
   .offerrow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:3px 10px;align-items:start;padding:11px 0;border-top:1px solid var(--line);font-size:.84rem}
   .offerrow:first-of-type{border-top:0}
   .offerrow .nm{min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -399,6 +402,10 @@
   .offerrow .acts{grid-column:2/4;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:4px}
   .offerrow .cmp{grid-column:1/-1}
   .badge.ref{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+  .badge.agg{background:#e0e7ff;color:#3730a3;border:1px solid #c7d2fe}
+  .go.off{background:#e2e8f0;color:#64748b;cursor:not-allowed;box-shadow:none}
+  html[data-theme="dark"] .go.off{background:#243244;color:#93a4b8}
+  .linknote{font-size:.72rem;color:#8a6d3b;line-height:1.45;margin-top:4px;unicode-bidi:plaintext}
   .refcard{background:linear-gradient(180deg,#fffbeb,#fffdf7);border-color:#fde68a}
   .refcard .storename{color:#92400e}
   .refpager{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 0 4px}
@@ -596,6 +603,16 @@
   .bname{font-weight:800;font-size:.86rem}
   .branchrow .go{width:auto;align-self:flex-start;padding:6px 18px;margin:4px 0}
   .sparkbox{margin:6px 0 2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+
+  /* --- mobile robustness: never clip when the browser text size is scaled up --- */
+  @media(max-width:700px){
+    header.top .wrap{flex-wrap:wrap;row-gap:8px}
+    .gsearch{flex-wrap:wrap;flex:1 1 100%}
+    .gsearch input{flex:1 1 140px;min-width:0}
+    .gsearch button{flex:0 1 auto;min-width:0;max-width:100%}
+    .langbtn{margin-inline-start:0}
+    .brand{max-width:100%;overflow-wrap:anywhere}
+  }
 </style>
 <script>
 (function(){try{
@@ -786,27 +803,51 @@
   </section>
 
   <section id="panel-govjobs" hidden>
-    <div class="filters"><div class="resultcount" id="govMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="govChips"></div></div>
+    <div class="filters"><div class="resultcount" id="govMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="govChips"></div>
+      <div class="row2" style="margin:8px 0">
+        <select id="govjobsSort" aria-label="ترتيب وظايف حكومية"><option value="default">الافتراضي</option><option value="old">أقرب ميعاد</option><option value="new">الأحدث</option><option value="complete">الأكمل</option></select>
+      </div>
+</div>
     <div class="grid" id="govBody"></div>
   </section>
 
   <section id="panel-initiatives" hidden>
-    <div class="filters"><div class="resultcount" id="initMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="initChips"></div></div>
+    <div class="filters"><div class="resultcount" id="initMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="initChips"></div>
+      <div class="row2" style="margin:8px 0">
+        <select id="initiativesSort" aria-label="ترتيب المبادرات"><option value="default">الافتراضي</option><option value="new">الأحدث</option><option value="old">الأقدم</option><option value="complete">الأكمل</option></select>
+      </div>
+</div>
     <div class="grid" id="initBody"></div>
   </section>
 
   <section id="panel-health" hidden>
-    <div class="filters"><div class="resultcount" id="healthMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="healthChips"></div></div>
+    <div class="filters"><div class="resultcount" id="healthMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="healthChips"></div>
+      <div class="row2" style="margin:8px 0">
+        <select id="healthSort" aria-label="ترتيب الصحة"><option value="default">الافتراضي</option><option value="new">الأحدث</option><option value="old">الأقدم</option><option value="complete">الأكمل</option></select>
+      </div>
+</div>
     <div class="grid" id="healthBody"></div>
   </section>
 
   <section id="panel-govsvc" hidden>
-    <div class="filters"><div class="resultcount" id="gsvcMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="gsvcChips"></div></div>
+    <div class="filters"><div class="resultcount" id="gsvcMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="gsvcChips"></div>
+      <div class="row2" style="margin:8px 0">
+        <select id="govsvcSort" aria-label="ترتيب الخدمات"><option value="default">الافتراضي</option><option value="complete">الأكمل</option></select>
+      </div></div>
     <div class="grid" id="gsvcBody"></div>
   </section>
 
   <section id="panel-news" hidden>
-    <div class="filters"><div class="resultcount" id="newsMeta" style="margin:0 0 6px;font-weight:800"></div><div class="chips" id="newsChips"></div></div>
+    <div class="filters"><div class="resultcount" id="newsMeta" style="margin:0 0 6px;font-weight:800"></div>
+      <div class="row2" style="margin:0 0 8px">
+        <select id="newsSort" aria-label="ترتيب الأخبار">
+          <option value="default">الأهم والأحدث</option>
+          <option value="new">الأحدث</option>
+          <option value="old">الأقدم</option>
+          <option value="complete">الأكمل</option>
+        </select>
+      </div>
+      <div class="chips" id="newsChips"></div></div>
     <div class="grid" id="newsBody"></div>
   </section>
 
@@ -854,17 +895,41 @@
   </section>
 
   <section id="panel-clothes" hidden>
-    <div class="filters"><div class="chips" id="clothesChips"></div><div id="clothesShops"></div><div class="resultcount" id="clothesMeta"></div></div>
+    <div class="filters"><div class="chips" id="clothesChips"></div><div id="clothesShops"></div>
+      <div class="row2" style="margin:8px 0">
+        <select id="clothesSort" aria-label="ترتيب الملابس">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="price-asc">الأرخص</option>
+          <option value="price-desc">الأغلى</option>
+          <option value="disc">أكبر خصم</option>
+          <option value="complete">الأكمل</option>
+        </select>
+      </div>
+      <div class="resultcount" id="clothesMeta"></div></div>
     <div class="grid" id="clothesBody"></div>
   </section>
 
   <section id="panel-shoes" hidden>
-    <div class="filters"><div class="chips" id="shoesChips"></div><div class="resultcount" id="shoesMeta"></div></div>
+    <div class="filters"><div class="chips" id="shoesChips"></div>
+      <div class="row2" style="margin:8px 0">
+        <select id="shoesSort" aria-label="ترتيب الأحذية">
+          <option value="price-asc">الأرخص</option>
+          <option value="price-desc">الأغلى</option>
+          <option value="disc">أكبر خصم</option>
+          <option value="new">الأحدث</option>
+          <option value="complete">الأكمل</option>
+        </select>
+      </div>
+      <div class="resultcount" id="shoesMeta"></div></div>
     <div class="grid" id="shoesBody"></div>
   </section>
 
   <section id="panel-housing" hidden>
-    <div class="filters"><div class="chips" id="housingChips"></div><div class="resultcount" id="housingMeta"></div></div>
+    <div class="filters"><div class="chips" id="housingChips"></div><div class="resultcount" id="housingMeta"></div>
+      <div class="row2" style="margin:8px 0">
+        <select id="housingSort" aria-label="ترتيب الإسكان"><option value="default">الافتراضي</option><option value="price-asc">الأرخص</option><option value="price-desc">الأغلى</option><option value="old">أقرب ميعاد</option><option value="complete">الأكمل</option></select>
+      </div>
+</div>
     <div class="grid" id="housingBody"></div>
   </section>
 
@@ -917,7 +982,11 @@
   </section>
 
   <section id="panel-courses" hidden>
-    <div class="filters"><div class="chips" id="coursesChips"></div><div class="resultcount" id="coursesMeta"></div></div>
+    <div class="filters"><div class="chips" id="coursesChips"></div><div class="resultcount" id="coursesMeta"></div>
+      <div class="row2" style="margin:8px 0">
+        <select id="coursesSort" aria-label="ترتيب الكورسات"><option value="default">الافتراضي</option><option value="old">أقرب ميعاد</option><option value="new">الأحدث</option><option value="complete">الأكمل</option></select>
+      </div>
+</div>
     <div class="grid" id="coursesBody"></div>
   </section>
 
@@ -926,6 +995,15 @@
       <div class="row2">
         <input type="search" id="qused" placeholder="اكتب اللي بتدوّر عليه: آيفون ١٣، عربية، كرسي…" aria-label="بحث المستعمل">
         <button type="button" id="goUsed" class="btnsearch">دوّر</button>
+      </div>
+      <div class="row2" style="margin:8px 0">
+        <select id="usedSort" aria-label="ترتيب المستعمل">
+          <option value="default">الافتراضي</option>
+          <option value="price-asc">الأرخص</option>
+          <option value="price-desc">الأغلى</option>
+          <option value="new">الأحدث</option>
+          <option value="complete">الأكمل</option>
+        </select>
       </div>
       <div class="resultcount" id="usedMeta"></div>
     </div>
@@ -1019,7 +1097,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-2007-624e95";
+  var BUILD = "2026-12-23-2224-0ff04c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1122,9 +1200,11 @@
   var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
   var BIDI=/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
   function ar(x){ return String(x).replace(BIDI,"").replace(/[0-9]/g, function(d){ return AR_DIGITS[+d]; }); }
+  var __arabMOInstalled=false;
   function arabizeBody(){
     arabize(document.body);
-    if(window.MutationObserver){
+    if(window.MutationObserver && !__arabMOInstalled){
+      __arabMOInstalled=true;
       var mo=new MutationObserver(function(muts){
         for(var i=0;i<muts.length;i++){
           var added=muts[i].addedNodes;
@@ -1459,20 +1539,32 @@
   function aptPh(r){
     var wrap=el("div","galwrap");
     var ph=el("div","aptph");
-    ph.style.cssText="width:100%;height:150px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#0d5b52,#0f766e);color:#e7fbf6;font-weight:800;font-size:.9rem";
-    ph.style.flexDirection="column"; ph.style.padding="10px 12px"; ph.style.textAlign="center";
-    var _h=el("div","",(r.area||"شقة")+(r.deal==="rent"?" · إيجار":" · تمليك")); _h.style.cssText="font-size:.86rem;opacity:.92";
+    ph.style.cssText="width:100%;max-width:100%;box-sizing:border-box;min-height:96px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:4px;background:linear-gradient(135deg,#0d5b52,#0f766e);color:#e7fbf6;font-weight:800;font-size:.9rem;overflow:hidden";
+    ph.style.flexDirection="column"; ph.style.padding="12px 16px"; ph.style.textAlign="center";
+    var _loc=[r.area||"", r.sub_area||"", (r.deal==="rent"?"إيجار":(r.deal==="sale"?"تمليك":"شقة"))].filter(function(x){ return x; }).join("\u00B7");
+    var _h=el("div","",_loc); _h.style.cssText="font-size:.84rem;opacity:.92;line-height:1.6;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word";
     ph.appendChild(_h);
     var _specs=[];
-    if(r.r) _specs.push(arNum(r.r,0)+" غرف");
-    if(r.b) _specs.push(arNum(r.b,0)+" حمام");
-    if(r.m2) _specs.push(arNum(r.m2,0)+" م²");
-    if(r.f) _specs.push(r.f);
-    if(r.fu===true||r.fu==="yes"||r.fu==="مفروش") _specs.push("مفروش");
-    if(r.fl) _specs.push("دور "+arNum(r.fl,0));
-    if(r.pm) _specs.push(r.pm);
+    var _rooms=(r.rooms!==undefined&&r.rooms!==null)?r.rooms:r.r;
+    var _baths=(r.baths!==undefined&&r.baths!==null)?r.baths:r.b;
+    var _m2=(r.size_m2!==undefined&&r.size_m2!==null)?r.size_m2:r.m2;
+    var _fin=r.finish||r.f;
+    var _floor=(r.floor!==undefined&&r.floor!==null)?r.floor:r.fl;
+    var _pay=r.payment||r.pm;
+    if(_rooms) _specs.push(arNum(_rooms,0)+" غرف");
+    if(_baths) _specs.push(arNum(_baths,0)+" حمام");
+    if(_m2) _specs.push(arNum(_m2,0)+" م²");
+    if(_fin) _specs.push(_fin);
+    if(r.furnished===true||r.fu===true||r.fu==="yes"||r.fu==="مفروش"||r.furnished==="مفروش") _specs.push("مفروش");
+    if(_floor) _specs.push("دور "+(_floor===String(_floor)&&isNaN(Number(_floor))?_floor:arNum(_floor,0)));
+    if(_pay) _specs.push(_pay);
     if(_specs.length){
-      var _sp=el("div","",_specs.slice(0,5).join(" · ")); _sp.style.cssText="font-size:.78rem;font-weight:700;opacity:.95;line-height:1.7";
+      var _sp=el("div",""); _sp.style.cssText="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:100%;padding:0 2px";
+      _specs.slice(0,5).forEach(function(t){
+        var ch=el("span","",t);
+        ch.style.cssText="background:rgba(255,255,255,.16);padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:800;line-height:1.8;white-space:nowrap";
+        _sp.appendChild(ch);
+      });
       ph.appendChild(_sp);
     }
     wrap.appendChild(ph); return wrap;
@@ -1594,6 +1686,10 @@
     var p=el("div","price",fmtMoney(r.price));
     p.setAttribute("title",String(r.price)+" ج.م"); p.setAttribute("data-num","1");
     c.appendChild(p);
+    if(r.area || r.sub_area){
+      var locTxt=[r.area||"", r.sub_area||"", (r.deal?(DEAL_L[r.deal]||r.deal):"")].filter(function(x){ return x; }).join(" · ");
+      c.appendChild(el("div","aptmeta",locTxt));
+    }
     var lbl=(r.posted_label||"").trim();
     var when=lbl||(r.posted_at?(relAge(r.posted_at)||arDate(r.posted_at)):"مش معلن");
     c.appendChild(el("div","aptmeta","أعلن: "+when+" · "+(r.source||"مش معلن")));
@@ -2138,7 +2234,7 @@
         state.data.stores=slist.map(function(x){ return {name:x.name,offers:[],verified:x.verified,note:x.note,url:x.url,_file:(x._file||x.file),_count:x.count}; });
         window.__SPLIT_STORES=state.data.stores; window.__SPLIT_INDEX=true;
         renderStores(); renderCatChips(); renderOffers();
-        try{ syncWallCounts(); }catch(e){}
+        try{ if(window.__syncWall) window.__syncWall(); }catch(e){}
         /* load a small top-offers sample for the "all stores" view, and fetch each store's file only when opened */
         return fetch("offers/top.json?v="+encodeURIComponent(BUILD),{cache:"no-store"})
           .then(function(r){ return r.ok?r.json():null; })
@@ -2194,7 +2290,7 @@
     stores().forEach(function(st){
       (st.offers||[]).forEach(function(o){
         if(!includeRef && o.ref) return;
-        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:o.price,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img,sec:o.sec,skind:o.skind,slabel:o.slabel,sdate:o.sdate,desc:o.desc,sname:o.sname,dmode:o.dmode,dfee:o.dfee,ref:!!o.ref,unv:!!o.unv,urlNote:o.urlNote,branch:!!o.branch});
+        out.push({store:st.name,storeUrl:st.url||"",item:o.item,price:(st.priceHold?null:o.price),priceHold:st.priceHold||null,old:o.old,disc:o.disc,size:o.size,category:o.category,source:o.source,seen:o.seen,url:o.url,img:o.img,sec:o.sec,skind:o.skind,slabel:o.slabel,sdate:o.sdate,desc:o.desc,sname:o.sname,dmode:o.dmode,dfee:o.dfee,ref:!!o.ref,unv:!!o.unv,urlNote:o.urlNote,linkNote:o.linkNote,priceSource:o.priceSource,verified:o.verified,branch:!!o.branch});
       });
     });
     return out;
@@ -2220,7 +2316,7 @@
     var letter=String(o.item||"?").trim().charAt(0)||"?";
     if(o.img){
       var im=document.createElement("img");
-      im.className="othumb"; im.src=o.img; im.alt=""; im.loading="eager"; im.decoding="async"; im.setAttribute("referrerpolicy","no-referrer");
+      im.className="othumb"; im.src=o.img; im.alt=""; im.loading="lazy"; im.decoding="async"; im.setAttribute("referrerpolicy","no-referrer");
       im.onerror=function(){ var fb=phBlock(letter); if(this.parentNode) this.parentNode.replaceChild(fb,this); };
       return im;
     }
@@ -2491,6 +2587,8 @@
       meta.appendChild(rl);
     }
     if(o.unv){ var ub=el("span","badge unv","سعر غير مؤكد — مرجع تجميعي"); meta.appendChild(ub); }
+    if(o.priceSource && /aggregator/i.test(String(o.priceSource))){ var agb=el("span","badge agg","سعر من موقع تجميع"); agb.title=String(o.priceSource); meta.appendChild(agb); }
+    if(o.priceHold){ var hb=el("span","badge","السعر مش متحقق"); hb.title=String(o.priceHold); meta.appendChild(hb); }
     if(o.ref || o.skind==="ref"){
       var rb=el("span","badge ref","مرجع: طلبات"+(o.sdate?(" · "+o.sdate):""));
       meta.appendChild(rb);
@@ -2502,37 +2600,40 @@
       return r;
     }
     var pr=el("div","pr");
-    pr.appendChild(document.createTextNode(fmtMoney(o.price)));
-
-    if(o.old && o.old>o.price){ var od=el("span","old"); od.appendChild(document.createTextNode(fmtMoney(o.old))); pr.appendChild(od); }
-    if(o.disc){ var ds=el("span","disc","خصم "); ds.appendChild(bdi(fmt(o.disc)+"٪")); pr.appendChild(ds); }
+    if(o.priceHold){ pr.appendChild(document.createTextNode("السعر غير متاح")); }
+    else {
+      pr.appendChild(document.createTextNode(fmtMoney(o.price)));
+      if(o.old && o.old>o.price){ var od=el("span","old"); od.appendChild(document.createTextNode(fmtMoney(o.old))); pr.appendChild(od); }
+      if(o.disc){ var ds=el("span","disc","خصم "); ds.appendChild(bdi(fmt(o.disc)+"٪")); pr.appendChild(ds); }
+    }
     r.appendChild(pr);
-    if(!o.ref && o.skind!=="ref"){
+    if(!o.priceHold && !o.ref && o.skind!=="ref"){
       var fl=fxLine(o.price);
       if(fl){ var fxe=el("div","fxline",fl);  r.appendChild(fxe); }
     }
     var acts=el("div","acts");
-    if(!o.ref && o.skind!=="ref"){
+    if(!o.ref && o.skind!=="ref" && !o.priceHold){
       var addBtn=el("button","addbtn","+");
       addBtn.type="button"; addBtn.title="أضف للسلة";
       addBtn.onclick=function(){ addToCart(o); toast("اتضاف للسلة"); };
       acts.appendChild(addBtn);
     }
     var url=(o.url||"").trim();
-    var fellBack=false;
-    if(!url){
-      var tpl=STORE_SEARCH[o.store||""];
-      if(tpl && o.item){ url=tpl.replace("{q}", encodeURIComponent(o.item)); fellBack=true; }
-      else if((o.storeUrl||"").indexOf("http")===0){ url=o.storeUrl; fellBack=true; }
-    }
+    var linkNote=String(o.linkNote||o.urlNote||"").trim();
     if(url){
-      var lbl = (o.url||"").trim() ? (o.sec ? "القسم في المتجر ↗" : "العرض ↗") : (fellBack ? (STORE_SEARCH[o.store||""] ? "دور عليه في المتجر ↗" : "افتح المتجر ↗") : "العرض ↗");
+      var lbl = o.sec ? "القسم في المتجر ↗" : "العرض ↗";
       var a=el("a","go", lbl);
       a.href=url; a.target="_blank"; a.rel="noopener nofollow";
-      a.title=(o.item||"")+(o.sec?" — بيفتح قسم المتجر":"");
+      a.title=(o.item||"")+(o.sec?" — بيفتح قسم المتجر":(o.priceSource?(" — "+o.priceSource):""));
       acts.appendChild(a);
+    } else {
+      var dbtn=el("button","go off","لينك المنتج مش متاح");
+      dbtn.type="button"; dbtn.disabled=true; dbtn.setAttribute("aria-disabled","true");
+      dbtn.title=linkNote||"مفيش لينك منتج مباشر على صفحة المتجر";
+      acts.appendChild(dbtn);
     }
     r.appendChild(acts);
+    if(!url && linkNote){ r.appendChild(el("div","linknote","السبب: "+linkNote)); }
     var cmp=compareStrip(o);
     if(cmp){ r.appendChild(cmp); }
     return r;
@@ -2964,7 +3065,7 @@
         var refsOnly=allMine.length>0 && allMine.every(function(o){return o.ref;});
         catTotal+=mine.length;
         if(anyOffFilter && !mine.length && !st.placeholder) return;
-        var c=el("article","card");
+        var c=el("article","card scard");
         var head=el("div","storehead");
         var nm=el("div","storename");
         var av=el("span","savatar",String(st.name||"?").trim().charAt(0));
@@ -3198,16 +3299,32 @@
   }
   function renderFx(){
     var box=$("fxBody"); if(!box) return;
-    loadJson("currencies.json").then(function(j){
+    Promise.all([loadJson("currencies.json"), loadJson("fx.json").catch(function(){ return null; })]).then(function(arr){
+      var j=arr[0], fj=arr[1]||{};
       CURR=j; box.innerHTML="";
       setTimeout(renderFxHist,0);
+      var eurR=(fj.rates&&fj.rates.eur&&typeof fj.rates.eur.buy==="number")?fj.rates.eur:null;
       Object.keys(j.rates).forEach(function(k){
         var r=j.rates[k];
         var c=el("article","card");
-        var h=el("div","cmprowh"); h.appendChild(el("div",null,r.name)); var _cd=el("span","fxcode",k); h.appendChild(_cd); h.appendChild(el("span","badge",r.bank?"البنك المركزي":"سعر السوق"));
+        var h=el("div","cmprowh"); h.appendChild(el("div",null,r.name)); var _cd=el("span","fxcode",k); h.appendChild(_cd);
+        var _isEurCbe=(k==="EUR" && eurR);
+        h.appendChild(el("span","badge",(r.bank||_isEurCbe)?"البنك المركزي":"سعر السوق"));
         c.appendChild(h);
-        var big=el("div","price",fmtMoney(r.egp_per)+" لكل ١ "+k); c.appendChild(big);
-        var fx=el("div","fxline","١ جنيه = "+fxAmt(r.per_egp)+" "+k); c.appendChild(fx);
+        if(k==="EUR" && eurR){
+          var big2=el("div","price","شراء "+fmtMoney(eurR.buy)); c.appendChild(big2);
+          c.appendChild(el("div","price","بيع "+fmtMoney(eurR.sell)));
+          var noteSrc="مصدر اليورو: البنك المركزي عبر sarflive"+(fj.eur_read_at?(" · قراءة "+seenLabel(fj.eur_read_at)):"");
+          var ns=el("div","posted",noteSrc); ns.style.cssText="font-size:.74rem;color:#8a6d3b";
+          if(fj.eur_source && String(fj.eur_source).indexOf("http")===0){
+            var la=document.createElement("a"); la.href=fj.eur_source; la.target="_blank"; la.rel="noopener nofollow"; la.textContent=" (المصدر)";
+            la.style.cssText="color:var(--brand);font-weight:800;text-decoration:underline"; ns.appendChild(la);
+          }
+          c.appendChild(ns);
+        } else {
+          var big=el("div","price",fmtMoney(r.egp_per)+" لكل ١ "+k); c.appendChild(big);
+          var fx=el("div","fxline","١ جنيه = "+fxAmt(r.per_egp)+" "+k); c.appendChild(fx);
+        }
         box.appendChild(c);
       });
       metaLine("fxMeta", j.as_of, j.source);
@@ -3382,13 +3499,22 @@
     if(NF.src!=="all" && (x.source_name||"")!==NF.src) return false;
     return true;
   }
+  function newsSortMode(){ try{ return localStorage.getItem("aq_sort_news")||"default"; }catch(e){ return "default"; } }
+  function newsScore(x){
+    var n=0; ["title","summary","category","source_name","source_url","image_url","published_at"].forEach(function(k){ var v=x[k]; if(v!==undefined&&v!==null&&v!=="") n++; }); return n;
+  }
   function renderNews(){
     var box=$("newsBody"), chips=$("newsChips"), meta=$("newsMeta");
     if(!box) return;
     function paint(){
       var all=NEWS||[];
       if(!all.length){ if(chips){chips.innerHTML=""; var lg=el("div","fgroup"); lg.appendChild(el("span","flabel","بيحمّل…")); chips.appendChild(lg);} box.innerHTML=""; return; }
-      var cur=all.filter(newsPass).slice().sort(function(a,b){ var ia=a.importance||0, ib=b.importance||0; if(ib!==ia) return ib-ia; return String(b.published_at||"").localeCompare(String(a.published_at||"")); });
+      var cur=all.filter(newsPass).slice();
+      var nmode=newsSortMode();
+      if(nmode==="new") cur.sort(function(a,b){ return String(b.published_at||"").localeCompare(String(a.published_at||"")); });
+      else if(nmode==="old") cur.sort(function(a,b){ return String(a.published_at||"").localeCompare(String(b.published_at||"")); });
+      else if(nmode==="complete") cur.sort(function(a,b){ return newsScore(b)-newsScore(a); });
+      else cur.sort(function(a,b){ var ia=a.importance||0, ib=b.importance||0; if(ib!==ia) return ib-ia; return String(b.published_at||"").localeCompare(String(a.published_at||"")); });
       if(chips){
         chips.innerHTML="";
         var g0=el("div","fgroup"); g0.appendChild(el("span","flabel","التاريخ"));
@@ -3440,7 +3566,7 @@
         if(x.summary){ var sm=el("div","odesc",x.summary); sm.setAttribute("dir","auto"); sm.style.cssText="font-size:.85rem;line-height:1.6;color:var(--muted)"; c.appendChild(sm); }
         var pd=x.published_at?new Date(x.published_at):null;
         c.appendChild(el("div","posted",(x.source_name||"")+" · "+(pd&&!isNaN(pd.getTime())?(arDate(x.published_at)+" · "+fmt(pd.getHours())+":"+("0"+pd.getMinutes()).slice(-2)):"مش معلن")));
-        if(x.source_url){ var a=el("a","go","الخبر كامل ↗"); a.href=x.source_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
+        if(x.source_url){ var a=el("a","go","الخبر كامل ↗"); a.href=x.source_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); attachDeadBadge(c,x.source_url); }
         box.appendChild(c);
       });
       if(cur.length>NF.shown){
@@ -3660,7 +3786,63 @@
   var SHOP_L={noon:"نون",lcwaikiki:"LC Waikiki",townteam:"TOWN TEAM",dalydress:"DALY DRESS",okhtein:"OKHTEIN",sutra:"SUTRA",antibasic:"ANTI BASIC",chic:"CHIC",elbayat:"ELBAYAT ELMASRY",wya:"WYA",shaghaff:"SHAGHAFF",shestore:"SHE STORE",modish:"Modish",philan:"PHILAN",heka:"HEKA",creative:"CREATIVE",ashya:"ASHYA",qadim:"QADIM",pharaonic:"PHARAONIC"};
   var SHOES=null;
   var CLOTHF={shop:"all"};
-  var CLOTHCACHE={};
+  var CLOTHCACHE={}, CLOTHTRY={};
+  function clothSortMode(){ if(state.clothSort) return state.clothSort; try{ return localStorage.getItem("aq_sort_clothes")||"default"; }catch(e){ return "default"; } }
+  function clothLoadedShops(){ return Object.keys(CLOTHCACHE).length; }
+  function clothLoadOrder(){
+    var a=(clothesMeta().shops||[]).slice();
+    a.sort(function(x,y){ return (x.count||0)-(y.count||0); });
+    return a;
+  }
+  function loadNextClothesShop(){
+    var order=clothLoadOrder();
+    for(var i=0;i<order.length;i++){
+      var k=order[i].key;
+      if(!k||CLOTHCACHE[k]||CLOTHTRY[k]) continue;
+      CLOTHTRY[k]=1;
+      return ensureClothesShop(k);
+    }
+    return Promise.resolve();
+  }
+  function clothFeed(gender){
+    var keys=Object.keys(CLOTHCACHE), arrs=keys.map(function(k){ return CLOTHCACHE[k]||[]; });
+    var max=0; arrs.forEach(function(a){ if(a.length>max) max=a.length; });
+    var out=[];
+    for(var i=0;i<max;i++){
+      for(var j=0;j<arrs.length;j++){
+        var it=arrs[j][i];
+        if(!it) continue;
+        if(gender!=="all" && it.gender!==gender && it.gender!=="unisex") continue;
+        out.push(it);
+      }
+    }
+    return out;
+  }
+  function clothCompleteScore(it){
+    var n=0;
+    if(it.title) n++;
+    if(it.price) n++;
+    if(it.images && it.images.length) n++;
+    if(it.url) n++;
+    if(it.cat) n++;
+    if(it.size) n++;
+    if(it.desc) n++;
+    return n;
+  }
+  function sortClothes(list){
+    var mode=clothSortMode();
+    var a=list.slice();
+    if(mode==="price-asc") a.sort(function(x,y){ return (x.price||1e12)-(y.price||1e12); });
+    else if(mode==="price-desc") a.sort(function(x,y){ return (y.price||0)-(x.price||0); });
+    else if(mode==="disc") a.sort(function(x,y){ return (y.disc||0)-(x.disc||0); });
+    else if(mode==="complete") a.sort(function(x,y){ return clothCompleteScore(y)-clothCompleteScore(x); });
+    return a;
+  }
+  function ensureClothesPool(target,gender,done){
+    var all=(clothesMeta().shops||[]);
+    if(clothFeed(gender).length>=target || clothLoadedShops()>=all.length){ done(); return; }
+    loadNextClothesShop().then(function(){ ensureClothesPool(target,gender,done); });
+  }
   function clothesMeta(){ return state.clothesMeta||{shops:[],items:[]}; }
   function ensureClothesShop(key){
     if(!key||key==="all"||CLOTHCACHE[key]) return Promise.resolve();
@@ -3684,7 +3866,7 @@
     [{k:"all",l:"الكل"},{k:"men",l:"رجالي"},{k:"women",l:"حريمي"},{k:"kids",l:"أطفالي"}].forEach(function(cc){
       var b=el("button","chip"+(gender===cc.k?" active":""),cc.l);
       b.type="button"; b.appendChild(el("span","cnt",String(tot[cc.k]||0)));
-      b.onclick=function(){ state.gender=cc.k; renderClothes(cc.k); };
+      b.onclick=function(){ state.gender=cc.k; state.clothesShown=60; renderClothes(cc.k); };
       chips.appendChild(b);
     });
   }
@@ -3706,7 +3888,7 @@
           var g2=el("div","fgroup"); g2.appendChild(el("span","flabel","المتجر"));
           var total=shops.reduce(function(a,s){return a+(s.count||0);},0);
           var ac=el("button","chip"+(CLOTHF.shop==="all"?" active":""),"الكل"+fmt(total));
-          ac.type="button"; ac.onclick=function(){ CLOTHF.shop="all"; renderClothes(gender); }; g2.appendChild(ac);
+          ac.type="button"; ac.onclick=function(){ CLOTHF.shop="all"; state.clothesShown=60; renderClothes(gender); }; g2.appendChild(ac);
           var keys=shops.map(function(s){return s.key;});
           var lab={}; shops.forEach(function(s){ lab[s.key]=s.label; });
           var cnt={}; shops.forEach(function(s){ cnt[s.key]=s.count; });
@@ -3715,7 +3897,7 @@
           vis.forEach(function(sp){
             var b=el("button","chip"+(CLOTHF.shop===sp?" active":""),(lab[sp]||sp)+fmt(cnt[sp]||0));
             b.type="button";
-            b.onclick=function(){ CLOTHF.shop=sp; ensureClothesShop(sp).then(function(){ renderClothes(gender); }); };
+            b.onclick=function(){ CLOTHF.shop=sp; state.clothesShown=60; ensureClothesShop(sp).then(function(){ renderClothes(gender); }); };
             g2.appendChild(b);
           });
           if(keys.length>10){
@@ -3725,12 +3907,18 @@
           shopRow.appendChild(g2);
         }
       }
-      var allC=(CLOTHF.shop==="all") ? (meta.items||[]) : (CLOTHCACHE[CLOTHF.shop]||[]);
-      var items=allC.filter(function(x){ return (gender==="all" || x.gender===gender || x.gender==="unisex"); });
+      var shopSel=CLOTHF.shop||"all";
       var shown=state.clothesShown||60;
+      var totAll=(meta.shops||[]).reduce(function(a,s){return a+(s.count||0);},0);
+      function paint(){
+      var items=(shopSel==="all") ? clothFeed(gender) : (CLOTHCACHE[shopSel]||[]).filter(function(x){ return (gender==="all" || x.gender===gender || x.gender==="unisex"); });
+      items=sortClothes(items);
       box.innerHTML="";
       if(!items.length){ box.innerHTML='<div class="empty">مفيش قطع في القسم ده.</div>'; arabizeBody(); return; }
-      if(CLOTHF.shop==="all"){ var note=el("div","resultcount","بتشوف "+fmt(items.length)+" من "+fmt((meta.shops||[]).reduce(function(a,s){return a+(s.count||0);},0))+" — اختار متجر تشوف كل قطعه"); box.appendChild(note); }
+      var noteTxt = (shopSel==="all")
+        ? ("بتشوف "+fmt(Math.min(shown,items.length))+" من "+fmt(items.length)+" محمّل · "+fmt(totAll)+" إجمالي · "+ar(clothLoadedShops())+" متجر من "+ar((meta.shops||[]).length)+(clothSortMode()!=="default"?" — الترتيب على اللي اتحمّل لحد دلوقتي":""))
+        : ("بتشوف "+fmt(Math.min(shown,items.length))+" من "+fmt(items.length));
+      box.appendChild(el("div","resultcount",noteTxt));
       items.slice(0,shown).forEach(function(it){
         var c=el("article","card");
         var imgs=it.images||[];
@@ -3764,11 +3952,33 @@
         mb.type="button"; mb.style.cssText="display:block;margin:10px auto 16px";
         mb.onclick=function(){ state.clothesShown=shown+60; renderClothes(gender); };
         box.appendChild(mb);
+      } else if(shopSel==="all" && clothLoadedShops()<(meta.shops||[]).length){
+        var mb2=el("button","pbtn","شوف المزيد من متاجر تانية ("+ar(clothLoadedShops())+"/"+ar((meta.shops||[]).length)+")");
+        mb2.type="button"; mb2.style.cssText="display:block;margin:10px auto 16px";
+        mb2.onclick=function(){ mb2.disabled=true; mb2.textContent="بيتحمّل…"; loadNextClothesShop().then(function(){ renderClothes(gender); }); };
+        box.appendChild(mb2);
       }
       arabizeBody();
+      }
+      if(shopSel==="all"){ ensureClothesPool(Math.max(shown, clothSortMode()!=="default"?600:shown), gender, function(){ paint(); }); }
+      else { paint(); }
     });
   }
 
+  function shoesSortMode(){ try{ return localStorage.getItem("aq_sort_shoes")||"price-asc"; }catch(e){ return "price-asc"; } }
+  function sortShoes(list){
+    var mode=shoesSortMode();
+    var a=list.slice();
+    if(mode==="price-desc") a.sort(function(x,y){ return (y.price||0)-(x.price||0); });
+    else if(mode==="disc") a.sort(function(x,y){ return (y.discount||0)-(x.discount||0); });
+    else if(mode==="new") a.sort(function(x,y){ return String(y.posted_at||"").localeCompare(String(x.posted_at||"")); });
+    else if(mode==="complete") a.sort(function(x,y){ return shoeScore(y)-shoeScore(x); });
+    else a.sort(function(x,y){ return (x.price||1e12)-(y.price||1e12); });
+    return a;
+  }
+  function shoeScore(x){
+    var n=0; ["title","price","img","url","shop","size_range","posted_at"].forEach(function(k){ var v=x[k]; if(v!==undefined&&v!==null&&v!=="") n++; }); return n;
+  }
   function renderShoes(gender){
     var box=$("shoesBody"), chips=$("shoesChips"), meta=$("shoesMeta");
     function paint(){
@@ -3782,8 +3992,7 @@
           chips.appendChild(b);
         });
       }
-      var items=all.filter(function(x){ return gender==="all"||x.gender===gender; })
-                   .sort(function(p,q){ return p.price-q.price; });
+      var items=sortShoes(all.filter(function(x){ return gender==="all"||x.gender===gender; }));
       box.innerHTML="";
       if(!items.length){ box.innerHTML='<div class="empty">مفيش أحذية في القسم ده دلوقتي.</div>'; }
       items.forEach(function(x){
@@ -3906,6 +4115,44 @@
     });
     return res;
   }
+  function sortModeFor(tab,def){ try{ return localStorage.getItem("aq_sort_"+tab)||def||"default"; }catch(e){ return def||"default"; } }
+  function sortVal(x,keys){
+    for(var i=0;i<(keys||[]).length;i++){
+      var v=x[keys[i]];
+      if(v===undefined||v===null||v==="") continue;
+      if(typeof v==="string" && /\d{4}-\d{2}-\d{2}/.test(v)){ var t=Date.parse(v); if(!isNaN(t)) return t; continue; }
+      var n=Number(v); if(isFinite(n)) return n;
+    }
+    return null;
+  }
+  function rowComplete(x,fields){
+    var n=0; (fields||[]).forEach(function(k){ var v=x[k]; if(Array.isArray(v)){ if(v.length) n++; } else if(v!==undefined&&v!==null&&v!=="") n++; }); return n;
+  }
+  function genericSort(list,tab,opt){
+    opt=opt||{}; var mode=sortModeFor(tab,opt.def); var a=list.slice();
+    var dv=function(x){ return sortVal(x,opt.date||[]); }, pv=function(x){ return sortVal(x,opt.price||[]); };
+    if(mode==="new") a.sort(function(x,y){ var A=dv(x),B=dv(y); if(A===null&&B===null) return 0; if(A===null) return 1; if(B===null) return -1; return B-A; });
+    else if(mode==="old") a.sort(function(x,y){ var A=dv(x),B=dv(y); if(A===null&&B===null) return 0; if(A===null) return 1; if(B===null) return -1; return A-B; });
+    else if(mode==="price-asc") a.sort(function(x,y){ var A=pv(x),B=pv(y); if(A===null&&B===null) return 0; if(A===null) return 1; if(B===null) return -1; return A-B; });
+    else if(mode==="price-desc") a.sort(function(x,y){ var A=pv(x),B=pv(y); if(A===null&&B===null) return 0; if(A===null) return 1; if(B===null) return -1; return B-A; });
+    else if(mode==="complete") a.sort(function(x,y){ return rowComplete(y,opt.fields)-rowComplete(x,opt.fields); });
+    return a;
+  }
+  var LINKAUDIT=null;
+  function loadLinkAudit(){
+    return fetch("link-audit.json?v="+encodeURIComponent(BUILD),{cache:"no-store"})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ if(j&&j.dead) LINKAUDIT=j.dead; })
+      .catch(function(){});
+  }
+  function attachDeadBadge(host,url){
+    if(!LINKAUDIT||!url||!host) return;
+    var code=LINKAUDIT[url]; if(!code) return;
+    var b=el("span","badge","اللينك مش شغال · "+ar(code));
+    b.style.cssText="background:#fee2e2;color:#991b1b;font-weight:800";
+    b.title="الخادم رجّع "+code+" — اللينك ميت ومحتاج مصدر تاني";
+    host.appendChild(b);
+  }
   function renderInitiatives(){
     var box=$("initBody"), chips=$("initChips"), meta=$("initMeta");
     if(!box) return;
@@ -3920,6 +4167,7 @@
           && (INITF.kind==="all"||r.kind===INITF.kind)
           && (INITF.status==="all"||(r.status||"unknown")===INITF.status);
       });
+      cur=genericSort(cur,"initiatives",{date:["deadline","checked_at"],fields:["title","organizer","kind","status","deadline","apply_url","summary","source_url","coverage"]});
       if(meta) meta.textContent = fmt(cur.length)+" مبادرة"+(INITF.entity!=="all"||INITF.kind!=="all"||INITF.status!=="all"?" مطابقة للفلتر":"");
       if(chips){
         chips.innerHTML="";
@@ -3970,8 +4218,8 @@
         else if(x.individual_allowed===true) c.appendChild(el("div","posted","التقديم: فردي"));
         if(x.summary){ var sm=el("div","odesc",x.summary); sm.setAttribute("dir","auto"); sm.style.cssText="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.55"; c.appendChild(sm); }
         var acts=el("div","acts");
-        if(x.apply_url){ var a1=el("a","go","قدّم ↗"); a1.href=x.apply_url; a1.target="_blank"; a1.rel="noopener nofollow"; acts.appendChild(a1); }
-        if(x.details_url){ var a2=el("a","go","التفاصيل ↗"); a2.href=x.details_url; a2.target="_blank"; a2.rel="noopener nofollow"; acts.appendChild(a2); }
+        if(x.apply_url){ var a1=el("a","go","قدّم ↗"); a1.href=x.apply_url; a1.target="_blank"; a1.rel="noopener nofollow"; acts.appendChild(a1); attachDeadBadge(acts,x.apply_url); }
+        if(x.details_url){ var a2=el("a","go","التفاصيل ↗"); a2.href=x.details_url; a2.target="_blank"; a2.rel="noopener nofollow"; acts.appendChild(a2); attachDeadBadge(acts,x.details_url); }
         if(acts.children.length) c.appendChild(acts);
         box.appendChild(c);
       });
@@ -4004,6 +4252,7 @@
           && (HLTHF.status==="all"||(r.status||"unknown")===HLTHF.status)
           && (HLTHF.cov==="all"||(r.coverage||"unknown")===HLTHF.cov);
       });
+      cur=genericSort(cur,"health",{date:["start_date","checked_at"],fields:["title","organizer","kind","status","start_date","place","apply_url","source_url","coverage"]});
       if(meta) meta.textContent = fmt(cur.length)+" إعلان صحي"+(HLTHF.kind!=="all"||HLTHF.org!=="all"||HLTHF.status!=="all"||HLTHF.cov!=="all"?" مطابق للفلتر":"");
       if(chips){
         chips.innerHTML="";
@@ -4044,7 +4293,7 @@
         if(x.registration){ var rg=el("div","odesc",x.registration); rg.setAttribute("dir","auto"); rg.style.cssText="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.55"; c.appendChild(rg); }
         var acts=el("div","acts");
         var u=x.apply_url||x.source_url;
-        if(u){ var a1=el("a","go",x.apply_url?"قدّم ↗":"التفاصيل ↗"); a1.href=u; a1.target="_blank"; a1.rel="noopener nofollow"; acts.appendChild(a1); }
+        if(u){ var a1=el("a","go",x.apply_url?"قدّم ↗":"التفاصيل ↗"); a1.href=u; a1.target="_blank"; a1.rel="noopener nofollow"; acts.appendChild(a1); attachDeadBadge(acts,u); }
         if(acts.children.length) c.appendChild(acts);
         box.appendChild(c);
       });
@@ -4072,6 +4321,7 @@
           && (GSVF.online==="all"||((r.online?"online":"paper")===GSVF.online))
           && (GSVF.ent==="all"||(r.entity||"مش معلن")===GSVF.ent);
       });
+      cur=genericSort(cur,"govsvc",{fields:["name","entity","category","description","requirements","fees","duration","apply_url","source_url"]});
       if(meta) meta.textContent = fmt(cur.length)+" خدمة"+(GSVF.cat!=="all"||GSVF.online!=="all"||GSVF.ent!=="all"?" مطابقة للفلتر":"");
       if(chips){
         chips.innerHTML="";
@@ -4109,7 +4359,7 @@
         if(x.hotline){ var hl=el("a","posted","الخط الساخن: "+x.hotline); hl.href="tel:"+String(x.hotline).replace(/[^0-9+]/g,""); hl.style.cssText="color:#0b6b63;font-weight:800;text-decoration:none"; c.appendChild(hl); }
         var acts=el("div","acts");
         if(x.apply_url){ var a1=el("a","go","قدّم أونلاين ↗"); a1.href=x.apply_url; a1.target="_blank"; a1.rel="noopener nofollow"; acts.appendChild(a1); }
-        if(x.details_url){ var a2=el("a","go","التفاصيل ↗"); a2.href=x.details_url; a2.target="_blank"; a2.rel="noopener nofollow"; acts.appendChild(a2); }
+        if(x.details_url){ var a2=el("a","go","التفاصيل ↗"); a2.href=x.details_url; a2.target="_blank"; a2.rel="noopener nofollow"; acts.appendChild(a2); attachDeadBadge(acts,x.details_url); }
         if(acts.children.length) c.appendChild(acts);
         box.appendChild(c);
       });
@@ -4146,7 +4396,7 @@
           b.onclick=function(){ renderGovJobs(c.k); }; chips.appendChild(b);
         });
       }
-      var items=all.filter(function(x){ return (m==="all"||x.status===m) && (GOVF.auth==="all"||x.authority===GOVF.auth); });
+      var items=genericSort(all.filter(function(x){ return (m==="all"||x.status===m) && (GOVF.auth==="all"||x.authority===GOVF.auth); }),"govjobs",{date:["apply_closes_at","apply_opens_at"],fields:["title","authority","grade","qualification","salary","apply_url","description"]});
       box.innerHTML="";
       if(!items.length){ box.innerHTML='<div class="empty">مفيش وظايف حكومية في القسم ده دلوقتي.</div>'; }
       items.forEach(function(x){
@@ -4181,7 +4431,7 @@
         }
         if(x.description){ var d1=el("p","desc",x.description); c.appendChild(d1); }
         if(x.documents) c.appendChild(el("div","posted","المستندات: "+x.documents));
-        if(x.apply_url && x.status!=="closed"){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
+        if(x.apply_url && x.status!=="closed"){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); attachDeadBadge(c,x.apply_url); }
         if(x.source_url){ var s2=el("a","go alt","صفحة المصدر ↗"); s2.href=x.source_url; s2.target="_blank"; s2.rel="noopener nofollow"; c.appendChild(s2); }
         box.appendChild(c);
       });
@@ -4208,7 +4458,7 @@
       var allH=j.items||[];
       if(!mode){ mode=["open","upcoming","closed"].filter(function(m){ return allH.some(function(x){ return (x.status||"open")===m; }); })[0]||"open"; }
       state.housingMode=mode;
-      var items=allH.filter(function(x){ return (x.status||"open")===mode; });
+      var items=genericSort(allH.filter(function(x){ return (x.status||"open")===mode; }),"housing",{date:["deadline","open_at"],price:["price_from"],fields:["title","authority","city","unit_types","price_from","payment","deadline","apply_url"]});
       box.innerHTML="";
       if(!items.length){ box.innerHTML='<div class="empty">مفيش إعلانات إسكان في القسم ده دلوقتي — أول ما ينزل إعلان هيظهر هنا.</div>'; }
       items.forEach(function(x){
@@ -4223,7 +4473,7 @@
         if(x.deadline && aqPastDate(x.deadline)){ c.appendChild(expiredTag()); dimExpired(c); }
         c.appendChild(st);
         if(x.source_type==="media"){ var mw=el("div","cmpwarn","مصدر إعلامي — مش إعلان رسمي"); c.appendChild(mw); }
-        if(x.apply_url){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
+        if(x.apply_url){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); attachDeadBadge(c,x.apply_url); }
         box.appendChild(c);
       });
       var m=$("housingMeta"); if(m) m.textContent=fmt(items.length)+" إعلان · المصدر: "+(j.source||"");
@@ -4264,13 +4514,14 @@
     loadJson("courses.json").then(function(j){
       var all=Array.isArray(j)?j:(j.items||[]);
       buildChips(all);
-      var items=all.filter(function(x){
+      var items0=all.filter(function(x){
         var paid=(x.cost==="paid"||x.paid===true);
         if(COURSEF.cost!=="all" && ((COURSEF.cost==="paid")!==paid)) return false;
         if(COURSEF.mode!=="all" && x.mode!==COURSEF.mode) return false;
         if(COURSEF.status!=="all" && x.status!==COURSEF.status) return false;
         return true;
       });
+      var items=genericSort(items0,"courses",{date:["apply_closes_at","apply_opens_at"],fields:["title","provider","field","duration","mode","city","cost","apply_url","description"]});
       box.innerHTML="";
       if(!items.length){ box.innerHTML='<div class="empty">مفيش برامج في القسم ده دلوقتي.</div>'; }
       items.forEach(function(x){
@@ -4315,13 +4566,14 @@
       if(tries>12){ clearInterval(usedTimer); box.innerHTML='<div class="empty">لسه مفيش نتايج للطلب ده — جرّب كلمة تانية أو استنى شوية.</div>'; return; }
       loadJson("used-results/"+reqId+".json").then(function(j){
         clearInterval(usedTimer);
-        var items=j.items||[];
+        var items=genericSort(j.items||[],"used",{date:["posted_at"],price:["price"],fields:["title","desc","price","url","images","city","source"]});
         box.innerHTML="";
         if(!items.length){ box.innerHTML='<div class="empty">مفيش نتايج للطلب ده.</div>'; }
         items.forEach(function(it){
           var c=el("article","card");
           var imgs=it.images||(it.image?[it.image]:[]);
-          if(imgs.length){ var im=document.createElement("img"); im.src=absUrl(imgs[0]); im.style.cssText="width:100%;height:160px;object-fit:cover;border-radius:14px"; c.appendChild(im); }
+          if(imgs.length){ var im=document.createElement("img"); im.src=absUrl(imgs[0]); im.alt=""; im.loading="lazy"; im.decoding="async"; im.style.cssText="width:100%;height:160px;object-fit:cover;border-radius:14px;background:#eef2f7"; im.onerror=function(){ var p2=this.parentNode; if(p2){ this.style.display="none"; var d2=document.createElement("div"); d2.className="noph"; d2.textContent="مفيش صورة"; d2.style.cssText="width:100%;height:160px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#f1f5f9;color:#64748b;font-weight:700"; p2.insertBefore(d2,this); } }; c.appendChild(im); }
+          else { var ph3=el("div","noph","مفيش صورة"); ph3.style.cssText="width:100%;height:160px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#f1f5f9;color:#64748b;font-weight:700"; c.appendChild(ph3); }
           c.appendChild(el("div","ititle",it.title||""));
           if(it.desc){ var d=el("p","desc",it.desc); c.appendChild(d); }
           if(it.price){ c.appendChild(el("div","price",fmtMoney(it.price))); c.appendChild(el("div","fxline",fmtFx(it.price))); }
@@ -4352,7 +4604,7 @@
   function loadFx(){
     if(FXLOADED) return Promise.resolve(FX);
     return fetch("fx.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(j){ if(j&&j.sar&&j.usd){ FX={sar:+j.sar, usd:+j.usd, date:j.date||FX.date}; } FXLOADED=true; })
+      .then(function(j){ if(j&&j.sar&&j.usd){ FX={sar:+j.sar, usd:+j.usd, date:j.date||FX.date, as_of:j.as_of||null, read_at:j.read_at||null}; } FXLOADED=true; })
       .catch(function(){ FXLOADED=true; })
       .then(function(){ renderFxNote(); return FX; });
   }
@@ -4364,7 +4616,8 @@
   }
   function renderFxNote(){
     var n=$("fxNote"); if(!n) return;
-    n.textContent="سعر الصرف: الدولار "+arD((1/FX.usd).toFixed(2))+" جنيه · الريال "+arD((1/FX.sar).toFixed(2))+" جنيه — "+fxDateLabel(FX.date);
+    var when=FX.as_of?(" · قراءة "+seenLabel(FX.as_of)):"";
+    n.textContent="سعر الصرف: الدولار "+arD((1/FX.usd).toFixed(2))+" جنيه · الريال "+arD((1/FX.sar).toFixed(2))+" جنيه — "+fxDateLabel(FX.date)+when;
   }
   function loadCross(){
     if(CROSS) return Promise.resolve(CROSS);
@@ -4672,14 +4925,12 @@
   var KIND_L={standard:"عادي",duplex:"دوبليكس"};
   var FINISH_L={finished:"متشطب",semi_finished:"نص تشطيب",red_brick:"طوب أحمر"};
   var PAY_L={cash:"كاش",installment:"تقسيط"};
-  var COUNTS={"apts": 1294, "jobs": 12, "offers": 37101, "cmp": 163, "fx": 10, "gold": 5, "clothes": 31742, "shoes": 88, "housing": 2, "courses": 10, "jewel": 19393, "used": 0, "govjobs": 5, "news": 60}; /* COUNT_HINT */
+  var COUNTS={"apts": 1380, "jobs": 14, "offers": 38358, "cmp": 163, "fx": 10, "gold": 5, "clothes": 31742, "shoes": 88, "housing": 2, "courses": 10, "jewel": 19393, "used": 0, "govjobs": 5, "news": 60}; /* COUNT_HINT */
   function syncWallCounts(){
     var host=document.getElementById("swall"); if(!host) return;
-    var live={apts:(state.data&&state.data.apartments)?state.data.apartments.length:null,
-              jobs:(state.data&&state.data.jobs)?state.data.jobs.length:null};
     [].slice.call(host.querySelectorAll(".stile[data-skey]")).forEach(function(a){
       var k=a.getAttribute("data-skey");
-      var n=(typeof TOTAL[k]==="number")?TOTAL[k]:((live[k]!==undefined&&live[k]!==null)?live[k]:TABTOTAL[k]);
+      var n=(typeof TOTAL[k]==="number")?TOTAL[k]:((TABTOTAL[k]>0)?TABTOTAL[k]:COUNTS[k]);
       if(typeof n!=="number" || n<=0) return;
       var cn=a.querySelector(".scnt"); if(cn) cn.textContent=fmt(n);
     });
@@ -4694,7 +4945,7 @@
     });
     if(typeof writeHash==="function") writeHash();
     if(typeof refreshClearButtons==="function") refreshClearButtons();
-    try{ syncWallCounts(); }catch(e){}
+    try{ if(window.__syncWall) window.__syncWall(); }catch(e){}
   }
   function loadAptGal(){
     fetch("apt-gal.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
@@ -4872,6 +5123,7 @@
   if(lb) lb.onclick=function(){ setLang(LANG==="en"?"ar":"en"); };
   renderResults();
   primeCounts();
+  loadLinkAudit();
   addClearButtons();
   if(applyHash()){ var ht=location.hash.replace("#","").split("?")[0]; if(ht) setTimeout(function(){ goTab(ht); },300); }
   ($("cartBtn")||$("cartBtn2")).onclick=openCart;
@@ -4909,6 +5161,35 @@
     renderOffers();
   },160);};
   var os=$("osort"); if(os){ os.onchange=function(){state.osort=this.value; renderOffers();}; }
+  ["initiatives","health","govjobs","courses","housing","govsvc","used"].forEach(function(t){
+    var sel2=document.getElementById(t+"Sort"); if(!sel2) return;
+    try{ var v2=localStorage.getItem("aq_sort_"+t); if(v2){ sel2.value=v2; } }catch(e){}
+    sel2.onchange=function(){
+      try{ localStorage.setItem("aq_sort_"+t,this.value); }catch(e){}
+      if(t==="initiatives") renderInitiatives();
+      else if(t==="health") renderHealth();
+      else if(t==="govjobs") renderGovJobs();
+      else if(t==="courses") renderCourses();
+      else if(t==="housing") renderHousing();
+      else if(t==="govsvc") renderGovSvc();
+      else if(t==="used"){ var uq=($("qused")||{}).value||""; if(uq.trim()) searchUsed(); }
+    };
+  });
+  var ssort=$("shoesSort");
+  if(ssort){
+    try{ var ssv=localStorage.getItem("aq_sort_shoes"); if(ssv){ ssort.value=ssv; } }catch(e){}
+    ssort.onchange=function(){ try{ localStorage.setItem("aq_sort_shoes",this.value); }catch(e){} renderShoes(state.gender||"all"); };
+  }
+  var nsort=$("newsSort");
+  if(nsort){
+    try{ var nsv=localStorage.getItem("aq_sort_news"); if(nsv){ nsort.value=nsv; } }catch(e){}
+    nsort.onchange=function(){ try{ localStorage.setItem("aq_sort_news",this.value); }catch(e){} renderNews(); };
+  }
+  var csort=$("clothesSort");
+  if(csort){
+    try{ var csv=localStorage.getItem("aq_sort_clothes"); if(csv){ csort.value=csv; state.clothSort=csv; } }catch(e){}
+    csort.onchange=function(){ state.clothSort=this.value; try{ localStorage.setItem("aq_sort_clothes",this.value); }catch(e){} state.clothesShown=60; renderClothes(state.gender||"all"); };
+  }
   var gj=$("goJobs"); if(gj){ gj.onclick=function(){ state.qj=$("qj").value; renderJobs(); }; }
   var qjEl=$("qj"); if(qjEl){ qjEl.onkeydown=function(e){ if(e.key==="Enter"){ state.qj=this.value; renderJobs(); } }; qjEl.oninput=function(){ state.qj=this.value; renderJobs(); }; }
   function applyTheme(t){
@@ -5171,72 +5452,72 @@
     var pts=vals.map(function(v,i){ return (i*step).toFixed(1)+","+(h-(v/max)*(h-2)-1).toFixed(1); }).join(" ");
     return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" points="'+pts+'"/></svg>';
   }
-  function initWall(){
-    var host=document.getElementById("swall"); if(!host) return;
-    fetch("sections.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok? r.json():null; }).then(function(j){
-      var secs=(j&&j.sections)||[]; if(!secs.length) return;
-      host.innerHTML="";
-      secs.forEach(function(sc){
-        var a=document.createElement("a");
-        a.className="stile"+(sc.newest_img?"":" nop");
-        a.href="#"+sc.key;
-        a.setAttribute("data-skey",sc.key);
-        if(sc.newest_img){ var im=document.createElement("img"); im.src=encodeURI(sc.newest_img); im.alt=""; im.loading="lazy"; im.referrerPolicy="no-referrer"; a.appendChild(im); }
-        var g=document.createElement("div"); g.className="sgrad"; a.appendChild(g);
-        var inn=document.createElement("div"); inn.className="sin";
-        var nm=document.createElement("div"); nm.className="snm"; nm.textContent=sc.name||sc.key; inn.appendChild(nm);
-        var cn=document.createElement("div"); cn.className="scnt"; cn.textContent=(sc.key==="used"?"بحث":(sc.count==null?"—":String(sc.count))); inn.appendChild(cn);
-        a.appendChild(inn);
-        a.addEventListener("click",function(ev){
-          var t=document.querySelector('.tab[data-tab="'+sc.key+'"]');
-          if(t){ ev.preventDefault(); document.documentElement.removeAttribute("data-home"); document.body.classList.remove("wallmode"); t.click(); }
-        });
-        host.appendChild(a);
-      });
-      host.hidden=false;
-      try{ syncWallCounts(); }catch(e){}
-      setTimeout(function(){ try{ syncWallCounts(); }catch(e){} },1500);
-    }).catch(function(){});
+  var WALL_KEYS=["apts", "jobs", "govjobs", "news", "offers", "clothes", "jewel", "shoes", "cmp", "fx", "gold", "housing", "courses", "used", "govsvc", "health", "initiatives"];
+  var WALL_ICONS={apts:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 6v11H4V9z"/><path d="M9 20v-6h6v6"/></svg>',jobs:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg>',govjobs:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>',news:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h6M7 13h6M7 17h4"/></svg>',offers:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>',clothes:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l4 2 4-2 4 4-3 3v9H7v-9L4 8z"/></svg>',jewel:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l3 6-9 10L3 10z"/><path d="M3 10h18"/></svg>',shoes:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18v-3c-4 0-6-4-10-4H3z"/><path d="M3 17v2h18v-2"/></svg>',cmp:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l-3 6h6zM19 8l-3 6h6z"/></svg>',fx:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/></svg>',gold:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="14" width="7" height="6"/><rect x="12" y="14" width="7" height="6"/><rect x="7" y="8" width="7" height="6"/></svg>',housing:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-5h6v5"/></svg>',courses:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a3 3 0 013 3v11a3 3 0 00-3-3H4z"/><path d="M20 5h-7a3 3 0 00-3 3v11a3 3 0 013-3h7z"/></svg>',used:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-9 9 9-9 9z"/><circle cx="12" cy="12" r="2"/></svg>',govsvc:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',health:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-9a4 4 0 017-2 4 4 0 017 2c0 4.5-7 9-7 9z"/></svg>',initiatives:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 4 1 5.5-5-2.7-5 2.7 1-5.5-4-4 5.5-.8z"/></svg>'};
+  var WALL_PHOTO={"apts":"images/apt-gal/partA/209578025/01.webp","offers":"img/sections/offers.webp","jewel":"img/sections/jewel.webp","shoes":"img/sections/shoes.webp"};
+  function wallTabName(key){
+    var t=document.querySelector('.tabs .tab[data-tab="'+key+'"]');
+    if(!t) return key;
+    var c=t.cloneNode(true), n=c.querySelector(".cnt"); if(n) n.parentNode.removeChild(n);
+    var s=(c.textContent||"").replace(/\s+/g," ").trim();
+    return s||key;
   }
-  setTimeout(initWall,600);
-  (function(){ function setB(){ var el=document.getElementById("build"); if(el){ el.setAttribute("dir","ltr"); el.style.direction="ltr"; el.style.unicodeBidi="isolate"; el.style.fontFamily="ui-monospace,Menlo,monospace"; el.textContent="build "+BUILD; el.title="build "+BUILD; } }
-    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",setB); else setB();
-    setTimeout(setB,1200); })();
-  // safety net: never leave the page blank if the wall fails to build
-  setTimeout(function(){
-    var h=document.getElementById("swall");
-    if(h && !h.children.length){
-      console.error("WALL retry: empty after 3.5s, retrying once");
-      try{ initWall(); }catch(e){ console.error("WALL retry failed",e&&e.message); }
-      setTimeout(function(){
-        if(h && !h.children.length){
-          // minimal wall: plain DOM only, no helpers that could throw
-          fetch("sections.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
-            var secs=(j&&j.sections)||[];
-            if(!secs.length) throw new Error("no sections");
-            h.innerHTML="";
-            secs.forEach(function(sc){
-              var a=document.createElement("a");
-              a.className="stile"; a.href="#"+sc.key; a.setAttribute("data-skey",sc.key);
-              var im=document.createElement("img"); im.alt=""; im.loading="lazy"; im.src=DATA_BASE+(sc.newest_img||"");
-              a.appendChild(im);
-              var g=document.createElement("div"); g.className="sgrad"; a.appendChild(g);
-              var inn=document.createElement("div"); inn.className="sin";
-              var nm=document.createElement("div"); nm.className="snm"; nm.textContent=sc.name||sc.key; inn.appendChild(nm);
-              var cn=document.createElement("div"); cn.className="scnt"; cn.textContent=(sc.key==="used"?"بحث":(sc.count==null?"—":String(sc.count))); inn.appendChild(cn);
-              a.appendChild(inn);
-              a.addEventListener("click",function(ev){
-                var t=document.querySelector('.tab[data-tab="'+sc.key+'"]');
-                if(t){ ev.preventDefault(); document.documentElement.removeAttribute("data-home"); document.body.classList.remove("wallmode"); t.click(); }
-              });
-              h.appendChild(a);
-            });
-            h.hidden=false; console.error("WALL fallback: built "+secs.length+" tiles with plain DOM");
-          }).catch(function(e){ console.error("WALL fallback failed",e&&e.message); });
+  function wallGo(ev,key){
+    var t=document.querySelector('.tab[data-tab="'+key+'"]');
+    if(t){ ev.preventDefault(); document.documentElement.removeAttribute("data-home"); document.body.classList.remove("wallmode"); t.click(); }
+  }
+  function wallPhoto(a,src){
+    if(!src) return;
+    var im=document.createElement("img");
+    im.alt=""; im.loading="lazy"; im.referrerPolicy="no-referrer";
+    im.onerror=function(){ try{ a.classList.add("nop"); if(im.parentNode) im.parentNode.removeChild(im); }catch(e){} };
+    im.onload=function(){ a.classList.remove("nop"); };
+    im.src=encodeURI(src);
+    a.insertBefore(im,a.firstChild);
+  }
+  function wallBuild(){
+    var host=document.getElementById("swall"); if(!host) return;
+    host.innerHTML="";
+    WALL_KEYS.forEach(function(key){
+      var a=document.createElement("a");
+      a.className="stile nop"; a.href="#"+key; a.setAttribute("data-skey",key);
+      wallPhoto(a,WALL_PHOTO[key]);
+      if(!WALL_PHOTO[key] && WALL_ICONS[key]){ var ic=document.createElement("span"); ic.className="sicow"; ic.innerHTML=WALL_ICONS[key]; a.appendChild(ic); }
+      var g=document.createElement("div"); g.className="sgrad"; a.appendChild(g);
+      var inn=document.createElement("div"); inn.className="sin";
+      var nm=document.createElement("div"); nm.className="snm"; nm.textContent=wallTabName(key); inn.appendChild(nm);
+      var cn=document.createElement("div"); cn.className="scnt"; cn.textContent=(key==="used"?"بحث":"\u2014"); inn.appendChild(cn);
+      a.appendChild(inn);
+      a.addEventListener("click",function(ev){ wallGo(ev,key); });
+      host.appendChild(a);
+    });
+    host.hidden=false;
+    try{ if(window.__syncWall) window.__syncWall(); }catch(e){}
+  }
+  function wallDecorate(tries){
+    fetch("sections.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok? r.json():null; }).then(function(j){
+      var secs=(j&&j.sections)||[]; if(!secs.length) throw new Error("no sections");
+      var map={}; secs.forEach(function(sc){ map[sc.key]=sc; });
+      [].slice.call(document.querySelectorAll("#swall .stile[data-skey]")).forEach(function(a){
+        var k=a.getAttribute("data-skey"), sc=map[k]; if(!sc) return;
+        if(sc.newest_img && !a.querySelector("img")){ wallPhoto(a,sc.newest_img); }
+        var cn=a.querySelector(".scnt");
+        if(cn && cn.textContent==="\u2014" && sc.count!=null && typeof sc.count==="number" && sc.count>0 && k!=="used"){
+          try{ cn.textContent=fmt(sc.count); }catch(e){ cn.textContent=String(sc.count); }
         }
-      },2500);
-    }
-  },3500);
+      });
+      try{ if(window.__syncWall) window.__syncWall(); }catch(e){}
+    }).catch(function(){ if(tries<5) setTimeout(function(){ wallDecorate(tries+1); },1500+tries*1500); });
+  }
+  function initWall(){ wallBuild(); wallDecorate(0); }
+  setTimeout(initWall,600);
+  /* watchdog: the wall is built from the page's own tab list, so the page can never stay blank */
+  [2000,5000,9000,15000].forEach(function(ms){
+    setTimeout(function(){
+      var h=document.getElementById("swall");
+      if(h && !h.children.length){ try{ wallBuild(); }catch(e){} }
+    },ms);
+  });
 
   // header live chips: gold price + new-since-last-visit
   (function(){

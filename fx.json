@@ -1,1 +1,37 @@
-{"base": "EGP", "date": "2026-12-23", "sar": 0.06979, "usd": 0.01858, "usd_egp": 53.83, "sar_egp": 14.33, "source": "CBE", "read_at": "2026-12-23T06:49+02:00"}
+{
+ "base": "EGP",
+ "as_of": "2026-12-23T20:10:00+02:00",
+ "source": "iSagha",
+ "source_url": "https://market.isagha.com/prices/currencies",
+ "rates": {
+  "usd": {
+   "buy": 53.85,
+   "sell": 53.95
+  },
+  "sar": {
+   "buy": 14.35,
+   "sell": 14.38
+  },
+  "aed": {
+   "buy": 14.66,
+   "sell": 14.69
+  },
+  "kwd": {
+   "buy": 174.27,
+   "sell": 174.6
+  },
+  "eur": {
+   "buy": 57.51,
+   "sell": 57.67
+  }
+ },
+ "usd_egp": 53.95,
+ "sar_egp": 14.38,
+ "usd": 0.01854,
+ "sar": 0.06954,
+ "read_at": "2026-12-23T20:48+02:00",
+ "eur_source": "https://sarflive.com/currencies/eur",
+ "eur_read_at": "2026-12-23T20:48+02:00",
+ "note": "buy/sell = سعر السوق مقابل الجنيه المصري · يورو من البنك المركزي عبر sarflive",
+ "date": "2026-12-23"
+}

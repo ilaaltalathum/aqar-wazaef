@@ -1,0 +1,443 @@
+{
+ "checked_at": "2026-12-23",
+ "moved_total": 1149,
+ "files": [
+  {
+   "orphan": "store-10up.json",
+   "official": "10UP.json",
+   "orphan_rows": 9,
+   "sampled": 9,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-2b.json",
+   "official": "2b.json",
+   "orphan_rows": 296,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-2s-egypt.json",
+   "official": "2S EGYPT.json",
+   "orphan_rows": 2842,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-alhana.json",
+   "official": "alhana.json",
+   "orphan_rows": 10,
+   "sampled": 10,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-amazon.json",
+   "official": "amazon.json",
+   "orphan_rows": 1667,
+   "sampled": 20,
+   "missing_in_official": 1211,
+   "moved_in": 1149
+  },
+  {
+   "orphan": "store-andora.json",
+   "official": "ANDORA.json",
+   "orphan_rows": 2995,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-anti-basic.json",
+   "official": "ANTI BASIC.json",
+   "orphan_rows": 54,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-aors.json",
+   "official": "AORS.json",
+   "orphan_rows": 22,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-ashya.json",
+   "official": "ASHYA.json",
+   "orphan_rows": 46,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-axis.json",
+   "official": "AXIS.json",
+   "orphan_rows": 16,
+   "sampled": 16,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-aym.json",
+   "official": "AYM.json",
+   "orphan_rows": 62,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-breadfast.json",
+   "official": "breakfast.json",
+   "orphan_rows": 48,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-caesar.json",
+   "official": "CAESAR.json",
+   "orphan_rows": 1192,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-carrefour.json",
+   "official": "carrefour.json",
+   "orphan_rows": 560,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-chic.json",
+   "official": "CHIC.json",
+   "orphan_rows": 36,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-creative.json",
+   "official": "CREATIVE.json",
+   "orphan_rows": 29,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-daly-dress.json",
+   "official": "DALY DRESS.json",
+   "orphan_rows": 912,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-dockland.json",
+   "official": "DOCKLAND.json",
+   "orphan_rows": 137,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-el-khordawaty.json",
+   "official": "EL KHORDAWATY.json",
+   "orphan_rows": 330,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-elbayat-elmasry.json",
+   "official": "ELBAYAT ELMASRY.json",
+   "orphan_rows": 31,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-elvira.json",
+   "official": "ELVIRA.json",
+   "orphan_rows": 21,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-faby.json",
+   "official": "FABY.json",
+   "orphan_rows": 10,
+   "sampled": 10,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-fb1tz1-jj.json",
+   "official": "FB1TZ1 JJ.json",
+   "orphan_rows": 6,
+   "sampled": 6,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-funkify.json",
+   "official": "FUNKIFY.json",
+   "orphan_rows": 2931,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-ganofficial.json",
+   "official": "GANOFFICIAL.json",
+   "orphan_rows": 58,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-gomla-market.json",
+   "status": "no official file",
+   "store_id": "gomla-market"
+  },
+  {
+   "orphan": "store-gonative.json",
+   "official": "GONATIVE.json",
+   "orphan_rows": 463,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-heka.json",
+   "official": "HEKA.json",
+   "orphan_rows": 23,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-jaithebrand.json",
+   "official": "JAITHEBRAND.json",
+   "orphan_rows": 17,
+   "sampled": 17,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-jumia.json",
+   "official": "jumia.json",
+   "orphan_rows": 318,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-kazyon.json",
+   "official": "kazyon.json",
+   "orphan_rows": 68,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-khotwh.json",
+   "official": "KHOTWH.json",
+   "orphan_rows": 5817,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-modish.json",
+   "official": "Modish.json",
+   "orphan_rows": 57,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-noon-express.json",
+   "official": "noon_express.json",
+   "orphan_rows": 1984,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-noon.json",
+   "official": "noon.json",
+   "orphan_rows": 2314,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-norieg.json",
+   "official": "NORIEG.json",
+   "orphan_rows": 41,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-novaronlinestore.json",
+   "official": "NOVARONLINESTORE.json",
+   "orphan_rows": 17,
+   "sampled": 17,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-okhtein.json",
+   "official": "OKHTEIN.json",
+   "orphan_rows": 134,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-oliveegypt.json",
+   "official": "OLIVEEGYPT.json",
+   "orphan_rows": 112,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-pharaonic.json",
+   "official": "PHARAONIC.json",
+   "orphan_rows": 12,
+   "sampled": 12,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-philan.json",
+   "official": "PHILAN.json",
+   "orphan_rows": 6,
+   "sampled": 6,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-qadim.json",
+   "official": "QADIM.json",
+   "orphan_rows": 25,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-royal-text.json",
+   "official": "ROYAL TEXT.json",
+   "orphan_rows": 62,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-seerah.json",
+   "official": "SEERAH.json",
+   "orphan_rows": 38,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-shaghaff.json",
+   "official": "SHAGHAFF.json",
+   "orphan_rows": 17,
+   "sampled": 17,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-she-store.json",
+   "official": "SHE STORE.json",
+   "orphan_rows": 5,
+   "sampled": 5,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-snuggs-egypt.json",
+   "official": "SNUGGS EGYPT.json",
+   "orphan_rows": 2676,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-stately.json",
+   "official": "STATELY.json",
+   "orphan_rows": 24,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-sutra.json",
+   "official": "SUTRA.json",
+   "orphan_rows": 80,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-talabat-mart.json",
+   "official": "talabat_mart.json",
+   "orphan_rows": 179,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-talabat-ref.json",
+   "official": "talabat.json",
+   "orphan_rows": 246,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-tie-house.json",
+   "official": "TIE HOUSE.json",
+   "orphan_rows": 3187,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-town-team.json",
+   "official": "TOWN TEAM.json",
+   "orphan_rows": 895,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-vogystore.json",
+   "official": "VOGYSTORE.json",
+   "orphan_rows": 9,
+   "sampled": 9,
+   "missing_in_official": 0,
+   "moved_in": 0
+  },
+  {
+   "orphan": "store-wya.json",
+   "official": "WYA.json",
+   "orphan_rows": 30,
+   "sampled": 20,
+   "missing_in_official": 0,
+   "moved_in": 0
+  }
+ ]
+}

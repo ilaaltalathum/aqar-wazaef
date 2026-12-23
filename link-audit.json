@@ -1,0 +1,50 @@
+{
+ "checked_at": "2026-12-23T20:40:02+02:00",
+ "tabs": [
+  "news",
+  "initiatives",
+  "health",
+  "courses",
+  "govjobs",
+  "housing"
+ ],
+ "checked": 229,
+ "ok": 199,
+ "dead": {
+  "https://www.aleqaria.com.eg/post/details/362795/": "404"
+ },
+ "unverified": {
+  "https://blogs.oracle.com/oracleuniversity/oracle-apex-foundations-learning-path-is-now-available": "403",
+  "https://gate.ahram.org.eg/News/6037347.aspx": "403",
+  "https://gate.ahram.org.eg/News/6037736.aspx": "403",
+  "https://gate.ahram.org.eg/News/6038015.aspx": "403",
+  "https://gate.ahram.org.eg/News/6038173.aspx": "403",
+  "https://gate.ahram.org.eg/News/6038177.aspx": "403",
+  "https://myfmed.org/mediterranean-youth-academy-mya/": "403",
+  "https://myfmed.org/myf-internship-program/": "403",
+  "https://old.57357.org/ar/category/%d8%a7%d9%84%d8%a3%d8%b3%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d8%b4%d8%a7%d8%a6%d8%b9%d8%a9/%d8%a8%d9%86%d9%83-%d8%a7%d9%84%d8%af%d9%85/": "000",
+  "https://tiec.gov.eg/arabic/Programs/Start-IT/Pages/default.aspx": "000",
+  "https://cairo.gov.eg/ar/governorate-entities/neighborhoods/west-area/hay-elwaily/news/2026/october/cc5bc373ce874626a631d9d2769eea09": "000",
+  "https://cairo.gov.eg/ar/governorate-entities/neighborhoods/south-area/hay-15-may/news/2026/june/28-1/caf885eba99b4be3a7162acf1073cd30": "000",
+  "https://cairo.gov.eg/ar/news/2026/october/27/a2091c4911b249b496c5d288323d0cd0": "000",
+  "https://cairo.gov.eg/ar/governorate-entities/neighborhoods/west-area/hay-manshaet-nasser/news/2026/october/bd31a0100c8247ec9abe12e1119ef054": "000",
+  "https://cairo.gov.eg/ar/governorate-entities/neighborhoods/west-area/hay-bab-elshaareya/news/2026/october/3e87ee25d6f7486a97e15ef0a2c81c21": "000",
+  "https://cairo.gov.eg/ar/news/2026/october/7/ee898ac794e745979ce1226167f0605c": "000",
+  "https://www.britishcouncil.org.eg/education/science/women-stem-scholarships": "000",
+  "https://www.britishcouncil.org.eg/study-uk/scholarships/chevening-scholarships": "000",
+  "https://www.britishcouncil.org.eg/study-uk/scholarships/great": "000",
+  "https://www.basicict.gov.eg/": "000",
+  "https://futurescholars.mohesr.gov.eg/": "000",
+  "https://jobs.caoa.gov.eg/Jobs/SearchJobs.aspx": "000",
+  "https://www.presidency.eg/ar/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A%D8%A9/%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A1-%D8%B9%D9%84%D9%89-%D9%81%D9%8A%D8%B1%D9%88%D8%B3-%D8%B3%D9%8A-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D8%A7%D8%B6-%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D8%B3%D8%A7%D8%B1%D9%8A%D8%A9/": "403",
+  "https://www.presidency.eg/ar/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A%D8%A9/%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A1-%D8%B9%D9%84%D9%89-%D9%82%D9%88%D8%A7%D8%A6%D9%85-%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%B8%D8%A7%D8%B1/": "403",
+  "https://www.mohp.gov.eg/FAQ.aspx": "000",
+  "https://www.digilians.gov.eg/": "000",
+  "https://www.digilians.gov.eg/login": "000"
+ },
+ "note": "dead = الخادم قال 404/410. unverified = حجب بوت (403/418) أو مهلة/DNS من بيئة الفحص — مش دليل إن اللينك ميت، فمش بيتعلّم. · الاتنين اللي رجّعوا 418 (demi/depi) اتأكدوا حيين في متصفح حقيقي — الـ418 كان حجب بوت.",
+ "verified_alive_by_browser": {
+  "https://demi.gov.eg/": "مبادرة براعم مصر الرقمية",
+  "https://depi.gov.eg/": "DEPI | مبادرة رواد مصر الرقمية"
+ }
+}

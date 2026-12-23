@@ -1,8 +1,9 @@
 {
- "at": "2026-12-23T07:52:06+02:00",
- "total": 40,
+ "at": "2026-12-23T22:26:40+02:00",
+ "total": 43,
  "passed": [
   "dark-mode",
+  "lang-toggle",
   "area-filter",
   "search",
   "sort",
@@ -27,6 +28,7 @@
   "tab-gov",
   "tab-courses",
   "tab-used",
+  "tab-hajj",
   "filters-first-apts",
   "filters-first-jobs",
   "filters-first-offers",
@@ -39,22 +41,10 @@
   "filters-first-housing",
   "filters-first-courses",
   "filters-first-used",
-  "tab-counts"
+  "tab-counts",
+  "tab-govjobs",
+  "facet-counts",
+  "filter-works"
  ],
- "failed": [
-  {
-   "id": "lang-toggle",
-   "required": true,
-   "missing": [
-    "setLang"
-   ]
-  },
-  {
-   "id": "tab-hajj",
-   "required": false,
-   "missing": [
-    "data-tab=\"hajj\""
-   ]
-  }
- ]
+ "failed": []
 }
