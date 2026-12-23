@@ -594,7 +594,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0829-fe3c81";
+  var BUILD = "2026-12-23-0830-5bb68b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -905,7 +905,7 @@
   }
   function renderChips(){
     var box=$("areaChips"); box.innerHTML="";
-    var c=counts(), total=aptFiltered(["area"]).length;
+    var c=counts(), total=aptFiltered().length;
     var all=el("button","chip"+(state.selectedAreas.length===0?" active":""),"الكل");
     all.type="button"; all.appendChild(el("span","cnt",String(total)));
     all.onclick=function(){state.selectedAreas=[]; renderChips(); renderApts();};
@@ -1071,7 +1071,7 @@
       if(keys.length<1) return;
       var row=el("div","fgroup");
       row.appendChild(el("span","flabel",g.label));
-      var allChip=el("button","chip"+(APTF[g.k]==="all"?" active":""),"الكل"+fmt(vals.__all));
+      var allChip=el("button","chip"+(APTF[g.k]==="all"?" active":""),"الكل"+fmt(aptFiltered().length));
       allChip.type="button"; allChip.onclick=function(){ APTF[g.k]="all"; renderAptFieldChips(); renderApts(); };
       row.appendChild(allChip);
       keys.forEach(function(v){
@@ -1184,7 +1184,7 @@
   }
   function renderTypeChips(){
     var box=$("typeChips"); box.innerHTML="";
-    var t=jobTypes(), total=jobsFiltered(["type"]).length;
+    var t=jobTypes(), total=jobsFiltered().length;
     var keys=Object.keys(t);
     var items=[{k:"all",label:"الكل",n:total}].concat(keys.map(function(k){return {k:k,label:k,n:t[k]};}));
     items.forEach(function(it){
@@ -1221,7 +1221,7 @@
       if(keys.length<2) return;
       var row=el("div","fgroup");
       row.appendChild(el("span","flabel",g.label));
-      var ac=el("button","chip"+(JOBF[g.k]==="all"?" active":""),"الكل"+fmt(vals.__all));
+      var ac=el("button","chip"+(JOBF[g.k]==="all"?" active":""),"الكل"+fmt(jobsFiltered().length));
       ac.type="button"; ac.onclick=function(){ JOBF[g.k]="all"; renderJobFieldChips(); renderJobs(); };
       row.appendChild(ac);
       keys.forEach(function(v){
@@ -1313,7 +1313,7 @@
     box.innerHTML="";
     var pool=jobsFiltered(["role"]);
     var all=el("button","chip"+(state.roles.length===0?" active":""),"كل الوظايف");
-    all.type="button"; all.appendChild(el("span","cnt",String(pool.length)));
+    all.type="button"; all.appendChild(el("span","cnt",String(jobsFiltered().length)));
     all.onclick=function(){state.roles=[]; renderRoleChips(); renderJobs();};
     box.appendChild(all);
     roleList().forEach(function(r){
