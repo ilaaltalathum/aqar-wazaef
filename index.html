@@ -1280,17 +1280,17 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   </section>
 
   <section id="panel-news" hidden>
-    <div class="filters"><div class="resultcount" id="newsMeta" style="margin:0 0 6px;font-weight:800"></div>
-      <input type="search" id="newsQ" placeholder="دوّر في الأخبار: عنوان، ملخص، مصدر…" aria-label="بحث في الأخبار" style="width:100%;margin:0 0 8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.86rem">
-      <div class="row2" style="margin:0 0 8px">
-        <select id="newsSort" aria-label="ترتيب الأخبار">
+    <div class="filters"><div style="display:flex;align-items:center;gap:8px;margin:0 0 6px;flex-wrap:wrap">
+        <div class="resultcount" id="newsMeta" style="margin:0;font-weight:800;flex:1 1 auto;min-width:0"></div>
+        <select id="newsSort" aria-label="ترتيب الأخبار" style="flex:0 0 auto;min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.8rem;font-weight:800">
           <option value="default">الأهم والأحدث</option>
           <option value="new">الأحدث</option>
           <option value="old">الأقدم</option>
           <option value="complete">الأكمل</option>
         </select>
       </div>
-      <button type="button" id="newsFiltersBtn" aria-expanded="false" style="width:100%;margin:0 0 6px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:40px">الفلاتر ▾</button>
+      <input type="search" id="newsQ" placeholder="دوّر في الأخبار: عنوان، ملخص، مصدر…" aria-label="بحث في الأخبار" style="width:100%;height:40px;margin:0 0 6px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.86rem">
+      <button type="button" id="newsFiltersBtn" aria-expanded="false" style="width:100%;margin:0 0 4px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:34px">الفلاتر ▾</button>
       <div class="chips" id="newsChips" style="display:none"></div></div>
     <div class="grid" id="newsBody"></div>
   </section>
@@ -1584,7 +1584,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0028-a8e17c";
+  var BUILD = "2026-12-24-0030-0eac69";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
