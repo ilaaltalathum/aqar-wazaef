@@ -205,15 +205,18 @@
   #swall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px auto 0;width:min(100% - 32px,1600px)}
   @media(min-width:640px){#swall{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(min-width:1100px){#swall{grid-template-columns:repeat(6,minmax(0,1fr))}}
-  #bottombar{position:fixed;inset-inline:0;bottom:0;z-index:120;display:flex;gap:12px;align-items:center;justify-content:space-around;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(12,32,30,.96);border-top:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+  #bottombar{position:fixed;inset-inline:0;bottom:0;z-index:120;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:rgba(12,32,30,.96);border-top:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);box-sizing:border-box}
   #bottombar .bbtn{flex:1 1 0;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.10);color:#eafaf7;font-family:inherit;font-weight:800;font-size:.86rem;cursor:pointer}
   #bottombar .bbtn:active{transform:translateY(1px)}
-  #navfab{position:static;width:44px;height:44px;min-height:44px;flex:0 0 44px;border-radius:12px}
+  #navfab{position:static;width:100%;height:44px;min-height:44px;border-radius:12px}
+  #bottombar .bbtn{width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   body{padding-bottom:72px}
   #reqNote:empty{display:none}
   header.top .btn-cart,.btn-cart{position:static !important;inset:auto !important;width:auto !important;min-height:40px;padding:0 10px;border-radius:12px;font-size:.8rem;white-space:nowrap;flex:0 0 auto}
-  #introBox{max-height:92px;overflow:hidden;padding:6px 10px !important}
-  #introBar{margin:4px 0 0 !important}
+  #introBox{display:flex;align-items:center;gap:10px;height:auto;max-height:88px;overflow:hidden;padding:8px 12px !important;border-radius:14px !important}
+  #introBox #introBtn{flex:0 0 auto;padding:8px 14px !important;font-size:.85rem !important}
+  #introBar{margin:0 !important;flex:1 1 auto;max-width:420px}
+  #introBox audio{display:none}
   #copyList{display:none !important}
   header.top .tagline,header.top .sub{display:none}
   .gsearch{flex:1 1 auto;min-width:0}
@@ -902,7 +905,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1358-3eb0fd";
+  var BUILD = "2026-12-23-1402-fe7b44";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4684,7 +4687,8 @@
   setInterval(function(){ softRefresh("timer"); }, 600000);
   document.addEventListener("visibilitychange",function(){ if(!document.hidden) softRefresh("visible"); });
   window.addEventListener("focus",function(){ softRefresh("focus"); });
-  $("refresh").onclick=function(){ LAST_LOAD_AT=Date.now(); doRefresh(false); };
+  var __rf=$("refresh")||$("refreshAll");
+  if(__rf) __rf.onclick=function(){ LAST_LOAD_AT=Date.now(); doRefresh(false); };
   var __old_refresh=function(){
     var p=load({});
     var req=sbFileRequest();
