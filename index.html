@@ -570,7 +570,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0750-78262f";
+  var BUILD = "2026-12-23-0753-16051f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2636,6 +2636,8 @@
     });
   }
   function primeCounts(){
+    fetch("counts.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ if(j){ Object.keys(j).forEach(function(k){ TABTOTAL[k]=j[k]; }); updateTabCounts(); } }).catch(function(){});
     function c(url, pick){
       fetch(url+"?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
         .then(function(j){ if(!j) return; var n=pick(j); if(typeof n==="number"){ TABTOTAL[url.split("/").pop().split(".")[0]]=n; } updateTabCounts(); }).catch(function(){});
