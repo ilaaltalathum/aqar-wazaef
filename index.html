@@ -820,7 +820,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1224-0e6569";
+  var BUILD = "2026-12-23-1229-5ba6df";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1203,7 +1203,7 @@
     if(on("q")&&state.q){
       var q=state.q.trim().toLowerCase();
       list=list.filter(function(r){
-        return ((r.desc||"")+" "+(r.location||"")+" "+(r.area||"")+" "+(r.source||"")).toLowerCase().indexOf(q)>=0;
+        return norm((r.desc||"")+" "+(r.title||"")+" "+(r.location||"")+" "+(r.area||"")+" "+(r.sub_area||"")+" "+(r.type||"")+" "+(r.finish||"")+" "+(r.source||"")+" "+((r.deal==="rent")?"إيجار":"تمليك")).indexOf(norm(q))>=0;
       });
     }
     var s=state.sort;
@@ -4648,6 +4648,34 @@
     }).catch(function(){ host.hidden=true; });
   }
   if(window.requestIdleCallback) requestIdleCallback(initWall,{timeout:3000}); else setTimeout(initWall,1800);
+
+  // generic per-tab search for panels that had none
+  (function(){
+    var ids=["govjobs","initiatives","health","govsvc","gold","jewel","clothes","shoes","housing","courses","news","used"];
+    var map={"govjobs":"govJobsBody","initiatives":"initBody","health":"healthBody","govsvc":"gsvcBody","gold":"goldBody","jewel":"jewelBody","clothes":"clothesBody","shoes":"shoesBody","housing":"housingBody","courses":"coursesBody","news":"newsBody","used":"usedBody"};
+    ids.forEach(function(id){
+      var panel=document.getElementById("panel-"+id); if(!panel) return;
+      var host=document.getElementById(map[id]||"");
+      if(!host){ host=panel.querySelector(".grid")||panel.querySelector("[id$='Body']"); }
+      var box=panel.querySelector(".filters");
+      if(!box || !host) return;
+      var inp=document.createElement("input");
+      inp.type="search"; inp.id="qs-"+id; inp.placeholder="دوّر جوه القسم ده…"; inp.setAttribute("aria-label","بحث في القسم");
+      inp.style.cssText="width:100%;margin:0 0 8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.86rem";
+      box.insertBefore(inp, box.firstChild);
+      var t=null;
+      inp.addEventListener("input",function(){
+        clearTimeout(t); var v=this.value;
+        t=setTimeout(function(){
+          var q=norm(v);
+          [].slice.call(host.children).forEach(function(c){
+            if(!q){ c.style.display=""; return; }
+            c.style.display = norm(c.textContent).indexOf(q)>=0 ? "" : "none";
+          });
+        },140);
+      });
+    });
+  })();
 
   // filters button label with selected count
   (function(){
