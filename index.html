@@ -752,7 +752,7 @@
     if(r.posted) top.appendChild(el("span","posted",r.posted));
     c.appendChild(top);
 
-    var p=el("div","price",amount(r.price));
+    var p=el("div","price",amount(r.price)+"\u00A0جنيه");
     p.setAttribute("title",String(r.price)+" ج.م");
     p.setAttribute("data-num","1");
     p.appendChild(el("small",null,"جنيه"));
@@ -1569,7 +1569,7 @@
           var row=el("div","resrow");
           var top=el("div","restop");
           var ttl=el("div","ititle",it.title||"شقة"); ttl.setAttribute("dir","auto"); top.appendChild(ttl);
-          var pr=el("div","resprice",""); pr.setAttribute("data-num","1"); pr.setAttribute("dir","ltr");
+          var pr=el("div","resprice",""); pr.setAttribute("data-num","1"); pr.setAttribute("dir","rtl");
           pr.appendChild(document.createTextNode(amount(it.price)+" ج.م"));
           pr.setAttribute("title",String(it.price)+" ج.م");
           top.appendChild(pr);
