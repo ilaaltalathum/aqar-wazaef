@@ -41,6 +41,9 @@
   html[data-theme="dark"] .flabel{color:#c3cad3}
   html[data-theme="dark"] .go{background:#2fb3a4;color:#06231f}
   html[data-theme="dark"] .pbtn,html[data-theme="dark"] .more{background:#232c36;color:#e6e8ea;border-color:#38424f}
+  html[data-theme="dark"] select,html[data-theme="dark"] input[type=date],html[data-theme="dark"] .gsearch input{background:#232c36;color:#e6e8ea;border:1px solid #38424f}
+  html[data-theme="dark"] select option{background:#1a2029;color:#e6e8ea}
+  html[data-theme="dark"] .resultcount,html[data-theme="dark"] .empty{color:#a8b0ba}
   html[data-theme="dark"] .card,html[data-theme="dark"] .cmpprice,html[data-theme="dark"] .goalc{background:var(--card);border-color:var(--line)}
   html[data-theme="dark"] .chip{background:var(--chip);color:#d6e6e3;border-color:var(--line)}
   html[data-theme="dark"] .chip.active{background:var(--brand);color:#04211d;border-color:var(--brand)}
@@ -683,7 +686,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1105-83d303";
+  var BUILD = "2026-12-23-1108-218424";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3931,7 +3934,7 @@
     rooms:function(r){return r.rooms;},status:function(r){return r.status;},down:function(r){return (r.down===null||r.down===undefined||r.down==="")?null:"has";}};
   var APT_FKEYS=["deal","ptype","kind","finish","floor","payment","rooms","status","down"];
   function aptNorm(v){ return (v===null||v===undefined||v==="")?"__null":String(v); }
-  var STATUS_L={active:"نشط",removed:"متشال"};
+  var STATUS_L={active:"نشط",active_older_check:"متأكد قبل كده",unverified:"مصدره محظور",gone:"مش موجود",removed:"متشال"};
   var FLOOR_L={};
   var PAYM_L={installment:"تقسيط",cash:"كاش"};
   var DEAL_L={sale:"تمليك",rent:"إيجار"};
