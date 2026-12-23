@@ -905,7 +905,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1603-b7253a";
+  var BUILD = "2026-12-23-1603-01de07";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1970,6 +1970,7 @@
         TABTOTAL.offers=slist.reduce(function(a,x){ return a+(x.count||0); },0);
         updateTabCounts();
         state.data.stores=slist.map(function(x){ return {name:x.name,offers:[],verified:x.verified,note:x.note,url:x.url,_file:(x._file||x.file),_count:x.count}; });
+        window.__SPLIT_STORES=state.data.stores; window.__SPLIT_INDEX=true;
         renderStores(); renderCatChips(); renderOffers();
         try{ syncWallCounts(); }catch(e){}
         /* load a small top-offers sample for the "all stores" view, and fetch each store's file only when opened */
@@ -2013,6 +2014,7 @@
     return st._loadingP;
   }
   function ensureOffers(){
+    if(!splitStarted){ return loadOffersSplit().then(function(){ offersLoaded=true; }).catch(function(){ return Promise.resolve(); }); }
     if(stores().length && stores().some(function(x){return (x.offers||[]).length;})){ offersLoaded=true; return Promise.resolve(); }
     var done=function(){ renderStores(); renderCatChips(); renderOffers(); };
     return loadOffersSplit().then(done).catch(function(e){
@@ -4386,7 +4388,8 @@
         var keepStores = (silent && offersLoaded) ? (state.data.stores||[]) : null;
         lastSig=sig; state.data=applyLocal(d); mergeRemote();
         if(embedded()) offersLoaded=true;
-        if(keepStores && keepStores.length){ state.data.stores = keepStores; }
+        if(window.__SPLIT_INDEX && window.__SPLIT_STORES){ state.data.stores = window.__SPLIT_STORES; offersLoaded=true; }
+        else if(keepStores && keepStores.length){ state.data.stores = keepStores; }
         else if(!silent){ offersLoaded=false; }
         var finish=function(){
           renderAll(); setChecked(true, changed);
@@ -4943,7 +4946,7 @@
         var g=document.createElement("div"); g.className="sgrad"; a.appendChild(g);
         var inn=document.createElement("div"); inn.className="sin";
         var nm=document.createElement("div"); nm.className="snm"; nm.textContent=sc.name||sc.key; inn.appendChild(nm);
-        var cn=document.createElement("div"); cn.className="scnt"; cn.textContent=(sc.count==null?"—":String(sc.count)); inn.appendChild(cn);
+        var cn=document.createElement("div"); cn.className="scnt"; cn.textContent=(sc.key==="used"?"بحث":(sc.count==null?"—":String(sc.count))); inn.appendChild(cn);
         a.appendChild(inn);
         a.addEventListener("click",function(ev){
           var t=document.querySelector('.tab[data-tab="'+sc.key+'"]');
@@ -4981,7 +4984,7 @@
               var g=document.createElement("div"); g.className="sgrad"; a.appendChild(g);
               var inn=document.createElement("div"); inn.className="sin";
               var nm=document.createElement("div"); nm.className="snm"; nm.textContent=sc.name||sc.key; inn.appendChild(nm);
-              var cn=document.createElement("div"); cn.className="scnt"; cn.textContent=(sc.count==null?"—":String(sc.count)); inn.appendChild(cn);
+              var cn=document.createElement("div"); cn.className="scnt"; cn.textContent=(sc.key==="used"?"بحث":(sc.count==null?"—":String(sc.count))); inn.appendChild(cn);
               a.appendChild(inn);
               a.addEventListener("click",function(ev){
                 var t=document.querySelector('.tab[data-tab="'+sc.key+'"]');
