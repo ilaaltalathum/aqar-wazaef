@@ -815,7 +815,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1217-69ba2a";
+  var BUILD = "2026-12-23-1217-38d75b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1451,7 +1451,25 @@
       }
       if(state.aptIO) state.aptIO.observe(more);
     }
-    $("aptsEmpty").hidden = list.length>0;
+    var emp=$("aptsEmpty");
+    if(emp){
+      if(list.length===0){
+        var ar0=(state.selectedAreas||[]);
+        emp.innerHTML="";
+        if(ar0.length){
+          emp.appendChild(document.createTextNode("مفيش إعلانات في "+ar0.join("، ")+" لسه — بنجيبها دلوقتي، ارجع بعد شوية."));
+          var b1=el("button","pbtn","شوف كل المناطق"); b1.type="button"; b1.style.cssText="display:block;margin:10px auto 0";
+          b1.onclick=function(){ state.selectedAreas=[]; renderApts(); renderAreaChips&&renderAreaChips(); };
+          emp.appendChild(b1);
+        } else {
+          emp.appendChild(document.createTextNode("مفيش نتايج بالفلتر ده."));
+          var b2=el("button","pbtn","امسح الفلاتر"); b2.type="button"; b2.style.cssText="display:block;margin:10px auto 0";
+          b2.onclick=function(){ state.selectedAreas=[]; state.q=""; state.priceBand="all"; state.ppmBand="all"; var qq=$("q"); if(qq) qq.value=""; renderApts(); };
+          emp.appendChild(b2);
+        }
+      }
+      emp.hidden = list.length>0;
+    }
     $("n-apts").textContent = "⁦("+fmt((state.data.apartments||[]).length)+")⁩";
     if(typeof refreshClearButtons==="function") refreshClearButtons();
   }
