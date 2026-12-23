@@ -563,7 +563,7 @@
   .lbnav{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0b1a19;font-size:1.5rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:302}
   .lbnav.prev{right:12px}.lbnav.next{left:12px}
   .lbnav[hidden]{display:none}
-  .lbcnt{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.94);color:#0b1a19;font-weight:800;font-size:.9rem;padding:7px 16px;border-radius:999px;z-index:302;font-variant-numeric:tabular-nums}
+  .lbcnt{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.94);color:#0b1a19;font-weight:800;font-size:.9rem;padding:7px 16px;border-radius:999px;z-index:302;font-variant-numeric:tabular-nums}
   .lbcnt[hidden]{display:none}
   body.lblock{overflow:hidden}
   .panel .filters,section[id^="panel-"] .filters{position:sticky;top:0;z-index:60;background:var(--bg,#f6f8f8);padding:6px 0 8px;margin:0 0 8px}
@@ -771,6 +771,15 @@
         <button type="button" id="goJobs" class="btnsearch">بحث</button>
       </div>
       <div class="chips" id="roleChips"></div>
+      <div class="row2" style="margin:0 0 8px">
+        <select id="jobSort" aria-label="ترتيب الوظايف">
+          <option value="new">الأحدث</option>
+          <option value="old">الأقدم</option>
+          <option value="price-asc">الأقل راتب</option>
+          <option value="price-desc">الأعلى راتب</option>
+          <option value="complete">الأكمل</option>
+        </select>
+      </div>
     </div>
     <div class="grid" id="jobs"></div>
     <div class="empty" id="jobsEmpty" hidden>مفيش وظايف في القسم ده.</div>
@@ -1010,7 +1019,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1941-bddacc";
+  var BUILD = "2026-12-23-1946-eccbbc";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2026,6 +2035,32 @@
     if(on("qj")&&qj) list=list.filter(function(j){ return norm((j.title||"")+" "+(j.company||"")+" "+(j.note||"")+" "+(j.location||"")).indexOf(qj)>=0; });
     return list;
   }
+  function jobSortKey(j,mode){
+    if(mode==="new"||mode==="old"){ var d=j.posted_at||j.posted; var t=d?Date.parse(d):NaN; return isNaN(t)?null:t; }
+    if(mode==="price-asc"||mode==="price-desc"){ var v=(j.salary_max||j.salary_min||null); return (typeof v==="number"&&isFinite(v))?v:null; }
+    if(mode==="complete"){ var n=0; ["title","company","location","salary_min","experience_years","posted_at","description","type"].forEach(function(k){ if(j[k]!==undefined&&j[k]!==null&&j[k]!=="") n++; }); return n; }
+    return null;
+  }
+  function sortJobs(list){
+    var mode=state.jobSort||"new";
+    var keyed=list.map(function(x,i){ return {x:x,i:i,k:jobSortKey(x,mode)}; });
+    keyed.sort(function(a,b){
+      if(mode==="new"||mode==="old"||mode==="price-asc"||mode==="price-desc"){
+        if(a.k===null&&b.k===null) return a.i-b.i;
+        if(a.k===null) return 1; if(b.k===null) return -1;
+        var asc=(mode==="old"||mode==="price-asc");
+        return asc?(a.k-b.k):(b.k-a.k);
+      }
+      if(mode==="complete"){ if(b.k!==a.k) return b.k-a.k; return a.i-b.i; }
+      return a.i-b.i;
+    });
+    return keyed.map(function(o){ return o.x; });
+  }
+  (function(){
+    var sel=document.getElementById("jobSort"); if(!sel) return;
+    try{ var sv=localStorage.getItem("aq_sort_jobs"); if(sv){ state.jobSort=sv; sel.value=sv; } }catch(e){}
+    sel.onchange=function(){ state.jobSort=this.value; try{ localStorage.setItem("aq_sort_jobs",this.value); }catch(e){} renderJobs(); };
+  })();
   function renderJobs(){
     renderJobFieldChips(); if(typeof renderTypeChips==="function") renderTypeChips(); if(typeof renderRoleChips==="function") renderRoleChips();
     if(state.data&&state.data.jobs){
@@ -2033,7 +2068,7 @@
     }
     setTimeout(function(){ var b=$("jobs"); if(b){ TABTOTAL.jobs=b.querySelectorAll("article.card").length; updateTabCounts(); } },0);
     var box=$("jobs"); box.innerHTML="";
-    var list=jobsFiltered();
+    var list=sortJobs(jobsFiltered());
     list.forEach(function(j){box.appendChild(jobCard(j));});
     var _je=$("jobsEmpty"); if(_je) _je.hidden=list.length>0;
     TABTOTAL.jobs=(state.data.jobs||[]).length; updateTabCounts();
