@@ -333,6 +333,14 @@
   body.lblock{overflow:hidden}
   .panel .filters,section[id^="panel-"] .filters{position:sticky;top:0;z-index:60;background:var(--bg,#f6f8f8);padding:6px 0 8px;margin:0 0 8px}
   @media(min-width:900px){#panel-apts .filters{top:0}}
+  @media(max-width:767px){
+    .goalbox .goaltext{display:none}
+    .goalbox .goalcards{display:none}
+    .goalbox.open .goaltext{display:block}
+    .goalbox.open .goalcards{display:grid}
+    .goalbtn{display:inline-flex}
+  }
+  .goalbtn{display:none;margin-inline-start:8px;border:1px solid var(--line);background:#fff;color:var(--brand-2);font-family:inherit;font-weight:700;font-size:.72rem;padding:4px 10px;border-radius:999px;cursor:pointer}
 </style>
 <script>
 (function(){try{
@@ -372,7 +380,7 @@
 </header>
 
 <section class="card goalbox" aria-label="هدف الموقع">
-  <div class="goaltitle">هدف الموقع</div>
+  <div class="goaltitle">هدف الموقع <button type="button" class="goalbtn" id="goalBtn">إيه ده؟</button></div>
   <p class="goaltext">هدفنا إن البحث عن حاجة يبقى دقيقة واحدة، مش ساعة. الموقع بيجمع الشقق والوظايف وعروض التسوق وأسعار العملات والذهب في مكان واحد، وبيعرض السعر في كل متجر جنب بعضه — عشان تختار وأنت شايف، مش وأنت بتخمّن.</p>
   <div class="goalcards">
     <div class="goalc"><b>مش بتلف على ٦ مواقع</b><span>بتدوّر مرة واحدة وتشوف الكل.</span></div>
@@ -560,7 +568,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0736-2991b1";
+  var BUILD = "2026-12-23-0738-4df1ce";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2281,6 +2289,7 @@
   }
   function renderHousing(mode){
     var chips=$("housingChips");
+    if(mode==="auto") mode=null;
     if(chips){ chips.innerHTML="";
       [{k:"open",l:"مفتوح للتقديم"},{k:"upcoming",l:"قريب"},{k:"closed",l:"أرشيف"}].forEach(function(c){
         var b=el("button","chip"+(mode===c.k?" active":""),c.l); b.type="button";
@@ -2289,7 +2298,10 @@
     }
     var box=$("housingBody"); if(!box) return;
     loadJson("gov-housing.json").then(function(j){
-      var items=(j.items||[]).filter(function(x){ return (x.status||"open")===mode; });
+      var allH=j.items||[];
+      if(!mode){ mode=["open","upcoming","closed"].filter(function(m){ return allH.some(function(x){ return (x.status||"open")===m; }); })[0]||"open"; }
+      state.housingMode=mode;
+      var items=allH.filter(function(x){ return (x.status||"open")===mode; });
       box.innerHTML="";
       if(!items.length){ box.innerHTML='<div class="empty">مفيش إعلانات إسكان في القسم ده دلوقتي — أول ما ينزل إعلان هيظهر هنا.</div>'; }
       items.forEach(function(x){
@@ -2618,11 +2630,12 @@
       if(state.tab==="jewel"){ renderJewel(state.jewelCat||"gold"); }
       if(state.tab==="clothes"){ renderClothes(state.gender||"all"); }
       if(state.tab==="shoes"){ renderShoes(state.gender||"all"); }
-      if(state.tab==="housing"){ renderHousing("open"); }
+      if(state.tab==="housing"){ renderHousing(state.housingMode||"auto"); }
       if(state.tab==="courses"){ renderCourses("free"); }
       if(state.tab==="used"){ /* waits for search */ }
     };
   });
+  if($("goalBtn")) $("goalBtn").onclick=function(){ var g=document.querySelector(".goalbox"); var open=g.classList.toggle("open"); this.textContent=open?"اقفل":"إيه ده؟"; };
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
   $("pf").onchange=function(){state.priceBand=this.value; renderApts();};
   loadCart(); renderCartBtn();
