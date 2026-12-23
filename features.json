@@ -487,6 +487,42 @@
      "v": "govjobs"
     }
    ]
+  },
+  {
+   "id": "facet-counts",
+   "required": true,
+   "checks": [
+    {
+     "type": "js",
+     "v": "aptFiltered([g.k])"
+    },
+    {
+     "type": "js",
+     "v": "jobsFiltered([g.k])"
+    },
+    {
+     "type": "js",
+     "v": "b.disabled=true"
+    }
+   ]
+  },
+  {
+   "id": "filter-works",
+   "required": true,
+   "checks": [
+    {
+     "type": "js",
+     "v": "function aptFiltered(skip)"
+    },
+    {
+     "type": "js",
+     "v": "function jobsFiltered(skip)"
+    },
+    {
+     "type": "js",
+     "v": "function jobsFiltered(skip)"
+    }
+   ]
   }
  ]
 }
