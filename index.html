@@ -407,7 +407,7 @@
   .badge.agg{background:#e0e7ff;color:#3730a3;border:1px solid #c7d2fe}
   .go.off{background:#e2e8f0;color:#64748b;cursor:not-allowed;box-shadow:none}
   html[data-theme="dark"] .go.off{background:#243244;color:#93a4b8}
-  .linknote{font-size:.72rem;color:#8a6d3b;line-height:1.45;margin-top:4px;unicode-bidi:plaintext}
+  .linknote{font-size:.72rem;color:#8a6d3b;line-height:1.45;margin-top:4px;unicode-bidi:plaintext;display:block;width:100%;max-width:100%;flex:1 0 100%;grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:1.5em}
   .refcard{background:linear-gradient(180deg,#fffbeb,#fffdf7);border-color:#fde68a}
   .refcard .storename{color:#92400e}
   .refpager{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 0 4px}
@@ -1145,7 +1145,7 @@
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-2343-49dd32";
+  var BUILD = "2026-12-23-2345-a617e5";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2688,13 +2688,13 @@
       a.title=(o.item||"")+(o.sec?" — بيفتح قسم المتجر":(o.priceSource?(" — "+o.priceSource):""));
       acts.appendChild(a);
     } else {
-      var dbtn=el("button","go off","لينك المنتج مش متاح");
+      var dbtn=el("button","go off","مفيش لينك مباشر — شوفه على المتجر");
       dbtn.type="button"; dbtn.disabled=true; dbtn.setAttribute("aria-disabled","true");
       dbtn.title=linkNote||"مفيش لينك منتج مباشر على صفحة المتجر";
       acts.appendChild(dbtn);
     }
     r.appendChild(acts);
-    if(!url && linkNote){ r.appendChild(el("div","linknote","السبب: "+linkNote)); }
+    if(!url && linkNote){ var _ln=el("div","linknote",linkNote); _ln.title=linkNote; r.appendChild(_ln); }
     var cmp=compareStrip(o);
     if(cmp){ r.appendChild(cmp); }
     return r;
