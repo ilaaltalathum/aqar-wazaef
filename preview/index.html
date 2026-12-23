@@ -905,7 +905,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1549-582fca";
+  var BUILD = "2026-12-23-1553-e4fee3";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4742,7 +4742,7 @@
   };
 
   try{ document.documentElement.setAttribute("data-build",BUILD); }catch(e){}
-  { var _bd=$("build"); if(_bd) _bd.textContent=""; }
+  { var _bd=$("build"); if(_bd){ _bd.textContent="build "+BUILD; _bd.title="رقم البناء"; } }
   state.data={apartments:[],jobs:[],stores:[]};
   renderChips(); renderAptFieldChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers();
   load({initial:true,silent:true});
