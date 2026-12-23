@@ -352,6 +352,7 @@
   .branchrow{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
   .bname{font-weight:800;font-size:.86rem}
   .branchrow .go{width:auto;align-self:flex-start;padding:6px 18px;margin:4px 0}
+  .sparkbox{margin:6px 0 2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
 </style>
 <script>
 (function(){try{
@@ -491,11 +492,13 @@
   <section id="panel-fx" hidden>
     <div class="filters"><div class="resultcount" id="fxMeta"></div></div>
     <div class="grid" id="fxBody"></div>
+    <div class="card" id="fxHist" style="margin-top:10px"></div>
   </section>
 
   <section id="panel-gold" hidden>
     <div class="filters"><div class="resultcount" id="goldMeta"></div></div>
     <div class="grid" id="goldBody"></div>
+    <div class="card" id="goldHist" style="margin-top:10px"></div>
   </section>
 
   <section id="panel-jewel" hidden>
@@ -591,7 +594,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0812-3f4e8c";
+  var BUILD = "2026-12-23-0815-c08bff";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2281,10 +2284,17 @@
     var e=$(elId); if(!e) return;
     e.textContent="آخر تحديث: "+seenLabel(asOf)+(src?(" · المصدر: "+src):"");
   }
+  function renderFxHist(){
+    var host=$("fxHist"); if(!host) return;
+    loadJson("fx-history.json").then(function(h){
+      renderHistory(host,{hist:(h&&h.readings)||[],pick:"usd_egp",label:"تغير الدولار (جنيه لكل دولار)",range:window.__fxRange||"24h"});
+    }).catch(function(){ renderHistory(host,{hist:[],pick:"usd_egp",label:"تغير الدولار"}); });
+  }
   function renderFx(){
     var box=$("fxBody"); if(!box) return;
     loadJson("currencies.json").then(function(j){
       CURR=j; box.innerHTML="";
+      setTimeout(renderFxHist,0);
       Object.keys(j.rates).forEach(function(k){
         var r=j.rates[k];
         var c=el("article","card");
@@ -2297,6 +2307,55 @@
       metaLine("fxMeta", j.as_of, j.source);
       arabize(box);
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل أسعار العملات دلوقتي.</div>'; });
+  }
+  function sparkSVG(vals, w, h){
+    var min=Math.min.apply(null,vals), max=Math.max.apply(null,vals);
+    var pad=(max-min)||Math.max(1,Math.abs(max)*0.001);
+    min-=pad; max+=pad;
+    var n=vals.length, step=w/Math.max(1,n-1);
+    var pts=vals.map(function(v,i){
+      var x=i*step, y=h-((v-min)/(max-min))*h;
+      return x.toFixed(1)+","+y.toFixed(1);
+    }).join(" ");
+    var up=vals[vals.length-1]>=vals[0];
+    var col=up?"#0a7a4f":"#b91c1c";
+    return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="'+h+'" preserveAspectRatio="none" role="img" aria-label="رسم تغير السعر">'
+      +'<polyline fill="none" stroke="'+col+'" stroke-width="2.5" points="'+pts+'"/></svg>';
+  }
+  function renderHistory(host, opts){
+    if(!host) return;
+    var hist=opts.hist||[], pick=opts.pick, label=opts.label||"";
+    var rng=opts.range||"24h";
+    var cut={ "1h":3600e3, "24h":86400e3, "7d":7*86400e3 }[rng]||86400e3;
+    var now=Date.now();
+    var pts=hist.filter(function(r){ var t=Date.parse(r.at); return !isNaN(t) && (now-t)<=cut && r[pick]!==null && r[pick]!==undefined; });
+    host.innerHTML="";
+    var head=el("div","storehead");
+    head.appendChild(el("div","storename",label));
+    host.appendChild(head);
+    var row=el("div","fgroup");
+    [["1h","آخر ساعة"],["24h","آخر ٢٤ ساعة"],["7d","آخر ٧ أيام"]].forEach(function(r){
+      var b=el("button","chip"+(rng===r[0]?" active":""),r[1]); b.type="button";
+      b.onclick=function(){ opts.range=r[0]; renderHistory(host,opts); };
+      row.appendChild(b);
+    });
+    host.appendChild(row);
+    if(pts.length<2){
+      host.appendChild(el("div","posted","بنبدأ نسجّل من دلوقتي — الرسم هيتكوّن خلال ساعات ("+fmt(pts.length)+" قراءة)"));
+      return;
+    }
+    var vals=pts.map(function(r){ return Number(r[pick]); });
+    var first=vals[0], last=vals[vals.length-1], diff=last-first;
+    var pct=first?((diff/first)*100):0;
+    var arrow=diff>0?"▲":(diff<0?"▼":"—");
+    var chg=el("div","posted","من "+fmtMoney(first)+" لـ "+fmtMoney(last)+" · "+arrow+" "+fmtMoney(Math.abs(diff))+" ("+fmtN(Math.abs(pct).toFixed(2))+"٪)");
+    chg.style.fontWeight="800";
+    chg.style.color=diff>0?"#0a7a4f":(diff<0?"#b91c1c":"#475569");
+    host.appendChild(chg);
+    var chart=el("div","sparkbox"); chart.innerHTML=sparkSVG(vals,300,70);
+    host.appendChild(chart);
+    host.appendChild(el("div","posted",fmt(pts.length)+" قراءة · آخر قراءة "+seenLabel(pts[pts.length-1].at)));
+    arabize(host);
   }
   function renderGold(){
     var box=$("goldBody"); if(!box) return;
@@ -2323,6 +2382,9 @@
       oc.appendChild(oh); oc.appendChild(el("div","price",arD(j.ounce_usd.sell.toFixed(2))+" دولار"));
       box.appendChild(oc);
       metaLine("goldMeta", j.as_of, j.source);
+      loadJson("gold-history.json").then(function(h){
+        renderHistory($("goldHist"),{hist:(h&&h.readings)||[],pick:"k21",label:"تغير عيار ٢١",range:window.__goldRange||"24h"});
+      }).catch(function(){ renderHistory($("goldHist"),{hist:[],pick:"k21",label:"تغير عيار ٢١"}); });
       arabize(box);
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل أسعار الذهب دلوقتي.</div>'; });
   }
