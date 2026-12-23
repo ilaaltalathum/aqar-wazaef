@@ -903,7 +903,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1443-b5970e";
+  var BUILD = "2026-12-23-1455-6b7ca3";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4357,10 +4357,13 @@
     opts=opts||{};
     var silent=!!opts.silent, initial=!!opts.initial;
     var btn=$("refresh")||$("refreshAll");
-    if(!silent){btn.classList.add("loading"); $("refreshLabel").textContent="بيحدّث…";}
+    if(!silent){ if(btn) btn.classList.add("loading"); var _rl0=$("refreshLabel"); if(_rl0) _rl0.textContent="بيحدّث…"; }
     var emb=embedded();
     var p=(initial&&emb)?Promise.resolve(emb):(emb?fetchEmbedded():fetchJson());
-    if(!emb){ p=p.then(function(d){ return loadAptIndex().then(function(mapped){ if(mapped){ d.apartments=mapped; } return d; }); }); }
+    if(!emb){ p=p.then(function(d){
+      var idle=(window.requestIdleCallback?function(f){requestIdleCallback(f,{timeout:1500});}:function(f){setTimeout(f,60);});
+      return new Promise(function(res){ idle(function(){ loadAptIndex().then(function(mapped){ if(mapped){ d.apartments=mapped; } res(d); }); }); });
+    }); }
     return p
       .then(function(d){
         var sig=JSON.stringify([(d.apartments||[]).length,(d.jobs||[]).length,(d.stores||[]).length,d.apartments_updated,d.jobs_updated,d.offers_updated]);
