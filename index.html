@@ -612,7 +612,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0913-a87f5e";
+  var BUILD = "2026-12-23-0915-b88886";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1968,7 +1968,8 @@
   }
   var PRICE_BANDS=[
     {k:"all", label:"كل الأسعار", min:null, max:null},
-    {k:"b1", label:"أقل من ٢٥", min:null, max:25},
+    {k:"b1", label:"أقل من ٢٥٠", min:null, max:250},
+    {k:"b0", label:"أقل من ٢٥", min:null, max:25},
     {k:"b2", label:"٢٥–٥٠", min:25, max:50},
     {k:"b3", label:"٥٠–١٠٠", min:50, max:100},
     {k:"b4", label:"١٠٠–٢٥٠", min:100, max:250},
@@ -3614,7 +3615,7 @@
     try{ localStorage.setItem("aq_theme",t); }catch(e){}
     var d=t==="dark"||(t==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
     if(d) document.documentElement.setAttribute("data-theme","dark"); else document.documentElement.removeAttribute("data-theme");
-    var b=$("themeBtn"); if(b) b.textContent = d? "☀ نهاري" : "☾ ليلي";
+    var b=$("themeBtn"); if(b){ var isDark=(document.documentElement.getAttribute("data-theme")==="dark"); b.textContent = isDark ? "☀ نهاري" : "☾ ليلي"; }
   }
   (function(){ var b=$("themeBtn"); if(!b) return;
     b.onclick=function(){ var cur=localStorage.getItem("aq_theme")||"auto";
