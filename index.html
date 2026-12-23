@@ -1584,7 +1584,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0024-3a1bca";
+  var BUILD = "2026-12-24-0025-3a362e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2066,8 +2066,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     wrap.appendChild(ph); return wrap;
   }
   function gallery(r){
-    var full=(r.link&&APT_GAL[r.link])?APT_GAL[r.link].map(function(x){ return DATA_BASE+x; }):null;
-    var imgs=(full&&full.length)?full:(r.imgs||[]).map(function(x){ return /^https?:/i.test(x)?x:(DATA_BASE+(x.indexOf("img/")===0?x:("img/"+x))); });
+    var full=(r.link&&APT_GAL[r.link])?APT_GAL[r.link].map(function(x){ return absUrl(x); }):null;
+    var imgs=(full&&full.length)?full:(r.imgs||[]).map(function(x){ return /^https?:/i.test(x)?x:absUrl(x.indexOf("img/")===0?x:("img/"+x)); });
     if(!imgs.length) return aptPh(r);
     var wrap=el("div","galwrap");
     var g=el("div","gal");
@@ -2707,7 +2707,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     });
   }
   var offersPromise=null, splitStarted=false;
-  function absUrl(u){ try{ return new URL(u, document.baseURI).href; }catch(e){ return u; } }
+  var IMG_BASE="https://ilaaltalathum.github.io/aqar-assets/";
+  function absUrl(u){ try{ u=String(u==null?"":u); if(/^(https?:)?\/\//i.test(u)||u.indexOf("data:")===0) return u; if(/^(img|images|ofimg|logos)\//.test(u)) return IMG_BASE+u; return new URL(u, document.baseURI).href; }catch(e){ return u; } }
   function loadOffersSplit(){
     if(splitStarted) return offersPromise||Promise.resolve();
     splitStarted=true;
@@ -7576,7 +7577,7 @@ var FXOFF=(function(){
     im.alt=""; im.loading="lazy"; im.referrerPolicy="no-referrer";
     im.onerror=function(){ try{ a.classList.add("nop"); if(im.parentNode) im.parentNode.removeChild(im); }catch(e){} };
     im.onload=function(){ a.classList.remove("nop"); };
-    im.src=encodeURI(src);
+    im.src=encodeURI(absUrl(src));
     a.insertBefore(im,a.firstChild);
   }
   function wallBuild(){
