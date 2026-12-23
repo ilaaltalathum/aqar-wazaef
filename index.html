@@ -594,7 +594,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-0831-743d0c";
+  var BUILD = "2026-12-23-0834-6060dd";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1167,8 +1167,12 @@
     return c;
   }
 
+  function aptFiltersActive(){
+    return !!(state.selectedAreas.length || (state.priceBand&&state.priceBand!=="all") || (state.ppmBand&&state.ppmBand!=="all") || APTF.deal!=="all" || APTF.ptype!=="all" || APTF.kind!=="all" || APTF.finish!=="all" || (state.q&&state.q.trim()));
+  }
   function renderApts(){
     renderAptFieldChips(); if(typeof renderChips==="function") renderChips();
+    var rs=$("aptResults"); if(rs && aptFiltersActive()) rs.hidden=true;
     setTimeout(function(){ TABTOTAL.apts=aptFiltered().length; updateTabCounts(); },0);
     if(state.data&&state.data.apartments_updated) APT_CHECKED=state.data.apartments_updated;
     var box=$("apts"); box.innerHTML="";
@@ -1176,6 +1180,7 @@
     list.forEach(function(r){box.appendChild(aptCard(r));});
     $("aptsEmpty").hidden = list.length>0;
     $("n-apts").textContent = "⁦("+fmt((state.data.apartments||[]).length)+")⁩";
+    if(typeof refreshClearButtons==="function") refreshClearButtons();
   }
 
   function jobTypes(){
@@ -1829,9 +1834,7 @@
     var qq=norm(state.qo);
     if(qq) pool=pool.filter(function(o){ return hit(o.item,qq)||hit(o.store,qq); });
     var cats={}; pool.forEach(function(o){ if(o.category) cats[o.category]=(cats[o.category]||0)+1; });
-    var EXTRA=["موبايلات","لابتوبات","شاشات وتلفزيونات","أجهزة منزلية","أدوات مطبخ","إلكترونيات"];
-    EXTRA.forEach(function(k){ if(!cats[k]) cats[k]=0; });
-    var keys=Object.keys(cats);
+    var keys=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a];});
     var items=[{k:"all",label:"كل الفئات",n:pool.length}].concat(keys.map(function(k){return {k:k,label:k,n:cats[k]};}));
     items.forEach(function(it){
       var b=el("button","chip"+(state.cat===it.k?" active":""),it.label);
@@ -2123,16 +2126,26 @@
     } else {
       var catSel=(state.cat!=="all");
       var catOk=function(o){ return !catSel || o.category===state.cat; };
+      var anyOffFilter=(catSel || (state.discMin||0)>0 || (state.pmin!==null&&state.pmin!==undefined&&state.pmin!=="") || (state.pmax!==null&&state.pmax!==undefined&&state.pmax!=="") || (state.sinceDays||0)>0);
+      var offPred=function(o){
+        if(!catOk(o)) return false;
+        if((state.discMin||0)>0 && (o.disc||0)<state.discMin) return false;
+        if(state.pmin!==null&&state.pmin!==undefined&&state.pmin!==""&&(o.price||0)<Number(state.pmin)) return false;
+        if(state.pmax!==null&&state.pmax!==undefined&&state.pmax!==""&&(o.price||0)>Number(state.pmax)) return false;
+        var dy=(state.sinceDays||0);
+        if(dy>0){ var cut=Date.now()-dy*86400000; if(!(o.seen&&Date.parse(o.seen)>=cut)) return false; }
+        return true;
+      };
       var catTotal=0;
       $("offersEmpty").hidden=true;
       var oc0=$("offersCount"); if(oc0) oc0.hidden=true;
       stores().forEach(function(st){
         if(state.store!=="all" && st.name!==state.store) return;
         var allMine=(st.offers||[]);
-        var mine=allMine.filter(function(o){return !o.ref;}).filter(catOk);
+        var mine=allMine.filter(function(o){return !o.ref;}).filter(offPred);
         var refsOnly=allMine.length>0 && allMine.every(function(o){return o.ref;});
         catTotal+=mine.length;
-        if(catSel && !mine.length && !st.placeholder) return;
+        if(anyOffFilter && !mine.length && !st.placeholder) return;
         var c=el("article","card");
         var head=el("div","storehead");
         var nm=el("div","storename");
@@ -2168,7 +2181,7 @@
         if(last){ var s2=el("span"); s2.appendChild(document.createTextNode("آخر سحب: "+String(last).slice(0,10))); stats.appendChild(s2); }
         c.appendChild(stats);
         if(st.note){ var nt=el("p","desc",st.note); nt.style.webkitLineClamp="3"; c.appendChild(nt); }
-        var shownCount=catSel?12:6;
+        var shownCount=(state.store!=="all") ? Math.max(24, state.offShow||24) : (anyOffFilter?12:6);
         var offs=mine.slice().sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount);
         var moreN=Math.max(0, mine.length-shownCount);
         offs.forEach(function(o){ c.appendChild(offerRow(o,false)); });
@@ -2176,8 +2189,13 @@
         if(moreN>0 && state.store==="all"){
           var mb=el("button","go","المزيد ("+fmt(moreN)+")");
           mb.type="button";
-          mb.onclick=function(){ state.store=st.name; renderStores(); renderOffers(); };
+          mb.onclick=function(){ state.store=st.name; state.offShow=24; renderStores(); renderOffers(); };
           foot.appendChild(mb);
+        } else if(moreN>0){
+          var mb2=el("button","go","شوف المزيد (+"+fmt(Math.min(60,moreN))+")");
+          mb2.type="button";
+          mb2.onclick=function(){ state.offShow=(state.offShow||24)+60; renderOffers(); };
+          foot.appendChild(mb2);
         }
         if(st.url){ var a=el("a","go","المتجر ↗"); a.href=st.url; a.target="_blank"; a.rel="noopener nofollow"; foot.appendChild(a); }
         c.appendChild(foot);
@@ -2213,13 +2231,16 @@
         }
         box.appendChild(rc);
       }
-      if(catSel){
+      if(anyOffFilter){
         $("offersEmpty").hidden=catTotal>0;
         var oc2=$("offersCount");
-        if(oc2){ oc2.hidden=false; oc2.textContent = fmt(catTotal)+" نتيجة · "+state.cat; }
+        if(oc2){ oc2.hidden=false; oc2.textContent = fmt(catTotal)+" عرض مطابق للفلتر"+(state.store!=="all"?(" · "+state.store):""); }
+      } else {
+        var oc3=$("offersCount"); if(oc3) oc3.hidden=true;
       }
     }
     $("n-offers").textContent="("+String(allOffers().length)+")";
+    if(typeof refreshClearButtons==="function") refreshClearButtons();
   }
 
   function clockNow(){
@@ -3138,7 +3159,13 @@
     return {deal:APTF.deal,ptype:APTF.ptype,kind:APTF.kind,finish:APTF.finish,
             jmode:JOBF.mode,jcountry:JOBF.country,jaccepts:JOBF.accepts,
             shop:CLOTHF.shop,cost:COURSEF.cost,cmode:COURSEF.mode,cstatus:COURSEF.status,
-            gauth:GOVF.auth,disc:state.discMin||0};
+            gauth:GOVF.auth,disc:state.discMin||0,
+            area:(state.selectedAreas||[]).length?"on":"all",
+            roles:(state.roles||[]).length?"on":"all",
+            cat:state.cat||"all", store:state.store||"all",
+            pmin:(state.pmin===null||state.pmin===undefined||state.pmin==="")?"all":state.pmin,
+            pmax:(state.pmax===null||state.pmax===undefined||state.pmax==="")?"all":state.pmax,
+            days:(state.sinceDays||0)>0?"on":"all"};
   }
   function writeHash(){
     var f=filterState(), p=new URLSearchParams();
@@ -3181,9 +3208,15 @@
     COURSEF={cost:"all",mode:"all",status:"all"};
     GOVF={auth:"all"};
     state.discMin=0; state.cat="all"; state.store="all"; state.qo=""; state.qj=""; state.q="";
+    state.pmin=null; state.pmax=null; state.sinceDays=0; state.priceBand="all"; state.ppmBand="all";
+    state.selectedAreas=[]; state.roles=[]; state.offShow=24; state.refPage=0;
+    try{ var qe=$("qo"); if(qe) qe.value=""; }catch(e){}
+    try{ var qj=$("qj"); if(qj) qj.value=""; }catch(e){}
+    try{ var qg=$("qg"); if(qg) qg.value=""; }catch(e){}
     try{ history.replaceState(null,"","#"+state.tab); }catch(e){}
     renderAptFieldChips(); renderApts(); renderJobFieldChips(); renderJobs();
-    renderClothes(state.gender||"all"); renderCourses("all"); renderGovJobs(state.govMode||"all"); renderOffers();
+    renderChips(); renderTypeChips(); renderRoleChips(); renderStores(); renderCatChips(); renderDiscChips(); renderRangeChips();
+    renderClothes(state.gender||"all"); renderCourses("all"); renderGovJobs(state.govMode||"all"); renderOffers(); refreshClearButtons();
   }
   function refreshClearButtons(){
     var fs=filterState();
