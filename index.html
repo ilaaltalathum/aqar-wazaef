@@ -592,7 +592,6 @@
       <span id="hNew" class="hchip">جديد من آخر زيارة <b>—</b></span>
     </div>
     <div class="hdrbtns">
-      <button type="button" id="langBtn" class="langbtn" aria-label="تغيير اللغة">EN</button>
       <button type="button" class="hbtn" id="themeBtn" aria-label="الوضع الليلي">☾ ليلي</button>
     </div>
     <div class="tagline">دوّر مرة. شوف الكل.</div>
@@ -600,7 +599,9 @@
     <div class="gsearch">
       <input type="search" id="qg" placeholder="ابحث في المتاجر: زبادي، أرز، لبن، جبنة…" aria-label="بحث في المتاجر">
       <button type="button" id="goSearchG">بحث</button>
+      <button type="button" id="langBtn" class="langbtn" aria-label="تغيير اللغة" title="English">English</button>
     </div>
+    <div id="langNote" hidden style="font-size:.72rem;opacity:.75;margin:2px 0 0">Translated from Arabic — the original language is Arabic.</div>
     <div class="status">
 
       <div class="actionbar" id="actionbar">
@@ -905,7 +906,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1619-fccf0e";
+  var BUILD = "2026-12-23-1633-37e394";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4430,7 +4431,10 @@
     set("goSearchG","btn.search"); set("refreshLabel","btn.refresh");
     var _rl=$("refreshLabel"); if(_rl && LANG==="ar") _rl.textContent="تحديث البيانات"; /* keep single-refresh label */
     set("qg","ph.stores","placeholder"); set("qj","ph.jobs","placeholder"); set("qused","ph.used","placeholder");
-    set("goalBtn","btn.goal"); set("langBtn","btn.lang");
+    set("goalBtn","btn.goal");
+    var lb=$("langBtn");
+    if(lb){ lb.textContent=(LANG==="en")?(d["btn.langToAr"]||"عربي"):(d["btn.langToEn"]||"English"); lb.title=(LANG==="en"?"العربية":"English"); }
+    var ln=$("langNote"); if(ln){ ln.hidden=(LANG!=="en"); }
     var gt=document.querySelector(".goaltitle");
     if(gt){ var b=gt.querySelector("#goalBtn"); gt.textContent=d["hdr.goal"]; if(b){ gt.appendChild(document.createTextNode(" ")); gt.appendChild(b); } }
     var cb=(document.getElementById("cartBtn")||document.getElementById("cartBtn2"));

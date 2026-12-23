@@ -22,7 +22,22 @@
   "ph.stores": "ابحث في المتاجر: زبادي، أرز، لبن، جبنة…",
   "ph.jobs": "دوّر في الوظايف: Oracle، APEX، DBA…",
   "ph.used": "اكتب اللي بتدوّر عليه: آيفون ١٣، عربية، كرسي…",
-  "hdr.goal": "هدف الموقع"
+  "hdr.goal": "هدف الموقع",
+  "btn.langToEn": "English",
+  "btn.langToAr": "عربي",
+  "hdr.tagline": "دوّر مرة. شوف الكل.",
+  "hdr.sub": "شقق للبيع · وظايف · عروض تسوق · مقارنة أسعار · عملات · ذهب · مشغولات · ملابس · أحذية — كله في مكان واحد.",
+  "st.loading": "بيتحمّل…",
+  "st.none": "مفيش نتايج",
+  "st.retry": "إعادة المحاولة",
+  "st.unavailable": "مش متاح دلوقتي",
+  "lbl.nextPrayer": "الصلاة الجاية",
+  "lbl.remaining": "فاضل",
+  "lbl.city": "المدينة",
+  "btn.play": "تشغيل",
+  "btn.stop": "إيقاف",
+  "tab.radio": "راديو",
+  "tab.islamic": "إسلامي"
  },
  "en": {
   "tab.apts": "Property",
@@ -47,6 +62,21 @@
   "ph.stores": "Search stores: yoghurt, rice, milk…",
   "ph.jobs": "Search jobs: Oracle, APEX, DBA…",
   "ph.used": "What are you looking for: iPhone 13, car, chair…",
-  "hdr.goal": "What this site does"
+  "hdr.goal": "What this site does",
+  "btn.langToEn": "English",
+  "btn.langToAr": "عربي",
+  "hdr.tagline": "Search once. See everything.",
+  "hdr.sub": "Apartments · Jobs · Shopping offers · Price comparison · Currency · Gold · Jewellery · Clothes · Shoes — all in one place.",
+  "st.loading": "Loading…",
+  "st.none": "No results",
+  "st.retry": "Try again",
+  "st.unavailable": "Not available right now",
+  "lbl.nextPrayer": "Next prayer",
+  "lbl.remaining": "Remaining",
+  "lbl.city": "City",
+  "btn.play": "Play",
+  "btn.stop": "Stop",
+  "tab.radio": "Radio",
+  "tab.islamic": "Islamic"
  }
 }
