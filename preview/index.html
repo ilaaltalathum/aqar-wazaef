@@ -905,7 +905,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1600-afcc05";
+  var BUILD = "2026-12-23-1600-b1ead2";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1966,9 +1966,10 @@
       .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
       .then(function(j){
         idx=j;
-        TABTOTAL.offers=(j.stores||[]).reduce(function(a,x){ return a+(x.count||0); },0);
+        var slist=(Array.isArray(j)?j:((j&&j.stores)||[]));
+        TABTOTAL.offers=slist.reduce(function(a,x){ return a+(x.count||0); },0);
         updateTabCounts();
-        state.data.stores=(j.stores||[]).map(function(x){ return {name:x.name,offers:[],verified:x.verified,note:x.note,url:x.url,_file:x.file,_count:x.count}; });
+        state.data.stores=slist.map(function(x){ return {name:x.name,offers:[],verified:x.verified,note:x.note,url:x.url,_file:(x._file||x.file),_count:x.count}; });
         renderStores(); renderCatChips(); renderOffers();
         /* load a small top-offers sample for the "all stores" view, and fetch each store's file only when opened */
         return fetch("offers/top.json?v="+encodeURIComponent(BUILD),{cache:"no-store"})
@@ -1996,8 +1997,9 @@
     if(st._loading) return st._loadingP||Promise.resolve();
     if(!st._file){
       return loadJson("offers/index.json").then(function(j){
-        var m=((j&&j.stores)||[]).filter(function(x){ return x.name===st.name; })[0];
-        if(m&&m.file){ st._file=m.file; st._count=m.count; }
+        var sl2=(Array.isArray(j)?j:((j&&j.stores)||[]));
+        var m=sl2.filter(function(x){ return x.name===st.name; })[0];
+        if(m&&(m._file||m.file)){ st._file=(m._file||m.file); st._count=m.count; }
         return ensureStoreFull(name);
       }).catch(function(){});
     }
@@ -4755,7 +4757,7 @@
   };
 
   try{ document.documentElement.setAttribute("data-build",BUILD); }catch(e){}
-  { var _bd=$("build"); if(_bd){ _bd.textContent="build "+BUILD; _bd.title="رقم البناء"; } }
+  { var _bd=$("build"); if(_bd){ _bd.setAttribute("dir","ltr"); _bd.style.direction="ltr"; _bd.style.unicodeBidi="isolate"; _bd.textContent="build "+BUILD; _bd.title="رقم البناء"; } }
   state.data={apartments:[],jobs:[],stores:[]};
   renderChips(); renderAptFieldChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers();
   load({initial:true,silent:true});
@@ -4954,7 +4956,7 @@
     }).catch(function(){});
   }
   setTimeout(initWall,600);
-  (function(){ function setB(){ var el=document.getElementById("build"); if(el){ el.textContent="بناء "+BUILD; el.title="build "+BUILD; } }
+  (function(){ function setB(){ var el=document.getElementById("build"); if(el){ el.setAttribute("dir","ltr"); el.style.direction="ltr"; el.style.unicodeBidi="isolate"; el.style.fontFamily="ui-monospace,Menlo,monospace"; el.textContent="build "+BUILD; el.title="build "+BUILD; } }
     if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",setB); else setB();
     setTimeout(setB,1200); })();
   // safety net: never leave the page blank if the wall fails to build
