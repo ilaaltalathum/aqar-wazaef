@@ -904,7 +904,7 @@
   "use strict";
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-23-1542-9a7fd7";
+  var BUILD = "2026-12-23-1543-428061";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4938,7 +4938,9 @@
     }).catch(function(){});
   }
   setTimeout(initWall,600);
-  (function(){ var el=document.getElementById("build"); if(el){ el.textContent="بناء "+BUILD; el.title="build "+BUILD; } })();
+  (function(){ function setB(){ var el=document.getElementById("build"); if(el){ el.textContent="بناء "+BUILD; el.title="build "+BUILD; } }
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",setB); else setB();
+    setTimeout(setB,1200); })();
   // safety net: never leave the page blank if the wall fails to build
   setTimeout(function(){
     var h=document.getElementById("swall");
