@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0902-24295d";
+  var BUILD = "2026-12-24-0905-e08b7d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5809,9 +5809,12 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         else { v=el("div","cmpv",""); v.appendChild(document.createTextNode(fmtMoney(p.price))); }
         cell.appendChild(v);
         if(p.unitPrice!=null && p.unitLabel){ var up=el("div","cmpt",fmtN(p.unitPrice)+" "+p.unitLabel); up.style.fontWeight="800"; cell.appendChild(up); }
+        if(p.unitSource==="name-derived"){ var ud=el("span","badge src","حجم مقدّر"); ud.title="الحجم مشتق من اسم المنتج، مش من المتجر"; cell.appendChild(ud); }
         if(!p.url){ var nl=el("div","cmpt","مفيش لينك"); cell.appendChild(nl); }
         if(!p.ref){ var fxl=fxLine(p.price); if(fxl){ var fe=el("div","cmpt",fxl);  cell.appendChild(fe); } }
-        var t=el("div","cmpt","قراءة: "+seenLabel(p.seen)); cell.appendChild(t);
+        var _td=new Date(), _ti=_td.getFullYear()+"-"+("0"+(_td.getMonth()+1)).slice(-2)+"-"+("0"+_td.getDate()).slice(-2);
+        var _stale=!!p.seen && String(p.seen).slice(0,10)!==_ti;
+        var t=el("div","cmpt",(_stale?"سعر من يوم ":"قراءة النهاردة: ")+seenLabel(p.seen)); cell.appendChild(t);
         g.appendChild(cell);
       });
       c.appendChild(g);
