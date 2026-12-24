@@ -82,6 +82,7 @@
     if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
     if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} }
     var p = document.getElementById('tvPlay'); if (p) p.classList.remove('on');
+    var pnl2 = document.getElementById('panel-tv'); if (pnl2) pnl2.classList.remove('playing');
     CURURL = null;
   }
   function msg(t) { var m = document.getElementById('tvMsg'); if (m) { m.textContent = t || ''; m.classList.toggle('on', !!t); } }
@@ -90,6 +91,7 @@
     var box = document.getElementById('tvPlay'), v = document.getElementById('tvVideo');
     $('#tvPlayT').textContent = name || '';
     box.classList.add('on'); msg('');
+    var pnl = document.getElementById('panel-tv'); if (pnl) pnl.classList.add('playing');
     CURURL = url;
     if (location.protocol === 'https:' && url.indexOf('http://') === 0) {
       msg('اللينك ده http ومش هيشتغل جوه صفحة https — جرّب «تاب جديد» أو افتح الموقع على http.');
@@ -173,7 +175,7 @@
       IDX.list.forEach(function (r) {
         if (ql && r.n.toLowerCase().indexOf(ql) < 0 && r.c.toLowerCase().indexOf(ql) < 0) return;
         var c = el('button', 'tvco' + (r.c === ST.cc ? ' sel' : ''),
-          '<span class="fl">' + esc(r.c) + '</span><span class="nm">' + esc(r.n) + '</span><span class="ct">' + ARNUM(r.on) + '/' + ARNUM(r.t) + '</span>');
+          '<span class="fl">' + esc(r.c) + '</span><span class="nm">' + esc(r.n) + '</span><span class="ct">' + ARNUM(r.on) + ' من ' + ARNUM(r.t) + '</span>');
         c.type = 'button';
         c.title = r.t + ' قناة · ' + r.on + ' شغالة';
         c.onclick = function () { pickCountry(r.c); };
@@ -222,9 +224,11 @@
   function renderChannels(b) {
     if (!ROWS) return;
     var cr = countryRow(ST.cc) || { n: ST.cc, f: '' };
-    var cats = {}, quals = {}, langs = {};
+    var cats = {}, quals = {}, langs = {}, onCount = 0;
     ROWS.forEach(function (r) {
       var s = chanState(r);
+      if (s.on) onCount++;
+      if (ST.onlyOn && !s.on) return;
       r.k.forEach(function (k) { cats[k] = (cats[k] || 0) + 1; });
       if (s.best && s.best[0]) quals[s.best[0]] = (quals[s.best[0]] || 0) + 1;
       r.l.forEach(function (l) { langs[l] = (langs[l] || 0) + 1; });
@@ -248,7 +252,7 @@
     b.innerHTML = h;
 
     var cc = $('#tvCats');
-    var all = el('button', 'tvchip' + (ST.cat === 'all' ? ' on' : ''), 'الكل <b>' + ARNUM(ROWS.length) + '</b>');
+    var all = el('button', 'tvchip' + (ST.cat === 'all' ? ' on' : ''), 'الكل <b>' + ARNUM(ST.onlyOn ? onCount : ROWS.length) + '</b>');
     all.type = 'button'; all.onclick = function () { ST.cat = 'all'; ST.page = 1; renderChannels(b); };
     cc.appendChild(all);
     catList.forEach(function (k) {
@@ -272,9 +276,12 @@
   function renderList() {
     var box = $('#tvList'); if (!box || !ROWS) return;
     var rows = filtered();
+    var onAll = 0;
+    ROWS.forEach(function (r) { if (chanState(r).on) onAll++; });
     var show = rows.slice(0, ST.page * PAGE);
     var h = '<div class="tvrow" style="margin:2px 0 0"><span style="font-size:.76rem;font-weight:800;color:var(--muted)">' +
-      ARNUM(rows.length) + ' قناة' + (ST.cat !== 'all' ? ' · ' + esc(ST.cat) : '') + (ST.onlyOn ? ' · شغالة بس' : '') + '</span></div>';
+      (ST.onlyOn ? (ARNUM(rows.length) + ' شغالة من ' + ARNUM(ROWS.length) + ' قناة') : (ARNUM(rows.length) + ' قناة · ' + ARNUM(onAll) + ' شغالة'))
+      + (ST.cat !== 'all' ? ' · ' + esc(ST.cat) : '') + '</span></div>';
     if (!rows.length) { box.innerHTML = h + '<div class="tvempty">مفيش قناة بالفلتر ده.</div>'; return; }
     h += '<div class="tvgrid">';
     show.forEach(function (r, i) {
@@ -365,7 +372,8 @@
 
   /* ---------- التشغيل ---------- */
   function activate() {
-        document.documentElement.removeAttribute('data-home');
+    document.documentElement.classList.add('tv-active');
+    document.documentElement.removeAttribute('data-home');
     document.body.classList.remove('wallmode');
     var w = document.getElementById('swall'); if (w) { w.hidden = true; w.style.display = 'none'; }
     var btn = document.querySelector('.tab[data-tab="tv"]');
@@ -428,7 +436,14 @@
         if (!build()) { setTimeout(start, 200); return; }
     document.addEventListener('click', function (e) {
       var t = e.target;
-      while (t && t !== document) { if (t.getAttribute && t.getAttribute('data-tab') === 'tv') { e.preventDefault(); e.stopPropagation(); activate(); return; } t = t.parentNode; }
+      while (t && t !== document) {
+        if (t.getAttribute && t.getAttribute('data-tab')) {
+          if (t.getAttribute('data-tab') === 'tv') { e.preventDefault(); e.stopPropagation(); activate(); }
+          else { document.documentElement.classList.remove('tv-active'); var pv = document.getElementById('panel-tv'); if (pv) pv.classList.remove('playing'); }
+          return;
+        }
+        t = t.parentNode;
+      }
     }, true);
     window.addEventListener('hashchange', deepLink);
     deepLink();
