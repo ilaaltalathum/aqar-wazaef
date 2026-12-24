@@ -1,0 +1,1330 @@
+/*!
+ * lq-chat.js — مساعد «لاقي» جوه موقع لاقيهالي
+ * نسخة 1.0 · 24 ديسمبر 2026
+ * مستقل تمامًا: مفيش مكتبات، مفيش API key، مفيش حساب.
+ * التركيب: سطر واحد قبل </body>:
+ *   <script src="lq-chat.js" defer></script>
+ * اختياري: <script>window.LQ_CHAT_CONFIG={worker:""}</script> قبلها لو فيه طبقة وسيطة.
+ */
+(function () {
+  "use strict";
+  if (window.LQChat) return;
+  var V = "1.0.0";
+
+  var CFG = {
+    name: "لاقي",
+    base: "",                 // نفس أصل الموقع افتراضيًا
+    worker: "",               // POST endpoint اختياري (Cloudflare Worker) للأسئلة اللي برة
+    speak: false,
+    maxQuestions: 3
+  };
+  (function merge(o) { if (!o) return; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) CFG[k] = o[k]; })(window.LQ_CHAT_CONFIG);
+
+  /* ---------------------------------------------------------------- utils */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+  function norm(s) {
+    s = String(s == null ? "" : s);
+    s = s.replace(/[\u064B-\u0652\u0670\u0640]/g, "");
+    s = s.replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي");
+    s = s.replace(/[^\u0621-\u064A0-9a-zA-Z%]+/g, " ");
+    return s.replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  function arDigits(s) {
+    return String(s).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
+  }
+  function fmt(n) {
+    if (n == null || isNaN(n)) return "—";
+    return Number(n).toLocaleString("ar-EG", { maximumFractionDigits: 0 });
+  }
+  function money(n) {
+    if (n == null) return "السعر مش معلن";
+    var v = Math.abs(n) < 1000 && Math.round(n * 100) % 100 !== 0
+      ? Number(n).toLocaleString("ar-EG", { maximumFractionDigits: 2 })
+      : fmt(n);
+    return v + " ج.م";
+  }
+  function niceBudget(min) {
+    var m = min == null ? 100 : min;
+    if (m < 20) return 50;
+    if (m < 50) return 100;
+    if (m < 120) return 250;
+    if (m < 300) return 500;
+    if (m < 800) return 1000;
+    return Math.ceil(m * 2 / 1000) * 1000;
+  }
+  function nowMs() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  function LSget(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function LSset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function debounce(fn, ms) { var t; return function () { var a = arguments, s = this; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, ms); }; }
+  function cap(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+  function unique(a) { var o = {}, r = []; a.forEach(function (x) { var k = norm(x); if (!o[k]) { o[k] = 1; r.push(x); } }); return r; }
+
+  /* ------------------------------------------------------------ build id */
+  var BUILD = "";
+  function getBuild() {
+    if (BUILD) return Promise.resolve(BUILD);
+    return fetch(CFG.base + "version.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (j) { BUILD = j.build_id || "dev"; return BUILD; })
+      .catch(function () { BUILD = "dev"; return BUILD; });
+  }
+
+  /* --------------------------------------------------------------- store */
+  var PREF_KEY = "lq_prefs_v1";
+  var prefs = LSget(PREF_KEY, {});
+  function savePref(k, v) { prefs[k] = v; LSset(PREF_KEY, prefs); }
+
+  /* ---------------------------------------------------------- data layer */
+  var D = { cache: {}, pending: {} };
+  function url(name) { return CFG.base + name + (BUILD && BUILD !== "dev" ? "?v=" + encodeURIComponent(BUILD) : "?t=" + Date.now()); }
+
+  function fetchJSON(name, onProgress) {
+    if (D.cache[name]) return Promise.resolve(D.cache[name]);
+    if (D.pending[name]) return D.pending[name];
+    D.pending[name] = fetch(url(name), { cache: "force-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      if (!onProgress || !r.body || !r.body.getReader) return r.json();
+      var total = +(r.headers.get("content-length") || 0), got = 0, chunks = [];
+      var reader = r.body.getReader();
+      function pump() {
+        return reader.read().then(function (res) {
+          if (res.done) {
+            var buf = new Uint8Array(got), off = 0;
+            chunks.forEach(function (c) { buf.set(c, off); off += c.length; });
+            return JSON.parse(new TextDecoder("utf-8").decode(buf));
+          }
+          chunks.push(res.value); got += res.value.length;
+          if (total) onProgress(Math.min(0.99, got / total));
+          return pump();
+        });
+      }
+      return pump();
+    }).then(function (j) { D.cache[name] = j; delete D.pending[name]; return j; })
+      .catch(function (e) { delete D.pending[name]; throw e; });
+    return D.pending[name];
+  }
+
+  /* IndexedDB المشترك مع الموقع: نفس المخزن اللي الموقع بيحط فيه فهرس البحث */
+  var idbP = null;
+  function idbOpen() {
+    if (idbP) return idbP;
+    idbP = new Promise(function (res, rej) {
+      try {
+        var r = indexedDB.open("aqar-idx", 1);
+        r.onupgradeneeded = function () { try { r.result.createObjectStore("kv"); } catch (e) {} };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error); };
+      } catch (e) { rej(e); }
+    }).catch(function () { return null; });
+    return idbP;
+  }
+  function idbGet(k) {
+    return idbOpen().then(function (db) {
+      if (!db) return null;
+      return new Promise(function (res) {
+        try {
+          var t = db.transaction("kv", "readonly").objectStore("kv").get(k);
+          t.onsuccess = function () { res(t.result || null); };
+          t.onerror = function () { res(null); };
+        } catch (e) { res(null); }
+      });
+    }).catch(function () { return null; });
+  }
+  function idbPut(k, v) {
+    return idbOpen().then(function (db) {
+      if (!db) return 0;
+      return new Promise(function (res) {
+        try {
+          var t = db.transaction("kv", "readwrite").objectStore("kv").put(v, k);
+          t.onsuccess = function () { res(1); };
+          t.onerror = function () { res(0); };
+        } catch (e) { res(0); }
+      });
+    }).catch(function () { return 0; });
+  }
+
+  /* ------------------------------------------------- offers search index */
+  var IX = null, IX_P = null;
+  function prepOffers(rows) {
+    var names = new Array(rows.length);
+    for (var i = 0; i < rows.length; i++) names[i] = norm(rows[i][0]);
+    return { rows: rows, names: names, at: Date.now() };
+  }
+  var LOAD_INFO = null;
+  function loadOffers(onProgress) {
+    if (IX) return Promise.resolve(IX);
+    if (IX_P) return IX_P;
+    var _t0 = nowMs();
+    IX_P = getBuild().then(function (b) {
+      return idbGet("search:" + b);
+    }).then(function (cached) {
+      if (cached && cached.length) return prepOffers(cached);
+      return fetchJSON("offers/search.json", onProgress).then(function (rows) {
+        var ix = prepOffers(rows);
+        idbPut("search:" + BUILD, rows);
+        return ix;
+      });
+    }).then(function (ix) {
+      if (ix) LOAD_INFO = { ms: Math.round(nowMs() - _t0), at: Date.now() };
+      IX = ix; IX_P = null; return ix;
+    })
+      .catch(function (e) { IX_P = null; throw e; });
+    return IX_P;
+  }
+
+  function searchOffers(q, opt) {
+    opt = opt || {};
+    if (!IX) return null;
+    var nq = norm(q);
+    if (!nq) return { total: 0, items: [], matched: 0 };
+    var toks = nq.split(" ").filter(Boolean);
+    var names = IX.names, rows = IX.rows;
+
+    function pass(strict) {
+      var res = [];
+      for (var i = 0; i < rows.length; i++) {
+        var nm = names[i], sc = 0;
+        if (nm === nq) sc = 100;
+        else if (nm.indexOf(nq) === 0) sc = 84;
+        else if (nm.indexOf(" " + nq) > -1) sc = 66;
+        else if (nm.indexOf(nq) > -1) sc = 46;
+        else {
+          var got = 0;
+          for (var t = 0; t < toks.length; t++) { if (nm.indexOf(toks[t]) > -1) got++; }
+          if (!got) continue;
+          if (strict && got < toks.length) continue;
+          sc = 8 * got;
+        }
+        var r = rows[i], p = r[3];
+        if (opt.min != null && (p == null || p < opt.min)) continue;
+        if (opt.max != null && (p == null || p > opt.max)) continue;
+        if (opt.cat && opt.cat !== "all" && norm(r[2]) !== norm(opt.cat)) continue;
+        res.push({ sc: sc, name: r[0], store: r[1], cat: r[2], price: p, old: r[4] });
+      }
+      return res;
+    }
+
+    var out = pass(true);
+    if (!out.length && toks.length > 1) out = pass(false);
+    out.sort(function (a, b) {
+      if (b.sc !== a.sc) return b.sc - a.sc;
+      var pa = a.price == null ? Infinity : a.price, pb = b.price == null ? Infinity : b.price;
+      return pa - pb;
+    });
+    var best = out.length ? out[0].sc : 0;
+    var near = out.filter(function (x) { return x.sc >= best - 20; });
+    /* لو فيه ٣+ تطابقات من أقوى درجة (الاسم يبدأ بالكلمة) دي هي المنتج نفسه،
+       والباقي غالبًا ملحقات: «واقي مرتبة» مش مرتبة */
+    var core = out.filter(function (x) { return x.sc === best; });
+    if (core.length >= 3) near = core;
+    /* تصويت الفئة: الفئة الغالبة في أقوى التطابقات تفلتر الجيران الغلط
+       (خبز لبناني مش لبن، واقي مرتبة مش مرتبة) */
+    var topCat = {}, topBest = 0;
+    out.forEach(function (x) { if (x.sc === best && x.cat) { topCat[x.cat] = (topCat[x.cat] || 0) + 1; topBest++; } });
+    var domCat = "", domN = 0;
+    Object.keys(topCat).forEach(function (k) { if (topCat[k] > domN) { domN = topCat[k]; domCat = k; } });
+    var tier = domCat ? near.filter(function (x) { return !x.cat || x.cat === domCat; }) : near;
+    if (tier.length < 3) tier = near;
+    var seen = {}, uniq = [];
+    for (var j = 0; j < tier.length && uniq.length < 400; j++) {
+      var k = norm(tier[j].name);
+      if (seen[k]) continue;
+      seen[k] = 1; uniq.push(tier[j]);
+    }
+    uniq.sort(function (a, b) {
+      var pa = a.price == null ? Infinity : a.price, pb = b.price == null ? Infinity : b.price;
+      return pa - pb;
+    });
+    var prices = uniq.filter(function (x) { return x.price != null; }).map(function (x) { return x.price; });
+    var min = prices.length ? Math.min.apply(null, prices) : null;
+    var max = prices.length ? Math.max.apply(null, prices) : null;
+    var sortedP = prices.slice().sort(function (a, b) { return a - b; });
+    var med = sortedP.length ? sortedP[Math.floor(sortedP.length / 2)] : null;
+    var stores = {}; out.forEach(function (x) { stores[x.store] = 1; });
+    return { total: out.length, matched: uniq.length, items: uniq, min: min, max: max, med: med, stores: Object.keys(stores), raw: tier };
+  }
+
+  /* --------------------------------------------------------------- عقارات */
+  var APT = null;
+  function buildApt(list, updated, count) {
+    var byArea = {};
+    list.forEach(function (a) { var n = a.area_name || ""; if (n) byArea[n] = (byArea[n] || 0) + 1; });
+    var areas = Object.keys(byArea).sort(function (x, y) { return byArea[y] - byArea[x]; });
+    return { list: list, areas: areas, byArea: byArea, updated: updated || "", count: count || list.length };
+  }
+  function loadApts() {
+    if (APT) return Promise.resolve(APT);
+    return fetchJSON("apt/index.json").then(function (d) {
+      APT = buildApt((d && d.items) || [], d && d.generated_at, d && d.count);
+      return APT;
+    }).catch(function () {
+      return fetchJSON("data.json").then(function (d) {
+        var list = ((d && d.apartments) || []).map(function (a) {
+          return { title: a.title, price: a.price, area: a.area_sqm, area_name: a.area, rooms: a.rooms,
+                   deal: a.deal, source: a.source, source_url: a.link, description: a.description };
+        });
+        APT = buildApt(list, d && d.apartments_updated, d && d.apartments_count);
+        return APT;
+      });
+    });
+  }
+  function customAreas() { return LSget("lq_areas_v1", []); }
+  function addCustomArea(name, geo) {
+    var a = customAreas();
+    if (!a.some(function (x) { return norm(x.n) === norm(name); })) {
+      a.push({ n: name, lat: geo && geo.lat, lon: geo && geo.lon, t: Date.now() });
+      LSset("lq_areas_v1", a);
+    }
+    return a;
+  }
+  function allAreas() {
+    return unique(((APT && APT.areas) || []).concat(customAreas().map(function (x) { return x.n; })));
+  }
+  function searchApts(o) {
+    if (!APT) return null;
+    o = o || {};
+    var list = APT.list.filter(function (a) {
+      if (o.deal && o.deal !== "all" && a.deal && a.deal !== o.deal) return false;
+      if (o.area) {
+        var hay = norm([a.area_name, a.sub_area, a.title, a.description].join(" "));
+        if (hay.indexOf(norm(o.area)) < 0) return false;
+      }
+      if (o.max != null && (a.price == null || a.price > o.max)) return false;
+      if (o.min != null && (a.price == null || a.price < o.min)) return false;
+      if (o.rooms != null && (a.rooms == null || a.rooms < o.rooms)) return false;
+      if (o.q) {
+        var h2 = norm([a.title, a.area_name, a.description].join(" "));
+        if (h2.indexOf(norm(o.q)) < 0) return false;
+      }
+      return true;
+    });
+    list.sort(function (a, b) { return (a.price || Infinity) - (b.price || Infinity); });
+    var prices = list.map(function (a) { return a.price; }).filter(function (p) { return p != null; });
+    return { total: list.length, items: list.slice(0, 6), min: prices.length ? Math.min.apply(null, prices) : null, all: list };
+  }
+
+  /* ------------------------------------------------------ خدمات ووظائف */
+  function civicLoad() {
+    return Promise.all([
+      fetchJSON("jobs.json").catch(function () { return []; }),
+      fetchJSON("initiatives.json").catch(function () { return []; }),
+      fetchJSON("health.json").catch(function () { return []; }),
+      fetchJSON("courses.json").catch(function () { return []; }),
+      fetchJSON("gov-services.json").catch(function () { return []; }),
+      fetchJSON("gov-jobs.json").catch(function () { return []; }),
+      fetchJSON("gov-housing.json").catch(function () { return []; }),
+      fetchJSON("counts.json").catch(function () { return {}; }),
+      fetchJSON("gold.json").catch(function () { return {}; }),
+      fetchJSON("fx.json").catch(function () { return {}; })
+    ]).then(function (r) {
+      function arr(x) { return Array.isArray(x) ? x : (x && x.items) || []; }
+      return {
+        jobs: arr(r[0]), init: arr(r[1]), health: arr(r[2]), courses: arr(r[3]),
+        gov: arr(r[4]), govjobs: arr(r[5]), housing: arr(r[6]),
+        counts: r[7] || {}, gold: r[8] || {}, fx: r[9] || {}
+      };
+    });
+  }
+  var CIV = null;
+  function loadCivic() {
+    if (CIV) return Promise.resolve(CIV);
+    return civicLoad().then(function (c) { CIV = c; return c; });
+  }
+  function matchList(list, q, fields, limit) {
+    var toks = norm(q).split(" ").filter(function (t) { return t.length > 1; });
+    if (!toks.length) return [];
+    var out = [];
+    list.forEach(function (x) {
+      var hay = norm(fields.map(function (f) { return x[f]; }).filter(Boolean).join(" "));
+      var sc = 0;
+      for (var i = 0; i < toks.length; i++) { if (hay.indexOf(toks[i]) > -1) sc += 10; else return; }
+      out.push({ sc: sc, x: x });
+    });
+    out.sort(function (a, b) { return b.sc - a.sc; });
+    return out.slice(0, limit || 4).map(function (o) { return o.x; });
+  }
+
+  /* --------------------------------------------------------- أدوات خارجية */
+  /* كل أداة: مجانية، بدون مفتاح، وبترجع نتيجة أو null. مفيش أي دفع. */
+  var TOOLS = {
+    wiki: function (q) {
+      var u = "https://ar.wikipedia.org/w/api.php?action=query&list=search&srsearch=" +
+        encodeURIComponent(q) + "&srlimit=1&format=json&origin=*";
+      return fetch(u, { cache: "force-cache" }).then(function (r) { return r.json(); }).then(function (j) {
+        var hit = j && j.query && j.query.search && j.query.search[0];
+        if (!hit) return null;
+        return fetch("https://ar.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(hit.title), { cache: "force-cache" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (s) {
+            if (!s || !s.extract) return null;
+            return { title: s.title, extract: s.extract, url: (s.content_urls && s.content_urls.desktop && s.content_urls.desktop.page) || "" };
+          });
+      }).catch(function () { return null; });
+    },
+    weather: function (place) {
+      var lat = 30.0444, lon = 31.2357, name = "القاهرة";
+      if (place && /اسكندري|إسكندري|alex/i.test(place)) { lat = 31.2001; lon = 29.9187; name = "الإسكندرية"; }
+      var u = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+        "&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Africa%2FCairo&forecast_days=1";
+      return fetch(u, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.current) return null;
+        return { name: name, t: j.current.temperature_2m, h: j.current.relative_humidity_2m, max: j.daily && j.daily.temperature_2m_max && j.daily.temperature_2m_max[0], min: j.daily && j.daily.temperature_2m_min && j.daily.temperature_2m_min[0] };
+      }).catch(function () { return null; });
+    },
+    geo: function (name) {
+      var u = "https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ar&q=" +
+        encodeURIComponent(name + " مصر");
+      return fetch(u, { headers: { "Accept": "application/json" } }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.length) return null;
+        return { lat: +j[0].lat, lon: +j[0].lon, label: j[0].display_name || "" };
+      }).catch(function () { return null; });
+    },
+    worker: function (payload) {
+      if (!CFG.worker) return Promise.resolve(null);
+      var ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : null;
+      return fetch(CFG.worker, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined
+      }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (timer) clearTimeout(timer); return j; })
+        .catch(function () { if (timer) clearTimeout(timer); return null; });
+    }
+  };
+
+  /* ------------------------------------------------------- فهم الكلام */
+  var KW = {
+    about: ["انت مين", "مين انت", "الموقع ده", "الموقع دا", "ازاي استخدم", "ازاى استخدم", "ايه ده", "شرح", "عرفني", "بتعمل ايه", "فايده", "اهميه", "مميزات", "ليه الموقع", "موقع ايه"],
+    addarea: ["ضيف منطقه", "اضف منطقه", "منطقه جديده", "ضيف حي", "اضيف منطقه", "ضيفلي منطقه", "منطقه تانيه", "منطقة جديدة"],
+    offers: ["عرض", "عروض", "ارخص", "ارخص", "سعر", "بكام", "بكم", "اشتري", "منين", "متجر", "سوبر", "بقاله", "خصم", "تخفيض", "كام"],
+    apts: ["شقه", "شقق", "ايجار", "تمليك", "عقار", "عقارات", "سكن", "غرفه", "اوضه", "متر", "للسكن", "ايجار"],
+    jobs: ["وظيفه", "وظايف", "وظائف", "شغل", "توظيف", "جوب", "كارير", "فرصه عمل", "remote", "ريمونت"],
+    govjobs: ["وظايف حكوميه", "وظائف حكومية", "تعيين", "حكومه", "البنك المركزي", "جهه حكوميه"],
+    courses: ["كورس", "كورسات", "تدريب", "دبلومه", "منحه", "مبادره", "مبادرات", "منح"],
+    health: ["تحليل", "مستشفي", "قافله", "صحه", "تامين", "عياده", "دكتور", "صحيه"],
+    govsvc: ["شهاده", "استخراج", "خدمه", "خدمات", "بطاقه", "رخصه", "سجل", "ورق", "ميلاد"],
+    housing: ["سكن لكل المصريين", "اسكان اجتماعي", "اسكان", "وحدات سكنيه", "مشروع سكن"],
+    gold: ["ذهب", "دهب", "جرام", "عيار", "مصوغات", "سبيكه"],
+    fx: ["دولار", "يورو", "عمله", "تحويل", "ريال", "درهم", "سعر الدولار"],
+    weather: ["الجو", "طقس", "حراره", "مطر", "درجه الحراره", "برد", "حر"]
+  };
+  var TAB_NAMES = { apts: "العقارات", offers: "العروض", jobs: "الوظايف", govjobs: "الوظايف الحكومية", initiatives: "المبادرات", health: "الصحة", govsvc: "الخدمات الحكومية", courses: "الكورسات", housing: "الإسكان", gold: "الذهب", fx: "العملات", islamic: "إسلامي", radio: "الراديو", hajj: "الحج", news: "الأخبار", clothes: "الملابس", jewel: "المشغولات", cmp: "المقارنات" };
+
+  function detectIntent(t) {
+    var n = norm(t), best = null, bestScore = 0;
+    Object.keys(KW).forEach(function (k) {
+      var s = 0;
+      KW[k].forEach(function (w) { if (n.indexOf(norm(w)) > -1) s += w.split(" ").length + 1; });
+      if (s > bestScore) { bestScore = s; best = k; }
+    });
+    if (/^(سلام|هاي|اهلا|ازيك|صباح|مساء|شكرا|تسلم|تمام|ماشي|اوك|ok|thanks)/.test(n)) return "smalltalk";
+    if (/^(ايوه|أيوه|اه|ايوة|لأ|لا|لاء|ماشي|تمام|اوك|ok)\b/.test(n) && bestScore === 0) return "affirm";
+    return bestScore > 0 ? best : null;
+  }
+
+  var NUMW = { "مليون": 1e6, "مليونين": 2e6, "الف": 1e3, "ألف": 1e3, "الفين": 2e3, "ألفين": 2e3, "نص": 0.5, "ربع": 0.25 };
+  function parseMoney(txt) {
+    var t = arDigits(String(txt)).replace(/,/g, "").replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
+    t = t.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+    var m = t.match(/(\d+(?:\.\d+)?)\s*(مليون|مليونين|الف|ألف|الفين|ألفين|k|K)?/g);
+    if (!m) return null;
+    var nums = [];
+    m.forEach(function (s) {
+      var mm = s.match(/(\d+(?:\.\d+)?)\s*(مليون|مليونين|الف|ألف|الفين|ألفين|k|K)?/);
+      if (!mm) return;
+      var v = parseFloat(mm[1]);
+      var unit = mm[2] || "";
+      if (/مليون/.test(unit)) v *= 1e6;
+      else if (/مليونين/.test(unit)) v = v * 1e6;
+      else if (/الف|ألف|k|K/.test(unit)) v *= 1e3;
+      if (v >= 5) nums.push(Math.round(v));
+    });
+    return nums.length ? nums : null;
+  }
+  function parseBudget(txt) {
+    var n = norm(txt), nums = parseMoney(txt);
+    if (!nums) return null;
+    if (/تحت|اقل|أقل|لحد|حدود|مش اكتر|في حدود|بحد اقصي|بحد أقصى|max/.test(n)) return { max: nums[0] };
+    if (/فوق|اكتر|أكتر|من|min/.test(n) && nums.length === 1) return { min: nums[0] };
+    if (nums.length >= 2) return { min: Math.min(nums[0], nums[1]), max: Math.max(nums[0], nums[1]) };
+    return { max: nums[0] };
+  }
+  function parseRooms(txt) {
+    var n = norm(txt);
+    if (/غرفتين|اوضتين/.test(n)) return 2;
+    if (/تلات|ثلاث|٣/.test(n) && /غرف|اوض/.test(n)) return 3;
+    var m = n.match(/(\d)\s*(غرف|اوض|أوض)/);
+    return m ? +m[1] : null;
+  }
+  function parseDeal(txt) {
+    var n = norm(txt);
+    if (/ايجار|للايجار|ايجار شهري|rent/.test(n)) return "rent";
+    if (/تمليك|للبيع|بيع|شرا|sale/.test(n)) return "sale";
+    return null;
+  }
+  function parseArea(txt) {
+    var areas = allAreas(), n = norm(txt), found = null;
+    areas.forEach(function (a) { var na = norm(a); if (na && n.indexOf(na) > -1) found = a; });
+    return found;
+  }
+
+  /* ------------------------------------------------------------ المحرك */
+  var S = { intent: null, slots: {}, asked: 0, lastQ: "" };
+
+  function ask(slot, text, chips) { return { ask: slot, p: text, chips: chips }; }
+
+  function offersAnswer(q, slots) {
+    var r = searchOffers(q, { max: slots.max, min: slots.min });
+    if (!r) return loadOffers(PROG).then(function () { return offersAnswer(q, slots); });
+    var blocks = [];
+    if (!r.total) {
+      blocks.push({ t: "p", v: "مفيش «" + q + "» في فهرس العروض (" + fmt(IX.rows.length) + " صنف). قربت من إيه؟" });
+      blocks.push({ t: "chips", v: ["لبن", "زيت", "مرتبة", "منظفات", "إلكترونيات", "ملابس"] });
+      return { blocks: blocks };
+    }
+    var budgetLine = slots.max ? " تحت " + fmt(slots.max) + " ج.م" : "";
+    blocks.push({ t: "p", v: "لقيت " + fmt(r.total) + " نتيجة لـ«" + q + "»" + budgetLine + " في " + fmt(r.stores.length) + " متجر — منها " + fmt(r.matched) + " مطابق بالاسم. أرخصهم " + money(r.min) + "." });
+    var top = r.items.slice(0, 3);
+    blocks.push({ t: "cards", v: top.map(function (it) {
+      var disc = it.old && it.price && it.old > it.price ? Math.round((1 - it.price / it.old) * 100) : 0;
+      return { title: cap(it.name, 62), meta: it.store + (it.cat ? " · " + it.cat : ""), price: it.price, old: disc ? it.old : null, badge: disc ? "خصم " + fmt(disc) + "%" : "", act: { kind: "offers", q: it.name } };
+    }) });
+    var rows = [["أرخص", money(r.min)], ["المتوسط", money(r.med)], ["نتايج مطابقة", fmt(r.total)], ["متاجر", fmt(r.stores.length)]];
+    blocks.push({ t: "rows", v: rows });
+    var chips = [];
+    if (r.items.length > 3) chips.push("أرخص ٥");
+    if (r.raw.some(function (x) { return x.old && x.price && x.old > x.price; })) chips.push("أحسن خصم");
+    chips.push(slots.max ? "من غير حد للسعر" : "تحت " + fmt(niceBudget(r.min)));
+    chips.push("روح للعروض");
+    blocks.push({ t: "chips", v: chips });
+    savePref("lastOfferQ", q);
+    return { blocks: blocks, search: r };
+  }
+
+  function offersValue(q) {
+    var r = searchOffers(q, {});
+    if (!r || !r.total) return offersAnswer(q, S.slots);
+    var withDisc = r.raw.filter(function (x) { return x.old && x.price && x.old > x.price; });
+    withDisc.sort(function (a, b) { return (1 - a.price / a.old) - (1 - b.price / b.old); });
+    var pick = withDisc.slice(0, 3);
+    var blocks = [{ t: "p", v: "مفيش تقييمات نجوم في الداتا، فأنا برتب بالقيمة: أكبر خصم على سعر حقيقي. أحسن " + fmt(pick.length) + " من " + fmt(r.total) + ":" }];
+    blocks.push({ t: "cards", v: pick.map(function (it) {
+      var disc = Math.round((1 - it.price / it.old) * 100);
+      return { title: cap(it.name, 62), meta: it.store, price: it.price, old: it.old, badge: "خصم " + fmt(disc) + "%", act: { kind: "offers", q: it.name } };
+    }) });
+    blocks.push({ t: "chips", v: ["أرخص ٥", "تحت " + fmt(niceBudget(r.min)), "روح للعروض"] });
+    return { blocks: blocks };
+  }
+
+  function aptsAnswer(slots) {
+    if (!APT) return loadApts().then(function () { return aptsAnswer(slots); });
+    var area = slots.area || null;
+    if (!area) {
+      return { ask: "area", p: "أدور في أي منطقة؟", chips: allAreas().slice(0, 8) };
+    }
+    var r = searchApts({ area: area, deal: slots.deal, max: slots.max, rooms: slots.rooms });
+    var blocks = [];
+    if (!r.total) {
+      var why = (slots.deal === "rent" ? "مفيش إيجار" : slots.deal === "sale" ? "مفيش تمليك" : "مفيش إعلان") + " في «" + area + "»" + (slots.max ? " تحت " + fmt(slots.max) : "") + " دلوقتي.";
+      blocks.push({ t: "p", v: why });
+      var near = APT.list.filter(function (a) { return norm(a.location || "").indexOf(norm(area)) > -1; }).slice(0, 2);
+      if (near.length) {
+        blocks.push({ t: "p", v: "بس فيه " + fmt(near.length) + " إعلان في «" + near[0].area + "» نفسها — يمكن يظبطك:" });
+        blocks.push({ t: "cards", v: near.map(aptCard) });
+      } else {
+        blocks.push({ t: "p", v: "المنطقة دي مسجّلة عندي، وهجيبلك أول ما ينزل فيها إعلان. تحب أضيفها كمنطقة رسمية في الفلتر؟" });
+        blocks.push({ t: "chips", v: ["ضيف " + area, "شوف كل العقارات"] });
+      }
+      return { blocks: blocks };
+    }
+    var dealWord = slots.deal === "rent" ? "للإيجار" : slots.deal === "sale" ? "للبيع" : "";
+    blocks.push({ t: "p", v: "في «" + area + "» " + dealWord + ": " + fmt(r.total) + " إعلان" + (slots.max ? " تحت " + fmt(slots.max) : "") + ". أرخصها " + money(r.min) + "." });
+    blocks.push({ t: "cards", v: r.items.slice(0, 3).map(aptCard) });
+    var ppm = r.all.filter(function (a) { return a.ppm; }).map(function (a) { return a.ppm; });
+    if (ppm.length) blocks.push({ t: "rows", v: [["أرخص", money(r.min)], ["متوسط سعر المتر", money(Math.round(ppm.reduce(function (s, x) { return s + x; }, 0) / ppm.length))]] });
+    var chips = [];
+    if (!slots.deal) chips.push("إيجار", "تمليك");
+    if (!slots.max) chips.push("تحت ٢ مليون");
+    chips.push("روح للعقارات");
+    blocks.push({ t: "chips", v: chips });
+    savePref("area", area);
+    return { blocks: blocks, area: area };
+  }
+  function aptCard(a) {
+    var sqm = a.area || a.size || a.area_sqm;
+    return {
+      title: cap(a.title || "شقة", 70),
+      meta: [a.area_name || a.location, sqm ? fmt(sqm) + " م²" : "", a.rooms ? fmt(a.rooms) + " غرف" : "", a.deal === "rent" && a.rent_period ? a.rent_period : "", a.source].filter(Boolean).join(" · "),
+      price: a.price,
+      badge: a.deal === "rent" ? "إيجار" : a.deal === "sale" ? "تمليك" : "",
+      link: a.source_url ? { label: "الإعلان ↗", href: a.source_url } : null,
+      act: { kind: "apts", q: a.area_name || "", name: a.title }
+    };
+  }
+
+  function jobsAnswer(q, slots) {
+    return loadCivic().then(function (c) {
+      var list = matchList(c.jobs, q || "", ["title", "company", "description", "city"], 6);
+      if (!list.length) list = c.jobs.slice(0, 3);
+      if (!list.length) return { blocks: [{ t: "p", v: "مفيش وظايف مطابقة دلوقتي في التاب." }] };
+      var blocks = [{ t: "p", v: "لقيت " + fmt(list.length) + " وظيفة قريبة من «" + (q || "شغل") + "»:" }];
+      blocks.push({ t: "cards", v: list.slice(0, 3).map(function (j) {
+        return {
+          title: cap(j.title || "", 70),
+          meta: [j.company, j.city, j.work_mode === "remote" ? "ريمونت" : "", j.experience_years ? j.experience_years + "+ سنة" : ""].filter(Boolean).join(" · "),
+          badge: j.work_mode === "remote" ? "ريمونت" : "",
+          link: j.apply_url ? { label: "قدّم ↗", href: j.apply_url } : null,
+          act: { kind: "tab", tab: "jobs" }
+        };
+      }) });
+      blocks.push({ t: "chips", v: ["كل الوظايف", "وظايف حكومية"] });
+      return { blocks: blocks };
+    });
+  }
+
+  function civicAnswer(kind, q) {
+    return loadCivic().then(function (c) {
+      var cfg = {
+        initiatives: { list: c.init, fields: ["title", "organizer", "summary", "kind"], tab: "initiatives", word: "مبادرة", extra: function (x) { return [x.status === "open" ? "متاحة" : x.status === "closed" ? "منتهية" : "", x.deadline ? "تقفل " + x.deadline : ""].filter(Boolean).join(" · "); }, url: function (x) { return x.apply_url || x.details_url; } },
+        health: { list: c.health, fields: ["title", "organizer", "place", "kind"], tab: "health", word: "خدمة صحية", extra: function (x) { return [x.place, x.end_date ? "لحد " + x.end_date : "", x.cost === "free" ? "مجانًا" : ""].filter(Boolean).join(" · "); }, url: function (x) { return x.details_url || x.apply_url; } },
+        courses: { list: c.courses, fields: ["title", "provider", "field", "description"], tab: "courses", word: "دورة", extra: function (x) { return [x.provider, x.mode === "online" ? "أونلاين" : x.mode === "onsite" ? "حضوري" : "", x.cost === "free" ? "مجانًا" : "", x.closes_at ? "تقفل " + x.closes_at : ""].filter(Boolean).join(" · "); }, url: function (x) { return x.apply_url || x.details_url; } },
+        govsvc: { list: c.gov, fields: ["name", "entity", "category", "description"], tab: "govsvc", word: "خدمة", extra: function (x) { return [x.entity, x.fees && x.fees !== "مش معلن" ? "الرسوم: " + x.fees : "", x.duration || ""].filter(Boolean).join(" · "); }, url: function (x) { return x.details_url || x.apply_url; } },
+        govjobs: { list: c.govjobs, fields: ["title", "authority", "qualification", "location"], tab: "govjobs", word: "وظيفة حكومية", extra: function (x) { return [x.authority, x.location].filter(Boolean).join(" · "); }, url: function (x) { return x.apply_url || x.details_url; } },
+        housing: { list: c.housing, fields: ["title", "authority", "project", "city"], tab: "housing", word: "طرح إسكان", extra: function (x) { return [x.city, x.payment || ""].filter(Boolean).join(" · "); }, url: function (x) { return x.details_url || x.apply_url; } }
+      }[kind];
+      if (!cfg || !cfg.list.length) return { blocks: [{ t: "p", v: "التاب ده لسه فاضي." }] };
+      var list = matchList(cfg.list, q || "", cfg.fields, 6);
+      var exact = !!list.length;
+      if (!exact) list = cfg.list.filter(function (x) { return x.status === "open" || x.status === "ongoing" || !x.status; }).slice(0, 4);
+      if (!list.length) list = cfg.list.slice(0, 4);
+      var blocks = [{ t: "p", v: exact ? "لقيت " + fmt(list.length) + " " + cfg.word + " مطابقة:" : "مفيش مطابقة بالاسم، دي أحدث " + fmt(list.length) + " " + cfg.word + ":" }];
+      blocks.push({ t: "cards", v: list.slice(0, 4).map(function (x) {
+        var u = cfg.url(x);
+        return { title: cap(x.title || x.name || "", 72), meta: cfg.extra(x), link: u ? { label: "التفاصيل ↗", href: u } : null, act: { kind: "tab", tab: cfg.tab } };
+      }) });
+      blocks.push({ t: "chips", v: ["كل " + cfg.word, "روح للتاب"] });
+      return { blocks: blocks };
+    });
+  }
+
+  function goldAnswer() {
+    return loadCivic().then(function (c) {
+      var g = c.gold || {}, k = g.karat || {};
+      if (!k["21"]) return { blocks: [{ t: "p", v: "أسعار الذهب مش محمّلة دلوقتي." }] };
+      var rows = [["عيار ٢١", money(k["21"].sell)], ["عيار ٢٤", money(k["24"] && k["24"].sell)], ["عيار ١٨", money(k["18"] && k["18"].sell)], ["الجنيه الذهب", money(g.pound && g.pound.sell)]];
+      return { blocks: [
+        { t: "p", v: "أسعار الذهب دلوقتي (بيع التاجر لك):" },
+        { t: "rows", v: rows },
+        { t: "hint", v: "آخر تحديث: " + (g.as_of || "").replace("T", " ").slice(0, 16) },
+        { t: "chips", v: ["روح للتاب", "المشغولات"] }
+      ] };
+    });
+  }
+  function fxAnswer() {
+    return loadCivic().then(function (c) {
+      var f = c.fx || {}, r = f.rates || {};
+      if (!r.usd) return { blocks: [{ t: "p", v: "أسعار العملات مش محمّلة دلوقتي." }] };
+      var rows = [["دولار", money(r.usd.sell)], ["يورو", money(r.eur && r.eur.sell)], ["ريال سعودي", money(r.sar && r.sar.sell)], ["درهم", money(r.aed && r.aed.sell)]];
+      return { blocks: [{ t: "p", v: "سعر العملة بالجنيه (سعر البيع):" }, { t: "rows", v: rows }, { t: "hint", v: "آخر تحديث: " + (f.as_of || "").replace("T", " ").slice(0, 16) }, { t: "chips", v: ["روح للتاب"] }] };
+    });
+  }
+
+  function aboutAnswer() {
+    return Promise.all([loadCivic(), loadApts().catch(function () { return null; })]).then(function (a) {
+      var c = a[0], counts = c.counts || {}, apt = a[1];
+      var offers = counts.offers || (IX ? IX.rows.length : 38358);
+      var areasN = apt ? apt.areas.length : "—";
+      var aptsN = apt ? apt.count : (counts.apts || "—");
+      var blocks = [
+        { t: "p", v: "أنا «لاقي» — مساعد جوه لاقيهالي. بشتغل على داتا الموقع نفسها، من غير أي API key ومن غير نت بعد أول تحميل." },
+        { t: "rows", v: [
+          ["العروض", fmt(offers) + " صنف من " + fmt(counts.stores || 54) + " متجر"],
+          ["العقارات", fmt(aptsN) + " إعلان في " + fmt(areasN) + " منطقة"],
+          ["الوظايف", fmt(counts.jobs || 15) + " وظيفة + " + fmt(counts.govjobs || 5) + " حكومية"],
+          ["مبادرات", fmt(counts.initiatives || 99)],
+          ["خدمات حكومية", fmt(counts.govsvc || 40)],
+          ["صحة", fmt(counts.health || 40) + " خدمة"],
+          ["كورسات", fmt(counts.courses || 10)],
+          ["لحظي", "الذهب والعملات كل ربع ساعة"]
+        ] },
+        { t: "p", v: "اللي بيفرق: كل نتيجة بلينكها الأصلي، والأسعار متجمّعة من المتاجر نفسها، ومفيش إعلان مدفوع بياخد مكان حد." },
+        { t: "chips", v: ["أرخص لبن", "شقة إيجار في المطرية", "وظيفة أوراكل", "إزاي أطلع شهادة ميلاد"] }
+      ];
+      return { blocks: blocks };
+    });
+  }
+
+  function weatherAnswer(t) {
+    return TOOLS.weather(t).then(function (w) {
+      if (!w) return { blocks: [{ t: "p", v: "مش قادر أجيب الطقس دلوقتي." }] };
+      return { blocks: [
+        { t: "p", v: "في " + w.name + " دلوقتي " + fmt(Math.round(w.t)) + "° · رطوبة " + fmt(w.h) + "% · النهاردة من " + fmt(Math.round(w.min)) + "° لـ" + fmt(Math.round(w.max)) + "°." }
+      ] };
+    });
+  }
+
+  function addAreaFlow(text) {
+    var name = String(text).replace(/^(ضيف|اضف|أضف|اضيف|ضيفلي|عايز اضيف|عاوز اضيف)\s*/,"").replace(/^(منطقه|منطقة|حي)\s*/,"").replace(/(في|علي|على)\s*الموقع.*$/,"").trim();
+    if (!name || name.length < 3) {
+      return Promise.resolve({ ask: "areaname", p: "اسم المنطقة إيه؟ (مثال: التجمع الخامس، الشيخ زايد)", chips: ["التجمع الخامس", "الشيخ زايد", "6 أكتوبر"] });
+    }
+    return TOOLS.geo(name).then(function (g) {
+      addCustomArea(name, g);
+      try { injectAreaChips(); } catch (e) {}
+      var hits = APT ? searchApts({ area: name }) : null;
+      var blocks = [{ t: "p", v: "ضفت «" + name + "» للمناطق" + (g ? " ولقيتها على الخريطة" : " بالاسم") + ". بقت ظاهرة كشيب في فلتر العقارات، وأي إعلان جديد فيها هيطلعلك." }];
+      if (hits && hits.total) {
+        blocks.push({ t: "p", v: "وعندنا " + fmt(hits.total) + " إعلان مطابق فيها دلوقتي:" });
+        blocks.push({ t: "cards", v: hits.items.slice(0, 3).map(aptCard) });
+      } else {
+        blocks.push({ t: "p", v: "مفيش إعلان فيها لسه — أول ما ينزل هتلاقيه في التاب." });
+      }
+      blocks.push({ t: "chips", v: ["افتح العقارات", "ضيف منطقة تانية"] });
+      return { blocks: blocks, area: name };
+    });
+  }
+
+  function outsideAnswer(q) {
+    var n = norm(q);
+    if (!IX && !/(ايه|إيه|مين|فين|امتي|إمتى|ازاي|إزاي|هل|ليه|لماذا|تاريخ|عاصمه|معني|يعني)/.test(n)) {
+      return loadOffers(PROG).then(function () { return outsideAnswer(q); }).catch(function () { return genericOutside(q); });
+    }
+    /* ١) لو سؤال منتج/ترشيح: جرّب داتا الموقع الأول */
+    var r = IX ? searchOffers(q, {}) : null;
+    if (r && r.total >= 3) {
+      S.intent = "offers"; S.slots = { q: q };
+      var a = offersAnswer(q, S.slots);
+      if (a && a.blocks) {
+        a.blocks.unshift({ t: "p", v: "لقيتها عندنا في العروض —" });
+        return Promise.resolve(a);
+      }
+    }
+    /* ٢) موسوعة */
+    var factual = /(ايه|إيه|مين|فين|امتي|إمتى|ازاي|إزاي|كام|هل|عاصمه|تاريخ|معني|يعني)/.test(n);
+    if (!factual) return genericOutside(q);
+    return TOOLS.wiki(q).then(function (w) {
+      if (w && w.extract) {
+        var blocks = [
+          { t: "p", v: w.title },
+          { t: "p", v: cap(w.extract, 520) },
+          { t: "links", v: [{ label: "المصدر: ويكيبيديا", href: w.url }] },
+          { t: "chips", v: ["دوّر في العروض", "روح للعروض"] }
+        ];
+        return { blocks: blocks };
+      }
+      if (CFG.worker) {
+        return TOOLS.worker({ q: q, ctx: { tab: currentTab(), areas: allAreas().slice(0, 10) } }).then(function (j) {
+          if (j && j.answer) return { blocks: [{ t: "p", v: String(j.answer).slice(0, 900) }, { t: "chips", v: ["روح للعروض"] }] };
+          return genericOutside(q);
+        });
+      }
+      return genericOutside(q);
+    });
+  }
+  function genericOutside(q) {
+    return { blocks: [
+      { t: "p", v: "الحاجة دي مش في داتا الموقع، ومفيش عندي بحث ويب مباشر من غير الطبقة الوسيطة. أقدر أفتحلك بحث جوجل جاهز:" },
+      { t: "links", v: [
+        { label: "دوّر في جوجل", href: "https://www.google.com/search?q=" + encodeURIComponent(q) },
+        { label: "دوّر في ياقوطة", href: "https://www.yaoota.com/ar-eg/search?q=" + encodeURIComponent(q) }
+      ] },
+      { t: "chips", v: ["دوّر في العروض", "إزاي الموقع بيشتغل؟"] }
+    ] };
+  }
+
+  /* -------------------------------------------------------- الموزّع */
+  var STOP = ["عايز", "عاوز", "محتاج", "بدور", "بدر", "علي", "على", "في", "من", "عن", "ارخص", "سعر", "اسعار", "بكام", "بكم", "كام", "عروض", "عرض", "فين", "منين", "اشتري", "اجيب", "هات", "لي", "عندكم", "عندك", "تحب", "ترشح", "ليا", "ايه", "احسن", "افضل", "نوع", "انواع", "جميل", "رخيص", "رخيصه", "متوسط", "اقل", "اكتر", "دلوقتي", "النهارده", "لو", "سمحت", "ممكن", "بحث", "ببحث", "ادور", "دور", "شوف", "وريني", "قوللي",
+    "تحت", "لحد", "فوق", "حدود", "جنيه", "جنية", "ميزانيه", "بميزانيه", "سعرها", "سعره", "بين", "و", "الف", "مليون", "بحد", "اقصي"];
+  function cleanQuery(t) {
+    var toks = norm(t).split(" ").filter(function (w) { return w && STOP.indexOf(w) < 0 && !/^\d+$/.test(w); });
+    return toks.join(" ").trim();
+  }
+  function currentTab() { return (location.hash || "").replace("#", "").split("?")[0] || "apts"; }
+
+  function screenSummary() {
+    var tab = currentTab(), bits = [];
+    var qo = $("#qo"), q = $("#q"), qj = $("#qj");
+    var val = tab === "offers" ? (qo && qo.value) : tab === "jobs" ? (qj && qj.value) : (q && q.value);
+    var hash = (location.hash || "").split("?")[1] || "";
+    if (val) bits.push("بتبحث عن «" + val + "»");
+    if (hash) bits.push("وفيه فلاتر مفتوحة");
+    var blocks = [{ t: "p", v: "انت في تاب «" + (TAB_NAMES[tab] || tab) + "»" + (bits.length ? " " + bits.join(" و") : "") + "." }];
+    if (tab === "offers") {
+      blocks.push({ t: "p", v: "أقدر أضيّق بالصنف والسعر والمتجر، وأوديك على الكارت بالظبط." });
+      blocks.push({ t: "chips", v: ["أرخص لبن", "أحسن خصم", "عروض تحت ٢٠٠"] });
+    } else if (tab === "apts") {
+      blocks.push({ t: "p", v: "أقدر أفلتر بالمنطقة والسعر وعدد الغرف، وأضيف منطقة جديدة." });
+      blocks.push({ t: "chips", v: ["شقة إيجار", "تحت ٢ مليون", "ضيف منطقة"] });
+    } else {
+      blocks.push({ t: "chips", v: ["إيه الموقع ده؟", "أرخص لبن", "شقة في المطرية"] });
+    }
+    return { blocks: blocks };
+  }
+
+  function respond(text) {
+    var t = String(text || "").trim(), n = norm(t);
+    if (!t) return Promise.resolve({ blocks: [] });
+
+    if (/^(لا|لأ|لاء)\b/.test(n) && t.length < 22) return Promise.resolve({ blocks: [{ t: "p", v: "ماشي. تحب نبدأ بإيه؟" }, { t: "chips", v: ["عروض", "عقارات", "وظايف", "إيه الموقع ده؟"] }] });
+    if (/^(روح|افتح|شوف) (للعروض|العروض)/.test(n)) {
+      var q0 = S.slots.q || prefs.lastOfferQ || "";
+      return Promise.resolve({ action: { kind: "offers", q: q0 }, blocks: [{ t: "p", v: "فتحتلك العروض" + (q0 ? " وفلترت «" + q0 + "»" : "") + " — والكارت اللي اتكلمنا عليه متعيّن." }] });
+    }
+    if (/^(روح|افتح|شوف) (للعقارات|العقارات)/.test(n)) {
+      var ar0 = S.slots.area || prefs.area || "";
+      return Promise.resolve({ action: { kind: "apts", q: ar0 }, blocks: [{ t: "p", v: "فتحتلك العقارات" + (ar0 ? " على «" + ar0 + "»" : "") + "." }] });
+    }
+    if (/^(روح للتاب|كل الوظايف|كل الوظائف|كل المبادرات|كل الخدمات|كل الكورسات)/.test(n)) {
+      var tab = /وظايف|وظائف/.test(n) ? "jobs" : /مبادر/.test(n) ? "initiatives" : /كورس/.test(n) ? "courses" : "govsvc";
+      return Promise.resolve({ action: { kind: "tab", tab: tab }, blocks: [{ t: "p", v: "فتحتلك تاب «" + TAB_NAMES[tab] + "»." }] });
+    }
+    if (/^ضيف منطقه تانيه|^ضيف منطقة تانية/.test(n)) return Promise.resolve({ ask: "areaname", p: "اسم المنطقة الجديدة إيه؟", chips: ["التجمع الخامس", "الشيخ زايد", "العاصمة الإدارية"] });
+    if (/^(ايه|إيه) اللي على الشاشه|^شوف الشاشه|^انت شايف ايه/.test(n)) return Promise.resolve(screenSummary());
+    if (/^ازاي الموقع|^إزاي الموقع|الموقع بيشتغل/.test(n)) return Promise.resolve(aboutAnswer());
+    if (/^دوّر في العروض/.test(n)) {
+      var qq = cleanQuery(t) || prefs.lastOfferQ;
+      if (qq) { S.intent = "offers"; S.slots = { q: qq }; return Promise.resolve(offersAnswer(qq, S.slots)); }
+      return Promise.resolve({ blocks: [{ t: "p", v: "بتدور على إيه في العروض؟" }, { t: "chips", v: ["لبن", "زيت", "مرتبة", "منظفات"] }] });
+    }
+
+    if (S.intent === "offers" && S.slots.q) {
+      if (/ارخص ٥|ارخص خمسه|ارخص 5/.test(n)) {
+        var r5 = searchOffers(S.slots.q, { max: S.slots.max });
+        if (r5) return Promise.resolve({ blocks: [{ t: "p", v: "أرخص ٥ " + S.slots.q + ":" }, { t: "cards", v: r5.items.slice(0, 5).map(function (it) { return { title: cap(it.name, 60), meta: it.store, price: it.price, old: it.old, act: { kind: "offers", q: it.name } }; }) }, { t: "chips", v: ["أحسن خصم", "روح للعروض"] }] });
+      }
+      if (/احسن خصم|قيمه/.test(n)) return Promise.resolve(offersValue(S.slots.q));
+      if (/من غير حد للسعر|اي سعر/.test(n)) { S.slots.max = null; return Promise.resolve(offersAnswer(S.slots.q, S.slots)); }
+      var b = parseBudget(t);
+      if (b && !detectIntent(t)) { S.slots.max = b.max; S.slots.min = b.min; return Promise.resolve(offersAnswer(S.slots.q, S.slots)); }
+    }
+    if (S.intent === "apts") {
+      if (!APT) return loadApts().then(function () { return respond(text); });
+      var ar = parseArea(t);
+      if (ar && ar !== S.slots.area) { S.slots.area = ar; return Promise.resolve(aptsAnswer(S.slots)); }
+      var dl = parseDeal(t);
+      if (dl) { S.slots.deal = dl; return Promise.resolve(aptsAnswer(S.slots)); }
+      var bb = parseBudget(t);
+      if (bb) { S.slots.max = bb.max; return Promise.resolve(aptsAnswer(S.slots)); }
+      var rm = parseRooms(t);
+      if (rm) { S.slots.rooms = rm; return Promise.resolve(aptsAnswer(S.slots)); }
+    }
+    if (S.ask === "areaname" && t.length > 2 && !detectIntent(t)) {
+      return addAreaFlow(t).then(function (res) { S.ask = null; return res; });
+    }
+    if (S.ask === "area" && t.length > 1 && !detectIntent(t)) {
+      S.slots.area = t; S.ask = null; return Promise.resolve(aptsAnswer(S.slots));
+    }
+
+    var intent = detectIntent(t);
+
+    if (intent === "addarea") return addAreaFlow(t);
+    if (intent === "about") return Promise.resolve(aboutAnswer());
+    if (intent === "smalltalk") return Promise.resolve({ blocks: [{ t: "p", v: "أهلاً 👋 قوللي بتدور على إيه وأنا أضيّق معاك: صنف، شقة، وظيفة، أو خدمة حكومية." }, { t: "chips", v: ["أرخص لبن", "شقة إيجار", "وظيفة", "إيه الموقع ده؟"] }] });
+    if (intent === "affirm") {
+      if (S.slots.q) return Promise.resolve(offersAnswer(S.slots.q, S.slots));
+      return Promise.resolve({ blocks: [{ t: "p", v: "تمام، تحب نبدأ بإيه؟" }, { t: "chips", v: ["عروض", "عقارات", "وظايف", "الموقع ده إيه؟"] }] });
+    }
+    if (intent === "offers") {
+      var pq = cleanQuery(t) || prefs.lastOfferQ;
+      if (!pq) return Promise.resolve({ ask: "product", p: "بتدور على إيه؟ اكتب اسم الصنف وأنا أدور في " + (IX ? fmt(IX.rows.length) : "٣٨٬٣٥٨") + " صنف.", chips: ["لبن", "زيت", "مرتبة", "منظفات", "شاحن"] });
+      S.intent = "offers"; S.slots = { q: pq, max: (parseBudget(t) || {}).max || null };
+      return Promise.resolve(offersAnswer(pq, S.slots));
+    }
+    if (intent === "apts") {
+      if (!APT) return loadApts().then(function () { return respond(text); });
+      S.intent = "apts";
+      S.slots = { area: parseArea(t), deal: parseDeal(t), max: (parseBudget(t) || {}).max || null, rooms: parseRooms(t) };
+      if (!S.slots.area && prefs.area && !parseArea(t)) S.slots.area = prefs.area;
+      return Promise.resolve(aptsAnswer(S.slots));
+    }
+    if (intent === "govjobs") { S.intent = "civic"; return Promise.resolve(civicAnswer("govjobs", cleanQuery(t))); }
+    if (intent === "jobs") { S.intent = "jobs"; return Promise.resolve(jobsAnswer(cleanQuery(t))); }
+    if (intent === "courses") { S.intent = "civic"; return Promise.resolve(civicAnswer("courses", cleanQuery(t))); }
+    if (intent === "health") { S.intent = "civic"; return Promise.resolve(civicAnswer("health", cleanQuery(t))); }
+    if (intent === "housing") { S.intent = "civic"; return Promise.resolve(civicAnswer("housing", cleanQuery(t))); }
+    if (intent === "govsvc") { S.intent = "civic"; return Promise.resolve(civicAnswer("govsvc", cleanQuery(t))); }
+    if (intent === "gold") { S.intent = "gold"; return Promise.resolve(goldAnswer()); }
+    if (intent === "fx") { S.intent = "fx"; return Promise.resolve(fxAnswer()); }
+    if (intent === "weather") { S.intent = "weather"; return Promise.resolve(weatherAnswer(t)); }
+
+    var looksQuestion = /(ايه|إيه|مين|فين|امتي|إمتى|ازاي|إزاي|هل|ليه|لماذا|تاريخ|عاصمه|معني|يعني)/.test(n);
+    var pq2 = cleanQuery(t);
+    if (!looksQuestion && pq2) {
+      S.intent = "offers";
+      S.slots = { q: pq2, max: (parseBudget(t) || {}).max || null };
+      return Promise.resolve(offersAnswer(pq2, S.slots));
+    }
+    S.intent = "outside";
+    return Promise.resolve(outsideAnswer(t));
+  }
+
+  /* ------------------------------------------------------------- الواجهة */
+  var CSS = [
+    "#lq-fab{position:fixed;left:12px;bottom:74px;z-index:145;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;",
+    "background:linear-gradient(160deg,var(--brand,#0b6b63),var(--brand-2,#074540));color:#fff;font-family:inherit;font-weight:800;",
+    "font-size:.82rem;padding:0 15px 0 12px;height:46px;border-radius:23px;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(7,69,64,.75);",
+    "transition:transform .18s ease,box-shadow .18s ease}",
+    "#lq-fab:active{transform:scale(.96)}",
+    "#lq-fab svg{width:20px;height:20px;flex:0 0 auto}",
+    "#lq-fab.lq-hide{display:none}",
+    "#lq-fab .lq-dot{position:absolute;top:4px;left:4px;width:9px;height:9px;border-radius:50%;background:var(--accent,#e08a00);border:2px solid #fff}",
+    "#lq-sheet{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink,#0c2523);",
+    "font-family:inherit;transform:translateY(14px);opacity:0;pointer-events:none;transition:transform .22s ease,opacity .18s ease;",
+    "padding-bottom:env(safe-area-inset-bottom)}",
+    "#lq-sheet.lq-on{transform:none;opacity:1;pointer-events:auto}",
+    "#lq-sheet *{box-sizing:border-box}",
+    "#lq-hd{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line,#e1ecea);background:var(--card,#fff)}",
+    "#lq-av{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;",
+    "background:linear-gradient(160deg,var(--brand,#0b6b63),var(--brand-2,#074540));font-size:.95rem}",
+    "#lq-hd .lq-ht{flex:1;min-width:0}",
+    "#lq-hd b{display:block;font-size:.95rem;line-height:1.2}",
+    "#lq-hd small{display:block;color:var(--muted,#5b7378);font-size:.68rem;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    "#lq-hd button{border:0;background:var(--chip,#ecf5f3);color:var(--ink,#0c2523);width:32px;height:32px;border-radius:10px;font-size:1rem;cursor:pointer}",
+    "#lq-msgs{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 12px 4px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}",
+    ".lq-b{max-width:88%;background:var(--chip,#ecf5f3);border-radius:16px 16px 16px 6px;padding:9px 12px;font-size:.9rem;line-height:1.7;",
+    "align-self:flex-start;white-space:pre-wrap;word-break:break-word}",
+    ".lq-u{max-width:84%;background:var(--brand,#0b6b63);color:#fff;border-radius:16px 16px 6px 16px;padding:9px 12px;font-size:.9rem;",
+    "line-height:1.7;align-self:flex-end;white-space:pre-wrap;word-break:break-word}",
+    ".lq-hint{font-size:.72rem;color:var(--muted,#5b7378);align-self:flex-start;padding:0 6px}",
+    ".lq-card{width:100%;background:var(--card,#fff);border:1px solid var(--line,#e1ecea);border-radius:14px;padding:10px;",
+    "display:flex;flex-direction:column;gap:5px;align-self:stretch;box-shadow:0 1px 2px rgba(8,38,36,.04)}",
+    ".lq-card .lq-t{font-weight:800;font-size:.86rem;line-height:1.45}",
+    ".lq-card .lq-m{font-size:.72rem;color:var(--muted,#5b7378)}",
+    ".lq-card .lq-pr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}",
+    ".lq-card .lq-p{font-weight:900;color:var(--brand,#0b6b63);font-size:.92rem}",
+    ".lq-card .lq-old{font-size:.72rem;color:var(--muted,#5b7378);text-decoration:line-through}",
+    ".lq-card .lq-bd{font-size:.68rem;font-weight:800;background:#fff4e0;color:#a35b00;border-radius:6px;padding:2px 6px}",
+    ".lq-card .lq-act{margin-top:4px;display:flex;gap:6px;flex-wrap:wrap}",
+    ".lq-card .lq-act a,.lq-card .lq-act button{border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:.76rem;",
+    "padding:7px 11px;border-radius:10px;background:var(--brand,#0b6b63);color:#fff;text-decoration:none;display:inline-block}",
+    ".lq-card .lq-act .lq-ghost{background:var(--chip,#ecf5f3);color:var(--brand,#0b6b63)}",
+    ".lq-rows{align-self:stretch;background:var(--card,#fff);border:1px solid var(--line,#e1ecea);border-radius:14px;padding:6px 10px;font-size:.8rem}",
+    ".lq-rows div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line,#e1ecea)}",
+    ".lq-rows div:last-child{border-bottom:0}",
+    ".lq-rows b{font-weight:900;color:var(--brand,#0b6b63)}",
+    "#lq-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;scrollbar-width:none;border-top:1px solid var(--line,#e1ecea)}",
+    "#lq-chips::-webkit-scrollbar{display:none}",
+    ".lq-chip{white-space:nowrap;border:1px solid var(--line,#e1ecea);background:var(--card,#fff);color:var(--brand,#0b6b63);",
+    "font-family:inherit;font-weight:800;font-size:.78rem;padding:7px 12px;border-radius:999px;cursor:pointer}",
+    ".lq-chip:active{background:var(--chip,#ecf5f3)}",
+    "#lq-form{display:flex;gap:6px;align-items:center;padding:8px 10px 10px;border-top:1px solid var(--line,#e1ecea);background:var(--card,#fff)}",
+    "#lq-in{flex:1;min-width:0;border:1px solid var(--line,#e1ecea);background:var(--bg,#f1f6f5);color:var(--ink,#0c2523);",
+    "font-family:inherit;font-size:16px;padding:11px 12px;border-radius:14px;outline:none}",
+    "#lq-in:focus{border-color:var(--brand,#0b6b63)}",
+    "#lq-form button{border:0;cursor:pointer;font-family:inherit;border-radius:12px;height:42px;min-width:42px;font-weight:900}",
+    "#lq-send{background:var(--brand,#0b6b63);color:#fff;padding:0 14px;font-size:.86rem}",
+    "#lq-mic{background:var(--chip,#ecf5f3);color:var(--brand,#0b6b63);font-size:1rem}",
+    "#lq-mic.lq-rec{background:#ffe9e9;color:#c62828;animation:lqRec 1s infinite}",
+    "@keyframes lqRec{50%{opacity:.55}}",
+    ".lq-dots{display:inline-flex;gap:4px;align-items:center;height:14px}",
+    ".lq-dots i{width:6px;height:6px;border-radius:50%;background:var(--muted,#5b7378);animation:lqB 1s infinite}",
+    ".lq-dots i:nth-child(2){animation-delay:.15s}.lq-dots i:nth-child(3){animation-delay:.3s}",
+    "@keyframes lqB{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}",
+    ".lq-pulse{outline:3px solid var(--accent,#e08a00)!important;outline-offset:2px;border-radius:14px;animation:lqP 1.1s ease-in-out 2}",
+    "@keyframes lqP{50%{outline-color:rgba(224,138,0,.25)}}",
+    "@media(min-width:760px){#lq-sheet{inset:auto auto 18px 18px;width:400px;height:min(660px,82vh);border-radius:22px;",
+    "border:1px solid var(--line,#e1ecea);box-shadow:0 30px 70px -30px rgba(8,38,36,.5);overflow:hidden}",
+    "#lq-fab{left:18px;bottom:18px}}",
+    "@media(prefers-reduced-motion:reduce){#lq-sheet,.lq-pulse,#lq-mic.lq-rec{transition:none;animation:none}}"
+  ].join("");
+
+  function injectCSS() {
+    if ($("#lq-css")) return;
+    var s = document.createElement("style");
+    s.id = "lq-css"; s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+
+  var UI = {};
+  function buildUI() {
+    var fab = el("button"); fab.id = "lq-fab"; fab.type = "button";
+    fab.setAttribute("aria-label", "اسأل مساعد لاقيهالي");
+    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" fill="#fff"/><path d="M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z" fill="#ffd79a"/></svg><span>اسألني</span><i class="lq-dot"></i>';
+    document.body.appendChild(fab);
+    UI.fab = fab;
+
+    var sh = el("div"); sh.id = "lq-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", "مساعد لاقيهالي");
+    sh.innerHTML =
+      '<div id="lq-hd"><div id="lq-av">ل</div><div class="lq-ht"><b>لاقي</b><small id="lq-status">مساعد لاقيهالي · من غير نت بعد أول تحميل</small></div>' +
+      '<button type="button" id="lq-speak" aria-label="نطق الردود" title="نطق الردود"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>' +
+      '<button type="button" id="lq-close" aria-label="اقفل">✕</button></div>' +
+      '<div id="lq-msgs" aria-live="polite"></div>' +
+      '<div id="lq-chips"></div>' +
+      '<form id="lq-form"><button type="button" id="lq-mic" aria-label="اتكلم"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button>' +
+      '<input id="lq-in" placeholder="اكتب أو اتكلم…" autocomplete="off" enterkeyhint="send" aria-label="رسالتك">' +
+      '<button type="submit" id="lq-send">إرسال</button></form>';
+    document.body.appendChild(sh);
+    UI.sheet = sh;
+    UI.msgs = $("#lq-msgs", sh);
+    UI.chips = $("#lq-chips", sh);
+    UI.input = $("#lq-in", sh);
+    UI.status = $("#lq-status", sh);
+  }
+
+  var PROG = null;
+  function addMsg(kind, text) {
+    var n = el("div", kind === "u" ? "lq-u" : "lq-b", text);
+    UI.msgs.appendChild(n);
+    scrollDown();
+    return n;
+  }
+  function addRaw(node) { UI.msgs.appendChild(node); scrollDown(); return node; }
+  function scrollDown() { requestAnimationFrame(function () { UI.msgs.scrollTop = UI.msgs.scrollHeight; }); }
+
+  function renderCards(list) {
+    list.forEach(function (c) {
+      var card = el("div", "lq-card");
+      card.appendChild(el("div", "lq-t", c.title));
+      if (c.meta) card.appendChild(el("div", "lq-m", c.meta));
+      var pr = el("div", "lq-pr");
+      if (c.price != null) pr.appendChild(el("span", "lq-p", money(c.price)));
+      if (c.old) pr.appendChild(el("span", "lq-old", money(c.old)));
+      if (c.badge) pr.appendChild(el("span", "lq-bd", c.badge));
+      if (pr.childNodes.length) card.appendChild(pr);
+      var acts = el("div", "lq-act");
+      if (c.link && c.link.href) {
+        var a = el("a", "", c.link.label || "افتح");
+        a.href = c.link.href; a.target = "_blank"; a.rel = "noopener nofollow";
+        acts.appendChild(a);
+      }
+      if (c.act) {
+        var b = el("button", c.link ? "lq-ghost" : "", c.act.kind === "offers" ? "افتح في العروض" : c.act.kind === "apts" ? "افتح في العقارات" : "افتح التاب");
+        b.type = "button";
+        b.onclick = function () { go(c.act); };
+        acts.appendChild(b);
+      }
+      if (acts.childNodes.length) card.appendChild(acts);
+      addRaw(card);
+    });
+  }
+  function renderRows(rows) {
+    var box = el("div", "lq-rows");
+    rows.forEach(function (r) {
+      var d = el("div");
+      d.appendChild(el("span", "", r[0]));
+      d.appendChild(el("b", "", r[1]));
+      box.appendChild(d);
+    });
+    addRaw(box);
+  }
+  function renderLinks(links) {
+    var box = el("div", "lq-card");
+    var acts = el("div", "lq-act");
+    links.forEach(function (l) {
+      var a = el("a", "", l.label);
+      a.href = l.href; a.target = "_blank"; a.rel = "noopener nofollow";
+      acts.appendChild(a);
+    });
+    box.appendChild(acts);
+    addRaw(box);
+  }
+  function addBlocks(blocks) {
+    (blocks || []).forEach(function (b) {
+      if (b.t === "p") addMsg("b", b.v);
+      else if (b.t === "hint") addRaw(el("div", "lq-hint", b.v));
+      else if (b.t === "rows") renderRows(b.v);
+      else if (b.t === "cards") renderCards(b.v);
+      else if (b.t === "links") renderLinks(b.v);
+      else if (b.t === "chips") setChips(b.v);
+    });
+  }
+  function setChips(list) {
+    UI.chips.innerHTML = "";
+    if (!list || !list.length) return;
+    list.forEach(function (c) {
+      var b = el("button", "lq-chip", c);
+      b.type = "button";
+      b.onclick = function () { send(c); };
+      UI.chips.appendChild(b);
+    });
+  }
+  function typing(on) {
+    if (!on) { if (UI.tp && UI.tp.parentNode) UI.tp.parentNode.removeChild(UI.tp); UI.tp = null; return; }
+    var n = el("div", "lq-b");
+    var d = el("span", "lq-dots"); d.innerHTML = "<i></i><i></i><i></i>";
+    n.appendChild(d);
+    UI.tp = n; addRaw(n);
+  }
+  function setTypingText(t) { if (UI.tp) { UI.tp.textContent = t; } }
+
+  function send(text) {
+    text = String(text || "").trim();
+    if (!text) return;
+    var nn = norm(text);
+    if (/^(ايوه|اه|تمام|كمل|كمّل)/.test(nn)) {
+      var p = probe();
+      if (p.q && /^(ايوه|اه|تمام)/.test(nn)) text = p.q;
+    }
+    addMsg("u", text);
+    UI.input.value = "";
+    setChips([]);
+    var t0 = nowMs();
+    PROG = function (pct) { setTypingText("بجهّز فهرس العروض… " + Math.round(pct * 100) + "%"); };
+    typing(true);
+    respond(text).then(function (res) {
+      typing(false);
+      if (res && res.ask) S.ask = res.ask; else S.ask = null;
+      if (res && res.blocks && res.blocks.length) addBlocks(res.blocks);
+      if (res && res.chips) setChips(res.chips);
+      if (res && res.action) setTimeout(function () { go(res.action); }, 260);
+      var dt = Math.round(nowMs() - t0);
+      if (LOAD_INFO && Date.now() - LOAD_INFO.at < 4000) {
+        var only = Math.max(0, dt - LOAD_INFO.ms);
+        UI.status.textContent = "الفهرس " + (LOAD_INFO.ms / 1000).toFixed(1) + "ث (مرة واحدة) · الرد " + fmt(only) + " مللي";
+        window.__LQ_LAST = { dt: only, load: LOAD_INFO.ms, cold: true };
+        LOAD_INFO = null;
+      } else {
+        UI.status.textContent = "رد في " + fmt(dt) + " مللي · محلي بالكامل";
+        window.__LQ_LAST = { dt: dt, load: 0, cold: false };
+      }
+      if (CFG.speak) speak(lastText(res));
+    }).catch(function (e) {
+      typing(false);
+      if (window.__ERR) window.__ERR.push("send: " + String(e && (e.stack || e.message || e)));
+      addMsg("b", "حصلت مشكلة بسيطة في التحميل. جرّب تاني، أو دوس على «إيه الموقع ده؟».");
+    }).then(function () { PROG = null; });
+  }
+  function lastText(res) {
+    if (!res || !res.blocks) return "";
+    var s = [];
+    res.blocks.forEach(function (b) { if (b.t === "p") s.push(b.v); });
+    return s.join(". ").slice(0, 220);
+  }
+
+  /* ------------------------------------------------------- التنقل والربط */
+  function pulse(name) {
+    if (!name) return;
+    var key = norm(name).slice(0, 22), applied = null;
+    function find() {
+      var nodes = document.querySelectorAll("#offers .offerrow, #offers .card, #offers article, #apts .card, #apts article, #apts .aptcell");
+      for (var i = 0; i < nodes.length; i++) {
+        if (norm(nodes[i].textContent).indexOf(key) > -1) return nodes[i];
+      }
+      return null;
+    }
+    function mark() {
+      var n = find();
+      if (!n) return;
+      if (n !== applied) {
+        if (applied) applied.classList.remove("lq-pulse");
+        applied = n;
+        try { n.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { try { n.scrollIntoView(); } catch (e2) {} }
+      }
+      if (!n.classList.contains("lq-pulse")) n.classList.add("lq-pulse");
+    }
+    var box = document.getElementById("offers");
+    var mo = null;
+    try {
+      if (box) { mo = new MutationObserver(mark); mo.observe(box, { childList: true, subtree: true }); }
+    } catch (e) {}
+    var iv = setInterval(mark, 300);
+    mark();
+    setTimeout(function () {
+      clearInterval(iv);
+      if (mo) mo.disconnect();
+      if (applied) applied.classList.remove("lq-pulse");
+    }, 7000);
+  }
+  function openOffers(q, name) {
+    q = q || "";
+    var btn = document.getElementById("goSearchG"), qg = document.getElementById("qg"), qo = document.getElementById("qo");
+    if (qg) qg.value = q;
+    if (btn && qg) { try { btn.click(); } catch (e) {} }
+    else if (qo) {
+      qo.value = q;
+      qo.dispatchEvent(new Event("input", { bubbles: true }));
+      var tb = document.querySelector('.tab[data-tab="offers"]');
+      if (tb) tb.click();
+    } else { location.hash = "#offers"; }
+    try { history.replaceState(null, "", "#offers" + (q ? "?q=" + encodeURIComponent(q) : "")); } catch (e) {}
+    if (name) setTimeout(function () { pulse(name); }, 400);
+  }
+  function openApts(q, name) {
+    var tb = document.querySelector('.tab[data-tab="apts"]');
+    if (tb) tb.click(); else location.hash = "#apts";
+    setTimeout(function () {
+      var i = document.getElementById("q");
+      if (i) { i.value = q || ""; i.dispatchEvent(new Event("input", { bubbles: true })); }
+      if (name) pulse(name);
+    }, 200);
+    try { history.replaceState(null, "", "#apts" + (q ? "?q=" + encodeURIComponent(q) : "")); } catch (e) {}
+  }
+  function openTab(tab) {
+    var tb = document.querySelector('.tab[data-tab="' + tab + '"]');
+    if (tb) tb.click(); else location.hash = "#" + tab;
+  }
+  function go(act) {
+    if (!act) return;
+    close();
+    setTimeout(function () {
+      if (act.kind === "offers") openOffers(act.q, act.name || act.q);
+      else if (act.kind === "apts") openApts(act.q, act.name);
+      else if (act.kind === "tab") openTab(act.tab);
+    }, 180);
+  }
+
+  /* --------------------------------------------------------- فتح وقفل */
+  var opened = false, lockY = 0;
+  function probe() {
+    var tab = currentTab(), q = "";
+    var a = tab === "offers" ? (document.getElementById("qo") || document.getElementById("qg")) : document.getElementById("q");
+    if (a && a.value) q = String(a.value).trim();
+    return { tab: tab, q: q };
+  }
+  function open() {
+    if (!UI.sheet) buildUI();
+    UI.sheet.classList.add("lq-on");
+    UI.fab.classList.add("lq-hide");
+    lockY = window.scrollY || 0;
+    document.body.style.overflow = "hidden";
+    opened = true;
+    if (!UI.msgs.childNodes.length) intro();
+    setTimeout(function () { try { UI.input.focus({ preventScroll: true }); } catch (e) {} }, 260);
+  }
+  function close() {
+    UI.sheet.classList.remove("lq-on");
+    UI.fab.classList.remove("lq-hide");
+    document.body.style.overflow = "";
+    opened = false;
+  }
+  function intro() {
+    var p = probe();
+    if (p.q && (p.tab === "offers" || p.tab === "apts")) {
+      addMsg("b", "شفتك بتدور على «" + p.q + "» في " + (TAB_NAMES[p.tab] || "الموقع") + ". أكمّل وأجيبلك أحسن نتيجة؟");
+      setChips(["أيوه كمّل", "لأ، حاجة تانية"]);
+      return;
+    }
+    addMsg("b", "أهلاً، أنا «لاقي»، مساعد جوه لاقيهالي.\nاسألني أي حاجة: صنف في العروض، شقة، وظيفة، خدمة حكومية، أو حتى «إيه الموقع ده؟» — وأنا أضيّق معاك لحد ما نوصل لأحسن اختيار وأوديك عليه.");
+    setChips(["أرخص لبن", "شقة إيجار", "وظيفة", "إيه الموقع ده؟", "إيه اللي على الشاشة؟"]);
+  }
+
+  /* ------------------------------------------------------------- صوت */
+  function speak(txt) {
+    try {
+      if (!window.speechSynthesis || !txt) return;
+      var u = new SpeechSynthesisUtterance(txt);
+      u.lang = "ar-EG"; u.rate = 1.05;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function initVoice() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var mic = document.getElementById("lq-mic");
+    if (!SR) { if (mic) mic.style.display = "none"; return; }
+    var rec = null, on = false;
+    mic.onclick = function () {
+      if (on && rec) { try { rec.stop(); } catch (e) {} return; }
+      try {
+        rec = new SR(); rec.lang = "ar-EG"; rec.interimResults = false; rec.maxAlternatives = 1;
+        rec.onresult = function (e) {
+          var t = e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript;
+          if (t) send(t);
+        };
+        rec.onend = function () { on = false; mic.classList.remove("lq-rec"); };
+        rec.onerror = function () { on = false; mic.classList.remove("lq-rec"); };
+        rec.start(); on = true; mic.classList.add("lq-rec");
+      } catch (e) { on = false; mic.classList.remove("lq-rec"); }
+    };
+  }
+
+  /* شيب المناطق المضافة جوه فلتر الموقع نفسه */
+  function injectAreaChips() {
+    var box = document.getElementById("areaChips");
+    if (!box) return;
+    customAreas().forEach(function (a) {
+      if (box.querySelector('[data-lq-area="' + a.n + '"]')) return;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.setAttribute("data-lq-area", a.n);
+      b.textContent = a.n;
+      b.onclick = function () {
+        var i = document.getElementById("q");
+        if (i) { i.value = a.n; i.dispatchEvent(new Event("input", { bubbles: true })); }
+        Array.prototype.forEach.call(box.querySelectorAll(".chip"), function (c) { c.classList.remove("active"); });
+        b.classList.add("active");
+        try { b.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {}
+      };
+      box.appendChild(b);
+    });
+  }
+  function watchAreas() {
+    var box = document.getElementById("areaChips");
+    if (!box) { setTimeout(watchAreas, 1500); return; }
+    injectAreaChips();
+    try { new MutationObserver(function () { injectAreaChips(); }).observe(box, { childList: true }); } catch (e) {}
+  }
+
+  /* ------------------------------------------------------- ربط الأحداث */
+  function wire() {
+    UI.fab.onclick = open;
+    document.getElementById("lq-close").onclick = close;
+    document.getElementById("lq-form").addEventListener("submit", function (e) {
+      e.preventDefault(); send(UI.input.value);
+    });
+    document.getElementById("lq-speak").onclick = function () {
+      CFG.speak = !CFG.speak;
+      this.style.opacity = CFG.speak ? "1" : ".6";
+      this.style.background = CFG.speak ? "var(--brand)" : "";
+      this.style.color = CFG.speak ? "#fff" : "";
+    };
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && opened) close();
+    });
+    initVoice();
+  }
+
+  /* --------------------------------------------- لينك مشارك: #offers?q= */
+  function deepLink() {
+    var h = (location.hash || "").replace("#", "");
+    if (h.indexOf("?") < 0) return;
+    var tab = h.split("?")[0], qs = h.split("?")[1] || "";
+    var q = "";
+    try { q = new URLSearchParams(qs).get("q") || ""; } catch (e) {}
+    if (!q) return;
+    setTimeout(function () {
+      if (tab === "offers") {
+        var qo = document.getElementById("qo");
+        if (qo && !qo.value) { qo.value = q; qo.dispatchEvent(new Event("input", { bubbles: true })); }
+      } else if (tab === "apts") {
+        var a = document.getElementById("q");
+        if (a && !a.value) { a.value = q; a.dispatchEvent(new Event("input", { bubbles: true })); }
+      }
+    }, 1100);
+  }
+
+  /* ---------------------------------------------------------- التشغيل */
+  function boot() {
+    if (!document.body) { document.addEventListener("DOMContentLoaded", boot); return; }
+    injectCSS();
+    buildUI();
+    wire();
+    getBuild().then(function () {
+      setTimeout(function () { loadOffers().catch(function () {}); }, 2200);
+    });
+    deepLink();
+    watchAreas();
+  }
+
+  window.LQChat = {
+    version: V,
+    open: open,
+    close: close,
+    ask: function (t) { open(); setTimeout(function () { send(t); }, 120); },
+    addArea: function (n) { open(); return addAreaFlow("ضيف منطقة " + n); },
+    areas: function () { return allAreas(); },
+    _debug: function () { return { ix: IX ? IX.rows.length : 0, apts: APT ? APT.list.length : 0, areas: APT ? APT.areas.length : 0, build: BUILD }; },
+    _bench: function (q, n) {
+      if (!IX) return null;
+      var k = n || 20, t = nowMs(), r;
+      for (var i = 0; i < k; i++) r = searchOffers(q, {});
+      return { q: q, rows: IX.rows.length, avg: Math.round((nowMs() - t) / k), total: r ? r.total : 0, min: r ? r.min : null, med: r ? r.med : null };
+    }
+  };
+
+  boot();
+})();
