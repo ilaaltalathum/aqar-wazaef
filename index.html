@@ -1558,6 +1558,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 #adhanCard .nx{font-size:12px;line-height:1.5;margin-top:5px}
 #adhanCard .hint{display:none}
 #panel-islamic > #adSwitch{display:none !important}
+#islSectionsRow button.on{border:2px solid var(--brand) !important;background:var(--chip) !important;color:var(--ink) !important;box-shadow:inset 0 0 0 1px var(--brand)}
+#islSectionsRow button.on::after{content:" ✓";font-weight:900}
 #quranReader{max-width:none;scroll-margin-top:56px}
 @media (min-width:1024px){ #quranReader{max-width:1120px;margin-inline:auto} }
 #quranReader .qr-tabs{position:sticky;top:52px;z-index:6;background:var(--card)}
@@ -1565,6 +1567,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   main.wrap{width:min(100% - 2rem,1180px)}
   footer .wrap{width:min(100% - 2rem,1180px)}
   footer > p{max-width:1180px;margin-inline:auto}
+  #prayerBar{padding-inline:max(12px, calc((100% - 1180px) / 2))}
   #bottombar{inset-inline:auto;left:0;right:0;max-width:1180px;margin-inline:auto;border-radius:16px 16px 0 0}
 }
 #panel-islamic .go{min-height:44px}
@@ -1774,7 +1777,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1359-55e05b";
+  var BUILD = "2026-12-24-1406-f8c334";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10225,9 +10228,15 @@ var FXHJ=(function(){
     var b=document.createElement("button"); b.type="button"; b.className="go"; b.style.margin="0";
     b.textContent=x.label+(x.ready?"":" — قريبًا");
     if(!x.ready){ b.disabled=true; b.setAttribute("aria-disabled","true"); b.style.opacity=".55"; }
-    else b.onclick=function(){ if(x.go) x.go(); };
+    else b.onclick=function(){ if(x.go) x.go(); select(x.k); };
+    b.setAttribute("data-isl",x.k);
     box.appendChild(b);
   });
+  function select(k){
+    box.querySelectorAll('button').forEach(function(e){ e.classList.toggle('on', e.getAttribute('data-isl')===k); });
+  }
+  box.addEventListener('click',function(e){ var t=e.target.closest?e.target.closest('button'):null; if(t&&t.getAttribute('data-isl')) select(t.getAttribute('data-isl')); });
+  select('quran');
 })();
 </script>
 
