@@ -727,9 +727,10 @@
 </style>
 <style id="fxoff-css">
   /* ===== FX filters — offers tab ===== */
-  #panel-offers #storeChips,#panel-offers #delivChips,#panel-offers #catChips,
+  #panel-offers #storeChips,#panel-offers #delivChips,
   #panel-offers #discChips,#panel-offers #priceChips,#panel-offers #timeChips,
   #panel-offers #storesToggle{display:none !important}
+  #panel-offers:not(.ofull) #catChips{display:none !important}
   #panel-offers .filters{gap:8px}
   #panel-offers .chip.clearf,#panel-apts .chip.clearf{display:none !important}
   #panel-offers #liveProg:empty,#panel-offers #liveOut:empty{display:none !important}
@@ -1742,7 +1743,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1106-29a530";
+  var BUILD = "2026-12-24-1112-c1609c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
