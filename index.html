@@ -1101,6 +1101,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
 <link rel="stylesheet" href="theme-studio.css">
 <script src="theme-studio.js"></script>
+<link rel="stylesheet" href="tv/tv.css">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1564,6 +1565,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 #panel-tv{scroll-margin-top:56px}
 @media (min-width:1024px){ #quranReader{max-width:1120px;margin-inline:auto} }
 #quranReader .qr-tabs{position:sticky;top:52px;z-index:6;background:var(--card)}
+.zadgrid{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:700px){.zadgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.zadcard{display:flex;flex-direction:column;gap:4px;justify-content:center;min-height:44px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--chip);color:var(--ink);text-decoration:none}
+.zadcard b{font-size:14px;font-weight:900}
+.zadcard span{font-size:12px;font-weight:700;color:var(--muted)}
 @media (min-width:1024px){
   main.wrap{width:min(100% - 2rem,1180px)}
   footer .wrap{width:min(100% - 2rem,1180px)}
@@ -1624,12 +1630,12 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       </details>
     </div>
     <div class="card" id="zadBlock" style="margin:0 0 10px">
-      <div class="ititle" style="margin-bottom:6px">مواقع سلسلة «زاد»</div>
-      <div class="posted" style="margin-bottom:8px">كل واحد بلينكه الرسمي — اتأكدنا منه ٢٤ ديسمبر ٢٠٢٦ (HTTP ٢٠٠).</div>
-      <div class="acts" style="display:grid;grid-template-columns:1fr;gap:8px">
-        <a class="go" href="https://zad-huda-mirror.pages.dev/" target="_blank" rel="noopener">زاد الهدى ↗</a>
-        <a class="go" href="https://zad-musleh.pages.dev/" target="_blank" rel="noopener">زاد المصلح ↗</a>
-        <a class="go" href="https://zad-taqwa.pages.dev/" target="_blank" rel="noopener">زاد التقوى ↗</a>
+      <div class="ititle" style="margin-bottom:6px">سلسلة زاد</div>
+      <div class="posted" style="margin-bottom:8px">كل موقع بلينكه الرسمي — اتأكدنا منه ٢٤ ديسمبر ٢٠٢٦ (HTTP ٢٠٠).</div>
+      <div class="zadgrid">
+        <a class="zadcard" href="https://zad-huda-mirror.pages.dev/" target="_blank" rel="noopener noreferrer"><b>زاد الهدى</b><span>الموقع الرسمي ↗</span></a>
+        <a class="zadcard" href="https://zad-musleh.pages.dev/" target="_blank" rel="noopener noreferrer"><b>زاد المصلح</b><span>الموقع الرسمي ↗</span></a>
+        <a class="zadcard" href="https://zad-taqwa.pages.dev/" target="_blank" rel="noopener noreferrer"><b>زاد التقوى</b><span>الموقع الرسمي ↗</span></a>
       </div>
     </div>
     <div class="filters">
@@ -1778,7 +1784,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1432-e65c4a";
+  var BUILD = "2026-12-24-1434-e9d526";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10900,11 +10906,35 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   function bindQ(){ var q=box("duaQ"); if(q&&!q._w){ q._w=1; q.addEventListener("input",function(){ window.AQ_DUAS_SETQ(this.value); }); } }
   var _w0=wire; wire=function(){ _w0(); bindQ(); };
   window.AQ_ISL_WIRE=wire;
+  /* ترتيب قسم إسلامي: الأقسام ← التعريف ← محتوى القسم ← الأذان ← سلسلة زاد */
+  function orderPanel(){
+    var p=document.getElementById("panel-islamic"); if(!p) return;
+    var sec=document.getElementById("islSections");
+    var intro=document.getElementById("introBox");
+    var card=document.getElementById("adhanCard");
+    var zad=document.getElementById("zadBlock");
+    var chips=document.getElementById("islChips");
+    var meta=document.getElementById("islMeta");
+    var body=document.getElementById("islBody");
+    var qr=document.getElementById("quranReader");
+    var mounts=document.getElementById("islSecMounts");
+    var filters=p.querySelector(":scope > .filters");
+    var adwrap=document.getElementById("adWrap");
+    if(!sec||!intro||!card||!zad) return;
+    var content=document.getElementById("islContent");
+    if(!content){ content=document.createElement("div"); content.id="islContent"; }
+    [filters,chips,meta,body,qr,mounts,adwrap].forEach(function(n){ if(n && n.parentElement!==content) content.appendChild(n); });
+    [sec,intro,content,card,zad].forEach(function(n){ if(n) p.appendChild(n); });
+  }
+  /* الترتيب الجديد مقفول لحد ما محتوى القرآن (٤ تبويبات) يوصل — يتفتح بـ window.AQ_ISL_ORDER_ON */
+  if(window.AQ_ISL_ORDER_ON===true){ setTimeout(orderPanel,600); setTimeout(orderPanel,1800); setTimeout(orderPanel,3500); }
+  window.AQ_ISL_ORDER=orderPanel;
   function safeWire(){ try{ wire(); }catch(e){ try{ console.warn("isl wire",e&&e.message); }catch(_){} } }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",safeWire); else safeWire();
   setTimeout(safeWire,400); setTimeout(safeWire,1500);
 })();
 </script>
 
+<script src="tv.js" defer></script>
 </body>
 </html>
