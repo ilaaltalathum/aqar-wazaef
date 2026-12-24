@@ -1759,7 +1759,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1236-57113f";
+  var BUILD = "2026-12-24-1236-478887";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4782,8 +4782,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       if(chips){
         chips.innerHTML="";
         if(!pool.length){ var lg=el("div","fgroup"); lg.appendChild(el("span","flabel","بيحمّل…")); chips.appendChild(lg); box.innerHTML=""; return; }
-        var totK={gold:0,diamond:0,silver:0}, tot=0;
-        (meta2.shops||[]).forEach(function(s){ tot+=s.count||0; var kk=s.kinds||{}; totK.gold+=kk.gold||0; totK.diamond+=kk.diamond||0; totK.silver+=kk.silver||0; });
+        /* الشرائح تعدّ اللي المستخدم يوصله فعلًا (pool)، مش حجم الكتالوج — الرقم الكبير بيظهر كسياق في سطر العدّاد */
+        var totK={gold:0,diamond:0,silver:0}, tot=pool.length;
+        pool.forEach(function(x){ var k=x.kind||x.type; if(totK[k]!==undefined) totK[k]++; });
+        var catalogN=0; (meta2.shops||[]).forEach(function(s){ catalogN+=s.count||0; });
         var g1=el("div","fgroup"); g1.appendChild(el("span","flabel","النوع"));
         [{k:"all",l:"الكل",n:tot},{k:"gold",l:"ذهب",n:totK.gold},{k:"diamond",l:"ألماس",n:totK.diamond},{k:"silver",l:"فضة",n:totK.silver}].forEach(function(c){
           var b=el("button","chip"+(JWF.kind===c.k?" active":""),c.l+fmt(c.n));
@@ -4828,7 +4830,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         var shops=(meta2.shops||[]);
         var collapsed=shops.length>10 && !state.jwShopsOpen;
         (collapsed?shops.slice(0,10):shops).forEach(function(s){
-          var b=el("button","chip"+(JWF.shop===s.key?" active":""),(s.label||s.key)+fmt(s.count||0));
+          var _sn=pool.filter(function(x){ return (x.shop||x.shop_key||x.store)===s.key; }).length;
+          var b=el("button","chip"+(JWF.shop===s.key?" active":""),(s.label||s.key)+fmt(_sn));
           b.type="button"; b.onclick=function(){ JWF.shop=s.key; JWF.shown=60; JWF.loading=(s.label||s.key); try{ renderJewel(); }catch(e){} ensureJewelShop(s.key).then(function(){ JWF.loading=null; renderJewel(); }); }; g5.appendChild(b);
         });
         if(shops.length>10){
