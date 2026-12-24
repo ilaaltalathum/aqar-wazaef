@@ -1715,7 +1715,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0717-6f5f90";
+  var BUILD = "2026-12-24-0719-664ff8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8254,6 +8254,7 @@ var FXOFF=(function(){
     {ar:"باريس",en:"Paris",city:"Paris",country:"France"},
     {ar:"نيويورك",en:"New York",city:"New York",country:"United States"}
   ];
+  try{ window.AQ_CITIES=CITIES; }catch(e){}
   var NAMES={Fajr:["الفجر","Fajr"],Sunrise:["الشروق","Sunrise"],Dhuhr:["الظهر","Dhuhr"],Asr:["العصر","Asr"],Maghrib:["المغرب","Maghrib"],Isha:["العشاء","Isha"]};
   var ORDER=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"];
   var L=function(){ try{ return localStorage.getItem("aq_lang")==="en"?"en":"ar"; }catch(e){ return "ar"; } };
@@ -8311,7 +8312,7 @@ var FXOFF=(function(){
       var nm=cityName(c);
       if(nq && nm.toLowerCase().indexOf(nq)<0 && c.en.toLowerCase().indexOf(nq)<0) return;
       var b=document.createElement("button"); b.type="button"; b.textContent=nm;
-      b.onclick=function(){ try{ localStorage.setItem("aq_city",String(i)); localStorage.setItem("aq_city_manual","1"); }catch(e){} pop.classList.remove("open"); cityBtn.textContent=nm; load(true); };
+      b.onclick=function(){ try{ localStorage.setItem("aq_city",String(i)); localStorage.setItem("aq_city_manual","1"); }catch(e){} pop.classList.remove("open"); try{ window.dispatchEvent(new CustomEvent("aq-city")); }catch(e){} };
       listEl.appendChild(b);
     });
     if(!listEl.children.length){ var d=document.createElement("div"); d.style.cssText="opacity:.7;font-size:.8rem;padding:6px 8px"; d.textContent=T("مفيش مدينة بالاسم ده","No city matches"); listEl.appendChild(d); }
@@ -8373,6 +8374,7 @@ var FXOFF=(function(){
   searchEl.addEventListener("input",function(){ fillList(this.value); });
   document.addEventListener("click",function(ev){ if(!pop.contains(ev.target)&&ev.target!==cityBtn) pop.classList.remove("open"); });
   window.addEventListener("aq-lang",function(){ cityBtn.textContent=cityName(CITIES[cityIdx()]); renderNext(); tickClock(); });
+  window.addEventListener("aq-city",function(){ cityBtn.textContent=cityName(CITIES[cityIdx()]); load(true); });
   load(false);
   setInterval(function(){ tickClock(); renderNext(); },1000);
 })();
@@ -9834,5 +9836,481 @@ var FXHJ=(function(){
 <script src="lq-chat.js" defer></script>
 <script src="adhan/adhan.js"></script>
 <script src="adhkar.js" defer></script>
+<!-- ===== الطقس في الهيدر — حالة دلوقتي + توقع النهاردة + تنبيه (خبر بمصدره، وإلا تنبيه من التوقع) ===== -->
+<style id="aqwx-css">
+.wx-chip{position:relative;display:inline-flex;align-items:center;gap:5px;height:44px;padding:0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-weight:900;font-size:.74rem;line-height:1;cursor:pointer;flex:0 0 auto;-webkit-tap-highlight-color:transparent}
+.wx-chip:active{background:rgba(255,255,255,.24)}
+.wx-chip[hidden]{display:none}
+.wx-chip .wx-i{font-size:15px;line-height:1}
+.wx-chip .wx-t{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.wx-chip .wx-b{position:absolute;inset-block-start:-3px;inset-inline-end:-3px;width:10px;height:10px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px rgba(7,69,64,.95)}
+.wx-chip .wx-b.fc{background:#e9b949}
+.wx-mini{display:none;align-items:center;gap:4px;height:40px;padding:0 8px;border-radius:11px;flex:0 0 auto;cursor:pointer;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-weight:900;font-size:.72rem;line-height:1}
+header.top#hdr.is-min .wx-mini{display:inline-flex}
+.wx-mini .wx-b{width:6px;height:6px;border-radius:50%;background:#e5484d;flex:0 0 auto}
+.wx-mini .wx-b.fc{background:#e9b949}
+#wxSheet{position:fixed;z-index:196;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 54px -28px rgba(0,0,0,.6);padding:10px 12px 9px;font-size:.82rem;line-height:1.6;display:none;overflow:auto;overscroll-behavior:contain}
+#wxSheet.open{display:block}
+.wx-h{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.wx-city{font-weight:900;font-size:.95rem;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wx-chg,.wx-x{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-weight:800;font-size:.7rem;border-radius:999px;padding:4px 10px;cursor:pointer;flex:0 0 auto;white-space:nowrap}
+.wx-x{width:30px;height:30px;padding:0;border-radius:9px;font-size:.85rem;line-height:1}
+.wx-now{display:flex;align-items:center;gap:9px;padding:4px 0 2px}
+.wx-now .wx-big{font-size:1.75rem;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.wx-now .wx-emo{font-size:1.3rem;line-height:1}
+.wx-now .wx-cond{font-weight:900}
+.wx-now .wx-sub{font-size:.7rem;color:var(--muted);font-weight:700}
+.wx-line{font-size:.78rem;font-weight:700;margin:6px 0 0;padding:6px 8px;border-radius:10px;background:var(--chip)}
+.wx-line b{font-weight:900}
+.wx-sec{margin-top:9px;border-top:1px solid var(--line);padding-top:7px}
+.wx-tag{display:inline-block;font-size:.66rem;font-weight:900;border-radius:6px;padding:2px 7px;margin-bottom:3px}
+.wx-tag.news{background:rgba(229,72,77,.13);color:#c22b30;border:1px solid rgba(229,72,77,.32)}
+.wx-tag.fc{background:rgba(224,138,0,.15);color:#8a5200;border:1px solid rgba(224,138,0,.32)}
+html[data-theme="dark"] .wx-tag.news{color:#ff9a9d}
+html[data-theme="dark"] .wx-tag.fc{color:#ffcf8a}
+.wx-news-t{display:block;font-weight:900;font-size:.82rem;color:var(--ink);text-decoration:none;line-height:1.5}
+.wx-news-t:hover{text-decoration:underline}
+.wx-news-m{font-size:.68rem;color:var(--muted);font-weight:700;margin-top:2px}
+.wx-note{font-size:.66rem;color:var(--muted);font-weight:700;margin-top:3px}
+.wx-al{display:flex;gap:6px;align-items:baseline;font-size:.78rem;font-weight:700;padding:2px 0}
+.wx-al .wx-d{flex:0 0 auto;font-weight:900;color:var(--muted);font-size:.7rem;min-width:50px}
+.wx-al.sev .wx-t2{color:#c22b30}
+html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
+.wx-days{display:flex;gap:6px;margin-top:8px}
+.wx-day{flex:1 1 0;min-width:0;text-align:center;background:var(--chip);border-radius:10px;padding:5px 3px}
+.wx-day .n{font-size:.63rem;font-weight:900;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx-day .i{font-size:15px;display:block;line-height:1.5}
+.wx-day .t{font-size:.67rem;font-weight:900;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.wx-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:.62rem;color:var(--muted);font-weight:700}
+.wx-pick{margin-top:6px}
+.wx-pick input{width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:.8rem;margin:0 0 6px}
+.wx-list{max-height:200px;overflow:auto}
+.wx-list button{display:block;width:100%;text-align:start;border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:.8rem;font-weight:700;padding:7px 8px;border-radius:8px;cursor:pointer}
+.wx-list button:hover{background:rgba(11,107,99,.1)}
+.wx-list button[aria-current="true"]{background:var(--chip);font-weight:900}
+@media(max-width:400px){.wx-chip{padding:0 8px;font-size:.7rem}.wx-chip .wx-i{font-size:14px}}
+</style>
+<script id="aqwx-js">
+(function(){
+  "use strict";
+  if(window.__aqWx) return; window.__aqWx=true;
+  var HDR=document.getElementById("hdr"), TOP=HDR&&HDR.querySelector(".hdr-top");
+  if(!HDR||!TOP) return;
+  var THEME=document.getElementById("themeBtn"), COMPACT=document.getElementById("hdrCompact"), PB=document.getElementById("prayerBar");
+
+  /* ===== إعدادات ===== */
+  var TTL=30*60*1000;        /* كاش التوقع: نص ساعة */
+  var NEWS_TTL=30*60*1000;   /* كاش فحص الأخبار: نص ساعة */
+  var KEEP=6*60*60*1000;     /* أقدم قراءة محفوظة نعرضها (بوقتها) */
+  var NEWS_MAX_AGE=36*60*60*1000;  /* أقدم خبر يتحسب تنبيه */
+  var DAYS=4;
+  /* العتبات — كلها في مكان واحد ومكتوب في الواجهة إنها محسوبة من التوقع */
+  var TH={
+    rain:10, rainSev:20, rainProb:70,   /* مم/يوم · مم للشديد · احتمال % مع نص الكمية */
+    wind:40, windSev:55, gust:60, gustSev:90,   /* كم/س */
+    heat:38, heatSev:42,                /* °C */
+    dust:250, dustSev:600               /* ميكروجرام/م³ */
+  };
+  var RAIN_CODE=[65,67,82,95,96,99];
+  /* إحداثيات المدن — نفس مفاتيح CITIES بتاعة شريط الصلاة (c.city) */
+  var COORDS={
+    "Cairo":[30.0626,31.2497],"Alexandria":[31.2018,29.9158],"Giza":[30.0094,31.2086],
+    "Mansoura":[31.0409,31.3785],"Tanta":[30.7885,31.0019],"Asyut":[27.181,31.1837],
+    "Luxor":[25.6989,32.6421],"Aswan":[24.0908,32.8994],"Port Said":[31.2653,32.3019],
+    "Suez":[29.9737,32.5263],"Makkah":[21.4266,39.8256],"Madinah":[24.4686,39.6142],
+    "Riyadh":[24.6877,46.7219],"Jeddah":[21.4901,39.1862],"Dubai":[25.0772,55.3093],
+    "Doha":[25.2855,51.531],"Kuwait City":[29.367,47.9743],"Amman":[31.9552,35.945],
+    "Beirut":[33.8933,35.5016],"Istanbul":[41.0138,28.9497],"London":[51.5085,-0.1257],
+    "Paris":[48.8534,2.3488],"New York":[40.7143,-74.006]
+  };
+  var WMO={0:["صافي","Clear","☀️"],1:["صحو غالبًا","Mostly clear","🌤️"],2:["غيوم متفرقة","Partly cloudy","⛅"],3:["غائم","Cloudy","☁️"],
+    45:["شبورة","Fog","🌫️"],48:["شبورة","Rime fog","🌫️"],
+    51:["رش خفيف","Light drizzle","🌦️"],53:["رش","Drizzle","🌦️"],55:["رش غزير","Heavy drizzle","🌧️"],
+    56:["رش متجمد","Freezing drizzle","🌧️"],57:["رش متجمد","Freezing drizzle","🌧️"],
+    61:["مطر خفيف","Light rain","🌦️"],63:["مطر","Rain","🌧️"],65:["مطر غزير","Heavy rain","🌧️"],
+    66:["مطر متجمد","Freezing rain","🌧️"],67:["مطر متجمد","Freezing rain","🌧️"],
+    71:["تلج خفيف","Light snow","🌨️"],73:["تلج","Snow","🌨️"],75:["تلج غزير","Heavy snow","❄️"],77:["حبيبات تلج","Snow grains","🌨️"],
+    80:["رش متفرق","Showers","🌦️"],81:["رش غزير","Heavy showers","🌧️"],82:["رش عنيف","Violent showers","⛈️"],
+    85:["زخات تلج","Snow showers","🌨️"],86:["زخات تلج","Snow showers","❄️"],
+    95:["عاصفة رعدية","Thunderstorm","⛈️"],96:["رعدية بحبيبات","Thunderstorm, hail","⛈️"],99:["رعدية بحبيبات","Thunderstorm, hail","⛈️"]};
+
+  /* ===== أدوات ===== */
+  function L(){ try{ return localStorage.getItem("aq_lang")==="en"?"en":"ar"; }catch(e){ return "ar"; } }
+  function T(ar,en){ return L()==="en"?en:ar; }
+  function num(n){ var s=String(Math.round(n)); return L()==="en"?s:s.replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function wmo(c){ return WMO[c]||["—","—","🌡️"]; }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+
+  /* ===== المدن: نفس قائمة واختيار شريط الصلاة ===== */
+  function cities(){ return (window.AQ_CITIES&&window.AQ_CITIES.length)?window.AQ_CITIES:[]; }
+  function cityManual(){ return get("aq_city_manual")==="1"; }
+  function cairoIdx(){ var c=cities(); for(var i=0;i<c.length;i++){ if(String(c[i].city||"").toLowerCase()==="cairo") return i; } return 0; }
+  function cityIdx(){ if(!cityManual()) return cairoIdx(); var i=parseInt(get("aq_city")||"0",10); var c=cities(); return (i>=0&&i<c.length)?i:0; }
+  function city(){ var c=cities(); return c.length?c[cityIdx()]:null; }
+  function cityName(c){ return L()==="en"?c.en:c.ar; }
+
+  /* ===== الحالة والكاش ===== */
+  var st={data:null,stale:false,news:[],newsAt:0,newsFail:false};
+  (function(){
+    try{ var d=JSON.parse(get("aq_wx")||"null"); if(d&&d.daily&&d.cityKey) st.data=d; }catch(e){}
+    try{ var n=JSON.parse(get("aq_wx_news")||"null"); if(n&&n.at){ st.news=n.items||[]; st.newsAt=n.at; } }catch(e){}
+  })();
+  function saveWx(){ try{ localStorage.setItem("aq_wx",JSON.stringify(st.data)); }catch(e){} }
+  function saveNews(){ try{ localStorage.setItem("aq_wx_news",JSON.stringify({at:st.newsAt,items:st.news})); }catch(e){} }
+
+  /* ===== جلب التوقع ===== */
+  function geocode(c){
+    return fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(c.city)+"&count=5&language=en")
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){ var rs=j.results||[], m=null, i;
+        for(i=0;i<rs.length;i++){ if(rs[i].country===c.country){ m=rs[i]; break; } }
+        if(!m) m=rs[0]; if(!m) throw 0; return [m.latitude,m.longitude]; });
+  }
+  function loadWx(force){
+    var c=city(); if(!c) return;
+    if(!force && st.data && st.data.cityKey===c.city && (Date.now()-st.data.at)<TTL){ render(); return; }
+    var co=COORDS[c.city]||COORDS[c.en];
+    var p=co?Promise.resolve(co):geocode(c);
+    p.then(function(ll){
+      var q="latitude="+ll[0]+"&longitude="+ll[1]+"&timezone=auto&forecast_days="+DAYS;
+      var f1=fetch("https://api.open-meteo.com/v1/forecast?"+q+
+        "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,is_day"+
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max",
+        {cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); });
+      var f2=fetch("https://air-quality-api.open-meteo.com/v1/air-quality?"+q+"&hourly=dust",{cache:"no-store"})
+        .then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; });
+      Promise.all([f1.catch(function(){ return null; }),f2]).then(function(res){
+        var w=res[0], a=res[1];
+        if(w&&w.daily&&w.daily.time){
+          var dust={}, h=(a&&a.hourly)?a.hourly:null;
+          if(h&&h.time){ for(var i=0;i<h.time.length;i++){ var d=h.time[i].slice(0,10), v=h.dust?h.dust[i]:null;
+            if(v==null) continue; if(dust[d]==null||v>dust[d]) dust[d]=v; } }
+          st.data={at:Date.now(),cityKey:c.city,city:c,lat:ll[0],lon:ll[1],tz:(w.timezone||"UTC"),cur:w.current||null,daily:w.daily,dust:dust};
+          st.stale=false; saveWx();
+        } else if(st.data&&st.data.cityKey===c.city){ st.stale=true; }
+        render();
+      });
+    }).catch(function(){ if(st.data&&st.data.cityKey===c.city) st.stale=true; render(); });
+  }
+
+  /* ===== فحص الأخبار: جوجل نيوز (نسخة مصر، عربي) — مفيش مفتاح ومفيش فلوس ===== */
+  var NEWS_Q=[
+    "(تحذير OR تحذيرات OR تنبيه OR إنذار) (أمطار OR سيول OR رياح OR عاصفة OR حرارة OR برد OR أتربة OR غبار) مصر when:2d",
+    "(أمطار غزيرة OR سيول OR عاصفة ترابية OR موجة حارة OR موجة باردة OR رياح شديدة) مصر when:2d"
+  ];
+  function norm(s){
+    s=String(s||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"");
+    return s.replace(/أ/g,"ا").replace(/إ/g,"ا").replace(/آ/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي");
+  }
+  var FAM={rain:["امطار","مطر","سيول","رعد"],wind:["رياح","عاصف","هبوب"],
+           temp:["حراره","موجه حار","برد","بروده","صقيع","موجه بار"],
+           dust:["تراب","اتربه","غبار","انخفاض الرؤيه","الرؤيه الافقيه"]};
+  var SEV=["غزير","شديد","عنيف","قوي","كثيف","موجه","سيول","ذروه","عاصف","انخفاض الرؤيه","ارتفاع كبير"];
+  var CUE=["تحذير","تنبيه","انذار","يحذر","تحذر","حذرت","مخاطر"];
+  var EGY=["مصر","الجمهوريه","المحافظات","القاهره","الاسكندريه","الجيزه","الدلتا","الصعيد","السواحل","سيناء","البحر الاحمر","الوجه البحري","انحاء"];
+  function matchNews(title){
+    var n=norm(title), k, hit=false;
+    for(k in FAM){ if(FAM[k].some(function(w){ return n.indexOf(w)>=0; })){ hit=true; break; } }
+    if(!hit) return false;
+    if(!SEV.some(function(w){ return n.indexOf(w)>=0; })) return false;
+    if(!CUE.some(function(w){ return n.indexOf(w)>=0; })) return false;
+    return EGY.some(function(w){ return n.indexOf(w)>=0; });
+  }
+  function sourceOf(t){
+    var i=t.lastIndexOf(" - ");
+    return i>10?t.slice(i+3).trim():"جوجل نيوز";
+  }
+  function parseDate(s){
+    s=String(s||"").trim();
+    var t=Date.parse(s);
+    if(isFinite(t)) return t;
+    t=Date.parse(s.replace(" ","T")+"Z");
+    return isFinite(t)?t:NaN;
+  }
+  function parseRSS(xml){
+    var doc=new DOMParser().parseFromString(xml,"text/xml");
+    if(doc.getElementsByTagName("parsererror").length) throw 0;
+    var its=doc.getElementsByTagName("item"), out=[];
+    for(var i=0;i<its.length;i++){
+      var n=its[i], g=function(tag){ var e=n.getElementsByTagName(tag)[0]; return e?e.textContent:""; };
+      out.push({title:g("title"),pubDate:g("pubDate"),link:g("link"),source:g("source")});
+    }
+    return out;
+  }
+  function fetchFeed(q){
+    var inner="https://news.google.com/rss/search?q="+encodeURIComponent(q)+"&hl=ar&gl=EG&ceid=EG:ar";
+    /* 1) جسر JSON سريع (بدون مفتاح) */
+    return fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(inner)+"&count=20",{cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){ if(!j||j.status!=="ok"||!j.items) throw 0;
+        return j.items.map(function(it){ return {title:it.title,pubDate:it.pubDate,link:it.link,source:""}; }); })
+      .catch(function(){
+        /* 2) جسر احتياطي بيرجّع الـRSS نفسه */
+        return fetch("https://api.allorigins.win/get?url="+encodeURIComponent(inner),{cache:"no-store"})
+          .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+          .then(function(j){ return parseRSS((j&&j.contents)||""); });
+      });
+  }
+  function loadNews(force){
+    if(!force && st.newsAt && (Date.now()-st.newsAt)<NEWS_TTL){ render(); return; }
+    Promise.all(NEWS_Q.map(function(q){ return fetchFeed(q).catch(function(){ return null; }); })).then(function(lists){
+      var got=false, items=[];
+      lists.forEach(function(l){ if(l){ got=true; items=items.concat(l); } });
+      if(!got){ st.newsFail=true; render(); return; }   /* الشبكة فشلت: مفيش تنبيه كاذب */
+      var seen={}, out=[];
+      items.forEach(function(it){
+        var t=String(it.title||"").trim(); if(!t) return;
+        if(!matchNews(t)) return;
+        var ts=parseDate(it.pubDate);
+        if(!isFinite(ts)) return;
+        if(Date.now()-ts>NEWS_MAX_AGE) return;
+        var k=t.slice(0,50); if(seen[k]) return; seen[k]=1;
+        var src=String(it.source||"").trim()||sourceOf(t);
+        out.push({t:t,ts:ts,link:String(it.link||""),src:src});
+      });
+      out.sort(function(a,b){ return b.ts-a.ts; });
+      st.news=out.slice(0,3); st.newsAt=Date.now(); st.newsFail=false;
+      saveNews(); render();
+    });
+  }
+
+  /* ===== تنبيه من التوقع (احتياطي: يظهر بس لو مفيش خبر) ===== */
+  function fcAlerts(){
+    var d=st.data; if(!d||!d.daily||!d.daily.time) return [];
+    var out=[], n=Math.min(d.daily.time.length,DAYS);
+    for(var i=0;i<n;i++){
+      var iso=d.daily.time[i], code=d.daily.weather_code[i];
+      var tmax=d.daily.temperature_2m_max[i];
+      var mm=d.daily.precipitation_sum[i]||0, prob=d.daily.precipitation_probability_max[i]||0;
+      var w=d.daily.wind_speed_10m_max[i]||0, g=d.daily.wind_gusts_10m_max[i]||0;
+      var dust=(d.dust&&d.dust[iso]!=null)?d.dust[iso]:null;
+      if(mm>=TH.rain || RAIN_CODE.indexOf(code)>=0 || (mm>=TH.rain*0.5 && prob>=TH.rainProb))
+        out.push({i:i,iso:iso,k:"rain",sev:(mm>=TH.rainSev||code>=82),mm:mm,prob:prob,code:code});
+      if(w>=TH.wind || g>=TH.gust)
+        out.push({i:i,iso:iso,k:"wind",sev:(w>=TH.windSev||g>=TH.gustSev),w:w,g:g});
+      if(tmax>=TH.heat)
+        out.push({i:i,iso:iso,k:"heat",sev:(tmax>=TH.heatSev),tmax:tmax});
+      if(dust!=null && dust>=TH.dust)
+        out.push({i:i,iso:iso,k:"dust",sev:(dust>=TH.dustSev),dust:dust});
+    }
+    return out;
+  }
+  function alText(a){
+    if(a.k==="rain") return T("مطر غزير: "+num(a.mm)+" مم متوقعة · احتمال "+num(a.prob)+"٪","Heavy rain: "+num(a.mm)+" mm · "+num(a.prob)+"% chance");
+    if(a.k==="wind") return T("رياح شديدة: لحد "+num(a.w)+" كم/س"+(a.g>=TH.gust?" وهبّات "+num(a.g):""),"Strong wind: up to "+num(a.w)+" km/h"+(a.g>=TH.gust?", gusts "+num(a.g):""));
+    if(a.k==="heat") return T("حرارة عالية: العظمى "+num(a.tmax)+"°","High heat: "+num(a.tmax)+"°");
+    return T("عاصفة ترابية: تركيز تراب "+num(a.dust)+" · الرؤية ممكن تقل","Dust: concentration "+num(a.dust)+" · visibility may drop");
+  }
+  function newsAlert(){
+    if(!st.news||!st.news.length) return null;
+    var it=st.news[0];
+    return (Date.now()-it.ts<=NEWS_MAX_AGE)?it:null;
+  }
+  function dayLabel(i,iso){
+    if(i===0) return T("النهاردة","Today");
+    if(i===1) return T("بكرة","Tomorrow");
+    if(i===2) return T("بعد بكرة","In 2 days");
+    var d=new Date(iso+"T12:00:00");
+    if(L()==="en") return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()];
+    return ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"][d.getDay()];
+  }
+  function fmtWhen(ts){
+    var d=new Date(ts), now=new Date();
+    var sameDay=function(a,b){ return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate(); };
+    var y=new Date(now.getTime()-864e5);
+    var hm=new Intl.DateTimeFormat(L()==="en"?"en-GB":"ar-EG",{hour:"2-digit",minute:"2-digit",hour12:true}).format(d);
+    if(sameDay(d,now)) return T("النهاردة ","Today ")+hm;
+    if(sameDay(d,y)) return T("امبارح ","Yesterday ")+hm;
+    var dm=new Intl.DateTimeFormat(L()==="en"?"en-GB":"ar-EG",{day:"numeric",month:"short"}).format(d);
+    return dm+" · "+hm;
+  }
+
+  /* ===== الواجهة ===== */
+  var chip=document.createElement("button");
+  chip.type="button"; chip.id="wxChip"; chip.className="wx-chip";
+  chip.setAttribute("aria-expanded","false"); chip.setAttribute("aria-controls","wxSheet");
+  chip.innerHTML='<span class="wx-i"></span><span class="wx-t"></span><span class="wx-b" hidden></span>';
+  TOP.insertBefore(chip, THEME||null);
+
+  var mini=null;
+  if(COMPACT){
+    mini=document.createElement("button");
+    mini.type="button"; mini.className="wx-mini";
+    mini.innerHTML='<span class="wx-i"></span><span class="wx-t"></span><span class="wx-b" hidden></span>';
+    COMPACT.insertBefore(mini, document.getElementById("hdrCompactSearch")||null);
+  }
+  var sheet=document.createElement("div");
+  sheet.id="wxSheet"; sheet.setAttribute("role","dialog");
+  document.body.appendChild(sheet);
+  var picking=false;
+
+  function clock(ts){
+    try{ return new Intl.DateTimeFormat(L()==="en"?"en-GB":"ar-EG",{timeZone:(st.data&&st.data.tz)||undefined,hour:"2-digit",minute:"2-digit",hour12:true}).format(new Date(ts)); }
+    catch(e){ return new Date(ts).toTimeString().slice(0,5); }
+  }
+  function headline(t){ var i=t.lastIndexOf(" - "); return i>10?t.slice(0,i).trim():t; }
+
+  function render(){
+    var c=city(); if(!c) return;
+    var d=(st.data&&st.data.cityKey===c.city)?st.data:null;
+    if(!d || (Date.now()-d.at)>KEEP){ chip.hidden=true; if(mini) mini.hidden=true; return; }
+    chip.hidden=false; if(mini) mini.hidden=false;
+    var w0=wmo(d.cur?d.cur.weather_code:0);
+    var temp=num(d.cur&&d.cur.temperature_2m!=null?d.cur.temperature_2m:0)+"°";
+    var na=newsAlert(), fa=fcAlerts();
+    var old=(st.stale||(Date.now()-d.at)>TTL);
+    chip.querySelector(".wx-i").textContent=w0[2];
+    chip.querySelector(".wx-t").textContent=temp;
+    chip.style.opacity=old?".72":"";
+    chip.setAttribute("aria-label",T("الطقس في ","Weather in ")+cityName(c)+" — "+temp+" "+(L()==="en"?w0[1]:w0[0])+(na?" — "+T("فيه تنبيه من الأخبار","news alert"):""));
+    var b=chip.querySelector(".wx-b"); b.hidden=!(na||fa.length); b.className="wx-b"+(na?"":" fc");
+    if(mini){
+      mini.querySelector(".wx-i").textContent=w0[2];
+      mini.querySelector(".wx-t").textContent=temp;
+      mini.style.opacity=old?".72":"";
+      var mb=mini.querySelector(".wx-b"); mb.hidden=!(na||fa.length); mb.className="wx-b"+(na?"":" fc");
+    }
+    if(sheet.classList.contains("open")&&!picking) renderSheet();
+  }
+
+  function renderSheet(){
+    var c=city(); if(!c) return;
+    var d=(st.data&&st.data.cityKey===c.city)?st.data:null;
+    sheet.innerHTML="";
+    var h=el("div","wx-h");
+    h.appendChild(el("span","wx-city",cityName(c)));
+    var chg=el("button","wx-chg",T("تغيير المدينة","Change city")); chg.type="button";
+    chg.onclick=function(ev){ ev.stopPropagation(); openPick(); };
+    var x=el("button","wx-x","✕"); x.type="button"; x.setAttribute("aria-label",T("إغلاق","Close"));
+    x.onclick=function(ev){ ev.stopPropagation(); closeSheet(); };
+    h.appendChild(chg); h.appendChild(x); sheet.appendChild(h);
+    if(!d){ sheet.appendChild(el("div","wx-line",T("الطقس مش متاح دلوقتي.","Weather is unavailable right now."))); return; }
+
+    var cur=d.cur||{}, w0=wmo(cur.weather_code);
+    var now=el("div","wx-now");
+    now.appendChild(el("span","wx-emo",w0[2]));
+    now.appendChild(el("span","wx-big",num(cur.temperature_2m||0)+"°"));
+    var col=el("div");
+    col.appendChild(el("div","wx-cond",T("دلوقتي · ","Now · ")+(L()==="en"?w0[1]:w0[0])));
+    col.appendChild(el("div","wx-sub",T("رياح ","Wind ")+num(cur.wind_speed_10m||0)+T(" كم/س"," km/h")+" · "+T("رطوبة ","Humidity ")+num(cur.relative_humidity_2m||0)+"%"));
+    now.appendChild(col); sheet.appendChild(now);
+
+    var D=d.daily, code0=D.weather_code[0], c0=wmo(code0), prob=D.precipitation_probability_max[0]||0;
+    var line=el("div","wx-line");
+    line.appendChild(el("b",null,T("متوقع النهاردة: ","Today: ")));
+    line.appendChild(document.createTextNode((L()==="en"?c0[1]:c0[0])+" · "+T("العظمى ","High ")+num(D.temperature_2m_max[0])+"° "+T("والصغرى ","/ low ")+num(D.temperature_2m_min[0])+"° · "+T("الرياح ","wind ")+num(D.wind_speed_10m_max[0])+T(" كم/س"," km/h")+(prob>=20?" · "+T("احتمال مطر ","rain ")+num(prob)+"%":"")));
+    sheet.appendChild(line);
+
+    var na=newsAlert(), fa=fcAlerts(), sec;
+    if(na){
+      sec=el("div","wx-sec");
+      sec.appendChild(el("div","wx-tag news",T("تنبيه من الأخبار","From the news")));
+      var a=el("a","wx-news-t",headline(na.t));
+      a.href=na.link||"#"; a.target="_blank"; a.rel="noopener noreferrer";
+      sec.appendChild(a);
+      sec.appendChild(el("div","wx-news-m",na.src+" · "+fmtWhen(na.ts)));
+      sec.appendChild(el("div","wx-note",T("الخبر منقول من المصدر بلينكه وتاريخه.","From the source, with its link and date.")));
+      sheet.appendChild(sec);
+    } else if(fa.length){
+      sec=el("div","wx-sec");
+      sec.appendChild(el("div","wx-tag fc",T("تنبيه من التوقع","Forecast notice")));
+      fa.slice(0,3).forEach(function(al){
+        var row=el("div","wx-al"+(al.sev?" sev":""));
+        row.appendChild(el("span","wx-d",dayLabel(al.i,al.iso)));
+        row.appendChild(el("span","wx-t2",alText(al)));
+        sec.appendChild(row);
+      });
+      sec.appendChild(el("div","wx-note",T("محسوب من التوقع بعتبات ثابتة في الموقع (مطر "+num(TH.rain)+" مم · رياح "+num(TH.wind)+" كم/س · حرارة "+num(TH.heat)+"° · تراب "+num(TH.dust)+") — مش تحذير رسمي.","Computed from the forecast with fixed thresholds — not an official warning.")));
+      sheet.appendChild(sec);
+    }
+
+    var days=el("div","wx-days");
+    for(var i=1;i<Math.min(D.time.length,DAYS);i++){
+      var dd=el("div","wx-day");
+      dd.appendChild(el("span","n",dayLabel(i,D.time[i])));
+      dd.appendChild(el("span","i",wmo(D.weather_code[i])[2]));
+      dd.appendChild(el("span","t",num(D.temperature_2m_max[i])+"° / "+num(D.temperature_2m_min[i])+"°"));
+      days.appendChild(dd);
+    }
+    sheet.appendChild(days);
+
+    var foot=el("div","wx-foot");
+    foot.appendChild(el("span",null,(st.stale||(Date.now()-d.at)>TTL)?T("آخر قراءة محفوظة "+clock(d.at),"Saved reading "+clock(d.at)):T("آخر تحديث "+clock(d.at),"Updated "+clock(d.at))));
+    foot.appendChild(el("span",null,st.newsFail&&!st.news.length?T("فحص الأخبار متعطل دلوقتي","News check unavailable"):"Open-Meteo"));
+    sheet.appendChild(foot);
+  }
+
+  function openPick(){
+    picking=true; sheet.innerHTML="";
+    var h=el("div","wx-h");
+    h.appendChild(el("span","wx-city",T("اختار المدينة","Choose city")));
+    var x=el("button","wx-x","✕"); x.type="button"; x.setAttribute("aria-label",T("إغلاق","Close"));
+    x.onclick=function(ev){ ev.stopPropagation(); closeSheet(); };
+    h.appendChild(x);
+    var wrap=el("div","wx-pick");
+    var inp=document.createElement("input"); inp.type="search"; inp.placeholder=T("دوّر على مدينة…","Search a city…");
+    var list=el("div","wx-list");
+    function fill(){
+      list.innerHTML="";
+      var q=(inp.value||"").trim().toLowerCase(), cur=cityIdx();
+      cities().forEach(function(c,i){
+        var nm=cityName(c);
+        if(q && nm.toLowerCase().indexOf(q)<0 && c.en.toLowerCase().indexOf(q)<0) return;
+        var bt=el("button",null,nm); bt.type="button";
+        if(i===cur) bt.setAttribute("aria-current","true");
+        bt.onclick=function(ev){ ev.stopPropagation(); pick(i); };
+        list.appendChild(bt);
+      });
+    }
+    inp.addEventListener("input",fill);
+    wrap.appendChild(inp); wrap.appendChild(list);
+    sheet.appendChild(h); sheet.appendChild(wrap);
+    fill(); place();
+    setTimeout(function(){ try{ inp.focus(); }catch(e){} },60);
+  }
+  function pick(i){
+    picking=false;
+    set("aq_city",String(i)); set("aq_city_manual","1");
+    try{ window.dispatchEvent(new CustomEvent("aq-city")); }catch(e){}
+  }
+
+  function place(){
+    var r=(chip.offsetWidth?chip:mini).getBoundingClientRect();
+    var W=Math.min(340,window.innerWidth-16);
+    sheet.style.width=W+"px";
+    var top=r.bottom+8;
+    if(PB){ var pr=PB.getBoundingClientRect(); if(pr.bottom>0&&pr.bottom<window.innerHeight*0.6) top=Math.max(top,pr.bottom+8); }
+    var maxH=Math.max(220,window.innerHeight-top-12);
+    sheet.style.maxHeight=maxH+"px";
+    sheet.style.top=Math.round(top)+"px";
+    sheet.style.left=Math.round(Math.min(Math.max(8,r.left+r.width/2-W/2),window.innerWidth-W-8))+"px";
+  }
+  function openSheet(){ renderSheet(); sheet.classList.add("open"); chip.setAttribute("aria-expanded","true"); place(); }
+  function closeSheet(){ picking=false; sheet.classList.remove("open"); chip.setAttribute("aria-expanded","false"); }
+  function toggle(){ if(sheet.classList.contains("open")) closeSheet(); else openSheet(); }
+
+  chip.onclick=function(ev){ ev.stopPropagation(); toggle(); };
+  if(mini) mini.onclick=function(ev){ ev.stopPropagation(); toggle(); };
+  document.addEventListener("click",function(ev){
+    if(sheet.classList.contains("open") && !sheet.contains(ev.target) && !chip.contains(ev.target) && (!mini||!mini.contains(ev.target))) closeSheet();
+  });
+  document.addEventListener("keydown",function(ev){ if(ev.key==="Escape") closeSheet(); });
+  window.addEventListener("resize",function(){ if(sheet.classList.contains("open")) place(); });
+  window.addEventListener("aq-lang",function(){ render(); if(sheet.classList.contains("open")&&!picking) renderSheet(); });
+  window.addEventListener("aq-city",function(){ picking=false; renderSheet(); loadWx(true); });
+
+  /* ===== البداية ===== */
+  var tries=0;
+  function boot(){
+    if(!cities().length){ if(tries++<25) return setTimeout(boot,120); return; }
+    render(); loadWx(false); loadNews(false);
+    setInterval(function(){ if(document.hidden) return; loadWx(false); loadNews(false); },30*60*1000);
+  }
+  boot();
+})();
+</script>
+
 </body>
 </html>

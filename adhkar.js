@@ -44,6 +44,12 @@
    ".adempty{font-size:.82rem;color:var(--muted);font-weight:700;padding:10px 2px}",
    "#adRem{position:fixed;inset-inline-end:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:135;display:none;align-items:center;gap:8px;padding:0 12px 0 10px;height:46px;border:0;border-radius:999px;background:var(--brand-2);color:#fff;font-family:inherit;font-weight:900;font-size:.82rem;cursor:pointer;box-shadow:0 14px 30px -14px rgba(8,38,36,.7)}",
    "#adRem.on{display:inline-flex}",
+   "#adRem{position:fixed}",
+   "#adRem .addot{position:absolute;top:-3px;inset-inline-end:-3px;width:11px;height:11px;border-radius:50%;background:#ff4d4f;border:2px solid #fff;display:none}",
+   "#adRem.hasdot .addot{display:block}",
+   "@keyframes adPulse{0%{transform:scale(1)}22%{transform:scale(1.07)}46%{transform:scale(1)}68%{transform:scale(1.07)}100%{transform:scale(1)}}",
+   "#adRem.pulse{animation:adPulse 1.5s ease-in-out 3}",
+   "@media (prefers-reduced-motion: reduce){#adRem.pulse{animation:none}}",
    "#adRem .adic{width:22px;height:22px;flex:0 0 auto;display:block}",
    "#adRem .adx{width:22px;height:22px;flex:0 0 auto;border-radius:50%;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;line-height:1;margin-inline-start:2px}",
    "@media(max-width:360px){#adRem{font-size:.76rem;padding:0 10px 0 8px;height:44px}}",
@@ -256,12 +262,15 @@
   }
   function periodNow(){
     if(!pc.timings) return null;
-    var n=nowMins(), f=mins(pc.timings.Fajr), sr=mins(pc.timings.Sunrise), asr=mins(pc.timings.Asr);
-    var duha=Math.min(sr+20, f+300);
-    if(n>=f && n<duha) return "m";
-    if(n>=asr) return "e";
-    return null;
+    var n=nowMins(), f=mins(pc.timings.Fajr), dh=mins(pc.timings.Dhuhr), asr=mins(pc.timings.Asr);
+    if(n>=f && n<dh) return "m";   /* الصبح: من الفجر لحد الظهر */
+    if(n>=asr) return "e";         /* المساء: من العصر لحد نص الليل */
+    return null;                   /* بين الظهر والعصر: مفيش أيقونة */
   }
+  var SEEN="ad_seen";
+  function seen(p){ try{ var s=JSON.parse(localStorage.getItem(SEEN)||"null"); return !!(s&&s.d===dateKey()&&s.p===p); }catch(e){ return false; } }
+  function markSeen(p){ try{ localStorage.setItem(SEEN,JSON.stringify({d:dateKey(),p:p})); }catch(e){} }
+  var lastKey="";
   var SUN='<svg class="adic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>';
   var MOON='<svg class="adic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.9 6.9 0 0 0 10.4 10.4z"/></svg>';
 
@@ -300,7 +309,7 @@
     var base=barH()+10, top=null;
     try{ top=findFloat(); }catch(e){}
     var b=base;
-    if(top){ b=Math.max(base, window.innerHeight-top.top+12); }
+    if(top){ b=Math.ceil(Math.max(base, window.innerHeight-top.top+12)); }
     rem.style.bottom=b+"px";
   }
 
@@ -316,10 +325,12 @@
     if(rem) return;
     rem=document.createElement("button");
     rem.type="button"; rem.id="adRem"; rem.setAttribute("aria-label","الأذكار");
-    rem.innerHTML='<span class="adic"></span><span class="adlb"></span><span class="adx" aria-hidden="true">×</span>';
+    rem.innerHTML='<span class="adic"></span><span class="adlb"></span><span class="addot" aria-hidden="true"></span><span class="adx" aria-hidden="true">×</span>';
     rem.addEventListener("click",function(e){
       var p=periodNow(); 
       if(e.target&&e.target.className==="adx"){ if(p) dismiss(p); updateRem(true); return; }
+      if(p) markSeen(p);
+      rem.classList.remove("hasdot");
       var t=document.querySelector('.tab[data-tab="islamic"]');
       if(t) t.click();
       setTimeout(function(){ openAdhkar(p||"m"); },60);
@@ -331,12 +342,20 @@
     if(!pc.timings){ fetchPrayer(); }
     var p=periodNow();
     buildRem();
-    if(!p||dismissed(p)){ rem.classList.remove("on"); return; }
-    var isM=(p==="m");
+    if(!p||dismissed(p)){ rem.classList.remove("on"); rem.classList.remove("pulse"); rem.classList.remove("hasdot"); return; }
+    var isM=(p==="m"), key=dateKey()+"-"+p;
     rem.querySelector(".adic").innerHTML=isM?SUN:MOON;
     rem.querySelector(".adlb").textContent=isM?T("أذكار الصباح","Morning adhkar"):T("أذكار المساء","Evening adhkar");
     rem.setAttribute("aria-label",isM?"أذكار الصباح":"أذكار المساء");
     rem.classList.add("on");
+    if(key!==lastKey){
+      lastKey=key;
+      rem.classList.remove("pulse");
+      void rem.offsetWidth;
+      rem.classList.add("pulse");
+      setTimeout(function(){ if(rem) rem.classList.remove("pulse"); },5200);
+    }
+    if(seen(p)) rem.classList.remove("hasdot"); else rem.classList.add("hasdot");
     placeRem();
   }
   function boot(){
