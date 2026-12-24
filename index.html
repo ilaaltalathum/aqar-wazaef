@@ -1777,7 +1777,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1410-663104";
+  var BUILD = "2026-12-24-1415-347032";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10885,10 +10885,17 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
     var row=box("islSectionsRow");
     if(row){ row.innerHTML=""; S.forEach(function(x){
       var b=el("button","go"+(x.ready?"":" alt"),x.label+(x.ready?"":" — قريبًا")); b.type="button";
-      if(!x.ready){ b.disabled=true; b.style.opacity=".55"; } else b.onclick=function(){ if(x.go) x.go(); };
+      b.setAttribute("data-isl",x.k);
+      if(!x.ready){ b.disabled=true; b.style.opacity=".55"; } else b.onclick=function(){ if(x.go) x.go(); selectIsl(x.k); };
       row.appendChild(b);
-    }); }
+    }); selectIsl(window.__islSel||"quran"); }
   }
+  function selectIsl(k){
+    window.__islSel=k;
+    var row=document.getElementById("islSectionsRow"); if(!row) return;
+    Array.prototype.forEach.call(row.querySelectorAll("button"),function(e){ e.classList.toggle("on", e.getAttribute("data-isl")===k); });
+  }
+  window.AQ_ISL_SELECT=selectIsl;
   function bindQ(){ var q=box("duaQ"); if(q&&!q._w){ q._w=1; q.addEventListener("input",function(){ window.AQ_DUAS_SETQ(this.value); }); } }
   var _w0=wire; wire=function(){ _w0(); bindQ(); };
   window.AQ_ISL_WIRE=wire;
