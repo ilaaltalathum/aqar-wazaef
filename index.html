@@ -1684,7 +1684,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0714-2047fd";
+  var BUILD = "2026-12-24-0714-09cd1b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4299,6 +4299,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         }
         box.appendChild(c);
       });
+      try{ TABTOTAL.gold=all.length; TOTAL.gold=all.length; updateTabCounts(); }catch(e){}   /* العدّاد = اللي بيترسم فعلًا */
       var gc=$("goldCount");
       if(gc){
         gc.innerHTML="";
