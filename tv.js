@@ -61,8 +61,8 @@
         '<button type="button" id="tvNewTab">تاب جديد</button><button type="button" id="tvClose">إغلاق</button></div>' +
         '<video id="tvVideo" playsinline controls></video><div class="msg" id="tvMsg"></div></div>' +
       '<div class="tvsheet" id="tvSheet"><div class="box"><h4>الفلاتر</h4>' +
-        '<label style="font-size:.74rem;font-weight:800;color:var(--muted)">اللغة</label><select id="shLang"></select>' +
-        '<label style="font-size:.74rem;font-weight:800;color:var(--muted)">الجودة</label><select id="shQual"></select>' +
+        '<label style="font-size:12px;font-weight:800;color:var(--muted)">اللغة</label><select id="shLang"></select>' +
+        '<label style="font-size:12px;font-weight:800;color:var(--muted)">الجودة</label><select id="shQual"></select>' +
         '<button type="button" class="go" id="shGo">تم</button></div></div>';
     sec.querySelectorAll('.tvsub button').forEach(function (b) {
       b.onclick = function () { ST.view = b.getAttribute('data-v'); render(); };
@@ -333,7 +333,7 @@
 
     var h = '<div class="tvfilters"><div class="tvrow">' +
       '<b style="font-size:.9rem">جدول المباريات</b>' +
-      '<span style="font-size:.72rem;color:var(--muted);font-weight:700">بتوقيت القاهرة · المصدر: ' +
+      '<span style="font-size:12px;color:var(--muted);font-weight:700">بتوقيت القاهرة · المصدر: ' +
       '<a href="' + esc(SPORT.src) + '" target="_blank" rel="noopener noreferrer" style="color:var(--brand)">' + esc(SPORT.srcName) + '</a></span></div></div>';
     h += '<div class="tvsport">';
 
