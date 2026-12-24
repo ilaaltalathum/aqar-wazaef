@@ -190,6 +190,8 @@
     var sw=$("adSwitch");
     if(sw) sw.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-adm")==="q"); });
   }
+  window.AQ_ADH_OPEN=function(){ try{ openAdhkar(); }catch(e){} };
+  window.AQ_ADH_QURAN=function(){ try{ openQuran(); }catch(e){} };
   function build(){
     panel=$("panel-islamic"); if(!panel||$("adWrap")) return;
     injectCSS();
