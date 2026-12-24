@@ -1,35 +1,35 @@
 {
  "base": "EGP",
- "as_of": "2026-12-24T13:30:00+02:00",
+ "as_of": "2026-12-24T14:04:00+02:00",
  "source": "iSagha",
  "source_url": "https://market.isagha.com/prices/currencies",
  "rates": {
   "usd": {
-   "buy": 53.89,
-   "sell": 53.99,
+   "buy": 53.91,
+   "sell": 54.01,
    "source_url": "https://market.isagha.com/prices/currencies",
-   "price_changed_at": "2026-12-24T13:30:00+02:00",
+   "price_changed_at": "2026-12-24T14:04:00+02:00",
    "static_hours": 0.1
   },
   "sar": {
-   "buy": 14.36,
-   "sell": 14.39,
+   "buy": 14.37,
+   "sell": 14.4,
    "source_url": "https://market.isagha.com/prices/currencies",
-   "price_changed_at": "2026-12-24T13:30:00+02:00",
+   "price_changed_at": "2026-12-24T14:04:00+02:00",
    "static_hours": 0.1
   },
   "aed": {
-   "buy": 14.67,
-   "sell": 14.7,
+   "buy": 14.68,
+   "sell": 14.71,
    "source_url": "https://market.isagha.com/prices/currencies",
-   "price_changed_at": "2026-12-24T13:30:00+02:00",
+   "price_changed_at": "2026-12-24T14:04:00+02:00",
    "static_hours": 0.1
   },
   "kwd": {
-   "buy": 172.39,
-   "sell": 172.71,
+   "buy": 172.46,
+   "sell": 172.78,
    "source_url": "https://market.isagha.com/prices/currencies",
-   "price_changed_at": "2026-12-24T13:30:00+02:00",
+   "price_changed_at": "2026-12-24T14:04:00+02:00",
    "static_hours": 0.1
   },
   "eur": {
@@ -37,16 +37,16 @@
    "sell": 57.67,
    "source_url": "https://sarflive.com/currencies/eur",
    "price_changed_at": "2026-12-24T05:01:00+02:00",
-   "static_hours": 8.6
+   "static_hours": 9.1
   }
  },
- "usd_egp": 53.99,
- "sar_egp": 14.39,
+ "usd_egp": 54.01,
+ "sar_egp": 14.4,
  "usd": 0.01852,
- "sar": 0.06949,
- "read_at": "2026-12-24T13:38+02:00",
+ "sar": 0.06944,
+ "read_at": "2026-12-24T14:09+02:00",
  "eur_source": "https://sarflive.com/currencies/eur",
- "eur_read_at": "2026-12-24T13:38+02:00",
+ "eur_read_at": "2026-12-24T14:09+02:00",
  "note": "buy/sell = سعر السوق مقابل الجنيه المصري · يورو من البنك المركزي عبر sarflive",
  "stale_warning": true
 }
