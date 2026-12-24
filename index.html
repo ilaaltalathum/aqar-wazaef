@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1204-0a5a91";
+  var BUILD = "2026-12-24-1207-eb294a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4368,32 +4368,44 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     host.appendChild(min);
     var out=document.createElement("div"); out.style.cssText="margin-top:10px"; host.appendChild(out);
     function paint(){ ks.forEach(function(k){ var b=btns[k]; var on=(k===st.k); b.style.background=on?"var(--brand)":"var(--card)"; b.style.color=on?"#fff":"var(--ink)"; b.style.borderColor=on?"var(--brand)":"var(--line)"; }); }
-    function num(v){
-      var n=null;
-      try{ n=parseNum(v); }catch(e){ n=null; }
-      if(n===null||!isFinite(n)||n<0) return null; return n;
+    var DIG={"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9","٫":".","٬":"","،":""};
+    function gcParse(v){
+      var t=String(v==null?"":v).replace(/[\u0660-\u0669\u066B\u066C\u060C]/g,function(c){ return (DIG[c]!==undefined)?DIG[c]:c; }).replace(/[^0-9.]/g,"");
+      var n=parseFloat(t); return (isFinite(n)&&n>=0)?n:null;
     }
-    function wl(w){ return arNum(w,(Math.round(w*100)%100)?2:0); }
+    function gcNum(n,dec){
+      var f=Number(n).toFixed(dec===undefined?2:dec).split(".");
+      f[0]=f[0].replace(/\B(?=(\d{3})+(?!\d))/g,"\u066C");
+      return f.join("\u066B").replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+    }
+    function gcMoney(n){ return gcNum(n,2); }
+    function num(v){ return gcParse(v); }
+    function wl(w){ return gcNum(w,(Math.round(w*100)%100)?2:0); }
+    function readLabel(iso){
+      var t=String(iso||""); var m=t.match(/T(\d{2}):(\d{2})/); if(!m) return "";
+      var hh=Number(m[1]), mm=m[2]; var h12=hh%12; if(h12===0) h12=12;
+      return gcNum(h12,0)+":"+String(mm).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; })+(hh<12?" ص":" م");
+    }
     function calc(){
       st.w=win.value; st.m=min.value;
       var w=num(win.value), m=num(min.value); if(m===null) m=0;
       var p=kar[st.k]; out.innerHTML="";
       if(w===null||w<=0){ out.appendChild(el("div","empty","اكتب الوزن بالجرام عشان نحسب.")); return; }
       var total=w*p.sell + m*w, back=w*p.buy;
-      var big=document.createElement("div"); big.textContent=fmtMoney(total);
+      var big=document.createElement("div"); big.textContent=gcMoney(total);
       big.style.cssText="font-size:1.7rem;font-weight:900;color:var(--brand);margin:4px 0 2px"; out.appendChild(big);
       var det=document.createElement("div");
-      det.textContent=wl(w)+" جم × "+fmtMoney(p.sell)+(m>0?(" + مصنعية "+fmtMoney(m)+" × "+wl(w)+" جم"):"")+" = "+fmtMoney(total);
+      det.textContent=wl(w)+" جم × "+gcMoney(p.sell)+(m>0?(" + مصنعية "+gcMoney(m)+" × "+wl(w)+" جم"):"")+" = "+gcMoney(total);
       det.style.cssText="font-size:.78rem;color:var(--muted);font-weight:700"; out.appendChild(det);
       var b2=document.createElement("div");
-      b2.textContent="لو هتبيع: "+fmtMoney(back)+" ("+wl(w)+" جم × "+fmtMoney(p.buy)+")";
+      b2.textContent="لو هتبيع: "+gcMoney(back)+" ("+wl(w)+" جم × "+gcMoney(p.buy)+")";
       b2.style.cssText="font-size:.84rem;font-weight:800;margin-top:8px"; out.appendChild(b2);
       if(G.as_of){ var age=Date.now()-Date.parse(G.as_of); if(isFinite(age)&&age>3600000){ var wd=document.createElement("div"); wd.textContent="السعر من قراءة قديمة — اتأكد قبل ما تحسب."; wd.style.cssText="font-size:.78rem;font-weight:800;color:#92400e;background:#fef3c7;border-radius:10px;padding:6px 8px;margin-top:8px"; out.appendChild(wd); } }
       var src=document.createElement("div"); src.style.cssText="font-size:.72rem;color:var(--muted);margin-top:8px";
       src.appendChild(document.createTextNode("السعر من "));
       if(G.source_url){ var a=document.createElement("a"); a.href=G.source_url; a.target="_blank"; a.rel="noopener nofollow"; a.textContent=G.source||"المصدر"; a.style.cssText="color:var(--brand);font-weight:800;text-decoration:underline"; src.appendChild(a); }
       else { src.appendChild(document.createTextNode(G.source||"مصدر غير معلن")); }
-      if(G.as_of) src.appendChild(document.createTextNode(" · قراءة "+seenLabel(G.as_of)));
+      if(G.as_of) src.appendChild(document.createTextNode(" · قراءة "+readLabel(G.as_of)));
       out.appendChild(src);
     }
     win.addEventListener("input",calc); min.addEventListener("input",calc);
