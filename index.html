@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0744-7b689d";
+  var BUILD = "2026-12-24-0746-0768f1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1776,7 +1776,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   function fileRequest(kind, q, scope){
     var body={kind:kind||"all", query:q||null, note:scope?("scope: "+scope):"طلب من زرار التحديث"};
-    return fetch(SB_URL+"/rest/v1/search_requests",{method:"POST",headers:Object.assign({Prefer:"return=representation"},sbHeaders()),body:JSON.stringify(body)})
+    return fetch(SB_URL+"/rest/v1/search_requests",{method:"POST",headers:Object.assign({Prefer:"return=minimal"},sbHeaders()),body:JSON.stringify(body)})
       .then(function(r){
         return r.text().then(function(t){
           var id=null; try{ var j=JSON.parse(t); id=(j&&j[0]&&j[0].id)||null; }catch(e){}
@@ -5658,7 +5658,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     var q=($("qused").value||"").trim();
     if(!q) return;
     var box=$("usedBody"); box.innerHTML='<div class="empty">بنسجّل طلبك…</div>';
-    fetch(SB_URL+"/rest/v1/search_requests",{method:"POST",headers:Object.assign({Prefer:"return=representation"},sbHeaders()),
+    fetch(SB_URL+"/rest/v1/search_requests",{method:"POST",headers:Object.assign({Prefer:"return=minimal"},sbHeaders()),
       body:JSON.stringify({kind:"used",query:q,note:"طلب من تاب مستعمل",handled:false})})
       .then(function(r){ return r.text().then(function(t){ var id=null; try{ id=JSON.parse(t)[0].id; }catch(e){} return {ok:r.ok,status:r.status,id:id}; }); })
       .then(function(res){
