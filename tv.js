@@ -260,6 +260,14 @@
       c.type = 'button'; c.onclick = function () { ST.cat = k; ST.page = 1; renderChannels(b); };
       cc.appendChild(c);
     });
+
+    var catSum = 0; catList.forEach(function (k) { catSum += cats[k]; });
+    var uniq = ST.onlyOn ? onCount : ROWS.length;
+    if (catSum > uniq) {
+      var note = el('div', 'tvcatnote', 'المجموع ' + ARNUM(uniq) + ' — فيه قناة بتظهر في أكتر من قسم');
+      note.style.cssText = 'font-size:12px;font-weight:700;color:var(--muted);margin:4px 2px 0;width:100%;line-height:1.5';
+      cc.appendChild(note);
+    }
     $('#tvBack').onclick = function () { ST.cc = null; ROWS = null; render(); };
     $('#tvOn').onclick = function () { ST.onlyOn = !ST.onlyOn; ST.page = 1; renderChannels(b); };
     $('#tvQ').oninput = function () { ST.q = this.value; ST.page = 1; renderList(); };
