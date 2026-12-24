@@ -1092,7 +1092,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #panel-govjobs .row2,#panel-govsvc .row2{flex-wrap:nowrap;align-items:center;margin:0 !important;}
   #goldCount{flex-wrap:nowrap !important;overflow:hidden;}
   #goldCount > span:first-child{white-space:nowrap;}
-  #goldMeta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+  #goldMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
+  #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 </head>
 <body>
@@ -1679,7 +1680,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0101-6c65dc";
+  var BUILD = "2026-12-24-0612-ae3e58";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3991,7 +3992,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         sel.onchange=function(){ FXF.sort=this.value; renderFx(); };
         gc.appendChild(sel);
       }
-      metaLine("fxMeta", j.as_of, j.source);
+      metaLine("fxMeta", (fj&&fj.as_of)?fj.as_of:j.as_of, j.source);
       arabize(box);
       try{ refreshClearButtons(); }catch(e){}
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل أسعار العملات دلوقتي.</div>'; });
@@ -4240,7 +4241,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         gc.appendChild(sel);
       }
       metaLine("goldMeta", j.as_of, j.source, j.source_url);
-      try{ var _gc=$("goldCount"), _gm=$("goldMeta"); if(_gc&&_gm&&_gm.parentNode!==_gc){ _gc.appendChild(_gm); _gm.style.cssText="font-size:.72rem;margin:0;color:var(--muted)"; } }catch(e){}
+      try{ var _gc=$("goldCount"), _gm=$("goldMeta"); if(_gc&&_gm&&_gm.parentNode===_gc){ _gc.parentNode.insertBefore(_gm,_gc.nextSibling); } if(_gm){ _gm.style.cssText="font-size:.72rem;margin:2px 0 8px;color:var(--muted);white-space:normal;overflow:visible;width:100%"; } }catch(e){}
       loadJson("gold-history.json").then(function(h){
         var gh=$("goldHist"); if(gh) gh.hidden=true;
       renderGoldChart();
