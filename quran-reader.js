@@ -199,7 +199,7 @@
       + '.qr-pagenav .qr-btn{flex:1 1 auto}'
       + '.qr-pagenav .pg{font-size:13px;font-weight:800;min-width:96px;text-align:center;font-variant-numeric:tabular-nums}'
       + '.qr-text{margin:10px 0 0;border-top:1px solid var(--qrc);padding-top:8px}'
-      + '.qr-text summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--qra);min-height:44px;display:flex;align-items:center}'
+      + '.qr-text summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--qra);min-height:36px;display:flex;align-items:center}'
       + '.qr-text .t{font-size:17px;line-height:2;margin:6px 0 0}'
       + '.qr-text .t .n{color:var(--qra);font-size:12px;font-weight:800;margin:0 2px}'
       + '.qr-plan{border:1px solid var(--qrc);border-radius:14px;padding:10px 12px;margin:0 0 8px;background:var(--qrs)}'
@@ -243,7 +243,7 @@
   }
   function loadReciters() {
     var inline = document.getElementById('quranRecitersData');
-    if (inline) { try { return Promise.resolve({ reciters: JSON.parse(inline.textContent) }); } catch (e) {} }
+    if (inline) { try { var j0 = JSON.parse(inline.textContent); return Promise.resolve(j0 && j0.reciters ? j0 : { reciters: j0 }); } catch (e) {} }
     /* ملف الشيوخ موجود في جذر الموقع. لو السكربت في مجلد فرعي (معاينة) بنطلع مستوى فوق. */
     var tries = [BASE + 'quran-reciters.json', BASE + '../quran-reciters.json', BASE + '../../quran-reciters.json'];
     function step(i) {
@@ -271,6 +271,7 @@
       + '<div class="qr-tabs" role="tablist">'
       + '  <button class="qr-tab" role="tab" data-m="listen" aria-selected="true">مسموع</button>'
       + '  <button class="qr-tab" role="tab" data-m="read" aria-selected="false">مقروء</button>'
+      + '  <button class="qr-tab" role="tab" data-m="memorize" aria-selected="false">تحفيظ</button>'
       + '  <button class="qr-tab" role="tab" data-m="plans" aria-selected="false">خطط الحفظ</button>'
       + '</div>'
 
@@ -297,9 +298,20 @@
       + '    </div>'
       + '    <div class="qr-status" id="qrStatus"></div>'
       + '  </div>'
+      + '</div>'
+
+      + '<div class="qr-pane" data-p="memorize" hidden>'
       + '  <div class="qr-card">'
-      + '    <div class="qr-lbl">وضع التحفيظ — تكرار</div>'
-      + '    <div class="qr-lbl" style="margin:0 0 4px">عدد التكرار</div>'
+      + '    <div class="qr-lbl">١) المدى — السورة والآيات</div>'
+      + '    <select class="qr-sel" id="qrMSurah" aria-label="السورة"></select>'
+      + '    <div class="qr-row">'
+      + '      <label>من آية<input type="number" id="qrMFrom" min="1" inputmode="numeric"></label>'
+      + '      <label>إلى آية<input type="number" id="qrMTo" min="1" inputmode="numeric"></label>'
+      + '    </div>'
+      + '    <div class="qr-ayah" id="qrMemoRange">—</div>'
+      + '  </div>'
+      + '  <div class="qr-card">'
+      + '    <div class="qr-lbl">٢) عدد التكرار</div>'
       + '    <div class="qr-chips" id="qrReps">'
       + '      <button class="qr-chip" type="button" data-r="3">٣</button>'
       + '      <button class="qr-chip" type="button" data-r="5">٥</button>'
@@ -319,12 +331,14 @@
       + '        <option value="2">٢ ثانية</option>'
       + '      </select></label>'
       + '    </div>'
+      + '  </div>'
+      + '  <div class="qr-card">'
       + '    <div class="qr-acts">'
       + '      <button class="qr-btn p" id="qrMemoStart" type="button">▶ ابدأ التحفيظ</button>'
       + '      <button class="qr-btn" id="qrMemoStop" type="button">■ وقف</button>'
       + '    </div>'
       + '    <div class="qr-prog"><div class="qr-bar"><i id="qrMemoBar"></i></div><span class="qr-progtxt" id="qrMemoProg">—</span></div>'
-      + '    <div class="qr-note">الوقف بيرجعك لأول المدى. صوت واحد بس في المرة — على نفس المشغّل الموحّد.</div>'
+      + '    <div class="qr-note">الوقف بيرجعك لأول المدى. صوت واحد بس في المرة — على نفس المشغّل الموحّد. الشيخ بيتظبط من تبويب «مسموع».</div>'
       + '  </div>'
       + '</div>'
 
@@ -371,6 +385,8 @@
     U.ayahText = $('#qrAyahText', root); U.playRange = $('#qrPlayRange', root); U.stop = $('#qrStop', root);
     U.status = $('#qrStatus', root);
     U.reps = $('#qrReps', root); U.repsCustom = $('#qrRepsCustom', root);
+    U.mSurah = $('#qrMSurah', root); U.mFrom = $('#qrMFrom', root); U.mTo = $('#qrMTo', root);
+    U.memoRange = $('#qrMemoRange', root);
     U.memoMode = $('#qrMemoMode', root); U.memoPause = $('#qrMemoPause', root);
     U.memoStart = $('#qrMemoStart', root); U.memoStop = $('#qrMemoStop', root);
     U.memoProg = $('#qrMemoProg', root); U.memoBar = $('#qrMemoBar', root);
@@ -391,6 +407,7 @@
     Array.prototype.forEach.call(U.tabs, function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-m') === m)); });
     Array.prototype.forEach.call(U.panes, function (p) { p.hidden = p.getAttribute('data-p') !== m; });
     if (m === 'read') paintPage();
+    if (m === 'memorize') syncRange();
     if (m === 'plans') paintPlans();
   }
 
@@ -445,7 +462,25 @@
     var opts = (S.idx ? S.idx.surahs : []).map(function (s) {
       return '<option value="' + s.n + '"' + (s.n === S.surah ? ' selected' : '') + '>' + ar(s.n) + ' — ' + esc(s.ar.replace(/^سُورَةُ\s*/, '')) + ' (' + ar(s.ayat) + ')</option>';
     });
-    U.surah.innerHTML = opts.join('');
+    var h = opts.join('');
+    U.surah.innerHTML = h;
+    if (U.mSurah) U.mSurah.innerHTML = h;
+    syncRange();
+  }
+  /* المدى مشترك بين «مسموع» و«تحفيظ»: نفس الحالة، وكل تبويب بيعرضه لنفسه. */
+  function syncRange() {
+    if (!S.idx) return;
+    var su = S.idx.surahs[S.surah - 1] || { ar: '', ayat: 1 };
+    if (U.surah) U.surah.value = String(S.surah);
+    if (U.mSurah) U.mSurah.value = String(S.surah);
+    if (U.from) { U.from.value = S.from; U.from.max = su.ayat; }
+    if (U.to) { U.to.value = S.to; U.to.max = su.ayat; }
+    if (U.mFrom) { U.mFrom.value = S.from; U.mFrom.max = su.ayat; }
+    if (U.mTo) { U.mTo.value = S.to; U.mTo.max = su.ayat; }
+    if (U.memoRange) {
+      U.memoRange.innerHTML = '<div style="font-size:12px;color:#63736f;margin:0 0 4px">' + esc(su.ar.replace(/^سُورَةُ\s*/, '')) + ' · ' + ar(S.from) + (S.to !== S.from ? '–' + ar(S.to) : '') + '</div>'
+        + '<div style="font-size:13px">' + ar(S.to - S.from + 1) + ' آية × ' + ar(S.memo.reps) + ' تكرار = ' + ar((S.to - S.from + 1) * S.memo.reps) + ' تشغيل</div>';
+    }
   }
   function paintAyahRecSelect() {
     U.ayahRec.innerHTML = AYAH_RECITERS.map(function (r) {
@@ -461,6 +496,8 @@
     if (S.to > max) S.to = max;
     U.from.value = S.from; U.to.value = S.to;
     U.from.max = max; U.to.max = max;
+    if (U.mFrom) { U.mFrom.value = S.from; U.mFrom.max = max; }
+    if (U.mTo) { U.mTo.value = S.to; U.mTo.max = max; }
   }
   function paintAyahText() {
     surahText(S.surah).then(function (arr) {
@@ -735,7 +772,7 @@
     S.memo.pause = (r.pause == null ? 0.5 : r.pause);
     clampAyah(); paintAyahText();
     U.memoMode.value = S.memo.mode; U.memoPause.value = String(S.memo.pause);
-    setMode('listen');
+    setMode('memorize');
     toast('الخطة اتظبطت: ' + ar(S.to - S.from + 1) + ' آية × ' + ar(S.memo.reps));
     memoStart();
   }
@@ -763,12 +800,16 @@
       S.memo.reps = Number(b.getAttribute('data-r'));
       U.repsCustom.value = '';
       Array.prototype.forEach.call(U.reps.querySelectorAll('.qr-chip'), function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+      syncRange();
     });
     on(U.repsCustom, 'input', function () {
       var v = Number(U.repsCustom.value);
-      if (v >= 1 && v <= 50) { S.memo.reps = v; Array.prototype.forEach.call(U.reps.querySelectorAll('.qr-chip'), function (c) { c.setAttribute('aria-pressed', 'false'); }); }
+      if (v >= 1 && v <= 50) { S.memo.reps = v; Array.prototype.forEach.call(U.reps.querySelectorAll('.qr-chip'), function (c) { c.setAttribute('aria-pressed', 'false'); }); syncRange(); }
     });
-    on(U.memoMode, 'change', function () { S.memo.mode = U.memoMode.value; });
+    on(U.mSurah, 'change', function () { S.surah = Number(U.mSurah.value) || 1; S.from = 1; S.to = 1; clampAyah(); syncRange(); paintAyahText(); });
+    on(U.mFrom, 'change', function () { S.from = Number(U.mFrom.value) || 1; clampAyah(); syncRange(); paintAyahText(); });
+    on(U.mTo, 'change', function () { S.to = Number(U.mTo.value) || S.from; clampAyah(); syncRange(); paintAyahText(); });
+    on(U.memoMode, 'change', function () { S.memo.mode = U.memoMode.value; syncRange(); });
     on(U.memoPause, 'change', function () { S.memo.pause = Number(U.memoPause.value) || 0; });
     on(U.memoStart, 'click', memoStart);
     on(U.memoStop, 'click', memoStop);
