@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.11";
+  var V = "1.12";
 
   var CFG = {
     name: "لاقي",
@@ -360,6 +360,44 @@
     };
   }
 
+  /* ------------------------------------------------------------ مستعمل */
+  var USED = null;
+  function loadUsed() {
+    if (USED) return Promise.resolve(USED);
+    return fetchJSON("used-results/used.json").then(function (d) {
+      USED = (d && d.items) || [];
+      return USED;
+    }).catch(function () { USED = []; return USED; });
+  }
+  var USED_STOP = { "مستعمل": 1, "مستعمله": 1, "عايز": 1, "فيه": 1, "فين": 1, "للبيع": 1, "بيع": 1, "عندكم": 1, "بتاع": 1, "ايه": 1, "في": 1, "من": 1, "علي": 1, "لو": 1 };
+  function usedAnswer(q) {
+    return loadUsed().then(function (list) {
+      var toks = norm(q).split(" ").filter(function (t) { return t.length > 1 && !USED_STOP[t]; });
+      var hits = [];
+      list.forEach(function (it) {
+        var hay = norm([it.title, it.desc, it.category, it.city, it.condition].join(" "));
+        if (toks.length && toks.every(function (t) { return hay.indexOf(t) > -1; })) hits.push(it);
+      });
+      var total = (COUNTS && COUNTS.used != null && !isNaN(COUNTS.used)) ? +COUNTS.used : list.length;
+      var head = "قسم المستعمل فيه " + fmt(total) + " إعلان دلوقتي";
+      var blocks = [];
+      var qshow = toks.length ? toks.join(" ") : q;
+      if (toks.length) blocks.push({ t: "p", v: hits.length ? head + "، وفي " + fmt(hits.length) + " مطابق لـ«" + qshow + "»:" : head + "، ومفيش مطابق لـ«" + qshow + "» — دي أحدث الإعلانات:" });
+      else blocks.push({ t: "p", v: head + " — دي أحدث الإعلانات:" });
+      var pick = (hits.length ? hits : list).slice(0, 4);
+      if (pick.length) blocks.push({ t: "cards", v: pick.map(function (it) {
+        return {
+          title: cap(it.title, 62),
+          meta: [it.city, it.source, it.posted_raw].filter(Boolean).join(" · "),
+          price: it.price,
+          link: it.url ? { label: "الإعلان ↗", href: it.url } : null
+        };
+      }) });
+      blocks.push({ t: "chips", v: ["مستعمل موبايل", "مستعمل لابتوب", "أرخص لبن"] });
+      return { blocks: blocks };
+    });
+  }
+
   /* --------------------------------------------------------------- عقارات */
   var APT = null;
   function buildApt(list, updated, count) {
@@ -540,7 +578,8 @@
   }
   function detectIntent(t) {
     var n = norm(t), best = null, bestScore = 0;
-    if (/(قنوات|تلفزيون|اقسام|قسم المستعمل|حاجات مستعمله|فيه مستعمل|بيع مستعمل)/.test(n)) return "about";
+    if (/(?:^|\s)(?:ال)?مستعمل(?:ه)?(?:\s|$)|قسم المستعمل|بيع مستعمل/.test(n)) return "used";
+    if (/(قنوات|تلفزيون|اقسام)/.test(n)) return "about";
     Object.keys(KW).forEach(function (k) {
       var s = 0, wgt = (k === "gold") ? 3 : 1;
       KW[k].forEach(function (w) { if (kwHit(n, w)) s += (w.split(" ").length + 1) * wgt; });
@@ -1105,7 +1144,12 @@
       if (counts.govsvc != null && !isNaN(counts.govsvc)) rows.push(["خدمات حكومية", fmt(+counts.govsvc)]);
       if (counts.health != null && !isNaN(counts.health)) rows.push(["صحة", fmt(+counts.health) + " خدمة"]);
       if (counts.courses != null && !isNaN(counts.courses)) rows.push(["كورسات", fmt(+counts.courses)]);
-      if (counts.tv != null && !isNaN(counts.tv) && +counts.tv > 0) rows.push(["قنوات التلفزيون", fmt(+counts.tv) + " قناة"]);
+      if (counts.tv != null && !isNaN(counts.tv) && +counts.tv > 0) {
+        var tvTxt = fmt(+counts.tv) + " قناة";
+        if (counts.tv_countries != null && !isNaN(counts.tv_countries) && +counts.tv_countries > 0) tvTxt += " في " + fmt(+counts.tv_countries) + " بلد";
+        if (counts.tv_live != null && !isNaN(counts.tv_live) && +counts.tv_live > 0) tvTxt += " — " + fmt(+counts.tv_live) + " شغالة";
+        rows.push(["قنوات التلفزيون", tvTxt]);
+      }
       if (counts.used != null && !isNaN(counts.used) && +counts.used > 0) rows.push(["مستعمل", fmt(+counts.used) + " إعلان"]);
       rows.push(["الأسعار", "آخر تحديث من الموقع"]);
       var blocks = [
@@ -1642,6 +1686,7 @@
       if (S.slots.q) return Promise.resolve(offersAnswer(S.slots.q, S.slots));
       return Promise.resolve({ blocks: [{ t: "p", v: "تمام، تحب نبدأ بإيه؟" }, { t: "chips", v: ["عروض", "عقارات", "وظايف", "الموقع ده إيه؟"] }] });
     }
+    if (intent === "used") { S.intent = "used"; return usedAnswer(t); }
     if (intent === "offers") {
       if (!cleanQuery(t) && !prefs.lastOfferQ) return Promise.resolve({ ask: "product", p: "بتدور على إيه؟ اكتب اسم الصنف وأنا أدور في " + offersCountText() + " صنف.", chips: ["لبن", "زيت", "مرتبة", "منظفات", "شاحن"] });
       S.intent = "offers";
