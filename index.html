@@ -1743,7 +1743,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1117-3defc3";
+  var BUILD = "2026-12-24-1125-639626";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5758,6 +5758,19 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   function loadCross(){
     if(CROSS) return Promise.resolve(CROSS);
     return fetch("cross.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(function(j){
+        try{
+          var _nd=function(x){ return String(x||"").replace(/[\u0660-\u0669]/g,function(d){ return String(d.charCodeAt(0)-0x0660); }).replace(/غرام/g,"جرام").replace(/كيلو ?جرام/g,"كجم").replace(/\s+/g," ").trim().toLowerCase(); };
+          var best={}, order=[];
+          (j.rows||[]).forEach(function(r){
+            var k=_nd(r.item)+"|"+r.size+"|"+r.unitLabel;
+            if(!best[k]){ best[k]=r; order.push(k); }
+            else if((r.prices||[]).length > (best[k].prices||[]).length){ best[k]=r; }
+          });
+          j.rows=order.map(function(k){ return best[k]; });
+        }catch(e){}
+        return j;
+      })
       .then(function(j){ CROSS=j; renderCmpCount(); return j; })
       .catch(function(){ CROSS={rows:[]}; return CROSS; });
   }
