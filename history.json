@@ -3931,21 +3931,9 @@
 "gold21_gie_sell": 5630,
 "gold24_gie_sell": 6435,
 "gold_gie_source": "goldinegypt.com/api/gold-prices",
-"gold_gie_source_time": "2026-12-24T00:00:10.575Z"
-},
-{
-"t": "2026-12-24T06:03:58+02:00",
-"gold21": 5625.0,
-"gold24": 6428.5,
-"usd": 53.8974,
-"source": "market.isagha.com/prices",
-"source_time": null,
-"usd_source": "open.er-api.com",
-"usd_source_time": "Thu, 24 Dec 2026 00:02:31 +0000",
-"kind": "intraday",
-"changed_at": "2026-12-24T06:03:58+02:00",
-"static_since": "2026-12-24T06:03:58+02:00",
-"last_checked": "2026-12-24T06:03:58+02:00",
-"unchanged_checks": 0
+"gold_gie_source_time": "2026-12-24T00:00:10.575Z",
+"static_since": "2026-12-24T02:28:52+02:00",
+"last_checked": "2026-12-24T06:04:55+02:00",
+"unchanged_checks": 29
 }
 ]
