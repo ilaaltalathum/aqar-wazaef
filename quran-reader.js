@@ -952,8 +952,11 @@
   }
   function runPlan(p) {
     var r = p.run || {};
+    var suAyat = S.idx.surahs[S.surah - 1].ayat;
     S.from = Math.max(1, S.from || 1);
-    S.to = Math.min(S.idx.surahs[S.surah - 1].ayat, S.from + (r.count || 5) - 1);
+    /* المدى بتاع المستخدم هو اللي يمشي: الخطة بتحدده بس لو المستخدم مسابه على آية واحدة */
+    if (!(S.to > S.from)) S.to = Math.min(suAyat, S.from + (r.count || 5) - 1);
+    S.to = Math.min(suAyat, S.to);
     S.memo.reps = r.reps || 5;
     S.memo.mode = r.mode || 'ayah';
     S.memo.pause = (r.pause == null ? 0.5 : r.pause);

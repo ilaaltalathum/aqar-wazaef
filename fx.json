@@ -1,6 +1,6 @@
 {
  "base": "EGP",
- "as_of": "2026-12-24T17:40:00+02:00",
+ "as_of": "2026-12-24T19:44:00+02:00",
  "source": "iSagha",
  "source_url": "https://market.isagha.com/prices/currencies",
  "rates": {
@@ -9,44 +9,44 @@
    "sell": 53.93,
    "source_url": "https://market.isagha.com/prices/currencies",
    "price_changed_at": "2026-12-24T17:40:00+02:00",
-   "static_hours": 1.1
+   "static_hours": 2.1
   },
   "sar": {
    "buy": 14.35,
    "sell": 14.37,
    "source_url": "https://market.isagha.com/prices/currencies",
    "price_changed_at": "2026-12-24T17:40:00+02:00",
-   "static_hours": 1.1
+   "static_hours": 2.1
   },
   "aed": {
    "buy": 14.66,
    "sell": 14.68,
    "source_url": "https://market.isagha.com/prices/currencies",
    "price_changed_at": "2026-12-24T17:40:00+02:00",
-   "static_hours": 1.1
+   "static_hours": 2.1
   },
   "kwd": {
-   "buy": 172.31,
-   "sell": 172.63,
+   "buy": 174.21,
+   "sell": 174.53,
    "source_url": "https://market.isagha.com/prices/currencies",
-   "price_changed_at": "2026-12-24T17:40:00+02:00",
-   "static_hours": 1.1
+   "price_changed_at": "2026-12-24T19:44:00+02:00",
+   "static_hours": 0.1
   },
   "eur": {
    "buy": 57.56,
    "sell": 57.72,
    "source_url": "https://sarflive.com/currencies/eur",
    "price_changed_at": "2026-12-24T15:04:00+02:00",
-   "static_hours": 3.7
+   "static_hours": 4.7
   }
  },
  "usd_egp": 53.93,
  "sar_egp": 14.37,
  "usd": 0.01854,
  "sar": 0.06959,
- "read_at": "2026-12-24T18:46+02:00",
+ "read_at": "2026-12-24T19:48+02:00",
  "eur_source": "https://sarflive.com/currencies/eur",
- "eur_read_at": "2026-12-24T18:46+02:00",
+ "eur_read_at": "2026-12-24T19:48+02:00",
  "note": "buy/sell = سعر السوق مقابل الجنيه المصري · يورو من البنك المركزي عبر sarflive",
  "stale_warning": false
 }
