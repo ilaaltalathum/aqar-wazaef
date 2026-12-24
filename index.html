@@ -1680,7 +1680,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0646-8cb64a";
+  var BUILD = "2026-12-24-0648-6308c9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8181,10 +8181,17 @@ var FXOFF=(function(){
   var bar=document.getElementById("prayerBar"); if(!bar) return;
   var clockEl=document.getElementById("pbClock"), nextEl=document.getElementById("pbNext"), cityBtn=document.getElementById("pbCity");
   var pop=document.getElementById("pbPop"), searchEl=document.getElementById("pbSearch"), listEl=document.getElementById("pbList");
-  function cityIdx(){ var i=parseInt(localStorage.getItem("aq_city")||"0",10); return (i>=0&&i<CITIES.length)?i:0; }
+  var PRAYER_BUILD=(document.documentElement.getAttribute("data-build")||window.BUILD||"").trim();
+  function cairoIdx(){ for(var i=0;i<CITIES.length;i++){ if(String(CITIES[i].city||"").toLowerCase()==="cairo") return i; } return 0; }
+  function cityManual(){ try{ return localStorage.getItem("aq_city_manual")==="1"; }catch(e){ return false; } }
+  function cityIdx(){
+    if(!cityManual()) return cairoIdx();          /* مفيش اختيار يدوي → القاهرة مهما كانت aq_city */
+    var i=parseInt(localStorage.getItem("aq_city")||"0",10); return (i>=0&&i<CITIES.length)?i:0;
+  }
   function cityName(c){ return L()==="en"?c.en:c.ar; }
   var cache={timings:null,timezone:null,date:null,stale:false};
-  try{ var c0=JSON.parse(localStorage.getItem("aq_prayer")||"null"); if(c0&&c0.timings) cache=c0; }catch(e){}
+  try{ var c0=JSON.parse(localStorage.getItem("aq_prayer")||"null");
+    if(c0&&c0.timings&&c0.build&&c0.build===PRAYER_BUILD) cache=c0; }catch(e){}   /* كاش من build قديم = مرفوض */
   function todayKey(tz){
     try{ return new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()); }
     catch(e){ return new Date().toISOString().slice(0,10); }
@@ -8201,13 +8208,16 @@ var FXOFF=(function(){
     try{ var f=new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()); return mins(f); }
     catch(e){ var d=new Date(); return d.getHours()*60+d.getMinutes(); }
   }
+  var healTried=false;
   function renderNext(){
     if(!cache.timings){ nextEl.textContent=T("مواقيت الصلاة مش متاحة دلوقتي","Prayer times unavailable"); return; }
     var tz=cache.timezone||"Africa/Cairo", cur=nowMins(tz), nxt=null, nxtM=null;
     for(var i=0;i<ORDER.length;i++){ var m=mins(cache.timings[ORDER[i]]); if(m>cur){ nxt=ORDER[i]; nxtM=m; break; } }
     var tomorrow=false;
     if(!nxt){ nxt="Fajr"; nxtM=mins(cache.timings.Fajr)+1440; tomorrow=true; }
-    var diff=nxtM-cur, hh=Math.floor(diff/60), mm=diff%60;
+    var diff=nxtM-cur;
+    if(!healTried && (diff<0 || (tomorrow? diff>1440 : diff>360))){ healTried=true; setTimeout(function(){ load(true); },0); }
+    var hh=Math.floor(diff/60), mm=diff%60;
     var num=function(n){ return (L()==="en")?String(n):String(n).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); };
     hh=num(hh); mm=num(mm);
     var nm=NAMES[nxt]?(L()==="en"?NAMES[nxt][1]:NAMES[nxt][0]):nxt;
@@ -8221,20 +8231,21 @@ var FXOFF=(function(){
       var nm=cityName(c);
       if(nq && nm.toLowerCase().indexOf(nq)<0 && c.en.toLowerCase().indexOf(nq)<0) return;
       var b=document.createElement("button"); b.type="button"; b.textContent=nm;
-      b.onclick=function(){ try{ localStorage.setItem("aq_city",String(i)); }catch(e){} pop.classList.remove("open"); cityBtn.textContent=nm; load(true); };
+      b.onclick=function(){ try{ localStorage.setItem("aq_city",String(i)); localStorage.setItem("aq_city_manual","1"); }catch(e){} pop.classList.remove("open"); cityBtn.textContent=nm; load(true); };
       listEl.appendChild(b);
     });
     if(!listEl.children.length){ var d=document.createElement("div"); d.style.cssText="opacity:.7;font-size:.8rem;padding:6px 8px"; d.textContent=T("مفيش مدينة بالاسم ده","No city matches"); listEl.appendChild(d); }
   }
   function load(force){
     var c=CITIES[cityIdx()]; cityBtn.textContent=cityName(c);
-    var need=(!cache.timings)||cache.date!==todayKey(cache.timezone||"Africa/Cairo")||force;
+    var need=(!cache.timings)||cache.date!==todayKey(cache.timezone||"Africa/Cairo")||force
+      ||cache.build!==PRAYER_BUILD||cache.cityKey!==c.city;
     if(!need){ renderNext(); tickClock(); return; }
     var url="https://api.aladhan.com/v1/timingsByCity?city="+encodeURIComponent(c.city)+"&country="+encodeURIComponent(c.country)+"&method=5";
     fetch(url,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
       .then(function(j){
         var d=j&&j.data; if(!d||!d.timings) throw new Error("bad payload");
-        cache={timings:d.timings,timezone:(d.meta&&d.meta.timezone)||"Africa/Cairo",date:todayKey((d.meta&&d.meta.timezone)||"Africa/Cairo"),stale:false,city:c.en};
+        cache={timings:d.timings,timezone:(d.meta&&d.meta.timezone)||"Africa/Cairo",date:todayKey((d.meta&&d.meta.timezone)||"Africa/Cairo"),stale:false,city:c.en,cityKey:c.city,build:PRAYER_BUILD};
         try{ localStorage.setItem("aq_prayer",JSON.stringify(cache)); }catch(e){}
         renderNext(); tickClock();
       })
