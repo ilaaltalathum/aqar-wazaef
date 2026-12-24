@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0921-16bca8";
+  var BUILD = "2026-12-24-0921-8b2203";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5466,13 +5466,13 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       var st={open:0,upcoming:0,closed:0};
       allH.forEach(function(x){ var s=(x.status||"open"); if(s==="soon") s="upcoming"; if(st[s]!=null) st[s]++; });
       if(!mode){
-        mode=(state.housingMode&&state.housingMode!=="auto")?state.housingMode:(["open","upcoming","closed"].filter(function(m2){ return st[m2]>0; })[0]||"open");
+        mode=(state.housingMode&&state.housingMode!=="auto")?state.housingMode:(["upcoming","open","closed"].filter(function(m2){ return st[m2]>0; })[0]||"open");
       }
       state.housingMode=mode;
       var nonEmpty=["open","upcoming","closed"].filter(function(k){ return (st[k]||0)>0; });
       if(chips){ chips.innerHTML="";
         if(nonEmpty.length>1){
-          [{k:"open",l:"مفتوح للتقديم"},{k:"upcoming",l:"قريب"},{k:"closed",l:"أرشيف"}].forEach(function(c){
+          [{k:"open",l:"متاح دلوقتي"},{k:"upcoming",l:"قريب"},{k:"closed",l:"أرشيف"}].forEach(function(c){
             var n=st[c.k]||0;
             var b=el("button","chip"+(mode===c.k?" active":""),c.l); b.type="button";
             b.appendChild(el("span","cnt",String(n)));
@@ -5484,6 +5484,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       }
       var items=genericSort(allH.filter(function(x){ var s=(x.status||"open"); if(s==="soon") s="upcoming"; return s===mode; }),"housing",{date:["deadline","open_at"],price:["price_from"],fields:["title","authority","city","unit_types","price_from","payment","deadline","apply_url"]});
       items=items.slice().sort(function(a,b){ var ra=(a.rank==null?99:a.rank), rb=(b.rank==null?99:b.rank); return ra-rb; });
+      var _upOpen=allH.filter(function(x){ var s2=(x.status||"open"); return s2==="upcoming" && x.open_at; }).map(function(x){ return x.open_at; }).sort()[0];
+      var _openToAll=allH.some(function(x){ var s2=(x.status||"open"); return s2==="open" && !/المدرجين/.test(x.note||""); });
+      if(!_openToAll && box){ var _hl=el("div","cmpwarn",_upOpen?("مفيش طرح مفتوح للجميع دلوقتي — أقرب طرح يفتح "+dateLabel(_upOpen)):"مفيش طرح مفتوح للجميع دلوقتي."); _hl.style.fontWeight="900"; box.appendChild(_hl); }
       box.innerHTML="";
       if(!items.length){ box.innerHTML='<div class="empty">مفيش إعلانات إسكان في القسم ده دلوقتي — أول ما ينزل إعلان هيظهر هنا.</div>'; }
       items.forEach(function(x){
@@ -6519,6 +6522,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   loadRemote(); loadAptGal();
   setInterval(function(){load({silent:true});}, 12*60*60*1000);
   setInterval(tickRel, 60*1000); /* تحديث تلقائي مرتين في اليوم */
+  setInterval(function(){ try{ addRefreshButtons(); }catch(e){} }, 2000);
 (function(){
   var imgs=[], idx=0, box=null, big=null, cnt=null, pv=null, nx=null, lastFocus=null;
   function build(){

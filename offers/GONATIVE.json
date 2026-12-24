@@ -975,7 +975,8 @@
    "priceBefore": 2225.0,
    "priceReadAt": "2026-12-24T09:05+02:00",
    "priceSource": "store products.json",
-   "priceNote": "السعر من products.json طلع صفر — رجعنا آخر سعر معروف"
+   "priceNote": "السعر من products.json طلع صفر — رجعنا آخر سعر معروف",
+   "zeroPriceCount": 1
   },
   {
    "item": "Pleated Sweatpants",
