@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0741-5627dd";
+  var BUILD = "2026-12-24-0744-7b689d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10543,7 +10543,10 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   }
   function bindQ(){ var q=box("duaQ"); if(q&&!q._w){ q._w=1; q.addEventListener("input",function(){ window.AQ_DUAS_SETQ(this.value); }); } }
   var _w0=wire; wire=function(){ _w0(); bindQ(); };
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",wire); else wire();
+  window.AQ_ISL_WIRE=wire;
+  function safeWire(){ try{ wire(); }catch(e){ try{ console.warn("isl wire",e&&e.message); }catch(_){} } }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",safeWire); else safeWire();
+  setTimeout(safeWire,400); setTimeout(safeWire,1500);
 })();
 </script>
 
