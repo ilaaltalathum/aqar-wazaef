@@ -354,43 +354,98 @@
      "ass-4",
      "ih-545011"
     ],
-    "generated_audio": [],
-    "pending_tts": [
+    "generated_audio": [
      {
+      "file": "ruqyah-tts/ayn-2186.mp3",
       "title": "رقية جبريل للنبي ﷺ",
       "repeat": 1,
-      "file": "ruqyah-tts/ayn-2186.mp3",
-      "status": "لسه — بيتولّد ويتفرّغ قبل النشر"
+      "duration_sec": 17.36,
+      "label": "صوت مولّد",
+      "voice": "Gemini TTS — Orus (صوت مولّد، مش قارئ)",
+      "review": {
+       "transcript_letters_match_pct": 98.8,
+       "repeats_found": 1,
+       "checked_at": "2026-12-24T17:18:00+02:00",
+       "status": "مقبول",
+       "note": "فرق إملائي في التفريغ بس: «بِسْمِ» بدل «بِاسْمِ» — نفس النطق، الألف مش بتتنطق"
+      }
      },
      {
-      "title": "دعاء أذهب البأس",
-      "repeat": 1,
-      "file": "ruqyah-tts/ayn-5675.mp3",
-      "status": "لسه — بيتولّد ويتفرّغ قبل النشر"
-     },
-     {
+      "file": "ruqyah-tts/ayn-3371.mp3",
       "title": "تعويذ الحسن والحسين",
       "repeat": 1,
-      "file": "ruqyah-tts/ayn-3371.mp3",
-      "status": "لسه — بيتولّد ويتفرّغ قبل النشر"
+      "duration_sec": 13.36,
+      "label": "صوت مولّد",
+      "voice": "Gemini TTS — Orus (صوت مولّد، مش قارئ)",
+      "review": {
+       "transcript_letters_match_pct": 100.0,
+       "repeats_found": 1,
+       "checked_at": "2026-12-24T17:18:00+02:00",
+       "status": "مقبول",
+       "note": "مطابق حرف بحرف"
+      }
      },
      {
+      "file": "ruqyah-tts/ayn-2708.mp3",
       "title": "أعوذ بكلمات الله التامات من شر ما خلق",
       "repeat": 1,
-      "file": "ruqyah-tts/ayn-2708.mp3",
-      "status": "لسه — بيتولّد ويتفرّغ قبل النشر"
+      "duration_sec": 6.72,
+      "label": "صوت مولّد",
+      "voice": "Gemini TTS — Orus (صوت مولّد، مش قارئ)",
+      "review": {
+       "transcript_letters_match_pct": 100.0,
+       "repeats_found": 1,
+       "checked_at": "2026-12-24T17:18:00+02:00",
+       "status": "مقبول",
+       "note": "مطابق حرف بحرف"
+      }
      },
      {
+      "file": "ruqyah-tts/ayn-3106.mp3",
       "title": "أسأل الله العظيم رب العرش العظيم أن يشفيك",
       "repeat": 7,
-      "file": "ruqyah-tts/ayn-3106.mp3",
-      "status": "لسه — بيتولّد ويتفرّغ قبل النشر"
+      "duration_sec": 51.52,
+      "label": "صوت مولّد",
+      "voice": "Gemini TTS — Orus (صوت مولّد، مش قارئ)",
+      "review": {
+       "transcript_letters_match_pct": 100.0,
+       "repeats_found": 7,
+       "checked_at": "2026-12-24T17:18:00+02:00",
+       "status": "مقبول",
+       "note": "مطابق حرف بحرف"
+      }
      },
      {
+      "file": "ruqyah-tts/ayn-5088.mp3",
       "title": "بسم الله الذي لا يضر مع اسمه شيء",
       "repeat": 3,
-      "file": "ruqyah-tts/ayn-5088.mp3",
-      "status": "لسه — بيتولّد ويتفرّغ قبل النشر"
+      "duration_sec": 40.68,
+      "label": "صوت مولّد",
+      "voice": "Gemini TTS — Orus (صوت مولّد، مش قارئ)",
+      "review": {
+       "transcript_letters_match_pct": 100.0,
+       "repeats_found": 3,
+       "checked_at": "2026-12-24T17:18:00+02:00",
+       "status": "مقبول",
+       "note": "مطابق حرف بحرف"
+      }
+     }
+    ],
+    "pending_tts": [
+     {
+      "file": "ruqyah-tts/ayn-5675.mp3",
+      "title": "دعاء أذهب البأس",
+      "repeat": 1,
+      "duration_sec": 17.16,
+      "label": "صوت مولّد",
+      "voice": "Gemini TTS — Orus (صوت مولّد، مش قارئ)",
+      "review": {
+       "transcript_letters_match_pct": 99.3,
+       "repeats_found": 1,
+       "checked_at": "2026-12-24T17:18:00+02:00",
+       "status": "مرفوض — يتولّد تاني",
+       "note": "التفريغ فيه «اشفي» بياء زايدة على الفاء بدل «اشْفِ» — احتمال مدّ غلط"
+      }
      }
     ]
    },

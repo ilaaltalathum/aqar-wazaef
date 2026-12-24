@@ -71,33 +71,32 @@
       box.appendChild(el("div","rq-meta","تسجيلات القسم: "+ar(recs.length)+" · منهم "+ar(Object.keys(_uniq).length)+" مختلف · إجمالي التسجيلات المختلفة في الأقسام كلها: "+ar(_all)));
       recs.forEach(function(r){ box.appendChild(recCard(r, box)); });
     }
-    // مولّد
-    if(sama.pending_tts && sama.pending_tts.length){
-      var q=el("div","rq-card");
-      var qh=el("h4",null,"أدعية القسم"); qh.appendChild(el("span","rq-gen","صوت مولّد")); q.appendChild(qh);
-      q.appendChild(el("div","rq-note","الأدعية دي مالهاش تسجيل بشري على النت. هتتسجل بصوت مصري مولّد، ومكتوب عليها «صوت مولّد» صراحةً، ومش بتنزل قبل ما تتفّرغ وتتطابق حرف بحرف مع النص."));
-      sama.pending_tts.forEach(function(x){
-        var row=el("div","rq-row"); row.style.margin="6px 0";
-        row.appendChild(el("span","rq-meta",x.title+(x.repeat>1?" (×"+ar(x.repeat)+")":"")));
-        row.appendChild(el("span","rq-pill",x.status));
-        q.appendChild(row);
-      });
-      box.appendChild(q);
-    }
     if(sama.generated_audio && sama.generated_audio.length){
       var g=el("div","rq-card");
       var gh=el("h4",null,"أدعية القسم"); gh.appendChild(el("span","rq-gen","صوت مولّد")); g.appendChild(gh);
-      g.appendChild(el("div","rq-note","الأدعية دي مالهاش تسجيل بشري على النت، فاتسجلت بصوت مصري مولّد — مش قارئ."));
+      g.appendChild(el("div","rq-note","الأدعية دي مالهاش تسجيل بشري على النت، فاتسجلت بصوت مصري مولّد — مش قارئ، ومكتوب عليها «صوت مولّد»."));
       sama.generated_audio.forEach(function(x){
         var row=el("div","rq-row"); row.style.margin="6px 0";
-        var b=el("button","rq-btn","▶ "+(x.title||""));
-        b.onclick=function(){ play(x.file, x.title, st); };
         var st=el("span","rq-meta");
+        var b=el("button","rq-btn","▶ "+(x.title||"")+(x.repeat>1?" (×"+ar(x.repeat)+")":""));
+        b.onclick=function(){ play(x.file, x.title, st); };
         row.appendChild(b); row.appendChild(st);
-        if(x.transcript_ok) row.appendChild(el("span","rq-pill","اتفرّغ واتطابق"));
+        if(x.review&&x.review.transcript_letters_match_pct) row.appendChild(el("span","rq-pill","اتفرّغ: "+ar(x.review.transcript_letters_match_pct)+"٪"));
         g.appendChild(row);
       });
       box.appendChild(g);
+    }
+    if(sama.pending_tts && sama.pending_tts.length){
+      var q=el("div","rq-card");
+      var qh=el("h4",null,"أدعية القسم — مستنية توليد"); qh.appendChild(el("span","rq-gen","صوت مولّد")); q.appendChild(qh);
+      q.appendChild(el("div","rq-note","الأدعية دي مالهاش تسجيل بشري على النت، وهتتسجل بصوت مصري مولّد — ومش بتنزل قبل ما تتفّرغ وتتطابق حرف بحرف مع النص."));
+      sama.pending_tts.forEach(function(x){
+        var row=el("div","rq-row"); row.style.margin="6px 0";
+        row.appendChild(el("span","rq-meta",x.title+(x.repeat>1?" (×"+ar(x.repeat)+")":"")));
+        row.appendChild(el("span","rq-pill",x.status||(x.review&&x.review.note)||"لسه"));
+        q.appendChild(row);
+      });
+      box.appendChild(q);
     }
   }
 
