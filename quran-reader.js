@@ -468,9 +468,9 @@
     recitersList().forEach(function (r) { var k = riwayahOf(r); if (!k) return; map[k] = (map[k] || 0) + 1; tot++; });
     return { total: tot, list: Object.keys(map).sort(function (a, b) { return map[b] - map[a]; }).map(function (k) { return { k: k, n: map[k] }; }) };
   }
-  function uniqPeople() {
+  function uniqPeople(list) {
     var m = {};
-    recitersList().forEach(function (r) { m[String(r.rid || r.moshaf_id)] = 1; });
+    (list || recitersList()).forEach(function (r) { m[String(r.rid || r.moshaf_id)] = 1; });
     return Object.keys(m).length;
   }
   function paintRewaya() {
@@ -485,11 +485,13 @@
   }
   function filteredReciters() {
     var nq = norm(U.recQ ? U.recQ.value : '');
+    var nq2 = nq.replace(/\s+/g, '');
     var out = recitersList().filter(function (r) {
       if (S.riwayah !== 'all' && riwayahOf(r) !== S.riwayah) return false;
       if (!nq) return true;
       var hay = norm(recName(r) + ' ' + (r.name_en || '') + ' ' + (r.rewaya || '') + ' ' + (r.rewaya_en || '') + ' ' + (r.type || ''));
-      return hay.indexOf(nq) >= 0;
+      if (hay.indexOf(nq) >= 0) return true;
+      return hay.replace(/\s+/g, '').indexOf(nq2) >= 0;
     });
     return out.sort(function (a, b) {
       var fa = FEATURED_SURAH_MOSHAF.indexOf(Number(a.moshaf_id)) >= 0 ? 1 : 0;
@@ -507,7 +509,7 @@
   function recCountText() {
     if (!U.recCount) return;
     var n = U.recList ? U.recList.querySelectorAll('.qr-rec').length : 0, tot = (S.recRows || []).length;
-    U.recCount.textContent = (S.riwayah === 'all' ? 'كل الروايات' : S.riwayah) + ' · ' + ar(tot) + ' تلاوة · ' + ar(uniqPeople()) + ' شيخ'
+    U.recCount.textContent = (S.riwayah === 'all' ? 'كل الروايات' : S.riwayah) + ' · ' + ar(tot) + ' تلاوة · ' + ar(uniqPeople(S.recRows)) + ' شيخ'
       + (n < tot ? ' · ظاهر ' + ar(n) + ' لحد دلوقتي' : '');
   }
   function updateSb() {
@@ -575,8 +577,11 @@
   }
 
   function paintSurahSelect() {
+    var avail = (S.surahReciter && S.surahReciter.surah_list && S.surahReciter.surah_list.length) ? S.surahReciter.surah_list.map(Number) : null;
     var opts = (S.idx ? S.idx.surahs : []).map(function (s) {
-      return '<option value="' + s.n + '"' + (s.n === S.surah ? ' selected' : '') + '>' + ar(s.n) + ' — ' + esc(s.ar.replace(/^سُورَةُ\s*/, '')) + ' (' + ar(s.ayat) + ')</option>';
+      var miss = avail && avail.indexOf(Number(s.n)) < 0;
+      return '<option value="' + s.n + '"' + (s.n === S.surah ? ' selected' : '') + (miss ? ' disabled' : '') + '>'
+        + ar(s.n) + ' — ' + esc(s.ar.replace(/^سُورَةُ\s*/, '')) + ' (' + ar(s.ayat) + ')' + (miss ? ' · مش متاح' : '') + '</option>';
     });
     var h = opts.join('');
     U.surah.innerHTML = h;
