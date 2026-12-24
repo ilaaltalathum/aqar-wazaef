@@ -539,6 +539,7 @@
   .sig{font-weight:800;color:#0b6b63}
   .goalbox{margin:10px auto 0;width:min(100% - 2rem,1560px);max-width:none;padding:12px 16px}
   @media(max-width:700px){ #facetTree{display:none} body.fsheet #facetTree{display:block} }
+  #panel-offers #ofOpen{display:none}
   #ofiltersBtn{display:inline-flex;align-items:center;gap:6px;margin:6px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:.82rem;padding:8px 14px;border-radius:999px;cursor:pointer}
   #panel-offers:not(.ofull) #storeChips,#panel-offers:not(.ofull) #delivChips,#panel-offers:not(.ofull) #discChips,#panel-offers:not(.ofull) #priceChips,#panel-offers:not(.ofull) #timeChips,#panel-offers:not(.ofull) #storesToggle{display:none}
   .goaltitle{font-weight:800;color:var(--brand);font-size:.95rem;margin-bottom:6px}
@@ -1743,7 +1744,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1135-cab6bc";
+  var BUILD = "2026-12-24-1151-714c39";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5832,8 +5833,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     TABTOTAL.cmp=list.length;
     var cc=$("cmpCount");
     if(cc){ cc.hidden=false; var _sh=Math.min(state.cmpShown||12,list.length); cc.textContent=fmt(list.length)+" صنف"+(_sh<list.length?(" · بتشوف "+fmt(_sh)):"")+(mode==="check"?" · أسعار مختلفة جدًا":" · مرتب بالأرخص"); }
-    var _fr=0,_al=0; rows0.forEach(function(r){ (r.prices||[]).forEach(function(p){ _al++; if(p.stale===false) _fr++; }); });
-    var _fn=el("div","posted","بس "+fmt(_fr)+" من "+fmt(_al)+" سعر من النهاردة — الباقي معروض بتاريخه، اتأكد قبل ما تمشي."); _fn.style.fontWeight="800"; box.appendChild(_fn);
+    var _isOk0=function(r){ return !!(r.verifiedPair && r.allFresh!==false); };
+    var _nOk0=list.filter(_isOk0).length, _nRest0=list.length-_nOk0;
+    var _fn=el("div","posted","كل أسعار "+fmt(_nOk0)+" صنف من النهاردة — و"+fmt(_nRest0)+" صنف فيه سعر أقدم من النهاردة، معروض بتاريخه، اتأكد قبل ما تمشي."); _fn.style.fontWeight="800"; box.appendChild(_fn);
     if(!list.length){
       var msg=(state.cmpQ? ("مفيش نتايج لـ«"+String(state.cmpQ).trim()+"»") : "مفيش أصناف")+(stSel!=="all"?(" في "+stSel):"")+" في القسم ده — جرّب كلمة تانية أو «كل المتاجر».";
       box.appendChild(el("div","empty",msg)); arabizeBody(); return;
@@ -6111,10 +6113,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     var host=document.getElementById("swall"); if(!host) return;
     [].slice.call(host.querySelectorAll(".stile[data-skey]")).forEach(function(a){
       var k=a.getAttribute("data-skey");
-      var n=(typeof TOTAL[k]==="number")?TOTAL[k]:((TABTOTAL[k]>0)?TABTOTAL[k]:COUNTS[k]);
-      if(typeof n!=="number") return;
-      if(n<=0 && k!=="fav") return;
-      var cn=a.querySelector(".scnt"); if(cn) cn.textContent=fmt(n);
+      var n=(typeof TOTAL[k]==="number"&&TOTAL[k]>0)?TOTAL[k]:((typeof TABTOTAL[k]==="number"&&TABTOTAL[k]>0)?TABTOTAL[k]:COUNTS[k]);
+      var cn=a.querySelector(".scnt"); if(!cn) return;
+      if(typeof n!=="number"||(n<=0&&k!=="fav")){ cn.textContent=(k==="used"?"بحث":"\u2014"); return; }
+      cn.textContent=fmt(n);
     });
   }
   window.__syncWall=syncWallCounts;
