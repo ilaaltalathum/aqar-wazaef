@@ -102,7 +102,8 @@
     imgCache: {},
     playing: false,
     queue: [], qi: 0, cur: null,
-    memo: { on: false, reps: 3, mode: 'ayah', pause: 0.5, i: 0, r: 0, total: 0, timer: null, stopFlag: false }
+    memo: { on: false, reps: 3, mode: 'ayah', pause: 0.5, i: 0, r: 0, total: 0, timer: null, stopFlag: false },
+    zoom: 100
   };
 
   window.__QR_TEST = { plays: 0, gaps: [], startedAt: 0 };
@@ -220,6 +221,10 @@
       + '.qr-pagehead .pn{color:var(--qra);font-size:13px}'
       + '.qr-imgwrap{position:relative;width:100%;background:#fff;border-radius:10px;overflow:hidden;min-height:120px}'
       + '.qr-imgwrap img{display:block;width:100%;height:auto;max-width:100%}'
+      + '.qr-zoom{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0}'
+      + '.qr-zoom button{min-height:44px}'
+      + '.qr-zoom span{font-weight:900;font-size:13px;min-width:52px;text-align:center}'
+      + '.qr-imgwrap{scroll-margin-top:60px}'
       + '.qr-imgwrap .st{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--qrm);background:var(--qrs);text-align:center;padding:12px}'
       + '.qr-pagenav{display:flex;align-items:center;gap:8px;margin:8px 0 0}'
       + '.qr-pagenav .qr-btn{flex:1 1 auto}'
@@ -341,6 +346,9 @@
       + '      <label>إلى آية<input type="number" id="qrMTo" min="1" inputmode="numeric"></label>'
       + '    </div>'
       + '    <div class="qr-ayah" id="qrMemoRange">—</div>'
+      + '    <div class="qr-ayah" id="qrMemoText" dir="rtl">—</div>'
+      + '    <button class="qr-btn alt" id="qrMemoToggle" type="button">اخفي النص</button>'
+      + '    <div class="qr-status" id="qrMemoStatus"></div>'
       + '    <div class="qr-status" id="qrMemoRw">الرواية: حفص عن عاصم — كل شيوخ الآية في القايمة على حفص.</div>'
       + '  </div>'
       + '  <div class="qr-card">'
@@ -401,6 +409,7 @@
       + '  </div>'
       + '  <div class="qr-page">'
       + '    <div class="qr-pagehead"><span id="qrPageSurah">—</span><span class="pn" id="qrPageNum">—</span></div>'
+      + '    <div class="qr-zoom"><button class="qr-btn" id="qrZoomOut" type="button">− تصغير</button><span id="qrZoomLbl">١٠٠٪</span><button class="qr-btn" id="qrZoomIn" type="button">+ تكبير</button></div>'
       + '    <div class="qr-imgwrap"><div class="st" id="qrPageSt">بيتحمّل…</div><img id="qrPageImg" alt="صفحة المصحف" decoding="async" style="visibility:hidden"></div>'
       + '    <div class="qr-pagenav">'
       + '      <button class="qr-btn" id="qrPageNext" type="button">‹ اللي بعدها</button>'
@@ -430,8 +439,10 @@
     U.memoMode = $('#qrMemoMode', root); U.memoPause = $('#qrMemoPause', root);
     U.memoStart = $('#qrMemoStart', root); U.memoStop = $('#qrMemoStop', root); U.memoRec = $('#qrMemoRec', root);
     U.memoProg = $('#qrMemoProg', root); U.memoBar = $('#qrMemoBar', root);
+    U.memoText = $('#qrMemoText', root); U.memoToggle = $('#qrMemoToggle', root); U.memoStatus = $('#qrMemoStatus', root);
     U.eds = $('#qrEds', root); U.filters = $('#qrFilters', root); U.filterBox = $('#qrFilterBox', root);
     U.pageImg = $('#qrPageImg', root); U.pageSt = $('#qrPageSt', root); U.pageNum = $('#qrPageNum', root);
+    U.zoomIn = $('#qrZoomIn', root); U.zoomOut = $('#qrZoomOut', root); U.zoomLbl = $('#qrZoomLbl', root);
     U.pageSurah = $('#qrPageSurah', root); U.pageLbl = $('#qrPageLbl', root);
     U.pagePrev = $('#qrPagePrev', root); U.pageNext = $('#qrPageNext', root);
     U.pageSrc = $('#qrPageSrc', root); U.pageText = $('#qrPageText', root);
@@ -465,6 +476,7 @@
     S.mode = m;
     Array.prototype.forEach.call(U.tabs, function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-m') === m)); });
     Array.prototype.forEach.call(U.panes, function (p) { p.hidden = p.getAttribute('data-p') !== m; });
+    try { document.body.classList.toggle('qr-read', m === 'read'); } catch (e) {}
     if (m === 'read') paintPage();
     if (m === 'memorize') syncRange();
     if (m === 'plans') paintPlans();
@@ -607,6 +619,7 @@
   /* المدى مشترك بين «مسموع» و«تحفيظ»: نفس الحالة، وكل تبويب بيعرضه لنفسه. */
   function syncRange() {
     if (!S.idx) return;
+    try { paintMemoText(); } catch (e) {}
     var su = S.idx.surahs[S.surah - 1] || { ar: '', ayat: 1 };
     if (U.surah) U.surah.value = String(S.surah);
     if (U.mSurah) U.mSurah.value = String(S.surah);
@@ -690,9 +703,26 @@
     else { for (r = 0; r < N; r++) for (i = 0; i < n; i++) steps.push({ a: S.from + i, r: r, i: i }); }
     return steps;
   }
+  /* نص الآية جوه تاب التحفيظ — الحافظ يشوف المكتوب، ويقدر يخفيه */
+  function paintMemoText() {
+    if (!U.memoText) return;
+    var s = S.idx && S.idx.surahs ? S.idx.surahs[S.surah - 1] : null;
+    surahText(S.surah).then(function (arr) {
+      var parts = [];
+      for (var a = S.from; a <= S.to && a - S.from < 6; a++) {
+        var it = arr[a - 1];
+        parts.push('<span class="n">' + ar(a) + '</span>' + esc(it ? it.t : ''));
+      }
+      if (S.to - S.from > 5) parts.push('<span class="n">…</span>');
+      U.memoText.innerHTML = '<div style="font-size:12px;color:#63736f;margin:0 0 4px">'
+        + esc(s ? s.ar.replace(/^سُورَةُ\s*/, '') : '') + ' · ' + ar(S.from) + (S.to !== S.from ? '–' + ar(S.to) : '') + '</div>'
+        + parts.join(' ');
+    }).catch(function () { U.memoText.textContent = 'مش قادرين نجيب نص الآية دلوقتي.'; });
+  }
   function memoPaint(st) {
     var n = S.to - S.from + 1, N = S.memo.reps;
     U.memoProg.textContent = 'آية ' + ar(st.i + 1) + ' من ' + ar(n) + ' · تكرار ' + ar(st.r + 1) + ' من ' + ar(N);
+    if (U.memoStatus) U.memoStatus.textContent = 'بيشغّل آية ' + ar(st.a) + ' — تكرار ' + ar(st.r + 1) + ' من ' + ar(N) + ' · ' + memoRecName();
     var done = S.memo.k, total = S.memo.steps.length;
     U.memoBar.style.width = (total ? Math.round(done * 100 / total) : 0) + '%';
   }
@@ -748,6 +778,14 @@
       if ((P[m].s < s) || (P[m].s === s && P[m].a <= a)) { ans = m; lo = m + 1; } else { hi = m - 1; }
     }
     return ans + 1;
+  }
+  /* تكبير صورة المصحف على الموبايل: ٧٥٪–٣٠٠٪ مع سكرول أفقي */
+  function setZoom(z) {
+    S.zoom = Math.max(75, Math.min(300, z));
+    if (U.pageImg) { U.pageImg.style.width = S.zoom + '%'; U.pageImg.style.maxWidth = 'none'; }
+    var wrap = U.pageImg ? U.pageImg.parentElement : null;
+    if (wrap) { wrap.style.overflowX = S.zoom > 100 ? 'auto' : 'hidden'; }
+    if (U.zoomLbl) U.zoomLbl.textContent = ar(S.zoom) + '٪';
   }
   function juzOf(p) {
     var j = S.idx.juz, best = 1;
@@ -891,7 +929,7 @@
             + '<h4>' + esc(p.name) + '</h4>'
             + '<div class="meta"><span>تكرار: ' + esc(p.reps_label) + '</span><span>الجلسة: ' + esc(p.session) + '</span><span>المراجعة: ' + esc(p.review_short) + '</span></div>'
             + '<p>' + esc(p.how) + '</p>'
-            + '<p class="src">المصدر: ' + esc(p.source) + '</p>'
+            + '<p class="src">المصدر: ' + linkifySource(p.source) + '</p>'
             + '<button class="qr-btn p" type="button" data-plan="' + i + '">▶ شغّل الخطة</button>'
             + '</div>';
         }).join('') + '</div>';
@@ -901,6 +939,15 @@
     }).catch(function () {
       U.plans.innerHTML = '<div class="qr-card"><div class="qr-status">' + T + '</div></div>';
       plansLoaded = false;
+    });
+  }
+  /* روابط المصادر: اللينكات جوّه النص تتحول <a> بأرقام لاتينية في الـURL */
+  function linkifySource(txt) {
+    var out = esc(txt || '');
+    return out.replace(/((?:https?:\/\/)?[A-Za-z0-9][A-Za-z0-9.\-]*\.(?:com|org|net|edu|gov|info|io)(?:\/[A-Za-z0-9._%\-\/?=&]*)?)/g, function (u) {
+      var href = u.indexOf('http') === 0 ? u : 'https://' + u;
+      href = href.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+      return '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + u + '</a>';
     });
   }
   function runPlan(p) {
@@ -940,7 +987,14 @@
     on(U.memoRec, 'change', function () {
       S.ayahReciter = U.memoRec.value;
       if (U.ayahRec) U.ayahRec.value = S.ayahReciter;
-      if (S.memo && S.memo.on) { S.memo.stopFlag = true; S.memo.on = false; if (U.status) U.status.textContent = 'التحفيظ وقف — اتغيّر الشيخ.'; }
+      if (S.memo && S.memo.on) {
+        S.memo.stopFlag = true; S.memo.on = false;
+        stopAudio();                                   /* الصوت يقف فورًا */
+        if (U.memoStatus) U.memoStatus.textContent = 'التحفيظ وقف — اتغيّر الشيخ لـ' + memoRecName() + '.';
+        if (U.memoProg) U.memoProg.textContent = 'التحفيظ وقف — اتغيّر الشيخ.';
+        if (U.memoBar) U.memoBar.style.width = '0%';
+        if (U.status) U.status.textContent = 'التحفيظ وقف — اتغيّر الشيخ.';
+      }
       else refreshStatus();
     });
     on(U.from, 'change', function () { S.from = Number(U.from.value) || 1; clampAyah(); paintAyahText(); });
@@ -964,8 +1018,16 @@
     on(U.mTo, 'change', function () { S.to = Number(U.mTo.value) || S.from; clampAyah(); syncRange(); paintAyahText(); });
     on(U.memoMode, 'change', function () { S.memo.mode = U.memoMode.value; syncRange(); });
     on(U.memoPause, 'change', function () { S.memo.pause = Number(U.memoPause.value) || 0; });
+    on(U.memoToggle, 'click', function () {
+      if (!U.memoText) return;
+      var hid = U.memoText.style.display === 'none';
+      U.memoText.style.display = hid ? '' : 'none';
+      U.memoToggle.textContent = hid ? 'اخفي النص' : 'اوريه';
+    });
     on(U.memoStart, 'click', memoStart);
     on(U.memoStop, 'click', memoStop);
+    on(U.zoomIn, 'click', function () { setZoom(S.zoom + 25); });
+    on(U.zoomOut, 'click', function () { setZoom(S.zoom - 25); });
     on(U.pagePrev, 'click', function () { gotoPage(S.page - 1); });
     on(U.pageNext, 'click', function () { gotoPage(S.page + 1); });
     on(U.filters, 'click', function (e) {
