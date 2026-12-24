@@ -1743,7 +1743,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1125-639626";
+  var BUILD = "2026-12-24-1129-be4957";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5838,6 +5838,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       var msg=(state.cmpQ? ("مفيش نتايج لـ«"+String(state.cmpQ).trim()+"»") : "مفيش أصناف")+(stSel!=="all"?(" في "+stSel):"")+" في القسم ده — جرّب كلمة تانية أو «كل المتاجر».";
       box.appendChild(el("div","empty",msg)); arabizeBody(); return;
     }
+    var _isOk=function(r){ return !!(r.verifiedPair && r.allFresh!==false); };
+    list=list.slice().sort(function(a,b){ return (_isOk(a)?0:1)-(_isOk(b)?0:1); });
+    var _nOk=list.filter(_isOk).length, _nRest=list.length-_nOk;
     var shown=(state.cmpShown||12);
     var page=list.slice(0,shown);
     if(list.length>shown){
@@ -5846,7 +5849,15 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       mbx.onclick=function(){ state.cmpShown=shown+48; renderCmp(); };
       box.appendChild(mbx);
     }
+    var _lastSec=null;
     page.forEach(function(r){
+      var _sec=_isOk(r)?"ok":"old";
+      if(_sec!==_lastSec){
+        _lastSec=_sec;
+        var _hd=el("div","cmpwarn", _sec==="ok" ? (fmt(_nOk)+" مقارنة مؤكدة النهاردة") : ("باقي المقارنات: "+fmt(_nRest)+" — أسعار قديمة أو مش متحققة، من غير حكم «أرخص»"));
+        _hd.style.fontWeight="900"; _hd.style.fontSize=".9rem"; _hd.style.gridColumn="1/-1";
+        box.appendChild(_hd);
+      }
       var c=el("article","card"+(mode==="check"?" cmpcheckcard":""));
       var h=el("div","cmprowh");
       var nm=el("div",null,r.item); nm.setAttribute("dir","auto");
@@ -5864,6 +5875,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         _cl.style.fontWeight="900"; c.appendChild(_cl);
       }
       if(r.allFresh===false){ c.appendChild(el("div","cmpwarn",r.priceNote? (r.priceNote+" — اتأكد قبل ما تمشي") : "في أسعار قديمة — اتأكد قبل ما تمشي")); }
+      if(!r.verifiedPair && r.allFresh!==false){ var _uv=el("span","badge","سعر النهاردة · مش متحقق"); _uv.style.cssText="background:#fef3c7;color:#92400e;font-weight:900"; h.appendChild(_uv); }
       var g=el("div","cmpgrid");
       r.prices.slice().sort(function(a,b){ return (a.ref?1:0)-(b.ref?1:0) || a.price-b.price; }).forEach(function(p){
         var isCheap=(p.k===r.cheap && !r.check && r._unitOk && r.allFresh!==false);
