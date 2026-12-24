@@ -42,10 +42,10 @@
      "qty": 1000.0,
      "unitSource": "size",
      "url": "https://www.noon.com/egypt-ar/almarai-full-fat-barista-milk-1-l/ZDCB1AF4494D96CDB31CEZ/p/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -74,10 +74,10 @@
      "qty": 1000.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/concentrate-fruit-juice/beyti-juice-guava-1l/p/469585?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -202,10 +202,10 @@
      "qty": 1500.0,
      "unitSource": "size",
      "url": "https://www.noon.com/egypt-ar/almarai-full-fat-milk-1-5-liter/Z985182400FDE0BF016CAZ/p/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -282,10 +282,10 @@
      "qty": 250.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/loose-tea/elarosa-tea-carton-250-g/p/18809?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon",
@@ -314,8 +314,8 @@
    "size": 185.0,
    "cheap": "noon_express",
    "cheapStore": "نون مينتس — ٢٠ دقيقة",
-   "cheapUnitPrice": 23.65,
-   "spreadPct": 43.4,
+   "cheapUnitPrice": 23.51,
+   "spreadPct": 43.8,
    "n": 3,
    "unitSource": "mixed",
    "prices": [
@@ -323,17 +323,17 @@
      "k": "noon_express",
      "store": "نون مينتس — ٢٠ دقيقة",
      "item": "صن شاين تونة مفتتة سهلة الفتح",
-     "price": 43.75,
-     "unitPrice": 23.65,
+     "price": 43.5,
+     "unitPrice": 23.51,
      "unitLabel": "ج.م/١٠٠ جم",
      "unit": "g",
      "qty": 185.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z40E82B45E20A0E47E541Z-1/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "carrefour",
@@ -346,10 +346,10 @@
      "qty": 185.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/tuna/sunshine-chunks-tuna-easy-open-185g/p/18916?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon",
@@ -374,7 +374,7 @@
    "unit": "g",
    "unitLabel": "ج.م/١٠٠ جم",
    "allFresh": false,
-   "priceNote": "في أسعار من يوم 2026-12-22، 2026-12-23",
+   "priceNote": "في أسعار من يوم 2026-12-22",
    "size": 2000.0,
    "cheap": "noon_express",
    "cheapStore": "نون مينتس — ٢٠ دقيقة",
@@ -394,10 +394,10 @@
      "qty": 2000.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z5584D2A60C07DBEB5363Z-1/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "carrefour",
@@ -422,7 +422,7 @@
    "unit": "ml",
    "unitLabel": "ج.م/لتر",
    "allFresh": false,
-   "priceNote": "في أسعار من يوم 2026-12-22، 2026-12-23",
+   "priceNote": "في أسعار من يوم 2026-12-23",
    "size": 330.0,
    "cheap": "noon",
    "cheapStore": "نون",
@@ -458,10 +458,10 @@
      "qty": 330.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/ZBF057F61A1AB07D0333BZ-1/",
-     "seen": "2026-12-22",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-22",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -475,7 +475,7 @@
    "cheap": "talabat",
    "cheapStore": "طلبات",
    "cheapUnitPrice": 14.74,
-   "spreadPct": 32.8,
+   "spreadPct": 35.4,
    "n": 3,
    "unitSource": "size",
    "prices": [
@@ -496,22 +496,6 @@
      "stale": true
     },
     {
-     "k": "noon",
-     "store": "نون",
-     "item": "كريستال سمن نباتي أبيض 1 كجم",
-     "price": 203.8,
-     "unitPrice": 20.38,
-     "unitLabel": "ج.م/١٠٠ جم",
-     "unit": "g",
-     "qty": 1000.0,
-     "unitSource": "size",
-     "url": "https://www.noon.com/egypt-ar/white-vegetable-ghee-1-kg/ZE6CC7235258B7ACB9735Z/p/",
-     "seen": "2026-12-23",
-     "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
-    },
-    {
      "k": "noon_express",
      "store": "نون مينتس — ٢٠ دقيقة",
      "item": "كريستال سمن نباتي أبيض كريستالي",
@@ -526,6 +510,22 @@
      "ref": false,
      "priceDate": "2026-12-23",
      "stale": true
+    },
+    {
+     "k": "noon",
+     "store": "نون",
+     "item": "كريستال سمن نباتي أبيض 1 كجم",
+     "price": 228.15,
+     "unitPrice": 22.82,
+     "unitLabel": "ج.م/١٠٠ جم",
+     "unit": "g",
+     "qty": 1000.0,
+     "unitSource": "size",
+     "url": "https://www.noon.com/egypt-ar/white-vegetable-ghee-1-kg/ZE6CC7235258B7ACB9735Z/p/",
+     "seen": "2026-12-24",
+     "ref": false,
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -630,7 +630,7 @@
    "unit": "ml",
    "unitLabel": "ج.م/لتر",
    "allFresh": false,
-   "priceNote": "في أسعار من يوم 2026-12-22، 2026-12-23",
+   "priceNote": "في أسعار من يوم 2026-12-22",
    "size": 600.0,
    "cheap": "carrefour",
    "cheapStore": "كارفور",
@@ -650,10 +650,10 @@
      "qty": 600.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/still-water/aquafina-water-600m/p/130666?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -762,10 +762,10 @@
      "qty": 1000.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z771CF225BFFDA5BD0633Z-1/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -821,8 +821,8 @@
    "item": "فانتا علبة مشروب غازي برتقال",
    "unit": "ml",
    "unitLabel": "ج.م/لتر",
-   "allFresh": false,
-   "priceNote": "في أسعار من يوم 2026-12-23",
+   "allFresh": true,
+   "priceNote": null,
    "size": 300.0,
    "cheap": "carrefour",
    "cheapStore": "كارفور",
@@ -842,10 +842,10 @@
      "qty": 300.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/lemonade-mixers/fanta-orange-can-300m/p/565663?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -858,10 +858,10 @@
      "qty": 300.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z73BDFE67D26887C2FB25Z-1/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -869,8 +869,8 @@
    "item": "الضحى لسان عصفور 400جرام",
    "unit": "g",
    "unitLabel": "ج.م/١٠٠ جم",
-   "allFresh": false,
-   "priceNote": "في أسعار من يوم 2026-12-23",
+   "allFresh": true,
+   "priceNote": null,
    "size": 400.0,
    "cheap": "carrefour",
    "cheapStore": "كارفور",
@@ -890,10 +890,10 @@
      "qty": 400.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/short-cut-pasta/el-doha-pasta-rice-400g/p/458686?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon",
@@ -906,10 +906,10 @@
      "qty": 400.0,
      "unitSource": "size",
      "url": "https://www.noon.com/egypt-ar/risoni-pasta-400grams/N27719603A/p/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -918,7 +918,7 @@
    "unit": "ml",
    "unitLabel": "ج.م/لتر",
    "allFresh": false,
-   "priceNote": "في أسعار من يوم 2026-12-22، 2026-12-23",
+   "priceNote": "في أسعار من يوم 2026-12-22",
    "size": 600.0,
    "cheap": "carrefour",
    "cheapStore": "كارفور",
@@ -938,10 +938,10 @@
      "qty": 600.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/still-water/elano-water-600m/p/533153?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -957,54 +957,6 @@
      "seen": "2026-12-22",
      "ref": false,
      "priceDate": "2026-12-22",
-     "stale": true
-    }
-   ]
-  },
-  {
-   "item": "المراعي جبنة فيتا سادة",
-   "unit": "g",
-   "unitLabel": "ج.م/١٠٠ جم",
-   "allFresh": false,
-   "priceNote": "في أسعار من يوم 2026-12-23",
-   "size": 250.0,
-   "cheap": "noon_express",
-   "cheapStore": "نون مينتس — ٢٠ دقيقة",
-   "cheapUnitPrice": 12.38,
-   "spreadPct": 22.6,
-   "n": 2,
-   "unitSource": "size",
-   "prices": [
-    {
-     "k": "noon_express",
-     "store": "نون مينتس — ٢٠ دقيقة",
-     "item": "المراعي جبنة فيتا سادة",
-     "price": 30.95,
-     "unitPrice": 12.38,
-     "unitLabel": "ج.م/١٠٠ جم",
-     "unit": "g",
-     "qty": 250.0,
-     "unitSource": "size",
-     "url": "https://minutes.noon.com/egypt-ar/now-product/ZB07A591F24B739F9FB2CZ-1/",
-     "seen": "2026-12-23",
-     "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
-    },
-    {
-     "k": "talabat_mart",
-     "store": "طلبات مارت",
-     "item": "المراعي جبنة فيتا 250 جم",
-     "price": 40.0,
-     "unitPrice": 16.0,
-     "unitLabel": "ج.م/١٠٠ جم",
-     "unit": "g",
-     "qty": 250.0,
-     "unitSource": "size",
-     "url": "https://www.talabat.com/ar/egypt/talabat-mart/product/%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%B9%D9%8A-%D8%AC%D8%A8%D9%86%D8%A9-%D9%81%D9%8A%D8%AA%D8%A7-250-%D8%AC%D9%85/s/926027",
-     "seen": "2026-12-23",
-     "ref": true,
-     "priceDate": "2026-12-23",
      "stale": true
     }
    ]
@@ -1082,10 +1034,10 @@
      "qty": 1000.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/concentrate-fruit-juice/beyti-juice-apple-1l/p/469581?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -1100,6 +1052,54 @@
      "url": "",
      "seen": "2026-12-23",
      "ref": false,
+     "priceDate": "2026-12-23",
+     "stale": true
+    }
+   ]
+  },
+  {
+   "item": "المراعي جبنة فيتا سادة",
+   "unit": "g",
+   "unitLabel": "ج.م/١٠٠ جم",
+   "allFresh": false,
+   "priceNote": "في أسعار من يوم 2026-12-23",
+   "size": 250.0,
+   "cheap": "noon_express",
+   "cheapStore": "نون مينتس — ٢٠ دقيقة",
+   "cheapUnitPrice": 12.6,
+   "spreadPct": 21.3,
+   "n": 2,
+   "unitSource": "size",
+   "prices": [
+    {
+     "k": "noon_express",
+     "store": "نون مينتس — ٢٠ دقيقة",
+     "item": "المراعي جبنة فيتا سادة",
+     "price": 31.5,
+     "unitPrice": 12.6,
+     "unitLabel": "ج.م/١٠٠ جم",
+     "unit": "g",
+     "qty": 250.0,
+     "unitSource": "size",
+     "url": "https://minutes.noon.com/egypt-ar/now-product/ZB07A591F24B739F9FB2CZ-1/",
+     "seen": "2026-12-24",
+     "ref": false,
+     "priceDate": "2026-12-24",
+     "stale": false
+    },
+    {
+     "k": "talabat_mart",
+     "store": "طلبات مارت",
+     "item": "المراعي جبنة فيتا 250 جم",
+     "price": 40.0,
+     "unitPrice": 16.0,
+     "unitLabel": "ج.م/١٠٠ جم",
+     "unit": "g",
+     "qty": 250.0,
+     "unitSource": "size",
+     "url": "https://www.talabat.com/ar/egypt/talabat-mart/product/%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%B9%D9%8A-%D8%AC%D8%A8%D9%86%D8%A9-%D9%81%D9%8A%D8%AA%D8%A7-250-%D8%AC%D9%85/s/926027",
+     "seen": "2026-12-23",
+     "ref": true,
      "priceDate": "2026-12-23",
      "stale": true
     }
@@ -1178,10 +1178,10 @@
      "qty": 1000.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/white-sugar/eldoha-sugar-1kg/p/17964?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -1194,10 +1194,10 @@
      "qty": 1000.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z389BAF4D3FEA3950A468Z-1/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon",
@@ -1290,10 +1290,10 @@
      "qty": 2250.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/helwa-mixed-oil-2-25l/p/480692?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -1338,10 +1338,10 @@
      "qty": 1000.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/helwa-mixed-oil-1l/p/117023?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -1365,8 +1365,8 @@
    "item": "الضحى توابل البطاطس المقلية - 40 جرام",
    "unit": "g",
    "unitLabel": "ج.م/١٠٠ جم",
-   "allFresh": false,
-   "priceNote": "في أسعار من يوم 2026-12-23",
+   "allFresh": true,
+   "priceNote": null,
    "size": 40.0,
    "cheap": "noon_express",
    "cheapStore": "نون مينتس — ٢٠ دقيقة",
@@ -1386,10 +1386,10 @@
      "qty": 40.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z97BF6DBF51ADC9A9318EZ-1/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon",
@@ -1402,10 +1402,10 @@
      "qty": 40.0,
      "unitSource": "size",
      "url": "https://www.noon.com/egypt-ar/fries-seasoning-40-grams/Z0476BC63CFAC3363EDC8Z/p/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -1434,10 +1434,10 @@
      "qty": 1000.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z7FF8E621D858944B1935Z-1/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon",
@@ -1530,10 +1530,10 @@
      "qty": 235.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/beyti-apple-juice-235m/p/469574?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -1605,8 +1605,8 @@
    "item": "خميرة فورية جافة دريم - 11 جم",
    "unit": "g",
    "unitLabel": "ج.م/١٠٠ جم",
-   "allFresh": false,
-   "priceNote": "في أسعار من يوم 2026-12-23",
+   "allFresh": true,
+   "priceNote": null,
    "size": 11.0,
    "cheap": "carrefour",
    "cheapStore": "كارفور",
@@ -1626,10 +1626,10 @@
      "qty": 11.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/baking-soda-rising-agents-shortenings/dreem-dry-yeast-11g/p/467184?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -1642,10 +1642,10 @@
      "qty": 11.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/ZAF128749B4C2EEBFC49AZ-1/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -1674,10 +1674,10 @@
      "qty": 2200.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/corn-oil/crystal-corn-oil-2-2-l/p/543987?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -1722,10 +1722,10 @@
      "qty": 235.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/beyti-orange-juice-235m/p/469579?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -1770,10 +1770,10 @@
      "qty": 2000.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/ghee/sherton-natural-ghee-2k/p/79946?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -1842,54 +1842,6 @@
    ]
   },
   {
-   "item": "إيتاليانو مكرونة خواتم كبيرة 400جرام",
-   "unit": "g",
-   "unitLabel": "ج.م/١٠٠ جم",
-   "allFresh": false,
-   "priceNote": "في أسعار من يوم 2026-12-22، 2026-12-23",
-   "size": 400.0,
-   "cheap": "noon_express",
-   "cheapStore": "نون مينتس — ٢٠ دقيقة",
-   "cheapUnitPrice": 8.62,
-   "spreadPct": 12.2,
-   "n": 2,
-   "unitSource": "size",
-   "prices": [
-    {
-     "k": "noon_express",
-     "store": "نون مينتس — ٢٠ دقيقة",
-     "item": "إيتاليانو مكرونة خواتم كبيرة",
-     "price": 34.5,
-     "unitPrice": 8.62,
-     "unitLabel": "ج.م/١٠٠ جم",
-     "unit": "g",
-     "qty": 400.0,
-     "unitSource": "size",
-     "url": "https://minutes.noon.com/egypt-ar/now-product/Z1AC713FE63427FDFED2AZ-1/",
-     "seen": "2026-12-22",
-     "ref": false,
-     "priceDate": "2026-12-22",
-     "stale": true
-    },
-    {
-     "k": "noon",
-     "store": "نون",
-     "item": "إيتاليانو مكرونة خواتم كبيرة 400جرام",
-     "price": 39.3,
-     "unitPrice": 9.82,
-     "unitLabel": "ج.م/١٠٠ جم",
-     "unit": "g",
-     "qty": 400.0,
-     "unitSource": "size",
-     "url": "",
-     "seen": "2026-12-23",
-     "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
-    }
-   ]
-  },
-  {
    "item": "الضحى أرز مصري",
    "unit": "g",
    "unitLabel": "ج.م/١٠٠ جم",
@@ -1914,10 +1866,10 @@
      "qty": 5000.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/egyptian-rice/eldoha-rice-5k/p/17998?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -1962,10 +1914,10 @@
      "qty": 235.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/beyti-mango-juice-235m/p/469575?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "noon_express",
@@ -2034,46 +1986,46 @@
    ]
   },
   {
-   "item": "روابي سمن كشتة 1. 1.5كيلوجرام",
+   "item": "إيتاليانو مكرونة خواتم كبيرة 400جرام",
    "unit": "g",
    "unitLabel": "ج.م/١٠٠ جم",
    "allFresh": false,
    "priceNote": "في أسعار من يوم 2026-12-23",
-   "size": 1500.0,
-   "cheap": "noon",
-   "cheapStore": "نون",
-   "cheapUnitPrice": 14.13,
-   "spreadPct": 11.2,
+   "size": 400.0,
+   "cheap": "noon_express",
+   "cheapStore": "نون مينتس — ٢٠ دقيقة",
+   "cheapUnitPrice": 8.69,
+   "spreadPct": 11.5,
    "n": 2,
    "unitSource": "size",
    "prices": [
     {
-     "k": "noon",
-     "store": "نون",
-     "item": "روابي سمن كشتة 1. 1.5كيلوجرام",
-     "price": 212.0,
-     "unitPrice": 14.13,
-     "unitLabel": "ج.م/١٠٠ جم",
-     "unit": "g",
-     "qty": 1500.0,
-     "unitSource": "size",
-     "url": "https://www.noon.com/egypt-ar/keshta-ghee-1-5kg/N52521654A/p/",
-     "seen": "2026-12-23",
-     "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
-    },
-    {
      "k": "noon_express",
      "store": "نون مينتس — ٢٠ دقيقة",
-     "item": "روابي سمن كشتة",
-     "price": 238.75,
-     "unitPrice": 15.92,
+     "item": "إيتاليانو مكرونة خواتم كبيرة",
+     "price": 34.75,
+     "unitPrice": 8.69,
      "unitLabel": "ج.م/١٠٠ جم",
      "unit": "g",
-     "qty": 1500.0,
+     "qty": 400.0,
      "unitSource": "size",
-     "url": "https://minutes.noon.com/egypt-ar/now-product/Z1E931A0405278EE80826Z-1/",
+     "url": "https://minutes.noon.com/egypt-ar/now-product/Z1AC713FE63427FDFED2AZ-1/",
+     "seen": "2026-12-24",
+     "ref": false,
+     "priceDate": "2026-12-24",
+     "stale": false
+    },
+    {
+     "k": "noon",
+     "store": "نون",
+     "item": "إيتاليانو مكرونة خواتم كبيرة 400جرام",
+     "price": 39.3,
+     "unitPrice": 9.82,
+     "unitLabel": "ج.م/١٠٠ جم",
+     "unit": "g",
+     "qty": 400.0,
+     "unitSource": "size",
+     "url": "",
      "seen": "2026-12-23",
      "ref": false,
      "priceDate": "2026-12-23",
@@ -2122,10 +2074,58 @@
      "qty": 200.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z630C5F14A29D425C5D30Z-1/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "item": "روابي سمن كشتة 1. 1.5كيلوجرام",
+   "unit": "g",
+   "unitLabel": "ج.م/١٠٠ جم",
+   "allFresh": true,
+   "priceNote": null,
+   "size": 1500.0,
+   "cheap": "noon",
+   "cheapStore": "نون",
+   "cheapUnitPrice": 14.13,
+   "spreadPct": 10.4,
+   "n": 2,
+   "unitSource": "size",
+   "prices": [
+    {
+     "k": "noon",
+     "store": "نون",
+     "item": "روابي سمن كشتة 1. 1.5كيلوجرام",
+     "price": 212.0,
+     "unitPrice": 14.13,
+     "unitLabel": "ج.م/١٠٠ جم",
+     "unit": "g",
+     "qty": 1500.0,
+     "unitSource": "size",
+     "url": "https://www.noon.com/egypt-ar/keshta-ghee-1-5kg/N52521654A/p/",
+     "seen": "2026-12-24",
+     "ref": false,
+     "priceDate": "2026-12-24",
+     "stale": false
+    },
+    {
+     "k": "noon_express",
+     "store": "نون مينتس — ٢٠ دقيقة",
+     "item": "روابي سمن كشتة",
+     "price": 236.5,
+     "unitPrice": 15.77,
+     "unitLabel": "ج.م/١٠٠ جم",
+     "unit": "g",
+     "qty": 1500.0,
+     "unitSource": "size",
+     "url": "https://minutes.noon.com/egypt-ar/now-product/Z1E931A0405278EE80826Z-1/",
+     "seen": "2026-12-24",
+     "ref": false,
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -2218,10 +2218,10 @@
      "qty": 250.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/ZB517CCACB3F576E16C40Z-1/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -2314,10 +2314,10 @@
      "qty": 250.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z062B82CFE8EB98E0C3FBZ-1/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -2410,10 +2410,10 @@
      "qty": 225.0,
      "unitSource": "size",
      "url": "https://www.noon.com/egypt-ar/milk-powder-225-grams/Z498FDFACAB506B1A1422Z/p/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -2506,10 +2506,10 @@
      "qty": 1000.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z52E2CDA6B3A0859D218EZ-1/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     }
    ]
   },
@@ -2602,10 +2602,10 @@
      "qty": 2200.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/sunflower-oil/afia-sunflower-oil-2-2l/p/544731?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "talabat",
@@ -2650,10 +2650,10 @@
      "qty": 200.0,
      "unitSource": "name-derived",
      "url": "https://www.carrefouregypt.com/mafegy/ar/tuna/dolphin-tuna-solid-easy-open-200g/p/206198?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "talabat_mart",
@@ -2698,10 +2698,10 @@
      "qty": 140.0,
      "unitSource": "size",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z2C5BBFCAE5DB98B11E91Z-1/",
-     "seen": "2026-12-23",
+     "seen": "2026-12-24",
      "ref": false,
-     "priceDate": "2026-12-23",
-     "stale": true
+     "priceDate": "2026-12-24",
+     "stale": false
     },
     {
      "k": "talabat_mart",
