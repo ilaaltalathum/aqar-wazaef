@@ -13,8 +13,12 @@
   var DAYS = ['الأحد', 'الاتنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
+  function ver(u) {
+    if (!window.BUILD || /^https?:/i.test(u)) return u;
+    return u + (u.indexOf('?') > -1 ? '&' : '?') + 'v=' + encodeURIComponent(window.BUILD);
+  }
   function getJSON(u) {
-    return fetch(u, { credentials: 'same-origin' }).then(function (r) {
+    return fetch(ver(u), { credentials: 'same-origin', cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });

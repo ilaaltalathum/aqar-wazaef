@@ -240,8 +240,12 @@
   }
 
   /* ---------- data ---------- */
+  function ver(u) {
+    if (!window.BUILD || /^https?:/i.test(u)) return u;
+    return u + (u.indexOf('?') > -1 ? '&' : '?') + 'v=' + encodeURIComponent(window.BUILD);
+  }
   function getJson(url) {
-    return fetch(url, { cache: 'force-cache' }).then(function (r) {
+    return fetch(ver(url), { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });
@@ -439,11 +443,16 @@
     recitersList().forEach(function (r) { var k = riwayahOf(r); if (!k) return; map[k] = (map[k] || 0) + 1; tot++; });
     return { total: tot, list: Object.keys(map).sort(function (a, b) { return map[b] - map[a]; }).map(function (k) { return { k: k, n: map[k] }; }) };
   }
+  function uniqPeople() {
+    var m = {};
+    recitersList().forEach(function (r) { m[String(r.rid || r.moshaf_id)] = 1; });
+    return Object.keys(m).length;
+  }
   function paintRewaya() {
     if (!U.rewaya) return;
     var st = riwayahStats();
     if (S.riwayah !== 'all' && !st.list.some(function (o) { return o.k === S.riwayah; })) S.riwayah = 'all';
-    U.rewaya.innerHTML = '<option value="all">كل الروايات (' + ar(st.total) + ' شيخ)</option>'
+    U.rewaya.innerHTML = '<option value="all">كل الروايات (' + ar(st.total) + ' تلاوة · ' + ar(uniqPeople()) + ' شيخ)</option>'
       + st.list.map(function (o) {
         return '<option value="' + esc(o.k) + '"' + (S.riwayah === o.k ? ' selected' : '') + '>' + esc(o.k) + ' (' + ar(o.n) + ')</option>';
       }).join('');
@@ -473,7 +482,7 @@
   function recCountText() {
     if (!U.recCount) return;
     var n = U.recList ? U.recList.querySelectorAll('.qr-rec').length : 0, tot = (S.recRows || []).length;
-    U.recCount.textContent = (S.riwayah === 'all' ? 'كل الروايات' : S.riwayah) + ' · ' + ar(tot) + ' شيخ'
+    U.recCount.textContent = (S.riwayah === 'all' ? 'كل الروايات' : S.riwayah) + ' · ' + ar(tot) + ' تلاوة · ' + ar(uniqPeople()) + ' شيخ'
       + (n < tot ? ' · ظاهر ' + ar(n) + ' لحد دلوقتي' : '');
   }
   function updateSb() {
