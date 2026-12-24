@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0905-e08b7d";
+  var BUILD = "2026-12-24-0907-6882f0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5795,9 +5795,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       if(r._unitOk){ h.appendChild(el("span","badge","سعر الوحدة: "+r.unitLabel)); }
       c.appendChild(h);
       if(!r._unitOk){ c.appendChild(el("div","cmpwarn","سعر الوحدة مش مؤكد — بنعرض سعر كل متجر بس، من غير «أرخص متجر».")); }
+      if(r.allFresh===false){ c.appendChild(el("div","cmpwarn",r.priceNote? (r.priceNote+" — اتأكد قبل ما تمشي") : "في أسعار قديمة — اتأكد قبل ما تمشي")); }
       var g=el("div","cmpgrid");
       r.prices.slice().sort(function(a,b){ return (a.ref?1:0)-(b.ref?1:0) || a.price-b.price; }).forEach(function(p){
-        var isCheap=(p.k===r.cheap && !r.check && r._unitOk);
+        var isCheap=(p.k===r.cheap && !r.check && r._unitOk && r.allFresh!==false);
         var cell=el("div","cmpprice"+(isCheap?" cheap":"")+(p.ref?" ref":""));
         var top=el("div","cmps");
         top.appendChild(el("span",null,p.store));
@@ -5812,9 +5813,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         if(p.unitSource==="name-derived"){ var ud=el("span","badge src","حجم مقدّر"); ud.title="الحجم مشتق من اسم المنتج، مش من المتجر"; cell.appendChild(ud); }
         if(!p.url){ var nl=el("div","cmpt","مفيش لينك"); cell.appendChild(nl); }
         if(!p.ref){ var fxl=fxLine(p.price); if(fxl){ var fe=el("div","cmpt",fxl);  cell.appendChild(fe); } }
-        var _td=new Date(), _ti=_td.getFullYear()+"-"+("0"+(_td.getMonth()+1)).slice(-2)+"-"+("0"+_td.getDate()).slice(-2);
-        var _stale=!!p.seen && String(p.seen).slice(0,10)!==_ti;
-        var t=el("div","cmpt",(_stale?"سعر من يوم ":"قراءة النهاردة: ")+seenLabel(p.seen)); cell.appendChild(t);
+        var _pd=p.priceDate||p.seen;
+        var _stale=(p.stale!==undefined)? !!p.stale : false;
+        var t=el("div","cmpt",(_stale?("سعر "+seenLabel(_pd)):"سعر النهاردة")); cell.appendChild(t);
         g.appendChild(cell);
       });
       c.appendChild(g);
