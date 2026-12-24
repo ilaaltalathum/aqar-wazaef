@@ -1,0 +1,82 @@
+[
+ {
+  "file": "KHOTWH.json",
+  "rows": 6000,
+  "priceChanges": 5,
+  "matched": null,
+  "liveProducts": null,
+  "missingHandles": null
+ },
+ {
+  "file": "ANDORA.json",
+  "rows": 3000,
+  "priceChanges": 1,
+  "matched": 3000,
+  "liveProducts": 4733,
+  "missingHandles": 0
+ },
+ {
+  "file": "2S EGYPT.json",
+  "rows": 3000,
+  "priceChanges": 25,
+  "matched": 3000,
+  "liveProducts": 5570,
+  "missingHandles": 0
+ },
+ {
+  "file": "FUNKIFY.json",
+  "rows": 2997,
+  "priceChanges": 0,
+  "matched": 2997,
+  "liveProducts": 5465,
+  "missingHandles": 0
+ },
+ {
+  "file": "SNUGGS EGYPT.json",
+  "rows": 2683,
+  "priceChanges": 3,
+  "matched": 2683,
+  "liveProducts": 2690,
+  "missingHandles": 0
+ },
+ {
+  "file": "TOWN TEAM.json",
+  "rows": 1250,
+  "priceChanges": 0,
+  "matched": 1235,
+  "liveProducts": 2493,
+  "missingHandles": 15
+ },
+ {
+  "file": "DALY DRESS.json",
+  "rows": 1000,
+  "priceChanges": 178,
+  "matched": 959,
+  "liveProducts": 1576,
+  "missingHandles": 41
+ },
+ {
+  "file": "CAESAR.json",
+  "rows": 2179,
+  "priceChanges": 58,
+  "matched": 2152,
+  "liveProducts": 2154,
+  "missingHandles": 27
+ },
+ {
+  "file": "OKHTEIN.json",
+  "rows": 233,
+  "priceChanges": 0,
+  "matched": 233,
+  "liveProducts": 239,
+  "missingHandles": 0
+ },
+ {
+  "file": "GONATIVE.json",
+  "rows": 466,
+  "priceChanges": 1,
+  "matched": 466,
+  "liveProducts": 466,
+  "missingHandles": 0
+ }
+]
