@@ -350,6 +350,11 @@
       + '    </div>'
       + '  </div>'
       + '  <div class="qr-card">'
+      + '    <div class="qr-lbl">٣) الشيخ — قارئ التحفيظ</div>'
+      + '    <select class="qr-sel" id="qrMemoRec" aria-label="قارئ التحفيظ"></select>'
+      + '    <div class="qr-note">نفس الشياخ اللي في «مسموع». اللي عليه ★ عنده تسجيل آية لكل سورة — الباقي بيتشغّل بالسورة كاملة من «مسموع».</div>'
+      + '  </div>'
+      + '  <div class="qr-card">'
       + '    <div class="qr-acts">'
       + '      <button class="qr-btn p" id="qrMemoStart" type="button">▶ ابدأ التحفيظ</button>'
       + '      <button class="qr-btn" id="qrMemoStop" type="button">■ وقف</button>'
@@ -407,7 +412,7 @@
     U.mSurah = $('#qrMSurah', root); U.mFrom = $('#qrMFrom', root); U.mTo = $('#qrMTo', root);
     U.memoRange = $('#qrMemoRange', root);
     U.memoMode = $('#qrMemoMode', root); U.memoPause = $('#qrMemoPause', root);
-    U.memoStart = $('#qrMemoStart', root); U.memoStop = $('#qrMemoStop', root);
+    U.memoStart = $('#qrMemoStart', root); U.memoStop = $('#qrMemoStop', root); U.memoRec = $('#qrMemoRec', root);
     U.memoProg = $('#qrMemoProg', root); U.memoBar = $('#qrMemoBar', root);
     U.eds = $('#qrEds', root); U.filters = $('#qrFilters', root); U.filterBox = $('#qrFilterBox', root);
     U.pageImg = $('#qrPageImg', root); U.pageSt = $('#qrPageSt', root); U.pageNum = $('#qrPageNum', root);
@@ -574,9 +579,11 @@
     }
   }
   function paintAyahRecSelect() {
-    U.ayahRec.innerHTML = AYAH_RECITERS.map(function (r) {
+    var opts = AYAH_RECITERS.map(function (r) {
       return '<option value="' + esc(r.d) + '"' + (r.d === S.ayahReciter ? ' selected' : '') + '>' + esc(r.ar) + (r.f ? ' ★' : '') + '</option>';
     }).join('');
+    if (U.ayahRec) U.ayahRec.innerHTML = opts;
+    if (U.memoRec) { U.memoRec.innerHTML = opts; U.memoRec.value = S.ayahReciter; }
   }
   function clampAyah() {
     var s = S.idx.surahs[S.surah - 1];
@@ -888,7 +895,12 @@
       S.from = 1; S.to = 1; clampAyah(); paintAyahText();
     });
     on(U.playSurah, 'click', playSurah);
-    on(U.ayahRec, 'change', function () { S.ayahReciter = U.ayahRec.value; });
+    on(U.ayahRec, 'change', function () { S.ayahReciter = U.ayahRec.value; if (U.memoRec) U.memoRec.value = S.ayahReciter; });
+    on(U.memoRec, 'change', function () {
+      S.ayahReciter = U.memoRec.value;
+      if (U.ayahRec) U.ayahRec.value = S.ayahReciter;
+      if (S.memo && S.memo.on) { S.memo.stopFlag = true; if (U.status) U.status.textContent = 'التحفيظ وقف — اتغيّر الشيخ.'; }
+    });
     on(U.from, 'change', function () { S.from = Number(U.from.value) || 1; clampAyah(); paintAyahText(); });
     on(U.to, 'change', function () { S.to = Number(U.to.value) || S.from; clampAyah(); paintAyahText(); });
     on(U.playRange, 'click', playRange);
