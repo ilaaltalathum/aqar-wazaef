@@ -33,10 +33,10 @@
 #panel-tv .badge.off{background:#c0392b10;color:#a33;border-color:#c0392b33}
 #panel-tv .badge.no{background:#00000008;color:var(--muted)}
 #panel-tv .tvcountry{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-#panel-tv .tvco{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;font:inherit;color:var(--ink);text-align:start;min-height:52px;min-width:0}
+#panel-tv .tvco{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;font:inherit;color:var(--ink);text-align:start;min-height:52px;min-width:0}
 #panel-tv .tvco .fl{font-size:.66rem;font-weight:800;line-height:1;letter-spacing:.5px;background:var(--chip);border:1px solid var(--line);border-radius:7px;padding:4px 5px;min-width:26px;text-align:center;color:var(--muted);flex:0 0 auto}
 #panel-tv .tvco .nm{font-weight:800;font-size:.84rem;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#panel-tv .tvco .ct{font-size:.7rem;font-weight:800;color:var(--muted);white-space:nowrap}
+#panel-tv .tvco .ct{flex:1 0 100%;margin:2px 0 0;font-size:.68rem;font-weight:800;color:var(--brand);background:#0b6b6312;border-radius:8px;padding:3px 7px;text-align:center;white-space:nowrap}
 #panel-tv .tvco.sel{border-color:var(--brand);box-shadow:0 0 0 2px #0b6b6322}
 #panel-tv .tvback{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:0 12px;height:40px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
 #panel-tv .tvmore{display:block;width:100%;margin:10px 0 4px;min-height:46px;border-radius:12px;border:1px dashed var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}

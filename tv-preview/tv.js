@@ -149,7 +149,7 @@
     var st = $('#tvStat');
     var sub = document.querySelectorAll('#panel-tv .tvsub button');
     for (var i = 0; i < sub.length; i++) sub[i].classList.toggle('on', sub[i].getAttribute('data-v') === ST.view);
-    if (st) st.textContent = ARNUM(IDX.total) + ' قناة · ' + ARNUM(IDX.countries) + ' بلد · ' + ARNUM(IDX.working) + ' شغالة';
+    if (st) st.textContent = IDX.total + ' قناة · ' + IDX.countries + ' بلد · ' + IDX.working + ' شغالة';
     if (ST.view === 'sp') return renderSport(b);
     if (!ST.cc) return renderCountries(b);
     return renderChannels(b);
@@ -165,7 +165,7 @@
     var hotBox = $('#tvHot');
     hot.forEach(function (cc) {
       var r = countryRow(cc); if (!r) return;
-      var c = el('button', 'tvchip', esc(r.f + ' ' + r.n) + ' <b>' + ARNUM(r.on) + '</b>');
+      var c = el('button', 'tvchip', esc(r.n));
       c.type = 'button'; c.onclick = function () { pickCountry(cc); };
       hotBox.appendChild(c);
     });
@@ -175,9 +175,9 @@
       IDX.list.forEach(function (r) {
         if (ql && r.n.toLowerCase().indexOf(ql) < 0 && r.c.toLowerCase().indexOf(ql) < 0) return;
         var c = el('button', 'tvco' + (r.c === ST.cc ? ' sel' : ''),
-          '<span class="fl">' + esc(r.c) + '</span><span class="nm">' + esc(r.n) + '</span><span class="ct">' + ARNUM(r.on) + ' من ' + ARNUM(r.t) + '</span>');
+          '<span class="fl">' + esc(r.c) + '</span><span class="nm">' + esc(r.n) + '</span><span class="ct">' + r.on + ' \u0634\u063a\u0627\u0644\u0629</span>');
         c.type = 'button';
-        c.title = r.t + ' قناة · ' + r.on + ' شغالة';
+        c.title = r.on + ' شغالة من ' + r.t + ' قناة';
         c.onclick = function () { pickCountry(r.c); };
         box.appendChild(c);
       });
@@ -252,11 +252,11 @@
     b.innerHTML = h;
 
     var cc = $('#tvCats');
-    var all = el('button', 'tvchip' + (ST.cat === 'all' ? ' on' : ''), 'الكل <b>' + ARNUM(ST.onlyOn ? onCount : ROWS.length) + '</b>');
+    var all = el('button', 'tvchip' + (ST.cat === 'all' ? ' on' : ''), 'الكل <b>' + (ST.onlyOn ? onCount : ROWS.length) + '</b>');
     all.type = 'button'; all.onclick = function () { ST.cat = 'all'; ST.page = 1; renderChannels(b); };
     cc.appendChild(all);
     catList.forEach(function (k) {
-      var c = el('button', 'tvchip' + (ST.cat === k ? ' on' : ''), esc(k) + ' <b>' + ARNUM(cats[k]) + '</b>');
+      var c = el('button', 'tvchip' + (ST.cat === k ? ' on' : ''), esc(k) + ' <b>' + cats[k] + '</b>');
       c.type = 'button'; c.onclick = function () { ST.cat = k; ST.page = 1; renderChannels(b); };
       cc.appendChild(c);
     });
@@ -280,7 +280,7 @@
     ROWS.forEach(function (r) { if (chanState(r).on) onAll++; });
     var show = rows.slice(0, ST.page * PAGE);
     var h = '<div class="tvrow" style="margin:2px 0 0"><span style="font-size:.76rem;font-weight:800;color:var(--muted)">' +
-      (ST.onlyOn ? (ARNUM(rows.length) + ' شغالة من ' + ARNUM(ROWS.length) + ' قناة') : (ARNUM(rows.length) + ' قناة · ' + ARNUM(onAll) + ' شغالة'))
+      (ST.onlyOn ? (rows.length + ' شغالة من ' + ROWS.length + ' قناة') : (rows.length + ' قناة · ' + onAll + ' شغالة'))
       + (ST.cat !== 'all' ? ' · ' + esc(ST.cat) : '') + '</span></div>';
     if (!rows.length) { box.innerHTML = h + '<div class="tvempty">مفيش قناة بالفلتر ده.</div>'; return; }
     h += '<div class="tvgrid">';
