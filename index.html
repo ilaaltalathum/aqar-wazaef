@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1035-04e727";
+  var BUILD = "2026-12-24-1041-5573c5";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -7968,7 +7968,7 @@ var FXOFF=(function(){
     oc.textContent="";
     if(!total){ oc.textContent="العروض لسه بتحمّل…"; return; }
     if(!filtered){ oc.textContent="مفيش نتايج — ٠ من "+fmt(total)+" عرض محمّل"; return; }
-    var line=(drawn<filtered)?("بتشوف "+fmt(drawn)+" من "+fmt(filtered)+" عرض"):(fmt(filtered)+" عرض");
+    var line="بتحمّل "+fmt(total)+" من "+fmt((typeof COUNTS.offers==="number"?COUNTS.offers:total))+" · بتشوف "+fmt(drawn)+(filtered?(" من "+fmt(filtered)):"");
     if(filtered<total) line+=" · من "+fmt(total)+" محمّل";
     oc.appendChild(document.createTextNode(line));
   }
