@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.12";
+  var V = "1.13";
 
   var CFG = {
     name: "لاقي",
@@ -1144,6 +1144,7 @@
       if (counts.govsvc != null && !isNaN(counts.govsvc)) rows.push(["خدمات حكومية", fmt(+counts.govsvc)]);
       if (counts.health != null && !isNaN(counts.health)) rows.push(["صحة", fmt(+counts.health) + " خدمة"]);
       if (counts.courses != null && !isNaN(counts.courses)) rows.push(["كورسات", fmt(+counts.courses)]);
+      if (counts.cmp != null && !isNaN(counts.cmp) && +counts.cmp > 0) rows.push(["المقارنات", fmt(+counts.cmp)]);
       if (counts.tv != null && !isNaN(counts.tv) && +counts.tv > 0) {
         var tvTxt = fmt(+counts.tv) + " قناة";
         if (counts.tv_countries != null && !isNaN(counts.tv_countries) && +counts.tv_countries > 0) tvTxt += " في " + fmt(+counts.tv_countries) + " بلد";
