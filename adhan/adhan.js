@@ -216,7 +216,12 @@
       var a=ensureAudio();
       a.src=SILENT;
       var p=a.play();
-      if(p&&p.then) p.then(function(){ try{ a.pause(); a.removeAttribute("src"); a.load(); }catch(e){} }).catch(function(){});
+      /* مش بنقفل المشغّل غير لو لسه على الصوت الصامت — لو الأذان بدأ في الوقت ده منقفلوش */
+      if(p&&p.then) p.then(function(){
+        if(playing) return;
+        if(a.src!==SILENT) return;
+        try{ a.pause(); a.removeAttribute("src"); a.load(); }catch(e){}
+      }).catch(function(){});
     }catch(e){}
   }
   var unlockedOnce=false;
