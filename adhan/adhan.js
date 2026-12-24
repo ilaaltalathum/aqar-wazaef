@@ -280,7 +280,9 @@
       + '<div class="r" style="margin-top:8px"><button type="button" class="go" id="adhanGo">▶ اسمع الأذان</button></div>'
       + '<div class="nx" id="adhanNext">…</div>'
       + '<div class="hint" id="adhanHint"></div>';
-    host.insertBefore(card, host.firstChild);
+    var _sec=document.getElementById("islSections");
+    if(_sec && _sec.nextSibling) host.insertBefore(card, _sec.nextSibling);
+    else host.insertBefore(card, host.firstChild);
     els.sel=card.querySelector("#adhanVoice");
     els.auto=card.querySelector("#adhanAuto");
     els.go=card.querySelector("#adhanGo");

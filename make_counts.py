@@ -7,9 +7,10 @@ def L(p, d=None):
     except Exception: return d
 
 def uniq(vals):
+    """منتج فريد = اسم مطبَّع (مسافات + كبر/صغير). التعريف ثابت — أي تغيير في الرقم لازم يكون من داتا جديدة."""
     seen = set()
     for v in vals:
-        s = str(v or '').strip()
+        s = re.sub(r'\s+', ' ', str(v or '')).strip().lower()
         if s: seen.add(s)
     return len(seen)
 

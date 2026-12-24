@@ -1544,6 +1544,20 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   </section>
 
   <section id="panel-islamic" hidden>
+<style id="islCompact">
+#adhanCard{padding:8px 10px;margin:0 0 8px;border-radius:14px;box-shadow:none}
+#adhanCard .ah{margin:0 0 4px;gap:6px}
+#adhanCard .ah b{font-size:.86rem}
+#adhanCard .ah svg{width:17px;height:17px}
+#adhanCard .tag{font-size:.64rem;padding:1px 7px}
+#adhanCard .r{gap:6px;flex-wrap:nowrap;margin-top:4px}
+#adhanCard select{min-height:38px;font-size:.76rem;padding:0 6px}
+#adhanCard .sw{min-height:38px;font-size:.72rem;padding:0 7px;gap:5px}
+#adhanCard .sw input{width:16px;height:16px}
+#adhanCard .go{min-height:38px;font-size:.78rem;padding:0 12px}
+#adhanCard .nx{font-size:.72rem;line-height:1.5;margin-top:5px}
+#adhanCard .hint{display:none}
+</style>
     <div class="card" id="islSections" style="margin:0 0 10px">
       <div class="ititle" style="margin:0 0 6px">أقسام إسلامي</div>
       <div id="islSectionsRow" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
@@ -1745,7 +1759,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1212-14bdbb";
+  var BUILD = "2026-12-24-1212-14f6ec";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6183,7 +6197,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   var KIND_L={standard:"عادي",duplex:"دوبليكس"};
   var FINISH_L={finished:"متشطب",semi_finished:"نص تشطيب",red_brick:"طوب أحمر"};
   var PAY_L={cash:"كاش",installment:"تقسيط"};
-  var COUNTS={"offers": 30745, "cmp": 85, "clothes": 23756, "apts": 1593, "jobs": 15, "govjobs": 5, "housing": 4, "courses": 10, "shoes": 88, "news": 60, "initiatives": 99, "health": 40, "govsvc": 40, "jewel": 384, "fx": 10, "gold": 18, "used": 0, "islamic": 302, "radio": 69290, "hajj": 170, "fav": 0}; /* COUNT_HINT */
+  var COUNTS={"offers": 30620, "cmp": 85, "clothes": 23650, "apts": 1593, "jobs": 15, "govjobs": 5, "housing": 4, "courses": 10, "shoes": 88, "news": 60, "initiatives": 99, "health": 40, "govsvc": 40, "jewel": 384, "fx": 10, "gold": 18, "used": 0, "islamic": 302, "radio": 69290, "hajj": 170, "fav": 0}; /* COUNT_HINT */
   function syncWallCounts(){
     var host=document.getElementById("swall"); if(!host) return;
     [].slice.call(host.querySelectorAll(".stile[data-skey]")).forEach(function(a){
@@ -10133,8 +10147,6 @@ var FXHJ=(function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
   var box=document.getElementById("islSectionsRow"); if(!box) return;
   var SECTIONS=[
-    {k:"quran", label:"القرآن", ready:true, go:function(){ var b=document.querySelector('#panel-islamic #islSwitch button, #panel-islamic .islsw button'); try{ var q=document.querySelectorAll('#panel-islamic button'); for(var i=0;i<q.length;i++){ if(q[i].textContent.trim()==="القرآن"){ q[i].click(); return; } } }catch(e){} }},
-    {k:"adhkar", label:"الأذكار", ready:true, go:function(){ try{ var q=document.querySelectorAll('#panel-islamic button'); for(var i=0;i<q.length;i++){ if(q[i].textContent.trim()==="الأذكار"){ q[i].click(); return; } } }catch(e){} }},
     {k:"doaa", label:"الأدعية", ready:false},
     {k:"ruqya", label:"الرقية الشرعية", ready:false}
   ];
@@ -10143,6 +10155,15 @@ var FXHJ=(function(){
   var mounts=document.getElementById("islSecMounts");
   if(mounts){ SECTIONS.forEach(function(x){ var m=document.createElement("div"); m.id="islSec-"+x.k; m.hidden=true; mounts.appendChild(m); }); }
   box.innerHTML="";
+  /* القرآن/الأذكار: بنعيد استخدام زرارَي adSwitch نفسهم بدل ما نكررهم — ونشيل الحاوية القديمة من الـDOM */
+  var _seg=document.getElementById("adSwitch");
+  if(_seg){
+    Array.prototype.slice.call(_seg.children).forEach(function(b){
+      b.style.cssText="min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:900;font-size:.9rem;cursor:pointer";
+      box.appendChild(b);
+    });
+    if(_seg.parentNode) _seg.parentNode.removeChild(_seg);
+  }
   SECTIONS.forEach(function(x){
     var b=document.createElement("button"); b.type="button"; b.className="go"; b.style.margin="0";
     b.textContent=x.label+(x.ready?"":" — قريبًا");
