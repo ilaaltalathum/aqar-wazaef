@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0926-8e172e";
+  var BUILD = "2026-12-24-0932-6db788";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5486,7 +5486,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       items=items.slice().sort(function(a,b){ var ra=(a.rank==null?99:a.rank), rb=(b.rank==null?99:b.rank); return ra-rb; });
       box.innerHTML="";
       var _upOpen=allH.filter(function(x){ var s2=(x.status||"open"); return s2==="upcoming" && x.open_at; }).map(function(x){ return x.open_at; }).sort()[0];
-      var _openToAll=allH.some(function(x){ var s2=(x.status||"open"); return s2==="open" && !/المدرجين/.test(x.note||""); });
+      var _openToAll=allH.some(function(x){ var s2=(x.status||"open"); return s2==="open" && !/مدرجين/.test(x.note||""); });
       if(!_openToAll){ var _hl=el("div","cmpwarn",_upOpen?("مفيش طرح مفتوح للجميع دلوقتي — أقرب طرح يفتح "+dateLabel(_upOpen)):"مفيش طرح مفتوح للجميع دلوقتي."); _hl.style.fontWeight="900"; box.appendChild(_hl); }
       if(!items.length){ box.innerHTML='<div class="empty">مفيش إعلانات إسكان في القسم ده دلوقتي — أول ما ينزل إعلان هيظهر هنا.</div>'; }
       items.forEach(function(x){
