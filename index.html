@@ -1213,7 +1213,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   <button class="tab" data-tab="housing" type="button">إسكان <span class="cnt" id="n-housing"></span></button>
   <button class="tab" data-tab="courses" type="button">كورسات <span class="cnt" id="n-courses"></span></button>
   <button class="tab" data-tab="news" type="button">أخبار <span class="cnt" id="n-news"></span></button>
-  <button class="tab" data-tab="used" type="button">مستعمل <span class="cnt" id="n-used"></span></button>
+  <button class="tab" data-tab="used" type="button" hidden style="display:none">مستعمل <span class="cnt" id="n-used"></span></button>
   <button class="tab" data-tab="radio" type="button">راديو <span class="cnt" id="n-radio"></span></button>
   <button class="tab" data-tab="islamic" type="button">إسلامي <span class="cnt" id="n-islamic"></span></button>
   <button class="tab" data-tab="fav" type="button">المفضلة <span class="cnt" id="n-fav"></span></button>
@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1003-100480";
+  var BUILD = "2026-12-24-1007-fb6360";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3280,7 +3280,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
             (list||[]).forEach(function(x){
               var k=(x.store||"")+"|"+(x.item||"");
               if(skip[k]) return;
-              if(typeof x.pct!=="number" || Math.abs(x.pct)<10) return;
+              if(typeof x.pct!=="number" || Math.abs(x.pct)<50) return;
               PCH[k]={pct:x.pct, before:x.before, after:x.after};
             });
             PCH_READY=true;
