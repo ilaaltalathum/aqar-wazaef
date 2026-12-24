@@ -68,7 +68,7 @@
       var _all=(DATA.recordings||[]).length, _uniq={};
       recs.forEach(function(r){ _uniq[r.direct_url]=1; });
       box.appendChild(el("div","rq-note","تسجيلات كاملة بصوت قراء معروفين — كل لينك متفحص وبيشتغل:"));
-      box.appendChild(el("div","rq-meta","تسجيلات القسم: "+ar(recs.length)+" · منهم "+ar(Object.keys(_uniq).length)+" مختلف"));
+      box.appendChild(el("div","rq-meta","تسجيلات القسم: "+ar(recs.length)+" · منهم "+ar(Object.keys(_uniq).length)+" مختلف · مختلف في الموقع كله: "+ar(_all)));
       recs.forEach(function(r){ box.appendChild(recCard(r, box)); });
     }
     if(sama.generated_audio && sama.generated_audio.length){
