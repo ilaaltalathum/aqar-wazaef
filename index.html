@@ -412,7 +412,7 @@
   .badge.agg{background:#e0e7ff;color:#3730a3;border:1px solid #c7d2fe}
   .go.off{background:#e2e8f0;color:#64748b;cursor:not-allowed;box-shadow:none}
   html[data-theme="dark"] .go.off{background:#243244;color:#93a4b8}
-  .linknote{font-size:.72rem;color:#8a6d3b;line-height:1.45;margin-top:4px;unicode-bidi:plaintext;display:block;width:100%;max-width:100%;flex:1 0 100%;grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:1.5em}
+  .linknote{font-size:.72rem;color:#8a6d3b;line-height:1.45;margin-top:4px;unicode-bidi:plaintext;display:-webkit-box;width:100%;max-width:100%;flex:1 0 100%;grid-column:1/-1;white-space:normal;overflow-wrap:anywhere;word-break:break-word;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-height:3em}
   .refcard{background:linear-gradient(180deg,#fffbeb,#fffdf7);border-color:#fde68a}
   .refcard .storename{color:#92400e}
   .refpager{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 0 4px}
@@ -1680,7 +1680,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0648-6308c9";
+  var BUILD = "2026-12-24-0653-661cc8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3341,7 +3341,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       var b=el("button","chip"+(state.store===it.k?" active":""),it.label);
       var isPh=(it.k!=="all") && st.some(function(x){return x.name===it.k && x.placeholder;});
       b.type="button"; b.appendChild(el("span","cnt", isPh ? "\u2014" : String(it.n)));
-      b.onclick=function(){ state.store=it.k; ensureStore(it.k).then(function(){ renderStores(); renderCatChips(); renderOffers(); }); };
+      b.onclick=function(){ state.store=it.k;
+        if(it.k==="all" && state.qo){ state.qo=""; try{ var qe0=$("qo"); if(qe0) qe0.value=""; }catch(e){} }   /* «كل المتاجر» تمسح البحث كمان */
+        ensureStore(it.k).then(function(){ renderStores(); renderCatChips(); renderOffers(); }); };
       box.appendChild(b);
     });
   }
@@ -3357,7 +3359,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     items.forEach(function(it){
       var b=el("button","chip"+(state.cat===it.k?" active":""),it.label);
       b.type="button"; b.appendChild(el("span","cnt",String(it.n)));
-      b.onclick=function(){ state.cat=(it.k||"all"); renderCatChips(); renderStores(); renderOffers(); };
+      b.onclick=function(){ state.cat=(it.k||"all");
+        if((it.k||"all")==="all" && state.qo){ state.qo=""; try{ var qe1=$("qo"); if(qe1) qe1.value=""; }catch(e){} }   /* «كل الفئات» تمسح البحث كمان */
+        renderCatChips(); renderStores(); renderOffers(); };
       box.appendChild(b);
     });
   }
@@ -3631,7 +3635,40 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     renderOffersCore();
     try{ if(typeof FXOFF!=="undefined" && state.tab==="offers") FXOFF.afterRender(); }catch(e){ console.error("fxoff",e); }
   }
+  var ALLP={rows:null,shown:120};
+  function renderAllOffers(){
+    var box=$("offers"); if(!box) return;
+    box.innerHTML="";
+    var head=el("article","card"); head.style.gridColumn="1/-1";
+    head.appendChild(el("div","ititle","كل العروض"));
+    var cnt=el("div","posted","بيتحمّل فهرس العروض…"); head.appendChild(cnt);
+    var back=el("button","go","رجوع للمتاجر"); back.type="button";
+    back.onclick=function(){ state.offAll=false; renderOffers(); };
+    head.appendChild(back);
+    box.appendChild(head);
+    var list=el("div"); list.style.gridColumn="1/-1"; box.appendChild(list);
+    function paintAll(){
+      var rows=ALLP.rows||[];
+      list.innerHTML="";
+      rows.slice(0,ALLP.shown).forEach(function(r){ try{ list.appendChild(offerRow({store:r[1],item:r[0],category:r[2],price:r[3],old:r[4]},true)); }catch(e){} });
+      var oc=$("offersCount"); if(oc){ oc.hidden=false; oc.textContent="بتشوف "+fmt(Math.min(ALLP.shown,rows.length))+" من "+fmt(rows.length)+" عرض"; }
+      if(ALLP.shown<rows.length){
+        var mb=el("button","go","زوّد ٦٠ ("+fmt(rows.length-ALLP.shown)+" فاضل)"); mb.type="button"; mb.style.gridColumn="1/-1";
+        mb.onclick=function(){ ALLP.shown+=60; paintAll(); };
+        list.appendChild(mb);
+      }
+      try{ arabizeBody(); }catch(e){}
+    }
+    if(ALLP.rows){ paintAll(); return; }
+    loadSearchIndex(function(){}).then(function(rows){
+      ALLP.rows=rows; ALLP.shown=120;
+      var storesN={}; rows.forEach(function(r){ storesN[r[1]]=1; });
+      cnt.textContent=fmt(rows.length)+" عرض من "+fmt(Object.keys(storesN).length)+" متجر";
+      paintAll();
+    }).catch(function(){ cnt.textContent="مش قادرين نحمّل فهرس العروض دلوقتي — جرّب تاني."; });
+  }
   function renderOffersCore(){
+    if(state.offAll){ renderAllOffers(); return; }
     var qn=norm(state.qo);
     stampStores();
     if(state.store && state.store!=="all"){ ensureStoreFull(state.store); }
@@ -3775,6 +3812,13 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         }
         box.appendChild(rc);
       }
+      var allc=el("article","card"); allc.style.gridColumn="1/-1";
+      allc.appendChild(el("div","ititle","كل العروض"));
+      allc.appendChild(el("div","posted","التاب بيرسم كل متجر لوحده. لو عايز تشوف كل الأصناف ورا بعض بالترتيب:"));
+      var ab=el("button","go","شوف كل العروض"); ab.type="button";
+      ab.onclick=function(){ state.offAll=true; renderOffers(); };
+      allc.appendChild(ab);
+      box.appendChild(allc);
       var drawnN=box.querySelectorAll(".offerrow").length;
       $("offersEmpty").hidden=catTotal>0;
       var oc2=$("offersCount");
@@ -8400,14 +8444,29 @@ var FXOFF=(function(){
       row.appendChild(xb);
     }
   }
-  function fetchStations(){
+  function fetchStations(tryN){
+    tryN=tryN||0;
     var base="https://de1.api.radio-browser.info/json/stations/";
     var url = CURTAG ? (base+"bytag/"+encodeURIComponent(CURTAG)+"?limit=120&hidebroken=true&order=clickcount&reverse=true")
                      : (base+"bycountrycodeexact/"+encodeURIComponent(CUR)+"?limit=120&hidebroken=true&order=clickcount&reverse=true");
-    setMeta(T("بيتحمّل…","Loading…"));
+    setMeta(tryN?T("بنعيد المحاولة…","Retrying…"):T("بيتحمّل…","Loading…"));
     fetch(url,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
-      .then(function(arr){ LIST=(arr||[]).filter(function(x){ return x && (x.url_resolved||x.url); }); fillTags(); render(); })
-      .catch(function(){ LIST=[]; setMeta(T("الراديو مش متاح دلوقتي","Radio unavailable right now")); if(body) body.innerHTML=""; });
+      .then(function(arr){
+        var got=(arr||[]).filter(function(x){ return x && (x.url_resolved||x.url); });
+        if(!got.length && tryN<2){ return fetchStations(tryN+1); }     /* self-heal: نتيجة فاضية = نعيد */
+        LIST=got; fillTags(); render();
+      })
+      .catch(function(){
+        if(tryN<2){ setTimeout(function(){ fetchStations(tryN+1); }, 800*(tryN+1)); return; }   /* self-heal: فشل الشبكة */
+        LIST=[]; setMeta(T("الراديو مش متاح دلوقتي","Radio unavailable right now"));
+        if(body){
+          body.innerHTML="";
+          var d=document.createElement("div"); d.className="empty"; d.textContent=T("مفيش محطات محمّلة دلوقتي — جرّب تاني","No stations loaded — try again");
+          var b2=document.createElement("button"); b2.type="button"; b2.className="chip"; b2.textContent=T("جرّب تاني","Retry");
+          b2.onclick=function(){ fetchStations(0); };
+          body.appendChild(d); body.appendChild(b2);
+        }
+      });
   }
   function render(){
     if(!body) return;
