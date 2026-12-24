@@ -74,9 +74,11 @@
     {
       id: 'tajweed',
       ar: 'مصحف التجويد الملون',
-      sub: 'قيد التحقق — مش متاح دلوقتي',
-      ok: false,
-      src: 'بنبحث عن مصدر متحقَّق لصفحات مصحف التجويد الملون قبل ما نعرضه'
+      sub: 'دار المعرفة · ٦٠٤ صفحة',
+      ok: true,
+      url: function (p) { return 'https://cdn.jsdelivr.net/gh/jahedev/tajweed-quran-pages@1f8a59b8b11e9ecfa859971a5dcfb326679757b3/hafs/tajweed-' + pad3(p) + '.jpg'; },
+      alt: function (p) { return 'https://raw.githubusercontent.com/jahedev/tajweed-quran-pages/1f8a59b8b11e9ecfa859971a5dcfb326679757b3/hafs/tajweed-' + pad3(p) + '.jpg'; },
+      src: 'صور صفحات مصحف التجويد الملون (دار المعرفة) — ١٧٩٢×٢٥٦٠'
     }
   ];
 
@@ -85,6 +87,8 @@
     idx: null,
     reciters: null,
     recitersErr: false,
+    riwayah: 'all',
+    recRows: [],
     surahReciter: null,
     ayahReciter: AYAH_RECITERS[0].d,
     surah: 1,
@@ -166,11 +170,17 @@
       + '.qr-btn[disabled]{opacity:.45;cursor:not-allowed}'
       + '.qr-acts{display:flex;gap:6px;flex-wrap:wrap}'
       + '.qr-acts .qr-btn{flex:1 1 auto}'
-      + '.qr-list{max-height:230px;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--qrc);border-radius:12px;margin:0 0 10px;background:var(--qrs)}'
-      + '.qr-rec{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--qrc);background:var(--qrs);font:inherit;font-size:13px;text-align:right;padding:6px 10px;cursor:pointer;color:var(--qrd)}'
+      + '.qr-listwrap{position:relative}'
+      + '.qr-list{max-height:min(52vh,340px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;border:1px solid var(--qrc);border-radius:12px;margin:0 0 10px;background:var(--qrs);scrollbar-width:none;-ms-overflow-style:none}'
+      + '.qr-list::-webkit-scrollbar{width:0;height:0;display:none}'
+      + '.qr-sb{position:absolute;left:3px;width:6px;border-radius:6px;background:var(--qrm);opacity:0;transition:opacity .15s;pointer-events:none;z-index:2}'
+      + '.qr-sb.on{opacity:.8}'
+      + '.qr-rec{display:flex;flex-wrap:wrap;align-items:flex-start;gap:3px 6px;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--qrc);background:var(--qrs);font:inherit;font-size:13px;line-height:1.55;text-align:right;padding:8px 10px;cursor:pointer;color:var(--qrd)}'
       + '.qr-rec:last-child{border-bottom:0}'
       + '.qr-rec[aria-pressed="true"]{background:rgba(15,123,108,.1);font-weight:800;color:var(--qra)}'
-      + '.qr-rec .b{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--qrm);background:var(--qrb);border-radius:8px;padding:2px 6px;white-space:nowrap}'
+      + '.qr-rec .nm{flex:1 1 100%;white-space:normal;overflow-wrap:anywhere;font-weight:700}'
+      + '.qr-rec .b{font-size:12px;font-weight:700;color:var(--qrm);background:var(--qrb);border-radius:8px;padding:2px 6px;white-space:normal;overflow-wrap:anywhere}'
+      + '.qr-rec .b.p{color:var(--qra);background:rgba(15,123,108,.12)}'
       + '.qr-chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 6px;margin:0 0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}'
       + '.qr-chips::-webkit-scrollbar{display:none}'
       + '.qr-chip{flex:0 0 auto;min-height:44px;border:1px solid var(--qrc);background:var(--qrs);border-radius:999px;font:inherit;font-size:12px;font-weight:800;padding:0 12px;cursor:pointer;color:var(--qrm);white-space:nowrap}'
@@ -279,7 +289,9 @@
       + '  <div class="qr-card">'
       + '    <div class="qr-lbl">١) الشيخ — السورة كاملة</div>'
       + '    <input class="qr-in" id="qrRecQ" type="search" placeholder="دوّر على شيخ بالعربي أو اللاتيني" aria-label="بحث عن شيخ">'
-      + '    <div class="qr-list" id="qrRecList" role="listbox" aria-label="قايمة الشيوخ"></div>'
+      + '    <select class="qr-sel" id="qrRewaya" aria-label="الرواية"></select>'
+      + '    <div class="qr-status" id="qrRecCount" style="margin:0 0 6px">—</div>'
+      + '    <div class="qr-listwrap"><div class="qr-list" id="qrRecList" role="listbox" aria-label="قايمة الشيوخ" tabindex="0"></div><i class="qr-sb" id="qrRecSb" aria-hidden="true"></i></div>'
       + '    <div class="qr-lbl">٢) السورة</div>'
       + '    <select class="qr-sel" id="qrSurah" aria-label="السورة"></select>'
       + '    <div class="qr-acts"><button class="qr-btn p" id="qrPlaySurah" type="button">▶ تشغيل السورة</button></div>'
@@ -309,6 +321,7 @@
       + '      <label>إلى آية<input type="number" id="qrMTo" min="1" inputmode="numeric"></label>'
       + '    </div>'
       + '    <div class="qr-ayah" id="qrMemoRange">—</div>'
+      + '    <div class="qr-status" id="qrMemoRw">الرواية: حفص عن عاصم — كل شيوخ الآية في القايمة على حفص.</div>'
       + '  </div>'
       + '  <div class="qr-card">'
       + '    <div class="qr-lbl">٢) عدد التكرار</div>'
@@ -380,6 +393,8 @@
     U.tabs = root.querySelectorAll('.qr-tab');
     U.panes = root.querySelectorAll('.qr-pane');
     U.recQ = $('#qrRecQ', root); U.recList = $('#qrRecList', root);
+    U.rewaya = $('#qrRewaya', root); U.recCount = $('#qrRecCount', root);
+    U.recSb = $('#qrRecSb', root);
     U.surah = $('#qrSurah', root); U.playSurah = $('#qrPlaySurah', root);
     U.ayahRec = $('#qrAyahRec', root); U.from = $('#qrFrom', root); U.to = $('#qrTo', root);
     U.ayahText = $('#qrAyahText', root); U.playRange = $('#qrPlayRange', root); U.stop = $('#qrStop', root);
@@ -412,35 +427,102 @@
   }
 
   /* ---------- listen ---------- */
+  var REC_STEP = 60;
   function recitersList() {
     var all = (S.reciters && S.reciters.reciters) || [];
     return all.filter(function (r) { return r && r.server; });
   }
   function recName(r) { return r.name_ar || r.name || r.name_en || ''; }
-  function paintReciters(q) {
-    var rows = recitersList(), nq = norm(q || '');
-    var out = [];
-    rows.forEach(function (r) {
-      var hay = norm(recName(r) + ' ' + (r.name_en || '') + ' ' + (r.rewaya || '') + ' ' + (r.rewaya_en || ''));
-      if (nq && hay.indexOf(nq) < 0) return;
-      var featured = FEATURED_SURAH_MOSHAF.indexOf(Number(r.moshaf_id)) >= 0;
-      out.push({ r: r, f: featured });
+  function riwayahOf(r) { return r.riwayah || String(r.rewaya || '').split(' - ')[0].trim(); }
+  function riwayahStats() {
+    var map = {}, tot = 0;
+    recitersList().forEach(function (r) { var k = riwayahOf(r); if (!k) return; map[k] = (map[k] || 0) + 1; tot++; });
+    return { total: tot, list: Object.keys(map).sort(function (a, b) { return map[b] - map[a]; }).map(function (k) { return { k: k, n: map[k] }; }) };
+  }
+  function paintRewaya() {
+    if (!U.rewaya) return;
+    var st = riwayahStats();
+    if (S.riwayah !== 'all' && !st.list.some(function (o) { return o.k === S.riwayah; })) S.riwayah = 'all';
+    U.rewaya.innerHTML = '<option value="all">كل الروايات (' + ar(st.total) + ' شيخ)</option>'
+      + st.list.map(function (o) {
+        return '<option value="' + esc(o.k) + '"' + (S.riwayah === o.k ? ' selected' : '') + '>' + esc(o.k) + ' (' + ar(o.n) + ')</option>';
+      }).join('');
+    U.rewaya.value = S.riwayah;
+  }
+  function filteredReciters() {
+    var nq = norm(U.recQ ? U.recQ.value : '');
+    var out = recitersList().filter(function (r) {
+      if (S.riwayah !== 'all' && riwayahOf(r) !== S.riwayah) return false;
+      if (!nq) return true;
+      var hay = norm(recName(r) + ' ' + (r.name_en || '') + ' ' + (r.rewaya || '') + ' ' + (r.rewaya_en || '') + ' ' + (r.type || ''));
+      return hay.indexOf(nq) >= 0;
     });
-    out.sort(function (a, b) { return (b.f ? 1 : 0) - (a.f ? 1 : 0); });
-    var shown = out; /* كل الشيوخ — البحث بيفلتر */
-    U.recList.innerHTML = shown.map(function (o) {
-      var r = o.r;
-      return '<button class="qr-rec" type="button" role="option" data-id="' + esc(r.moshaf_id) + '" aria-pressed="' + (String(S.surahReciter && S.surahReciter.moshaf_id) === String(r.moshaf_id)) + '">'
-        + '<span>' + esc(recName(r)) + '</span>'
-        + '<span class="b">' + esc(o.f ? '★ ' + (r.rewaya || '') : (r.rewaya || '')) + '</span></button>';
-    }).join('') || '<div class="qr-status" style="padding:10px">' + T + '</div>';
+    return out.sort(function (a, b) {
+      var fa = FEATURED_SURAH_MOSHAF.indexOf(Number(a.moshaf_id)) >= 0 ? 1 : 0;
+      var fb = FEATURED_SURAH_MOSHAF.indexOf(Number(b.moshaf_id)) >= 0 ? 1 : 0;
+      return fb - fa;
+    });
+  }
+  function recRow(r) {
+    var badges = '<span class="b">' + esc(r.type || '') + '</span>';
+    if (Number(r.surah_total) > 0 && Number(r.surah_total) < 114) badges += '<span class="b p">' + ar(r.surah_total) + ' سورة</span>';
+    return '<button class="qr-rec" type="button" role="option" data-id="' + esc(r.moshaf_id) + '" aria-pressed="' + (String(S.surahReciter && S.surahReciter.moshaf_id) === String(r.moshaf_id)) + '">'
+      + '<span class="nm">' + esc(recName(r)) + '</span>'
+      + '<span class="b">' + esc(r.rewaya || riwayahOf(r)) + '</span>' + badges + '</button>';
+  }
+  function recCountText() {
+    if (!U.recCount) return;
+    var n = U.recList ? U.recList.querySelectorAll('.qr-rec').length : 0, tot = (S.recRows || []).length;
+    U.recCount.textContent = (S.riwayah === 'all' ? 'كل الروايات' : S.riwayah) + ' · ' + ar(tot) + ' شيخ'
+      + (n < tot ? ' · ظاهر ' + ar(n) + ' لحد دلوقتي' : '');
+  }
+  function updateSb() {
+    var l = U.recList, sb = U.recSb;
+    if (!l || !sb) return;
+    var sh = l.scrollHeight, ch = l.clientHeight;
+    if (sh <= ch + 2) { sb.className = 'qr-sb'; sb.style.height = '0px'; return; }
+    var track = ch - 8, th = Math.max(28, Math.round(track * ch / sh));
+    var top = Math.round((l.scrollTop / (sh - ch)) * (track - th));
+    sb.className = 'qr-sb on';
+    sb.style.top = (4 + top) + 'px';
+    sb.style.height = th + 'px';
+  }
+  function appendRecs() {
+    var list = S.recRows || [];
+    var n = U.recList ? U.recList.querySelectorAll('.qr-rec').length : 0;
+    if (n >= list.length) { recCountText(); return; }
+    var more = document.getElementById('qrMore');
+    if (more) more.parentNode.removeChild(more);
+    U.recList.insertAdjacentHTML('beforeend', list.slice(n, n + REC_STEP).map(recRow).join(''));
+    var n2 = U.recList.querySelectorAll('.qr-rec').length;
+    if (n2 < list.length) U.recList.insertAdjacentHTML('beforeend', '<div class="qr-status" id="qrMore" style="padding:10px;text-align:center">…</div>');
+    recCountText();
+    updateSb();
+  }
+  function paintReciters(reset) {
+    var list = filteredReciters();
+    S.recRows = list;
+    if (reset && U.recList) U.recList.scrollTop = 0;
+    if (!list.length) {
+      var msg = (S.riwayah === 'all')
+        ? 'مفيش شيخ بالاسم ده'
+        : 'مفيش شيخ بالاسم ده في رواية ' + S.riwayah;
+      U.recList.innerHTML = '<div class="qr-status" style="padding:10px">' + esc(msg) + '</div>';
+      recCountText(); updateSb();
+      return;
+    }
+    var n = Math.min(REC_STEP, list.length);
+    U.recList.innerHTML = list.slice(0, n).map(recRow).join('')
+      + (n < list.length ? '<div class="qr-status" id="qrMore" style="padding:10px;text-align:center">…</div>' : '');
+    recCountText();
+    setTimeout(updateSb, 0);
   }
   function selectSurahReciter(id) {
     var r = recitersList().filter(function (x) { return String(x.moshaf_id) === String(id); })[0];
     if (!r) return;
     S.surahReciter = r;
     try { localStorage.setItem('aq_quran_surah_rec', String(r.moshaf_id)); } catch (e) {}
-    paintReciters(U.recQ.value);
+    paintReciters(false);
     U.status.textContent = 'الشيخ: ' + recName(r) + ' — ' + (r.rewaya || '');
   }
   function surahUrl(n) {
@@ -656,7 +738,8 @@
     var p = S.page, P = S.idx.pages, start = P[p - 1], end = (p < P.length ? P[p] : { s: 114, a: 6 });
     var s1 = S.idx.surahs[start.s - 1], s2 = S.idx.surahs[end.s - 1];
     var nm1 = s1.ar.replace(/^سُورَةُ\s*/, '');
-    var label = nm1 + ' ' + ar(start.a) + (end.s === start.s ? '–' + ar(end.a) : ' ← ' + s2.ar.replace(/^سُورَةُ\s*/, ''));
+    var lastA = (end.s === start.s) ? Math.max(start.a, end.a - 1) : s1.ayat;
+    var label = nm1 + ' ' + ar(start.a) + (end.s === start.s ? '–' + ar(lastA) : ' ← ' + s2.ar.replace(/^سُورَةُ\s*/, ''));
     U.pageSurah.textContent = label + ' · الجزء ' + ar(juzOf(p));
     U.pageNum.textContent = 'صفحة ' + ar(p) + ' من ' + ar(P.length);
     U.pageLbl.textContent = ar(p) + ' / ' + ar(P.length);
@@ -673,7 +756,7 @@
         for (var k = 0; k < need.length; k++) {
           var sN = need[k], arr = all[k];
           var a0 = (sN === start.s) ? start.a : 1;
-          var a1 = (sN === end.s) ? end.a : arr.length;
+          var a1 = (sN === end.s) ? Math.max(a0, end.a - 1) : arr.length;
           for (var a = a0; a <= a1; a++) out.push('<span class="n">' + ar(sN) + ':' + ar(a) + '</span>' + esc(arr[a - 1].t));
         }
         t.innerHTML = out.join(' ');
@@ -779,7 +862,14 @@
 
   /* ---------- wiring ---------- */
   function wire() {
-    on(U.recQ, 'input', function () { clearTimeout(U.recQ._t); U.recQ._t = setTimeout(function () { paintReciters(U.recQ.value); }, 150); });
+    on(U.recQ, 'input', function () { clearTimeout(U.recQ._t); U.recQ._t = setTimeout(function () { paintReciters(true); }, 150); });
+    on(U.rewaya, 'change', function () { S.riwayah = U.rewaya.value || 'all'; paintReciters(true); });
+    on(U.recList, 'scroll', function () {
+      var el = U.recList;
+      updateSb();
+      if (el.scrollTop + el.clientHeight >= el.scrollHeight - 120) appendRecs();
+    });
+    on(window, 'resize', updateSb);
     on(U.recList, 'click', function (e) {
       var b = e.target.closest ? e.target.closest('.qr-rec') : null;
       if (b) selectSurahReciter(b.getAttribute('data-id'));
@@ -854,7 +944,8 @@
       if (saved) pick = rows.filter(function (x) { return String(x.moshaf_id) === String(saved); })[0];
       if (!pick) pick = rows.filter(function (x) { return Number(x.moshaf_id) === 112; })[0];
       S.surahReciter = pick || rows[0] || null;
-      paintReciters('');
+      paintRewaya();
+      paintReciters(true);
       if (S.surahReciter) U.status.textContent = 'الشيخ: ' + recName(S.surahReciter);
     }).catch(function () {
       S.recitersErr = true;
