@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.04";
+  var V = "1.05";
 
   var CFG = {
     name: "لاقي",
@@ -471,7 +471,7 @@
     worker: function (payload) {
       if (!CFG.worker) return Promise.resolve(null);
       var ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      var timer = ctl ? setTimeout(function () { ctl.abort(); }, 8000) : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : null;
       return fetch(CFG.worker, {
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined
@@ -621,7 +621,7 @@
     maxSteps: 6, contentShown: false
   };
   if (CFG.psych && CFG.psych.length) PSY.content = CFG.psych.slice(0, 6);
-  var PSY_DISC = "أنا مساعد مش أخصائي — الكلام ده دعم ومهارات، ولو الحالة كبيرة لازم حد متخصص.";
+  var PSY_DISC = "أنا مساعد مش أخصائي — الكلام ده دعم ومهارات. ولو حسّيت إن الموضوع أكبر من كده، خط نجدة الصحة النفسية 16328 مجاني ٢٤ ساعة.";
   var PSY_HOTLINE = { label: "خط نجدة الصحة النفسية: 16328", href: "tel:16328" };
   var PSY_EMERG = { label: "الإسعاف والطوارئ: 123", href: "tel:123" };
   var PSY_PLAT = { label: "المنصة الوطنية للصحة النفسية", href: "https://mentalhealth.mohp.gov.eg/" };
@@ -669,6 +669,8 @@
     if (/(هيروح|هتخف|هتشفي|هيبقي تمام|مضمون|هتخلص من القلق خلاص)/.test(nx)) return "";
     /* ممنوع تشخيص */
     if (/(عندك (قلق|اكتئاب|وسواس|اضطراب)|انت مصاب|تشخيصك|حالتك اسمها|ده اكتئاب|ده قلق نفسي)/.test(nx)) return "";
+    /* ممنوع أي لوم أو سخرية */
+    if (/(استعبط|بتستعبط|اهبل|مجنون|غبي|عبيط|مهبول|متخلف|انتي بتضحك عليا)/.test(nx)) return "";
     return x.slice(0, 700);
   }
   function psyFallback() {
@@ -720,6 +722,7 @@
     PSY.on = true; PSY.step = 0; PSY.hist = []; PSY.exDone = false; PSY.recDone = false; PSY.closed = false; PSY.contentShown = false;
     return Promise.resolve({ blocks: [
       { t: "hint", v: PSY_DISC },
+      { t: "links", v: [PSY_HOTLINE, PSY_PLAT] },
       { t: "p", v: "خلينا نبدأ بهدوء. " + PSY_Q[0] },
       { t: "chips", v: ["قلق", "مضايق من غير سبب", "مش قادر أنام", "مش عارف"] }
     ] });
@@ -731,9 +734,13 @@
       var txt = psyGuard(got ? String(j.answer) : "");
       if (got && !txt) got = false;
       if (!txt) txt = psyFallback();
-      WSTATE = got ? "ok" : null;
+      WSTATE = got ? "ok" : (CFG.worker && !j ? "timeout" : null);
       PSY.hist.push({ role: "assistant", c: txt.slice(0, 600) });
       var blocks = [{ t: "p", v: txt }];
+      if (/(انتحار|ايذاء|إيذاء|أذي|تأذي|خطر|طوارئ|مختص|دكتور نفسي|علاج|اكتئاب حاد|ذهان)/.test(norm(txt))) {
+        blocks.push({ t: "links", v: [PSY_HOTLINE, PSY_EMERG] });
+      }
+      if (WSTATE === "timeout") blocks.push({ t: "hint", v: "مقدرتش أجيب إجابة كاملة — دي أقرب حاجة عندي." });
       PSY.step++;
       if (!/؟/.test(txt) && PSY.step < PSY_Q.length) blocks.push({ t: "p", v: PSY_Q[PSY.step] });
       if (!PSY.exDone && PSY.step >= 2) { PSY.exDone = true; blocks.push(psyExercise()); }
@@ -1397,7 +1404,7 @@
       rlBump();
       return TOOLS.worker({ q: q, ctx: { tab: currentTab(), areas: allAreas().slice(0, 10) } })
         .then(function (j) {
-          if (!j || !j.answer) { WSTATE = (nowMs() - w0 > 7000) ? "timeout" : "fail"; return null; }
+          if (!j || !j.answer) { WSTATE = (nowMs() - w0 > 11000) ? "timeout" : "fail"; return null; }
           var clean = numGuard(String(j.answer).replace(/[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\u1100-\u11FF]/g, "").replace(/\s{2,}/g, " ").trim());
           if (!clean) {
             WSTATE = "fail";
@@ -1643,6 +1650,7 @@
     "@keyframes lqRec{50%{opacity:.55}}",
     ".lq-dots{display:inline-flex;gap:4px;align-items:center;height:14px}",
     ".lq-dots i{width:6px;height:6px;border-radius:50%;background:var(--muted,#5b7378);animation:lqB 1s infinite}",
+    ".lq-tp-t{font-size:12px;color:var(--muted,#5b7378);margin-inline-start:6px}",
     ".lq-dots i:nth-child(2){animation-delay:.15s}.lq-dots i:nth-child(3){animation-delay:.3s}",
     "@keyframes lqB{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}",
     ".lq-pulse{outline:3px solid var(--accent,#e08a00)!important;outline-offset:2px;border-radius:14px;animation:lqP 1.1s ease-in-out 2}",
@@ -1770,7 +1778,12 @@
     n.appendChild(d);
     UI.tp = n; addRaw(n);
   }
-  function setTypingText(t) { if (UI.tp) { UI.tp.textContent = t; } }
+  function setTypingText(t) {
+    if (!UI.tp) return;
+    var lab = UI.tp.querySelector(".lq-tp-t");
+    if (!lab) { lab = el("span", "lq-tp-t"); UI.tp.appendChild(lab); }
+    lab.textContent = t;
+  }
 
   function send(text) {
     text = String(text || "").trim();
@@ -1786,10 +1799,17 @@
     var t0 = nowMs();
     PROG = function (pct) { setTypingText("بجهّز فهرس العروض… " + Math.round(pct * 100) + "%"); };
     typing(true);
+    var slowT = setTimeout(function () {
+      var lab = UI.tp && UI.tp.querySelector(".lq-tp-t");
+      var cur = lab ? String(lab.textContent || "") : "";
+      if (!/^بجهّز/.test(cur)) setTypingText("بفكر شوية…");
+    }, 6000);
     respond(text).then(function (res) {
+      clearTimeout(slowT);
       typing(false);
       if (res && res.ask) S.ask = res.ask; else S.ask = null;
       if (res && res.blocks && res.blocks.length) addBlocks(res.blocks);
+      if (WSTATE === "timeout") addBlocks([{ t: "hint", v: "مقدرتش أجيب إجابة كاملة — دي أقرب حاجة عندي." }]);
       if (res && res.chips) setChips(res.chips);
       if (res && res.action) setTimeout(function () { go(res.action); }, 260);
       var dt = Math.round(nowMs() - t0);
@@ -1810,6 +1830,7 @@
       }
       if (CFG.speak) speak(lastText(res));
     }).catch(function (e) {
+      clearTimeout(slowT);
       typing(false);
       if (window.__ERR) window.__ERR.push("send: " + String(e && (e.stack || e.message || e)));
       addMsg("b", "حصلت مشكلة بسيطة في التحميل. جرّب تاني، أو دوس على «إيه الموقع ده؟».");
