@@ -199,7 +199,7 @@
       + '.qr-pagenav .qr-btn{flex:1 1 auto}'
       + '.qr-pagenav .pg{font-size:13px;font-weight:800;min-width:96px;text-align:center;font-variant-numeric:tabular-nums}'
       + '.qr-text{margin:10px 0 0;border-top:1px solid var(--qrc);padding-top:8px}'
-      + '.qr-text summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--qra);min-height:36px;display:flex;align-items:center}'
+      + '.qr-text summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--qra);min-height:44px;display:flex;align-items:center}'
       + '.qr-text .t{font-size:17px;line-height:2;margin:6px 0 0}'
       + '.qr-text .t .n{color:var(--qra);font-size:12px;font-weight:800;margin:0 2px}'
       + '.qr-plan{border:1px solid var(--qrc);border-radius:14px;padding:10px 12px;margin:0 0 8px;background:var(--qrs)}'
