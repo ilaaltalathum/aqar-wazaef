@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0754-70ac50";
+  var BUILD = "2026-12-24-0804-7f78e1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6925,6 +6925,7 @@ var FXAPT=(function(){
   /* ---------- counter that matches what is drawn ---------- */
   function renderCounter(drawn, filtered, total){
     var ac=$("aptCounts"); if(!ac) return;
+    try{ var _p=document.getElementById("panel-apts"); if(_p){ var _n=_p.querySelectorAll("article.card").length; if(_n>0 && _n!==drawn) drawn=_n; } }catch(e){}   /* العدّاد = اللي مرسوم فعلًا */
     ac.textContent="";
     if(filtered===0){ ac.appendChild(document.createTextNode("مفيش نتايج — ٠ من "+fmt(total))); return; }
     var line;
