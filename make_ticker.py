@@ -16,21 +16,25 @@ top=[o for o in top if o.get('url') and o.get('disc') or o.get('discount')]
 top.sort(key=lambda o:-(o.get('disc') or o.get('discount') or 0))
 for o in top[:3]:
     items.append({"kind":"offer","text":(o.get('item') or '')+" — خصم "+str(round(o.get('disc') or o.get('discount') or 0))+"٪"+((" في "+o['store']) if o.get('store') else ""),"url":o['url'],"ts":o.get('seen') or ''})
-h=load('history.json',{}) or load('gold-history.json',{}) or {}
-pts=(h.get('readings') if isinstance(h,dict) else h) or []
-if len(pts)>=2:
-    b=pts[-1]
-    for k,lab in (("gold21","عيار ٢١"),("gold24","عيار ٢٤"),("k21","عيار ٢١"),("k24","عيار ٢٤")):
-        cur=b.get(k)
-        if not cur: continue
-        prev=None
-        for r in reversed(pts[:-1]):
-            if r.get(k) and r[k]!=cur:
-                prev=r; break
-        if not prev: continue
-        pct=(cur-prev[k])/prev[k]*100.0
-        arrow="زاد" if pct>0 else "نزل"
-        items.append({"kind":"price","text":"الدهب "+arrow+" "+("%.2f" % abs(pct))+"٪ — "+lab+" بقى "+format(int(cur),",")+" ج.م","url":"https://market.isagha.com/prices","ts":b.get('at') or ''})
+g=load('gold.json',{}) or {}
+_kar=g.get('karat') or {}
+def _ar(x):
+    return str(x).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
+def _asof(iso):
+    try:
+        t=str(iso)[11:16]
+        hh=int(t[:2]); mm=t[3:5]
+        sfx='ص' if hh<12 else 'م'
+        h12=hh%12 or 12
+        return _ar(h12)+':'+_ar(mm)+' '+sfx
+    except Exception:
+        return ''
+if _kar.get('21') and _kar['21'].get('sell'):
+    _p21=int(round(_kar['21']['sell']))
+    _txt='الدهب ٢١ — بيع '+_ar(format(_p21,','))+' ج.م'
+    _a=_asof(g.get('as_of'))
+    if _a: _txt+=' · تحديث '+_a
+    items.append({"kind":"price","text":_txt,"url":"https://market.isagha.com/prices","ts":g.get('as_of') or ''})
 d=load('data.json',{}) or {}
 apts=[a for a in (d.get('apartments') or []) if a.get('link') and a.get('price')]
 apts.sort(key=lambda a:str(a.get('posted_at') or ''), reverse=True)

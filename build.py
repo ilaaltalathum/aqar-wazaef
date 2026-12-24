@@ -47,6 +47,11 @@ for _i in range(1, len(_parts), 2):
     _parts[_i] = _tag_ver(_parts[_i])
 src2 = ''.join(_parts)
 io.open('index.html','w',encoding='utf-8').write(src2)
+# ticker.json: كل رقم دهب/عملة بيتحسب من gold.json (مش من history قديم)
+try:
+    subprocess.run([sys.executable, 'make_ticker.py'], check=False, stdout=subprocess.DEVNULL)
+except Exception:
+    pass
 io.open('version.json','w',encoding='utf-8').write(json.dumps({
     'build_id': build_id, 'built_at': now.isoformat(timespec='seconds'), 'git_commit': commit or 'unknown'
 }, ensure_ascii=False, indent=1))
