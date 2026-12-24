@@ -1394,6 +1394,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 
   <section id="panel-gold" hidden>
     <div class="filters" style="gap:4px;padding-top:0;padding-bottom:2px"><button type="button" id="goldFiltersBtn" aria-expanded="false" style="width:100%;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.82rem;font-weight:800;min-height:44px">الفلاتر ▾</button><div class="chips" id="goldChips" style="display:none"></div><div class="resultcount" id="goldCount"></div><div class="resultcount" id="goldMeta"></div></div>
+    <div class="card" id="goldCalc" style="margin:0 0 10px"></div>
     <div class="grid" id="goldBody"></div>
     <div class="card" id="goldChart" style="margin-top:10px"></div>
     <div class="card" id="goldHist" style="margin-top:10px"></div>
@@ -1744,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1203-80369f";
+  var BUILD = "2026-12-24-1204-0a5a91";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4337,10 +4338,72 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     });
     return out;
   }
+  function renderGoldCalc(G){
+    var host=$("goldCalc"); if(!host) return;
+    var kar=(G&&G.karat)||{};
+    var ks=Object.keys(kar).filter(function(k){ var v=kar[k]; return v && typeof v.sell==="number" && typeof v.buy==="number"; }).sort(function(a,b){ return Number(b)-Number(a); });
+    if(!ks.length){ host.hidden=true; return; }
+    host.hidden=false;
+    var st=(window.__gc=window.__gc||{w:"",k:ks[0],m:""});
+    if(ks.indexOf(String(st.k))<0) st.k=ks[0];
+    host.innerHTML="";
+    var h=el("div","ititle","حاسبة الذهب"); h.style.cssText="font-weight:900;font-size:1rem;margin:0 0 8px"; host.appendChild(h);
+    var l1=el("div",null,"الوزن بالجرام"); l1.style.cssText="font-size:.78rem;font-weight:800;margin:0 0 4px;color:var(--muted)"; host.appendChild(l1);
+    var win=document.createElement("input"); win.type="text"; win.inputMode="decimal"; win.value=st.w||""; win.placeholder="مثال: ٧٫٥"; win.setAttribute("aria-label","الوزن بالجرام");
+    win.style.cssText="width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-size:1rem;font-weight:800;text-align:center";
+    host.appendChild(win);
+    var l2=el("div",null,"العيار"); l2.style.cssText="font-size:.78rem;font-weight:800;margin:10px 0 4px;color:var(--muted)"; host.appendChild(l2);
+    var krow=document.createElement("div"); krow.style.cssText="display:flex;gap:6px;flex-wrap:wrap";
+    var btns={};
+    ks.forEach(function(k){
+      var b=document.createElement("button"); b.type="button"; b.textContent="عيار "+k; b.setAttribute("data-k",k);
+      b.style.cssText="flex:1 1 60px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-family:inherit;font-weight:900;font-size:.86rem;cursor:pointer";
+      b.onclick=function(){ st.k=k; paint(); calc(); };
+      btns[k]=b; krow.appendChild(b);
+    });
+    host.appendChild(krow);
+    var l3=el("div",null,"المصنعية جنيه/جرام (اختياري)"); l3.style.cssText="font-size:.78rem;font-weight:800;margin:10px 0 4px;color:var(--muted)"; host.appendChild(l3);
+    var min=document.createElement("input"); min.type="text"; min.inputMode="decimal"; min.value=st.m||""; min.placeholder="٠"; min.setAttribute("aria-label","المصنعية لكل جرام");
+    min.style.cssText="width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-size:1rem;font-weight:800;text-align:center";
+    host.appendChild(min);
+    var out=document.createElement("div"); out.style.cssText="margin-top:10px"; host.appendChild(out);
+    function paint(){ ks.forEach(function(k){ var b=btns[k]; var on=(k===st.k); b.style.background=on?"var(--brand)":"var(--card)"; b.style.color=on?"#fff":"var(--ink)"; b.style.borderColor=on?"var(--brand)":"var(--line)"; }); }
+    function num(v){
+      var n=null;
+      try{ n=parseNum(v); }catch(e){ n=null; }
+      if(n===null||!isFinite(n)||n<0) return null; return n;
+    }
+    function wl(w){ return arNum(w,(Math.round(w*100)%100)?2:0); }
+    function calc(){
+      st.w=win.value; st.m=min.value;
+      var w=num(win.value), m=num(min.value); if(m===null) m=0;
+      var p=kar[st.k]; out.innerHTML="";
+      if(w===null||w<=0){ out.appendChild(el("div","empty","اكتب الوزن بالجرام عشان نحسب.")); return; }
+      var total=w*p.sell + m*w, back=w*p.buy;
+      var big=document.createElement("div"); big.textContent=fmtMoney(total);
+      big.style.cssText="font-size:1.7rem;font-weight:900;color:var(--brand);margin:4px 0 2px"; out.appendChild(big);
+      var det=document.createElement("div");
+      det.textContent=wl(w)+" جم × "+fmtMoney(p.sell)+(m>0?(" + مصنعية "+fmtMoney(m)+" × "+wl(w)+" جم"):"")+" = "+fmtMoney(total);
+      det.style.cssText="font-size:.78rem;color:var(--muted);font-weight:700"; out.appendChild(det);
+      var b2=document.createElement("div");
+      b2.textContent="لو هتبيع: "+fmtMoney(back)+" ("+wl(w)+" جم × "+fmtMoney(p.buy)+")";
+      b2.style.cssText="font-size:.84rem;font-weight:800;margin-top:8px"; out.appendChild(b2);
+      if(G.as_of){ var age=Date.now()-Date.parse(G.as_of); if(isFinite(age)&&age>3600000){ var wd=document.createElement("div"); wd.textContent="السعر من قراءة قديمة — اتأكد قبل ما تحسب."; wd.style.cssText="font-size:.78rem;font-weight:800;color:#92400e;background:#fef3c7;border-radius:10px;padding:6px 8px;margin-top:8px"; out.appendChild(wd); } }
+      var src=document.createElement("div"); src.style.cssText="font-size:.72rem;color:var(--muted);margin-top:8px";
+      src.appendChild(document.createTextNode("السعر من "));
+      if(G.source_url){ var a=document.createElement("a"); a.href=G.source_url; a.target="_blank"; a.rel="noopener nofollow"; a.textContent=G.source||"المصدر"; a.style.cssText="color:var(--brand);font-weight:800;text-decoration:underline"; src.appendChild(a); }
+      else { src.appendChild(document.createTextNode(G.source||"مصدر غير معلن")); }
+      if(G.as_of) src.appendChild(document.createTextNode(" · قراءة "+seenLabel(G.as_of)));
+      out.appendChild(src);
+    }
+    win.addEventListener("input",calc); min.addEventListener("input",calc);
+    paint(); calc();
+  }
   function renderGold(){
     var box=$("goldBody"), chips=$("goldChips"); if(!box) return;
     loadJson("gold.json").then(function(j){
       GOLD=j;
+      try{ renderGoldCalc(j); }catch(e){}
       var all=goldCards(j);
       function gWt(c){ if(c.kind!=="bar"||c.wt===null) return null; return c.wt<=0.5?"w1":(c.wt<=5?"w2":"w3"); }
       function gPrice(c){
