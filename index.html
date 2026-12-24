@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0737-90ebb7";
+  var BUILD = "2026-12-24-0739-f82f93";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10504,7 +10504,8 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
       DUP={};
       ov.forEach(function(r){
         var f=String(r.flag||"");
-        var merge=/same|extra_in_duas|spelling_or_period|extra_in_adhkar/.test(f) && !/different|weak/.test(f);
+        var mt=String(r.match||"");
+        var merge=(mt==="exact"||mt==="strong") && f!=="different";   /* match لازم exact/strong، ومش different */
         if(merge) DUP[r.duas_index]=r;
       });
       var chips=box("occChips");
