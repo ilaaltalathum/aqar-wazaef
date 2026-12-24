@@ -98,6 +98,8 @@ elif isinstance(gd.get('karat'), dict): out['gold'] = len(gd['karat'])
 # تلفزيون: إجمالي القنوات من فهرس التلفزيون
 tvi = L('tv/data/index.json') or {}
 if isinstance(tvi.get('total'), int): out['tv'] = tvi['total']
+if isinstance(tvi.get('countries'), int): out['tv_countries'] = tvi['countries']
+if isinstance(tvi.get('working'), int): out['tv_live'] = tvi['working']
 
 # مستعمل: عدد إعلانات الملف الثابت
 us = L('used-results/used.json') or {}

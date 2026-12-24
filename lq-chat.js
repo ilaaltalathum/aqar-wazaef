@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.10";
+  var V = "1.11";
 
   var CFG = {
     name: "لاقي",
@@ -531,11 +531,19 @@
   };
   var TAB_NAMES = { apts: "العقارات", offers: "العروض", jobs: "الوظايف", govjobs: "الوظايف الحكومية", initiatives: "المبادرات", health: "الصحة", govsvc: "الخدمات الحكومية", courses: "الكورسات", housing: "الإسكان", gold: "الذهب", fx: "العملات", islamic: "إسلامي", radio: "الراديو", hajj: "الحج", news: "الأخبار", clothes: "الملابس", jewel: "المشغولات", cmp: "المقارنات", nafsi: "نفسي" };
 
+  /* كلمة قصيرة زي «عمله» كانت بتطابق جوه «مستعمله» — بنطابقها كلمة كاملة (و«ال» مسموحة قبلها) */
+  function kwHit(n, w) {
+    var nw = norm(w);
+    if (nw.indexOf(" ") > -1) return n.indexOf(nw) > -1;
+    if (nw.length <= 5) return new RegExp("(^|\\s)(ال)?" + nw + "($|\\s)").test(n);
+    return n.indexOf(nw) > -1;
+  }
   function detectIntent(t) {
     var n = norm(t), best = null, bestScore = 0;
+    if (/(قنوات|تلفزيون|اقسام|قسم المستعمل|حاجات مستعمله|فيه مستعمل|بيع مستعمل)/.test(n)) return "about";
     Object.keys(KW).forEach(function (k) {
       var s = 0, wgt = (k === "gold") ? 3 : 1;
-      KW[k].forEach(function (w) { if (n.indexOf(norm(w)) > -1) s += (w.split(" ").length + 1) * wgt; });
+      KW[k].forEach(function (w) { if (kwHit(n, w)) s += (w.split(" ").length + 1) * wgt; });
       if (s > bestScore) { bestScore = s; best = k; }
     });
     if (/^(سلام|هاي|اهلا|ازيك|صباح|مساء|شكرا|تسلم|تمام|ماشي|اوك|ok|thanks)/.test(n)) return "smalltalk";
@@ -1097,6 +1105,8 @@
       if (counts.govsvc != null && !isNaN(counts.govsvc)) rows.push(["خدمات حكومية", fmt(+counts.govsvc)]);
       if (counts.health != null && !isNaN(counts.health)) rows.push(["صحة", fmt(+counts.health) + " خدمة"]);
       if (counts.courses != null && !isNaN(counts.courses)) rows.push(["كورسات", fmt(+counts.courses)]);
+      if (counts.tv != null && !isNaN(counts.tv) && +counts.tv > 0) rows.push(["قنوات التلفزيون", fmt(+counts.tv) + " قناة"]);
+      if (counts.used != null && !isNaN(counts.used) && +counts.used > 0) rows.push(["مستعمل", fmt(+counts.used) + " إعلان"]);
       rows.push(["الأسعار", "آخر تحديث من الموقع"]);
       var blocks = [
         { t: "p", v: "أنا «لاقي» — مساعد جوه لاقيهالي. بشتغل على داتا الموقع نفسها، من غير تسجيل ومن غير أي حساب. الداتا بتتحفظ على جهازك، فالردود بعد كده بتطلع فورًا من غير تحميل." },
@@ -1157,7 +1167,7 @@
   var FREE = {
     /* --- طقس --- */
     weather: {
-      what: "الطقس الحالي والتوقعات", src: "open-meteo.com", re: /(الجو|طقس|حراره|مطر|برد|حر |رطوبه)/,
+      what: "الطقس الحالي والتوقعات", src: "open-meteo.com", re: /(الجو|طقس|حراره|مطر|(^|\s)ال?برد(\s|$)|حر |رطوبه)/,
       run: function (q) {
         var city = /اسكندري|إسكندري|alex/i.test(q) ? [31.2001, 29.9187, "الإسكندرية"] : [30.0444, 31.2357, "القاهرة"];
         return jget("https://api.open-meteo.com/v1/forecast?latitude=" + city[0] + "&longitude=" + city[1] +
@@ -1262,7 +1272,7 @@
     },
     /* --- عملات --- */
     fx: {
-      what: "أسعار العملات", src: "open.er-api.com", re: /(دولار|يورو|ريال|درهم|جنيه استرليني|عمله|تحويل فلوس)/,
+      what: "أسعار العملات", src: "open.er-api.com", re: /(دولار|يورو|ريال|درهم|جنيه استرليني|(^|\s)ال?عمله(\s|$)|تحويل فلوس)/,
       run: function () {
         return jget("https://open.er-api.com/v6/latest/USD").then(function (j) {
           if (!j || !j.rates) return null;
