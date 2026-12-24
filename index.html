@@ -1759,7 +1759,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1239-e99898";
+  var BUILD = "2026-12-24-1245-258f9a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -7442,7 +7442,7 @@ var FXCL=(function(){
       host.insertBefore(r,host.firstChild);
     }
     var note=el("span","fxc ghost"); note.style.pointerEvents="none"; note.style.opacity=".75";
-    note.textContent="على المحمّل "+fmt(loaded().length)+" من "+fmt(shopTotal());
+    note.textContent="متاح دلوقتي: "+fmt(loaded().length)+" · الكتالوج: "+fmt(shopTotal());
     host.appendChild(note);
   }
   function renderOpen(){ var b=$("clOpen"); if(!b) return; b.innerHTML=""; b.appendChild(document.createTextNode("كل الفلاتر")); var k=chips().length; if(k){ var s=el("span","badge2",fmt(k)); b.appendChild(s); } }
@@ -7707,7 +7707,7 @@ var FXSH=(function(){
       host.insertBefore(r,host.firstChild);
     }
     var note=el("span","fxc ghost"); note.style.pointerEvents="none"; note.style.opacity=".75";
-    note.textContent="على المحمّل "+fmt(loaded().length)+" من "+fmt(shopTotal());
+    note.textContent="متاح دلوقتي: "+fmt(loaded().length)+" · الكتالوج: "+fmt(shopTotal());
     host.appendChild(note);
   }
   function renderOpen(){ var b=$("shOpen"); if(!b) return; b.innerHTML=""; b.appendChild(document.createTextNode("كل الفلاتر")); var k=chips().length; if(k){ var s=el("span","badge2",fmt(k)); b.appendChild(s); } }
@@ -7959,7 +7959,7 @@ var FXOFF=(function(){
     var n=0;
     var allN=0; try{ stores().forEach(function(st){ allN+=(st._count!=null?st._count:((st.offers||[]).length)); }); }catch(e){}
     var note=el("span","fxc ghost"); note.style.pointerEvents="none"; note.style.opacity=".75";
-    note.textContent="على المحمّل "+fmt(rows().length)+" من "+fmt(allN);
+    note.textContent="متاح دلوقتي: "+fmt(rows().length)+" · الكتالوج: "+fmt(allN);
     host.appendChild(note); n++;
     SMART.forEach(function(s){
       if(smartOn(s.k)) return;
