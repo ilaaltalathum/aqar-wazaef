@@ -1680,7 +1680,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0625-2a378b";
+  var BUILD = "2026-12-24-0631-770d5a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3165,7 +3165,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       var dsc=el("div","odesc",dsrc); dsc.setAttribute("dir","auto"); nm.appendChild(dsc);
     }
     var meta=el("div","ostore");
-    if(showStore && o.store) meta.appendChild(document.createTextNode(o.store));
+    if(o.store) meta.appendChild(document.createTextNode((showStore?"":"· ")+o.store));
     if(o.seen){
       var ago=Math.max(0,Math.round((Date.now()-Date.parse(o.seen))/60000));
       var agoTxt = ago<60 ? ("من "+ar(ago)+" دقيقة") : (ago<1440 ? ("من "+ar(Math.round(ago/60))+" ساعة") : ("من "+ar(Math.round(ago/1440))+" يوم"));
@@ -3346,7 +3346,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     if(!CATMAP_P){
       CATMAP_P=fetch("offers/catmap.json?v="+encodeURIComponent(BUILD),{cache:"no-store"})
         .then(function(r){ return r.ok?r.json():null; })
-        .then(function(j){ CATMAP=(j&&j.cat_tokens)||{}; })
+        .then(function(j){ CATMAP=(j&&(j.tok_cats||j.cat_tokens))||{}; })
         .catch(function(){ CATMAP={}; });
     }
     CATMAP_P.then(function(){ cb(); });
@@ -3355,11 +3355,17 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     var toks=norm(q).split(/\s+/).filter(function(t){ return t.length>=2; });
     if(!toks.length || !CATMAP) return null;
     var hit={};
-    Object.keys(CATMAP).forEach(function(cat){
-      var cn=norm(cat), words=(CATMAP[cat]||[]).map(norm);
-      toks.forEach(function(t){
-        if(cn.indexOf(t)>=0 || words.indexOf(t)>=0) hit[cat]=1;
-      });
+    var keysAll=Object.keys(CATMAP);
+    toks.forEach(function(t){
+      var add=function(cats){
+        Object.keys(cats||{}).sort(function(a,b){ return (cats[b]||0)-(cats[a]||0); }).slice(0,3).forEach(function(c){ hit[c]=1; });
+      };
+      if(CATMAP[t]) add(CATMAP[t]);
+      if(t.length>=3){
+        keysAll.forEach(function(k){
+          if(k!==t && (k.indexOf(t)===0 || t.indexOf(k)===0)) add(CATMAP[k]);
+        });
+      }
     });
     var keys=Object.keys(hit);
     if(!keys.length) return null;
