@@ -1744,7 +1744,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1202-ee94f3";
+  var BUILD = "2026-12-24-1203-80369f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4192,7 +4192,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         sel.onchange=function(){ FXF.sort=this.value; renderFx(); };
         gc.appendChild(sel);
       }
-      metaLine("fxMeta", (fj&&fj.as_of)?fj.as_of:j.as_of, j.source);
+      metaLine("fxMeta", (fj&&fj.as_of)?fj.as_of:j.as_of, j.source, j.source_url);
       arabize(box);
       try{ refreshClearButtons(); }catch(e){}
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل أسعار العملات دلوقتي.</div>'; });

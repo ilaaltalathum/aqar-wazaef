@@ -5,23 +5,28 @@
  "karat": {
   "14": {
    "buy": 3716.75,
-   "sell": 3750.0
+   "sell": 3750.0,
+   "source_url": "https://market.isagha.com/prices"
   },
   "18": {
    "buy": 4778.5,
-   "sell": 4821.5
+   "sell": 4821.5,
+   "source_url": "https://market.isagha.com/prices"
   },
   "21": {
    "buy": 5575.0,
-   "sell": 5625.0
+   "sell": 5625.0,
+   "source_url": "https://market.isagha.com/prices"
   },
   "22": {
    "buy": 5840.5,
-   "sell": 5892.75
+   "sell": 5892.75,
+   "source_url": "https://market.isagha.com/prices"
   },
   "24": {
    "buy": 6371.5,
-   "sell": 6428.5
+   "sell": 6428.5,
+   "source_url": "https://market.isagha.com/prices"
   }
  },
  "pound": {
