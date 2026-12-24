@@ -30,7 +30,7 @@
     var btn = el('button', 'tab');
     btn.type = 'button';
     btn.setAttribute('data-tab', 'tv');
-    btn.innerHTML = 'تلفزيون <span class="cnt" id="n-tv"></span>';
+    btn.innerHTML = 'القنوات <span class="cnt" id="n-tv"></span>';
     var anchor = nav.querySelector('.tab[data-tab="radio"]');
     if (anchor && anchor.nextSibling) nav.insertBefore(btn, anchor.nextSibling); else nav.appendChild(btn);
 
