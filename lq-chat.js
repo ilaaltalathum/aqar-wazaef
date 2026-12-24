@@ -564,7 +564,7 @@
   var PSY = {
     on: false, step: 0, hist: [], off: false, started: false, exDone: false, recDone: false, closed: false,
     content: [],        /* [{label,href}] محتوى «رحلة الاتزان» — يتفلتر من الموقع لما ينزل */
-    maxSteps: 6
+    maxSteps: 6, contentShown: false
   };
   if (CFG.psych && CFG.psych.length) PSY.content = CFG.psych.slice(0, 6);
   var PSY_DISC = "أنا مساعد مش أخصائي — الكلام ده دعم ومهارات، ولو الحالة كبيرة لازم حد متخصص.";
@@ -627,6 +627,8 @@
     return { t: "p", v: "تمرين نجربه دلوقتي — «" + ex.n + "»:\n" + ex.s.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n") };
   }
   function psyContentBlocks() {
+    if (PSY.contentShown) return [];
+    PSY.contentShown = true;
     if (PSY.content && PSY.content.length) {
       return [{ t: "p", v: "في الموقع فيه محتوى بيغطي اللي وصفته:" }, { t: "links", v: PSY.content }];
     }
@@ -648,7 +650,7 @@
         { t: "chips", v: ["إيه الموقع ده؟", "العروض", "شقة إيجار"] }
       ] });
     }
-    PSY.on = true; PSY.step = 0; PSY.hist = []; PSY.exDone = false; PSY.recDone = false;
+    PSY.on = true; PSY.step = 0; PSY.hist = []; PSY.exDone = false; PSY.recDone = false; PSY.closed = false; PSY.contentShown = false;
     return Promise.resolve({ blocks: [
       { t: "hint", v: PSY_DISC },
       { t: "p", v: "خلينا نبدأ بهدوء. " + PSY_Q[0] },
@@ -685,16 +687,17 @@
     ] };
   }
   function psychGate(t) {
-    if (PSY.off) return null;
     var n = norm(t);
+    /* الخطر بيتفحص الأول ودايمًا — حتى لو المسار النفسي مقفول */
     if (psyCrisis(n)) { PSY.on = false; PSY.off = true; return Promise.resolve(psyCrisisAnswer()); }
+    if (PSY.off) return null;
     if (/^(خلص|قفل|بطّل|بطل) (المسار|الكلام) النفسي|^رجّعني للبوت|^اطلع بره/.test(n)) {
       if (PSY.on) { PSY.on = false; return Promise.resolve({ blocks: [{ t: "p", v: "ماشي، رجعتك للبوت العادي." }, { t: "chips", v: ["العروض", "العقارات", "إيه الموقع ده؟"] }] }); }
       return null;
     }
     if (PSY.on) {
       if (/تمرين تاني/.test(n)) { PSY.step++; return Promise.resolve({ blocks: [psyExercise(), { t: "chips", v: ["كمّل", "إيه الموقع ده؟"] }] }); }
-      if (/من الاول|من الأول|ابدأ من جديد/.test(n)) { PSY.step = 0; PSY.exDone = false; PSY.recDone = false; PSY.closed = false; PSY.hist = []; return Promise.resolve({ blocks: [{ t: "p", v: "ماشي، من الأول. " + PSY_Q[0] }] }); }
+      if (/من الاول|من الأول|ابدأ من جديد/.test(n)) { PSY.step = 0; PSY.exDone = false; PSY.recDone = false; PSY.closed = false; PSY.contentShown = false; PSY.hist = []; return Promise.resolve({ blocks: [{ t: "p", v: "ماشي، من الأول. " + PSY_Q[0] }] }); }
       return psyStep(t);
     }
     if (PSY_KW.test(n)) return psyStart();
