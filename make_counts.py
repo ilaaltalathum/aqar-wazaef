@@ -99,6 +99,10 @@ elif isinstance(gd.get('karat'), dict): out['gold'] = len(gd['karat'])
 tvi = L('tv/data/index.json') or {}
 if isinstance(tvi.get('total'), int): out['tv'] = tvi['total']
 
+# مستعمل: عدد إعلانات الملف الثابت
+us = L('used-results/used.json') or {}
+if isinstance(us.get('items'), list): out['used'] = len(us['items'])
+
 # احتفظ بمفاتيح مش محسوبة من الملف القديم
 old = L('counts.json') or {}
 for k, v in old.items():

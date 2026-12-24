@@ -26,6 +26,26 @@ try:
     src2 = _re.sub(r'var COUNTS=\{[^}]*\}; /\* COUNT_HINT \*/', 'var COUNTS=%s; /* COUNT_HINT */' % json.dumps(_c, ensure_ascii=False), src2, count=1)
 except Exception:
     pass
+# نسخ الملفات المحلية: ?v=<build> على كل src/href محلي (كاش GitHub Pages 600 ثانية)
+# يُطبَّق على وسوم HTML فقط وخارج بلوكات <script> عشان ميبوظش سلاسل JS
+def _tag_ver(html):
+    def rep(m):
+        tag = m.group(0)
+        if '?v=' in tag: return tag
+        def attr(a):
+            name, url = a.group(1), a.group(2)
+            if url.startswith(('http://','https://','//','data:','#','mailto:','tel:')): return a.group(0)
+            sep = '&' if '?' in url else '?'
+            return '%s="%s%sv=%s"' % (name, url, sep, build_id)
+        return re.sub(r'(\b(?:src|href))="([^"]+)"', attr, tag)
+    return re.sub(r'<(?:script|link|img|source|iframe)\b[^>]*>', rep, html)
+_parts = re.split(r'(<script\b[^>]*>.*?</script>)', src2, flags=re.S)
+for _i in range(0, len(_parts), 2):
+    _parts[_i] = _tag_ver(_parts[_i])
+# وسم <script src> نفسه محتاج نسخة كمان
+for _i in range(1, len(_parts), 2):
+    _parts[_i] = _tag_ver(_parts[_i])
+src2 = ''.join(_parts)
 io.open('index.html','w',encoding='utf-8').write(src2)
 io.open('version.json','w',encoding='utf-8').write(json.dumps({
     'build_id': build_id, 'built_at': now.isoformat(timespec='seconds'), 'git_commit': commit or 'unknown'

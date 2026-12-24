@@ -1,56 +1,56 @@
 {
- "as_of": "2026-12-24T14:08:00+02:00",
+ "as_of": "2026-12-24T14:40:00+02:00",
  "source": "iSagha",
  "source_url": "https://market.isagha.com/prices",
  "karat": {
   "14": {
-   "buy": 3726.75,
-   "sell": 3760.0,
+   "buy": 3723.25,
+   "sell": 3756.75,
    "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-24T13:38:00+02:00",
-   "static_hours": 0.5
+   "price_changed_at": "2026-12-24T14:40:00+02:00",
+   "static_hours": 0.0
   },
   "18": {
-   "buy": 4791.5,
-   "sell": 4834.25,
+   "buy": 4787.25,
+   "sell": 4830.0,
    "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-24T13:38:00+02:00",
-   "static_hours": 0.5
+   "price_changed_at": "2026-12-24T14:40:00+02:00",
+   "static_hours": 0.0
   },
   "21": {
-   "buy": 5590.0,
-   "sell": 5640.0,
+   "buy": 5585.0,
+   "sell": 5635.0,
    "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-24T13:38:00+02:00",
-   "static_hours": 0.5
+   "price_changed_at": "2026-12-24T14:40:00+02:00",
+   "static_hours": 0.0
   },
   "22": {
-   "buy": 5856.25,
-   "sell": 5908.5,
+   "buy": 5851.0,
+   "sell": 5903.25,
    "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-24T13:38:00+02:00",
-   "static_hours": 0.5
+   "price_changed_at": "2026-12-24T14:40:00+02:00",
+   "static_hours": 0.0
   },
   "24": {
-   "buy": 6388.5,
-   "sell": 6445.75,
+   "buy": 6382.75,
+   "sell": 6440.0,
    "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-24T13:38:00+02:00",
-   "static_hours": 0.5
+   "price_changed_at": "2026-12-24T14:40:00+02:00",
+   "static_hours": 0.0
   }
  },
  "pound": {
-  "buy": 44720.0,
-  "sell": 45120.0,
+  "buy": 44680.0,
+  "sell": 45080.0,
   "source_url": "https://market.isagha.com/prices",
-  "price_changed_at": "2026-12-24T13:38:00+02:00",
-  "static_hours": 0.5
+  "price_changed_at": "2026-12-24T14:40:00+02:00",
+  "static_hours": 0.0
  },
  "ounce_usd": {
-  "buy": 3640.65,
-  "sell": 3640.99,
+  "buy": 3638.65,
+  "sell": 3638.99,
   "source_url": "https://market.isagha.com/prices",
-  "price_changed_at": "2026-12-24T14:08:00+02:00",
+  "price_changed_at": "2026-12-24T14:40:00+02:00",
   "static_hours": 0.0
  },
  "note": "شراء = سعر التاجر لما يشتري منك · بيع = سعر التاجر لما يبيع لك",
@@ -485,7 +485,7 @@
  ],
  "types_source": "iSagha marketplace listings",
  "types_source_url": "https://market.isagha.com/products?category=gold-bars",
- "types_read_at": "2026-12-24T14:09+02:00",
+ "types_read_at": "2026-12-24T14:40+02:00",
  "types_note": "كل نوع: عدد العروض المنشورة + أقل وأعلى سعر منشور (مش متوسط ومش محسوب من وزن)",
  "missing": [
   "lira: مفيش سعر منشور"
