@@ -6,43 +6,43 @@
    "id": "isagha",
    "name": "آي صاغة",
    "url": "https://market.isagha.com/prices",
-   "read_at": "2026-12-24T12:05:00+02:00",
+   "read_at": "2026-12-24T12:37:00+02:00",
    "is_primary": true,
-   "price_changed_at": "2026-12-23T18:55:57+02:00",
+   "price_changed_at": "2026-12-24T12:36:00+02:00",
    "karat": {
     "24": {
-     "buy": 6371.5,
-     "sell": 6428.5
+     "buy": 6400.0,
+     "sell": 6457.25
     },
     "22": {
-     "buy": 5840.5,
-     "sell": 5892.75
+     "buy": 5866.75,
+     "sell": 5919.0
     },
     "21": {
-     "buy": 5575.0,
-     "sell": 5625.0
+     "buy": 5600.0,
+     "sell": 5650.0
     },
     "18": {
-     "buy": 4778.5,
-     "sell": 4821.5
+     "buy": 4800.0,
+     "sell": 4842.75
     },
     "14": {
-     "buy": 3716.75,
-     "sell": 3750.0
+     "buy": 3733.25,
+     "sell": 3766.75
     }
    },
    "pound": {
-    "buy": 44600.0,
-    "sell": 45000.0
+    "buy": 44800.0,
+    "sell": 45200.0
    }
   },
   {
    "id": "goldinegypt",
    "name": "جولد إن إيجيبت",
    "url": "https://www.goldinegypt.com",
-   "read_at": "2026-12-24T10:00:06.376Z",
+   "read_at": "2026-12-24T10:30:02.997Z",
    "is_primary": false,
-   "price_changed_at": "2026-12-24T10:00:06.376Z",
+   "price_changed_at": "2026-12-24T10:30:02.997Z",
    "karat": {
     "24": {
      "buy": 6425,
@@ -65,28 +65,28 @@
  ],
  "diff": {
   "24": {
-   "isagha_sell": 6428.5,
+   "isagha_sell": 6457.25,
    "goldinegypt_sell": 6470,
-   "egp": 41.5,
-   "pct": 0.65
+   "egp": 12.75,
+   "pct": 0.2
   },
   "21": {
-   "isagha_sell": 5625.0,
+   "isagha_sell": 5650.0,
    "goldinegypt_sell": 5660,
-   "egp": 35.0,
-   "pct": 0.62
+   "egp": 10.0,
+   "pct": 0.18
   },
   "18": {
-   "isagha_sell": 4821.5,
+   "isagha_sell": 4842.75,
    "goldinegypt_sell": 4850,
-   "egp": 28.5,
-   "pct": 0.59
+   "egp": 7.25,
+   "pct": 0.15
   },
   "14": {
-   "isagha_sell": 3750.0,
+   "isagha_sell": 3766.75,
    "goldinegypt_sell": 3775,
-   "egp": 25.0,
-   "pct": 0.67
+   "egp": 8.25,
+   "pct": 0.22
   }
  },
  "diff_note": "egp = فرق سعر البيع بين المصدرين · pct = النسبة من سعر آي صاغة · موجب = جولد إن إيجيبت أعلى."
