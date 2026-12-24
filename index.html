@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0807-0604c6";
+  var BUILD = "2026-12-24-0810-81e3e3";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6179,13 +6179,15 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     gold:{url:"gold.json", clear:function(){}, render:function(){ renderGold(); }},
     fx:{url:"fx.json", clear:function(){}, render:function(){ renderFx(); }}
   };
-  function rfProgress(btn,label,pct){
-    btn.disabled=pct<100; btn.textContent="↻ "+label+(pct>=0?(" "+ar(pct)+"٪"):"");
+  function rfProgress(btn,label,note){
+    btn.disabled=false;
+    btn.textContent="↻ "+label+(note?(" "+note):"");
   }
+  function rfKB(n){ return ar(Math.max(1,Math.round(n/1024)))+" ك.ب"; }
   function refreshTab(t,btn){
     var m=RF_TAB[t]; if(!m){ if(btn){ btn.disabled=false; btn.textContent="↻ ريفريش"; } return; }
     var url=m.url+"?v="+encodeURIComponent(BUILD)+"&t="+Date.now();
-    rfProgress(btn,"بينزّل…",0);
+    rfProgress(btn,"بينزّل…","…");
     fetch(url,{cache:"no-store"}).then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status);
       var total=+(r.headers.get("content-length")||0);
@@ -6194,16 +6196,16 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       function pump(){ return rd.read().then(function(res){
         if(res.done){ var b=new Uint8Array(got),o=0; chunks.forEach(function(c){ b.set(c,o); o+=c.length; }); return new TextDecoder("utf-8").decode(b); }
         chunks.push(res.value); got+=res.value.length;
-        if(total) rfProgress(btn,"بينزّل…",Math.min(99,Math.round(got/total*100)));
+        rfProgress(btn,"بينزّل…",rfKB(got));
         return pump();
       }); }
       return pump();
     }).then(function(txt){
       JSON.parse(txt);                       /* نتأكد إن الملف سليم قبل ما نستخدمه */
-      rfProgress(btn,"بيرسم…",100);
+      rfProgress(btn,"بيرسم…","");
       try{ m.clear(); }catch(e){}
       m.render();
-      rfProgress(btn,"اتحدّث",100);
+      rfProgress(btn,"اتحدّث","");
       btn.title="آخر تحديث: "+clockNow();
       setTimeout(function(){ btn.disabled=false; btn.textContent="↻ ريفريش"; },1600);
     }).catch(function(e){
