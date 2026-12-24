@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0804-7f78e1";
+  var BUILD = "2026-12-24-0807-0604c6";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6168,6 +6168,61 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     var active=anyFilterActive();
     document.querySelectorAll(".clearf").forEach(function(b){ b.hidden=!active; });
   }
+  /* ===== زرار الريفريش ↻ لكل تاب — بنسبة تقدّم حقيقية من طول الملف ===== */
+  var RF_TAB={
+    initiatives:{url:"initiatives.json", clear:function(){ state.init=null; }, render:function(){ renderInitiatives(); }},
+    health:{url:"health.json", clear:function(){ state.health=null; }, render:function(){ renderHealth(); }},
+    govjobs:{url:"gov-jobs.json", clear:function(){ try{ GOVJOBS=null; }catch(e){} }, render:function(){ renderGovJobs(state.govMode||"all"); }},
+    govsvc:{url:"gov-services.json", clear:function(){ state.govsvc=null; }, render:function(){ renderGovSvc(); }},
+    housing:{url:"gov-housing.json", clear:function(){}, render:function(){ renderHousing(state.housingMode||"auto"); }},
+    courses:{url:"courses.json", clear:function(){}, render:function(){ renderCourses("all"); }},
+    gold:{url:"gold.json", clear:function(){}, render:function(){ renderGold(); }},
+    fx:{url:"fx.json", clear:function(){}, render:function(){ renderFx(); }}
+  };
+  function rfProgress(btn,label,pct){
+    btn.disabled=pct<100; btn.textContent="↻ "+label+(pct>=0?(" "+ar(pct)+"٪"):"");
+  }
+  function refreshTab(t,btn){
+    var m=RF_TAB[t]; if(!m){ if(btn){ btn.disabled=false; btn.textContent="↻ ريفريش"; } return; }
+    var url=m.url+"?v="+encodeURIComponent(BUILD)+"&t="+Date.now();
+    rfProgress(btn,"بينزّل…",0);
+    fetch(url,{cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      var total=+(r.headers.get("content-length")||0);
+      if(!r.body||!r.body.getReader){ return r.text(); }
+      var rd=r.body.getReader(), chunks=[], got=0;
+      function pump(){ return rd.read().then(function(res){
+        if(res.done){ var b=new Uint8Array(got),o=0; chunks.forEach(function(c){ b.set(c,o); o+=c.length; }); return new TextDecoder("utf-8").decode(b); }
+        chunks.push(res.value); got+=res.value.length;
+        if(total) rfProgress(btn,"بينزّل…",Math.min(99,Math.round(got/total*100)));
+        return pump();
+      }); }
+      return pump();
+    }).then(function(txt){
+      JSON.parse(txt);                       /* نتأكد إن الملف سليم قبل ما نستخدمه */
+      rfProgress(btn,"بيرسم…",100);
+      try{ m.clear(); }catch(e){}
+      m.render();
+      rfProgress(btn,"اتحدّث",100);
+      btn.title="آخر تحديث: "+clockNow();
+      setTimeout(function(){ btn.disabled=false; btn.textContent="↻ ريفريش"; },1600);
+    }).catch(function(e){
+      btn.disabled=false; btn.textContent="↻ فشل — جرّب تاني"; btn.title=String(e&&e.message||e);
+      setTimeout(function(){ btn.textContent="↻ ريفريش"; },2200);
+    });
+  }
+  function addRefreshButtons(){
+    document.querySelectorAll('section[id^="panel-"]').forEach(function(pn){
+      var t=(pn.id||"").replace("panel-","");
+      if(!RF_TAB[t]) return;
+      var host=pn.querySelector(".filters")||pn;
+      if(host.querySelector(".rftab")) return;
+      var b=el("button","chip rftab","↻ ريفريش"); b.type="button";
+      b.style.cssText="background:#fff;border-color:#cbd5e1;color:#334155;font-weight:800";
+      b.onclick=function(){ refreshTab(t,b); };
+      host.insertBefore(b,host.firstChild);
+    });
+  }
   function addClearButtons(){
     document.querySelectorAll('section[id^="panel-"] .filters').forEach(function(f){
       if(f.querySelector(".clearf")) return;
@@ -6211,6 +6266,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       if(state.tab==="courses"){ renderCourses("free"); }
       if(state.tab==="used"){ /* waits for search */ }
       addClearButtons();
+      addRefreshButtons();
       updateTabCounts(); setTimeout(updateTabCounts,1200);
     };
   });
