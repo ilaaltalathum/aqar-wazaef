@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1035-685deb";
+  var BUILD = "2026-12-24-1035-04e727";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3857,7 +3857,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         nm.appendChild(av);
         nm.appendChild(document.createTextNode((st.name||"")+(st.verified?" \u2705":"")));
         head.appendChild(nm);
-        var badgeN = refsOnly ? allMine.filter(function(o){return o.ref;}).length : mine.length;
+        var badgeN = refsOnly ? allMine.filter(function(o){return o.ref;}).length : (function(){ var _u={}; mine.forEach(function(o){ _u[norm(o.item||"")]=1; }); return Object.keys(_u).length; })();
         head.appendChild(el("span","badge", st.placeholder ? "قريبًا" : (String(badgeN)+" عرض")));
         c.appendChild(head);
         if(refsOnly){
@@ -3890,7 +3890,13 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         var shownCount=(state.store!=="all") ? Math.max(24, state.offShow||24) : (anyOffFilter?12:6);
         var offs=mine.slice().sort(byCompleteness).sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount);
         var moreN=Math.max(0, mine.length-shownCount);
-        offs.forEach(function(o){ c.appendChild(offerRow(o,false)); });
+        var _grp={}, _ord=[];
+        offs.forEach(function(o){ var _k=norm(o.item||""); if(!_grp[_k]){ _grp[_k]={first:o,n:0}; _ord.push(_k); } _grp[_k].n++; });
+        _ord.forEach(function(_k){
+          var _g=_grp[_k]; var _row=offerRow(_g.first,false);
+          if(_g.n>1){ try{ var _ti=_row.querySelector(".ititle"); if(_ti){ var _gb=el("span","badge", _g.n+" أحجام"); _gb.style.marginInlineStart="6px"; _ti.appendChild(_gb); } }catch(e){} }
+          c.appendChild(_row);
+        });
         var foot=el("div","foot");
         if(moreN>0 && state.store==="all"){
           var mb=el("button","go","المزيد ("+fmt(moreN)+")");
