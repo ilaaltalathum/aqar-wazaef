@@ -1759,7 +1759,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1217-7fb495";
+  var BUILD = "2026-12-24-1219-0b6e03";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10155,21 +10155,15 @@ var FXHJ=(function(){
   var mounts=document.getElementById("islSecMounts");
   if(mounts){ SECTIONS.forEach(function(x){ var m=document.createElement("div"); m.id="islSec-"+x.k; m.hidden=true; mounts.appendChild(m); }); }
   box.innerHTML="";
-  /* القرآن/الأذكار: بنعيد استخدام زرارَي adSwitch نفسهم بدل ما نكررهم — ونشيل الحاوية القديمة من الـDOM.
-     adhkar.js بيتحمّل defer فبيحط adSwitch بعدنا — عشان كده بنستنى ظهوره بدل ما نفترض الترتيب. */
-  function _mergeSeg(){
-    var seg=document.getElementById("adSwitch"), box2=document.getElementById("islSectionsRow");
-    if(!seg||!box2) return false;
-    Array.prototype.slice.call(seg.children).forEach(function(b){
+  /* القرآن/الأذكار: بنعيد استخدام زرارَي adSwitch نفسهم بدل ما نكررهم — ونشيل الحاوية القديمة من الـDOM */
+  var _seg=document.getElementById("adSwitch");
+  if(_seg){
+    Array.prototype.slice.call(_seg.children).forEach(function(b){
       b.style.cssText="min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:900;font-size:.9rem;cursor:pointer";
-      box2.insertBefore(b, box2.firstChild);
+      box.appendChild(b);
     });
-    if(seg.parentNode) seg.parentNode.removeChild(seg);
-    var panel=document.getElementById("panel-islamic"), sec=document.getElementById("islSections");
-    if(panel&&sec&&panel.firstElementChild!==sec) panel.insertBefore(sec, panel.firstElementChild);
-    return true;
+    if(_seg.parentNode) _seg.parentNode.removeChild(_seg);
   }
-  if(!_mergeSeg()){ var _tries=0; var _iv=setInterval(function(){ if(_mergeSeg()||++_tries>60) clearInterval(_iv); },120); }
   SECTIONS.forEach(function(x){
     var b=document.createElement("button"); b.type="button"; b.className="go"; b.style.margin="0";
     b.textContent=x.label+(x.ready?"":" — قريبًا");
