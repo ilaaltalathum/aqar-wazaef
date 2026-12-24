@@ -80,15 +80,15 @@
   "KWD": {
    "name": "الدينار الكويتي",
    "source_name": "آي صاغة",
-   "buy": 172.04,
-   "sell": 172.36,
-   "egp_per": 172.36,
-   "per_egp": 0.005802,
+   "buy": 174.21,
+   "sell": 174.53,
+   "egp_per": 174.53,
+   "per_egp": 0.00573,
    "bank": false,
    "rate_type": "buy_sell",
    "source_url": "https://market.isagha.com/prices/currencies",
-   "read_at": "2026-12-24T12:01:00+02:00",
-   "price_changed_at": "2026-12-24T12:01:00+02:00",
+   "read_at": "2026-12-24T19:44:00+02:00",
+   "price_changed_at": "2026-12-24T19:44:00+02:00",
    "static_hours": 0.1
   },
   "QAR": {
