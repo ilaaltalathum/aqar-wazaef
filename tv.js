@@ -3,7 +3,7 @@
   'use strict';
   var BASE = 'tv/';
   var IDX = null, ROWS = null, CURCC = null, SPORT = null;
-  var ST = { view: 'ch', cc: null, cat: 'all', lang: 'all', q: '', qual: 'all', onlyOn: true, page: 1, sportDay: null };
+  var ST = { view: 'ch', cc: null, cat: 'all', lang: 'all', q: '', qual: 'all', onlyOn: false, page: 1, sportDay: null };
   var PAGE = 60;
   var HASH0 = (typeof location !== 'undefined' && location.hash) || '';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -61,8 +61,8 @@
         '<button type="button" id="tvNewTab">تاب جديد</button><button type="button" id="tvClose">إغلاق</button></div>' +
         '<video id="tvVideo" playsinline controls></video><div class="msg" id="tvMsg"></div></div>' +
       '<div class="tvsheet" id="tvSheet"><div class="box"><h4>الفلاتر</h4>' +
-        '<label style="font-size:12px;font-weight:800;color:var(--muted)">اللغة</label><select id="shLang"></select>' +
-        '<label style="font-size:12px;font-weight:800;color:var(--muted)">الجودة</label><select id="shQual"></select>' +
+        '<label style="font-size:.74rem;font-weight:800;color:var(--muted)">اللغة</label><select id="shLang"></select>' +
+        '<label style="font-size:.74rem;font-weight:800;color:var(--muted)">الجودة</label><select id="shQual"></select>' +
         '<button type="button" class="go" id="shGo">تم</button></div></div>';
     sec.querySelectorAll('.tvsub button').forEach(function (b) {
       b.onclick = function () { ST.view = b.getAttribute('data-v'); render(); };
@@ -260,14 +260,6 @@
       c.type = 'button'; c.onclick = function () { ST.cat = k; ST.page = 1; renderChannels(b); };
       cc.appendChild(c);
     });
-
-    var catSum = 0; catList.forEach(function (k) { catSum += cats[k]; });
-    var uniq = ST.onlyOn ? onCount : ROWS.length;
-    if (catSum > uniq) {
-      var note = el('div', 'tvcatnote', 'المجموع ' + ARNUM(uniq) + ' — فيه قناة بتظهر في أكتر من قسم');
-      note.style.cssText = 'font-size:12px;font-weight:700;color:var(--muted);margin:4px 2px 0;width:100%;line-height:1.5';
-      cc.appendChild(note);
-    }
     $('#tvBack').onclick = function () { ST.cc = null; ROWS = null; render(); };
     $('#tvOn').onclick = function () { ST.onlyOn = !ST.onlyOn; ST.page = 1; renderChannels(b); };
     $('#tvQ').oninput = function () { ST.q = this.value; ST.page = 1; renderList(); };
@@ -296,14 +288,18 @@
       var s = chanState(r);
       var logo = r.g ? '<img src="' + esc(r.g) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">'
                      : '<span class="ph">' + esc((r.n || '?').slice(0, 1)) + '</span>';
-      var badge = s.on ? '<span class="badge on">شغالة</span>' : (s.any ? '<span class="badge off">مش بترد</span>' : '<span class="badge no">مفيش لينك عام</span>');
+      var badge = s.on ? '<span class="badge on">شغالة</span>' : (s.any ? '<span class="badge off">مش بترد</span>' : '<span class="badge no">مفيش لينك مباشر</span>');
+      if (r.p) badge = '<span class="badge off">بث مدفوع — مش متاح</span>';
       var acts = '';
-      if (s.best) {
+      if (r.p) {
+        acts = r.w ? '<a href="' + esc(r.w) + '" target="_blank" rel="noopener noreferrer">موقع القناة</a>' : '';
+      } else if (s.best) {
         acts = '<button type="button" class="p" data-play="' + (ST.cc + ':' + i) + '">شغّل</button>' +
                '<a href="' + esc(s.best[1]) + '" target="_blank" rel="noopener noreferrer">تاب جديد</a>';
       } else if (r.w) {
         acts = '<a href="' + esc(r.w) + '" target="_blank" rel="noopener noreferrer">موقع القناة</a>';
       }
+      if (r.y) acts += '<a href="' + esc(r.y) + '" target="_blank" rel="noopener noreferrer">يوتيوب</a>';
       h += '<div class="tvc"><div class="top">' + logo + '<div style="min-width:0"><div class="nm">' + esc(r.n) + '</div>' +
         '<div class="meta">' + esc(r.k.join(' · ')) + (s.best && s.best[0] ? ' · ' + esc(s.best[0]) : '') + '</div></div></div>' +
         '<div class="meta">' + badge + (s.best && s.best[3] ? ' <span class="badge on">رسمي</span>' : '') + '</div>' +
@@ -341,7 +337,7 @@
 
     var h = '<div class="tvfilters"><div class="tvrow">' +
       '<b style="font-size:.9rem">جدول المباريات</b>' +
-      '<span style="font-size:12px;color:var(--muted);font-weight:700">بتوقيت القاهرة · المصدر: ' +
+      '<span style="font-size:.72rem;color:var(--muted);font-weight:700">بتوقيت القاهرة · المصدر: ' +
       '<a href="' + esc(SPORT.src) + '" target="_blank" rel="noopener noreferrer" style="color:var(--brand)">' + esc(SPORT.srcName) + '</a></span></div></div>';
     h += '<div class="tvsport">';
 
@@ -363,8 +359,40 @@
       arr.forEach(function (m) { h += matchHTML(m); });
     });
     h += '</div>';
+    h += '<div class="tvday">قنوات الرياضة <span>كل القنوات الرياضية بكل بلد وحالتها</span></div><div id="tvSportCh" class="tvsport"></div>';
     h += '<p class="tvnote">كل مباراة في الجدول ده جاية من ' + esc(SPORT.srcName) + ' بلينكها. مفيش مباراة مكتوبة من غير مصدر. الجدول بيغطي ' + esc(SPORT.window) + ' بس — اللي بعده مش موجود في المصدر.</p>';
     b.innerHTML = h;
+    renderSportChannels(document.getElementById('tvSportCh'));
+  }
+
+  var SPCH = null, SPCHPAGE = 40;
+  function renderSportChannels(box) {
+    if (!box) return;
+    if (!SPCH) {
+      box.innerHTML = '<div class="tvempty">بيحمّل قنوات الرياضة…</div>';
+      getJSON(BASE + 'sports-channels.json').then(function (d) { SPCH = d; renderSportChannels(box); })
+        .catch(function () { box.innerHTML = '<div class="tvempty">قنوات الرياضة مش متاحة دلوقتي.</div>'; });
+      return;
+    }
+    var rows = SPCH.channels, show = rows.slice(0, SPCHPAGE);
+    var h = '<div class="tvrow" style="margin:2px 0 4px"><span style="font-size:.76rem;font-weight:800;color:var(--muted)">' +
+      SPCH.on + ' شغالة من ' + SPCH.total + ' قناة رياضية</span></div>';
+    show.forEach(function (x) {
+      var bd = x.p ? '<span class="badge off">بث مدفوع — مش متاح</span>'
+        : (x.st === 'on' ? '<span class="badge on">شغالة</span>' : (x.st === 'dead' ? '<span class="badge off">مش بترد</span>' : '<span class="badge no">مفيش لينك مباشر</span>'));
+      var acts = '';
+      if (!x.p && x.st === 'on' && x.u) acts = '<a href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer">تاب جديد</a>';
+      else if (x.w) acts = '<a href="' + esc(x.w) + '" target="_blank" rel="noopener noreferrer">موقع القناة</a>';
+      if (x.y) acts += '<a href="' + esc(x.y) + '" target="_blank" rel="noopener noreferrer">يوتيوب</a>';
+      h += '<div class="tvm"><div class="l1"><span class="teams" style="font-size:.86rem">' + esc(x.n) + '</span>' +
+        '<span class="cp">' + esc(x.cn) + '</span>' + bd + '</div>' +
+        (x.q ? '<div class="ch">' + esc(x.q) + '</div>' : '') +
+        (acts ? '<div class="act" style="display:flex;gap:6px">' + acts + '</div>' : '') + '</div>';
+    });
+    if (rows.length > show.length) h += '<button type="button" class="tvmore" id="tvSpMore">+' + Math.min(60, rows.length - show.length) + ' كمان</button>';
+    box.innerHTML = h;
+    var mb = document.getElementById('tvSpMore');
+    if (mb) mb.onclick = function () { SPCHPAGE += 60; renderSportChannels(box); };
   }
 
   function matchHTML(m) {
