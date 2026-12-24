@@ -1759,7 +1759,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1228-910572";
+  var BUILD = "2026-12-24-1236-57113f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2536,11 +2536,23 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     var needN=(COUNTS&&COUNTS.apts)?COUNTS.apts:1;
     var have=(state.data&&state.data.apartments)?state.data.apartments.length:0;
     if(!have){
+      /* إعادة محاولة تلقائية ٣ مرات قبل ما نطلب من المستخدم يعمل حاجة */
+      state._aptRetry=(state._aptRetry||0);
+      if(state._aptRetry<3){
+        state._aptRetry++;
+        box.innerHTML="";
+        var wt=el("div","empty","بيحمّل الشقق… (محاولة "+state._aptRetry+" من ٣)");
+        box.appendChild(wt);
+        setTimeout(function(){ try{ if(typeof load==="function") load({silent:true}); }catch(e){} }, 900*state._aptRetry);
+        if($("aptsEmpty")) $("aptsEmpty").hidden=true;
+        return;
+      }
       box.innerHTML="";
-      var lw=el("div","empty","الشقق مش محمّلة — اضغط لإعادة المحاولة");
-      lw.style.cursor="pointer"; lw.onclick=function(){ location.reload(); };
+      var lw=el("div","empty","الشقق مش محمّلة — الشبكة مقطوعة أو السيرفر مش بيرد. اضغط لإعادة المحاولة");
+      lw.style.cursor="pointer"; lw.onclick=function(){ state._aptRetry=0; location.reload(); };
       box.appendChild(lw); if($("aptsEmpty")) $("aptsEmpty").hidden=true; return;
     }
+    state._aptRetry=0;
     (function(){
       var host=document.getElementById("aptKindChips");
       if(!host){
