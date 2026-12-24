@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0819-0be9d9";
+  var BUILD = "2026-12-24-0824-8dae3d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6594,7 +6594,7 @@ var FXAPT=(function(){
 
   /* ---------- smart chips (data-driven) ---------- */
   var SMART=[
-    {k:"photos", label:"بالصور", test:function(r){ var n=r.image_count; if(n===null||n===undefined) n=(r.imgs&&r.imgs.length)||0; return n>=3; }},
+    {k:"photos", label:"بالصور", test:function(r){ var n=r.image_count; if(n===null||n===undefined) n=(r.imgs&&r.imgs.length)||0; return n>=1; }},   /* «بالصور» = ليها صورة واحدة على الأقل */
     {k:"lowppm", label:"أقل من سعر المتر", test:function(r){ var v=nz(r.ppm); return v!==null && D.ppmMed!==null && v<=D.ppmMed; }},
     {k:"furn",   label:"مفروش", test:function(r){ return /مفروش/.test(norm(r.desc||"")); }},
     {k:"ground", label:"دور أرضي", test:function(r){ var f=norm(r.floor); return !!f && (f.indexOf("ارضي")>=0 || f==="0" || f==="صفر"); }},
