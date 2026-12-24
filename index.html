@@ -1185,28 +1185,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   <button type="button" id="tSpeed" class="tbtn tspeed" aria-label="سرعة الشريط">عادي</button>
 </div>
 <div id="swall" hidden aria-label="أقسام الموقع"></div>
-    <div id="introBox" style="margin:12px auto 0;max-width:640px;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px">
-      <button id="introBtn" type="button" style="border:0;background:var(--accent);color:#fff;font-family:inherit;font-weight:900;font-size:.9rem;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap">استمع للتعريف</button>
-      <audio id="introAudio" src="audio/intro.mp3" preload="auto" playsinline style="width:0;height:0;position:absolute;opacity:0;pointer-events:none"></audio>
-      <div id="introBar" style="display:flex;align-items:center;gap:8px;margin:10px 0 0;max-width:720px">
-        <div id="introProg" role="progressbar" aria-label="تقدم التعريف" style="flex:1 1 auto;height:8px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden;min-width:0">
-          <div id="introFill" style="height:100%;width:0;background:#fff;transition:width .2s linear"></div>
-        </div>
-        <span id="introTime" style="font-size:.74rem;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums">٠:٠٠ / ١:١٤</span>
-      </div>
-      <div id="introHint" style="display:none;font-size:.78rem;color:#fff;opacity:.9;margin-top:4px">المتصفح منع التشغيل — اضغط ▶ في المشغل</div>
-      <details id="introDetails" style="margin:8px 0 0">
-        <summary style="cursor:pointer;font-size:.82rem;font-weight:800;color:#fff">نص التعريف</summary>
-        <div id="introText" dir="auto" style="margin:6px 0 0;font-size:.85rem;line-height:1.9;color:rgba(255,255,255,.92)">
-          <p>لو بتدوّر على شقة، أو وظيفة، أو سعر الدهب النهاردة، أو عرض كويس من السوق، أكيد فتحت عشرين موقع وطلعت في الآخر مش متأكد من حاجة.</p>
-          <p>لاقيهالي بيعمل الحكاية دي بشكل تاني.</p>
-          <p>مكان واحد فيه شقق للبيع والإيجار في المطرية والزيتون والعبور والفسطاط، ووظايف خاصة وحكومية، وخدمات حكومية، وأسعار المشغولات الذهبية لحظة بلحظة، وعروض المتاجر، وأخبار اليوم.</p>
-          <p>والفرق الحقيقي في تلات حاجات. كل إعلان بلينكه الأصلي، تدوس تروح للمصدر على طول. وكل رقم مكتوب جنبه مصدره وتاريخ آخر تحديث عندنا، فتعرف المعلومة دي من امتى. وأي حاجة مش موجودة بنكتب مش معلن، إحنا مش بنخمّن.</p>
-          <p>مفيش إعلانات مضللة، ومفيش أرقام من غير مصدر، ومفيش تسجيل. افتح، دوّر، ووصل.</p>
-          <p>لاقيهالي. كل اللي بتدوّر عليه، في مكان واحد.</p>
-        </div>
-      </details>
-    </div>
+    
 
 <div id="secbar"><span class="secnow" id="secnow">عقارات وأراضي</span><button type="button" id="secback">الأقسام ▴</button></div>
 <div id="bottombar">
@@ -1538,7 +1517,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   <section id="panel-nafsi" hidden>
     <div class="filters" style="display:block">
       <div class="ititle" style="margin:0 0 4px">نفسي</div>
-      <div class="posted" style="margin:0">سلسلة الاتزان: خلاصة وسفرة — التدريب مش علاج، ولو عندك أعراض مستمرة استشر مختص.</div>
+      <div class="posted" style="margin:0">سلسلة الاتزان — علم النفس والتربية والتزكية: رحلة الاتزان وخلاصة الاتزان.</div>
     </div>
     <div class="card">
       <div class="ititle">رحلة الاتزان</div>
@@ -1564,6 +1543,33 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   </section>
 
   <section id="panel-islamic" hidden>
+    <div class="card" id="islSections" style="margin:0 0 10px">
+      <div class="ititle" style="margin:0 0 6px">أقسام إسلامي</div>
+      <div id="islSectionsRow" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+    </div>
+    <!-- صف «استمع للتعريف» — جوه تاب إسلامي بس (كان بيظهر في كل التابات) -->
+    <div id="introBox" style="margin:12px auto 0;max-width:640px;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px">
+      <button id="introBtn" type="button" style="border:0;background:var(--accent);color:#fff;font-family:inherit;font-weight:900;font-size:.9rem;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap">استمع للتعريف</button>
+      <audio id="introAudio" src="audio/intro.mp3" preload="auto" playsinline style="width:0;height:0;position:absolute;opacity:0;pointer-events:none"></audio>
+      <div id="introBar" style="display:flex;align-items:center;gap:8px;margin:10px 0 0;max-width:720px">
+        <div id="introProg" role="progressbar" aria-label="تقدم التعريف" style="flex:1 1 auto;height:8px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden;min-width:0">
+          <div id="introFill" style="height:100%;width:0;background:#fff;transition:width .2s linear"></div>
+        </div>
+        <span id="introTime" style="font-size:.74rem;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums">٠:٠٠ / ١:١٤</span>
+      </div>
+      <div id="introHint" style="display:none;font-size:.78rem;color:#fff;opacity:.9;margin-top:4px">المتصفح منع التشغيل — اضغط ▶ في المشغل</div>
+      <details id="introDetails" style="margin:8px 0 0">
+        <summary style="cursor:pointer;font-size:.82rem;font-weight:800;color:#fff">نص التعريف</summary>
+        <div id="introText" dir="auto" style="margin:6px 0 0;font-size:.85rem;line-height:1.9;color:rgba(255,255,255,.92)">
+          <p>لو بتدوّر على شقة، أو وظيفة، أو سعر الدهب النهاردة، أو عرض كويس من السوق، أكيد فتحت عشرين موقع وطلعت في الآخر مش متأكد من حاجة.</p>
+          <p>لاقيهالي بيعمل الحكاية دي بشكل تاني.</p>
+          <p>مكان واحد فيه شقق للبيع والإيجار في المطرية والزيتون والعبور والفسطاط، ووظايف خاصة وحكومية، وخدمات حكومية، وأسعار المشغولات الذهبية لحظة بلحظة، وعروض المتاجر، وأخبار اليوم.</p>
+          <p>والفرق الحقيقي في تلات حاجات. كل إعلان بلينكه الأصلي، تدوس تروح للمصدر على طول. وكل رقم مكتوب جنبه مصدره وتاريخ آخر تحديث عندنا، فتعرف المعلومة دي من امتى. وأي حاجة مش موجودة بنكتب مش معلن، إحنا مش بنخمّن.</p>
+          <p>مفيش إعلانات مضللة، ومفيش أرقام من غير مصدر، ومفيش تسجيل. افتح، دوّر، ووصل.</p>
+          <p>لاقيهالي. كل اللي بتدوّر عليه، في مكان واحد.</p>
+        </div>
+      </details>
+    </div>
     <div class="card" id="zadBlock" style="margin:0 0 10px">
       <div class="ititle" style="margin-bottom:6px">مواقع سلسلة «زاد»</div>
       <div class="posted" style="margin-bottom:8px">كل واحد بلينكه الرسمي — اتأكدنا منه ٢٤ ديسمبر ٢٠٢٦ (HTTP ٢٠٠).</div>
@@ -1719,7 +1725,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0722-eb87d3";
+  var BUILD = "2026-12-24-0727-8e7250";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -9840,6 +9846,28 @@ var FXHJ=(function(){
 <script src="lq-chat.js" defer></script>
 <script src="adhan/adhan.js"></script>
 <script src="adhkar.js" defer></script>
+<script>
+(function(){
+  /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
+  var box=document.getElementById("islSectionsRow"); if(!box) return;
+  var SECTIONS=[
+    {k:"quran", label:"القرآن", ready:true, go:function(){ var b=document.querySelector('#panel-islamic #islSwitch button, #panel-islamic .islsw button'); try{ var q=document.querySelectorAll('#panel-islamic button'); for(var i=0;i<q.length;i++){ if(q[i].textContent.trim()==="القرآن"){ q[i].click(); return; } } }catch(e){} }},
+    {k:"adhkar", label:"الأذكار", ready:true, go:function(){ try{ var q=document.querySelectorAll('#panel-islamic button'); for(var i=0;i<q.length;i++){ if(q[i].textContent.trim()==="الأذكار"){ q[i].click(); return; } } }catch(e){} }},
+    {k:"doaa", label:"الأدعية", ready:false},
+    {k:"ruqya", label:"الرقية الشرعية", ready:false}
+  ];
+  window.ISL_SECTIONS=SECTIONS;
+  box.innerHTML="";
+  SECTIONS.forEach(function(x){
+    var b=document.createElement("button"); b.type="button"; b.className="go"; b.style.margin="0";
+    b.textContent=x.label+(x.ready?"":" — قريبًا");
+    if(!x.ready){ b.disabled=true; b.setAttribute("aria-disabled","true"); b.style.opacity=".55"; }
+    else b.onclick=function(){ if(x.go) x.go(); };
+    box.appendChild(b);
+  });
+})();
+</script>
+
 <!-- ===== الطقس في الهيدر — حالة دلوقتي + توقع النهاردة + تنبيه (خبر بمصدره، وإلا تنبيه من التوقع) ===== -->
 <style id="aqwx-css">
 .wx-chip{position:relative;display:inline-flex;align-items:center;gap:5px;height:44px;padding:0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-weight:900;font-size:.74rem;line-height:1;cursor:pointer;flex:0 0 auto;-webkit-tap-highlight-color:transparent}
