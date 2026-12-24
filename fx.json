@@ -1,52 +1,52 @@
 {
  "base": "EGP",
- "as_of": "2026-12-24T16:28:00+02:00",
+ "as_of": "2026-12-24T16:50:00+02:00",
  "source": "iSagha",
  "source_url": "https://market.isagha.com/prices/currencies",
  "rates": {
   "usd": {
-   "buy": 53.83,
-   "sell": 53.93,
+   "buy": 53.73,
+   "sell": 53.83,
    "source_url": "https://market.isagha.com/prices/currencies",
-   "price_changed_at": "2026-12-24T15:04:00+02:00",
-   "static_hours": 1.7
+   "price_changed_at": "2026-12-24T16:50:00+02:00",
+   "static_hours": 0.4
   },
   "sar": {
-   "buy": 14.35,
-   "sell": 14.37,
+   "buy": 14.32,
+   "sell": 14.35,
    "source_url": "https://market.isagha.com/prices/currencies",
-   "price_changed_at": "2026-12-24T15:04:00+02:00",
-   "static_hours": 1.7
+   "price_changed_at": "2026-12-24T16:50:00+02:00",
+   "static_hours": 0.4
   },
   "aed": {
-   "buy": 14.66,
-   "sell": 14.68,
+   "buy": 14.63,
+   "sell": 14.66,
    "source_url": "https://market.isagha.com/prices/currencies",
-   "price_changed_at": "2026-12-24T15:04:00+02:00",
-   "static_hours": 1.7
+   "price_changed_at": "2026-12-24T16:50:00+02:00",
+   "static_hours": 0.4
   },
   "kwd": {
-   "buy": 172.31,
-   "sell": 172.63,
+   "buy": 171.99,
+   "sell": 172.31,
    "source_url": "https://market.isagha.com/prices/currencies",
-   "price_changed_at": "2026-12-24T16:28:00+02:00",
-   "static_hours": 0.3
+   "price_changed_at": "2026-12-24T16:50:00+02:00",
+   "static_hours": 0.4
   },
   "eur": {
    "buy": 57.56,
    "sell": 57.72,
    "source_url": "https://sarflive.com/currencies/eur",
    "price_changed_at": "2026-12-24T15:04:00+02:00",
-   "static_hours": 1.7
+   "static_hours": 2.2
   }
  },
- "usd_egp": 53.93,
- "sar_egp": 14.37,
- "usd": 0.01854,
- "sar": 0.06959,
- "read_at": "2026-12-24T16:43+02:00",
+ "usd_egp": 53.83,
+ "sar_egp": 14.35,
+ "usd": 0.01858,
+ "sar": 0.06969,
+ "read_at": "2026-12-24T17:14+02:00",
  "eur_source": "https://sarflive.com/currencies/eur",
- "eur_read_at": "2026-12-24T16:43+02:00",
+ "eur_read_at": "2026-12-24T17:14+02:00",
  "note": "buy/sell = سعر السوق مقابل الجنيه المصري · يورو من البنك المركزي عبر sarflive",
  "stale_warning": false
 }
