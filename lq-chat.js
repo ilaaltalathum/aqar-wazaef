@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.09";
+  var V = "1.10";
 
   var CFG = {
     name: "لاقي",
@@ -180,14 +180,39 @@
 
   /* ------------------------------------------------- offers search index */
   var IX = null, IX_P = null;
+  /* «نون مينتس — ٢٠ دقيقة» و«نون مينتس» نفس المتجر — نشيل زينة وقت التسليم */
+  function cleanStore(s) {
+    return String(s || "").replace(/\s*[\u2014\u2013-]\s*[\u0660-\u0669\d]+\s*\S*\s*$/, "").trim();
+  }
+  /* كلمات الحجم اللي بتتشال عشان نعرف إذا كان نفس الصنف مكرر */
+  var SIZE_WORDS = { "جم": 1, "جرام": 1, "جرامات": 1, "كجم": 1, "كيلو": 1, "كيلوجرام": 1, "لتر": 1, "مل": 1, "مليلتر": 1, "ميللى": 1, "ميللي": 1, "قطعه": 1, "قطع": 1, "عبوه": 1, "زجاجه": 1, "زجاجات": 1, "كرتون": 1, "كرتونه": 1, "كيس": 1, "علبه": 1, "باكت": 1 };
+  function nameSig(n) {
+    return tokens(n).filter(function (t) { return !SIZE_WORDS[t] && !/^\d+([.,]\d+)?$/.test(t); }).join(" ");
+  }
+  /* الحجم الحقيقي: لو الاسم فيه مضاعفة (2*250 · 250 × 4) ناخده من الاسم مش من خانة الحجم */
+  function sizeOf(name, field) {
+    var nm = String(name || "");
+    if (/\d+(?:[.,]\d+)?\s*[\u00D7xX*]\s*\d+(?:[.,]\d+)?\s*[\u0621-\u064A]/.test(nm)) {
+      var a = parseSize(nm);
+      if (a) return a;
+    }
+    return parseSize(field || "");
+  }
+  /* مفتاح «نفس العرض»: نفس المتجر ونفس الصنف ونفس الحجم ونفس السعر.
+     لو الحجم مش معروف بنقارن الاسم كامل عشان منتجات بمقاسات مختلفة متندمجش. */
+  function dupKey(x) {
+    var szk = (x.sz && x.sz.qty != null) ? x.sz.fam + Math.round(x.sz.qty * 1000) : "-";
+    var nm = szk === "-" ? tokens(x.name).join(" ") : nameSig(x.name);
+    return tokens(cleanStore(x.store)).join(" ") + "|" + nm + "|" + szk + "|" + (x.price == null ? "-" : x.price);
+  }
   function prepOffers(rows) {
     var names = new Array(rows.length), stores = new Array(rows.length), sizes = new Array(rows.length), sz = new Array(rows.length);
     var storeSet = {};
     for (var i = 0; i < rows.length; i++) {
       names[i] = tokens(rows[i][0]).join(" ");
-      stores[i] = tokens(rows[i][1] || "").join(" ");
+      stores[i] = tokens(cleanStore(rows[i][1])).join(" ");
       sizes[i] = tokens(rows[i][6] || "").join(" ");
-      sz[i] = parseSize(rows[i][6] || "");
+      sz[i] = sizeOf(rows[i][0], rows[i][6] || "");
       storeSet[stores[i]] = 1;
     }
     var st = {};
@@ -289,7 +314,7 @@
       if (allInName) sc += 20;
       if (pq.store) sc += 15;
 
-      var item = { sc: sc, i: i, name: r[0], store: r[1], cat: r[2], price: price, old: r[4], url: r[5] || "", size: r[6] || "", sz: IX.sz[i] };
+      var item = { sc: sc, i: i, name: r[0], store: cleanStore(r[1]), cat: r[2], price: price, old: r[4], url: r[5] || "", size: r[6] || "", sz: IX.sz[i] };
       var nameCount = (pq.fam === "u" && pq.qty != null) ? hasCount(r[0], pq.qty) : false;
       if (sizeMatch(IX.sz[i], pq) || nameCount) full.push(item);
       else near.push(item);
@@ -314,17 +339,19 @@
       return (a.price == null ? Infinity : a.price) - (b.price == null ? Infinity : b.price);
     });
 
-    var seen = {}, uniq = [];
-    for (var j = 0; j < tier.length && uniq.length < 400; j++) {
-      var k = tokens(tier[j].name).join(" ") + "|" + tokens(tier[j].store).join(" ");
+    var seen = {}, uniq = [], nDistinct = 0;
+    for (var j = 0; j < tier.length; j++) {
+      var it = tier[j];
+      var k = dupKey(it);
       if (seen[k]) continue;
-      seen[k] = 1; uniq.push(tier[j]);
+      seen[k] = 1; nDistinct++;
+      if (uniq.length < 400) uniq.push(it);
     }
 
     var prices = uniq.map(function (x) { return x.price; }).filter(function (p) { return p != null; }).sort(function (a, b) { return a - b; });
     var stores = {}; tier.forEach(function (x) { stores[x.store] = 1; });
     return {
-      total: tier.length, matched: uniq.length, items: uniq,
+      total: nDistinct, matched: uniq.length, items: uniq,
       min: prices.length ? prices[0] : null,
       max: prices.length ? prices[prices.length - 1] : null,
       med: prices.length ? prices[Math.floor(prices.length / 2)] : null,
@@ -417,9 +444,10 @@
     });
   }
   var CIV = null;
+  var COUNTS = null;   /* آخر counts.json اتحمّل — الأرقام المعروضة منه بالحرف */
   function loadCivic() {
-    if (CIV) return Promise.resolve(CIV);
-    return civicLoad().then(function (c) { CIV = c; return c; });
+    if (CIV) { if (!COUNTS && CIV.counts) COUNTS = CIV.counts; return Promise.resolve(CIV); }
+    return civicLoad().then(function (c) { CIV = c; if (c && c.counts) COUNTS = c.counts; return c; });
   }
   function matchList(list, q, fields, limit) {
     var toks = norm(q).split(" ").filter(function (t) { return t.length > 1; });
@@ -490,14 +518,14 @@
     about: ["انت مين", "مين انت", "الموقع ده", "الموقع دا", "ازاي استخدم", "ازاى استخدم", "ايه ده", "شرح", "عرفني", "بتعمل ايه", "فايده", "اهميه", "مميزات", "ليه الموقع", "موقع ايه"],
     addarea: ["ضيف منطقه", "اضف منطقه", "منطقه جديده", "ضيف حي", "اضيف منطقه", "ضيفلي منطقه", "منطقه تانيه", "منطقة جديدة"],
     offers: ["عرض", "عروض", "ارخص", "ارخص", "سعر", "بكام", "بكم", "اشتري", "منين", "متجر", "سوبر", "بقاله", "خصم", "تخفيض", "كام"],
-    apts: ["شقه", "شقق", "ايجار", "تمليك", "عقار", "عقارات", "سكن", "غرفه", "اوضه", "متر", "للسكن", "ايجار"],
+    apts: ["شقه", "شقق", "ايجار", "تمليك", "عقار", "عقارات", "سكن", "غرفه", "اوضه", "للسكن"],
     jobs: ["وظيفه", "وظايف", "وظائف", "شغل", "توظيف", "جوب", "كارير", "فرصه عمل", "remote", "ريمونت"],
     govjobs: ["وظايف حكوميه", "وظائف حكومية", "تعيين", "حكومه", "البنك المركزي", "جهه حكوميه"],
     courses: ["كورس", "كورسات", "تدريب", "دبلومه", "منحه", "مبادره", "مبادرات", "منح"],
     health: ["تحليل", "مستشفي", "قافله", "صحه", "تامين", "عياده", "دكتور", "صحيه"],
     govsvc: ["شهاده", "استخراج", "خدمه", "خدمات", "بطاقه", "رخصه", "سجل", "ورق", "ميلاد"],
     housing: ["سكن لكل المصريين", "اسكان اجتماعي", "اسكان", "وحدات سكنيه", "مشروع سكن"],
-    gold: ["ذهب", "دهب", "جرام", "عيار", "مصوغات", "سبيكه"],
+    gold: ["ذهب", "دهب", "عيار", "مصوغات", "سبيكه", "جرام الذهب", "جنيه الذهب"],
     fx: ["دولار", "يورو", "عمله", "تحويل", "ريال", "درهم", "سعر الدولار"],
     weather: ["الجو", "طقس", "حراره", "مطر", "درجه الحراره", "برد", "حر"]
   };
@@ -506,8 +534,8 @@
   function detectIntent(t) {
     var n = norm(t), best = null, bestScore = 0;
     Object.keys(KW).forEach(function (k) {
-      var s = 0;
-      KW[k].forEach(function (w) { if (n.indexOf(norm(w)) > -1) s += w.split(" ").length + 1; });
+      var s = 0, wgt = (k === "gold") ? 3 : 1;
+      KW[k].forEach(function (w) { if (n.indexOf(norm(w)) > -1) s += (w.split(" ").length + 1) * wgt; });
       if (s > bestScore) { bestScore = s; best = k; }
     });
     if (/^(سلام|هاي|اهلا|ازيك|صباح|مساء|شكرا|تسلم|تمام|ماشي|اوك|ok|thanks)/.test(n)) return "smalltalk";
@@ -593,8 +621,10 @@
     return IX._prods;
   }
   function offersCountText() {
+    if (COUNTS && COUNTS.offers != null && !isNaN(COUNTS.offers)) return fmt(+COUNTS.offers);
     var u = distinctProducts();
-    return u != null ? fmt(u) : (IX ? fmt(IX.rows.length) : "مش معروف");
+    if (u != null) return fmt(u) + " (تقديري)";
+    return "مش متاح دلوقتي";
   }
   function distinctStores() {
     if (!IX || !IX.rows) return null;
@@ -1043,11 +1073,11 @@
         if (counts.jobs == null) counts.jobs = n(c.jobs);
         if (counts.govjobs == null) counts.govjobs = n(c.govjobs);
       })();
-      var offers = (IX && IX.rows) ? distinctProducts() : (counts.offers || null);
-      var areasN = apt ? apt.areas.length : null;
-      var aptsN = apt ? apt.count : (counts.apts || null);
-      var storesN = counts.stores || (IX && IX.rows ? distinctStores() : null);
-      function nn(x) { return (x == null || isNaN(x) || x === "") ? "مش معروف" : fmt(x); }
+      /* الأرقام من counts.json بالحرف — نفس الرقم اللي على شاشة الموقع */
+      var offers = (counts.offers == null || isNaN(counts.offers)) ? null : +counts.offers;
+      var aptsN = (counts.apts == null || isNaN(counts.apts)) ? null : +counts.apts;
+      var storesN = (counts.stores == null || isNaN(counts.stores)) ? null : +counts.stores;
+      function nn(x) { return (x == null || isNaN(x) || x === "") ? "مش متاح دلوقتي" : fmt(x); }
       /* الأرقام الصغيرة بالكلام: «٥» في الخط بتتقري زي «٠» */
       function govjobsText(n) {
         if (n == null || isNaN(n)) return "مش معروف";
@@ -1057,19 +1087,20 @@
         if (w[+n]) return w[+n] + " وظايف";
         return fmt(n) + " وظيفة";
       }
+      /* كل صف بيظهر بس لو رقمه موجود في counts.json — مفيش رقم محسوب من الداتا */
+      var rows = [];
+      if (offers != null || storesN != null) rows.push(["العروض", (offers == null ? "مش متاح دلوقتي" : fmt(offers) + " صنف") + (storesN == null ? "" : " من " + fmt(storesN) + " متجر")]);
+      if (aptsN != null) rows.push(["العقارات", fmt(aptsN) + " إعلان"]);
+      if (counts.jobs != null && !isNaN(counts.jobs)) rows.push(["الوظايف", fmt(+counts.jobs) + " وظيفة"]);
+      if (counts.govjobs != null && !isNaN(counts.govjobs)) rows.push(["وظايف حكومية", govjobsText(counts.govjobs)]);
+      if (counts.initiatives != null && !isNaN(counts.initiatives)) rows.push(["مبادرات", fmt(+counts.initiatives)]);
+      if (counts.govsvc != null && !isNaN(counts.govsvc)) rows.push(["خدمات حكومية", fmt(+counts.govsvc)]);
+      if (counts.health != null && !isNaN(counts.health)) rows.push(["صحة", fmt(+counts.health) + " خدمة"]);
+      if (counts.courses != null && !isNaN(counts.courses)) rows.push(["كورسات", fmt(+counts.courses)]);
+      rows.push(["الأسعار", "آخر تحديث من الموقع"]);
       var blocks = [
         { t: "p", v: "أنا «لاقي» — مساعد جوه لاقيهالي. بشتغل على داتا الموقع نفسها، من غير تسجيل ومن غير أي حساب. الداتا بتتحفظ على جهازك، فالردود بعد كده بتطلع فورًا من غير تحميل." },
-        { t: "rows", v: [
-          ["العروض", nn(offers) + " صنف من " + nn(storesN) + " متجر"],
-          ["العقارات", nn(aptsN) + " إعلان في " + nn(areasN) + " منطقة"],
-          ["الوظايف", nn(counts.jobs) + " وظيفة"],
-          ["وظايف حكومية", govjobsText(counts.govjobs)],
-          ["مبادرات", nn(counts.initiatives)],
-          ["خدمات حكومية", nn(counts.govsvc)],
-          ["صحة", nn(counts.health) + " خدمة"],
-          ["كورسات", nn(counts.courses)],
-          ["الأسعار", "آخر تحديث من الموقع"]
-        ] },
+        { t: "rows", v: rows },
         { t: "p", v: "اللي بيفرق: معظم النتايج ليها لينك المتجر الأصلي، والأسعار متجمّعة من المتاجر نفسها، ومفيش إعلان مدفوع بياخد مكان حد." },
         { t: "chips", v: ["أرخص لبن", "شقة إيجار في المطرية", "وظيفة أوراكل", "إزاي أطلع شهادة ميلاد"] }
       ];
@@ -2095,6 +2126,7 @@
     injectCSS();
     buildUI();
     wire();
+    loadCivic().catch(function () {});
     getBuild().then(function () {
       setTimeout(function () { loadOffers().catch(function () {}); }, 2200);
     });
@@ -2116,6 +2148,19 @@
     _debug: function () { return { ix: IX ? IX.rows.length : 0, apts: APT ? APT.list.length : 0, areas: APT ? APT.areas.length : 0, build: BUILD }; },
     _parse: function (q) { return { size: parseSize(q), pq: parseQuery(q) }; },
     _row: function (i) { return { name: IX.rows[i][0], size: IX.rows[i][6], sz: IX.sz[i] }; },
+    _raw: function (q) {
+      var r = searchOffers(q, {});
+      if (!r) return [];
+      return r.raw.map(function (x) {
+        return { name: x.name, store: x.store, size: x.size, price: x.price,
+                 k: dupKey(x) };
+      });
+    },
+    _all: function (q) {
+      var r = searchOffers(q, {});
+      if (!r) return [];
+      return r.items.map(function (x) { return x.name + " | " + x.store + " | " + (x.size || "-") + " | " + x.price; });
+    },
     _search: function (q) {
       var r = searchOffers(q, {});
       if (!r) return null;

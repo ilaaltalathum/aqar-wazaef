@@ -52,10 +52,21 @@ if isinstance(ap, dict) and isinstance(ap.get('count'), int) and ap['count'] > 0
 elif isinstance(ap, dict) and isinstance(ap.get('items'), list):
     out['apts'] = len(ap['items'])
 
-# وظايف خاصة
+# وظايف خاصة: عدد اللي التاب بيرسمهم فعلًا (بيستبعد المسحوبة/المنتهية)
 dj = L('data.json') or {}
-if isinstance(dj.get('jobs'), list): out['jobs'] = len(dj['jobs'])
+if isinstance(dj.get('jobs'), list):
+    act = [x for x in dj['jobs'] if str(x.get('status') or 'active').lower() not in ('withdrawn','closed','expired','ended')]
+    out['jobs'] = len(act)
 elif isinstance(dj.get('jobs_count'), int): out['jobs'] = dj['jobs_count']
+
+# متاجر فريدة في العروض
+if sr:
+    stores = set()
+    for r in sr:
+        if isinstance(r, (list, tuple)) and len(r) > 1: stores.add(str(r[1] or '').strip())
+        elif isinstance(r, dict): stores.add(str(r.get('store') or '').strip())
+    stores.discard('')
+    if stores: out['stores'] = len(stores)
 
 # وظايف حكومية / إسكان / كورسات / أحذية / أخبار / مبادرات / صحة / خدمات
 for key, path, pick in [
