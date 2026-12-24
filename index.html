@@ -1680,7 +1680,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0640-58d0bc";
+  var BUILD = "2026-12-24-0646-8cb64a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2539,6 +2539,28 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     return b;
   }
   function dimExpired(c){ if(!c) return; c.style.opacity=".62"; c.style.filter="grayscale(.22)"; }
+  /* بادج موحّد لكل التابات: closes_at في الماضي > status مقفول/منتهي > open/ongoing متاحة > upcoming هيفتح قريب > غير كده مفيش */
+  function aqCloseOf(x){
+    if(!x) return "";
+    var v=x.closes_at||x.apply_closes_at||x.deadline||"";
+    return v?String(v):"";
+  }
+  function aqStatusBadge(x){
+    if(!x) return null;
+    var cs=aqCloseOf(x);
+    var st=String(x.status||"").toLowerCase();
+    var b=null, grey="background:#e5e7eb;color:#6b7280;font-weight:800;border:1px solid #d1d5db";
+    if(cs && aqPastDate(/^\d{4}-\d{2}-\d{2}$/.test(cs)?(cs+"T23:59:59"):cs)){
+      b=el("span","badge","منتهية · "+govDate(cs)); b.style.cssText=grey;
+    } else if(st==="closed"||st==="ended"){
+      b=el("span","badge","منتهية"); b.style.cssText=grey;
+    } else if(st==="open"||st==="ongoing"){
+      b=el("span","badge hire","متاحة");
+    } else if(st==="upcoming"||st==="soon"){
+      b=el("span","badge","هيفتح قريب"); b.style.cssText="background:#dbeafe;color:#1e40af;font-weight:800";
+    }
+    return b;
+  }
   function jobDeadlineBadge(x){
     if(!x.deadline) return null;
     var d=new Date(x.deadline); if(isNaN(d.getTime())) return null;
@@ -5028,9 +5050,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         c.appendChild(el("div","ititle",x.title||""));
         c.appendChild(el("div","ostore",(x.organizer||"")+(x.organizer_type?(" · "+(INIT_L[x.organizer_type]||x.organizer_type)):"")));
         if(x.kind) c.appendChild(el("div","posted","النوع: "+(KIND_L2[x.kind]||x.kind)));
-        if(x.status==="open"){ c.appendChild(el("span","badge hire","مفتوح")); }
-        else if(x.status==="closed"){ c.appendChild(el("span","badge contract","مقفول"+(x.deadline?(" · "+govDate(x.deadline)):""))); if(x.deadline && aqPastDate(x.deadline)){ c.appendChild(expiredTag()); dimExpired(c); } }
-        else { c.appendChild(el("span","badge src","مش معلن")); }
+        var sbI=aqStatusBadge(x); if(sbI) c.appendChild(sbI);
+        if(x.status==="closed" && x.deadline && aqPastDate(x.deadline)){ dimExpired(c); }
         if(x.status==="open" && x.deadline && aqPastDate(x.deadline)){
           c.appendChild(expiredTag()); dimExpired(c);
           c.appendChild(el("div","posted","آخر ميعاد: "+govDate(x.deadline)));
@@ -5130,9 +5151,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         c.appendChild(el("div","ititle",x.title||""));
         c.appendChild(el("div","ostore",(x.organizer||"")+(x.organizer_type?(" · "+(HORG_L[x.organizer_type]||x.organizer_type)):"")));
         if(x.kind) c.appendChild(el("div","posted","النوع: "+(HKIND_L[x.kind]||x.kind)));
-        if(x.status==="ongoing") c.appendChild(el("span","badge hire","جاري"));
-        else if(x.status==="ended") c.appendChild(el("span","badge contract","منتهي"+(x.end_date?(" · "+govDate(x.end_date)):"")));
-        else c.appendChild(el("span","badge src","مش معلن"));
+        var sbH=aqStatusBadge(x); if(sbH) c.appendChild(sbH);
         if(x.start_date) c.appendChild(el("div","posted","يبدأ: "+govDate(x.start_date)));
         if(x.end_date) c.appendChild(el("div","posted","ينتهي: "+govDate(x.end_date)));
         c.appendChild(el("div","posted","التغطية: "+(HCOV_L[x.coverage||"unknown"]||"مش معلن")));
@@ -5201,6 +5220,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         c.appendChild(el("div","ostore",x.entity||""));
         if(x.category) c.appendChild(el("div","posted","الفئة: "+x.category));
         c.appendChild(el("span","badge "+(x.online?"hire":"src"), x.online?"أونلاين":"ورقي"));
+        var svcT=el("div","posted","خدمة مستمرة"); svcT.style.cssText="color:#0b6b63;font-weight:800"; c.appendChild(svcT);
         if(x.description){ var d1=el("div","odesc",x.description); d1.setAttribute("dir","auto"); d1.style.cssText="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.55"; c.appendChild(d1); }
         if(x.requirements){ c.appendChild(el("div","posted","المطلوب: "+x.requirements)); }
         c.appendChild(el("div","posted","الرسوم: "+(x.fees||"مش معلن")));
@@ -5267,7 +5287,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         } else { var ph=el("div","noph","الجهة: "+(x.authority||"")); ph.style.cssText="height:90px;display:flex;align-items:center;justify-content:center;background:#f1f5f9;border-radius:12px;color:#475569;font-weight:700"; c.appendChild(ph); }
         c.appendChild(el("div","ititle",x.title||""));
         c.appendChild(el("div","ostore",x.authority||""));
-        c.appendChild(el("span","badge "+(x.status==="open"?"hire":(x.status==="upcoming"?"src":"contract")), x.status==="open"?"مفتوح للتقديم":(x.status==="upcoming"?"قريب":"مقفول")));
+        var sbJ=aqStatusBadge(x); if(sbJ) c.appendChild(sbJ);
         if(x.grade) c.appendChild(el("div","posted","الدرجة: "+x.grade));
         if(x.qualification) c.appendChild(el("div","posted","المؤهل: "+x.qualification));
         if(x.experience) c.appendChild(el("div","posted","الخبرة: "+x.experience));
@@ -5340,9 +5360,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         if(x.payment){ c.appendChild(el("p","desc",x.payment)); }
         if(x.unit_types) c.appendChild(el("p","desc",x.unit_types));
         if(x.conditions){ var cd=el("p","desc","الشروط: "+x.conditions); cd.style.webkitLineClamp="3"; c.appendChild(cd); }
-        var stx=el("div","posted",(x.status==="open"?"مفتوح للتقديم":(x.status==="upcoming"||x.status==="soon"?"قريب":(x.status==="closed"?"مقفول":"أرشيف")))+(x.deadline?(" · آخر ميعاد "+postedLabel(x.deadline)):""));
-        if(x.deadline && aqPastDate(x.deadline)){ c.appendChild(expiredTag()); dimExpired(c); }
-        c.appendChild(stx);
+        var sbHo=aqStatusBadge(x); if(sbHo) c.appendChild(sbHo);
+        if(x.deadline) c.appendChild(el("div","posted","آخر ميعاد: "+postedLabel(x.deadline)));
+        if(x.deadline && aqPastDate(x.deadline)){ dimExpired(c); }
         if(x.source_type==="media"){ var mw=el("div","cmpwarn","مصدر إعلامي — مش إعلان رسمي"); c.appendChild(mw); }
         if(x.apply_url){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); attachDeadBadge(c,x.apply_url); }
         box.appendChild(c);
@@ -5474,7 +5494,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         else if(x.apply_closes_at) dl="التقديم لحد "+arDate(x.apply_closes_at);
         else dl="التسجيل مستمر";
         c.appendChild(el("div","posted",dl));
-        if(x.status==="closed"){ c.appendChild(el("span","badge src","مغلق")); if(x.apply_closes_at && aqPastDate(x.apply_closes_at)){ c.appendChild(expiredTag()); dimExpired(c); } }
+        var sbC=aqStatusBadge(x); if(sbC) c.appendChild(sbC);
+        if(x.status==="closed" && x.apply_closes_at && aqPastDate(x.apply_closes_at)){ dimExpired(c); }
         if(x.eligibility){ var e1=el("p","desc",x.eligibility); c.appendChild(e1); }
         if(x.description){ var d1=el("p","desc",x.description); c.appendChild(d1); }
         if(COURSE_WARN[x.id]) c.appendChild(el("div","cmpwarn",COURSE_WARN[x.id]));
