@@ -410,7 +410,7 @@
       out.push({ r: r, f: featured });
     });
     out.sort(function (a, b) { return (b.f ? 1 : 0) - (a.f ? 1 : 0); });
-    var shown = out.slice(0, 60);
+    var shown = out; /* كل الشيوخ — البحث بيفلتر */
     U.recList.innerHTML = shown.map(function (o) {
       var r = o.r;
       return '<button class="qr-rec" type="button" role="option" data-id="' + esc(r.moshaf_id) + '" aria-pressed="' + (String(S.surahReciter && S.surahReciter.moshaf_id) === String(r.moshaf_id)) + '">'
