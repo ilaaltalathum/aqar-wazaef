@@ -426,6 +426,25 @@
     });
   }
 
+  function memoRecName() {
+    var r = AYAH_RECITERS.filter(function (x) { return x.d === S.ayahReciter; })[0];
+    return r ? r.ar : String(S.ayahReciter || '');
+  }
+  function refreshStatus() {
+    if (!U.status) return;
+    if (S.memo && S.memo.on) return;
+    if (S.mode === 'memorize') {
+      var su = S.idx && S.idx.surahs[S.surah - 1];
+      U.status.textContent = 'تحفيظ — الشيخ: ' + memoRecName()
+        + ' · آية ' + ar(S.from) + (S.to !== S.from ? '–' + ar(S.to) : '')
+        + (su ? ' من ' + ar(su.ayat) : '')
+        + ' · تكرار ' + ar(S.memo.reps);
+    } else if (S.mode === 'listen') {
+      U.status.textContent = S.surahReciter ? ('الشيخ: ' + recName(S.surahReciter) + ' — ' + (S.surahReciter.rewaya || '')) : '';
+    } else {
+      U.status.textContent = '';
+    }
+  }
   function setMode(m) {
     S.mode = m;
     Array.prototype.forEach.call(U.tabs, function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-m') === m)); });
@@ -433,6 +452,7 @@
     if (m === 'read') paintPage();
     if (m === 'memorize') syncRange();
     if (m === 'plans') paintPlans();
+    refreshStatus();
   }
 
   /* ---------- listen ---------- */
@@ -895,11 +915,12 @@
       S.from = 1; S.to = 1; clampAyah(); paintAyahText();
     });
     on(U.playSurah, 'click', playSurah);
-    on(U.ayahRec, 'change', function () { S.ayahReciter = U.ayahRec.value; if (U.memoRec) U.memoRec.value = S.ayahReciter; });
+    on(U.ayahRec, 'change', function () { S.ayahReciter = U.ayahRec.value; if (U.memoRec) U.memoRec.value = S.ayahReciter; refreshStatus(); });
     on(U.memoRec, 'change', function () {
       S.ayahReciter = U.memoRec.value;
       if (U.ayahRec) U.ayahRec.value = S.ayahReciter;
-      if (S.memo && S.memo.on) { S.memo.stopFlag = true; if (U.status) U.status.textContent = 'التحفيظ وقف — اتغيّر الشيخ.'; }
+      if (S.memo && S.memo.on) { S.memo.stopFlag = true; S.memo.on = false; if (U.status) U.status.textContent = 'التحفيظ وقف — اتغيّر الشيخ.'; }
+      else refreshStatus();
     });
     on(U.from, 'change', function () { S.from = Number(U.from.value) || 1; clampAyah(); paintAyahText(); });
     on(U.to, 'change', function () { S.to = Number(U.to.value) || S.from; clampAyah(); paintAyahText(); });
