@@ -31,7 +31,6 @@ except Exception:
 def _tag_ver(html):
     def rep(m):
         tag = m.group(0)
-        if '?v=' in tag: return tag
         def attr(a):
             name, url = a.group(1), a.group(2)
             if url.startswith(('http://','https://','//','data:','#','mailto:','tel:')): return a.group(0)
