@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.03";
+  var V = "1.04";
 
   var CFG = {
     name: "لاقي",
@@ -711,7 +711,7 @@
       PSY.on = false;
       return Promise.resolve({ blocks: [
         { t: "hint", v: PSY_DISC },
-        { t: "p", v: "المسار النفسي لسه مش مفعّل: محتاج الطبقة الوسيطة (AI) وهي مش منشورة. مش هقلّد عليك حوار بأسئلة جاهزة عشان يطلع صادق، ومش هدّعي إني أخصائي." },
+        { t: "p", v: "المسار النفسي لسه مش مفعّل على النسخة دي. مش هقلّد عليك حوار بأسئلة جاهزة عشان يطلع صادق، ومش هدّعي إني أخصائي." },
         { t: "p", v: "لو حاسس إنك محتاج حد دلوقتي، ده رقم مجاني وشغال ٢٤ ساعة:" },
         { t: "links", v: [PSY_HOTLINE, PSY_PLAT] },
         { t: "chips", v: ["إيه الموقع ده؟", "العروض", "شقة إيجار"] }
@@ -818,7 +818,7 @@
       if (r.store) {
         var bare = q.replace(r.store, "").replace(/\s+/g, " ").trim();
         var alt = searchOffers(bare || q, { max: slots.max });
-        blocks.push({ t: "p", v: "مفيش «" + (bare || q) + "» عند «" + r.store + "» في الفهرس." });
+        blocks.push({ t: "p", v: "مفيش «" + (bare || q) + "» عند «" + r.store + "» في الموقع." });
         if (alt && alt.total) {
           blocks.push({ t: "p", v: "بس موجود عند " + fmt(alt.stores.length) + " متجر تاني — دي أقرب نتايج:" });
           blocks.push({ t: "cards", v: alt.items.slice(0, 3).map(offerCard) });
@@ -1001,7 +1001,7 @@
       var areasN = apt ? apt.areas.length : "—";
       var aptsN = apt ? apt.count : (counts.apts || "—");
       var blocks = [
-        { t: "p", v: "أنا «لاقي» — مساعد جوه لاقيهالي. بشتغل على داتا الموقع نفسها، من غير أي API key ومن غير نت بعد أول تحميل." },
+        { t: "p", v: "أنا «لاقي» — مساعد جوه لاقيهالي. بشتغل على داتا الموقع نفسها، من غير تسجيل ومن غير أي حساب، وبيفضل شغال بعد أول تحميل." },
         { t: "rows", v: [
           ["العروض", fmt(offers) + " صنف من " + fmt(counts.stores || 54) + " متجر"],
           ["العقارات", fmt(aptsN) + " إعلان في " + fmt(areasN) + " منطقة"],
@@ -1111,7 +1111,7 @@
           if (!j || !j.chapters) return null;
           var nq = norm(q), hit = null;
           j.chapters.forEach(function (c) { if (nq.indexOf(norm(c.name_arabic).replace(/^سوره /, "")) > -1) hit = c; });
-          if (!hit) return { blocks: [{ t: "p", v: "عندي فهرس الـ١١٤ سورة كامل. اكتب اسم السورة وأنا أديك رقمها وعدد آياتها ولينك تسمعها." }] };
+          if (!hit) return { blocks: [{ t: "p", v: "عندي الـ١١٤ سورة كلها. اكتب اسم السورة وأنا أديك رقمها وعدد آياتها ولينك تسمعها." }] };
           return { blocks: [
             { t: "p", v: "سورة " + hit.name_arabic + " — رقم " + AR_D(hit.id) + " في المصحف، " + AR_D(hit.verses_count) + " آية" + (hit.revelation_place === "makkah" ? " · مكية" : " · مدنية") + "." },
             src("اقرأها على Quran.com", "https://quran.com/" + hit.id)
@@ -1259,11 +1259,11 @@
     },
     /* --- محطة الفضاء --- */
     iss: {
-      what: "مكان محطة الفضاء الدولية", src: "open-notify.org", re: /(محطه الفضاء|iss)/,
+      what: "مكان محطة الفضاء الدولية", src: "wheretheiss.at", re: /(محطه الفضاء|iss)/,
       run: function () {
-        return jget("http://api.open-notify.org/iss-now.json").then(function (j) {
-          if (!j || !j.iss_position) return null;
-          return [{ t: "p", v: "محطة الفضاء الدولية دلوقتي فوق " + (+j.iss_position.latitude).toFixed(1) + "°, " + (+j.iss_position.longitude).toFixed(1) + "° — بتلف الأرض كل ٩٢ دقيقة." }, { t: "links", v: [{ label: "شوفها على الخريطة", href: "https://spotthestation.nasa.gov/tracking_map.cfm" }] }];
+        return jget("https://api.wheretheiss.at/v1/satellites/25544").then(function (j) {
+          if (!j || j.latitude == null) return null;
+          return [{ t: "p", v: "محطة الفضاء الدولية دلوقتي فوق " + (+j.latitude).toFixed(1) + "°, " + (+j.longitude).toFixed(1) + "° — بتلف الأرض كل ٩٢ دقيقة." }, { t: "links", v: [{ label: "شوفها على الخريطة", href: "https://spotthestation.nasa.gov/tracking_map.cfm" }] }];
         });
       }
     },
@@ -1442,7 +1442,7 @@
   }
   function genericOutside(q) {
     return { blocks: [
-      { t: "p", v: "الحاجة دي مش في داتا الموقع، ومفيش عندي بحث ويب مباشر من غير الطبقة الوسيطة. أقدر أفتحلك بحث جوجل جاهز:" },
+      { t: "p", v: "الحاجة دي مش في داتا الموقع، ومفيش عندي بحث ويب مباشر دلوقتي. أقدر أفتحلك بحث جوجل جاهز:" },
       { t: "links", v: [
         { label: "دوّر في جوجل", href: "https://www.google.com/search?q=" + encodeURIComponent(q) },
         { label: "دوّر في ياقوطة", href: "https://www.yaoota.com/ar-eg/search?q=" + encodeURIComponent(q) }
