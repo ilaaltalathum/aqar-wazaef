@@ -65,10 +65,7 @@
     }
     var recs=recordingsByIds(sama.recordings);
     if(recs.length){
-      var _all=(DATA.recordings||[]).length, _uniq={};
-      recs.forEach(function(r){ _uniq[r.direct_url]=1; });
       box.appendChild(el("div","rq-note","تسجيلات كاملة بصوت قراء معروفين — كل لينك متفحص وبيشتغل:"));
-      box.appendChild(el("div","rq-meta","تسجيلات القسم: "+ar(recs.length)+" · منهم "+ar(Object.keys(_uniq).length)+" مختلف · إجمالي التسجيلات المختلفة في الأقسام كلها: "+ar(_all)));
       recs.forEach(function(r){ box.appendChild(recCard(r, box)); });
     }
     if(sama.generated_audio && sama.generated_audio.length){
@@ -81,6 +78,7 @@
         var b=el("button","rq-btn","▶ "+(x.title||"")+(x.repeat>1?" (×"+ar(x.repeat)+")":""));
         b.onclick=function(){ play(x.file, x.title, st); };
         row.appendChild(b); row.appendChild(st);
+        row.appendChild(el("span","rq-gen","صوت مولّد"));
         if(x.review&&x.review.transcript_letters_match_pct) row.appendChild(el("span","rq-pill","اتفرّغ: "+ar(x.review.transcript_letters_match_pct)+"٪"));
         g.appendChild(row);
       });
