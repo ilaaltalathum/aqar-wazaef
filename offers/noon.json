@@ -39,8 +39,8 @@
    "disc": 41.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/almarai-lacto-free-uht-milk-4-pack-x-1-litre/Z2D8E79D1810FDC71F2CEZ/p/?o=z2d8e79d1810fdc71f2cez-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — حليب المراعي خالي من اللاكتوز، 4 عبوات × 1 لتر",
+   "linkCandidate": "https://www.noon.com/egypt-ar/almarai-full-cream-milk-powder-2-25-kg-white/Z9DCBD6FF092905560D91Z/p/?o=z9dcbd6ff092905560d91z-1",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — المراعي حليب مجفف كامل الدسم، 2.25 كجم، أبيض",
    "packNote": "عبوة متعددة — الإجمالي 2 لتر"
   },
   {
@@ -80,8 +80,8 @@
    "disc": 11.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/almarai-lacto-free-uht-milk-4-pack-x-1-litre/Z2D8E79D1810FDC71F2CEZ/p/?o=z2d8e79d1810fdc71f2cez-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — حليب المراعي خالي من اللاكتوز، 4 عبوات × 1 لتر"
+   "linkCandidate": "https://www.noon.com/egypt-ar/almarai-full-cream-milk-powder-2-25-kg-white/Z9DCBD6FF092905560D91Z/p/?o=z9dcbd6ff092905560d91z-1",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — المراعي حليب مجفف كامل الدسم، 2.25 كجم، أبيض"
   },
   {
    "item": "رينبو حليب 170 جم",
@@ -300,8 +300,8 @@
    "category": "مكونات طبخ",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/azmat-gold-premium-quality-extra-long-grain-steam-basmati-rice-5-kg/Z62EE2BDA83CF6E76629EZ/p/?o=a89e08b2070681be&nav_ctx=eyJucCI6dHJ1ZX0.7Mta97nKh3WPJ-GcLoaYlA",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم + حجم)",
    "img": "",
    "desc": "أرز · 5 كجم · أرز وحبوب",
    "dmode": "standard",
@@ -309,9 +309,8 @@
    "old": 252.19,
    "disc": 8.0,
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/1121-indian-basmati-rice/ZAD1306BF32A8A7932E8CZ/p/?o=b3be0e1c4173b3eb",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — 1121 أرز بسمتي هندي م/كيس-5كغ"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — 1121 أرز بسمتي هندي م/كيس-5كغ",
+   "linkMatch": "name+size"
   },
   {
    "item": "لوبيا 500 جم",
@@ -329,8 +328,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/farmex-premium-quality-whole-red-chawli-red-cowpeas-lobia-500-grams/ZD3A689223306F5B797C2Z/p/?o=e8f7d68993bbcb0d",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — فامكس جودة ممتازة حبوب تشاولي الحمراء الكاملة (البازلاء الحمراء/لوبيا) - 500 جرام"
+   "linkCandidate": "https://www.noon.com/egypt-ar/black-eye-beans-400grams/N27673062A/p/?o=fd5aa3561bbc3e6c",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — لوبيا 400جرام"
   },
   {
    "item": "أوكسي مسحوق غسيل 9 كجم",
@@ -429,8 +428,8 @@
    "old": 139.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/lipton-green-tea-mint-50-envelope-teabags/ZCBDB76719623A2D5F923Z/p/?o=zcbdb76719623a2d5f923z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — شاي ليبتون الأخضر بالنعناع، ​​50 كيس شاي في مغلف"
+   "linkCandidate": "https://www.noon.com/egypt-ar/green-tea-lemon/ZC50D6A80342A86581780Z/p/?o=zc50d6a80342a86581780z-1",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — ليبتون شاي أخضر بالليمون ،50 كيس شاي مغلف"
   },
   {
    "item": "دولفين تونة 3 قطعة",
@@ -627,8 +626,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/3-in-1-coffee-mix/Z87CECD3B8547B74C24E0Z/p/?o=z87cecd3b8547b74c24e0z-1&nav_ctx=eyJucCI6dHJ1ZX0.QLQCcAtw5p6w2Lt27ps_QA",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — مزيج قهوة 3 في 1"
+   "linkCandidate": "https://www.noon.com/egypt-ar/medium-turkish-coffee-with-cardamom-250g/N15224316A/p/?o=f3fed2ecb68d93dc",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — قهوة تركية وسط مع هيل 250 جــرام"
   },
   {
    "item": "دولفين تونة 3 قطعة",
@@ -787,8 +786,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/full-cream-milk-powder-tin-900grams/N13421906A/p/?o=eee7583752101f7e",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — علبة حليب مجفف كامل الدسم 900جرام"
+   "linkCandidate": "https://www.noon.com/egypt-ar/almarai-full-fat-milk-screwcap-with-vitamin-12-x-1-liter/Z083D1DA432A3A14C79D1Z/p/?o=z083d1da432a3a14c79d1z-1&nav_ctx=eyJucCI6dHJ1ZX0.sh2nARktjE24qT4DsSytWQ",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — حليب المراعي كامل الدسم بغطاء لولبي مع فيتامين، 12 × 1 لتر"
   },
   {
    "item": "ليبتون شاي 250 جم",
@@ -806,8 +805,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/lipton-green-tea-mint-50-envelope-teabags/ZCBDB76719623A2D5F923Z/p/?o=zcbdb76719623a2d5f923z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — شاي ليبتون الأخضر بالنعناع، ​​50 كيس شاي في مغلف"
+   "linkCandidate": "https://www.noon.com/egypt-ar/green-tea-lemon/ZC50D6A80342A86581780Z/p/?o=zc50d6a80342a86581780z-1",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — ليبتون شاي أخضر بالليمون ،50 كيس شاي مغلف"
   },
   {
    "item": "إيلانو مياه 1.5 لتر",
@@ -1109,17 +1108,16 @@
    "category": "مشروبات",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/medium-turkish-coffee-with-cardamom-250g/N15224316A/p/?o=f3fed2ecb68d93dc",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم + حجم)",
    "img": "",
    "desc": "قهوة · 5 قطع · مشروبات وشاي",
    "dmode": "standard",
    "dfee": "غير معروف",
    "old": 350.0,
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/3-in-1-coffee-mix/Z87CECD3B8547B74C24E0Z/p/?o=z87cecd3b8547b74c24e0z-1&nav_ctx=eyJucCI6dHJ1ZX0.QLQCcAtw5p6w2Lt27ps_QA",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — مزيج قهوة 3 في 1"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — مزيج قهوة 3 في 1",
+   "linkMatch": "name+size"
   },
   {
    "item": "البوادي طحينة 225 جم",
@@ -1186,8 +1184,8 @@
    "category": "مشروبات",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/axion-esti-organic-honey-with-bee-pollen-250g-raw-greek-superfood-honey-energy-nutrient-boost-arabic/ZC83C9B523D8422D57A25Z/p/?o=ff0a504b03ae787b&nav_ctx=eyJucCI6dHJ1ZX0.D69h6PGH8Nr6DJIXg7tpiw",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم + حجم)",
    "img": "",
    "desc": "عسل · 250 جم · مشروبات وشاي",
    "dmode": "standard",
@@ -1195,9 +1193,8 @@
    "old": 4000.0,
    "disc": 6.0,
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/original-turkish-sachets-honey-vip-12-15g/ZCCBD1971D78C160EAFBBZ/p/?o=e688f8b1e90a271c&nav_ctx=eyJucCI6dHJ1ZX0.XwbmICpGbbK-s7c1u3Dgow",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أكياس عسل تركي أصلي - فاخر - 12 × 15 غرام"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أكياس عسل تركي أصلي - فاخر - 12 × 15 غرام",
+   "linkMatch": "name+size"
   },
   {
    "item": "ميفوليس فول 1200 قطع",
@@ -1254,8 +1251,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/milk-powder-2-25kg-for-coffee-and-tea-lovers-instant-powder-milk-full-fat-preperation-for-cooking-desserts-powdered-milk-for-everyday-use-dry-milk-powder-for-home-kitchen/Z38DD5FAFAC38839DE278Z/p/?o=add54d74b0d084cb",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — حليب المدينة 2.25Kg كجم لعشاق القهوة والشاي، حليب كامل الدسم سريع التحضير للطبخ والحلويات، حليب بودرة للاستخدام اليومي، حليب مجفف للمنزل والمطبخ",
+   "linkCandidate": "https://www.noon.com/egypt-ar/growing-up-little-kids-1-milk-powder-1-3-years/Z27A7D8867380EDAD2314Z/p/?o=z27a7d8867380edad2314z-1",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — حليب بودرة للأطفال الصغار في مرحلة النمو 1+، 1-3 سنوات",
    "packNote": "عبوة متعددة — الإجمالي 400 جم"
   },
   {
@@ -1445,8 +1442,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/del-monte-beef-luncheon-meat-value-pack-2-x-340-g/Z34CAAD31AF79FC7A97E8Z/p/?o=z34caad31af79fc7a97e8z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — ديل مونتي لحم بقر معلب قيمة عبوة 2 × 340 جرام"
+   "linkCandidate": "https://www.noon.com/egypt-ar/corned-beef-175grams/N12278562A/p/?o=cfd615829f907a0d&nav_ctx=eyJucCI6dHJ1ZX0.jsiausyn7CQBe6oPYxPVyg",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — لحم بقر معلب 175جرام"
   },
   {
    "item": "ريحانة الفشار 500جرام 500 جم",
@@ -1502,8 +1499,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/pure-butter-shortbread-fingers/Z77F8EAE6263CDC5F5DB8Z/p/?o=z77f8eae6263cdc5f5db8z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية"
+   "linkCandidate": "https://www.noon.com/egypt-ar/hello-panda-chocolate-filled-biscuits-fun-crunchy-snack-with-creamy-chocolate-filling-32g-32grams/N14501486A/p/?o=e9049ae1f423e8bc&nav_ctx=eyJucCI6dHJ1ZX0.UAowpjoILiEly-Q_lCsVOw",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — بسكويت بنكهة الشوكولاتة"
   },
   {
    "item": "بسكويت 134 جم",
@@ -1521,8 +1518,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/pure-butter-shortbread-fingers/Z77F8EAE6263CDC5F5DB8Z/p/?o=z77f8eae6263cdc5f5db8z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية"
+   "linkCandidate": "https://www.noon.com/egypt-ar/hello-panda-chocolate-filled-biscuits-fun-crunchy-snack-with-creamy-chocolate-filling-32g-32grams/N14501486A/p/?o=e9049ae1f423e8bc&nav_ctx=eyJucCI6dHJ1ZX0.UAowpjoILiEly-Q_lCsVOw",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — بسكويت بنكهة الشوكولاتة"
   },
   {
    "item": "بسكويت 180 جم",
@@ -1541,8 +1538,8 @@
    "old": 85.5,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/pure-butter-shortbread-fingers/Z77F8EAE6263CDC5F5DB8Z/p/?o=z77f8eae6263cdc5f5db8z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية"
+   "linkCandidate": "https://www.noon.com/egypt-ar/hello-panda-chocolate-filled-biscuits-fun-crunchy-snack-with-creamy-chocolate-filling-32g-32grams/N14501486A/p/?o=e9049ae1f423e8bc&nav_ctx=eyJucCI6dHJ1ZX0.UAowpjoILiEly-Q_lCsVOw",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — بسكويت بنكهة الشوكولاتة"
   },
   {
    "item": "أبو عوف أبو عوف كينوا 400 جم",
@@ -1599,8 +1596,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/whole-oats-pet-jar-900grams/N31753607A/p/?o=f96bb2b6228e17ea",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — حبوب شوفان كامل 900جرام"
+   "linkCandidate": "https://www.noon.com/egypt-ar/healthy-oats-500grams-pack-of-2/N52114417A/p/?o=f73103b098c6630e&nav_ctx=eyJucCI6dHJ1ZX0.xDUUJ-lf6TcGyehU5VoQTg",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — شوفان صحي 500جرام عبوة من قطعتين"
   },
   {
    "item": "سافوريا صندوق مكسرات",
@@ -1659,8 +1656,8 @@
    "old": 300.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/dubello-dubai-chocolate-premium-milk-chocolate-with-pistachio-cream-crispy-kunafa-luxury-middle-eastern-style-chocolate-bar-gourmet-gift-100g/ZA01FD2949B227459ABE2Z/p/?o=d483c51c514b5b9e",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — دوبيلو شوكولاتة دبي – شوكولاتة حليب فاخرة بكريمة الفستق والكنافة المقرمشة – لوح شوكولاتة فاخر بطابع الشرق الأوسط – هدية فاخرة – 100 غرام"
+   "linkCandidate": "https://www.noon.com/egypt-ar/rocher-chocolates-16-pieces-200grams/Z03AB8DCCA9EC23DBFF85Z/p/?o=f8f99eedc03d5d7b",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — شوكولاتة روشيه ١٦ قطعة ٢٠٠ جرام"
   },
   {
    "item": "كاستانيا حقيبة مكسرات 250 جم",
@@ -1718,8 +1715,8 @@
    "old": 250.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/green-valley-white-sugar-sachet-sticks-500g-pure-refined-sugar-for-tea-coffee-office-caf-use/Z37648376B4E49B31C436Z/p/?o=f97fb56bea89d2bf",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أعواد سكر أبيض من جرين فالي 500 جرام – سكر نقي مكرر، عبوة فردية"
+   "linkCandidate": "https://www.noon.com/egypt-ar/sugar-in-the-raw-demerara-cane-sugar/ZC5256271CE6EEB06720DZ/p/?o=zc5256271ce6eeb06720dz-1&nav_ctx=eyJucCI6dHJ1ZX0.qfXPj5fqt0cSBQKgZEz3MQ",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — سكر قصب ديميرارا من شوجر إن ذا رو"
   },
   {
    "item": "أبو عوف أبو عوف مكسرات 50 جم",
@@ -1817,8 +1814,8 @@
    "disc": 39.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/oman-corn-flavor-chips-12grams-pack-of-25/N25260028A/p/?o=e86647eecdf1256a",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — عمان، رقائق بنكعة الذرة 12جرام عبوة من 25 قطعة"
+   "linkCandidate": "https://www.noon.com/egypt-ar/peppy-tomato-discs-chips/Z02668D8BC3917DFF0DBBZ/p/?o=dc9a79df04445d7d",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — رقائق أقراص الطماطم بيبي"
   },
   {
    "item": "بسكويت 3 قطعة",
@@ -1828,16 +1825,15 @@
    "category": "سناكس وحلويات",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/hello-panda-chocolate-filled-biscuits-fun-crunchy-snack-with-creamy-chocolate-filling-32g-32grams/N14501486A/p/?o=e9049ae1f423e8bc&nav_ctx=eyJucCI6dHJ1ZX0.UAowpjoILiEly-Q_lCsVOw",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم + حجم)",
    "img": "",
    "desc": "بسكويت · 36 قطع · سناكس وحلويات",
    "dmode": "standard",
    "dfee": "غير معروف",
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/pure-butter-shortbread-fingers/Z77F8EAE6263CDC5F5DB8Z/p/?o=z77f8eae6263cdc5f5db8z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية",
+   "linkMatch": "name+size"
   },
   {
    "item": "بسكويت 9 قطعة",
@@ -1847,16 +1843,15 @@
    "category": "سناكس وحلويات",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/hello-panda-chocolate-filled-biscuits-fun-crunchy-snack-with-creamy-chocolate-filling-32g-32grams/N14501486A/p/?o=e9049ae1f423e8bc&nav_ctx=eyJucCI6dHJ1ZX0.UAowpjoILiEly-Q_lCsVOw",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم + حجم)",
    "img": "",
    "desc": "بسكويت · 54 قطع · سناكس وحلويات",
    "dmode": "standard",
    "dfee": "غير معروف",
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/pure-butter-shortbread-fingers/Z77F8EAE6263CDC5F5DB8Z/p/?o=z77f8eae6263cdc5f5db8z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية",
+   "linkMatch": "name+size"
   },
   {
    "item": "أرز 20 قطعة",
@@ -1904,16 +1899,15 @@
    "category": "سناكس وحلويات",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/hello-panda-chocolate-filled-biscuits-fun-crunchy-snack-with-creamy-chocolate-filling-32g-32grams/N14501486A/p/?o=e9049ae1f423e8bc&nav_ctx=eyJucCI6dHJ1ZX0.UAowpjoILiEly-Q_lCsVOw",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم + حجم)",
    "img": "",
    "desc": "بسكويت · سناكس وحلويات",
    "dmode": "standard",
    "dfee": "غير معروف",
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/pure-butter-shortbread-fingers/Z77F8EAE6263CDC5F5DB8Z/p/?o=z77f8eae6263cdc5f5db8z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية",
+   "linkMatch": "name+size"
   },
   {
    "item": "شوكولاتة 12 قطعة",
@@ -1923,16 +1917,15 @@
    "category": "سناكس وحلويات",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/rocher-chocolates-16-pieces-200grams/Z03AB8DCCA9EC23DBFF85Z/p/?o=f8f99eedc03d5d7b",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم + حجم)",
    "img": "",
    "desc": "شوكولاتة · 24 قطع · سناكس وحلويات",
    "dmode": "standard",
    "dfee": "غير معروف",
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/dubello-dubai-chocolate-premium-milk-chocolate-with-pistachio-cream-crispy-kunafa-luxury-middle-eastern-style-chocolate-bar-gourmet-gift-100g/ZA01FD2949B227459ABE2Z/p/?o=d483c51c514b5b9e",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — دوبيلو شوكولاتة دبي – شوكولاتة حليب فاخرة بكريمة الفستق والكنافة المقرمشة – لوح شوكولاتة فاخر بطابع الشرق الأوسط – هدية فاخرة – 100 غرام"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — دوبيلو شوكولاتة دبي – شوكولاتة حليب فاخرة بكريمة الفستق والكنافة المقرمشة – لوح شوكولاتة فاخر بطابع الشرق الأوسط – هدية فاخرة – 100 غرام",
+   "linkMatch": "name+size"
   },
   {
    "item": "العبد عبوة بيتي 17 قطعة",
@@ -1971,8 +1964,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/organic-apple-juice-200ml-x-10-apple-2000ml-pack-of-10/N12280549A/p/?o=c492f16cbdaefe8d",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — عصير تفاح طبيعي، 10 أكياس تفاح 2000ml عبوة من 10 قطع"
+   "linkCandidate": "https://www.noon.com/egypt-ar/toopify-16pcs-artificial-red-apples-red-delicious-apple-plastic-fruit-fake-fruit-lifelike-simulation-apples-for-home-kitchen-table-basket-decoration-3-43-x-2-95/ZFB972A2C56DDF441FD1BZ/p/?o=zfb972a2c56ddf441fd1bz-1",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — تفاح صناعي أحمر 16 قطعة من توبيفي - تفاح لذيذ أحمر - فواكه بلاستيكية - فواكه مزيفة - تفاح محاكاة واقعية لتزيين المنزل والمطبخ والسلة 3.43\" × 2.95\""
   },
   {
    "item": "ليمون 6 قطعة",
@@ -1982,16 +1975,15 @@
    "category": "سناكس وحلويات",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/lemon-salt-150-gm/Z23B29734507B3A827517Z/p/?o=eeae780085a5476a",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم + حجم)",
    "img": "",
    "desc": "ليمون · 6 قطع · حلويات",
    "dmode": "standard",
    "dfee": "غير معروف",
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/1-piece-manual-lemon-juicer-fluicer-easy-to-use-handheld-citrus-squeezer-with-a-space-saving-foldable-design-ideal-for-maximizing-juice-extraction-from-fruits/Z01E24897518AD2EE3A3CZ/p/?o=z01e24897518ad2ee3a3cz-1&nav_ctx=eyJucCI6dHJ1ZX0.oV3dLE3nAjOgGv4vgji6Bg",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — 1 قطعة عصارة ليمون، عصارة ليمون يدوية سهلة الضغط، عصارة ليمون يدوية، عصارة حمضيات قابلة للطي بشكل مسطح لتوفير المساحة للتخزين لاستخراج أكبر قدر ممكن من العصير من الفاكهة"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — 1 قطعة عصارة ليمون، عصارة ليمون يدوية سهلة الضغط، عصارة ليمون يدوية، عصارة حمضيات قابلة للطي بشكل مسطح لتوفير المساحة للتخزين لاستخراج أكبر قدر ممكن من العصير من الفاكهة",
+   "linkMatch": "name+size"
   },
   {
    "item": "أرز 130 جم",
@@ -2009,8 +2001,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/1121-indian-basmati-rice/ZAD1306BF32A8A7932E8CZ/p/?o=b3be0e1c4173b3eb",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — 1121 أرز بسمتي هندي م/كيس-5كغ"
+   "linkCandidate": "https://www.noon.com/egypt-ar/azmat-gold-premium-quality-extra-long-grain-steam-basmati-rice-5-kg/Z62EE2BDA83CF6E76629EZ/p/?o=a89e08b2070681be&nav_ctx=eyJucCI6dHJ1ZX0.7Mta97nKh3WPJ-GcLoaYlA",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — أرز بسمتي بخار أزمت جولد بجودة ممتازة وحبة طويلة جداً - 5 كجم"
   },
   {
    "item": "أكياس 25 جم",
@@ -2028,8 +2020,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/6-pack-luxury-small-medium-white-gift-bags-with-gold-trim-28-10-20-cm-includes-6-gold-ribbons-6-greeting-cards-12-matching-white-tissue-sheets-premium-gift-bag-set/Z67D29D673F278276E1A2Z/p/?o=ece74c3ab7ed2e5d",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — مجموعة من 6 أكياس هدايا فاخرة صغيرة/متوسطة الحجم باللون الأبيض مع حواف ذهبية (28×10×20 سم) - تتضمن 6 شرائط ذهبية، و6 بطاقات تهنئة، و12 ورقة مناديل ورقية بيضاء متناسقة - مجموعة أكياس هدايا فاخرة",
+   "linkCandidate": "https://www.noon.com/egypt-ar/gift-bags-24-pack-6-designs-christmas-theme-kraft-paper-handle-star-tag-merry-christmas-print-santa-reindeer-snowman-easy-assemble-food-grade-recyclable-treat-box-candy-box-party-favor-box-for-christmas-party-holiday-birthday-new-year/Z532BAAFC544E02731DFAZ/p/?o=ef856262d7cc3abf&nav_ctx=eyJucCI6dHJ1ZX0.C3sVhK4VnOWxOpa2dyozoA",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — أكياس هدايا (24 قطعة، 6 تصاميم) موضوع عيد الميلاد، ورق كرافت مع مقبض وملصق نجمة، مطبوع عليه سانتا كلوز والرنة والثلج، سهل التجميع، درجة غذائية وقابل لإعادة التدوير، أكياس حلوى هدايا الحفلات، مناسب لحفلات عيد الميلاد، المناسبات، أعياد الميلاد، السنة الجديدة",
    "packNote": "عبوة متعددة — الإجمالي 150 جم"
   },
   {
@@ -2040,16 +2032,15 @@
    "category": "سناكس وحلويات",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/original-non-dairy-coffee-creamer-bag-in-box-450grams-pack-of-2/N28676906A/p/?o=a22a2c5a7577229d&nav_ctx=eyJucCI6dHJ1ZX0.5g8HBXxTmuFYvboGNlxPTQ",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم + حجم)",
    "img": "",
    "desc": "كريمة · 12 قطع · حلويات",
    "dmode": "standard",
    "dfee": "غير معروف",
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/original-non-dairy-coffee-creamer-bag-in-box-450grams-pack-of-2/N28676906A/p/?o=a22a2c5a7577229d&nav_ctx=eyJucCI6dHJ1ZX0.5g8HBXxTmuFYvboGNlxPTQ",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — كريمة مبيضة أصلية للقهوة 450جرام عبوة من قطعتين"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — كريمة مبيضة أصلية للقهوة 450جرام عبوة من قطعتين",
+   "linkMatch": "name+size"
   },
   {
    "item": "بسكويت 310 جم",
@@ -2067,8 +2058,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/pure-butter-shortbread-fingers/Z77F8EAE6263CDC5F5DB8Z/p/?o=z77f8eae6263cdc5f5db8z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية"
+   "linkCandidate": "https://www.noon.com/egypt-ar/hello-panda-chocolate-filled-biscuits-fun-crunchy-snack-with-creamy-chocolate-filling-32g-32grams/N14501486A/p/?o=e9049ae1f423e8bc&nav_ctx=eyJucCI6dHJ1ZX0.UAowpjoILiEly-Q_lCsVOw",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — بسكويت بنكهة الشوكولاتة"
   },
   {
    "item": "بسكويت 12 قطعة",
@@ -2078,16 +2069,15 @@
    "category": "سناكس وحلويات",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/hello-panda-chocolate-filled-biscuits-fun-crunchy-snack-with-creamy-chocolate-filling-32g-32grams/N14501486A/p/?o=e9049ae1f423e8bc&nav_ctx=eyJucCI6dHJ1ZX0.UAowpjoILiEly-Q_lCsVOw",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم + حجم)",
    "img": "",
    "desc": "بسكويت · 360 grams · سناكس وحلويات",
    "dmode": "standard",
    "dfee": "غير معروف",
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/pure-butter-shortbread-fingers/Z77F8EAE6263CDC5F5DB8Z/p/?o=z77f8eae6263cdc5f5db8z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية",
+   "linkMatch": "name+size"
   },
   {
    "item": "فانيليا 340 جم",
@@ -2141,8 +2131,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/pure-butter-shortbread-fingers/Z77F8EAE6263CDC5F5DB8Z/p/?o=z77f8eae6263cdc5f5db8z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية"
+   "linkCandidate": "https://www.noon.com/egypt-ar/hello-panda-chocolate-filled-biscuits-fun-crunchy-snack-with-creamy-chocolate-filling-32g-32grams/N14501486A/p/?o=e9049ae1f423e8bc&nav_ctx=eyJucCI6dHJ1ZX0.UAowpjoILiEly-Q_lCsVOw",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — بسكويت بنكهة الشوكولاتة"
   },
   {
    "item": "رقائق 12 قطعة",
@@ -2152,16 +2142,15 @@
    "category": "سناكس وحلويات",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/peppy-tomato-discs-chips/Z02668D8BC3917DFF0DBBZ/p/?o=dc9a79df04445d7d",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم + حجم)",
    "img": "",
    "desc": "رقائق · سناكس وحلويات",
    "dmode": "standard",
    "dfee": "غير معروف",
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/oman-corn-flavor-chips-12grams-pack-of-25/N25260028A/p/?o=e86647eecdf1256a",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — عمان، رقائق بنكعة الذرة 12جرام عبوة من 25 قطعة"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — عمان، رقائق بنكعة الذرة 12جرام عبوة من 25 قطعة",
+   "linkMatch": "name+size"
   },
   {
    "item": "Exception Patisserie Date",
@@ -2202,8 +2191,8 @@
    "disc": 32.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/pure-butter-shortbread-fingers/Z77F8EAE6263CDC5F5DB8Z/p/?o=z77f8eae6263cdc5f5db8z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية",
+   "linkCandidate": "https://www.noon.com/egypt-ar/hello-panda-chocolate-filled-biscuits-fun-crunchy-snack-with-creamy-chocolate-filling-32g-32grams/N14501486A/p/?o=e9049ae1f423e8bc&nav_ctx=eyJucCI6dHJ1ZX0.UAowpjoILiEly-Q_lCsVOw",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — بسكويت بنكهة الشوكولاتة",
    "packNote": "عبوة متعددة — الإجمالي 360 جم"
   },
   {
@@ -2241,8 +2230,8 @@
    "disc": 5.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/dubello-dubai-chocolate-premium-milk-chocolate-with-pistachio-cream-crispy-kunafa-luxury-middle-eastern-style-chocolate-bar-gourmet-gift-100g/ZA01FD2949B227459ABE2Z/p/?o=d483c51c514b5b9e",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — دوبيلو شوكولاتة دبي – شوكولاتة حليب فاخرة بكريمة الفستق والكنافة المقرمشة – لوح شوكولاتة فاخر بطابع الشرق الأوسط – هدية فاخرة – 100 غرام"
+   "linkCandidate": "https://www.noon.com/egypt-ar/rocher-chocolates-16-pieces-200grams/Z03AB8DCCA9EC23DBFF85Z/p/?o=f8f99eedc03d5d7b",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — شوكولاتة روشيه ١٦ قطعة ٢٠٠ جرام"
   },
   {
    "item": "بسكويت 8 قطعة",
@@ -2260,8 +2249,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/pure-butter-shortbread-fingers/Z77F8EAE6263CDC5F5DB8Z/p/?o=z77f8eae6263cdc5f5db8z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أصابع بسكويت شورت بريد بزبدة نقية"
+   "linkCandidate": "https://www.noon.com/egypt-ar/hello-panda-chocolate-filled-biscuits-fun-crunchy-snack-with-creamy-chocolate-filling-32g-32grams/N14501486A/p/?o=e9049ae1f423e8bc&nav_ctx=eyJucCI6dHJ1ZX0.UAowpjoILiEly-Q_lCsVOw",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — بسكويت بنكهة الشوكولاتة"
   },
   {
    "item": "كادبوري شوكولاتة 34 جم",
@@ -2312,8 +2301,8 @@
    "category": "سناكس وحلويات",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/freeze-fresh-dried-whole-strawberries/Z55CE00869F54FA9964D7Z/p/?o=z55ce00869f54fa9964d7z-1",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم + حجم)",
    "img": "",
    "desc": "فراولة · 12 قطع · سناكس وحلويات",
    "dmode": "standard",
@@ -2321,9 +2310,8 @@
    "old": 114.0,
    "disc": 19.0,
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/sunlolly-strawberry-lolly-for-home-freezing-60ml-x-8/Z33A954D3CEA57E5FADF0Z/p/?o=fd21b36c436ea74e",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — سانلولي فراولة للتجميد المنزلي"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — سانلولي فراولة للتجميد المنزلي",
+   "linkMatch": "name+size"
   },
   {
    "item": "أبو عوف فول 40 جم",
@@ -2362,8 +2350,8 @@
    "disc": 27.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/dubello-dubai-chocolate-premium-milk-chocolate-with-pistachio-cream-crispy-kunafa-luxury-middle-eastern-style-chocolate-bar-gourmet-gift-100g/ZA01FD2949B227459ABE2Z/p/?o=d483c51c514b5b9e",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — دوبيلو شوكولاتة دبي – شوكولاتة حليب فاخرة بكريمة الفستق والكنافة المقرمشة – لوح شوكولاتة فاخر بطابع الشرق الأوسط – هدية فاخرة – 100 غرام",
+   "linkCandidate": "https://www.noon.com/egypt-ar/rocher-chocolates-16-pieces-200grams/Z03AB8DCCA9EC23DBFF85Z/p/?o=f8f99eedc03d5d7b",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — شوكولاتة روشيه ١٦ قطعة ٢٠٠ جرام",
    "packNote": "عبوة متعددة — الإجمالي 300 جم"
   },
   {
@@ -2420,8 +2408,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/cream-cheese-spread-jar-500grams/N13421642A/p/?o=f33f9f61d36fc44f",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — عبوة جبنة كريم قابلة للدهن 500جرام",
+   "linkCandidate": "https://www.noon.com/egypt-ar/cheddar-cheese-spread-original-480gms/ZB28156DCD00E559A28ABZ/p/?o=zb28156dcd00e559a28abz-1&nav_ctx=eyJucCI6dHJ1ZX0.wFlj2pf-mwfUqDWOPQQ16A",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — جبنة شيدر سبريد أصلية - 480 جرام",
    "packNote": "عبوة متعددة — الإجمالي 69 جم"
   },
   {
@@ -2501,8 +2489,8 @@
    "old": 199.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/cream-cheese-spread-jar-500grams/N13421642A/p/?o=f33f9f61d36fc44f",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — عبوة جبنة كريم قابلة للدهن 500جرام"
+   "linkCandidate": "https://www.noon.com/egypt-ar/cheddar-cheese-spread-original-480gms/ZB28156DCD00E559A28ABZ/p/?o=zb28156dcd00e559a28abz-1&nav_ctx=eyJucCI6dHJ1ZX0.wFlj2pf-mwfUqDWOPQQ16A",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — جبنة شيدر سبريد أصلية - 480 جرام"
   },
   {
    "item": "دجاج 140 جم",
@@ -2599,8 +2587,8 @@
    "old": 249.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/1-piece-manual-lemon-juicer-fluicer-easy-to-use-handheld-citrus-squeezer-with-a-space-saving-foldable-design-ideal-for-maximizing-juice-extraction-from-fruits/Z01E24897518AD2EE3A3CZ/p/?o=z01e24897518ad2ee3a3cz-1&nav_ctx=eyJucCI6dHJ1ZX0.oV3dLE3nAjOgGv4vgji6Bg",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — 1 قطعة عصارة ليمون، عصارة ليمون يدوية سهلة الضغط، عصارة ليمون يدوية، عصارة حمضيات قابلة للطي بشكل مسطح لتوفير المساحة للتخزين لاستخراج أكبر قدر ممكن من العصير من الفاكهة"
+   "linkCandidate": "https://www.noon.com/egypt-ar/lemon-salt-150-gm/Z23B29734507B3A827517Z/p/?o=eeae780085a5476a",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — ليمون سولت 150 جم"
   },
   {
    "item": "بيض 5 قطعة",
@@ -2696,8 +2684,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/sun-vita-blend-oil-1-5liters/N44288570A/p/?o=c3b047542baeb29d",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — مزيج زيت صن فيتا 1.5لترات"
+   "linkCandidate": "https://www.noon.com/egypt-ar/natural-cold-pressed-groundnut-oil-1liters/N50973451A/p/?o=ee8e06933472046e&nav_ctx=eyJucCI6dHJ1ZX0.Os5ouFCmKBcwYk2FcYR-5w",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — زيت فول سوداني طبيعي معصور على البارد 1لترات"
   },
   {
    "item": "لاكانتو مُحلي كلاسيكي بنكهة 100 كيس",
@@ -2854,8 +2842,8 @@
    "disc": 8.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/green-valley-white-sugar-sachet-sticks-500g-pure-refined-sugar-for-tea-coffee-office-caf-use/Z37648376B4E49B31C436Z/p/?o=f97fb56bea89d2bf",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أعواد سكر أبيض من جرين فالي 500 جرام – سكر نقي مكرر، عبوة فردية"
+   "linkCandidate": "https://www.noon.com/egypt-ar/sugar-in-the-raw-demerara-cane-sugar/ZC5256271CE6EEB06720DZ/p/?o=zc5256271ce6eeb06720dz-1&nav_ctx=eyJucCI6dHJ1ZX0.qfXPj5fqt0cSBQKgZEz3MQ",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — سكر قصب ديميرارا من شوجر إن ذا رو"
   },
   {
    "item": "الضحى بيض 1 كجم",
@@ -3016,8 +3004,8 @@
    "disc": 35.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/buldak-sauce-original-165ml/N36132116A/p/?o=cf27869b40db632b",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — بولداك صلصة نكهة الدجاج الحارة"
+   "linkCandidate": "https://www.noon.com/egypt-ar/excellence-hot-sauce-88ml-3oz/ZF9BAE3EEF358DDD0FD16Z/p/?o=zf9bae3eef358ddd0fd16z-1",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — صلصة حارة إكسيليانس، 88 مل (3 أونص) "
   },
   {
    "item": "امتنان زيت 450 مل",
@@ -3048,8 +3036,8 @@
    "category": "مكونات طبخ",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/ghee/Z66B3F23669BD8AA03C82Z/p/?o=z66b3f23669bd8aa03c82z-1",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم)",
    "img": "",
    "desc": "سمن · 2.5 كجم · زيوت وسمن",
    "dmode": "standard",
@@ -3057,9 +3045,8 @@
    "old": 374.0,
    "disc": 15.0,
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/a2-vedic-gir-cow-ghee-1000-ml-traditional-bilona-method-handcrafted/ZC331EE0AE5BBD3A81736Z/p/?o=zc331ee0ae5bbd3a81736z-1",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — A2 ريتش ديسي جير سمن بقري 1000 مل ، طريقة بيلونا الفيدية | سمن عشبي ، مثقف ، ممتاز وتقليدي | تقوية المناعة"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — A2 ريتش ديسي جير سمن بقري 1000 مل ، طريقة بيلونا الفيدية | سمن عشبي ، مثقف ، ممتاز وتقليدي | تقوية المناعة",
+   "linkMatch": "exact"
   },
   {
    "item": "حلوة زيت 2.25 لتر",
@@ -3098,8 +3085,8 @@
    "disc": 12.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/green-valley-white-sugar-sachet-sticks-500g-pure-refined-sugar-for-tea-coffee-office-caf-use/Z37648376B4E49B31C436Z/p/?o=f97fb56bea89d2bf",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أعواد سكر أبيض من جرين فالي 500 جرام – سكر نقي مكرر، عبوة فردية"
+   "linkCandidate": "https://www.noon.com/egypt-ar/sugar-in-the-raw-demerara-cane-sugar/ZC5256271CE6EEB06720DZ/p/?o=zc5256271ce6eeb06720dz-1&nav_ctx=eyJucCI6dHJ1ZX0.qfXPj5fqt0cSBQKgZEz3MQ",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — سكر قصب ديميرارا من شوجر إن ذا رو"
   },
   {
    "item": "سكر 50 كيس",
@@ -3147,16 +3134,15 @@
    "category": "مكونات طبخ",
    "seen": "2026-12-22",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "url": "https://www.noon.com/egypt-ar/sugar-in-the-raw-demerara-cane-sugar/ZC5256271CE6EEB06720DZ/p/?o=zc5256271ce6eeb06720dz-1&nav_ctx=eyJucCI6dHJ1ZX0.qfXPj5fqt0cSBQKgZEz3MQ",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم + حجم)",
    "img": "",
    "desc": "سكر · 300 قطع · سكر",
    "dmode": "standard",
    "dfee": "غير معروف",
    "sname": "نون",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/green-valley-white-sugar-sachet-sticks-500g-pure-refined-sugar-for-tea-coffee-office-caf-use/Z37648376B4E49B31C436Z/p/?o=f97fb56bea89d2bf",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أعواد سكر أبيض من جرين فالي 500 جرام – سكر نقي مكرر، عبوة فردية"
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — أعواد سكر أبيض من جرين فالي 500 جرام – سكر نقي مكرر، عبوة فردية",
+   "linkMatch": "name+size"
   },
   {
    "item": "تفاح 473 مل",
@@ -3176,8 +3162,8 @@
    "disc": 37.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/organic-apple-juice-200ml-x-10-apple-2000ml-pack-of-10/N12280549A/p/?o=c492f16cbdaefe8d",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — عصير تفاح طبيعي، 10 أكياس تفاح 2000ml عبوة من 10 قطع"
+   "linkCandidate": "https://www.noon.com/egypt-ar/toopify-16pcs-artificial-red-apples-red-delicious-apple-plastic-fruit-fake-fruit-lifelike-simulation-apples-for-home-kitchen-table-basket-decoration-3-43-x-2-95/ZFB972A2C56DDF441FD1BZ/p/?o=zfb972a2c56ddf441fd1bz-1",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — تفاح صناعي أحمر 16 قطعة من توبيفي - تفاح لذيذ أحمر - فواكه بلاستيكية - فواكه مزيفة - تفاح محاكاة واقعية لتزيين المنزل والمطبخ والسلة 3.43\" × 2.95\""
   },
   {
    "item": "ريتش دايت عرض 2 × 1",
@@ -3214,8 +3200,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/sun-vita-blend-oil-1-5liters/N44288570A/p/?o=c3b047542baeb29d",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — مزيج زيت صن فيتا 1.5لترات"
+   "linkCandidate": "https://www.noon.com/egypt-ar/natural-cold-pressed-groundnut-oil-1liters/N50973451A/p/?o=ee8e06933472046e&nav_ctx=eyJucCI6dHJ1ZX0.Os5ouFCmKBcwYk2FcYR-5w",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — زيت فول سوداني طبيعي معصور على البارد 1لترات"
   },
   {
    "item": "حبوبة بسبوسة بجوز 380 جم",
@@ -3252,8 +3238,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/sun-vita-blend-oil-1-5liters/N44288570A/p/?o=c3b047542baeb29d",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — مزيج زيت صن فيتا 1.5لترات"
+   "linkCandidate": "https://www.noon.com/egypt-ar/natural-cold-pressed-groundnut-oil-1liters/N50973451A/p/?o=ee8e06933472046e&nav_ctx=eyJucCI6dHJ1ZX0.Os5ouFCmKBcwYk2FcYR-5w",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — زيت فول سوداني طبيعي معصور على البارد 1لترات"
   },
   {
    "item": "زيت 200 مل",
@@ -3273,8 +3259,8 @@
    "disc": 22.0,
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/sun-vita-blend-oil-1-5liters/N44288570A/p/?o=c3b047542baeb29d",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — مزيج زيت صن فيتا 1.5لترات"
+   "linkCandidate": "https://www.noon.com/egypt-ar/natural-cold-pressed-groundnut-oil-1liters/N50973451A/p/?o=ee8e06933472046e&nav_ctx=eyJucCI6dHJ1ZX0.Os5ouFCmKBcwYk2FcYR-5w",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — زيت فول سوداني طبيعي معصور على البارد 1لترات"
   },
   {
    "item": "خل 900 مل",
@@ -3292,8 +3278,8 @@
    "dfee": "غير معروف",
    "sname": "نون",
    "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
-   "linkCandidate": "https://www.noon.com/egypt-ar/apple-cider-vinegar-tablets-for-craving-control-detox-acv-with-the-mother-vitamin-b6-b12-supports-metabolism-gut-health-60-effervescent-tablets-pack-of-4-apple/ZB7D9AAF987B5267EB275Z/p/?o=e5e7514982b3e75f",
-   "linkCandidateNote": "مرشح مش مؤكد (تشابه 100%) — بليكس – ذا بلانت فيكس أقراص فوّارة بخلّ التفاح (15 قرصًا)، تحتوي على خل التفاح مع “الأم” لدعم عملية الأيض المنتظمة، مع فيتاميني B6 وB12. عبوة من 4 (نكهة التفاح)، نباتي، سهل الحمل والاستهلاك."
+   "linkCandidate": "https://www.noon.com/egypt-ar/white-vinegar-1gallon/N38982899A/p/?o=ddcd1dc32f698e9e",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — خل أبيض 1 جالون"
   },
   {
    "item": "كريستال قشطة 1.5 كجم",
@@ -7933,7 +7919,9 @@
    "dfee": "25 ج.م",
    "sname": "نون",
    "searchUrl": "https://www.noon.com/egypt-ar/search/?q=tea",
-   "linkNote": "مفيش لينك منتج مباشر — السعر من صفحة القسم (ولينك البحث محفوظ في searchUrl)"
+   "linkNote": "مفيش لينك منتج مباشر — السعر من صفحة القسم (ولينك البحث محفوظ في searchUrl)",
+   "linkCandidate": "https://www.noon.com/egypt-ar/green-tea-lemon/ZC50D6A80342A86581780Z/p/?o=zc50d6a80342a86581780z-1",
+   "linkCandidateNote": "مرشح مش مؤكد (تشابه 90%) — ليبتون شاي أخضر بالليمون ،50 كيس شاي مغلف"
   },
   {
    "item": "لاكانتو مُحلي كلاسيكي بنكهة فاكهة الراهب والإريثريتول - 100 كيس",
@@ -13169,8 +13157,8 @@
    "category": "بيض",
    "seen": "2026-12-23",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "لينك بحث في نون، مش صفحة منتج",
+   "url": "https://www.noon.com/egypt-ar/electric-egg-boiler-cooker-2-72e-12-white-yellow/N13004576A/p/?o=cfbc75e681c9257b",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم)",
    "img": "",
    "desc": "جهاز كهربائي لسلق البيض 2.72E+12 أبيض/أصفر",
    "dmode": "توصيل",
@@ -13178,7 +13166,7 @@
    "sname": "نون",
    "old": 345.0,
    "searchUrl": "https://www.noon.com/egypt-ar/search/?q=eggs",
-   "linkNote": "مفيش لينك منتج مباشر — السعر من صفحة القسم (ولينك البحث محفوظ في searchUrl)"
+   "linkMatch": "exact"
   },
   {
    "item": "لمسة بلاست علبه حفظ بيض -لمسه بلاست -متعدده الالوان",
@@ -13680,8 +13668,8 @@
    "category": "بيض",
    "seen": "2026-12-23",
    "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "لينك بحث في نون، مش صفحة منتج",
+   "url": "https://www.noon.com/egypt-ar/electric-egg-cooker-10106718-yellow/N13004650A/p/?o=e4f4fd2439dc5bbb",
+   "urlNote": "صفحة المنتج على نون (مطابقة اسم)",
    "img": "",
    "desc": "جهاز طهي بيض كهربائي 10106718 أصفر",
    "dmode": "توصيل",
@@ -13689,7 +13677,7 @@
    "sname": "نون",
    "old": 482.0,
    "searchUrl": "https://www.noon.com/egypt-ar/search/?q=eggs",
-   "linkNote": "مفيش لينك منتج مباشر — السعر من صفحة القسم (ولينك البحث محفوظ في searchUrl)"
+   "linkMatch": "exact"
   },
   {
    "item": "دي اس بي غلاية بيض متعددة الوظائف,350واط(KA-5001)",

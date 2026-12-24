@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0900-ccd1be";
+  var BUILD = "2026-12-24-0902-24295d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5791,10 +5791,13 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       var nm=el("div",null,r.item); nm.setAttribute("dir","auto");
       h.appendChild(nm);
       h.appendChild(el("span","badge",fmt(r.n)+" متاجر"));
+      r._unitOk = !!r.unitLabel && r.prices.every(function(p){ return p.unitPrice!=null; });
+      if(r._unitOk){ h.appendChild(el("span","badge","سعر الوحدة: "+r.unitLabel)); }
       c.appendChild(h);
+      if(!r._unitOk){ c.appendChild(el("div","cmpwarn","سعر الوحدة مش مؤكد — بنعرض سعر كل متجر بس، من غير «أرخص متجر».")); }
       var g=el("div","cmpgrid");
       r.prices.slice().sort(function(a,b){ return (a.ref?1:0)-(b.ref?1:0) || a.price-b.price; }).forEach(function(p){
-        var isCheap=(p.k===r.cheap && !r.check);
+        var isCheap=(p.k===r.cheap && !r.check && r._unitOk);
         var cell=el("div","cmpprice"+(isCheap?" cheap":"")+(p.ref?" ref":""));
         var top=el("div","cmps");
         top.appendChild(el("span",null,p.store));
@@ -5805,6 +5808,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         if(p.url){ v=el("a","cmpv",""); v.href=p.url; v.target="_blank"; v.rel="noopener nofollow"; v.appendChild(document.createTextNode(fmtMoney(p.price))); }
         else { v=el("div","cmpv",""); v.appendChild(document.createTextNode(fmtMoney(p.price))); }
         cell.appendChild(v);
+        if(p.unitPrice!=null && p.unitLabel){ var up=el("div","cmpt",fmtN(p.unitPrice)+" "+p.unitLabel); up.style.fontWeight="800"; cell.appendChild(up); }
         if(!p.url){ var nl=el("div","cmpt","مفيش لينك"); cell.appendChild(nl); }
         if(!p.ref){ var fxl=fxLine(p.price); if(fxl){ var fe=el("div","cmpt",fxl);  cell.appendChild(fe); } }
         var t=el("div","cmpt","قراءة: "+seenLabel(p.seen)); cell.appendChild(t);
