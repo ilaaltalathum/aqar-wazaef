@@ -4,12 +4,12 @@
   {
    "name": "نون",
    "file": "offers/noon.json",
-   "count": 2782,
-   "rows": 2782,
+   "count": 2970,
+   "rows": 2970,
    "verified": true,
    "note": "أسعار صفحة المتجر الرسمية + ٢٠٠ صف جديد مقروء من صفحات الأقسام (٢٤ ديسمبر)",
    "url": "https://www.noon.com/egypt-ar/",
-   "verifiedCount": 2259,
+   "verifiedCount": 2447,
    "missingLinks": 523,
    "lastRefresh": "2026-12-24"
   },
@@ -660,7 +660,7 @@
    "lastRefresh": "2026-12-23"
   }
  ],
- "total": 38649,
+ "total": 38837,
  "round": {
   "date": "2026-12-24",
   "pricesRefreshed": 0,
@@ -686,6 +686,10 @@
    "roundK": {
     "newRows": 190,
     "readAt": "2026-12-24T09:35:00+02:00"
+   },
+   "roundL": {
+    "newRows": 188,
+    "readAt": "2026-12-24T09:38:00+02:00"
    }
   }
  }
