@@ -6,58 +6,58 @@
    "id": "isagha",
    "name": "آي صاغة",
    "url": "https://market.isagha.com/prices",
-   "read_at": "2026-12-24T17:14:00+02:00",
+   "read_at": "2026-12-24T18:46:00+02:00",
    "is_primary": true,
-   "price_changed_at": "2026-12-24T17:14:00+02:00",
+   "price_changed_at": "2026-12-24T18:46:00+02:00",
    "karat": {
     "24": {
-     "buy": 6371.5,
-     "sell": 6428.5
+     "buy": 6365.75,
+     "sell": 6422.75
     },
     "22": {
-     "buy": 5840.5,
-     "sell": 5892.75
+     "buy": 5835.25,
+     "sell": 5887.5
     },
     "21": {
-     "buy": 5575.0,
-     "sell": 5625.0
+     "buy": 5570.0,
+     "sell": 5620.0
     },
     "18": {
-     "buy": 4778.5,
-     "sell": 4821.5
+     "buy": 4774.25,
+     "sell": 4817.25
     },
     "14": {
-     "buy": 3716.75,
-     "sell": 3750.0
+     "buy": 3713.25,
+     "sell": 3746.75
     }
    },
    "pound": {
-    "buy": 44600.0,
-    "sell": 45000.0
+    "buy": 44560.0,
+    "sell": 44960.0
    }
   },
   {
    "id": "goldinegypt",
    "name": "جولد إن إيجيبت",
    "url": "https://www.goldinegypt.com",
-   "read_at": "2026-12-24T15:00:08.926Z",
+   "read_at": "2026-12-24T16:30:06.095Z",
    "is_primary": false,
-   "price_changed_at": "2026-12-24T15:00:08.926Z",
+   "price_changed_at": "2026-12-24T16:30:06.095Z",
    "karat": {
     "24": {
-     "buy": 6370,
-     "sell": 6415
+     "buy": 6375,
+     "sell": 6425
     },
     "21": {
-     "buy": 5575,
-     "sell": 5615
+     "buy": 5580,
+     "sell": 5620
     },
     "18": {
-     "buy": 4780,
+     "buy": 4785,
      "sell": 4815
     },
     "14": {
-     "buy": 3715,
+     "buy": 3720,
      "sell": 3745
     }
    }
@@ -65,28 +65,28 @@
  ],
  "diff": {
   "24": {
-   "isagha_sell": 6428.5,
-   "goldinegypt_sell": 6415,
-   "egp": -13.5,
-   "pct": -0.21
+   "isagha_sell": 6422.75,
+   "goldinegypt_sell": 6425,
+   "egp": 2.25,
+   "pct": 0.04
   },
   "21": {
-   "isagha_sell": 5625.0,
-   "goldinegypt_sell": 5615,
-   "egp": -10.0,
-   "pct": -0.18
+   "isagha_sell": 5620.0,
+   "goldinegypt_sell": 5620,
+   "egp": 0.0,
+   "pct": 0.0
   },
   "18": {
-   "isagha_sell": 4821.5,
+   "isagha_sell": 4817.25,
    "goldinegypt_sell": 4815,
-   "egp": -6.5,
-   "pct": -0.13
+   "egp": -2.25,
+   "pct": -0.05
   },
   "14": {
-   "isagha_sell": 3750.0,
+   "isagha_sell": 3746.75,
    "goldinegypt_sell": 3745,
-   "egp": -5.0,
-   "pct": -0.13
+   "egp": -1.75,
+   "pct": -0.05
   }
  },
  "diff_note": "egp = فرق سعر البيع بين المصدرين · pct = النسبة من سعر آي صاغة · موجب = جولد إن إيجيبت أعلى."
