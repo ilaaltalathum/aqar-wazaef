@@ -283,9 +283,8 @@
     (document.head||document.documentElement).appendChild(s);
   }
   function buildCard(){
-    var bar=document.querySelector(".hdr-bar") || document.querySelector("header.top");
     var pb=document.getElementById("pbPlay");
-    var host=bar||(pb&&pb.parentNode?pb.parentNode:null);
+    var host=pb&&pb.parentNode?pb.parentNode:null;
     if(!host || document.getElementById("adhanCard")) return;
     card=document.createElement("div");
     card.id="adhanCard"; card.className="adhan-hdr";
@@ -294,11 +293,7 @@
       + '<select id="adhanVoice" aria-label="اختار المؤذن"></select>'
       + '<span id="adhanTitle" hidden>الأذان</span><span class="tag" id="adhanTag" hidden>تلقائي</span>'
       + '<div class="nx" id="adhanNext" hidden></div><div class="hint" id="adhanHint" hidden></div>';
-    var anchor=document.getElementById("hdrCmd");
-    if(bar && anchor && anchor.nextSibling) host.insertBefore(card, anchor.nextSibling);
-    else if(bar) host.insertBefore(card, host.firstChild);
-    else if(pb && pb.nextSibling) host.insertBefore(card, pb.nextSibling);
-    else host.appendChild(card);
+    if(pb.nextSibling) host.insertBefore(card, pb.nextSibling); else host.appendChild(card);
     els.sel=card.querySelector("#adhanVoice");
     els.auto=card.querySelector("#adhanAuto");
     els.go=card.querySelector("#adhanGo");
