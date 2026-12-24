@@ -1680,7 +1680,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0639-539399";
+  var BUILD = "2026-12-24-0640-58d0bc";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3340,75 +3340,75 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     });
   }
   var searchSeq=0;
+  var SIDX=null, SIDX_P=null;
+  function idbOpen(){ return new Promise(function(res,rej){ try{ var r=indexedDB.open("aqar-idx",1); r.onupgradeneeded=function(){ try{ r.result.createObjectStore("kv"); }catch(e){} }; r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); }; }catch(e){ rej(e); } }); }
+  function idbGet(k){ return idbOpen().then(function(db){ return new Promise(function(res){ try{ var t=db.transaction("kv","readonly").objectStore("kv").get(k); t.onsuccess=function(){ res(t.result||null); }; t.onerror=function(){ res(null); }; }catch(e){ res(null); } }); }).catch(function(){ return null; }); }
+  function idbPut(k,v){ return idbOpen().then(function(db){ return new Promise(function(res){ try{ var t=db.transaction("kv","readwrite").objectStore("kv").put(v,k); t.onsuccess=function(){ res(1); }; t.onerror=function(){ res(0); }; }catch(e){ res(0); } }); }).catch(function(){ return 0; }); }
+  function loadSearchIndex(cb){
+    if(SIDX){ cb(1); return Promise.resolve(SIDX); }
+    if(SIDX_P) return SIDX_P;
+    var key="search:"+BUILD;
+    SIDX_P=idbGet(key).then(function(c){
+      if(c && c.length){ SIDX=c; cb(1); return c; }
+      return fetch("offers/search.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){
+        if(!r.ok) throw new Error("HTTP "+r.status);
+        var total=+(r.headers.get("content-length")||0);
+        if(!r.body || !r.body.getReader){ return r.text(); }
+        var reader=r.body.getReader(), chunks=[], got=0;
+        function pump(){
+          return reader.read().then(function(res){
+            if(res.done){
+              var buf=new Uint8Array(got), off=0;
+              chunks.forEach(function(c){ buf.set(c,off); off+=c.length; });
+              return new TextDecoder("utf-8").decode(buf);
+            }
+            chunks.push(res.value); got+=res.value.length;
+            if(total) cb(Math.min(0.99,got/total));
+            return pump();
+          });
+        }
+        return pump();
+      }).then(function(txt){
+        var arr=JSON.parse(txt); SIDX=arr; cb(1); idbPut(key,arr); return arr;
+      });
+    }).catch(function(e){ SIDX_P=null; throw e; });
+    return SIDX_P;
+  }
   function runSearch(q, list){
     searchSeq++;
     var mySeq=searchSeq;
     var box=$("offers");
-    var sts=stores();
-    var per=sts.map(function(st){
-      var items=(list||[]).filter(function(o){ return o.store===st.name; });
-      items.sort(function(a,b){
-        var srt=state.osort;
-        if(srt==="price-asc"||srt==="price") return (a.price||1e12)-(b.price||1e12);
-        if(srt==="price-desc") return (b.price||0)-(a.price||0);
-        if(srt==="new") return (b.seen?Date.parse(b.seen):0)-(a.seen?Date.parse(a.seen):0);
-        if(srt==="old") return (a.seen?Date.parse(a.seen):0)-(b.seen?Date.parse(b.seen):0);
-        return (b.disc||0)-(a.disc||0);
-      });
-      return {name:st.name, items:items};
-    }).filter(function(p){ return state.store==="all" ? true : p.name===state.store; });
-    var panel=el("div","card searchprog");
-    panel.style.gridColumn="1/-1";
-    var head=el("div","proghead","البحث شغال…");
+    var panel=el("div","card searchprog"); panel.style.gridColumn="1/-1";
+    var head=el("div","proghead","بنجهّب فهرس البحث…");
     panel.appendChild(head);
-    var bars=el("div","progbars");
-    var barEls={};
-    per.forEach(function(p){
-      var row=el("div","progrow");
-      var nm=el("span","progname",p.name);
-      var track=el("div","progtrack"); var fill=el("div","progfill"); fill.style.width="0%"; track.appendChild(fill);
-      var pc=el("span","progpc","٠٪"); pc.setAttribute("dir","ltr");
-      row.appendChild(nm); row.appendChild(track); row.appendChild(pc);
-      bars.appendChild(row);
-      barEls[p.name]={fill:fill, pc:pc};
-    });
-    panel.appendChild(bars);
+    var track=el("div","progtrack"), fill=el("div","progfill");
+    fill.style.width="0%"; track.appendChild(fill); panel.appendChild(track);
     var wrap=el("div","card searchres"); wrap.style.display="block"; wrap.style.gridColumn="1/-1";
-    box.appendChild(panel); box.appendChild(wrap);
+    box.innerHTML=""; box.appendChild(panel); box.appendChild(wrap);
     var oc=$("offersCount"); if(oc) oc.hidden=true;
-    var done=0, total=per.length, found=0;
-    function tick(){
+    loadSearchIndex(function(pp){
       if(mySeq!==searchSeq) return;
-      if(done>=total){
-        head.textContent="خلص — "+fmt(found)+" نتيجة من "+fmt(per.filter(function(p){return p.items.length;}).length)+" متجر · آخر قراءة "+clockNow();
-        var oc2=$("offersCount"); if(oc2){ oc2.hidden=false; oc2.textContent=fmt(found)+" نتيجة"+(state.osort==="price"?" · الأرخص الأول":""); }
-        $("offersEmpty").hidden=found>0;
-        if(!found){
-          var qq=String(state.qo||"").trim();
-          $("offersEmpty").textContent="مفيش نتايج لـ«"+qq+"»"+(state.store!=="all"?(" في "+state.store):"")+" — جرّب كلمة تانية"+(state.store!=="all"?" أو اختار «كل المتاجر».":".");
-        }
-        arabizeBody();
-        return;
+      fill.style.width=Math.round(pp*100)+"%";
+      head.textContent = pp<1 ? ("بنجهّب فهرس البحث… "+ar(Math.round(pp*100))+"٪") : "بيدور…";
+    }).then(function(rows){
+      if(mySeq!==searchSeq) return;
+      var nq=norm(q), hits=[];
+      for(var i=0;i<rows.length && hits.length<400;i++){
+        var r=rows[i];
+        if(norm(r[0]).indexOf(nq)>=0 || norm(r[1]).indexOf(nq)>=0){ hits.push(r); }
       }
-      var p=per[done]; done++;
-      var b=barEls[p.name];
-      if(p.items.length){
-        p.items.forEach(function(o){ wrap.appendChild(offerRow(o,true)); });
-        found+=p.items.length;
-        b.fill.style.width="100%"; b.pc.textContent="١٠٠٪";
-      } else {
-        b.fill.style.width="0%";
-        b.pc.textContent="متعذّر";
-        b.pc.style.color="#b45309";
-        b.pc.title="متعذّر — مفيش بيانات من المتجر ده";
-        if(!b.note){ b.note=el("span","progerr","مفيش بيانات"); b.pc.parentNode.insertBefore(b.note,b.pc); }
-      }
-      var pct=Math.round(done*100/total);
-      head.textContent="البحث شغال… "+ar(pct)+"٪ ("+ar(done)+"/"+ar(total)+")";
+      fill.style.width="100%";
+      head.textContent="خلص — "+fmt(hits.length)+(hits.length>=400?"+":"")+" نتيجة من "+fmt(rows.length)+" صنف · آخر قراءة "+clockNow();
+      wrap.innerHTML="";
+      hits.forEach(function(r){
+        try{ wrap.appendChild(offerRow({store:r[1], item:r[0], category:r[2], price:r[3], old:r[4]}, true)); }catch(e){}
+      });
+      var oc2=$("offersCount"); if(oc2){ oc2.hidden=false; oc2.textContent=fmt(hits.length)+" نتيجة"; }
+      var oe=$("offersEmpty"); if(oe){ oe.hidden=hits.length>0; if(!hits.length){ oe.textContent="مفيش نتايج لـ«"+q+"» — جرّب كلمة تانية."; } }
       arabizeBody();
-      setTimeout(tick, 130);
-    }
-    tick();
+    }).catch(function(){
+      head.textContent="مش قادرين نحمّل فهرس البحث دلوقتي — جرّب تاني.";
+    });
   }
   var MONTHS_AR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   function dayLabel(iso){
