@@ -142,6 +142,11 @@
     if (!a) {
       a = el('audio'); a.id = 'aqAudio'; a.preload = 'none';
       a.style.cssText = 'position:absolute;width:0;height:0;opacity:0;pointer-events:none';
+      a.addEventListener('timeupdate', function () {
+        var t = U.time; if (!t) return;
+        var s = Math.floor(a.currentTime || 0);
+        t.textContent = ar(Math.floor(s / 60)) + ':' + ('0' + ar(s % 60)).slice(-2);
+      });
       document.body.appendChild(a);
     }
     return a;
@@ -221,6 +226,7 @@
       + '.qr-pagehead .pn{color:var(--qra);font-size:13px}'
       + '.qr-imgwrap{position:relative;width:100%;background:#fff;border-radius:10px;overflow:hidden;min-height:120px}'
       + '.qr-imgwrap img{display:block;width:100%;height:auto;max-width:100%}'
+      + '.qr-time{font-weight:900;font-size:14px;color:var(--qrink,#0f766e);font-variant-numeric:tabular-nums;direction:ltr;padding:0 8px}'
       + '.qr-zoom{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0}'
       + '.qr-zoom button{min-height:44px}'
       + '.qr-zoom span{font-weight:900;font-size:13px;min-width:52px;text-align:center}'
@@ -319,7 +325,7 @@
       + '    <div class="qr-listwrap"><div class="qr-list" id="qrRecList" role="listbox" aria-label="قايمة الشيوخ" tabindex="0"></div><i class="qr-sb" id="qrRecSb" aria-hidden="true"></i></div>'
       + '    <div class="qr-lbl">٢) السورة</div>'
       + '    <select class="qr-sel" id="qrSurah" aria-label="السورة"></select>'
-      + '    <div class="qr-acts"><button class="qr-btn p" id="qrPlaySurah" type="button">▶ تشغيل السورة</button></div>'
+      + '    <div class="qr-acts"><button class="qr-btn p" id="qrPlaySurah" type="button">▶ تشغيل السورة</button><span class="qr-time" id="qrTime">٠:٠٠</span></div>'
       + '  </div>'
       + '  <div class="qr-card">'
       + '    <div class="qr-lbl">آية أو مدى آيات — آية بآية</div>'
@@ -429,7 +435,7 @@
     U.recQ = $('#qrRecQ', root); U.recList = $('#qrRecList', root);
     U.rewaya = $('#qrRewaya', root); U.recCount = $('#qrRecCount', root);
     U.recSb = $('#qrRecSb', root);
-    U.surah = $('#qrSurah', root); U.playSurah = $('#qrPlaySurah', root);
+    U.surah = $('#qrSurah', root); U.playSurah = $('#qrPlaySurah', root); U.time = $('#qrTime', root);
     U.ayahRec = $('#qrAyahRec', root); U.from = $('#qrFrom', root); U.to = $('#qrTo', root);
     U.ayahText = $('#qrAyahText', root); U.playRange = $('#qrPlayRange', root); U.stop = $('#qrStop', root);
     U.status = $('#qrStatus', root);
