@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1048-e08309";
+  var BUILD = "2026-12-24-1055-a04499";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6302,9 +6302,19 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       setTimeout(function(){ btn.textContent="↻ ريفريش"; },2200);
     });
   }
+  var RF_GLOBAL=["apts","jobs","news","offers","clothes","jewel","shoes","cmp"];
   function addRefreshButtons(){
     document.querySelectorAll('section[id^="panel-"]').forEach(function(pn){
       var t=(pn.id||"").replace("panel-","");
+      if(!RF_TAB[t] && RF_GLOBAL.indexOf(t)>=0){
+        var host0=pn.querySelector(".filters")||pn;
+        if(host0.querySelector(".rftab")) return;
+        var b0=el("button","chip rftab","↻ ريفريش"); b0.type="button";
+        b0.style.cssText="background:#fff;border-color:#cbd5e1;color:#334155;font-weight:800";
+        b0.onclick=function(){ if(b0.disabled) return; b0.disabled=true; b0.textContent="↻ بيحدّث…"; var _t0=Date.now(); Promise.resolve(doRefresh(false)).then(function(){ b0.textContent="↻ اتحدّث ("+Math.round((Date.now()-_t0)/1000)+"ث)"; setTimeout(function(){ b0.disabled=false; b0.textContent="↻ ريفريش"; },2200); }).catch(function(){ b0.textContent="↻ فشل"; setTimeout(function(){ b0.disabled=false; b0.textContent="↻ ريفريش"; },2500); }); };
+        host0.insertBefore(b0,host0.firstChild);
+        return;
+      }
       if(!RF_TAB[t]) return;
       var host=pn.querySelector(".filters")||pn;
       if(host.querySelector(".rftab")) return;
