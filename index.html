@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0815-d3d590";
+  var BUILD = "2026-12-24-0819-0be9d9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2120,6 +2120,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     if(on("frooms")&&state.fRooms.length){ var _rm=state.fRooms.map(norm); list=list.filter(function(r){ return r.rooms!==null&&r.rooms!==undefined && _rm.indexOf(norm(r.rooms))>=0; }); }
     if(on("ffinish")&&state.fFinish.length){ var _fi=state.fFinish.map(norm); list=list.filter(function(r){ return _fi.indexOf(norm(r.finish))>=0; }); }
     if(on("fdeal")&&state.fDeal.length){ var _dl=state.fDeal.map(norm); list=list.filter(function(r){ return _dl.indexOf(norm(r.deal))>=0; }); }
+    if(on("kind")&&state.aptKind&&state.aptKind!=="all"){ list=list.filter(function(r){ return (r.kind||"apartment")===state.aptKind; }); }
     var BANDS={b1:[0,500000],b2:[500000,750000],b3:[750000,1000000],b4:[1000000,Infinity]};
     if(on("price")&&state.priceBand && state.priceBand!=="all"){
       var bb=BANDS[state.priceBand];
@@ -2526,6 +2527,28 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       lw.style.cursor="pointer"; lw.onclick=function(){ location.reload(); };
       box.appendChild(lw); if($("aptsEmpty")) $("aptsEmpty").hidden=true; return;
     }
+    (function(){
+      var host=document.getElementById("aptKindChips");
+      if(!host){
+        var pan=document.getElementById("panel-apts"); if(!pan) return;
+        var fil=pan.querySelector(".filters")||pan;
+        host=document.createElement("div"); host.id="aptKindChips";
+        host.style.cssText="display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding:0 0 6px;width:100%";
+        fil.insertBefore(host,fil.firstChild);
+      }
+      var all=(state.data&&state.data.apartments)||[];
+      var cnt={all:all.length,apartment:0,shop:0,land:0};
+      all.forEach(function(r){ var k=r.kind||"apartment"; if(cnt[k]===undefined) cnt[k]=0; cnt[k]++; });
+      var defs=[{k:"all",l:"الكل"},{k:"apartment",l:"شقق"},{k:"shop",l:"محلات"},{k:"land",l:"أراضي"}];
+      host.innerHTML="";
+      defs.forEach(function(d){
+        var b=document.createElement("button"); b.type="button";
+        b.className="chip"+((state.aptKind||"all")===d.k?" active":"");
+        b.textContent=d.l+" "+fmt(cnt[d.k]||0);
+        b.onclick=function(){ state.aptKind=d.k; state.aptShown=24; renderApts(); };
+        host.appendChild(b);
+      });
+    })();
     box.innerHTML="";
     var list=aptFiltered();
     /* FX: the smart empty state owns this case (one-tap recovery, no silent filter wipe) */
