@@ -268,7 +268,13 @@
   + "#adhanBar .fl{height:100%;width:0;background:var(--brand);border-radius:999px;transition:width .25s linear}"
   + "#adhanBar .pb{flex:0 0 auto;border:0;background:var(--brand);color:#fff;font-family:inherit;font-weight:900;font-size:.8rem;padding:0 14px;min-height:44px;border-radius:12px;cursor:pointer;white-space:nowrap}"
   + "#adhanBar .pb.hide{display:none}"
-  + "@media(max-width:560px){#adhanCard{padding:10px}#adhanCard .go{flex:1 1 auto}#adhanBar{bottom:calc(68px + env(safe-area-inset-bottom))}}";
+  + "@media(max-width:560px){#adhanCard{padding:10px}#adhanCard .go{flex:1 1 auto}#adhanBar{bottom:calc(68px + env(safe-area-inset-bottom))}}"
+  + "#adhanCard.adhan-hdr{display:inline-flex;align-items:center;gap:6px;margin:0;padding:0;background:none;border:0;box-shadow:none}"
+  + "#adhanCard.adhan-hdr .go{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-weight:900;font-size:12px;line-height:1;cursor:pointer;flex:0 0 auto;white-space:nowrap}"
+  + "#adhanCard.adhan-hdr .go.on{background:#fff;color:var(--brand)}"
+  + "#adhanCard.adhan-hdr .sw{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#fff;font-family:inherit;font-weight:900;font-size:12px;line-height:1;flex:0 0 auto;white-space:nowrap;cursor:pointer}"
+  + "#adhanCard.adhan-hdr .sw input{width:20px;height:20px;margin:0;flex:0 0 auto}"
+  + "#adhanCard.adhan-hdr #adhanNext,#adhanCard.adhan-hdr #adhanHint,#adhanCard.adhan-hdr #adhanTitle,#adhanCard.adhan-hdr #adhanTag,#adhanCard.adhan-hdr #adhanVoice{display:none}";
 
   var card=null, bar=null, els={};
   function injectCss(){
@@ -277,20 +283,17 @@
     (document.head||document.documentElement).appendChild(s);
   }
   function buildCard(){
-    var host=document.getElementById("panel-islamic");
+    var pb=document.getElementById("pbPlay");
+    var host=pb&&pb.parentNode?pb.parentNode:null;
     if(!host || document.getElementById("adhanCard")) return;
     card=document.createElement("div");
-    card.id="adhanCard";
-    card.innerHTML='<div class="ah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h3l4-3v12l-4-3H4z"/><path d="M16 8.5a5 5 0 010 7"/><path d="M18.6 6a8.5 8.5 0 010 12"/></svg>'
-      + '<b id="adhanTitle">الأذان</b><span class="tag" id="adhanTag">تلقائي</span></div>'
-      + '<div class="r"><select id="adhanVoice" aria-label="اختار المؤذن"></select>'
-      + '<label class="sw"><input type="checkbox" id="adhanAuto" checked> <span id="adhanSwText">أذان تلقائي</span></label></div>'
-      + '<div class="r" style="margin-top:8px"><button type="button" class="go" id="adhanGo">▶ اسمع الأذان</button></div>'
-      + '<div class="nx" id="adhanNext">…</div>'
-      + '<div class="hint" id="adhanHint"></div>';
-    var _sec=document.getElementById("islSections");
-    if(_sec && _sec.nextSibling) host.insertBefore(card, _sec.nextSibling);
-    else host.insertBefore(card, host.firstChild);
+    card.id="adhanCard"; card.className="adhan-hdr";
+    card.innerHTML='<button type="button" class="go" id="adhanGo" aria-label="اسمع الأذان">▶ الأذان</button>'
+      + '<label class="sw"><input type="checkbox" id="adhanAuto" checked> <span id="adhanSwText">أذان تلقائي</span></label>'
+      + '<select id="adhanVoice" aria-label="اختار المؤذن"></select>'
+      + '<span id="adhanTitle" hidden>الأذان</span><span class="tag" id="adhanTag" hidden>تلقائي</span>'
+      + '<div class="nx" id="adhanNext" hidden></div><div class="hint" id="adhanHint" hidden></div>';
+    if(pb.nextSibling) host.insertBefore(card, pb.nextSibling); else host.appendChild(card);
     els.sel=card.querySelector("#adhanVoice");
     els.auto=card.querySelector("#adhanAuto");
     els.go=card.querySelector("#adhanGo");
