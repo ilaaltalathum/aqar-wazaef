@@ -1680,7 +1680,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0631-770d5a";
+  var BUILD = "2026-12-24-0636-15d1cb";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2858,7 +2858,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       .then(function(r){ return r.ok?r.json():null; })
       .then(function(sd){ if(sd){ var arr=sd.offers||sd.items||[]; st.offers=arr; st._count=arr.length; st._partial=false; st._full=true; } })
       .catch(function(e){ console.warn("store load",name,e); })
-      .then(function(){ st._loading=false; renderStores(); renderCatChips(); renderOffers(); });
+      .then(function(){ st._loading=false; try{ renderStores(); renderCatChips(); }catch(e){} if(!window.__inSearch){ renderOffers(); } });
     return st._loadingP;
   }
   function ensureOffers(){
@@ -3376,6 +3376,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   function runSearch(q, list, wide){
     if(!CATMAP && !wide){ loadCatmap(function(){ runSearch(q,list); }); return; }
+    window.__inSearch=true;
     searchSeq++;
     var mySeq=searchSeq;
     var box=$("offers");
@@ -3432,6 +3433,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     function tick(){
       if(mySeq!==searchSeq) return;
       if(done>=total){
+        window.__inSearch=false;
         if(!found && !wide){ runSearch(q, list, true); return; }
         head.textContent="خلص — "+fmt(found)+" نتيجة من "+fmt(per.filter(function(p){return p.items.length;}).length)+" متجر · آخر قراءة "+clockNow();
         var oc2=$("offersCount"); if(oc2){ oc2.hidden=false; oc2.textContent=fmt(found)+" نتيجة"+(state.osort==="price"?" · الأرخص الأول":""); }
