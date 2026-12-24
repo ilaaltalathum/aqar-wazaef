@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: https://lq-llm.ilaaltalathum.workers.dev; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
 
-<link rel="preload" as="fetch" href="offers/index.json?v=2026-12-24-1458-41bd16" crossorigin="anonymous">
+<link rel="preload" as="fetch" href="offers/index.json?v=2026-12-24-1503-6bd30b" crossorigin="anonymous">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -850,7 +850,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-24-1458-41bd16">
+<link rel="manifest" href="manifest.json?v=2026-12-24-1503-6bd30b">
 <style id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
@@ -1099,9 +1099,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-24-1458-41bd16">
-<script src="theme-studio.js?v=2026-12-24-1458-41bd16"></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-24-1458-41bd16">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-24-1503-6bd30b">
+<script src="theme-studio.js?v=2026-12-24-1503-6bd30b"></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-24-1503-6bd30b">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1763,7 +1763,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1458-41bd16";
+  var BUILD = "2026-12-24-1503-6bd30b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10228,11 +10228,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-24-1458-41bd16" defer></script>
-<script src="adhan/adhan.js?v=2026-12-24-1458-41bd16"></script>
-<script src="adhkar.js?v=2026-12-24-1458-41bd16" defer></script>
-<script src="gold_freshness.js?v=2026-12-24-1458-41bd16" defer></script>
-<script src="quran-reader.js?v=2026-12-24-1458-41bd16" defer></script>
+<script src="lq-chat.js?v=2026-12-24-1503-6bd30b" defer></script>
+<script src="adhan/adhan.js?v=2026-12-24-1503-6bd30b"></script>
+<script src="adhkar.js?v=2026-12-24-1503-6bd30b" defer></script>
+<script src="gold_freshness.js?v=2026-12-24-1503-6bd30b" defer></script>
+<script src="quran-reader.js?v=2026-12-24-1503-6bd30b" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -10953,6 +10953,12 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
     var content=document.getElementById("islContent");
     if(!content){ content=document.createElement("div"); content.id="islContent"; }
     [filters,chips,meta,body,qr,mounts,adwrap].forEach(function(n){ if(n && n.parentElement!==content) content.appendChild(n); });
+    /* القرآن في القسم = القارئ بـ٤ تبويبات (مسموع/مقروء/تحفيظ/خطط) — قايمة السور القديمة بتتشال من الشوف */
+    if(qr){
+      if(content.firstChild!==qr) content.insertBefore(qr, content.firstChild);
+      var oldF=filters||content.querySelector(":scope > .filters");
+      [oldF,chips,meta,body].forEach(function(n){ if(n) n.style.display="none"; });
+    }
     card.style.marginBottom="12px";
     [sec,content,card,zad].forEach(function(n){ if(n) p.appendChild(n); });
   }
@@ -10974,7 +10980,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
 })();
 </script>
 
-<script src="tv.js?v=2026-12-24-1458-41bd16" defer></script>
+<script src="tv.js?v=2026-12-24-1503-6bd30b" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
