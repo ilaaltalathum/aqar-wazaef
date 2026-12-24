@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1008-0318e5";
+  var BUILD = "2026-12-24-1012-f19e2c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3953,7 +3953,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           oc2.textContent = fmt(catTotal)+" عرض"+(state.store&&state.store!=="all"?(" في "+state.store):" مطابق للفلتر")+(drawnN<catTotal?(" · بتشوف "+fmt(drawnN)):"");
         } else {
           oc2.hidden=false;
-          oc2.textContent = fmt(catTotal)+" عرض محمّل"+(drawnN<catTotal?(" · بتشوف "+fmt(drawnN)+" — اختار متجر أو فلتر"):"");
+          oc2.textContent = "بتحمّل "+fmt(catTotal)+" من "+fmt((typeof COUNTS.offers==="number"?COUNTS.offers:catTotal))+(drawnN<catTotal?(" · بتشوف "+fmt(drawnN)+" — اختار متجر أو فلتر"):"");
         }
       }
     }
@@ -6111,7 +6111,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         .then(function(j){ if(!j) return; var n=pick(j); if(typeof n==="number"){ TABTOTAL[url.split("/").pop().split(".")[0]]=n; } updateTabCounts(); }).catch(function(){});
     }
     fetch("offers/index.json",{cache:"no-store"}).then(function(r){return r.json();})
-      .then(function(j){ var n=(j.stores||[]).reduce(function(a,x){return a+(x.count||0);},0); if(n>0){TOTAL.offers=TABTOTAL.offers=n;} updateTabCounts(); }).catch(function(){});
+      .then(function(j){ var n=(j.stores||[]).reduce(function(a,x){return a+(x.count||0);},0); if(n>0){TOTAL.offers=TABTOTAL.offers=(typeof COUNTS.offers==="number"?COUNTS.offers:n);} updateTabCounts(); }).catch(function(){});
     fetch("cross.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
       .then(function(j){ var n=(j.rows||[]).length; if(n>0){TOTAL.cmp=TABTOTAL.cmp=n;} updateTabCounts(); }).catch(function(){});
     fetch("currencies.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})

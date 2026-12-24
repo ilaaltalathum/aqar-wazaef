@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.08";
+  var V = "1.09";
 
   var CFG = {
     name: "لاقي",
@@ -581,6 +581,21 @@
   function rlLeft() { return Math.max(0, RL.max - rlLoad()); }
 
   /* حارس الأرقام: أي سعر في رد الـLLM لازم يكون موجود فعلًا في search.json */
+  function distinctProducts() {
+    if (!IX || !IX.rows) return null;
+    if (IX._prods != null) return IX._prods;
+    var m = {};
+    for (var i = 0; i < IX.rows.length; i++) {
+      var n = String(IX.rows[i][0] || "").trim();
+      if (n) m[n] = 1;
+    }
+    IX._prods = Object.keys(m).length;
+    return IX._prods;
+  }
+  function offersCountText() {
+    var u = distinctProducts();
+    return u != null ? fmt(u) : (IX ? fmt(IX.rows.length) : "مش معروف");
+  }
   function distinctStores() {
     if (!IX || !IX.rows) return null;
     if (IX._storesN != null) return IX._storesN;
@@ -849,7 +864,7 @@
       return freeAPI(q).then(function (f) {
         if (f) return f;
         return { blocks: [
-          { t: "p", v: "مفيش «" + q + "» في فهرس العروض (" + fmt(IX.rows.length) + " صنف). قربت من إيه؟" },
+          { t: "p", v: "مفيش «" + q + "» في فهرس العروض (" + offersCountText() + " صنف). قربت من إيه؟" },
           { t: "chips", v: ["لبن", "زبادي", "زيت", "مرتبة", "منظفات"] }
         ] };
       });
@@ -1028,7 +1043,7 @@
         if (counts.jobs == null) counts.jobs = n(c.jobs);
         if (counts.govjobs == null) counts.govjobs = n(c.govjobs);
       })();
-      var offers = counts.offers || (IX ? IX.rows.length : null);
+      var offers = (IX && IX.rows) ? distinctProducts() : (counts.offers || null);
       var areasN = apt ? apt.areas.length : null;
       var aptsN = apt ? apt.count : (counts.apts || null);
       var storesN = counts.stores || (IX && IX.rows ? distinctStores() : null);
@@ -1587,7 +1602,7 @@
       return Promise.resolve({ blocks: [{ t: "p", v: "تمام، تحب نبدأ بإيه؟" }, { t: "chips", v: ["عروض", "عقارات", "وظايف", "الموقع ده إيه؟"] }] });
     }
     if (intent === "offers") {
-      if (!cleanQuery(t) && !prefs.lastOfferQ) return Promise.resolve({ ask: "product", p: "بتدور على إيه؟ اكتب اسم الصنف وأنا أدور في " + (IX ? fmt(IX.rows.length) : "٣٨٬٣٥٨") + " صنف.", chips: ["لبن", "زيت", "مرتبة", "منظفات", "شاحن"] });
+      if (!cleanQuery(t) && !prefs.lastOfferQ) return Promise.resolve({ ask: "product", p: "بتدور على إيه؟ اكتب اسم الصنف وأنا أدور في " + offersCountText() + " صنف.", chips: ["لبن", "زيت", "مرتبة", "منظفات", "شاحن"] });
       S.intent = "offers";
       S.slots = { q: t, alt: cleanQuery(t), max: (parseBudget(t) || {}).max || null };
       return Promise.resolve(offersAnswer(t, S.slots));
