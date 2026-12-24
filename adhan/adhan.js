@@ -269,7 +269,7 @@
   + "#adhanBar .pb{flex:0 0 auto;border:0;background:var(--brand);color:#fff;font-family:inherit;font-weight:900;font-size:.8rem;padding:0 14px;min-height:44px;border-radius:12px;cursor:pointer;white-space:nowrap}"
   + "#adhanBar .pb.hide{display:none}"
   + "@media(max-width:560px){#adhanCard{padding:10px}#adhanCard .go{flex:1 1 auto}#adhanBar{bottom:calc(68px + env(safe-area-inset-bottom))}}"
-  + "#adhanCard.adhan-hdr{display:inline-flex;align-items:center;gap:6px;margin:0;padding:0;background:none;border:0;box-shadow:none;opacity:1;filter:none;color:#0b3d38}"
+  + "#adhanCard.adhan-hdr{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:0;padding:0;background:none;border:0;box-shadow:none;opacity:1;filter:none;color:#0b3d38}"
   + "#adhanCard.adhan-hdr .go{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid #b9d3ce;background:#fff;color:#0b3d38 !important;opacity:1 !important;font-family:inherit;font-weight:900;font-size:12px;line-height:1;cursor:pointer;flex:0 0 auto;white-space:nowrap}"
   + "#adhanCard.adhan-hdr .go.on{background:var(--brand);color:#fff}"
   + "#adhanCard.adhan-hdr .sw{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#0b3d38 !important;opacity:1 !important;font-family:inherit;font-weight:900;font-size:12px;line-height:1;flex:0 0 auto;white-space:nowrap;cursor:pointer}"
@@ -283,8 +283,9 @@
     (document.head||document.documentElement).appendChild(s);
   }
   function buildCard(){
+    var bar=document.querySelector(".hdr-bar") || document.querySelector("header.top");
     var pb=document.getElementById("pbPlay");
-    var host=pb&&pb.parentNode?pb.parentNode:null;
+    var host=bar||(pb&&pb.parentNode?pb.parentNode:null);
     if(!host || document.getElementById("adhanCard")) return;
     card=document.createElement("div");
     card.id="adhanCard"; card.className="adhan-hdr";
@@ -293,7 +294,11 @@
       + '<select id="adhanVoice" aria-label="اختار المؤذن"></select>'
       + '<span id="adhanTitle" hidden>الأذان</span><span class="tag" id="adhanTag" hidden>تلقائي</span>'
       + '<div class="nx" id="adhanNext" hidden></div><div class="hint" id="adhanHint" hidden></div>';
-    if(pb.nextSibling) host.insertBefore(card, pb.nextSibling); else host.appendChild(card);
+    var anchor=document.getElementById("hdrCmd");
+    if(bar && anchor && anchor.nextSibling) host.insertBefore(card, anchor.nextSibling);
+    else if(bar) host.insertBefore(card, host.firstChild);
+    else if(pb && pb.nextSibling) host.insertBefore(card, pb.nextSibling);
+    else host.appendChild(card);
     els.sel=card.querySelector("#adhanVoice");
     els.auto=card.querySelector("#adhanAuto");
     els.go=card.querySelector("#adhanGo");
