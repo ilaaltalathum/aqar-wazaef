@@ -1759,7 +1759,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1219-0b6e03";
+  var BUILD = "2026-12-24-1220-bb3168";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4187,6 +4187,19 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           var _lab=_hasSide?((FX_SIDE==="buy")?"سعر الشراء (آي صاغة)":"سعر البيع (آي صاغة)"):"سعر السوق (مفيش شراء/بيع منشور للعملة دي)";
           c.appendChild(el("div","fxline",_lab+" · ١ جنيه = "+fxAmt(_pe)+" "+k));
         }
+        try{
+          var _r=j.rates[k]||{};
+          if(_r.source_url){
+            var sl=el("div","posted","المصدر: ");
+            sl.style.cssText="font-size:.72rem;color:var(--muted);margin-top:2px";
+            var sa=document.createElement("a"); sa.href=_r.source_url; sa.target="_blank"; sa.rel="noopener nofollow";
+            sa.textContent=_r.source_name||"المصدر"; sa.style.cssText="color:var(--brand);font-weight:800;text-decoration:underline";
+            sl.appendChild(sa);
+            if(_r.read_at) sl.appendChild(document.createTextNode(" · قراءة "+seenLabel(_r.read_at)));
+            c.appendChild(sl);
+          }
+          if(_r.read_at){ var _age=Date.now()-Date.parse(_r.read_at); if(isFinite(_age)&&_age>3600000){ var wd=el("div",null,"القراءة دي أقدم من ساعة — اتأكد قبل ما تعتمد عليها"); wd.style.cssText="font-size:.72rem;font-weight:800;color:#92400e;background:#fef3c7;border-radius:8px;padding:4px 7px;margin-top:4px"; c.appendChild(wd); } }
+        }catch(e){}
         box.appendChild(c);
       });
       var gc=$("fxCount");
@@ -4207,7 +4220,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         sel.onchange=function(){ FXF.sort=this.value; renderFx(); };
         gc.appendChild(sel);
       }
-      metaLine("fxMeta", (fj&&fj.as_of)?fj.as_of:j.as_of, j.source, j.source_url);
+      var _fxSrc=String(j.source||""); var _fxUrl=(_fxSrc.indexOf("مصادر متعددة")===0)?null:j.source_url;
+      metaLine("fxMeta", (fj&&fj.as_of)?fj.as_of:j.as_of, j.source, _fxUrl);
       arabize(box);
       try{ refreshClearButtons(); }catch(e){}
     }).catch(function(){ box.innerHTML='<div class="empty">مش قادرين نحمّل أسعار العملات دلوقتي.</div>'; });
@@ -10142,6 +10156,7 @@ var FXHJ=(function(){
 <script src="lq-chat.js" defer></script>
 <script src="adhan/adhan.js"></script>
 <script src="adhkar.js" defer></script>
+<script src="gold_freshness.js" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */

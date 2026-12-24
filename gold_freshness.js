@@ -1,0 +1,82 @@
+/* gold_freshness.js — سطر "قراءة" و"آخر تغير في السعر" + تحذير السعر القافل + سطر المصدر التاني.
+   الإدراج: <script src="gold_freshness.js" defer></script> بعد سكربت الصفحة.
+   بيقرا: gold.json · fx.json · gold_sources.json  (كلهم على نفس المسار)
+   مش بيلمس أي عنصر موجود — بيضيف عناصر جديدة تحت #goldMeta و#fxMeta بس.
+   أي خطأ بيتمسك ويسكت، عشان ما يكسرش التاب. */
+(function () {
+  'use strict';
+  var BUILD = window.BUILD || '';
+  function q(id) { return document.getElementById(id); }
+  function num(n, d) {
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    try { return Number(n).toLocaleString('ar-EG', { maximumFractionDigits: d == null ? 2 : d }); }
+    catch (e) { return String(n); }
+  }
+  function when(iso) {
+    if (!iso) return '—';
+    try {
+      var d = new Date(iso);
+      if (isNaN(d)) return String(iso);
+      return d.toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' });
+    } catch (e) { return String(iso); }
+  }
+  function get(url) {
+    return fetch(url + '?v=' + encodeURIComponent(BUILD), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+  function line(host, text, color, weight) {
+    if (!host) return null;
+    var el = document.createElement('div');
+    el.textContent = text;
+    el.style.cssText = 'font-size:.78rem;margin-top:4px;line-height:1.7;color:' + (color || 'inherit') +
+      ';font-weight:' + (weight || '400');
+    host.parentNode.insertBefore(el, host.nextSibling);
+    return el;
+  }
+  function freshness(host, obj, label) {
+    if (!host || !obj) return;
+    var asOf = obj.as_of;
+    var changed = null, worst = 0;
+    var holders = [];
+    if (obj.karat) { Object.keys(obj.karat).forEach(function (k) { holders.push(obj.karat[k]); }); }
+    if (obj.rates) { Object.keys(obj.rates).forEach(function (k) { holders.push(obj.rates[k]); }); }
+    holders.forEach(function (v) {
+      if (!v) return;
+      var h = typeof v.static_hours === 'number' ? v.static_hours : 0;
+      if (h > worst) { worst = h; changed = v.price_changed_at; }
+    });
+    if (!changed) return;
+    line(host, 'قراءة: ' + when(asOf) + ' · آخر تغير في السعر: ' + when(changed), null, '600');
+    if (worst >= 6) {
+      line(host, '⚠ السعر مش متغير من ' + num(Math.round(worst), 0) + ' ساعة — السوق ممكن يكون اتحرك.',
+        '#b45309', '700');
+    }
+  }
+  function secondSource(host) {
+    if (!host) return;
+    get('gold_sources.json').then(function (j) {
+      if (!j || !j.diff) return;
+      var d = j.diff['21'];
+      if (!d || Math.abs(d.egp) < 25) return;
+      var alt = (j.sources || []).filter(function (s) { return !s.is_primary; })[0];
+      if (!alt) return;
+      var v = alt.karat && alt.karat['21'];
+      if (!v) return;
+      line(host, 'مصدر تاني — ' + alt.name + ': عيار ٢١ ' + num(v.buy) + ' / ' + num(v.sell) +
+        ' (قراءة ' + when(alt.read_at) + ') · الفرق ' + num(Math.abs(d.egp)) + ' ج.م (' +
+        num(Math.abs(d.pct)) + '٪)', '#6b7280', '600');
+      line(host, 'الرقم الأساسي من ' + ((j.sources[0] || {}).name || 'آي صاغة') + '.', '#9ca3af', '400');
+    });
+  }
+  function run() {
+    try {
+      var goldHost = q('goldMeta'), fxHost = q('fxMeta');
+      if (goldHost) get('gold.json').then(function (j) { try { freshness(goldHost, j); } catch (e) {} });
+      if (fxHost) get('currencies.json').then(function (j) { try { freshness(fxHost, j); } catch (e) {} });
+      if (goldHost) secondSource(goldHost);
+    } catch (e) { /* never break the tab */ }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else setTimeout(run, 800);
+})();

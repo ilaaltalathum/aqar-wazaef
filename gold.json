@@ -1,41 +1,57 @@
 {
- "as_of": "2026-12-24T10:32:00+02:00",
+ "as_of": "2026-12-24T12:05:00+02:00",
  "source": "iSagha",
  "source_url": "https://market.isagha.com/prices",
  "karat": {
   "14": {
    "buy": 3716.75,
    "sell": 3750.0,
-   "source_url": "https://market.isagha.com/prices"
+   "source_url": "https://market.isagha.com/prices",
+   "price_changed_at": "2026-12-23T18:55:57+02:00",
+   "static_hours": 17.2
   },
   "18": {
    "buy": 4778.5,
    "sell": 4821.5,
-   "source_url": "https://market.isagha.com/prices"
+   "source_url": "https://market.isagha.com/prices",
+   "price_changed_at": "2026-12-23T18:55:57+02:00",
+   "static_hours": 17.2
   },
   "21": {
    "buy": 5575.0,
    "sell": 5625.0,
-   "source_url": "https://market.isagha.com/prices"
+   "source_url": "https://market.isagha.com/prices",
+   "price_changed_at": "2026-12-23T18:55:57+02:00",
+   "static_hours": 17.2
   },
   "22": {
    "buy": 5840.5,
    "sell": 5892.75,
-   "source_url": "https://market.isagha.com/prices"
+   "source_url": "https://market.isagha.com/prices",
+   "price_changed_at": "2026-12-23T18:55:57+02:00",
+   "static_hours": 17.2
   },
   "24": {
    "buy": 6371.5,
    "sell": 6428.5,
-   "source_url": "https://market.isagha.com/prices"
+   "source_url": "https://market.isagha.com/prices",
+   "price_changed_at": "2026-12-23T18:55:57+02:00",
+   "static_hours": 17.2
   }
  },
  "pound": {
   "buy": 44600.0,
-  "sell": 45000.0
+  "sell": 45000.0,
+  "source_url": "https://market.isagha.com/prices",
+  "price_changed_at": "2026-12-23T18:55:57+02:00",
+  "static_hours": 17.2
  },
  "ounce_usd": {
-  "buy": 3654.51,
-  "sell": 3654.85
+  "buy": 3654.86,
+  "sell": 3655.2,
+  "source_url": "https://market.isagha.com/prices",
+  "price_changed_at": "2026-12-24T12:05:00+02:00",
+  "static_hours": 0.0
  },
  "note": "شراء = سعر التاجر لما يشتري منك · بيع = سعر التاجر لما يبيع لك",
  "types": [
@@ -469,9 +485,10 @@
  ],
  "types_source": "iSagha marketplace listings",
  "types_source_url": "https://market.isagha.com/products?category=gold-bars",
- "types_read_at": "2026-12-24T10:33+02:00",
+ "types_read_at": "2026-12-24T12:06+02:00",
  "types_note": "كل نوع: عدد العروض المنشورة + أقل وأعلى سعر منشور (مش متوسط ومش محسوب من وزن)",
  "missing": [
   "lira: مفيش سعر منشور"
- ]
+ ],
+ "stale_warning": true
 }
