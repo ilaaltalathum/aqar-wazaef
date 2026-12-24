@@ -1,0 +1,199 @@
+{
+ "occasions": [
+  {
+   "order": 1,
+   "name": "الصباح",
+   "icon": "sunrise",
+   "time_hint": "morning",
+   "count": 24,
+   "description_masri": "أذكار تقال بعد الفجر لحد الشروق"
+  },
+  {
+   "order": 2,
+   "name": "المساء",
+   "icon": "sunset",
+   "time_hint": "evening",
+   "count": 24,
+   "description_masri": "أذكار تقال بعد العصر/المغرب لحد الغروب"
+  },
+  {
+   "order": 3,
+   "name": "النوم",
+   "icon": "moon",
+   "time_hint": "night",
+   "count": 17,
+   "description_masri": "أذكار قبل ما تنام"
+  },
+  {
+   "order": 4,
+   "name": "الاستيقاظ",
+   "icon": "sun",
+   "time_hint": "morning",
+   "count": 4,
+   "description_masri": "أول ما تصحى من النوم"
+  },
+  {
+   "order": 5,
+   "name": "الوضوء",
+   "icon": "droplet",
+   "time_hint": "anytime",
+   "count": 4,
+   "description_masri": "قبل الوضوء وبعده"
+  },
+  {
+   "order": 6,
+   "name": "اللباس",
+   "icon": "shirt",
+   "time_hint": "anytime",
+   "count": 5,
+   "description_masri": "لبس وخلع الهدوم"
+  },
+  {
+   "order": 7,
+   "name": "الخروج من المنزل",
+   "icon": "door-open",
+   "time_hint": "anytime",
+   "count": 2,
+   "description_masri": "عند باب البيت"
+  },
+  {
+   "order": 8,
+   "name": "دخول المنزل",
+   "icon": "home",
+   "time_hint": "anytime",
+   "count": 1,
+   "description_masri": "أول ما ترجع البيت"
+  },
+  {
+   "order": 9,
+   "name": "دخول المسجد",
+   "icon": "mosque",
+   "time_hint": "anytime",
+   "count": 3,
+   "description_masri": "دخول وخروج المسجد"
+  },
+  {
+   "order": 10,
+   "name": "الصلاة",
+   "icon": "prayer",
+   "time_hint": "anytime",
+   "count": 59,
+   "description_masri": "من التكبير لحد السلام وبعده"
+  },
+  {
+   "order": 11,
+   "name": "الطعام",
+   "icon": "utensils",
+   "time_hint": "anytime",
+   "count": 12,
+   "description_masri": "قبل الأكل وبعده والإفطار"
+  },
+  {
+   "order": 12,
+   "name": "قضاء الحاجة",
+   "icon": "toilet",
+   "time_hint": "anytime",
+   "count": 2,
+   "description_masri": "دخول وخروج الحمام"
+  },
+  {
+   "order": 13,
+   "name": "السوق",
+   "icon": "shopping-bag",
+   "time_hint": "market",
+   "count": 1,
+   "description_masri": "دخول السوق"
+  },
+  {
+   "order": 14,
+   "name": "السفر",
+   "icon": "plane",
+   "time_hint": "travel",
+   "count": 18,
+   "description_masri": "ركوب وسفر ورجوع"
+  },
+  {
+   "order": 15,
+   "name": "زيارة المريض",
+   "icon": "stethoscope",
+   "time_hint": "sick_visit",
+   "count": 3,
+   "description_masri": "عيادة المريض والدعاء له"
+  },
+  {
+   "order": 16,
+   "name": "المرض",
+   "icon": "pill",
+   "time_hint": "anytime",
+   "count": 7,
+   "description_masri": "وجع ومرض وتعويذ"
+  },
+  {
+   "order": 17,
+   "name": "الهم والحزن",
+   "icon": "heart-crack",
+   "time_hint": "anytime",
+   "count": 28,
+   "description_masri": "هم وضيق وخوف ووسواس"
+  },
+  {
+   "order": 18,
+   "name": "المطر",
+   "icon": "cloud-rain",
+   "time_hint": "anytime",
+   "count": 7,
+   "description_masri": "مطر ورعد واستسقاء"
+  },
+  {
+   "order": 19,
+   "name": "الريح",
+   "icon": "wind",
+   "time_hint": "anytime",
+   "count": 2,
+   "description_masri": "هبوب الريح"
+  },
+  {
+   "order": 20,
+   "name": "الكسوف",
+   "icon": "eclipse",
+   "time_hint": "anytime",
+   "count": 0,
+   "description_masri": "أدعية الكسوف (مش موجودة في حصن المسلم)"
+  },
+  {
+   "order": 21,
+   "name": "الزواج",
+   "icon": "rings",
+   "time_hint": "anytime",
+   "count": 3,
+   "description_masri": "زواج وأول علاقة"
+  },
+  {
+   "order": 22,
+   "name": "المولود",
+   "icon": "baby",
+   "time_hint": "anytime",
+   "count": 2,
+   "description_masri": "مولود وتعويذ الأطفال"
+  },
+  {
+   "order": 23,
+   "name": "الموت",
+   "icon": "flower-2",
+   "time_hint": "anytime",
+   "count": 16,
+   "description_masri": "احتضار ووفاة وعزاء وزيارة القبور"
+  },
+  {
+   "order": 24,
+   "name": "أي وقت",
+   "icon": "clock",
+   "time_hint": "anytime",
+   "count": 104,
+   "description_masri": "أذكار عامة تقال في أي وقت"
+  }
+ ],
+ "total_occasions": 24,
+ "note_masri": "الترتيب منطقي على مدار اليوم: من الصبح للمساء للنوم للاستيقاظ. أي ذكر له أكتر من حالة بيظهر في كل واحدة فيهم، و«أي وقت» للأذكار العامة اللي مش مربوطة بحالة.",
+ "counts_from": "duas.json — 318 ذكر"
+}
