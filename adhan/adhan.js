@@ -156,7 +156,8 @@
     a.src=v.file; a.currentTime=0;
     barMode="play"; showBar();
     var my=token;
-    var pr=a.play();
+    if(window.AQ_AUDIO_STOP_ALL) window.AQ_AUDIO_STOP_ALL(a);
+    var pr = a.play();
     if(pr&&pr.catch) pr.catch(function(err){
       if(my!==token) return;
       if(err && (err.name==="NotAllowedError"||err.name==="SecurityError")){ blocked(v,prayer); }
@@ -215,7 +216,8 @@
     try{
       var a=ensureAudio();
       a.src=SILENT;
-      var p=a.play();
+      if(window.AQ_AUDIO_STOP_ALL) window.AQ_AUDIO_STOP_ALL(a);
+      var p = a.play();
       /* مش بنقفل المشغّل غير لو لسه على الصوت الصامت — لو الأذان بدأ في الوقت ده منقفلوش */
       if(p&&p.then) p.then(function(){
         if(playing) return;

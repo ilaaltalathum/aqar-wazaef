@@ -144,6 +144,7 @@
     try { a.pause(); } catch (e) {}
     a.src = url;
     a.onended = function () { if (onEnd) onEnd(); };
+    if(window.AQ_AUDIO_STOP_ALL) window.AQ_AUDIO_STOP_ALL(a);
     var p = a.play();
     if (p && p.catch) p.catch(function () { toast('المتصفح منع التشغيل — اضغط ▶ تاني'); });
   }

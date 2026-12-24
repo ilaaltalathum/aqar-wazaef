@@ -14,7 +14,8 @@
     stop();
     if(!AUD){ AUD=document.createElement("audio"); AUD.setAttribute("playsinline",""); AUD.preload="none"; document.body.appendChild(AUD); }
     AUD.src=src;
-    var p=AUD.play(); if(p&&p.catch) p.catch(function(){ if(statusEl) statusEl.textContent="مش قادر يشغّل الملف — افتح صفحة المصدر."; });
+    if(window.AQ_AUDIO_STOP_ALL) window.AQ_AUDIO_STOP_ALL(AUD);
+    var p = AUD.play(); if(p&&p.catch) p.catch(function(){ if(statusEl) statusEl.textContent="مش قادر يشغّل الملف — افتح صفحة المصدر."; });
     if(statusEl) statusEl.textContent="بيشتغل: "+label;
     AUD.onerror=function(){ if(statusEl) statusEl.textContent="الملف مش راجع من المصدر دلوقتي — افتح صفحة المصدر."; };
   }
