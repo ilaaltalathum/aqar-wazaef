@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.06";
+  var V = "1.08";
 
   var CFG = {
     name: "لاقي",
@@ -337,9 +337,11 @@
   var APT = null;
   function buildApt(list, updated, count) {
     var byArea = {};
-    list.forEach(function (a) { var n = a.area_name || ""; if (n) byArea[n] = (byArea[n] || 0) + 1; });
+    /* المناطق بالأسماء العربية بس — الفهرس فيه نسخ لاتينية لنفس المناطق */
+    list.forEach(function (a) { var n = a.area_name || ""; if (n && /[\u0621-\u064A]/.test(n)) byArea[n] = (byArea[n] || 0) + 1; });
     var areas = Object.keys(byArea).sort(function (x, y) { return byArea[y] - byArea[x]; });
-    return { list: list, areas: areas, byArea: byArea, updated: updated || "", count: count || list.length };
+    /* العدد دايمًا من العناصر المحمّلة نفسها، مش من حقل ممكن يكون قديم */
+    return { list: list, areas: areas, byArea: byArea, updated: updated || "", count: list.length || count || 0 };
   }
   function loadApts() {
     if (APT) return Promise.resolve(APT);
@@ -579,6 +581,17 @@
   function rlLeft() { return Math.max(0, RL.max - rlLoad()); }
 
   /* حارس الأرقام: أي سعر في رد الـLLM لازم يكون موجود فعلًا في search.json */
+  function distinctStores() {
+    if (!IX || !IX.rows) return null;
+    if (IX._storesN != null) return IX._storesN;
+    var m = {};
+    for (var i = 0; i < IX.rows.length; i++) {
+      var st = String(IX.rows[i][1] || "").trim();
+      if (st) m[st] = 1;
+    }
+    IX._storesN = Object.keys(m).length;
+    return IX._storesN;
+  }
   function priceSet() {
     if (!IX || !IX.rows) return null;
     if (IX._pset) return IX._pset;
@@ -904,7 +917,7 @@
         blocks.push({ t: "p", v: "بس فيه " + fmt(near.length) + " إعلان في «" + near[0].area + "» نفسها — يمكن يظبطك:" });
         blocks.push({ t: "cards", v: near.map(aptCard) });
       } else {
-        blocks.push({ t: "p", v: "المنطقة دي مسجّلة عندي، وهجيبلك أول ما ينزل فيها إعلان. تحب أضيفها كمنطقة رسمية في الفلتر؟" });
+        blocks.push({ t: "p", v: "المنطقة دي مسجّلة عندي، وهجيبلك أول ما ينزل فيها إعلان. تحب أضيفها في الفلتر؟" });
         blocks.push({ t: "chips", v: ["ضيف " + area, "شوف كل العقارات"] });
       }
       return { blocks: blocks };
@@ -1002,24 +1015,47 @@
   }
 
   function aboutAnswer() {
-    return Promise.all([loadCivic(), loadApts().catch(function () { return null; })]).then(function (a) {
-      var c = a[0], counts = c.counts || {}, apt = a[1];
-      var offers = counts.offers || (IX ? IX.rows.length : 38358);
-      var areasN = apt ? apt.areas.length : "—";
-      var aptsN = apt ? apt.count : (counts.apts || "—");
+    return Promise.all([loadCivic(), loadApts().catch(function () { return null; }), (IX ? Promise.resolve(IX) : loadOffers().catch(function () { return null; }))]).then(function (a) {
+      var c = a[0], counts = {}, apt = a[1];
+      (function () {
+        var src = c.counts || {};
+        for (var k in src) if (Object.prototype.hasOwnProperty.call(src, k)) counts[k] = src[k];
+        var n = function (list) { return (list && list.length) ? list.length : null; };
+        if (counts.initiatives == null) counts.initiatives = n(c.init);
+        if (counts.health == null) counts.health = n(c.health);
+        if (counts.govsvc == null) counts.govsvc = n(c.gov);
+        if (counts.courses == null) counts.courses = n(c.courses);
+        if (counts.jobs == null) counts.jobs = n(c.jobs);
+        if (counts.govjobs == null) counts.govjobs = n(c.govjobs);
+      })();
+      var offers = counts.offers || (IX ? IX.rows.length : null);
+      var areasN = apt ? apt.areas.length : null;
+      var aptsN = apt ? apt.count : (counts.apts || null);
+      var storesN = counts.stores || (IX && IX.rows ? distinctStores() : null);
+      function nn(x) { return (x == null || isNaN(x) || x === "") ? "مش معروف" : fmt(x); }
+      /* الأرقام الصغيرة بالكلام: «٥» في الخط بتتقري زي «٠» */
+      function govjobsText(n) {
+        if (n == null || isNaN(n)) return "مش معروف";
+        if (+n === 0) return "مفيش";
+        if (+n === 1) return "وظيفة واحدة";
+        var w = { 2: "اتنين", 3: "تلاتة", 4: "أربعة", 5: "خمسة", 6: "ستة", 7: "سبعة", 8: "تمانية", 9: "تسعة", 10: "عشرة" };
+        if (w[+n]) return w[+n] + " وظايف";
+        return fmt(n) + " وظيفة";
+      }
       var blocks = [
-        { t: "p", v: "أنا «لاقي» — مساعد جوه لاقيهالي. بشتغل على داتا الموقع نفسها، من غير تسجيل ومن غير أي حساب، وبيفضل شغال بعد أول تحميل." },
+        { t: "p", v: "أنا «لاقي» — مساعد جوه لاقيهالي. بشتغل على داتا الموقع نفسها، من غير تسجيل ومن غير أي حساب. الداتا بتتحفظ على جهازك، فالردود بعد كده بتطلع فورًا من غير تحميل." },
         { t: "rows", v: [
-          ["العروض", fmt(offers) + " صنف من " + fmt(counts.stores || 54) + " متجر"],
-          ["العقارات", fmt(aptsN) + " إعلان في " + fmt(areasN) + " منطقة"],
-          ["الوظايف", fmt(counts.jobs || 15) + " وظيفة + " + fmt(counts.govjobs || 5) + " حكومية"],
-          ["مبادرات", fmt(counts.initiatives || 99)],
-          ["خدمات حكومية", fmt(counts.govsvc || 40)],
-          ["صحة", fmt(counts.health || 40) + " خدمة"],
-          ["كورسات", fmt(counts.courses || 10)],
-          ["لحظي", "الذهب والعملات كل ربع ساعة"]
+          ["العروض", nn(offers) + " صنف من " + nn(storesN) + " متجر"],
+          ["العقارات", nn(aptsN) + " إعلان في " + nn(areasN) + " منطقة"],
+          ["الوظايف", nn(counts.jobs) + " وظيفة"],
+          ["وظايف حكومية", govjobsText(counts.govjobs)],
+          ["مبادرات", nn(counts.initiatives)],
+          ["خدمات حكومية", nn(counts.govsvc)],
+          ["صحة", nn(counts.health) + " خدمة"],
+          ["كورسات", nn(counts.courses)],
+          ["الأسعار", "آخر تحديث من الموقع"]
         ] },
-        { t: "p", v: "اللي بيفرق: كل نتيجة بلينكها الأصلي، والأسعار متجمّعة من المتاجر نفسها، ومفيش إعلان مدفوع بياخد مكان حد." },
+        { t: "p", v: "اللي بيفرق: معظم النتايج ليها لينك المتجر الأصلي، والأسعار متجمّعة من المتاجر نفسها، ومفيش إعلان مدفوع بياخد مكان حد." },
         { t: "chips", v: ["أرخص لبن", "شقة إيجار في المطرية", "وظيفة أوراكل", "إزاي أطلع شهادة ميلاد"] }
       ];
       return { blocks: blocks };
@@ -1126,17 +1162,6 @@
         });
       }
     },
-    /* --- أجازات --- */
-    holidays: {
-      what: "الأجازات الرسمية في مصر", src: "date.nager.at", re: /(اجازه|اجازه|عطله|عطله|اعياد رسميه)/,
-      run: function () {
-        return jget("https://date.nager.at/api/v3/NextPublicHolidays/EG").then(function (j) {
-          if (!j || !j.length) return null;
-          var rows = j.slice(0, 4).map(function (h) { return [h.localName || h.name, h.date]; });
-          return [{ t: "p", v: "أقرب أجازات رسمية في مصر:" }, { t: "rows", v: rows }, src("المصدر: Nager.Date", "https://date.nager.at/")];
-        });
-      }
-    },
     /* --- كتب --- */
     books: {
       what: "كتب ومؤلفين", src: "openlibrary.org", re: /(كتاب|كتب|مؤلف|رواية|روايه)/,
@@ -1224,7 +1249,7 @@
     },
     /* --- ترجمة --- */
     translate: {
-      what: "ترجمة فورية", src: "mymemory.translated.net", re: /(ترجم|ترجمه|معني بالعربي|بالانجليزي)/,
+      what: "ترجمة", src: "mymemory.translated.net", re: /(ترجم|ترجمه|معني بالعربي|بالانجليزي)/,
       run: function (q) {
         var t = q.replace(/.*(ترجم|ترجمه|ترجملي)\s*/, "").trim();
         if (!t) return Promise.resolve({ blocks: [{ t: "p", v: "اكتب الكلمة أو الجملة اللي عايز أترجمها." }] });
@@ -1259,7 +1284,7 @@
         return jget("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_day.geojson").then(function (j) {
           var f = j && j.features;
           if (!f) return null;
-          if (!f.length) return { blocks: [{ t: "p", v: "مفيش زلزال مهم في آخر ٢٤ ساعة." }] };
+          if (!f.length) return { blocks: [{ t: "p", v: "مفيش زلزال مهم في العالم في آخر ٢٤ ساعة." }] };
           return { blocks: [{ t: "p", v: "آخر " + AR_D(Math.min(3, f.length)) + " زلزال مهم في العالم:" }, { t: "rows", v: f.slice(0, 3).map(function (q2) { return [cap(q2.properties.place, 34), "قوة " + (q2.properties.mag || "—")]; }) }, src("المصدر: USGS", "https://earthquake.usgs.gov/")] };
         });
       }
@@ -1350,9 +1375,9 @@
       }
     }
   };
-  var FREE_ORDER = ["prayer", "weather", "quran", "holidays", "fx", "crypto", "country", "translate", "sun", "quake", "iss", "time", "books", "research", "drug", "code", "stack", "news", "meals", "qr"];
+  var FREE_ORDER = ["prayer", "weather", "quran", "fx", "crypto", "country", "translate", "sun", "quake", "iss", "time", "books", "research", "drug", "code", "stack", "news", "meals", "qr"];
 
-  var FREE_STRONG = ["prayer", "quran", "holidays", "translate", "crypto", "sun", "quake", "iss", "time", "books", "research", "drug", "code", "stack", "news", "meals", "qr", "country"];
+  var FREE_STRONG = ["prayer", "quran", "translate", "crypto", "sun", "quake", "iss", "time", "books", "research", "drug", "code", "stack", "news", "meals", "qr", "country"];
   function freeIntentId(q) {
     var n = norm(q);
     for (var i = 0; i < FREE_STRONG.length; i++) {
@@ -1512,6 +1537,12 @@
     if (/^ضيف منطقه تانيه|^ضيف منطقة تانية/.test(n)) return Promise.resolve({ ask: "areaname", p: "اسم المنطقة الجديدة إيه؟", chips: ["التجمع الخامس", "الشيخ زايد", "العاصمة الإدارية"] });
     if (/^(ايه|إيه) اللي على الشاشه|^شوف الشاشه|^انت شايف ايه/.test(n)) return Promise.resolve(screenSummary());
     if (/^ازاي الموقع|^إزاي الموقع|الموقع بيشتغل/.test(n)) return Promise.resolve(aboutAnswer());
+    if (/(اجازه|اجازات|عطله|اعياد رسميه|الأجازات الرسمية)/.test(n)) {
+      return Promise.resolve({ blocks: [
+        { t: "p", v: "مش عندي قايمة أجازات رسمية متحقق منها، فمش هأدّيك تواريخ ممكن تكون غلط. الأجازات الرسمية في مصر بتتعلن رسميًا، والمواعيد المعتمدة هي اللي بتتحسب." },
+        { t: "chips", v: ["إيه الموقع ده؟", "العروض"] }
+      ] });
+    }
     if (/^دوّر في العروض/.test(n)) {
       var qq = cleanQuery(t) || prefs.lastOfferQ;
       if (qq) { S.intent = "offers"; S.slots = { q: qq }; return Promise.resolve(offersAnswer(qq, S.slots)); }
