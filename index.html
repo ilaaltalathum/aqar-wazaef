@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0810-81e3e3";
+  var BUILD = "2026-12-24-0815-d3d590";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10321,11 +10321,10 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
     if(na){
       sec=el("div","wx-sec");
       sec.appendChild(el("div","wx-tag news",T("تنبيه من الأخبار","From the news")));
-      var a=el("a","wx-news-t",headline(na.t));
-      a.href=na.link||"#"; a.target="_blank"; a.rel="noopener noreferrer";
-      sec.appendChild(a);
+      /* اللينك اتشال: روابط Google News بتفتح صفحة فاضية من غير الخبر — بنسيب المصدر والتاريخ بس */
+      sec.appendChild(el("div","wx-news-t",headline(na.t)));
       sec.appendChild(el("div","wx-news-m",na.src+" · "+fmtWhen(na.ts)));
-      sec.appendChild(el("div","wx-note",T("الخبر منقول من المصدر بلينكه وتاريخه.","From the source, with its link and date.")));
+      sec.appendChild(el("div","wx-note",T("الخبر منقول من المصدر بالاسم والتاريخ (لينك الخبر مش موثوق فمش معروض).","From the source, with its name and date (the article link is unreliable, so it is not shown).")));
       sheet.appendChild(sec);
     } else if(fa.length){
       sec=el("div","wx-sec");
