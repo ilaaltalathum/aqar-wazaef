@@ -1743,7 +1743,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1112-c1609c";
+  var BUILD = "2026-12-24-1117-3defc3";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5847,7 +5847,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         var _unitAr=({g:"جم",ml:"مل"}[r.unit]||r.unit||"");
         var _sz=r.size? (fmtN(r.size)+" "+_unitAr) : "";
         if(_sz){ h.appendChild(el("span","badge",_sz)); }
-        var _cl=el("div","posted", (r.spreadPct!=null && r.spreadPct<2) ? ("تقريبًا نفس السعر — الفرق "+fmtN(r.spreadPct)+"٪") : ("الأرخص: "+(r.cheapStore||"")+(r.spreadPct!=null?(" بفرق "+fmtN(r.spreadPct)+"٪"):"")));
+        var _cl=el("div","posted", (r.allFresh===false) ? "في أسعار قديمة — مفيش حكم «أرخص»" : ((r.spreadPct!=null && r.spreadPct<2) ? ("تقريبًا نفس السعر — الفرق "+fmtN(r.spreadPct)+"٪") : ("الأرخص: "+(r.cheapStore||"")+(r.spreadPct!=null?(" بفرق "+fmtN(r.spreadPct)+"٪"):""))));
         _cl.style.fontWeight="900"; c.appendChild(_cl);
       }
       if(r.allFresh===false){ c.appendChild(el("div","cmpwarn",r.priceNote? (r.priceNote+" — اتأكد قبل ما تمشي") : "في أسعار قديمة — اتأكد قبل ما تمشي")); }
@@ -5870,7 +5870,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         if(!p.ref){ var fxl=fxLine(p.price); if(fxl){ var fe=el("div","cmpt",fxl);  cell.appendChild(fe); } }
         var _pd=p.priceDate||p.seen;
         var _stale=(p.stale!==undefined)? !!p.stale : false;
-        var t=el("div","cmpt",(_stale?("سعر "+dateLabel(_pd)):"سعر النهاردة")); if(_stale){ t.style.color="#64748b"; } cell.appendChild(t);
+        var _rt=p.readAt? String(p.readAt).slice(11,16) : "";
+        var t=el("div","cmpt",(_stale?("سعر "+dateLabel(_pd)):"سعر النهاردة")+(_rt?(" · "+_rt):"")); if(_stale){ t.style.color="#64748b"; } cell.appendChild(t);
         if(p.url){ var ol=el("a","cmpt","افتح في "+String(p.store||"")); ol.href=p.url; ol.target="_blank"; ol.rel="noopener nofollow"; ol.style.fontWeight="800"; cell.appendChild(ol); }
         g.appendChild(cell);
       });
@@ -6080,7 +6081,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   var KIND_L={standard:"عادي",duplex:"دوبليكس"};
   var FINISH_L={finished:"متشطب",semi_finished:"نص تشطيب",red_brick:"طوب أحمر"};
   var PAY_L={cash:"كاش",installment:"تقسيط"};
-  var COUNTS={"apts": 1593, "jobs": 14, "offers": 30661, "cmp": 66, "fx": 10, "gold": 18, "clothes": 23756, "shoes": 88, "housing": 4, "courses": 10, "jewel": 384, "used": 0, "govjobs": 5, "news": 60, "islamic": 302, "radio": 69290, "hajj": 170, "fav": 0}; /* COUNT_HINT */
+  var COUNTS={"apts": 1593, "jobs": 14, "offers": 30661, "cmp": 86, "fx": 10, "gold": 18, "clothes": 23756, "shoes": 88, "housing": 4, "courses": 10, "jewel": 384, "used": 0, "govjobs": 5, "news": 60, "islamic": 302, "radio": 69290, "hajj": 170, "fav": 0}; /* COUNT_HINT */
   function syncWallCounts(){
     var host=document.getElementById("swall"); if(!host) return;
     [].slice.call(host.querySelectorAll(".stile[data-skey]")).forEach(function(a){

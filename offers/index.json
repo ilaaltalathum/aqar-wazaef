@@ -16,14 +16,14 @@
   {
    "name": "نون مينتس — ٢٠ دقيقة",
    "file": "offers/noon_express.json",
-   "count": 1993,
-   "rows": 1993,
+   "count": 2080,
+   "rows": 2080,
    "verified": true,
    "note": "٢٠ دقيقة",
    "url": "https://www.noon.com/egypt-ar/",
-   "verifiedCount": 1993,
+   "verifiedCount": 1538,
    "missingLinks": 542,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-24"
   },
   {
    "name": "كارفور",
@@ -660,7 +660,7 @@
    "lastRefresh": "2026-12-23"
   }
  ],
- "total": 38799,
+ "total": 38886,
  "round": {
   "date": "2026-12-24",
   "pricesRefreshed": 0,
