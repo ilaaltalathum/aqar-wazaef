@@ -39,6 +39,50 @@ def _tag_ver(html):
             return '%s="%s%sv=%s"' % (name, url, sep, build_id)
         return re.sub(r'(\b(?:src|href))="([^"]+)"', attr, tag)
     return re.sub(r'<(?:script|link|img|source|iframe)\b[^>]*>', rep, html)
+
+# --- محتوى أولي محقون وقت البيلد: مفيش لحظة فراغ في الشريط ولا شارة الدهب ---
+def _esc(x):
+    return str(x).replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
+def _ar(x):
+    return str(x).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
+def _asof_ar(iso):
+    try:
+        t=str(iso)[11:16]; hh=int(t[:2]); mm=t[3:5]
+        return _ar(hh%12 or 12)+':'+_ar(mm)+(' ص' if hh<12 else ' م')
+    except Exception:
+        return ''
+# (١) شارة الدهب: رقم + وقته من gold.json
+src2 = re.sub(r'(<span class="t">الدهب</span>)(<b>[^<]*</b>)?(<span class="asof"[^>]*>[^<]*</span>)?',
+              r'\1<b>—</b>', src2, count=1)
+try:
+    _g = json.load(io.open('gold.json', encoding='utf-8'))
+except Exception:
+    _g = {}
+_k21 = ((_g.get('karat') or {}).get('21') or {}).get('sell')
+if _k21:
+    _num = _ar(format(int(round(_k21)), ',')).replace(',', '٬')
+    _a = _asof_ar(_g.get('as_of'))
+    _rep = '<b>٢١ · ' + _num + '</b>'
+    if _a:
+        _rep += '<span class="asof" style="font-size:10px;opacity:.85;margin-inline-start:3px">' + _a + '</span>'
+    src2 = src2.replace('<span class="t">الدهب</span><b>—</b>', '<span class="t">الدهب</span>' + _rep, 1)
+# (٢) الشريط: أول ٦ عناصر من ticker.json
+src2 = re.sub(r'<div class="tickertrack" id="tickerTrack">[\s\S]*?</div>',
+              '<div class="tickertrack" id="tickerTrack"></div>', src2, count=1)
+try:
+    _t = json.load(io.open('ticker.json', encoding='utf-8'))
+    _items = (_t.get('items') or [])[:6]
+except Exception:
+    _items = []
+if _items:
+    _h = []
+    for _i, _it in enumerate(_items):
+        if _i:
+            _h.append('<span class="tdot">•</span>')
+        _h.append('<a href="' + _esc(_it.get('url') or '#') + '" target="_blank" rel="noopener nofollow">' + _esc(_it.get('text') or '') + '</a>')
+    src2 = src2.replace('<div class="tickertrack" id="tickerTrack"></div>',
+                        '<div class="tickertrack" id="tickerTrack">' + ''.join(_h) + '</div>', 1)
+
 _parts = re.split(r'(<script\b[^>]*>.*?</script>)', src2, flags=re.S)
 for _i in range(0, len(_parts), 2):
     _parts[_i] = _tag_ver(_parts[_i])
