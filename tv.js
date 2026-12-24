@@ -273,6 +273,25 @@
     renderList();
   }
 
+  function ytChannelId(u){ var m = String(u || '').match(/channel\/(UC[\w-]{20,})/); return m ? m[1] : null; }
+  function openYt(cc, i){
+    var r = ROWS && ROWS[i]; if (!r) return;
+    var uid = ytChannelId(r.y); if (!uid) return;
+    var ov = document.getElementById('tvYt');
+    if (!ov) {
+      ov = document.createElement('div'); ov.id = 'tvYt'; ov.className = 'tvytover';
+      ov.innerHTML = '<div class="tvytover-in"><div class="tvytover-hd"><b id="tvYtName"></b>' +
+        '<button type="button" id="tvYtX" aria-label="إغلاق">✕</button></div><div id="tvYtBody"></div>' +
+        '<p class="tvytover-note">لو الشاشة فاضية، القناة مش بتبث دلوقتي — <a id="tvYtLink" target="_blank" rel="noopener noreferrer">افتحها على يوتيوب</a></p></div>';
+      document.body.appendChild(ov);
+      document.getElementById('tvYtX').onclick = function(){ ov.classList.remove('on'); var b = document.getElementById('tvYtBody'); if (b) b.innerHTML = ''; };
+      ov.addEventListener('click', function(e){ if (e.target === ov) { ov.classList.remove('on'); document.getElementById('tvYtBody').innerHTML = ''; } });
+    }
+    document.getElementById('tvYtName').textContent = r.n || '';
+    document.getElementById('tvYtLink').href = r.y;
+    document.getElementById('tvYtBody').innerHTML = '<iframe class="tvytover-fr" src="https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(uid) + '&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    ov.classList.add('on');
+  }
   function renderList() {
     var box = $('#tvList'); if (!box || !ROWS) return;
     var rows = filtered();
@@ -299,7 +318,12 @@
       } else if (r.w) {
         acts = '<a href="' + esc(r.w) + '" target="_blank" rel="noopener noreferrer">موقع القناة</a>';
       }
-      if (r.y) acts += '<a href="' + esc(r.y) + '" target="_blank" rel="noopener noreferrer">يوتيوب</a>';
+      if (r.y) {
+        var _uid = ytChannelId(r.y);
+        acts += _uid
+          ? '<button type="button" class="p" data-watch="' + (ST.cc + ':' + i) + '">شاهد</button>'
+          : '<a href="' + esc(r.y) + '" target="_blank" rel="noopener noreferrer">يفتح على يوتيوب</a>';
+      }
       h += '<div class="tvc"><div class="top">' + logo + '<div style="min-width:0"><div class="nm">' + esc(r.n) + '</div>' +
         '<div class="meta">' + esc(r.k.join(' · ')) + (s.best && s.best[0] ? ' · ' + esc(s.best[0]) : '') + '</div></div></div>' +
         '<div class="meta">' + badge + (s.best && s.best[3] ? ' <span class="badge on">رسمي</span>' : '') + '</div>' +
@@ -309,6 +333,9 @@
     if (rows.length > show.length) h += '<button type="button" class="tvmore" id="tvMore">+' + ARNUM(Math.min(PAGE, rows.length - show.length)) + ' كمان (' + ARNUM(rows.length - show.length) + ' فاضل)</button>';
     box.innerHTML = h;
     if ($('#tvMore')) $('#tvMore').onclick = function () { ST.page++; renderList(); };
+    box.querySelectorAll('[data-watch]').forEach(function (bt) {
+      bt.onclick = function () { var p = bt.getAttribute('data-watch').split(':'); openYt(p[0], parseInt(p[1], 10)); };
+    });
     box.querySelectorAll('[data-play]').forEach(function (bt) {
       bt.onclick = function () {
         var p = bt.getAttribute('data-play').split(':');

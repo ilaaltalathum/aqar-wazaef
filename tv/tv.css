@@ -84,3 +84,13 @@ html.tv-active #panel-tv{display:block !important}
 #panel-tv.playing{padding-bottom:min(58vh,480px)}
 #panel-tv .tvplay{bottom:calc(62px + env(safe-area-inset-bottom))}
 @media(min-width:900px){#panel-tv .tvplay{inset-inline:auto;right:16px;left:16px;border-radius:16px;bottom:16px}}
+
+.tvytover{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.62);padding:14px}
+.tvytover.on{display:flex}
+.tvytover-in{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(100%,860px);padding:10px}
+.tvytover-hd{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.tvytover-hd b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.tvytover-hd button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
+.tvytover-fr{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.tvytover-note{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+.tvytover-note a{color:var(--brand);font-weight:800}
