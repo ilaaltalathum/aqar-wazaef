@@ -192,6 +192,37 @@
     if(sw) sw.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-adm")==="q"); });
   }
   window.AQ_ADH_OPEN=function(){ try{ openAdhkar(); }catch(e){} };
+  /* فتح الأذكار على ذكر بعينه — يستخدمه زر «افتح في الأذكار» في الأدعية */
+  function adNorm(s){
+    return String(s||"").toLowerCase()
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"")
+      .replace(/[\u0623\u0625\u0622]/g,"\u0627")
+      .replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647")
+      .replace(/[^\u0621-\u064A0-9 ]+/g," ").replace(/\s+/g," ").trim();
+  }
+  window.AQ_ADH_FIND=function(txt){
+    try{
+      var n=adNorm(txt).slice(0,60); if(n.length<12) return false;
+      var order=["m","e","d"];
+      for(var k=0;k<order.length;k++){
+        var tab=order[k], arr=(tab==="d"?D.d:itemsOf(tab))||[];
+        for(var i=0;i<arr.length;i++){
+          var a=adNorm(arr[i].t||"");
+          if(a.indexOf(n)===0 || n.indexOf(a.slice(0,60))===0){
+            openAdhkar(); setTab(tab);
+            (function(t,ix){
+              setTimeout(function(){
+                var c=document.querySelector('#adList .adcard[data-t="'+t+'"][data-i="'+ix+'"]');
+                if(c){ c.scrollIntoView({block:"center"}); c.style.outline="3px solid #f2b544"; setTimeout(function(){ c.style.outline=""; },2600); }
+              },200);
+            })(tab,i);
+            return true;
+          }
+        }
+      }
+    }catch(e){}
+    return false;
+  };
   window.AQ_ADH_QURAN=function(){ try{ openQuran(); }catch(e){} };
   function build(){
     panel=$("panel-islamic"); if(!panel||$("adWrap")) return;
