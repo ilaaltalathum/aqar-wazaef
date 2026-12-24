@@ -1051,6 +1051,18 @@
 
   function init() {
     injectCss();
+    /* عدّاد الوقت لازم يتعلّق بالعنصر الموجود كمان (مش بس اللي بنعمله إحنا) */
+    try {
+      var _a = audio();
+      if (_a && !_a._qt) {
+        _a._qt = 1;
+        _a.addEventListener('timeupdate', function () {
+          var t = U.time; if (!t) return;
+          var sec = Math.floor(_a.currentTime || 0);
+          t.textContent = ar(Math.floor(sec / 60)) + ':' + ('0' + ar(sec % 60)).slice(-2);
+        });
+      }
+    } catch (e) {}
     var mount = document.getElementById('quranReader');
     if (!mount) {
       var host = document.getElementById('panel-islamic') || document.body;
