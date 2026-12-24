@@ -1547,7 +1547,25 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     <div class="card" id="islSections" style="margin:0 0 10px">
       <div class="ititle" style="margin:0 0 6px">أقسام إسلامي</div>
       <div id="islSectionsRow" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
-      <div id="islSecMounts"></div>
+      <div id="islSecMounts">
+        <div id="islSec-ruqya" hidden>
+          <div class="card" style="margin:8px 0">
+            <div class="ititle">الرقية الشرعية</div>
+            <div class="posted" id="rqNow">اختار قسم</div>
+            <div id="rqTabs" class="acts" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0"></div>
+            <div id="rqBody"></div>
+          </div>
+        </div>
+        <div id="islSec-doaa" hidden>
+          <div class="card" style="margin:8px 0">
+            <div class="ititle">الأدعية</div>
+            <input type="search" id="duaQ" placeholder="دوّر بالعربي أو بالمصري: النوم، فلوس، مخنوق…" aria-label="بحث في الأدعية" style="width:100%;min-height:44px;margin:6px 0">
+            <div id="occChips" class="chips" style="display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px"></div>
+            <div class="resultcount" id="duaMeta" style="margin:4px 0"></div>
+            <div id="duaBody"></div>
+          </div>
+        </div>
+      </div>
     </div>
     <!-- صف «استمع للتعريف» — جوه تاب إسلامي بس (كان بيظهر في كل التابات) -->
     <div id="introBox" style="margin:12px auto 0;max-width:640px;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px">
@@ -1727,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0733-aa22a1";
+  var BUILD = "2026-12-24-0737-90ebb7";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10346,6 +10364,185 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
     setInterval(function(){ if(document.hidden) return; loadWx(false); loadNews(false); },30*60*1000);
   }
   boot();
+})();
+</script>
+
+<script>
+/* ===== أقسام تاب إسلامي: الرقية الشرعية (مشغل) — والأدعية/الأذكار حسب الحالة (خلف مفتاح لحد جدول التداخل) ===== */
+(function(){
+  var RQ=null, RQI=null, AUD=null, CUR="ayn";
+  function norm(t){
+    return String(t||"")
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,"")   /* تشكيل وتطويل */
+      .replace(/[\u0623\u0625\u0622]/g,"\u0627")     /* أ إ آ → ا */
+      .replace(/\u0649/g,"\u064A")                    /* ى → ي */
+      .replace(/\u0629/g,"\u0647")                    /* ة → ه */
+      .replace(/\s+/g," ").trim().toLowerCase();
+  }
+  window.AQNORM=norm;
+
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function box(id){ return document.getElementById(id); }
+
+  function stopAudio(){ try{ if(AUD){ AUD.pause(); AUD.currentTime=0; } }catch(e){} }
+  window.__rqStop=stopAudio;
+
+  function play(file,label){
+    stopAudio();
+    if(!AUD){ AUD=document.createElement("audio"); AUD.setAttribute("playsinline",""); document.body.appendChild(AUD); }
+    AUD.src=file;
+    var pr=AUD.play();
+    if(pr&&pr.catch) pr.catch(function(){});
+    var st=box("rqNow"); if(st) st.textContent="بيشتغل: "+label;
+  }
+
+  function paint(){
+    var tabs=box("rqTabs"), body=box("rqBody");
+    if(!tabs||!body||!RQ) return;
+    tabs.innerHTML="";
+    (RQ.sections||[]).forEach(function(s){
+      var b=el("button","go"+(CUR===s.id?"":" alt"),s.name); b.type="button";
+      b.onclick=function(){ CUR=s.id; paint(); };
+      tabs.appendChild(b);
+    });
+    var cont=el("button","go alt","تشغيل متواصل (الملف الكامل)"); cont.type="button";
+    cont.onclick=function(){ var f=(RQ.continuous_playlist||{}).audio_file||"ruqyah-full.mp3"; play(f,"الملف الكامل"); };
+    tabs.appendChild(cont);
+    body.innerHTML="";
+    var s=(RQ.sections||[]).filter(function(x){ return x.id===CUR; })[0];
+    if(!s) return;
+    if(s.summary_masri){ var p=el("p","desc",s.summary_masri); body.appendChild(p); }
+    if(s.audio&&s.audio.file){
+      var row=el("div","acts");
+      var pb=el("button","go","▶ اسمع القسم ("+(s.audio.duration_hms||"")+")"); pb.type="button";
+      pb.onclick=function(){ play(s.audio.file,s.name); };
+      row.appendChild(pb);
+      var sb=el("button","go alt","■ وقف"); sb.type="button"; sb.onclick=stopAudio;
+      row.appendChild(sb);
+      body.appendChild(row);
+      if(s.audio.reciter){ body.appendChild(el("div","posted","القارئ: "+s.audio.reciter)); }
+    }
+    if(s.how_to_masri){ body.appendChild(el("div","posted",s.how_to_masri)); }
+    (s.parts||[]).forEach(function(pt){
+      var c=el("div","card"); c.style.margin="8px 0";
+      c.appendChild(el("div","ititle",pt.title||""));
+      var tx=el("div","desc",pt.text||""); tx.setAttribute("dir","auto"); c.appendChild(tx);
+      if(pt.source) c.appendChild(el("div","posted","المصدر: "+pt.source));
+      body.appendChild(c);
+    });
+    (s.links||[]).forEach(function(l){
+      var a=el("a","go alt",(l.label||l.title||"لينك")+" ↗"); a.href=l.url||l.href; a.target="_blank"; a.rel="noopener";
+      var w=el("div"); w.style.margin="6px 0"; w.appendChild(a); body.appendChild(w);
+    });
+  }
+
+  function loadRuqyah(){
+    if(RQ){ paint(); return; }
+    fetch("ruqyah.json?v="+(document.documentElement.getAttribute("data-build")||""),{cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){ RQ=j; paint(); })
+      .catch(function(){ var b=box("rqBody"); if(b) b.innerHTML='<div class="empty">مش قادرين نحمّل الرقية دلوقتي.</div>'; });
+  }
+
+  /* ===== الأدعية + أذكار حسب الحالة (بتشتغل بس لما المفتاح يتفتح) ===== */
+  var DUAS=null, OCC=null, Q="", OCCSEL="all", SHOWN=40, DUP={};
+  function paintDuas(){
+    var body=box("duaBody"); if(!body||!DUAS) return;
+    body.innerHTML="";
+    var q=norm(Q);
+    var list=DUAS.filter(function(x){
+      if(OCCSEL!=="all" && (x.occasions||[]).indexOf(OCCSEL)<0) return false;
+      if(!q) return true;
+      if(norm(x.text).indexOf(q)>=0) return true;
+      var st=x.search_terms||[];
+      for(var i=0;i<st.length;i++){ if(norm(st[i]).indexOf(q)>=0) return true; }
+      return false;
+    });
+    var meta=box("duaMeta"); if(meta) meta.textContent=list.length+" دعاء"+(list.length<DUAS.length?" من "+DUAS.length:"");
+    var mergedCount=0, fullCount=0;
+    list.forEach(function(x){ var i=DUAS.indexOf(x); if(DUP[i]) mergedCount++; else fullCount++; });
+    window.AQ_DUAS_STATS={visible:list.length,total:DUAS.length,merged:mergedCount,full:fullCount};
+    list.slice(0,SHOWN).forEach(function(x){
+      var idx=DUAS.indexOf(x), m=DUP[idx];
+      if(m){
+        var mc=el("div","card"); mc.style.margin="6px 0";
+        mc.appendChild(el("div","posted","موجود في «أذكار» — "+(x.title||"")+". مش مكرر هنا."));
+        var gb=el("button","go alt","افتح في الأذكار ↗"); gb.type="button";
+        gb.onclick=function(){
+          try{
+            var b=document.querySelectorAll('#panel-islamic button');
+            for(var i=0;i<b.length;i++){ if(b[i].textContent.trim()==="الأذكار"){ b[i].click(); break; } }
+            var p=d=document.getElementById("panel-islamic"); if(p) p.scrollIntoView({block:"start"});
+          }catch(e){}
+        };
+        mc.appendChild(gb); body.appendChild(mc); return;
+      }
+      var c=el("div","card"); c.style.margin="8px 0";
+      c.appendChild(el("div","ititle",x.title||""));
+      var t=el("div","desc",x.text||""); t.setAttribute("dir","auto"); c.appendChild(t);
+      if(x.source) c.appendChild(el("div","posted","المصدر: "+x.source));
+      if(x.takhrij) c.appendChild(el("div","posted","التخريج: "+x.takhrij));
+      if(x.virtue_masri) c.appendChild(el("div","posted","الفضل: "+x.virtue_masri));   /* بس لو موجود */
+      if(x.meaning_masri){ var mm=el("div","posted","بالمصري: "+x.meaning_masri); c.appendChild(mm); }
+      body.appendChild(c);
+    });
+    if(list.length>SHOWN){
+      var mb=el("button","go","زوّد ٤٠ ("+(list.length-SHOWN)+" فاضل)"); mb.type="button";
+      mb.onclick=function(){ SHOWN+=40; paintDuas(); };
+      body.appendChild(mb);
+    }
+  }
+  function loadDuas(cb){
+    if(DUAS){ cb&&cb(); return; }
+    Promise.all([
+      fetch("duas.json",{cache:"no-store"}).then(function(r){ return r.json(); }),
+      fetch("occasions.json",{cache:"no-store"}).then(function(r){ return r.json(); }).catch(function(){ return null; }),
+      fetch("duas-overlap.json",{cache:"no-store"}).then(function(r){ return r.json(); }).catch(function(){ return null; })
+    ]).then(function(a){
+      DUAS=a[0]||[]; OCC=a[1];
+      var ov=a[2]||[]; var MERGE={"same":1,"extra_in_duas":1,"spelling_or_period":1,"extra_in_adhkar":1};
+      DUP={};
+      ov.forEach(function(r){
+        var f=String(r.flag||"");
+        var merge=/same|extra_in_duas|spelling_or_period|extra_in_adhkar/.test(f) && !/different|weak/.test(f);
+        if(merge) DUP[r.duas_index]=r;
+      });
+      var chips=box("occChips");
+      if(chips&&OCC&&OCC.occasions){
+        chips.innerHTML="";
+        var all=el("button","chip active","الكل"); all.type="button";
+        all.onclick=function(){ OCCSEL="all"; SHOWN=40; [].forEach.call(chips.children,function(c){c.classList.remove("active");}); all.classList.add("active"); paintDuas(); };
+        chips.appendChild(all);
+        OCC.occasions.forEach(function(o){
+          var b=el("button","chip",o.name||o.title||o.id); b.type="button";
+          b.onclick=function(){ OCCSEL=o.id; SHOWN=40; [].forEach.call(chips.children,function(c){c.classList.remove("active");}); b.classList.add("active"); paintDuas(); };
+          chips.appendChild(b);
+        });
+      }
+      cb&&cb(); paintDuas();
+    }).catch(function(){});
+  }
+  window.AQ_DUAS_LOAD=loadDuas;
+  window.AQ_DUAS_PAINT=paintDuas;
+  window.AQ_DUAS_SETQ=function(v){ Q=v; SHOWN=40; paintDuas(); };
+
+  /* ربط الأزرار اللي في ISL_SECTIONS */
+  function wire(){
+    var S=window.ISL_SECTIONS||[];
+    S.forEach(function(x){
+      if(x.k==="ruqya"){ x.ready=true; x.go=function(){ var m=box("islSec-ruqya"); if(m){ m.hidden=false; loadRuqyah(); m.scrollIntoView({block:"start"}); } }; }
+      if(x.k==="doaa"){ x.ready=true; x.go=function(){ var m=box("islSec-doaa"); if(m){ m.hidden=false; loadDuas(); m.scrollIntoView({block:"start"}); } }; }
+    });
+    var row=box("islSectionsRow");
+    if(row){ row.innerHTML=""; S.forEach(function(x){
+      var b=el("button","go"+(x.ready?"":" alt"),x.label+(x.ready?"":" — قريبًا")); b.type="button";
+      if(!x.ready){ b.disabled=true; b.style.opacity=".55"; } else b.onclick=function(){ if(x.go) x.go(); };
+      row.appendChild(b);
+    }); }
+  }
+  function bindQ(){ var q=box("duaQ"); if(q&&!q._w){ q._w=1; q.addEventListener("input",function(){ window.AQ_DUAS_SETQ(this.value); }); } }
+  var _w0=wire; wire=function(){ _w0(); bindQ(); };
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",wire); else wire();
 })();
 </script>
 
