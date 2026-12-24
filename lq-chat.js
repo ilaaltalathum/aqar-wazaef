@@ -9,12 +9,12 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.02";
+  var V = "1.03";
 
   var CFG = {
     name: "لاقي",
     base: "",                 // نفس أصل الموقع افتراضيًا
-    worker: "",               // POST endpoint اختياري (Cloudflare Worker) للأسئلة اللي برة
+    worker: "https://lq-llm.ilaaltalathum.workers.dev",   // الطبقة الوسيطة (Cloudflare Worker مجاني، Workers AI)
     speak: false,
     psych: [],                // [{label,href}] محتوى «رحلة الاتزان» لما ينزل على الموقع
     maxQuestions: 3
@@ -471,12 +471,14 @@
     worker: function (payload) {
       if (!CFG.worker) return Promise.resolve(null);
       var ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, 8000) : null;
       return fetch(CFG.worker, {
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined
-      }).then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { if (timer) clearTimeout(timer); return j; })
+      }).then(function (r) {
+        if (r.status === 429) { RL.limited = true; return null; }
+        return r.ok ? r.json() : null;
+      }).then(function (j) { if (timer) clearTimeout(timer); return j; })
         .catch(function () { if (timer) clearTimeout(timer); return null; });
     }
   };
@@ -560,6 +562,55 @@
     return found;
   }
 
+  /* ------------------------------------------------ حدود الـworker المحلية */
+  var RL = { max: 25, hourKey: null, n: 0, warned: false };
+  function rlKey() { return "lq-rl-" + Math.floor(Date.now() / 3600e3); }
+  function rlLoad() {
+    var k = rlKey();
+    if (RL.hourKey === k) return RL.n;
+    RL.hourKey = k; RL.n = 0;
+    try { RL.n = +(localStorage.getItem(k) || 0) || 0; } catch (e) {}
+    return RL.n;
+  }
+  function rlBump() {
+    rlLoad(); RL.n++;
+    try { localStorage.setItem(rlKey(), String(RL.n)); } catch (e) {}
+  }
+  function rlLeft() { return Math.max(0, RL.max - rlLoad()); }
+
+  /* حارس الأرقام: أي سعر في رد الـLLM لازم يكون موجود فعلًا في search.json */
+  function priceSet() {
+    if (!IX || !IX.rows) return null;
+    if (IX._pset) return IX._pset;
+    var st = {};
+    for (var i = 0; i < IX.rows.length; i++) {
+      var p = +IX.rows[i][3], o = +IX.rows[i][4];
+      if (p > 0) st[Math.round(p * 100)] = 1;
+      if (o > 0) st[Math.round(o * 100)] = 1;
+    }
+    IX._pset = st;
+    return st;
+  }
+  function arNum(t) {
+    return String(t == null ? "" : t)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/\u066C/g, ",").replace(/\u066B/g, ".");
+  }
+  function numGuard(ans) {
+    var a = String(ans || ""), ps = priceSet();
+    if (!ps) return a;
+    var flat = arNum(a);
+    var re = /(\d[\d.,]*)\s*(?:ج\.?\s?م|جنيه|EGP)/gi, m, bad = 0;
+    while ((m = re.exec(flat))) {
+      var v = parseFloat(String(m[1]).replace(/,/g, ""));
+      if (!isFinite(v)) continue;
+      if ((Math.round(v * 100) in ps) || (Math.round(v) in ps)) continue;
+      bad++;
+    }
+    return bad ? null : a;
+  }
+
   /* --------------------------------------------------- المسار النفسي */
   var PSY = {
     on: false, step: 0, hist: [], off: false, started: false, exDone: false, recDone: false, closed: false,
@@ -606,7 +657,7 @@
     ] };
   }
   function psyGuard(txt) {
-    var x = String(txt || "").trim();
+    var x = String(txt || "").replace(/[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\u1100-\u11FF]/g, "").replace(/\s{2,}/g, " ").trim();
     if (!x) return "";
     var nx = norm(x);
     /* ممنوع دوا/جرعة */
@@ -636,6 +687,8 @@
   }
   function psyCall(t) {
     if (!CFG.worker) return Promise.resolve(null);
+    if (rlLeft() <= 0) return Promise.resolve(null);
+    rlBump();
     return TOOLS.worker({ q: t, mode: "psych", step: PSY.step, hist: PSY.hist.slice(-8), ctx: { tab: currentTab() } });
   }
   function psyStart() {
@@ -660,8 +713,11 @@
   function psyStep(t) {
     PSY.hist.push({ role: "user", c: String(t).slice(0, 600) });
     return psyCall(t).then(function (j) {
-      var txt = psyGuard(j && j.answer ? String(j.answer) : "");
+      var got = !!(j && j.answer);
+      var txt = psyGuard(got ? String(j.answer) : "");
+      if (got && !txt) got = false;
       if (!txt) txt = psyFallback();
+      WSTATE = got ? "ok" : null;
       PSY.hist.push({ role: "assistant", c: txt.slice(0, 600) });
       var blocks = [{ t: "p", v: txt }];
       PSY.step++;
@@ -690,7 +746,15 @@
     var n = norm(t);
     /* الخطر بيتفحص الأول ودايمًا — حتى لو المسار النفسي مقفول */
     if (psyCrisis(n)) { PSY.on = false; PSY.off = true; return Promise.resolve(psyCrisisAnswer()); }
-    if (PSY.off) return null;
+    if (PSY.off) {
+      if (PSY_KW.test(n)) return Promise.resolve({ blocks: [
+        { t: "hint", v: PSY_DISC },
+        { t: "p", v: "الكلام النفسي مش هكمله هنا. لو محتاج حد دلوقتي:" },
+        { t: "links", v: [PSY_HOTLINE, PSY_PLAT] },
+        { t: "chips", v: ["إيه الموقع ده؟", "العروض"] }
+      ] });
+      return null;
+    }
     if (/^(خلص|قفل|بطّل|بطل) (المسار|الكلام) النفسي|^رجّعني للبوت|^اطلع بره/.test(n)) {
       if (PSY.on) { PSY.on = false; return Promise.resolve({ blocks: [{ t: "p", v: "ماشي، رجعتك للبوت العادي." }, { t: "chips", v: ["العروض", "العقارات", "إيه الموقع ده؟"] }] }); }
       return null;
@@ -770,7 +834,7 @@
     if (withSize.length) {
       var best = withSize[0], up = best.price / best.sz.qty;
       if (best.sz.fam === "l") rows.push(["أرخص لتر", money(Math.round(up * 100) / 100)]);
-      else if (best.sz.fam === "kg") rows.push(["أرخص كيلو", money(Math.round(up * 1000) / 10)]);
+      else if (best.sz.fam === "kg") rows.push(["أرخص كيلو", money(Math.round(up * 100) / 100)]);
       else rows.push(["أرخص قطعة", money(Math.round(up * 100) / 100)]);
     }
     blocks.push({ t: "rows", v: rows });
@@ -1308,14 +1372,27 @@
     /* ٣) الطبقة الوسيطة — لو منصّبة بس */
     function viaWorker() {
       if (!CFG.worker) return Promise.resolve(null);
+      if (rlLeft() <= 0) {
+        if (!RL.warned) { RL.warned = true; return Promise.resolve({ blocks: [{ t: "p", v: "الأسئلة الحرة كتير دلوقتي — جرّب تاني بعد شوية. البحث في الموقع شغال عادي." }, { t: "chips", v: ["دوّر في العروض", "إيه الموقع ده؟"] }] }); }
+        return Promise.resolve(null);
+      }
       var w0 = nowMs();
+      rlBump();
       return TOOLS.worker({ q: q, ctx: { tab: currentTab(), areas: allAreas().slice(0, 10) } })
         .then(function (j) {
-          if (!j || !j.answer) { WSTATE = (nowMs() - w0 > 5000) ? "timeout" : "fail"; return null; }
+          if (!j || !j.answer) { WSTATE = (nowMs() - w0 > 7000) ? "timeout" : "fail"; return null; }
+          var clean = numGuard(String(j.answer).replace(/[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\u1100-\u11FF]/g, "").replace(/\s{2,}/g, " ").trim());
+          if (!clean) {
+            WSTATE = "fail";
+            return { blocks: [
+              { t: "p", v: "مش لاقي الرقم ده في داتا الموقع، فمش هألفه. جرّب تسأل بطريقة تانية أو دوّر في تاب العروض." },
+              { t: "chips", v: ["دوّر في العروض", "روح للعروض"] }
+            ] };
+          }
           WSTATE = "ok";
           return { blocks: [
-            { t: "p", v: String(j.answer).slice(0, 900) },
-            { t: "hint", v: "من الطبقة الوسيطة — مش من داتا الموقع" },
+            { t: "p", v: clean.slice(0, 900) },
+            { t: "hint", v: "من برة الموقع — مش من داتا الموقع" },
             { t: "chips", v: ["دوّر في العروض", "روح للعروض"] }
           ] };
         })
@@ -1326,6 +1403,12 @@
       if (!isFact) return Promise.resolve(null);
       return TOOLS.wiki(q).then(function (w) {
         if (!w || !w.extract) return null;
+        /* لازم كلمة من السؤال تكون في عنوان المقال، وإلا يبقى مش نفس الموضوع */
+        var qt = tokens(q).filter(function (x) { return x.length > 2 && !QSTOP[x]; });
+        var tt = tokens(w.title || "");
+        var hits = qt.filter(function (x) { return tt.indexOf(x) > -1; }).length;
+        if (qt.length && hits === 0) return null;
+        if (qt.length >= 3 && hits < 2) return null;
         return { blocks: [
           { t: "p", v: w.title },
           { t: "p", v: cap(w.extract, 520) },
@@ -1694,18 +1777,18 @@
       if (res && res.action) setTimeout(function () { go(res.action); }, 260);
       var dt = Math.round(nowMs() - t0);
       if (WSTATE === "ok") {
-        UI.status.textContent = "رد من الطبقة الوسيطة في " + fmt(dt) + " مللي";
+        UI.status.textContent = "إجابة مباشرة";
         window.__LQ_LAST = { dt: dt, load: 0, cold: false, worker: "ok" };
       } else if (WSTATE === "timeout" || WSTATE === "fail") {
-        UI.status.textContent = "بحث برة اتأخر · رد من داتا الموقع في " + fmt(dt) + " مللي";
+        UI.status.textContent = "إجابة احتياطية";
         window.__LQ_LAST = { dt: dt, load: 0, cold: false, worker: WSTATE };
       } else if (LOAD_INFO && Date.now() - LOAD_INFO.at < 4000) {
         var only = Math.max(0, dt - LOAD_INFO.ms);
-        UI.status.textContent = "الفهرس " + (LOAD_INFO.ms / 1000).toFixed(1) + "ث (مرة واحدة) · الرد " + fmt(only) + " مللي";
+        UI.status.textContent = "إجابة من داتا الموقع";
         window.__LQ_LAST = { dt: only, load: LOAD_INFO.ms, cold: true };
         LOAD_INFO = null;
       } else {
-        UI.status.textContent = "رد في " + fmt(dt) + " مللي · محلي بالكامل";
+        UI.status.textContent = "إجابة من داتا الموقع";
         window.__LQ_LAST = { dt: dt, load: 0, cold: false };
       }
       if (CFG.speak) speak(lastText(res));
@@ -1944,6 +2027,8 @@
     areas: function () { return allAreas(); },
     psych: function () { return psychGate("محتاج دعم نفسي"); },
     _psy: function () { return { on: PSY.on, off: PSY.off, step: PSY.step, hist: PSY.hist.length, content: PSY.content.length }; },
+    _num: function (t) { return numGuard(t); },
+    _rl: function () { return { left: rlLeft(), n: rlLoad(), max: RL.max }; },
     _debug: function () { return { ix: IX ? IX.rows.length : 0, apts: APT ? APT.list.length : 0, areas: APT ? APT.areas.length : 0, build: BUILD }; },
     _parse: function (q) { return { size: parseSize(q), pq: parseQuery(q) }; },
     _row: function (i) { return { name: IX.rows[i][0], size: IX.rows[i][6], sz: IX.sz[i] }; },
