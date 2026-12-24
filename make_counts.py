@@ -95,6 +95,10 @@ gd = L('gold.json') or {}
 if isinstance(gd.get('types'), list) and gd['types']: out['gold'] = len(gd['types'])
 elif isinstance(gd.get('karat'), dict): out['gold'] = len(gd['karat'])
 
+# تلفزيون: إجمالي القنوات من فهرس التلفزيون
+tvi = L('tv/data/index.json') or {}
+if isinstance(tvi.get('total'), int): out['tv'] = tvi['total']
+
 # احتفظ بمفاتيح مش محسوبة من الملف القديم
 old = L('counts.json') or {}
 for k, v in old.items():

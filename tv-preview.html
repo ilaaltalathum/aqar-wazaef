@@ -1607,28 +1607,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       </div>
     </div>
     <!-- صف «استمع للتعريف» — جوه تاب إسلامي بس (كان بيظهر في كل التابات) -->
-    <div id="introBox" style="margin:12px auto 0;max-width:640px;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px">
-      <button id="introBtn" type="button" style="border:0;background:var(--accent);color:#fff;font-family:inherit;font-weight:900;font-size:.9rem;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap">استمع للتعريف</button>
-      <audio id="introAudio" src="audio/intro.mp3" preload="auto" playsinline style="width:0;height:0;position:absolute;opacity:0;pointer-events:none"></audio>
-      <div id="introBar" style="display:flex;align-items:center;gap:8px;margin:10px 0 0;max-width:720px">
-        <div id="introProg" role="progressbar" aria-label="تقدم التعريف" style="flex:1 1 auto;height:8px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden;min-width:0">
-          <div id="introFill" style="height:100%;width:0;background:#fff;transition:width .2s linear"></div>
-        </div>
-        <span id="introTime" style="font-size:12px;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums">٠:٠٠ / ١:١٤</span>
-      </div>
-      <div id="introHint" style="display:none;font-size:.78rem;color:#fff;opacity:.9;margin-top:4px">المتصفح منع التشغيل — اضغط ▶ في المشغل</div>
-      <details id="introDetails" style="margin:8px 0 0">
-        <summary style="cursor:pointer;font-size:.82rem;font-weight:800;color:#fff">نص التعريف</summary>
-        <div id="introText" dir="auto" style="margin:6px 0 0;font-size:.85rem;line-height:1.9;color:rgba(255,255,255,.92)">
-          <p>لو بتدوّر على شقة، أو وظيفة، أو سعر الدهب النهاردة، أو عرض كويس من السوق، أكيد فتحت عشرين موقع وطلعت في الآخر مش متأكد من حاجة.</p>
-          <p>لاقيهالي بيعمل الحكاية دي بشكل تاني.</p>
-          <p>مكان واحد فيه شقق للبيع والإيجار في المطرية والزيتون والعبور والفسطاط، ووظايف خاصة وحكومية، وخدمات حكومية، وأسعار المشغولات الذهبية لحظة بلحظة، وعروض المتاجر، وأخبار اليوم.</p>
-          <p>والفرق الحقيقي في تلات حاجات. كل إعلان بلينكه الأصلي، تدوس تروح للمصدر على طول. وكل رقم مكتوب جنبه مصدره وتاريخ آخر تحديث عندنا، فتعرف المعلومة دي من امتى. وأي حاجة مش موجودة بنكتب مش معلن، إحنا مش بنخمّن.</p>
-          <p>مفيش إعلانات مضللة، ومفيش أرقام من غير مصدر، ومفيش تسجيل. افتح، دوّر، ووصل.</p>
-          <p>لاقيهالي. كل اللي بتدوّر عليه، في مكان واحد.</p>
-        </div>
-      </details>
-    </div>
+    
     <div class="card" id="zadBlock" style="margin:0 0 10px">
       <div class="ititle" style="margin-bottom:6px">سلسلة زاد</div>
       <div class="posted" style="margin-bottom:8px">كل موقع بلينكه الرسمي — اتأكدنا منه ٢٤ ديسمبر ٢٠٢٦ (HTTP ٢٠٠).</div>
@@ -1784,7 +1763,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1436-5e291e";
+  var BUILD = "2026-12-24-1438-518a51";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6251,7 +6230,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   var KIND_L={standard:"عادي",duplex:"دوبليكس"};
   var FINISH_L={finished:"متشطب",semi_finished:"نص تشطيب",red_brick:"طوب أحمر"};
   var PAY_L={cash:"كاش",installment:"تقسيط"};
-  var COUNTS={"offers": 30620, "cmp": 85, "clothes": 23650, "apts": 1593, "jobs": 14, "stores": 55, "govjobs": 5, "housing": 4, "courses": 10, "shoes": 88, "news": 60, "initiatives": 99, "health": 40, "govsvc": 40, "jewel": 384, "fx": 10, "gold": 18, "used": 0, "islamic": 302, "radio": 69290, "hajj": 170, "fav": 0}; /* COUNT_HINT */
+  var COUNTS={"offers": 30620, "cmp": 85, "clothes": 23650, "apts": 1593, "jobs": 14, "stores": 55, "govjobs": 5, "housing": 4, "courses": 10, "shoes": 88, "news": 60, "initiatives": 99, "health": 40, "govsvc": 40, "jewel": 384, "fx": 10, "gold": 18, "tv": 30703, "used": 0, "islamic": 302, "radio": 69290, "hajj": 170, "fav": 0}; /* COUNT_HINT */
   function syncWallCounts(){
     var host=document.getElementById("swall"); if(!host) return;
     [].slice.call(host.querySelectorAll(".stile[data-skey]")).forEach(function(a){
@@ -8495,12 +8474,21 @@ var FXOFF=(function(){
     if(!fab||!dr||!list) return;
     function build(){
       list.innerHTML="";
+      var q=document.createElement("input");
+      q.type="search"; q.id="navQ"; q.placeholder="دوّر على قسم…"; q.setAttribute("aria-label","بحث في الأقسام");
+      q.style.cssText="width:100%;min-height:44px;margin:0 0 8px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:inherit;font-weight:800;font-size:14px";
+      q.addEventListener("input",function(){
+        var v=this.value.trim();
+        Array.prototype.forEach.call(list.querySelectorAll("a"),function(a){ a.style.display=(!v || (a.textContent||"").indexOf(v)>=0)?"":"none"; });
+      });
+      list.appendChild(q);
       var all=document.createElement("a"); all.href="#all"; all.innerHTML='<span>الكل</span><span class="dc">الرئيسية</span>';
       all.addEventListener("click",function(ev){ ev.preventDefault(); close(); var w=document.getElementById("swall"); if(w) w.scrollIntoView({behavior:"smooth",block:"start"}); });
       list.appendChild(all);
       [].slice.call(document.querySelectorAll(".tab")).forEach(function(t){
         var key=t.getAttribute("data-tab");
         var cnt=(t.querySelector(".cnt")||{}).textContent||"";
+        if(!cnt.trim()) cnt=fallbackCnt(key);
         var nm=t.textContent.replace(cnt,"").trim();
         var a=document.createElement("a"); a.href="#"+key; a.setAttribute("data-dkey",key);
         var s1=document.createElement("span"); s1.textContent=nm; a.appendChild(s1);
@@ -8509,6 +8497,15 @@ var FXOFF=(function(){
         list.appendChild(a);
       });
       mark(location.hash.replace("#","").split("?")[0]||"apts");
+    }
+    function arNum(n){ return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];}); }
+    function fallbackCnt(key){
+      try{
+        if(key==="islamic"){ var n=(window.ISL_SECTIONS||[]).length; return n?arNum(n):""; }
+        if(key==="nafsi"){ var m=document.querySelectorAll("#panel-nafsi a.go").length; return m?arNum(m):""; }
+        if(window.COUNTS && typeof COUNTS[key]==="number") return arNum(COUNTS[key]);
+      }catch(e){}
+      return "";
     }
     function mark(key){ [].slice.call(list.querySelectorAll("a[data-dkey]")).forEach(function(a){ a.classList.toggle("cur", a.getAttribute("data-dkey")===key); }); }
     function open(){ dr.classList.add("open"); bk.classList.add("open"); fab.setAttribute("aria-expanded","true"); }
@@ -10910,7 +10907,6 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   function orderPanel(){
     var p=document.getElementById("panel-islamic"); if(!p) return;
     var sec=document.getElementById("islSections");
-    var intro=document.getElementById("introBox");
     var card=document.getElementById("adhanCard");
     var zad=document.getElementById("zadBlock");
     var chips=document.getElementById("islChips");
@@ -10920,11 +10916,12 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
     var mounts=document.getElementById("islSecMounts");
     var filters=p.querySelector(":scope > .filters");
     var adwrap=document.getElementById("adWrap");
-    if(!sec||!intro||!card||!zad) return;
+    if(!sec||!card||!zad) return;
     var content=document.getElementById("islContent");
     if(!content){ content=document.createElement("div"); content.id="islContent"; }
     [filters,chips,meta,body,qr,mounts,adwrap].forEach(function(n){ if(n && n.parentElement!==content) content.appendChild(n); });
-    [sec,intro,content,card,zad].forEach(function(n){ if(n) p.appendChild(n); });
+    card.style.marginBottom="12px";
+    [sec,content,card,zad].forEach(function(n){ if(n) p.appendChild(n); });
   }
   /* الترتيب الجديد مقفول لحد ما محتوى القرآن (٤ تبويبات) يوصل — يتفتح بـ window.AQ_ISL_ORDER_ON */
   setTimeout(orderPanel,600); setTimeout(orderPanel,1800); setTimeout(orderPanel,3500);
