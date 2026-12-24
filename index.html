@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0911-0f8c4b";
+  var BUILD = "2026-12-24-0912-b784bd";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5493,6 +5493,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         if(x.payment){ c.appendChild(el("p","desc",x.payment)); }
         if(x.unit_types) c.appendChild(el("p","desc",x.unit_types));
         if(x.conditions){ var cd=el("p","desc","الشروط: "+x.conditions); cd.style.webkitLineClamp="3"; c.appendChild(cd); }
+        if(x.note){ var nt=el("p","desc",x.note); nt.style.fontWeight="800"; nt.style.color="#b45309"; c.appendChild(nt); }
         var sbHo=aqStatusBadge(x); if(sbHo) c.appendChild(sbHo);
         if(x.deadline) c.appendChild(el("div","posted","آخر ميعاد: "+postedLabel(x.deadline)));
         if(x.deadline && aqPastDate(x.deadline)){ dimExpired(c); }
