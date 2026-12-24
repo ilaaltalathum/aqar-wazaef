@@ -31,7 +31,9 @@
    "radiology"
   ],
   "governorate": "cairo",
-  "city": "المعصرة"
+  "city": "المعصرة",
+  "closes_at": "2026-10-12",
+  "closes_note": "من صفحة المصدر"
  },
  {
   "id": "HLTH-002",
@@ -56,7 +58,9 @@
    "oncology"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-003",
@@ -86,7 +90,9 @@
    "nutrition"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-004",
@@ -112,7 +118,9 @@
    "pediatrics"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "الحملة القومية للحصبة: الصفحة بتقول انطلاقها ٢٥ أكتوبر ٢٠٢٦ — مفيش تاريخ نهاية صريح"
  },
  {
   "id": "HLTH-005",
@@ -138,7 +146,9 @@
    "pediatrics"
   ],
   "governorate": "cairo",
-  "city": "الخليفة"
+  "city": "الخليفة",
+  "closes_at": null,
+  "closes_note": "الحملة بتبدأ ٢٥ أكتوبر ٢٠٢٦ وتستمر ٣ أسابيع — مفيش تاريخ نهاية صريح"
  },
  {
   "id": "HLTH-006",
@@ -164,7 +174,9 @@
    "pediatrics"
   ],
   "governorate": "cairo",
-  "city": "المرج"
+  "city": "المرج",
+  "closes_at": null,
+  "closes_note": "الحملة بتبدأ ٢٥ أكتوبر ٢٠٢٦ وتستمر ٣ أسابيع — مفيش تاريخ نهاية صريح"
  },
  {
   "id": "HLTH-007",
@@ -199,7 +211,9 @@
    "labs"
   ],
   "governorate": "cairo",
-  "city": "الأسمرات"
+  "city": "الأسمرات",
+  "closes_at": "2026-11-16",
+  "closes_note": "من صفحة المصدر"
  },
  {
   "id": "HLTH-008",
@@ -227,7 +241,9 @@
    "vaccination"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-009",
@@ -254,7 +270,9 @@
    "pediatrics"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-010",
@@ -281,7 +299,9 @@
    "radiology"
   ],
   "governorate": "cairo",
-  "city": "مدينة نصر"
+  "city": "مدينة نصر",
+  "closes_at": "2026-10-08",
+  "closes_note": "من صفحة المصدر"
  },
  {
   "id": "HLTH-011",
@@ -304,7 +324,9 @@
   "checked_at": "2026-12-23",
   "specialty": null,
   "governorate": null,
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-012",
@@ -337,7 +359,9 @@
    "surgery"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-013",
@@ -364,7 +388,9 @@
    "school_health"
   ],
   "governorate": "cairo",
-  "city": "الوايلي"
+  "city": "الوايلي",
+  "closes_at": null,
+  "closes_note": "الحملة بتبدأ ٢٥ أكتوبر ٢٠٢٦ وتستمر ٣ أسابيع — مفيش تاريخ نهاية صريح"
  },
  {
   "id": "HLTH-014",
@@ -390,7 +416,9 @@
    "pediatrics"
   ],
   "governorate": "cairo",
-  "city": "منشأة ناصر"
+  "city": "منشأة ناصر",
+  "closes_at": null,
+  "closes_note": "الحملة بتبدأ ٢٥ أكتوبر ٢٠٢٦ وتستمر ٣ أسابيع — مفيش تاريخ نهاية صريح"
  },
  {
   "id": "HLTH-015",
@@ -417,7 +445,9 @@
    "radiology"
   ],
   "governorate": "cairo",
-  "city": null
+  "city": null,
+  "closes_at": "2026-09-30",
+  "closes_note": "من صفحة المصدر"
  },
  {
   "id": "HLTH-016",
@@ -442,7 +472,9 @@
    "nutrition"
   ],
   "governorate": "cairo",
-  "city": "باب الشعرية"
+  "city": "باب الشعرية",
+  "closes_at": "2026-10-21",
+  "closes_note": "من صفحة المصدر"
  },
  {
   "id": "HLTH-017",
@@ -467,7 +499,9 @@
    "all"
   ],
   "governorate": "cairo",
-  "city": "التبين"
+  "city": "التبين",
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-018",
@@ -504,7 +538,9 @@
    "labs"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": "2026-03-31",
+  "closes_note": "من صفحة المصدر"
  },
  {
   "id": "HLTH-019",
@@ -530,7 +566,9 @@
    "pediatrics"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-020",
@@ -556,7 +594,9 @@
    "nutrition"
   ],
   "governorate": null,
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-021",
@@ -581,7 +621,9 @@
    "all"
   ],
   "governorate": "giza",
-  "city": null
+  "city": null,
+  "closes_at": "2026-06-27",
+  "closes_note": "من صفحة المصدر"
  },
  {
   "id": "HLTH-022",
@@ -607,7 +649,9 @@
    "surgery"
   ],
   "governorate": "giza",
-  "city": "الواحات البحرية"
+  "city": "الواحات البحرية",
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-023",
@@ -635,7 +679,9 @@
    "mental_health"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-024",
@@ -660,7 +706,9 @@
    "primary_care"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "صفحة المصدر مش بترد من السيرفر — مش قادر أتأكد"
  },
  {
   "id": "HLTH-025",
@@ -685,7 +733,9 @@
    "blood_donation"
   ],
   "governorate": "cairo",
-  "city": "السيدة زينب"
+  "city": "السيدة زينب",
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-026",
@@ -712,7 +762,9 @@
    "radiology"
   ],
   "governorate": null,
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-027",
@@ -735,7 +787,9 @@
   "checked_at": "2026-12-23",
   "specialty": null,
   "governorate": null,
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "الصفحة بتقول الحملة تختم فعالياتها ٢٨ فبراير (السنة مش مكتوبة، والخبر من فبراير ٢٠٢٥) — محتاج تأكيد"
  },
  {
   "id": "HLTH-028",
@@ -758,7 +812,9 @@
   "checked_at": "2026-12-23",
   "specialty": null,
   "governorate": "aswan",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-029",
@@ -784,7 +840,9 @@
    "chronic"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-030",
@@ -811,7 +869,9 @@
    "school_health"
   ],
   "governorate": "cairo",
-  "city": "العروبة"
+  "city": "العروبة",
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-031",
@@ -837,7 +897,9 @@
    "pediatrics"
   ],
   "governorate": null,
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-032",
@@ -862,7 +924,9 @@
    "dental"
   ],
   "governorate": "cairo",
-  "city": null
+  "city": null,
+  "closes_at": "2026-12-21",
+  "closes_note": "من صفحة المصدر"
  },
  {
   "id": "HLTH-033",
@@ -887,7 +951,9 @@
    "nutrition"
   ],
   "governorate": null,
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-034",
@@ -919,7 +985,9 @@
    "radiology"
   ],
   "governorate": "cairo",
-  "city": "15 مايو"
+  "city": "15 مايو",
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-035",
@@ -950,7 +1018,9 @@
    "nephrology_urology"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-036",
@@ -975,7 +1045,9 @@
    "pharmacy"
   ],
   "governorate": null,
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-037",
@@ -1005,7 +1077,9 @@
    "mental_health"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-038",
@@ -1037,7 +1111,9 @@
    "premarital"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-039",
@@ -1065,7 +1141,9 @@
    "hypertension"
   ],
   "governorate": "all",
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "مبادرة/خدمة مستمرة — مفيش تاريخ نهاية معلن على صفحة المصدر"
  },
  {
   "id": "HLTH-040",
@@ -1088,6 +1166,8 @@
   "checked_at": "2026-12-23",
   "specialty": null,
   "governorate": null,
-  "city": null
+  "city": null,
+  "closes_at": null,
+  "closes_note": "صفحة المصدر مش بترد من السيرفر — مش قادر أتأكد"
  }
 ]

@@ -49,7 +49,9 @@
    "cybersecurity",
    "telecom",
    "embedded"
-  ]
+  ],
+  "closes_at": "2026-12-25",
+  "closes_note": "من صفحة الإعلان"
  },
  {
   "id": "mcit-digilians-3",
@@ -105,7 +107,9 @@
    "data",
    "cybersecurity",
    "design"
-  ]
+  ],
+  "closes_at": "2026-12-31",
+  "closes_note": "من صفحة الإعلان"
  },
  {
   "id": "oracle-apex-foundations",
@@ -148,7 +152,9 @@
   "fields": [
    "lowcode",
    "databases"
-  ]
+  ],
+  "closes_at": null,
+  "closes_note": "دورة ذاتية التقدّم (أونلاين) — مفيش موعد إغلاق"
  },
  {
   "id": "iti-maharatech-python-basics",
@@ -193,7 +199,9 @@
   "duration_unit": "hours",
   "fields": [
    "programming"
-  ]
+  ],
+  "closes_at": null,
+  "closes_note": "دورة ذاتية التقدّم على مبادرة رواد مصر الرقمية — مفيش موعد إغلاق"
  },
  {
   "id": "cisco-python-essentials-1",
@@ -235,7 +243,9 @@
   "duration_unit": "hours",
   "fields": [
    "programming"
-  ]
+  ],
+  "closes_at": null,
+  "closes_note": "دورة ذاتية التقدّم على Cisco NetAcad — مفيش موعد إغلاق معلن"
  },
  {
   "id": "google-ml-crash-course",
@@ -277,7 +287,9 @@
   "duration_unit": null,
   "fields": [
    "ai"
-  ]
+  ],
+  "closes_at": null,
+  "closes_note": "دورة ذاتية التقدّم من Google — مفيش موعد إغلاق"
  },
  {
   "id": "ms-learn-python-fundamentals",
@@ -326,7 +338,9 @@
   },
   "fields": [
    "programming"
-  ]
+  ],
+  "closes_at": null,
+  "closes_note": "مسار تعلّم ذاتي من Microsoft Learn — مفيش موعد إغلاق"
  },
  {
   "id": "aws-educate",
@@ -374,7 +388,9 @@
    "networks",
    "databases",
    "ai"
-  ]
+  ],
+  "closes_at": null,
+  "closes_note": "برنامج تعلّم ذاتي من AWS — مفيش موعد إغلاق"
  },
  {
   "id": "itida-gigs",
@@ -391,7 +407,7 @@
   "apply_closes_at": null,
   "apply_url": "https://sprints.ai/en-us/itida-gigs/apply",
   "certificate": "شهادة بعد استيفاء متطلبات البرنامج",
-  "status": "closed",
+  "status": "open",
   "source_url": "https://sprints.ai/en-us/itida-gigs/",
   "checked_at": "2026-12-23T07:24:09+02:00",
   "availability": "cohort",
@@ -417,7 +433,9 @@
   "fields": [
    "freelancing",
    "ai"
-  ]
+  ],
+  "closes_at": null,
+  "closes_note": "الصفحة بتعلن التقديم مفتوح للدورة الثانية بدون تاريخ إغلاق"
  },
  {
   "id": "itida-train-to-hire",
@@ -469,6 +487,8 @@
    "data",
    "ai",
    "career"
-  ]
+  ],
+  "closes_at": "2026-12-19",
+  "closes_note": "بوست Sprints: آخر موعد للتقديم ١٩ ديسمبر (السنة مش مكتوبة في البوست — البوست من ديسمبر ٢٠٢٦)"
  }
 ]

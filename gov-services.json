@@ -14,7 +14,9 @@
   "hotline": "15340 / 15341 / 16582",
   "office_near": null,
   "source_url": "https://cso.moi.gov.eg/questions",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-002",
@@ -31,7 +33,9 @@
   "hotline": "15340 / 15341 / 16582",
   "office_near": null,
   "source_url": "https://cso.moi.gov.eg/questions",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-003",
@@ -48,7 +52,9 @@
   "hotline": "15340 / 15341 / 16582",
   "office_near": null,
   "source_url": "https://cso.moi.gov.eg/questions",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-004",
@@ -65,7 +71,9 @@
   "hotline": "15340 / 15341 / 16582",
   "office_near": null,
   "source_url": "https://cso.moi.gov.eg/questions",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-005",
@@ -82,7 +90,9 @@
   "hotline": "02-27956301",
   "office_near": null,
   "source_url": "https://www.moi.gov.eg/passports/home/GetPassport",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-006",
@@ -99,7 +109,9 @@
   "hotline": null,
   "office_near": null,
   "source_url": "https://traffic.moi.gov.eg/Arabic/Pages/terms-appointment-booking.aspx",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-007",
@@ -116,7 +128,9 @@
   "hotline": null,
   "office_near": null,
   "source_url": "https://traffic.moi.gov.eg/Arabic/Pages/terms-appointment-booking.aspx",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-008",
@@ -133,7 +147,9 @@
   "hotline": null,
   "office_near": null,
   "source_url": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficGuide/Pages/fees-for-licenses-extraction-for-private-car.aspx",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-009",
@@ -150,7 +166,9 @@
   "hotline": null,
   "office_near": null,
   "source_url": "https://traffic.moi.gov.eg/Arabic/OurServices/Pages/EServices.aspx",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-010",
@@ -167,7 +185,9 @@
   "hotline": null,
   "office_near": null,
   "source_url": "https://traffic.moi.gov.eg/Arabic/OurServices/Pages/EServices.aspx",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-011",
@@ -184,7 +204,9 @@
   "hotline": null,
   "office_near": null,
   "source_url": "https://traffic.moi.gov.eg/Arabic/OurServices/Pages/EServices.aspx",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-012",
@@ -201,7 +223,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%85%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D8%B3%D8%AC%D9%84-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-013",
@@ -218,7 +242,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%B3%D8%AC%D9%84-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-014",
@@ -235,7 +261,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AD%D8%AC%D8%B2-%D8%A7%D8%B3%D9%85-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-015",
@@ -252,7 +280,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://www.nosi.gov.eg/ar/Services/Pages/Info/GetInsuredDetails.aspx",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-016",
@@ -269,7 +299,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/services",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-017",
@@ -286,7 +318,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9-%D9%84%D9%85%D9%84%D9%81-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B4",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-018",
@@ -303,7 +337,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D8%B9%D8%A7%D9%85-%D8%B1%D8%B3%D9%85%D9%8A-%D8%B9%D9%86-%D9%86%D9%81%D8%B3%D9%87",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-019",
@@ -320,7 +356,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/services",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-020",
@@ -337,7 +375,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%A7%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D8%B3%D9%85%D9%8A-%D8%B9%D9%86-%D9%86%D9%81%D8%B3%D9%87",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-021",
@@ -354,7 +394,9 @@
   "hotline": null,
   "office_near": null,
   "source_url": "https://www.mld.gov.eg/ar/p/1003/services",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-022",
@@ -371,7 +413,9 @@
   "hotline": null,
   "office_near": null,
   "source_url": "https://rta.gov.eg/%D8%A7%D9%84%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A8%D9%86%D9%8A%D8%A9",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-023",
@@ -388,7 +432,9 @@
   "hotline": "15340 / 15341 / 16582",
   "office_near": null,
   "source_url": "https://cso.moi.gov.eg/questions",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-024",
@@ -405,7 +451,9 @@
   "hotline": "15340 / 15341 / 16582",
   "office_near": null,
   "source_url": "https://cso.moi.gov.eg/questions",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-025",
@@ -422,7 +470,9 @@
   "hotline": "15340 / 15341 / 16582",
   "office_near": null,
   "source_url": "https://cso.moi.gov.eg/questions",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-026",
@@ -439,7 +489,9 @@
   "hotline": "15340 / 15341 / 16582",
   "office_near": null,
   "source_url": "https://cso.moi.gov.eg/questions",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-027",
@@ -456,7 +508,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B5%D8%AD%D9%8A%D9%81%D8%A9-%D8%AD%D8%A7%D9%84%D8%A9-%D8%AC%D9%86%D8%A7%D8%A6%D9%8A%D8%A9-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-028",
@@ -473,7 +527,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B5%D9%88%D8%B1%D8%A9-%D9%85%D9%86-%D8%B9%D9%82%D8%AF-%D9%85%D8%B4%D9%87%D8%B1",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-029",
@@ -490,7 +546,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D8%AA%D8%B5%D8%B1%D9%81%D8%A7%D8%AA-%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-030",
@@ -507,7 +565,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%AD%D8%AC%D8%B2-%D9%85%D9%8A%D8%B9%D8%A7%D8%AF-%D8%B3%D8%AC%D9%84-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-031",
@@ -524,7 +584,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%82%D9%8A%D8%AF",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-032",
@@ -541,7 +603,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%82%D9%8A%D8%A7%D8%B3-%D9%85%D8%B3%D8%AA%D9%88%D9%89-%D9%85%D9%87%D8%A7%D8%B1%D8%A9",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-033",
@@ -558,7 +622,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-%D9%85%D8%B2%D8%A7%D9%88%D9%84%D8%A9-%D9%85%D9%87%D9%86%D8%A9",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-034",
@@ -575,7 +641,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-035",
@@ -592,7 +660,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D8%B1%D9%82%D8%A7%D9%85-%D8%A7%D9%84%D8%AC%D9%84%D9%88%D8%B3",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-036",
@@ -609,7 +679,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%A7%D8%B3%D8%B1%D8%A9-%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-037",
@@ -626,7 +698,9 @@
   "hotline": "19680",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%83%D9%81%D8%A7%D9%84%D8%A9-%D8%B7%D9%81%D9%84",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-038",
@@ -643,7 +717,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%81%D8%AA%D9%88%D9%89",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-039",
@@ -660,7 +736,9 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AA%D8%A8%D8%B9-%D8%B4%D8%AD%D9%86%D8%AA%D9%83",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  },
  {
   "id": "GOV-040",
@@ -677,6 +755,8 @@
   "hotline": "15999",
   "office_near": null,
   "source_url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "خدمة مستمرة"
  }
 ]

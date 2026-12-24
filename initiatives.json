@@ -17,7 +17,9 @@
   "individual_allowed": true,
   "summary": "منحة تدريبية مجانية للشباب من 18 إلى 32 عامًا في الذكاء الاصطناعي والبرمجة والأمن السيبراني وعلوم البيانات والفنون الرقمية، في جميع المحافظات وبالتعاون مع كبرى شركات التكنولوجيا.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/MCIT/Digilians_Initiative",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-002",
@@ -38,7 +40,9 @@
   "individual_allowed": true,
   "summary": "برنامج تدريبي احترافي مموّل بالكامل مدته ثمانية أشهر في مسارات الفنون الرقمية والأمن السيبراني وتحليل الأعمال وتطوير البرمجيات والذكاء الاصطناعي وعلوم البيانات، ولا يشترط التفرغ الكامل.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/MCIT/Digital_Egypt_Builders_Initiative",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-003",
@@ -58,7 +62,9 @@
   "individual_allowed": true,
   "summary": "منحة دراسية مجانية بالكامل لطلاب المدارس من الصف الأول الإعدادي إلى الصف الثاني الثانوي، بثلاثة برامج: أساسي وصيفي وتعلم ذاتي عبر الإنترنت.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/MCIT/Digital_Egypt_Cubs_Initiative",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-004",
@@ -78,7 +84,9 @@
   "individual_allowed": true,
   "summary": "برنامج مموّل بالكامل لطلاب الصف الرابع والخامس والسادس الابتدائي من سن 9 إلى 11 سنة في المدارس الحكومية والخاصة والتجريبية والأزهرية والدولية بجميع المحافظات.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/MCIT/Digital_Egypt_Marvels_Initiative",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-005",
@@ -99,7 +107,9 @@
   "individual_allowed": true,
   "summary": "مبادرة لتمكين الطلاب والخريجين عبر برنامج أساسي بسبعة مسارات تدريبية وبرنامج للمحترفين، بالتعاون مع شركات عالمية ومحلية.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/MCIT/Digital_Egypt_Pioneers_Initiative",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-006",
@@ -117,7 +127,9 @@
   "individual_allowed": false,
   "summary": "مبادرة مجانية لتنمية المهارات الرقمية لقيادات الجهاز الإداري للدولة من غير المتخصصين في تكنولوجيا المعلومات، بالتعاون مع الأكاديمية الوطنية للتدريب.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/MCIT/Digital_Egypt_Leaders_National_Initiative",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-007",
@@ -137,7 +149,9 @@
   "individual_allowed": true,
   "summary": "برنامج مدته ثلاثة أسابيع لأصحاب متلازمة داون من 18 إلى 35 عامًا لاستخدام أدوات الذكاء الاصطناعي وتنمية المهارات الرقمية والحياتية، بالتعاون مع سيتي كاريتاس ومؤسسة العاصم.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/MCIT/AI_Skills_for_People_with_Down_Syndrome",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-008",
@@ -158,7 +172,9 @@
   "individual_allowed": true,
   "summary": "مبادرة مشتركة مع منتدى الخمسين سيدة الأكثر تأثيرًا تستهدف طلاب السنة النهائية بالجامعة وحديثي التخرج، بجلسات حضورية وإلكترونية في المهارات الرقمية والمهنية والقيادية.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/MCIT/Masarak_L_Bokra",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-009",
@@ -179,7 +195,9 @@
   "individual_allowed": true,
   "summary": "برامج لتنمية المهارات الرقمية الأساسية لطلاب المدارس والجامعات وحديثي التخرج والباحثين عن عمل، منها مبادرة \"مجتمع رقمي آمن\" المجانية مع سيسكو للتعلم عن بُعد.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/MCIT/Basic_Digital_Skills_Development_Programs",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-010",
@@ -199,7 +217,9 @@
   "individual_allowed": true,
   "summary": "مبادرة لتدريب الشباب على مهارات العمل الحُر والعمل عن بُعد وزيادة فرصهم في الحصول على وظائف، بالشراكة مع عدد من منصات العمل الحُر.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/Freelancing_and_Remote_Work_Initiative",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-011",
@@ -219,7 +239,9 @@
   "individual_allowed": true,
   "summary": "برنامج مدته أربعة أشهر لتأهيل الخريجين الذين أتموا دراستهم الجامعية خلال العشرة أعوام الماضية في مسارات مثل تطوير الويب والتسويق الإلكتروني والأمن السيبراني والتصميم والرسوم المتحركة.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/Intensive_Code_Camp",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-012",
@@ -239,7 +261,9 @@
   "individual_allowed": true,
   "summary": "منحة دراسية مدتها تسعة أشهر تستهدف الخريجين الذين أتموا دراستهم الجامعية خلال الخمسة أعوام الماضية، بأكثر من 30 مسارًا تدريبيًا ونسبة توظيف لخريجيها تجاوزت 95%.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/Professional_Training_Program",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-013",
@@ -259,7 +283,9 @@
   "individual_allowed": true,
   "summary": "برنامج تدريبي للأطفال في الذكاء الاصطناعي والأمن السيبراني والأنظمة المدمجة والفنون الرقمية والتصميم المعماري، بمحاضرات تفاعلية وتدريبات عملية ومشاريع تطبيقية.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/Junior_Academy",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-014",
@@ -279,7 +305,9 @@
   "individual_allowed": true,
   "summary": "معسكرات تدريب صيفي مدتها شهر لطلاب الجامعات بهدف تعزيز جاهزيتهم لسوق العمل، وتستهدف تدريب نحو 20 ألف طالب جامعي سنويًا.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/Summer_Camps",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-015",
@@ -299,7 +327,9 @@
   "individual_allowed": true,
   "summary": "فرص دبلوم مهني ودرجة ماجستير لخريجي برنامج التدريب الاحترافي (9 أشهر) عبر شراكات مع جامعات دولية بارزة مثل جامعة بادربورن.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/Joint_Master_Degree",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-016",
@@ -319,7 +349,9 @@
   "individual_allowed": true,
   "summary": "مبادرة \"تعلّم الآن وادفع غدًا\" لتأهيل حديثي التخرج في تكنولوجيا المعلومات؛ يغطي بنك ناصر الاجتماعي تكلفة التدريب مقدمًا ويسددها المتدرب بأقساط بدون فوائد على ثلاث سنوات تبدأ بعد حصوله على عمل، ومدة البرنامج ستة أشهر.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/Wazeefa_Tech",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-017",
@@ -340,7 +372,9 @@
   "individual_allowed": true,
   "summary": "برنامج تدريبي مدته تسعة أشهر في التعلم الآلي والذكاء الاصطناعي يجمع بين الأساسيات النظرية والأدوات والتطبيقات العملية.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/AI_Training_Program",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-018",
@@ -360,7 +394,9 @@
   "individual_allowed": true,
   "summary": "برنامج لتوفير التعليم الأساسي في علوم الكمبيوتر وتكنولوجيا المعلومات لجميع طلاب الجامعة الجدد في معاهد التعليم العالي المصرية.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/ITEgypt_101",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-019",
@@ -380,7 +416,9 @@
   "individual_allowed": true,
   "summary": "مبادرة مع منصة Pluralsight لتقديم مسارات تدريبية على منصة مهارة-تك، تستهدف طلاب السنة الأخيرة بالجامعات المصرية وخاصة الهندسة والحاسبات والمعلومات والعلوم قسم حاسب آلي.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/ITI_Tech_Leaps",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-020",
@@ -401,7 +439,9 @@
   "individual_allowed": true,
   "summary": "برنامج مدته ثلاثة أشهر بالتعاون مع منصة EYouth لتأهيل الشباب من 18 عامًا من الطلاب والخريجين للمنافسة في سوق العمل الحُر، بجلسات استشارية يومية وندوات أسبوعية.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITIDA/ITIDA_Gigs",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-021",
@@ -421,7 +461,9 @@
   "individual_allowed": true,
   "summary": "برنامج أُطلق عام 2017 لإعداد كوادر للعمل في قطاع التعهيد عبر تزويد الشباب بالمهارات التقنية واللغوية والمهنية المطلوبة في سوق العمل.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITIDA/Train_to_Hire_for_BPO_and_ITO",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-022",
@@ -441,7 +483,9 @@
   "individual_allowed": true,
   "summary": "برنامج ينفَّذ في إطار مبادرة \"مصر تصنع الإلكترونيات\" لإعداد كفاءات في أشباه الموصّلات والأنظمة المدمجة.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITIDA/Train_to_Hire_for_Electronics",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-023",
@@ -461,7 +505,9 @@
   "individual_allowed": true,
   "summary": "برنامج لتطوير مهارات اللغة الألمانية للشباب الباحث عن عمل بالتعاون مع معهدي DFA وKomet وفي إطار التعاون مع GIZ، ويستهدف الخريجين حتى سن 30 عامًا وطلاب السنة النهائية.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITIDA/UP4JOBS_Training_Program",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-024",
@@ -481,7 +527,9 @@
   "individual_allowed": true,
   "summary": "منحة مجانية عبر أكاديمية افتراضية لتدريب الشباب على مهارات المستقبل في تطبيقات الويب وعلوم البيانات والتسويق الرقمي، تستمر سبعة إلى ثمانية أسابيع وتستهدف تدريب 200 ألف شاب.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITIDA/Egypt_Future_Work_is_Digital",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-025",
@@ -501,7 +549,9 @@
   "individual_allowed": true,
   "summary": "تدريب عملي مجاني في أحدث مجالات التكنولوجيا لطلاب الجامعات الذين أتموا السنة الأولى أو الثانية أو الثالثة، ويقدَّم منذ عام 2014.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITIDA/Student_Summer_Training",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-026",
@@ -521,7 +571,9 @@
   "individual_allowed": null,
   "summary": "برنامج لدعم مشاريع التخرج لطلاب السنة الأخيرة بكليات الهندسة وعلوم الحاسب، ضمن مبادرة دعم التعاون بين الشركات والجهات البحثية.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITIDA/Graduation_Projects_Support",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-027",
@@ -542,7 +594,9 @@
   "individual_allowed": true,
   "summary": "برنامج مدته تسعة أشهر لتدريب ذوي التنوع العصبي دون الثلاثين من خريجي أو طلاب السنة النهائية في تخصصات STEM وتأهيلهم لمسارات مهنية في قطاع التكنولوجيا.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ITIDA/ITIDA_DXC_Dandelion_Program",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-028",
@@ -562,7 +616,9 @@
   "individual_allowed": true,
   "summary": "برنامج تدريبي مكثف مدته ستة أشهر لتمكين حديثي التخرج من الجامعات المصرية في الأمن السيبراني وDevOps وشبكات الاتصالات، بالتعاون مع شركات تكنولوجية محلية وعالمية.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/NTI/Digital_Egypt_Youth_CIT_Career_Launch",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-029",
@@ -582,7 +638,9 @@
   "individual_allowed": true,
   "summary": "منحة مدتها أربعة أشهر للخريجين خلال السنوات الخمس الأخيرة بالتعاون مع أكثر من 90 شركة، وتشمل شهرًا من التدريب الوظيفي داخل الشركات بواقع 120 ساعة.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/NTI/Digital_Egypt_Youth_HireReady_Initiative",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-030",
@@ -603,7 +661,9 @@
   "individual_allowed": true,
   "summary": "برامج لرفع المهارات والقدرات بالتعاون مع كبرى الشركات، تستهدف تأهيل نحو 8000 متدرب سنويًا من طلاب الجامعات والخريجين.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/NTI/Digital_Egypt_Youth_Upskilling_Programs",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-031",
@@ -621,7 +681,9 @@
   "individual_allowed": true,
   "summary": "برنامج وطني لتمكين غير المتخصصين من استخدام تقنيات الذكاء الاصطناعي، يتضمن 36 ساعة تدريب تفاعلي وأربع ساعات لمشروع تطبيقي على مدار شهر.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/NTI/Artificial_Intelligence_Ambassadors_Program",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-032",
@@ -642,7 +704,9 @@
   "individual_allowed": true,
   "summary": "برنامج من ثلاث مراحل: للنشء من 10 إلى 17 سنة، ولطلاب الجامعات والمعاهد، ولشباب الخريجين، ويُنظَّم بمراكز إبداع مصر الرقمية في المحافظات.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/NTI/Cybersecurity_Superhero_Academy_for_Juniors_and_Youth",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-033",
@@ -663,7 +727,9 @@
   "individual_allowed": true,
   "summary": "أكاديمية بالشراكة بين المعهد القومي للاتصالات وهواوي لبناء القدرات الرقمية لطلاب الجامعات والخريجين، تستهدف تدريب 15 ألف متدرب خلال خمس سنوات بواقع 3000 سنويًا.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/NTI/Egyptian_Talents_Academy",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-034",
@@ -683,7 +749,9 @@
   "individual_allowed": true,
   "summary": "تدريب صيفي مدته أربعة أسابيع بواقع 120 ساعة، منها 30 ساعة لمهارات العمل الحُر والمهارات الشخصية و90 ساعة في مجالات تكنولوجية متقدمة، ويستهدف 10 آلاف طالب سنويًا.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/NTI/Summer_Internships_Program",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-035",
@@ -703,7 +771,9 @@
   "individual_allowed": true,
   "summary": "مبادرة لتمويل المهنيين المستقلين من خريجي ومتدربي مبادرات وزارة الاتصالات بقروض ميسّرة لشراء حاسوب محمول بحد أقصى 65 ألف جنيه لمدة عامين وخصم 50% على المصروفات الإدارية.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/NTI/ProGIG_Initiative",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-036",
@@ -721,7 +791,9 @@
   "individual_allowed": true,
   "summary": "دبلوم في هندسة المعلومات والاتصالات معتمد من المجلس الأعلى للجامعات لرفع الكفاءة العلمية والتطبيقية للمهندسين العاملين في قطاع الاتصالات، ويشمل ثلاثة فصول دراسية ومشروع تخرج.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/NTI/Postgraduate_Diploma",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-037",
@@ -739,7 +811,9 @@
   "individual_allowed": true,
   "summary": "برنامج أكاديمية سيسكو للشبكات الذي يقدمه المعهد القومي للاتصالات منذ 2001، وهو معتمد كمركز إقليمي ومحلي ومركز لتدريب المدربين في الشرق الأوسط وأفريقيا.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/NTI/NTI_Cisco_Academy",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-038",
@@ -759,7 +833,9 @@
   "individual_allowed": true,
   "summary": "برنامج وطني لتأهيل 20 ألف شاب وشابة للمنافسة في أسواق العمل الحُر المحلية والدولية، يُنفَّذ عبر مراكز الاستدامة الرقمية في مختلف المحافظات.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ELCC/Youth_Enablement_for_Freelancing",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-039",
@@ -780,7 +856,9 @@
   "individual_allowed": true,
   "summary": "دورة مدتها ست ساعات لبناء القدرات الرقمية الأساسية والبحث عبر الإنترنت وإدارة البريد وكلمات المرور الآمنة وأساسيات الذكاء الاصطناعي، لطلاب المرحلة الثانوية والجمهور العام.",
   "source_url": "https://mcit.gov.eg/ar/Human_Capacity/ELCC/Digital_Awareness",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-040",
@@ -798,7 +876,9 @@
   "individual_allowed": null,
   "summary": "مبادرة وطنية أُطلقت عام 2019 برعاية البنك المركزي المصري والقطاع المصرفي لدعم الشركات الناشئة والصغيرة والمتوسطة في التصنيع والزراعة والتحول الرقمي عبر أدوات ابتكار ومراكز تطوير أعمال.",
   "source_url": "https://www.cbe.org.eg/ar/msmes-entrepreneurship/entrepreneurship/nilepreneurs",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-041",
@@ -818,7 +898,9 @@
   "individual_allowed": true,
   "summary": "مشروع لتوفير التمويل متناهي الصغر والخدمات المصرفية في القرى لتمكين المواطنين من إقامة مشاريع مدرة للدخل، بدأ بـ1413 قرية في 52 مركزًا بـ20 محافظة بالتعاون مع وزارة التخطيط وعدد من البنوك.",
   "source_url": "https://www.cbe.org.eg/ar/financial-inclusion/projects/haya-karima",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-042",
@@ -838,7 +920,9 @@
   "individual_allowed": true,
   "summary": "برنامج تمويل متناهي الصغر للفئات الأولى بالرعاية القادرة على العمل، بقيمة من 4 آلاف إلى 300 ألف جنيه، للسن من 21 إلى 65 سنة، ومدة سداد من سنة حتى 3 سنوات.",
   "source_url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D9%81%D8%A7%D8%AA%D8%AD%D8%A9-%D8%AE%D9%8A%D8%B1/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-043",
@@ -858,7 +942,9 @@
   "individual_allowed": true,
   "summary": "تمويل مشروعات متناهية الصغر للمرأة المصرية القادرة على العمل من سن 21 إلى 65 عامًا، بقيمة من 4 آلاف إلى 50 ألف جنيه، في أنشطة إنتاجية وتجارية وخدمية وصناعية ومنزلية.",
   "source_url": "https://nsb.gov.eg/ar/%D8%A7%D9%84%D9%85%D8%B3%D8%A6%D9%88%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/%D8%AA%D9%85%D9%88%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%B1%D8%A3%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D9%85%D8%B3%D8%AA%D9%88%D8%B1%D8%A9/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-044",
@@ -876,7 +962,9 @@
   "individual_allowed": true,
   "summary": "تمويل للمشروعات الصغيرة بقيمة تزيد عن 300 ألف جنيه وبحد أقصى 60 مليون جنيه للعميل الواحد، ومدة من سنة حتى خمس سنوات، لتشجيع الدخول إلى سوق العمل والدمج في الاقتصاد الرسمي.",
   "source_url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%AA%D9%85%D9%88%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9-%D8%A8%D8%AF%D8%A7%D9%8A%D8%AA%D9%87%D8%A7-%D9%81%D9%83%D8%B1%D8%A9/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-045",
@@ -894,7 +982,9 @@
   "individual_allowed": true,
   "summary": "تمويل مباشر للمشروعات الصغيرة والمتوسطة من أفرع الجهاز في جميع المحافظات، بنظام تقليدي أو متوافق مع الشريعة الإسلامية، ويشمل المنشآت الفردية والشركات في مختلف القطاعات.",
   "source_url": "https://www.msmeda.org.eg/pages/1004",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "الصفحة بتترسم بالجافاسكريبت — مفيش محتوى مقروء أقدر أتأكد منه"
  },
  {
   "id": "INIT-046",
@@ -914,7 +1004,9 @@
   "individual_allowed": true,
   "summary": "برنامج تدريبي مدته يوم واحد للشباب لتحليل القدرات والعمل على تنميتها بأدوات تحليل وألعاب هادفة، ويُطلب إلكترونيًا على المنصة أو بورقة في أقرب فرع للجهاز.",
   "source_url": "https://www.msmeda.org.eg/pages/2004",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "الصفحة بتترسم بالجافاسكريبت — مفيش محتوى مقروء أقدر أتأكد منه"
  },
  {
   "id": "INIT-047",
@@ -932,7 +1024,9 @@
   "individual_allowed": true,
   "summary": "برامج توجيه وإرشاد لرواد الأعمال المقبلين على إقامة مشروعات أو أصحاب مشروعات قائمة، عبر موجهين معتمدين من خبراء الجهاز، ببرامج طويلة ومتوسطة وقصيرة المدى.",
   "source_url": "https://www.msmeda.org.eg/pages/2005",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "الصفحة بتترسم بالجافاسكريبت — مفيش محتوى مقروء أقدر أتأكد منه"
  },
  {
   "id": "INIT-048",
@@ -952,7 +1046,9 @@
   "individual_allowed": true,
   "summary": "حزم خدمات غير مالية للمرأة لتشجيعها على إقامة المشروعات والتوسع فيها والتحول من القطاع غير الرسمي إلى الرسمي، وتيسير خدمات بدء وتطوير الأعمال.",
   "source_url": "https://www.msmeda.org.eg/pages/3009",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "الصفحة بتترسم بالجافاسكريبت — مفيش محتوى مقروء أقدر أتأكد منه"
  },
  {
   "id": "INIT-049",
@@ -970,7 +1066,9 @@
   "individual_allowed": false,
   "summary": "برنامج مسرّع لتسريع نمو الشركات الناشئة، والتقديم عبر زر \"انضم إلى تقدر\" الذي يحوّل إلى منصة Babele الشريك الاستراتيجي للبنك.",
   "source_url": "https://www.banquemisr.com/ar-EG/Pages/TEQDAR?sc_lang=ar-EG",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-050",
@@ -988,7 +1086,9 @@
   "individual_allowed": true,
   "summary": "مراكز لتطوير الأعمال تقدم خدمات غير مالية للمشروعات الصغيرة والمتوسطة ومتناهية الصغر ورواد الأعمال وتمكينهم من الحصول على التمويل، في فروع بمحافظات منها دمياط والمنوفية والأقصر والقاهرة وبني سويف وسوهاج.",
   "source_url": "https://www.banquemisr.com/ar-EG/Home/SMEs/Nilepreneures-Initiative",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-051",
@@ -1008,7 +1108,9 @@
   "individual_allowed": true,
   "summary": "فتح باب التقديم للالتحاق بالدفعة الخامسة من برنامج الدبلوماسية الشبابية، الذي تنفذه الوزارة لإعداد وتأهيل الكوادر الشبابية المصرية، وصفحة الإعلان تظهر بحالة \"التسجيل مفتوح\".",
   "source_url": "https://www.emys.gov.eg/ar/initiatives/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8-%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D9%81%D8%AA%D8%AD-%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D9%84%D9%84%D8%A7%D9%84%D8%AA%D8%AD%D8%A7%D9%82-%D8%A8%D8%A7%D9%84%D8%AF%D9%81%D8%B9%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9-%D9%85%D9%86-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D8%AF%D8%A8%D9%84%D9%88%D9%85%D8%A7%D8%B3%D9%8A%D8%A9-%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8%D9%8A%D8%A9",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-052",
@@ -1029,7 +1131,9 @@
   "individual_allowed": true,
   "summary": "البرنامج التأهيلي للنشء \"تيك تك\" يفتح موسمه السادس في 27 محافظة بلقاءات إلكترونية، بعد 22 ألف مستفيد في خمسة مواسم، ويستهدف 170 ألفًا في الموسم السادس.",
   "source_url": "https://www.emys.gov.eg/ar/initiatives/%D8%AA%D9%8A%D9%83-%D8%AA%D9%88%D9%83-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8-%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-053",
@@ -1049,7 +1153,9 @@
   "individual_allowed": true,
   "summary": "برنامج قومي لإعداد وتأهيل النشء والشباب للقيادة بجميع المحافظات، مع الإعلان عن مجالس إدارات المشروع القومي \"نادي القيادات الشبابية\"، والصفحة تظهر بحالة \"التسجيل مفتوح\".",
   "source_url": "https://www.emys.gov.eg/ar/initiatives/Egypt2025-Egypt2030-EGYPT",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-054",
@@ -1070,7 +1176,9 @@
   "individual_allowed": true,
   "summary": "مراحل الانتقاء والاختبارات لقبول دفعة جديدة في المشروع القومي للموهبة والبطل الأولمبي للموسم 2026/2027، والإعلان المنشور يخص محافظة السويس ويظهر بحالة \"التسجيل مفتوح\".",
   "source_url": "https://www.emys.gov.eg/ar/initiatives/%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3-%D9%85%D8%AD%D8%B7%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D9%84%D8%A8%D8%AD%D8%AB-%D8%B9%D9%86-%D8%A8%D8%B7%D9%84",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-055",
@@ -1090,7 +1198,9 @@
   "individual_allowed": true,
   "summary": "مشروع \"مسار.. من الاكتشاف إلى ما بعد الاعتزال\" لبناء منظومة متكاملة لحماية المواهب الرياضية المصرية وتأمين مستقبل الرياضيين، وصفحة الإعلان تظهر بحالة \"التسجيل مفتوح\".",
   "source_url": "https://www.emys.gov.eg/ar/initiatives/%D8%A5%D8%B7%D9%84%D8%A7%D9%82-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D9%85%D8%B3%D8%A7%D8%B1-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%87%D8%A8-%D9%88%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D9%8A%D9%86",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-056",
@@ -1110,7 +1220,9 @@
   "individual_allowed": true,
   "summary": "مساعدات نقدية شهرية مشروطة للأسر والأفراد الأكثر احتياجًا، تُمنح بناءً على نتائج البحث الاجتماعي الميداني ووفقًا لمؤشرات الاستهداف.",
   "source_url": "https://www.moss.gov.eg/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d8%ad%d9%85%d8%a7%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%8a%d8%a9/%d8%a8%d8%b1%d9%86%d8%a7%d9%85%d8%ac-%d8%a7%d9%84%d8%af%d8%b9%d9%85-%d8%a7%d9%84%d9%86%d9%82%d8%af%d9%8a-%d8%a7%d9%84%d9%85%d8%b4%d8%b1%d9%88%d8%b7-%d8%aa%d9%83%d8%a7%d9%81%d9%84-%d9%88%d9%83%d8%b1%d8%a7%d9%85%d8%a9-%d8%a7%d9%84%d8%a5%d8%af%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d9%85%d8%a9-%d9%84%d9%84%d8%af%d8%b9%d9%85-%d8%a7%d9%84%d9%86%d9%82%d8%af%d9%8a/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-057",
@@ -1130,7 +1242,9 @@
   "individual_allowed": true,
   "summary": "خدمة لمساعدة المستفيدين من الدعم النقدي القادرين على العمل على الاستقلال الاقتصادي، عبر التدريب والتأهيل والمساعدة في الحصول على فرصة عمل ودعم المشروعات والأصول الإنتاجية.",
   "source_url": "https://www.moss.gov.eg/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d8%ad%d9%85%d8%a7%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%8a%d8%a9/%d8%a7%d9%84%d8%aa%d9%85%d9%83%d9%8a%d9%86-%d8%a7%d9%84%d8%a7%d9%82%d8%aa%d8%b5%d8%a7%d8%af%d9%8a-%d8%a7%d9%84%d8%a5%d8%af%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d9%85%d8%a9-%d9%84%d9%84%d8%af%d8%b9%d9%85-%d8%a7%d9%84%d8%b9%d9%8a%d9%86%d9%8a/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-058",
@@ -1150,7 +1264,9 @@
   "individual_allowed": true,
   "summary": "مشروع تدريبي مهني طويل المدى ببرامج منها المساحة والخرائط والتشييد والبناء والديكور والشبكات وأمن المعلومات وتصميم الجرافيك والبرمجة وصيانة الحاسب وإدارة المبيعات والتسويق الإلكتروني ومركز الاتصالات ورعاية المسنين، والتسجيل عبر المنصة بحساب متدرب.",
   "source_url": "https://mehany.manpower.gov.eg/programs",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-059",
@@ -1170,7 +1286,9 @@
   "individual_allowed": true,
   "summary": "منحة تغطي كافة المصروفات الدراسية والإعاشة طوال فترة الدراسة حتى التخرج في الجامعات الأهلية، في تخصصات منها الطب والهندسة والحاسبات والذكاء الاصطناعي والتمريض والطب البيطري.",
   "source_url": "https://futurescholars.mohesr.gov.eg/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "صفحة المصدر مش بترد من السيرفر — مش قادر أتأكد"
  },
  {
   "id": "INIT-060",
@@ -1190,7 +1308,9 @@
   "individual_allowed": true,
   "summary": "منحة تغطي كافة المصروفات الدراسية بالجامعات الأهلية المتميزة، لطلاب الثانوية العامة من المدارس الحكومية والتجريبية أو ما يعادلها من STEM ومدارس النيل من الدور الأول بشرط استحقاق اجتماعي مثبت.",
   "source_url": "https://egyaid-nsb.mohesr.gov.eg/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ إغلاق معلن على صفحة المصدر"
  },
  {
   "id": "INIT-061",
@@ -1210,7 +1330,9 @@
   "individual_allowed": true,
   "summary": "منحة دراسية ممولة بالكامل لنحو 50 طالبًا مصريًا متفوقًا للتعليم الجامعي في جامعات مصرية رائدة، وكان آخر موعد للتقديم 14 أغسطس 2026 الساعة 5 مساءً.",
   "source_url": "https://sawirisfoundation.org/ar/scholarships/sds/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": "2026-08-14",
+  "closes_note": "صفحة ساويرس: «آخر موعد للتقديم: 14 أغسطس 2026 – الساعة 5 مساءً»"
  },
  {
   "id": "INIT-062",
@@ -1230,7 +1352,9 @@
   "individual_allowed": true,
   "summary": "منحة دراسية ممولة بالكامل لخريجي الثانوية العامة المتفوقين للتعليم الجامعي في المجالات التكنولوجية بجامعات مصرية، والتقديم كان متاحًا حتى 22 أغسطس 2026.",
   "source_url": "https://sawirisfoundation.org/ar/scholarships/tech-start/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": "2026-08-22",
+  "closes_note": "صفحة ساويرس: «التقديم متاح حتى 22 أغسطس 2026»"
  },
  {
   "id": "INIT-063",
@@ -1251,7 +1375,9 @@
   "individual_allowed": true,
   "summary": "عشر منح دراسية لطلاب وطالبات ذوي الإعاقة من خريجي الثانوية العامة للالتحاق بجامعات مرموقة داخل مصر والحصول على البكالوريوس، والتقديم كان متاحًا حتى 18 أغسطس 2026.",
   "source_url": "https://sawirisfoundation.org/ar/scholarships/pwds/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": "2026-08-18",
+  "closes_note": "صفحة ساويرس: «التقديم متاح حتى 18 أغسطس 2026 – الساعة 5:00 مساءً»"
  },
  {
   "id": "INIT-064",
@@ -1272,7 +1398,9 @@
   "individual_allowed": true,
   "summary": "منح دراسية مقدمة من جامعات المملكة المتحدة للطلاب في مصر، بقيمة لا تقل عن 10 آلاف جنيه إسترليني كرسوم دراسية لدورة دراسات عليا لمدة عام، وتقدم 49 جامعة 200 منحة هذا العام؛ الموعد النهائي يختلف حسب كل جامعة.",
   "source_url": "https://www.britishcouncil.org.eg/study-uk/scholarships/great",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "صفحة المجلس الثقافي البريطاني: الموعد النهائي بيختلف حسب كل جامعة — مفيش تاريخ واحد معلن"
  },
  {
   "id": "INIT-065",
@@ -1280,7 +1408,7 @@
   "organizer": "المجلس الثقافي البريطاني (British Council)",
   "organizer_type": "international",
   "kind": "grant",
-  "status": null,
+  "status": "closed",
   "beneficiary": [
    "women"
   ],
@@ -1292,7 +1420,9 @@
   "individual_allowed": true,
   "summary": "منح للنساء في مجالات العلوم والتكنولوجيا والهندسة والرياضيات لسد الفجوة بين الجنسين في هذه المجالات، ضمن برامج المجلس الثقافي البريطاني في مصر.",
   "source_url": "https://www.britishcouncil.org.eg/education/science/women-stem-scholarships",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "الصفحة بتقول: باب التقديم لدفعة ٢٠٢٦–٢٠٢٧ أُغلق الآن"
  },
  {
   "id": "INIT-066",
@@ -1300,7 +1430,7 @@
   "organizer": "هيئة فولبرايت في مصر",
   "organizer_type": "international",
   "kind": "grant",
-  "status": null,
+  "status": "closed",
   "beneficiary": [
    "graduates"
   ],
@@ -1312,7 +1442,9 @@
   "individual_allowed": true,
   "summary": "منح ماجستير ممولة بالكامل للخريجين الجامعيين للدراسة في الولايات المتحدة لمدة أقصاها عامان، وجميع التخصصات مؤهلة، بشرط الجنسية المصرية والإقامة في مصر خلال مراحل التقديم والاختيار.",
   "source_url": "https://fulbright-egypt.org/program/student/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "الدورة الحالية مقفولة: الصفحة بتقول التقديم لدورة ٢٠٢٨–٢٠٢٩ هيفتح فبراير ٢٠٢٧؛ خانة الموعد في جدول الدورة فاضية"
  },
  {
   "id": "INIT-067",
@@ -1332,7 +1464,9 @@
   "individual_allowed": true,
   "summary": "أكاديمية طورها فريق الاستدامة بشركة ڤودافون مصر لتقديم برامج تدريبية متخصصة في تطوير المهارات وريادة الأعمال للشباب المصري، مبنية على الخبرات الوظيفية للشركة.",
   "source_url": "https://web.vodafone.com.eg/ar/vodafone-academy",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "صفحة تعريفية عن أكاديمية ڤودافون — مفيش إعلان تقديم ولا تاريخ"
  },
  {
   "id": "INIT-068",
@@ -1350,7 +1484,9 @@
   "individual_allowed": true,
   "summary": "حزمة احتضان لأصحاب خطط العمل والنماذج الأولية في حاضنات المركز، والتقديم متاح في أي وقت خلال العام، وتشمل تمويلًا بقيمة 480 ألف جنيه.",
   "source_url": "https://tiec.gov.eg/arabic/Programs/Start-IT/Pages/default.aspx",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "صفحة المصدر مش بترد من السيرفر — مش قادر أتأكد"
  },
  {
   "id": "INIT-069",
@@ -1370,7 +1506,9 @@
   "individual_allowed": null,
   "summary": "أول مسرّع أعمال مصري متخصص في الشركات الناشئة في التقنية المالية (FinTech)، تنفذه Flat6Labs بالشراكة مع باركليز مصر لتسريع نمو الشركات في هذا القطاع.",
   "source_url": "https://flat6labs.com/program/1864-accelerator/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مفيش تاريخ — الصفحة فيها زرار Apply Now عام بس"
  },
  {
   "id": "INIT-070",
@@ -1388,7 +1526,9 @@
   "individual_allowed": null,
   "summary": "برنامج تسريع تنفذه Flat6Labs مع أكاديمية ريادة الأعمال بدعم SANAD لتمكين ريادة الأعمال وتطوير الأفكار المبتكرة والوصول بها إلى مرحلة النمو في مجال التكنولوجيا الزراعية.",
   "source_url": "https://flat6labs.com/program/themar/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "الصفحة بتقول باب التقديم هيتعلن على القنوات الرسمية — مفيش إعلان مفتوح"
  },
  {
   "id": "INIT-071",
@@ -1396,7 +1536,7 @@
   "organizer": "Flat6Labs وشركة شل",
   "organizer_type": "private",
   "kind": "funding",
-  "status": null,
+  "status": "open",
   "beneficiary": null,
   "coverage": null,
   "deadline": null,
@@ -1406,7 +1546,9 @@
   "individual_allowed": null,
   "summary": "برنامج مشترك بين Flat6Labs وشل لدعم المواهب الريادية والابتكار في مصر وتمكين رواد الأعمال الطموحين.",
   "source_url": "https://flat6labs.com/program/shell-intilaaqah-egypt/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "الصفحة: OPEN APPLICATIONS — التقديم مفتوح للشركات الناشئة"
  },
  {
   "id": "INIT-072",
@@ -1426,7 +1568,9 @@
   "individual_allowed": true,
   "summary": "شبكة EFE تدرب الشباب وتربطهم بسوق العمل؛ مكتب مصر ضمن شبكة المنظمة الإقليمية التي تقدم برامج تأهيل وتوظيف للشباب.",
   "source_url": "https://www.efe.org/network/efe-egypt",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "صفحة تعريفية — مفيش إعلان تقديم ولا تاريخ"
  },
  {
   "id": "INIT-073",
@@ -1446,7 +1590,9 @@
   "individual_allowed": null,
   "summary": "برنامج مدته أربعة أشهر يساعد رواد الأعمال على تصميم وتنمية الشركات الناشئة التقنية القائمة على الابتكار، بمنهجية ريادة أعمال قائمة على الأدلة.",
   "source_url": "https://business.aucegypt.edu/research/centers/vlab/programs/startup-accelerator",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "زرار Apply Now بس — مفيش موعد إغلاق معلن"
  },
  {
   "id": "INIT-074",
@@ -1466,7 +1612,9 @@
   "individual_allowed": true,
   "summary": "مركز أُسس عام 1997 لرفع مهارات الشباب ومساعدتهم على إيجاد فرص عمل بعد اجتياز برنامج تدريب التوعية المهنية.",
   "source_url": "https://www.orange.eg/ar/about/company-overview/social-responsibility/initiative-200hands/trained-employed/maadi-ytc",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "مركز تدريب — مفيش إعلان تقديم ولا تاريخ"
  },
  {
   "id": "INIT-075",
@@ -1486,7 +1634,9 @@
   "individual_allowed": true,
   "summary": "برامج تعليمية تجريبية في الثقافة المالية والجاهزية للعمل وريادة الأعمال وSTEM والتكنولوجيا، لتأهيل الشباب للمشاركة في تنميته الاقتصادية وخدمة مجتمعه.",
   "source_url": "https://injaz-egypt.org/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "لينك المصدر صفحة رئيسية — مفيش موعد تقديم"
  },
  {
   "id": "INIT-076",
@@ -1494,7 +1644,7 @@
   "organizer": "المجلس الثقافي البريطاني – الحكومة البريطانية",
   "organizer_type": "international",
   "kind": "grant",
-  "status": null,
+  "status": "closed",
   "beneficiary": [
    "graduates"
   ],
@@ -1506,7 +1656,9 @@
   "individual_allowed": true,
   "summary": "برنامج منح الحكومة البريطانية الممول من وزارة الخارجية والكومنولث والمنظمات الشريكة، يُمنح للمتميزين ذوي القدرات القيادية من جميع أنحاء العالم لمتابعة الدراسة في المملكة المتحدة.",
   "source_url": "https://www.britishcouncil.org.eg/study-uk/scholarships/chevening-scholarships",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "موقع تشيفنينج الرسمي (chevening.org/egypt): التقديم مغلق لدفعة ٢٠٢٧–٢٠٢٨ — مفيش تاريخ منشور"
  },
  {
   "id": "INIT-077",
@@ -1527,7 +1679,9 @@
   "individual_allowed": true,
   "summary": "أميديست مصر تقدم دورات لغة إنجليزية واختبارات معتمدة دوليًا ومنحًا دراسية وبرامج لبناء المسار المهني للطلاب والخريجين.",
   "source_url": "https://amideast.org/egypt/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "لينك المصدر صفحة رئيسية لأميديست — مفيش موعد"
  },
  {
   "id": "INIT-078",
@@ -1547,7 +1701,9 @@
   "individual_allowed": true,
   "summary": "منظمة تعمل مع رواد الأعمال الاجتماعيين والمبتكرين في مصر على تشكيل مشروعاتهم الاجتماعية والتحقق منها وتنميتها، عبر بناء القدرات.",
   "source_url": "https://www.nahdetelmahrousa.org/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "صفحة تعريفية — مفيش موعد تقديم"
  },
  {
   "id": "INIT-079",
@@ -1567,7 +1723,9 @@
   "individual_allowed": true,
   "summary": "منصة تعليمية مصرية تربط المتعلمين بمعرفة مرتبطة بالصناعة ومدربين خبراء وتجارب تعلم عملية، وتقدم دورات تدريبية في مسارات متعددة.",
   "source_url": "https://eyouthlearning.com/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "منصة تعليمية مستمرة — مفيش موعد تقديم"
  },
  {
   "id": "INIT-080",
@@ -1585,7 +1743,9 @@
   "individual_allowed": true,
   "summary": "فتح باب التقدم لجائزة ساويرس الثقافية في دورتها الـ22 على فروع الجائزة، ومنها جائزة أفضل عمل روائي ومجموعة قصصية، وكان آخر موعد للتقدم الثلاثاء 28 يوليو 2026.",
   "source_url": "https://sawirisfoundation.org/ar/events/%d8%ac%d8%a7%d8%a6%d8%b2%d8%a9-%d8%b3%d8%a7%d9%88%d9%8a%d8%b1%d8%b3-%d8%a7%d9%84%d8%ab%d9%82%d8%a7%d9%81%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d8%a9-22/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": "2026-07-28",
+  "closes_note": "صفحة ساويرس: «يمكنكم التقدم … حتى يوم الثلاثاء الموافق 28 يوليو 2026»"
  },
  {
   "id": "INIT-081",
@@ -1606,7 +1766,9 @@
   "individual_allowed": true,
   "summary": "برامج منح سنوية لمراحل التعليم العالي في جامعات داخل مصر وخارجها، تشمل التعليم التنفيذي للقيادات من القطاعين العام والخاص والبرامج الجامعية وبرامج الدراسات العليا ودعم البرامج التأهيلية لطلاب الثانوية.",
   "source_url": "https://sawirisfoundation.org/ar/scholarship-type/higher-education-scholarships-ar/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "صفحة قائمة منح — مفيش موعد معلن"
  },
  {
   "id": "INIT-082",
@@ -1627,7 +1789,9 @@
   "individual_allowed": true,
   "summary": "برنامج محاكاة شركة مدته 30 ساعة يقدم لطلاب المدارس الثانوية تعليمًا رياديًا عمليًا عبر مناهج إنجاز، ينفذه مدربون أو مدرسو الأعمال داخل المدارس.",
   "source_url": "https://www.injaz-egypt.org/copy-of-university-programs",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "لينك المصدر صفحة رئيسية — مفيش موعد"
  },
  {
   "id": "INIT-083",
@@ -1647,7 +1811,9 @@
   "individual_allowed": null,
   "summary": "حاضنة للمشروعات الاجتماعية المبتكرة في مراحلها المبكرة، تدعم رواد الأعمال الاجتماعيين من مرحلة الفكرة حتى مرحلة النمو والتوسع، في قطاعات منها الطاقة النظيفة وإدارة المخلفات والمياه.",
   "source_url": "https://nahdetelmahrousa.org/?page_id=78599",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "صفحة تعريفية للحاضنة — مفيش موعد"
  },
  {
   "id": "INIT-084",
@@ -1667,7 +1833,9 @@
   "individual_allowed": true,
   "summary": "كرتونة طعام جاف شهرية تقدمها مؤسسة بنك الطعام المصري للحالات والأسر المستحقة التي تم دراستها مسبقًا، وتستهدف الأم المعيلة وكبار السن والطلبة الوافدين وغيرهم.",
   "source_url": "https://www.efb.eg/ar/program/monthly-feeding-program",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "برنامج مستمر — مفيش موعد تقديم"
  },
  {
   "id": "INIT-085",
@@ -1687,7 +1855,9 @@
   "individual_allowed": true,
   "summary": "أول سوبر ماركت خيري في الشرق الأوسط، يستبدل الكرتونة الشهرية بتجربة تسوق تتيح للأسر المستحقة حرية اختيار المنتجات التي تحتاجها.",
   "source_url": "https://www.efb.eg/ar/program/free-mart",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "برنامج مستمر — مفيش موعد تقديم"
  },
  {
   "id": "INIT-086",
@@ -1705,7 +1875,9 @@
   "individual_allowed": true,
   "summary": "دعم إنشاء المشروعات الصغيرة أو التوسع فيها أو إدارتها عبر تقديم دعم عيني أو مالي لأصحاب المشروعات الصغيرة، للمساهمة في تحسين قدراتهم وتوفير فرص عمل.",
   "source_url": "https://sawirisfoundation.org/ar/programs/developing-small-enterprises-program/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "صفحة تعريفية — مفيش موعد"
  },
  {
   "id": "INIT-087",
@@ -1725,7 +1897,9 @@
   "individual_allowed": true,
   "summary": "منح وبرامج تبادل للشباب في مصر لمتابعة الدراسة الجامعية في الولايات المتحدة أو في مؤسسات على الطراز الأمريكي بمنطقة الشرق الأوسط، ومنها منحة ساويرس للتفوق.",
   "source_url": "https://www.amideast.org/egypt/find-a-scholarship/undergraduate-study",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "لينك المصدر بيرجع للصفحة الرئيسية — مفيش موعد"
  },
  {
   "id": "INIT-088",
@@ -1745,7 +1919,9 @@
   "individual_allowed": true,
   "summary": "برامج تبادل ثقافي وتطوع للمصريين والمقيمين من سن 18 إلى 30 عامًا للتعرف على ثقافات منطقة البحر المتوسط.",
   "source_url": "https://myfmed.org/myf-internship-program/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "الصفحة بتقول سجّل الآن (أولوية للأسبق) — مفيش تاريخ إغلاق، والصفحة قديمة (بتتكلم عن ٢٠٢٤)"
  },
  {
   "id": "INIT-089",
@@ -1753,7 +1929,7 @@
   "organizer": "Mediterranean Youth Foundation (MYF)",
   "organizer_type": "international",
   "kind": "training",
-  "status": null,
+  "status": "closed",
   "beneficiary": [
    "youth"
   ],
@@ -1765,7 +1941,9 @@
   "individual_allowed": true,
   "summary": "برنامج تدريبي للشباب من منطقة البحر المتوسط، والنسخة المنشورة على الموقع بسعر 550 يورو للمشارك.",
   "source_url": "https://myfmed.org/mediterranean-youth-academy-mya/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": "2026-05-31",
+  "closes_note": "Call for Applicants للنسخة الخامسة: ٧ أبريل – ٣١ مايو ٢٠٢٦"
  },
  {
   "id": "INIT-090",
@@ -1785,7 +1963,9 @@
   "individual_allowed": true,
   "summary": "برنامج لبناء مجتمعات آمنة بخدمات تنشئة وتنمية للأطفال، يحمي الأطفال من العنف والإساءة والإقصاء والاستغلال.",
   "source_url": "https://www.caritas-egypt.org/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "لينك المصدر صفحة رئيسية (موقع كاريتاس الجديد لسه مش منشور) — مفيش موعد"
  },
  {
   "id": "INIT-091",
@@ -1805,7 +1985,9 @@
   "individual_allowed": true,
   "summary": "برنامج يساعد النساء والفتيات على مواجهة الصور النمطية السلبية ومكافحة العنف القائم على النوع الاجتماعي والممارسات الضارة.",
   "source_url": "https://www.caritas-egypt.org/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "لينك المصدر صفحة رئيسية (موقع كاريتاس الجديد لسه مش منشور) — مفيش موعد"
  },
  {
   "id": "INIT-092",
@@ -1825,7 +2007,9 @@
   "individual_allowed": true,
   "summary": "برنامج لإعداد شباب واعٍ يقود مبادرات فردية ومجتمعية للتنمية المجتمعية.",
   "source_url": "https://www.caritas-egypt.org/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "لينك المصدر صفحة رئيسية (موقع كاريتاس الجديد لسه مش منشور) — مفيش موعد"
  },
  {
   "id": "INIT-093",
@@ -1845,7 +2029,9 @@
   "individual_allowed": true,
   "summary": "برنامج لدمج الأشخاص ذوي الإعاقة في المجتمع وتأمين حقوقهم التعليمية والاقتصادية والاجتماعية.",
   "source_url": "https://www.caritas-egypt.org/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "لينك المصدر صفحة رئيسية (موقع كاريتاس الجديد لسه مش منشور) — مفيش موعد"
  },
  {
   "id": "INIT-094",
@@ -1865,7 +2051,9 @@
   "individual_allowed": true,
   "summary": "برنامج لتحسين سبل معيشة الأسر منخفضة الدخل وغير العاملين عبر قروض صغيرة لمساعدتهم على تجاوز الفقر.",
   "source_url": "https://www.caritas-egypt.org/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "لينك المصدر صفحة رئيسية (موقع كاريتاس الجديد لسه مش منشور) — مفيش موعد"
  },
  {
   "id": "INIT-095",
@@ -1885,7 +2073,9 @@
   "individual_allowed": true,
   "summary": "دعم اللاجئين والمهاجرين للاندماج والوصول إلى التعليم والرعاية الصحية والعمل والدعم النفسي والاجتماعي.",
   "source_url": "https://www.caritas-egypt.org/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "لينك المصدر صفحة رئيسية (موقع كاريتاس الجديد لسه مش منشور) — مفيش موعد"
  },
  {
   "id": "INIT-096",
@@ -1903,7 +2093,9 @@
   "individual_allowed": true,
   "summary": "رعاية وتأهيل المتأثرين بالإدمان أو فيروس نقص المناعة أو كبار السن أو أسر الموقوفين، ومكافحة الوصم الذي يواجهونه.",
   "source_url": "https://www.caritas-egypt.org/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "لينك المصدر صفحة رئيسية (موقع كاريتاس الجديد لسه مش منشور) — مفيش موعد"
  },
  {
   "id": "INIT-097",
@@ -1923,7 +2115,9 @@
   "individual_allowed": true,
   "summary": "باب للتطوع يفتح للشباب المشاركة المباشرة في العمل المجتمعي داخل المجتمعات الحضرية والريفية التي تعمل فيها المؤسسة.",
   "source_url": "https://www.caritas-egypt.org/",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "لينك المصدر صفحة رئيسية (موقع كاريتاس الجديد لسه مش منشور) — مفيش موعد"
  },
  {
   "id": "INIT-098",
@@ -1943,7 +2137,9 @@
   "individual_allowed": true,
   "summary": "برنامج يوفّر لمعلمي العربية كلغة أجنبية فرصة تدريس العربية لطلاب المدارس الأمريكية لمدة عام، مع التعرف على مناهج وأساليب التدريس الأمريكية وتطوير اللغة الإنجليزية.",
   "source_url": "https://www.amideast.org/egypt/find-a-scholarship/professional/teachers-of-critical-languages-tclp%E2%80%94egypt",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "لينك المصدر بيرجع للصفحة الرئيسية — مفيش موعد"
  },
  {
   "id": "INIT-099",
@@ -1963,6 +2159,8 @@
   "individual_allowed": true,
   "summary": "أنشطة تحسين سبل العيش لغير المصريين لمساعدتهم على التكيف في المجتمع، تشمل مساعدات مالية وعينية للفئات الأكثر فقرًا وتوزيعها.",
   "source_url": "https://egyptianrc.org/ar/project-info/3",
-  "checked_at": "2026-12-23"
+  "checked_at": "2026-12-23",
+  "closes_at": null,
+  "closes_note": "برنامج مستمر — مفيش موعد تقديم"
  }
 ]
