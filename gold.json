@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23T23:59:00+02:00",
+ "as_of": "2026-12-24T06:03:00+02:00",
  "source": "iSagha",
  "source_url": "https://market.isagha.com/prices",
  "karat": {
@@ -29,8 +29,8 @@
   "sell": 45000.0
  },
  "ounce_usd": {
-  "buy": 3625.49,
-  "sell": 3626.09
+  "buy": 3635.22,
+  "sell": 3635.56
  },
  "note": "شراء = سعر التاجر لما يشتري منك · بيع = سعر التاجر لما يبيع لك",
  "types": [
@@ -459,14 +459,14 @@
    "count": 0,
    "min_price": null,
    "max_price": null,
-   "note": "مفيش سعر منشور على أي مصدر قدرت أقراه (آي صاغة والجلا مش بيبيعوا ليرات)"
+   "note": "مفيش سعر منشور على مصدر قدرت أقراه"
   }
  ],
  "types_source": "iSagha marketplace listings",
  "types_source_url": "https://market.isagha.com/products?category=gold-bars",
- "types_read_at": "2026-12-24T00:32+02:00",
- "types_note": "كل نوع: عدد العروض المنشورة + أقل وأعلى سعر منشور (مش متوسط ومش محسوب من وزن) + أمثلة بلينكها",
+ "types_read_at": "2026-12-24T06:04+02:00",
+ "types_note": "كل نوع: عدد العروض المنشورة + أقل وأعلى سعر منشور (مش متوسط ومش محسوب من وزن)",
  "missing": [
-  "lira: مفيش سعر منشور على مصدر قدرت أقراه"
+  "lira: مفيش سعر منشور"
  ]
 }
