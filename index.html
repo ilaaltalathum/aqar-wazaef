@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: https://lq-llm.ilaaltalathum.workers.dev; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
 
-<link rel="preload" as="fetch" href="offers/index.json?v=2026-12-24-1553-ee0de6" crossorigin="anonymous">
+<link rel="preload" as="fetch" href="offers/index.json?v=2026-12-24-1557-458a17" crossorigin="anonymous">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -850,7 +850,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-24-1553-ee0de6">
+<link rel="manifest" href="manifest.json?v=2026-12-24-1557-458a17">
 <style id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
@@ -1099,9 +1099,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-24-1553-ee0de6">
-<script src="theme-studio.js?v=2026-12-24-1553-ee0de6"></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-24-1553-ee0de6">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-24-1557-458a17">
+<script src="theme-studio.js?v=2026-12-24-1557-458a17"></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-24-1557-458a17">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1572,6 +1572,13 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 .zadcard span{font-size:12px;font-weight:700;color:var(--muted)}
 @media (min-width:1024px){
   main.wrap{width:min(100% - 2rem,1180px)}
+  /* المسافة تحت المحتوى = ارتفاع الشريط الثابت + ١٦px أمان (المتغير بيتحسب من الشريط نفسه) */
+  main.wrap{padding-bottom:calc(var(--bbh, 72px) + 16px)}
+  /* كروت الراديو: صف أزرار واحد وارتفاع متساوي */
+  #radioBody article.card{display:flex;flex-direction:column}
+  #radioBody article.card .cfoot{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+  #radioBody article.card .cfoot>*{min-height:40px;display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box}
+  #radioBody article.card .cfoot>*:only-child{grid-column:1 / -1}
   footer .wrap{width:min(100% - 2rem,1180px)}
   footer > p{max-width:1180px;margin-inline:auto}
   #prayerBar{padding-inline:max(12px, calc((100% - 1180px) / 2))}
@@ -1763,7 +1770,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1553-ee0de6";
+  var BUILD = "2026-12-24-1557-458a17";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10229,11 +10236,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-24-1553-ee0de6" defer></script>
-<script src="adhan/adhan.js?v=2026-12-24-1553-ee0de6"></script>
-<script src="adhkar.js?v=2026-12-24-1553-ee0de6" defer></script>
-<script src="gold_freshness.js?v=2026-12-24-1553-ee0de6" defer></script>
-<script src="quran-reader.js?v=2026-12-24-1553-ee0de6" defer></script>
+<script src="lq-chat.js?v=2026-12-24-1557-458a17" defer></script>
+<script src="adhan/adhan.js?v=2026-12-24-1557-458a17"></script>
+<script src="adhkar.js?v=2026-12-24-1557-458a17" defer></script>
+<script src="gold_freshness.js?v=2026-12-24-1557-458a17" defer></script>
+<script src="quran-reader.js?v=2026-12-24-1557-458a17" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -10999,7 +11006,15 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
 })();
 </script>
 
-<script src="tv.js?v=2026-12-24-1553-ee0de6" defer></script>
+<script>
+/* ارتفاع الشريط الثابت كمتغير CSS — عشان مفيش حاجة تتدفن تحته */
+(function(){
+  function setB(){ try{ var b=document.getElementById("bottombar"); var h=b?Math.round(b.getBoundingClientRect().height):72; document.documentElement.style.setProperty("--bbh",(h||72)+"px"); }catch(e){} }
+  setB(); window.addEventListener("resize",setB); window.addEventListener("orientationchange",setB);
+  setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
+})();
+</script>
+<script src="tv.js?v=2026-12-24-1557-458a17" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
