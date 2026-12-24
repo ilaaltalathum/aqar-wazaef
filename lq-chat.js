@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.0.0";
+  var V = "1.01";
 
   var CFG = {
     name: "لاقي",
@@ -476,6 +476,7 @@
 
   /* ------------------------------------------------------------ المحرك */
   var S = { intent: null, slots: {}, asked: 0, lastQ: "" };
+  var WSTATE = null; /* ok | timeout | fail */
 
   function ask(slot, text, chips) { return { ask: slot, p: text, chips: chips }; }
 
@@ -484,9 +485,13 @@
     if (!r) return loadOffers(PROG).then(function () { return offersAnswer(q, slots); });
     var blocks = [];
     if (!r.total) {
-      blocks.push({ t: "p", v: "مفيش «" + q + "» في فهرس العروض (" + fmt(IX.rows.length) + " صنف). قربت من إيه؟" });
-      blocks.push({ t: "chips", v: ["لبن", "زيت", "مرتبة", "منظفات", "إلكترونيات", "ملابس"] });
-      return { blocks: blocks };
+      return freeAPI(q).then(function (f) {
+        if (f) return f;
+        return { blocks: [
+          { t: "p", v: "مفيش «" + q + "» في فهرس العروض (" + fmt(IX.rows.length) + " صنف). قربت من إيه؟" },
+          { t: "chips", v: ["لبن", "زيت", "مرتبة", "منظفات", "إلكترونيات", "ملابس"] }
+        ] };
+      });
     }
     var budgetLine = slots.max ? " تحت " + fmt(slots.max) + " ج.م" : "";
     blocks.push({ t: "p", v: "لقيت " + fmt(r.total) + " نتيجة لـ«" + q + "»" + budgetLine + " في " + fmt(r.stores.length) + " متجر — منها " + fmt(r.matched) + " مطابق بالاسم. أرخصهم " + money(r.min) + "." });
@@ -690,12 +695,332 @@
     });
   }
 
+  /* ============================================================
+     سجل الأدوات المجانية — بدون مفاتيح، CORS مفتوح، ومجرّبة كلها.
+     كل أداة: مفتاح كلمات + دالة بترجع بلوكات أو null.
+     ============================================================ */
+  function jget(u, ms) {
+    var ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 5000) : null;
+    return fetch(u, { cache: "force-cache", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (timer) clearTimeout(timer); return j; })
+      .catch(function () { if (timer) clearTimeout(timer); return null; });
+  }
+  function src(label, href) { return { t: "links", v: [{ label: label, href: href }] }; }
+  function srcCard(label, href) { return { t: "links", v: [{ label: label, href: href }] }; }
+  var AR_D = function (n) { return fmt(n); };
+
+  var FREE = {
+    /* --- طقس --- */
+    weather: {
+      what: "الطقس الحالي والتوقعات", src: "open-meteo.com", re: /(الجو|طقس|حراره|مطر|برد|حر |رطوبه)/,
+      run: function (q) {
+        var city = /اسكندري|إسكندري|alex/i.test(q) ? [31.2001, 29.9187, "الإسكندرية"] : [30.0444, 31.2357, "القاهرة"];
+        return jget("https://api.open-meteo.com/v1/forecast?latitude=" + city[0] + "&longitude=" + city[1] +
+          "&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,uv_index_max&timezone=Africa%2FCairo&forecast_days=1")
+          .then(function (j) {
+            if (!j || !j.current) return null;
+            var d = j.daily || {};
+            return [
+              { t: "p", v: "في " + city[2] + " دلوقتي " + AR_D(Math.round(j.current.temperature_2m)) + "° · رطوبة " + AR_D(j.current.relative_humidity_2m) + "% · رياح " + AR_D(Math.round(j.current.wind_speed_10m)) + " كم/س." },
+              { t: "rows", v: [["النهاردة", AR_D(Math.round(d.temperature_2m_min && d.temperature_2m_min[0])) + "° → " + AR_D(Math.round(d.temperature_2m_max && d.temperature_2m_max[0])) + "°"], ["أشعة فوق بنفسجية", AR_D(d.uv_index_max && d.uv_index_max[0])]] },
+              src("المصدر: Open-Meteo", "https://open-meteo.com/")
+            ];
+          });
+      }
+    },
+    /* --- مواقيت الصلاة والتاريخ الهجري --- */
+    prayer: {
+      what: "مواقيت الصلاة والتاريخ الهجري", src: "aladhan.com", re: /(صلاه|صلاه|فجر|مغرب|عشا|ظهر|عصر|هجري|اذان)/,
+      run: function (q) {
+        var city = /اسكندري|إسكندري/i.test(q) ? "Alexandria" : "Cairo";
+        return jget("https://api.aladhan.com/v1/timingsByCity?city=" + city + "&country=Egypt&method=5")
+          .then(function (j) {
+            if (!j || !j.data) return null;
+            var t = j.data.timings, h = j.data.date.hijri;
+            function hh(x) { return String(x || "").split(" ")[0]; }
+            return [
+              { t: "p", v: "مواقيت الصلاة النهاردة في " + (city === "Cairo" ? "القاهرة" : "الإسكندرية") + ":" },
+              { t: "rows", v: [["الفجر", hh(t.Fajr)], ["الشروق", hh(t.Sunrise)], ["الظهر", hh(t.Dhuhr)], ["العصر", hh(t.Asr)], ["المغرب", hh(t.Maghrib)], ["العشاء", hh(t.Isha)]] },
+              { t: "hint", v: "التاريخ الهجري: " + h.day + " " + h.month.ar + " " + h.year },
+              src("المصدر: AlAdhan", "https://aladhan.com/")
+            ];
+          });
+      }
+    },
+    /* --- القرآن --- */
+    quran: {
+      what: "أسماء السور وعدد الآيات", src: "api.quran.com", re: /(سوره|سورة|قران|قرآن|ايه من|آية)/,
+      run: function (q) {
+        return jget("https://api.quran.com/api/v4/chapters?language=ar").then(function (j) {
+          if (!j || !j.chapters) return null;
+          var nq = norm(q), hit = null;
+          j.chapters.forEach(function (c) { if (nq.indexOf(norm(c.name_arabic).replace(/^سوره /, "")) > -1) hit = c; });
+          if (!hit) return { blocks: [{ t: "p", v: "عندي فهرس الـ١١٤ سورة كامل. اكتب اسم السورة وأنا أديك رقمها وعدد آياتها ولينك تسمعها." }] };
+          return { blocks: [
+            { t: "p", v: "سورة " + hit.name_arabic + " — رقم " + AR_D(hit.id) + " في المصحف، " + AR_D(hit.verses_count) + " آية" + (hit.revelation_place === "makkah" ? " · مكية" : " · مدنية") + "." },
+            src("اقرأها على Quran.com", "https://quran.com/" + hit.id)
+          ] };
+        });
+      }
+    },
+    /* --- أجازات --- */
+    holidays: {
+      what: "الأجازات الرسمية في مصر", src: "date.nager.at", re: /(اجازه|اجازه|عطله|عطله|اعياد رسميه)/,
+      run: function () {
+        return jget("https://date.nager.at/api/v3/NextPublicHolidays/EG").then(function (j) {
+          if (!j || !j.length) return null;
+          var rows = j.slice(0, 4).map(function (h) { return [h.localName || h.name, h.date]; });
+          return [{ t: "p", v: "أقرب أجازات رسمية في مصر:" }, { t: "rows", v: rows }, src("المصدر: Nager.Date", "https://date.nager.at/")];
+        });
+      }
+    },
+    /* --- كتب --- */
+    books: {
+      what: "كتب ومؤلفين", src: "openlibrary.org", re: /(كتاب|كتب|مؤلف|رواية|روايه)/,
+      run: function (q) {
+        var t = cleanQuery(q) || q;
+        return jget("https://openlibrary.org/search.json?limit=3&q=" + encodeURIComponent(t)).then(function (j) {
+          if (!j || !j.docs || !j.docs.length) return null;
+          return { blocks: [
+            { t: "p", v: "كتب قريبة من «" + t + "»:" },
+            { t: "cards", v: j.docs.slice(0, 3).map(function (b) {
+              return { title: cap(b.title, 60), meta: (b.author_name || []).slice(0, 2).join(" · ") + (b.first_publish_year ? " · " + b.first_publish_year : ""), link: { label: "Open Library ↗", href: "https://openlibrary.org" + (b.key || "") } };
+            }) },
+            src("المصدر: Open Library", "https://openlibrary.org/")
+          ] };
+        });
+      }
+    },
+    /* --- بحث علمي --- */
+    research: {
+      what: "أوراق ومراجع علمية", src: "api.crossref.org", re: /(بحث علمي|ورقه بحثيه|مرجع علمي|دراسه|paper|research)/,
+      run: function (q) {
+        var t = cleanQuery(q) || q;
+        return jget("https://api.crossref.org/works?rows=3&query=" + encodeURIComponent(t)).then(function (j) {
+          var items = j && j.message && j.message.items;
+          if (!items || !items.length) return null;
+          return { blocks: [
+            { t: "p", v: "أحدث المراجع عن «" + t + "»:" },
+            { t: "cards", v: items.slice(0, 3).map(function (w) {
+              return { title: cap((w.title && w.title[0]) || "", 70), meta: ((w.author || [])[0] ? (w.author[0].family || "") : "") + (w.issued && w.issued["date-parts"] ? " · " + w.issued["date-parts"][0][0] : ""), link: { label: "DOI ↗", href: w.URL || "" } };
+            }) },
+            src("المصدر: Crossref", "https://crossref.org/")
+          ] };
+        });
+      }
+    },
+    /* --- دواء (openFDA) --- */
+    drug: {
+      what: "نشرة دواء وتحذيراته", src: "api.fda.gov", re: /(دواء|جرعه|اعراض جانبيه|دوا |مضاد حيوي)/,
+      run: function (q) {
+        var t = (cleanQuery(q) || q).split(" ").slice(0, 2).join("+");
+        return jget("https://api.fda.gov/drug/label.json?search=openfda.brand_name:" + encodeURIComponent(t) + "&limit=1")
+          .then(function (j) {
+            var r = j && j.results && j.results[0];
+            if (!r) return null;
+            return { blocks: [
+              { t: "p", v: cap(((r.openfda && r.openfda.brand_name) || [t])[0] + " — " + ((r.purpose || r.indications_and_usage || [""])[0] || ""), 420) },
+              { t: "hint", v: "ده ملخص من نشرة FDA الأمريكية — مش بديل عن رأي دكتور." },
+              src("المصدر: openFDA", "https://open.fda.gov/")
+            ] };
+          });
+      }
+    },
+    /* --- عملات --- */
+    fx: {
+      what: "أسعار العملات", src: "open.er-api.com", re: /(دولار|يورو|ريال|درهم|جنيه استرليني|عمله|تحويل فلوس)/,
+      run: function () {
+        return jget("https://open.er-api.com/v6/latest/USD").then(function (j) {
+          if (!j || !j.rates) return null;
+          var r = j.rates;
+          return [{ t: "p", v: "أسعار العملات مقابل الدولار:" }, { t: "rows", v: [["الدولار", AR_D(Math.round(r.EGP)) + " ج.م"], ["اليورو", AR_D(Math.round(r.EGP / r.EUR)) + " ج.م"], ["الريال", AR_D((r.EGP / r.SAR).toFixed(2)) + " ج.م"], ["الدرهم", AR_D((r.EGP / r.AED).toFixed(2)) + " ج.م"]] }, { t: "hint", v: "آخر تحديث: " + (j.time_last_update_utc || "").slice(0, 16) }, src("المصدر: open.er-api.com", "https://www.exchangerate-api.com/")];
+        });
+      }
+    },
+    /* --- كريبتو --- */
+    crypto: {
+      what: "أسعار العملات الرقمية", src: "coingecko.com", re: /(بيتكوين|بتكوين|ايثريوم|كريبتو|عملات رقميه|دوجكوين)/,
+      run: function () {
+        return jget("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd,egp").then(function (j) {
+          if (!j || !j.bitcoin) return null;
+          return [{ t: "p", v: "العملات الرقمية دلوقتي:" }, { t: "rows", v: [["بيتكوين", "$" + AR_D(Math.round(j.bitcoin.usd))], ["إيثريوم", "$" + AR_D(Math.round(j.ethereum ? j.ethereum.usd : 0))], ["بيتكوين بالجنيه", AR_D(Math.round(j.bitcoin.egp || 0)) + " ج.م"]] }, src("المصدر: CoinGecko", "https://www.coingecko.com/")];
+        });
+      }
+    },
+    /* --- دول --- */
+    country: {
+      what: "معلومات الدول", src: "restcountries.com", re: /(عاصمه|دوله|سكان دوله|عمله دوله)/,
+      run: function (q) {
+        var t = cleanQuery(q) || q;
+        return jget("https://restcountries.com/v3.1/name/" + encodeURIComponent(t) + "?fields=name,capital,population,currencies,region").then(function (j) {
+          if (!j || !j[0]) return null;
+          var c = j[0], cur = c.currencies ? Object.keys(c.currencies)[0] : "";
+          return [{ t: "p", v: (c.name && (c.name.common || c.name)) + " — العاصمة " + ((c.capital || [])[0] || "—") + " · السكان " + AR_D(c.population) + (cur ? " · العملة " + cur : "") + "." }, src("المصدر: REST Countries", "https://restcountries.com/")];
+        });
+      }
+    },
+    /* --- ترجمة --- */
+    translate: {
+      what: "ترجمة فورية", src: "mymemory.translated.net", re: /(ترجم|ترجمه|معني بالعربي|بالانجليزي)/,
+      run: function (q) {
+        var t = q.replace(/.*(ترجم|ترجمه|ترجملي)\s*/, "").trim();
+        if (!t) return Promise.resolve({ blocks: [{ t: "p", v: "اكتب الكلمة أو الجملة اللي عايز أترجمها." }] });
+        var toAr = /[\u0600-\u06FF]/.test(t) ? "en" : "ar";
+        var from = toAr === "ar" ? "en" : "ar";
+        return jget("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(t) + "&langpair=" + from + "|" + toAr).then(function (j) {
+          var out = j && j.responseData && j.responseData.translatedText;
+          if (!out) return null;
+          out = String(out);
+          /* MyMemory بيرجّع العربي أحيانًا بحروف عرضية ومعكوسة */
+          if (/[\uFB50-\uFEFF]/.test(out)) { try { out = Array.from(out).reverse().join(""); } catch (e) {} }
+          try { out = out.normalize("NFKC"); } catch (e) {}
+          return [{ t: "p", v: out }, { t: "hint", v: "ترجمة آلية — راجعها لو الكلام حساس." }, src("المصدر: MyMemory", "https://mymemory.translated.net/")];
+        });
+      }
+    },
+    /* --- الشروق والغروب --- */
+    sun: {
+      what: "الشروق والغروب", src: "sunrise-sunset.org", re: /(الشروق|الغروب|شروق|غروب)/,
+      run: function () {
+        return jget("https://api.sunrise-sunset.org/json?lat=30.0444&lng=31.2357&formatted=0").then(function (j) {
+          if (!j || !j.results) return null;
+          function tz(iso) { try { return new Date(iso).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Cairo" }); } catch (e) { return iso; } }
+          return [{ t: "p", v: "في القاهرة النهاردة:" }, { t: "rows", v: [["الشروق", tz(j.results.sunrise)], ["الغروب", tz(j.results.sunset)], ["طول النهار", Math.round(j.results.day_length / 3600) + " ساعة"]] }, src("المصدر: sunrise-sunset.org", "https://sunrise-sunset.org/")];
+        });
+      }
+    },
+    /* --- زلازل --- */
+    quake: {
+      what: "آخر الزلازل", src: "earthquake.usgs.gov", re: /(زلزال|هزه ارضيه|هزة ارضية)/,
+      run: function () {
+        return jget("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_day.geojson").then(function (j) {
+          var f = j && j.features;
+          if (!f) return null;
+          if (!f.length) return { blocks: [{ t: "p", v: "مفيش زلزال مهم في آخر ٢٤ ساعة." }] };
+          return { blocks: [{ t: "p", v: "آخر " + AR_D(Math.min(3, f.length)) + " زلزال مهم في العالم:" }, { t: "rows", v: f.slice(0, 3).map(function (q2) { return [cap(q2.properties.place, 34), "قوة " + (q2.properties.mag || "—")]; }) }, src("المصدر: USGS", "https://earthquake.usgs.gov/")] };
+        });
+      }
+    },
+    /* --- محطة الفضاء --- */
+    iss: {
+      what: "مكان محطة الفضاء الدولية", src: "open-notify.org", re: /(محطه الفضاء|iss)/,
+      run: function () {
+        return jget("http://api.open-notify.org/iss-now.json").then(function (j) {
+          if (!j || !j.iss_position) return null;
+          return [{ t: "p", v: "محطة الفضاء الدولية دلوقتي فوق " + (+j.iss_position.latitude).toFixed(1) + "°, " + (+j.iss_position.longitude).toFixed(1) + "° — بتلف الأرض كل ٩٢ دقيقة." }, { t: "links", v: [{ label: "شوفها على الخريطة", href: "https://spotthestation.nasa.gov/tracking_map.cfm" }] }];
+        });
+      }
+    },
+    /* --- الوقت في مدينة --- */
+    time: {
+      what: "الوقت في أي مدينة", src: "timeapi.io", re: /(الساعه في|الوقت في|توقيت)/,
+      run: function (q) {
+        var m = q.match(/(?:في|ب)\s*([\u0621-\u064A]{3,})/);
+        var city = m ? m[1] : "القاهرة";
+        var zones = { "القاهرة": "Africa/Cairo", "دبي": "Asia/Dubai", "الرياض": "Asia/Riyadh", "لندن": "Europe/London", "باريس": "Europe/Paris", "نيويورك": "America/New_York", "اسطنبول": "Europe/Istanbul", "مكة": "Asia/Mecca", "المدينة": "Asia/Riyadh" };
+        var z = zones[city];
+        if (!z) return Promise.resolve({ blocks: [{ t: "p", v: "أعرف توقيت: القاهرة · دبي · الرياض · لندن · باريس · نيويورك · اسطنبول · مكة." }] });
+        return jget("https://timeapi.io/api/Time/current/zone?timeZone=" + encodeURIComponent(z), 6000).then(function (j) {
+          if (!j || !j.hour) return null;
+          return [{ t: "p", v: "الساعة في " + city + ": " + AR_D(j.hour) + ":" + (j.minute < 10 ? "٠" : "") + AR_D(j.minute) + " (" + j.date + ")." }, src("المصدر: timeapi.io", "https://timeapi.io/")];
+        });
+      }
+    },
+    /* --- كود ومكتبات --- */
+    code: {
+      what: "مكتبات برمجية وريبوهات", src: "npm/github/pypi", re: /(مكتبه برمجيه|باكدج|npm|pip|ريبو|github)/,
+      run: function (q) {
+        var t = (cleanQuery(q) || q).split(" ")[0];
+        return Promise.all([
+          jget("https://registry.npmjs.org/" + encodeURIComponent(t) + "/latest"),
+          jget("https://pypi.org/pypi/" + encodeURIComponent(t) + "/json")
+        ]).then(function (r) {
+          var blocks = [{ t: "p", v: "«" + t + "»:" }], rows = [];
+          if (r[0]) rows.push(["npm", "v" + r[0].version + " — " + cap(r[0].description || "", 60)]);
+          if (r[1]) rows.push(["PyPI", "v" + r[1].info.version + " — " + cap(r[1].info.summary || "", 60)]);
+          if (!rows.length) return null;
+          blocks.push({ t: "rows", v: rows });
+          blocks.push(src("npm", "https://www.npmjs.com/package/" + encodeURIComponent(t)));
+          return { blocks: blocks };
+        });
+      }
+    },
+    /* --- أسئلة برمجية --- */
+    stack: {
+      what: "أسئلة وأجوبة برمجية", src: "api.stackexchange.com", re: /(stackoverflow|سؤال برمجي|ايرور في كود|exception)/,
+      run: function (q) {
+        var t = cleanQuery(q) || q;
+        return jget("https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q=" + encodeURIComponent(t) + "&site=stackoverflow&pagesize=3&filter=default").then(function (j) {
+          if (!j || !j.items || !j.items.length) return null;
+          return { blocks: [{ t: "p", v: "أسئلة قريبة على Stack Overflow:" }, { t: "cards", v: j.items.map(function (it) { return { title: cap(it.title, 70), meta: (it.is_answered ? "متجاوب · " : "") + AR_D(it.score) + " نقطة", link: { label: "افتح ↗", href: it.link } }; }) }, src("المصدر: Stack Exchange", "https://stackexchange.com/")] };
+        });
+      }
+    },
+    /* --- أخبار تقنية --- */
+    news: {
+      what: "أخبار تقنية عالمية", src: "hn.algolia.com", re: /(اخبار تقنيه|اخبار التكنولوجيا|hacker news)/,
+      run: function () {
+        return jget("https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=4").then(function (j) {
+          if (!j || !j.hits) return null;
+          return { blocks: [{ t: "p", v: "أهم أخبار التقنية دلوقتي:" }, { t: "cards", v: j.hits.slice(0, 4).map(function (h) { return { title: cap(h.title || h.story_title || "", 70), meta: AR_D(h.points) + " نقطة · " + AR_D(h.num_comments || 0) + " تعليق", link: { label: "اقرأ ↗", href: h.url || ("https://news.ycombinator.com/item?id=" + h.objectID) } }; }) }, src("المصدر: Hacker News", "https://news.ycombinator.com/")] };
+        });
+      }
+    },
+    /* --- كود QR --- */
+    qr: {
+      what: "توليد QR", src: "api.qrserver.com", re: /(qr|كيو ار|باركود اعمل)/,
+      run: function (q) {
+        var t = q.replace(/.*(qr|كيو ار)\s*/i, "").trim() || "https://ilaaltalathum.github.io/aqar-wazaef/";
+        return Promise.resolve({ blocks: [{ t: "p", v: "الـQR بتاع «" + cap(t, 60) + "»:" }, { t: "links", v: [{ label: "افتح الصورة", href: "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(t) }] }] });
+      }
+    },
+    /* --- أفلام/أنمي/وصفات/معلومات عامة ترفيهية (موجودة بس مش أساسية) --- */
+    meals: {
+      what: "وصفات أكل", src: "themealdb.com", re: /(وصفه|وصفه اكل|اطبخ)/,
+      run: function (q) {
+        var t = cleanQuery(q) || q;
+        return jget("https://www.themealdb.com/api/json/v1/1/search.php?s=" + encodeURIComponent(t)).then(function (j) {
+          if (!j || !j.meals || !j.meals.length) return null;
+          var m = j.meals[0];
+          return { blocks: [{ t: "p", v: m.strMeal + " (" + (m.strArea || "") + ")" }, { t: "p", v: cap(m.strInstructions || "", 420) }, src("الوصفة كاملة", m.strSource || m.strYoutube || "https://www.themealdb.com/")] };
+        });
+      }
+    }
+  };
+  var FREE_ORDER = ["prayer", "weather", "quran", "holidays", "fx", "crypto", "country", "translate", "sun", "quake", "iss", "time", "books", "research", "drug", "code", "stack", "news", "meals", "qr"];
+
+  var FREE_STRONG = ["prayer", "quran", "holidays", "translate", "crypto", "sun", "quake", "iss", "time", "books", "research", "drug", "code", "stack", "news", "meals", "qr", "country"];
+  function freeIntentId(q) {
+    var n = norm(q);
+    for (var i = 0; i < FREE_STRONG.length; i++) {
+      var t = FREE[FREE_STRONG[i]];
+      if (t && t.re && t.re.test(n)) return FREE_STRONG[i];
+    }
+    return null;
+  }
+  function freeAPI(q) {
+    var n = norm(q);
+    for (var i = 0; i < FREE_ORDER.length; i++) {
+      var id = FREE_ORDER[i], t = FREE[id];
+      if (!t || !t.re) continue;
+      if (!t.re.test(n)) continue;
+      return Promise.resolve(t.run(q)).then(function (blocks) {
+        if (!blocks) return null;
+        return Array.isArray(blocks) ? { blocks: blocks } : blocks;
+      }).catch(function () { return null; });
+    }
+    return Promise.resolve(null);
+  }
+
   function outsideAnswer(q) {
     var n = norm(q);
-    if (!IX && !/(ايه|إيه|مين|فين|امتي|إمتى|ازاي|إزاي|هل|ليه|لماذا|تاريخ|عاصمه|معني|يعني)/.test(n)) {
+    var isFact = /(ايه|إيه|مين|فين|امتي|إمتى|ازاي|إزاي|هل|ليه|لماذا|تاريخ|عاصمه|معني|يعني)/.test(n);
+    if (!IX && !isFact) {
       return loadOffers(PROG).then(function () { return outsideAnswer(q); }).catch(function () { return genericOutside(q); });
     }
-    /* ١) لو سؤال منتج/ترشيح: جرّب داتا الموقع الأول */
+    /* ١) داتا الموقع الأول — أي حاجة الموقع عارفها تفضل محلية ١٠٠٪ ومبتكلمش أي API */
     var r = IX ? searchOffers(q, {}) : null;
     if (r && r.total >= 3) {
       S.intent = "offers"; S.slots = { q: q };
@@ -705,27 +1030,42 @@
         return Promise.resolve(a);
       }
     }
-    /* ٢) موسوعة */
-    var factual = /(ايه|إيه|مين|فين|امتي|إمتى|ازاي|إزاي|كام|هل|عاصمه|تاريخ|معني|يعني)/.test(n);
-    if (!factual) return genericOutside(q);
-    return TOOLS.wiki(q).then(function (w) {
-      if (w && w.extract) {
-        var blocks = [
+    /* ٢) أدوات مجانية بدون مفاتيح (مصدر مسمّى، أسرع من أي AI) */
+    function viaFree() { return freeAPI(q); }
+    /* ٣) الطبقة الوسيطة — لو منصّبة بس */
+    function viaWorker() {
+      if (!CFG.worker) return Promise.resolve(null);
+      var w0 = nowMs();
+      return TOOLS.worker({ q: q, ctx: { tab: currentTab(), areas: allAreas().slice(0, 10) } })
+        .then(function (j) {
+          if (!j || !j.answer) { WSTATE = (nowMs() - w0 > 5000) ? "timeout" : "fail"; return null; }
+          WSTATE = "ok";
+          return { blocks: [
+            { t: "p", v: String(j.answer).slice(0, 900) },
+            { t: "hint", v: "من الطبقة الوسيطة — مش من داتا الموقع" },
+            { t: "chips", v: ["دوّر في العروض", "روح للعروض"] }
+          ] };
+        })
+        .catch(function () { return null; });
+    }
+    /* ٣) موسوعة (مجاني بدون مفتاح) */
+    function viaWiki() {
+      if (!isFact) return Promise.resolve(null);
+      return TOOLS.wiki(q).then(function (w) {
+        if (!w || !w.extract) return null;
+        return { blocks: [
           { t: "p", v: w.title },
           { t: "p", v: cap(w.extract, 520) },
           { t: "links", v: [{ label: "المصدر: ويكيبيديا", href: w.url }] },
           { t: "chips", v: ["دوّر في العروض", "روح للعروض"] }
-        ];
-        return { blocks: blocks };
-      }
-      if (CFG.worker) {
-        return TOOLS.worker({ q: q, ctx: { tab: currentTab(), areas: allAreas().slice(0, 10) } }).then(function (j) {
-          if (j && j.answer) return { blocks: [{ t: "p", v: String(j.answer).slice(0, 900) }, { t: "chips", v: ["روح للعروض"] }] };
-          return genericOutside(q);
-        });
-      }
-      return genericOutside(q);
-    });
+        ] };
+      }).catch(function () { return null; });
+    }
+    /* ٤) آخر حل: روابط بحث جاهزة */
+    return viaFree()
+      .then(function (res) { return res || viaWorker(); })
+      .then(function (res) { return res || viaWiki(); })
+      .then(function (res) { return res || genericOutside(q); });
   }
   function genericOutside(q) {
     return { blocks: [
@@ -801,7 +1141,7 @@
       if (/احسن خصم|قيمه/.test(n)) return Promise.resolve(offersValue(S.slots.q));
       if (/من غير حد للسعر|اي سعر/.test(n)) { S.slots.max = null; return Promise.resolve(offersAnswer(S.slots.q, S.slots)); }
       var b = parseBudget(t);
-      if (b && !detectIntent(t)) { S.slots.max = b.max; S.slots.min = b.min; return Promise.resolve(offersAnswer(S.slots.q, S.slots)); }
+      if (b && !detectIntent(t) && !cleanQuery(t)) { S.slots.max = b.max; S.slots.min = b.min; return Promise.resolve(offersAnswer(S.slots.q, S.slots)); }
     }
     if (S.intent === "apts") {
       if (!APT) return loadApts().then(function () { return respond(text); });
@@ -853,6 +1193,7 @@
     if (intent === "fx") { S.intent = "fx"; return Promise.resolve(fxAnswer()); }
     if (intent === "weather") { S.intent = "weather"; return Promise.resolve(weatherAnswer(t)); }
 
+    if (freeIntentId(t)) { S.intent = "tool"; return freeAPI(t).then(function (r) { return r || outsideAnswer(t); }); }
     var looksQuestion = /(ايه|إيه|مين|فين|امتي|إمتى|ازاي|إزاي|هل|ليه|لماذا|تاريخ|عاصمه|معني|يعني)/.test(n);
     var pq2 = cleanQuery(t);
     if (!looksQuestion && pq2) {
@@ -1074,7 +1415,13 @@
       if (res && res.chips) setChips(res.chips);
       if (res && res.action) setTimeout(function () { go(res.action); }, 260);
       var dt = Math.round(nowMs() - t0);
-      if (LOAD_INFO && Date.now() - LOAD_INFO.at < 4000) {
+      if (WSTATE === "ok") {
+        UI.status.textContent = "رد من الطبقة الوسيطة في " + fmt(dt) + " مللي";
+        window.__LQ_LAST = { dt: dt, load: 0, cold: false, worker: "ok" };
+      } else if (WSTATE === "timeout" || WSTATE === "fail") {
+        UI.status.textContent = "بحث برة اتأخر · رد من داتا الموقع في " + fmt(dt) + " مللي";
+        window.__LQ_LAST = { dt: dt, load: 0, cold: false, worker: WSTATE };
+      } else if (LOAD_INFO && Date.now() - LOAD_INFO.at < 4000) {
         var only = Math.max(0, dt - LOAD_INFO.ms);
         UI.status.textContent = "الفهرس " + (LOAD_INFO.ms / 1000).toFixed(1) + "ث (مرة واحدة) · الرد " + fmt(only) + " مللي";
         window.__LQ_LAST = { dt: only, load: LOAD_INFO.ms, cold: true };
@@ -1088,7 +1435,7 @@
       typing(false);
       if (window.__ERR) window.__ERR.push("send: " + String(e && (e.stack || e.message || e)));
       addMsg("b", "حصلت مشكلة بسيطة في التحميل. جرّب تاني، أو دوس على «إيه الموقع ده؟».");
-    }).then(function () { PROG = null; });
+    }).then(function () { PROG = null; setTimeout(function () { WSTATE = null; }, 50); });
   }
   function lastText(res) {
     if (!res || !res.blocks) return "";
