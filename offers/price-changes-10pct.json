@@ -1,0 +1,2108 @@
+[
+ {
+  "store": "نون",
+  "item": "Adidas أحذية الجري ريسبونس بيس",
+  "before": 2900,
+  "after": 4999.0,
+  "pct": 72.4,
+  "file": "noon.json",
+  "url": "https://www.noon.com/egypt-ar/response-pace-running-shoes/Z842D85B6189E6175F46BZ/p/"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Boys’ Tracksuit Half Sleeve with Shorts",
+  "before": 230.0,
+  "after": 100,
+  "pct": -56.5,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/boys-tracksuit-half-sleeve-with-shorts-20355"
+ },
+ {
+  "store": "SNUGGS EGYPT",
+  "item": "Men summer pajama set Dark Blue t-shirt + Checkered pants",
+  "before": 949.0,
+  "after": 420,
+  "pct": -55.7,
+  "file": "SNUGGS EGYPT.json",
+  "url": "https://snuggsegypt.com/products/men-summer-pajama-set-dark-blue-t-shirt-checkered-pants"
+ },
+ {
+  "store": "CAESAR",
+  "item": "mens hoodie bundle red and olive",
+  "before": 750.0,
+  "after": 340,
+  "pct": -54.7,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/mens-hoodie-bundle-red-and-olive-5784"
+ },
+ {
+  "store": "ANDORA",
+  "item": "Bi-Tone Upper Buttoned Cotton Nightgown - Navy Blue & White",
+  "before": 199.0,
+  "after": 99,
+  "pct": -50.3,
+  "file": "ANDORA.json",
+  "url": "https://www.andoraeg.com/products/bi-tone_upper_buttoned_cotton_nightgown_-_navy_blue_-_white"
+ },
+ {
+  "store": "CAESAR",
+  "item": "women sweatpants Dark gray",
+  "before": 460.0,
+  "after": 250,
+  "pct": -45.7,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/women-sweatpants-black-gray-2961"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Girls' Training Suit with Front Pockets, Printed Design",
+  "before": 860.0,
+  "after": 510,
+  "pct": -40.7,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/girls-tracksuit-with-front-pockets-and-lining-printed-22768"
+ },
+ {
+  "store": "CAESAR",
+  "item": "sport t shirt black dots for men",
+  "before": 170.0,
+  "after": 110,
+  "pct": -35.3,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/sport-t-shirt-black-dots-for-men-2017"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Boys' Gabardine Shorts with Accessory Detail",
+  "before": 340.0,
+  "after": 230,
+  "pct": -32.4,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/boys-gabrdine-short-with-accessory-7570"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Women's Chamois Jacket – Brown",
+  "before": 560.0,
+  "after": 390,
+  "pct": -30.4,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/chamois-woman-jacket-brown-4919"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "بيجاما بيبي أولادي سبلاش بياقة",
+  "before": 400.0,
+  "after": 280,
+  "pct": -30.0,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/splash-splash-بيجامه-اولادي-مطبوعه"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "بيجاما أولادي جونيور مقلمة مرحة",
+  "before": 510.0,
+  "after": 357,
+  "pct": -30.0,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/funky-super-بيجامه-اولادي-جرسونيه-مقلم-نص-كم-وشورت"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "جمبسوت بيبي بناتي بوهو مقلم",
+  "before": 369.0,
+  "after": 258.3,
+  "pct": -30.0,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/boho-stripe-جامب-سوت-بناتي-تلت-كم"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "طقم هودي رجالي نيويورك",
+  "before": 990.0,
+  "after": 693,
+  "pct": -30.0,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/new-york-بيجامه-رجالي"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "مايوه شورت أولادي شيكاغو بولز",
+  "before": 269.0,
+  "after": 188.3,
+  "pct": -30.0,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/chicago-bulls-مايوه-اولادي"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "بيجاما اولادي الطريق منخفض",
+  "before": 780.0,
+  "after": 546,
+  "pct": -30.0,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/بيجاما-اولادي-الطريق-منخفض"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "طقم جونيور أولادي – ترانسفورمرز",
+  "before": 615.0,
+  "after": 430.5,
+  "pct": -30.0,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/طقم-جونيور-أولادي-ترانسفورمرز"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "بيجاما كيدز بناتى ستيتش",
+  "before": 365.0,
+  "after": 255.5,
+  "pct": -30.0,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/بيجاما-كيدز-بناتى-ستيتش-1"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "بيجاما مخططة بتصميم الحوت اللطيف",
+  "before": 409.0,
+  "after": 286.3,
+  "pct": -30.0,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/بيجاما-مخططة-بتصميم-الحوت-اللطيف"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "جلابية نص كم بدانتِل منقّطة",
+  "before": 855.0,
+  "after": 598.5,
+  "pct": -30.0,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/جلابية-نص-كم-بدانتِل-منقّطة"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "شورت بيجامة بناتي جارفيلد",
+  "before": 420.0,
+  "after": 294,
+  "pct": -30.0,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/شورت-بيجامة-بناتي-جارفيلد"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "طقم ستان مطبوع شورت",
+  "before": 790.0,
+  "after": 553,
+  "pct": -30.0,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/طقم-ستان-مطبوع-شورت-1"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "بيجامة رجالي نص كم مع بنطلون",
+  "before": 820.0,
+  "after": 574,
+  "pct": -30.0,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/بيجامة-رجالي-نص-كم-مع-بنطلون-8"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Gabardine cargo pants for men",
+  "before": 500.0,
+  "after": 350,
+  "pct": -30.0,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/gabardine-cargo-pants-for-men-1502"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Men's Thermal Set with Two Pieces",
+  "before": 700.0,
+  "after": 500,
+  "pct": -28.6,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/mens-two-piece-winter-warmer-set-22925"
+ },
+ {
+  "store": "CAESAR",
+  "item": "mens pajama set t shirt round neck and permoda",
+  "before": 320.0,
+  "after": 230,
+  "pct": -28.1,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/mens-pajama-set-t-shirt-round-neck-and-permoda-12080"
+ },
+ {
+  "store": "CAESAR",
+  "item": "boys round neck shirt printed kashmere",
+  "before": 180.0,
+  "after": 130,
+  "pct": -27.8,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/boys-round-neck-shirt-printed-kashmere-7818"
+ },
+ {
+  "store": "CAESAR",
+  "item": "boys round neck shirt printed black",
+  "before": 180.0,
+  "after": 130,
+  "pct": -27.8,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/boys-round-neck-shirt-printed-black-7821"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Men's plain short-sleeved sports t-shirt",
+  "before": 290.0,
+  "after": 210,
+  "pct": -27.6,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/mens-short-sleeved-sports-t-sleeved-sports-plain-short-sleeved-sports-t-shirt-orange-24001"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Boys' Wool Pullover with Sailboat Print",
+  "before": 340.0,
+  "after": 260,
+  "pct": -23.5,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/boys-wool-sweater-with-a-sailboat-print-grey-22707"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Men’s Cotton Hoodie with Neck Zip",
+  "before": 630.0,
+  "after": 490,
+  "pct": -22.2,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/mens-cotton-hoodie-with-zipper-neck-22480"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Girls' Training Suit with Pocket – Olive / Army Green / Blac",
+  "before": 410.0,
+  "after": 320,
+  "pct": -22.0,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/caesar-girl-training-suit-with-pocket-black-olive-army-2375"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Women's Training Suit with Hooded Top, Pockets",
+  "before": 650.0,
+  "after": 510,
+  "pct": -21.5,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/women-training-suit-with-pockets-and-hoodie-10309"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Women Galabia With Half Sleeves and Front Pockets",
+  "before": 290.0,
+  "after": 230,
+  "pct": -20.7,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/stripped-women-galabia-with-half-sleeves-and-front-pockets-multicolor-16958"
+ },
+ {
+  "store": "CAESAR",
+  "item": "nightgown long sleeves with pattern multicolour",
+  "before": 290.0,
+  "after": 230,
+  "pct": -20.7,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/nightgown-long-sleeves-with-pattern-multicolour-6747"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Burgundy Zip-Up Vest with Front Pockets",
+  "before": 290.0,
+  "after": 230,
+  "pct": -20.7,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/front-pockets-zipped-vest-burgundy-4641"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Western Embroidered Half-Boots",
+  "before": 3500.0,
+  "after": 2800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw70010813-078"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Crazy Horse Leather Top-Handle Bag",
+  "before": 5500.0,
+  "after": 4400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm80006576-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Two-Tone Leather Work Bag",
+  "before": 6950.0,
+  "after": 5560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm80006568-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Velvet-Look Crew Neck Pyjama Set",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw10011225-022"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Velvet-Look Crew Neck Pyjama Set",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw10011225-011"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Velvet-Look Crew Neck Pyjama Set",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw10011225-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Black Velocity Zip Sneakers",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/drm70002755-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Desert Air Comfort Sneakers",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm70006148-004"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Blouse",
+  "before": 3500.0,
+  "after": 2800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010684-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Sculpted Tote - Cafe",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010819-006"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Flap Snap Wallet",
+  "before": 1250.0,
+  "after": 1000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010806-037"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "small shoulder bag",
+  "before": 3950.0,
+  "after": 3160,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010804-3585"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "All-Black Active Performance Sneakers",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm70006156-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "PU Leather Half Boot with Brogue Detailing",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/drm70002753-005"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Side-Buckle Knee-High Boots",
+  "before": 4950.0,
+  "after": 3960,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw70010807-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Solid Suede Stylish Shoulder-Bag",
+  "before": 3500.0,
+  "after": 2800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010348-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Ruffled Blouse",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010675-022"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Genuine Leather Half Boot with Elastic Side Panels",
+  "before": 3750.0,
+  "after": 3000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/drm70002733-3075"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Fringe-Detail Loafers",
+  "before": 3500.0,
+  "after": 2800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw70010815-022"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Sculpted Tote",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010819-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Side-Buckle Knee-High Boots",
+  "before": 4950.0,
+  "after": 3960,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw70010807-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Zip-Front Cardigan",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm24006325-029"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Suede Metallic Toe Flats Design",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw70010364-4146"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Flap Snap Wallet",
+  "before": 1250.0,
+  "after": 1000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010806-944"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Oval Toecap Lace-Up Ankle Boots",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm70006168-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Suede Ribbed Shoulder-Bag with Side Zipped Pockets",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010358-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Top Grain Leather Tote Bag",
+  "before": 7500.0,
+  "after": 6000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm80006570-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Houndstooth Wool-Blend Vest",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm31006378-100"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Patent Penny Loafers",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm70006549-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Patent Lace-Up Oxford Shoes",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm70006548-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Gathered V-Neck Blouse",
+  "before": 3500.0,
+  "after": 2800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010681-3075"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Zip-Up Polar Fleece Pyjama Set",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw10010970-004"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Waffle-Knit Hooded Pyjama Set",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw10010969-051"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Waffle-Knit Hooded Pyjama Set",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw10010969-033"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Chunky Leather Lace-Up Sneakers",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm70006766-004"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Striped Cotton Pyjama Set",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm30006360-100"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Printed Cotton Pyjama Set",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm30006359-100"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Textured Mock Neck Pullover",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm18006322-004"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Wren Slouchy Hobo Bag - Black",
+  "before": 3250.0,
+  "after": 2600,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010801-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "sloushy Tote bag - Camel",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010790-005"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Men Pyjama Dark Grey Melange/Light Grey Melange",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm60006047-1261"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Men Pyjama Navy/Check",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm60006046-1258"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Men Pyjama Navy",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm60006046-011"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Slip On Solid Pullover with Turtle Neck",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005577-3371"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Circular Knotted Handle Leather Handbag",
+  "before": 2750.0,
+  "after": 2200,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/drw80004554-035"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Sleek Minimalist Textured Shoulder-Bag",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/drw80004529-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Sleek Minimalist Textured Shoulder-Bag",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/drw80004529-004"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Solid Suede Stylish Shoulder-Bag",
+  "before": 3500.0,
+  "after": 2800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010348-005"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Women Blouse Cream",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010685-002"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Embroidered yoke tie-neck blouse",
+  "before": 3250.0,
+  "after": 2600,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010674-002"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Regular Fit Solid Classic Zipped Sweater",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005573-051"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Burgundy Cable-Knit Sweater",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/drm28002724-022"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Striped Half-Zip Knit Sweater",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006033-3571"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Chevron Buttoned Top & Solid Pants Pajama Set",
+  "before": 2750.0,
+  "after": 2200,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm60006052-009"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Striped Top & Drawstring Pants Pajama Set",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm60006049-029"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Striped Top & Slip On Pants Winter Pajama Set",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm60006048-011"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Knitted Pullover with Turtle Neck",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005968-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Turn Down Collar Slip On Knitted Sweater",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006012-026"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Crew Neck Chevron Slip On Pullover",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006006-004"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Patterned V-Neck Long Sleeves Pullover",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005955-100"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Stylish Beaded Fur Plush Handbag",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/drw80004556-033"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Genuine Leather Half Boot with Elastic Side Panels",
+  "before": 3750.0,
+  "after": 3000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/drm70002733-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Suede Ribbed Shoulder-Bag with Side Zipped Pockets",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010358-026"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Leather Low-Heel Ankle Boots",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm70006169-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Round Toe Cap Oxford Ankle Boots",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm70006157-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Round Toe Cap Oxford Ankle Boots",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm70006157-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Elegant Leather Slip On Ankle Boots",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm70006062-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Crew Neck Slip On Pullover with Chunky Knit",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/drm28002714-3326"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Hooded Neck with Drawstring Casual Vest",
+  "before": 4500.0,
+  "after": 3600,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm31005958-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Ribbed Crew Neck Knitted Basic Pullover",
+  "before": 2750.0,
+  "after": 2200,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006032-026"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Long Sleeves Solid Basic Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005575-091"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Long Sleeves Solid Basic Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005575-051"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Turtle Neck Solid Regular Basic Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005572-5169"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Turtle Neck Solid Regular Basic Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005572-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Regular Fit Solid Classic Zipped Sweater",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005573-1155"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Regular Fit Solid Classic Zipped Sweater",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005573-1143"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Long Sleeves Solid Basic Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005575-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Long Sleeves Solid Basic Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005575-1160"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Long Sleeves Solid Basic Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005575-1155"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Slip On Solid Pullover with Turtle Neck",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005577-3585"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Slip On Solid Pullover with Turtle Neck",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005577-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Long Sleeves Solid Basic Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005575-3866"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Long Sleeves Solid Basic Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005575-5169"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Long Sleeves Solid Basic Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005575-4663"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Turtle Neck Solid Regular Basic Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005572-3201"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Turtleneck Knit Pullover - Black",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006333-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Turtleneck Knit Pullover - Charcoal",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006333-030"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Belted Printed Blouse - Mocha",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010678-1293"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Printed Blouse - Printed Teal",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010678-1286"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Printed Blouse - Aqua Printed",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010678-1201"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Satin Blouse - Navy",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010676-080"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Knit Polo Pullover - Camel",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006354-075"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Crew Neck Knit Pullover - Light Beige",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006350-046"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Ruffled Blouse - Navy",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010675-080"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Contrast-Piped Point-Collar Blouse - Black",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010668-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Mock-Neck Pullover - Charcoal",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006337-030"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Printed Blouse - Brown Print",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010678-3831"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Satin Blouse - Brown",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010676-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Satin Blouse - Cream",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010676-002"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Satin Blouse - Teal Green",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010669-5239"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Mock-Neck Knit Pullover - Light Beige",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006353-046"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Mock-Neck Knit Pullover - Navy",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006353-011"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Textured Crew Neck Pullover - Light Beige",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006348-046"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Striped Crew Neck Pullover - Light Beige",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006347-046"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Turtleneck Knit Pullover - Teal",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006333-3371"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Turtleneck Knit Pullover - Burgundy",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006333-022"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Turtleneck Knit Pullover - Navy",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006333-011"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Button-Up Knit Cardigan - Navy",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm24006330-011"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Shawl Collar Knit Cardigan - Light Beige",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm24006328-046"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Corduroy Zip-Front Vest",
+  "before": 3950.0,
+  "after": 3160,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm31006373-091"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Collared Cardigan",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm24006331-028"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "High-Neck Textured Knit Sweater",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006005-004"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Turtle Neck Solid Regular Basic Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005572-1155"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Ribbed V-Neck Sweatshirt & Pants Pajama Set",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw60010206-3703"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Christmas Pattern Long Sleeves Pajama Set",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw60010202-020"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Solid Zipped Sweatshirt & Wide Pants Pajama Set",
+  "before": 2750.0,
+  "after": 2200,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw60010200-033"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Front Ruffles with Pearls Crew Neck Sweatshirt",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/drw18004485-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Loose-Fit Sheer Drop-Shoulder Blouse",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010673-022"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "High-neck velvet burnout animal-print blouse",
+  "before": 3500.0,
+  "after": 2800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010672-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Everyday Geometric Pattern Crossbody Bag",
+  "before": 2750.0,
+  "after": 2200,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010350-804"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "PU & Textile Half Boot with Elastic Side Panels",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/drm70002754-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Padded Vest",
+  "before": 3950.0,
+  "after": 3160,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm31006369-004"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Zip-Front Collared Pullover",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006355-3585"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Zip-Front Collared Pullover",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006355-004"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Striped Embroidered Pullover",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006346-011"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Cable-Knit Double-Breasted Cardigan",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm24006332-1259"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Double Zipped Collar Elegant Sweater",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28005978-3943"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Cable-Knit Zip-Front Pullover",
+  "before": 2750.0,
+  "after": 2200,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006340-046"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Crew-Neck Pullover",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006339-3371"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Charm- Top handel bag",
+  "before": 3500.0,
+  "after": 2800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010880-3075"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Collared Pullover",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006342-029"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Gathered yoke split-neck blouse",
+  "before": 3250.0,
+  "after": 2600,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010682-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Twisted drape blouse with volume sleeves",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw22010754-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Printed Pleated Blouse",
+  "before": 3250.0,
+  "after": 2600,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010666-002"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Cable-Knit Crew Neck Sweater",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006015-006"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "V-Neck Cardigan",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm24006327-3808"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Crew-Neck Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006335-1259"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Crew-Neck Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006335-030"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "V-Neck Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006336-3157"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "V-Neck Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006336-087"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "V-Neck Collared Pullover",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006343-011"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "V-Neck Collared Pullover",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006343-4142"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "V-Neck Collared Pullover",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006343-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Mock-Neck Pullover",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006345-028"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Wide-Leg Sweat Pants",
+  "before": 2750.0,
+  "after": 2200,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw16010779-069"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Loose-Fit Sweat Shirt",
+  "before": 2250.0,
+  "after": 1800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw18010596-029"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Loose-Fit V-Neck Sweat Shirt",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw28010635-069"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Top handel bag",
+  "before": 3950.0,
+  "after": 3160,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010793-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "top Handel tote bag",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010818-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Vintage Buckle Shoulder Bag",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010817-026"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Long Sleeves Shimmery Blouse",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010680-038"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Suede Sneakers",
+  "before": 3950.0,
+  "after": 3160,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw70010863-004"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Top handel bag",
+  "before": 3950.0,
+  "after": 3160,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010793-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "soft structured lap- Top -handel bag",
+  "before": 3500.0,
+  "after": 2800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010878-3075"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Flap- Sleek Snap Wallet",
+  "before": 1250.0,
+  "after": 1000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010874-005"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "texure flap walt",
+  "before": 1500.0,
+  "after": 1200,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010949-4728"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "High-neck button-front satin blouse",
+  "before": 3250.0,
+  "after": 2600,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010667-002"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Mock-Neck Pullover",
+  "before": 2500.0,
+  "after": 2000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006352-025"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Crew-Neck Collared Pullover",
+  "before": 5500.0,
+  "after": 4400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006344-046"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Mock-Neck Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006337-3585"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Mock-Neck Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006337-069"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Mock-Neck Pullover",
+  "before": 1750.0,
+  "after": 1400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm28006337-011"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Zip-Front Collared Cardigan",
+  "before": 5500.0,
+  "after": 4400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm24006326-004"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Pointy-Toe Suede Knee Boots",
+  "before": 3950.0,
+  "after": 3160,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw70010873-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Pointy-Toe Suede Knee Boots",
+  "before": 3950.0,
+  "after": 3160,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw70010873-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Shiny Stiletto Half-Boots",
+  "before": 4250.0,
+  "after": 3400,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw70010851-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Fringe Cone-Heel Half-Boots",
+  "before": 5750.0,
+  "after": 4600,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw70010827-005"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Western Pointy-Toe Half-Boots",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw70010814-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Western Pointy-Toe Half-Boots",
+  "before": 2950.0,
+  "after": 2360,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw70010814-005"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Chain link - Top handel bag",
+  "before": 3500.0,
+  "after": 2800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw80010881-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Ruffled Blouse",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010675-5239"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Crew-Neck T-Shirt",
+  "before": 1500.0,
+  "after": 1200,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw19010599-001"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Printed smocked high-neck blouse",
+  "before": 3250.0,
+  "after": 2600,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010679-076"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "RAISED FLOWER SWEATSHIRT",
+  "before": 1950.0,
+  "after": 1560,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw18010595-001"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Compact Leather Backpack",
+  "before": 6500.0,
+  "after": 5200,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm80006569-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Nappa Leather Tote Bag",
+  "before": 6500.0,
+  "after": 5200,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm80006572-032"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Structured Nappa Leather Top-Handle Bag",
+  "before": 7500.0,
+  "after": 6000,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddm80006577-008"
+ },
+ {
+  "store": "DALY DRESS",
+  "item": "Paisley printed ruffle-chiffon blouse",
+  "before": 3500.0,
+  "after": 2800,
+  "pct": -20.0,
+  "file": "DALY DRESS.json",
+  "url": "https://dalydress.com/products/ddw32010671-074"
+ },
+ {
+  "store": "SNUGGS EGYPT",
+  "item": "Women Winter Pajama Set Light Mauve Sweatshirt + Dark Purple",
+  "before": 1099.0,
+  "after": 880,
+  "pct": -19.9,
+  "file": "SNUGGS EGYPT.json",
+  "url": "https://snuggsegypt.com/products/women-winter-pajama-set-light-mauve-sweatshirt-dark-purple-x-pink-checkered-pants"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Women's Chamois Jacket with Hood, Longline Design – Silver",
+  "before": 560.0,
+  "after": 460,
+  "pct": -17.9,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/long-chamois-woman-jacket-with-hood-silver-4983"
+ },
+ {
+  "store": "KHOTWH",
+  "item": "Cool Ice Long Jeans Shirt",
+  "before": 382.5,
+  "after": 314.5,
+  "pct": -17.8,
+  "file": "KHOTWH.json",
+  "url": "https://khotwh.com/products/cool-ice-long-jeans-shirt"
+ },
+ {
+  "store": "KHOTWH",
+  "item": "Light Blue SW Zipper",
+  "before": 412.25,
+  "after": 340.0,
+  "pct": -17.5,
+  "file": "KHOTWH.json",
+  "url": "https://khotwh.com/products/light-blue-sw-zipper"
+ },
+ {
+  "store": "KHOTWH",
+  "item": "Soft Pink Basic Pocket Cardigan",
+  "before": 667.25,
+  "after": 552.5,
+  "pct": -17.2,
+  "file": "KHOTWH.json",
+  "url": "https://khotwh.com/products/soft-pink-basic-pocket-cardigan"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Men's Sweatpants – Navy",
+  "before": 300.0,
+  "after": 250,
+  "pct": -16.7,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/mens-sweatpants-navy-blue-1370"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Women’s Longline Chamois Sweatshirt with Hood",
+  "before": 450.0,
+  "after": 380,
+  "pct": -15.6,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/long-chamois-woman-sweat-shirt-with-hood-5602"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Men’s Cotton T-Shirt with Sleeveless Design",
+  "before": 130.0,
+  "after": 110,
+  "pct": -15.4,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/mens-sleeveless-cotton-t-shirt-black-17980"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Girls' Cotton Trousers – Blue",
+  "before": 230.0,
+  "after": 200,
+  "pct": -13.0,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/girls-pants-cotton-busy-blue-4846"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Hoodie with Front Pockets – Black",
+  "before": 390.0,
+  "after": 340,
+  "pct": -12.8,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/caesar-front-pockets-hoodie-black-1842"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Derby Sweatshirt with V-Neck – Dark Grey",
+  "before": 390.0,
+  "after": 340,
+  "pct": -12.8,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/v-neck-derby-sweatshirt-dark-grey-5153"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Men’s Sweatshirt with Pockets",
+  "before": 390.0,
+  "after": 340,
+  "pct": -12.8,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/caesar-front-pockets-zipped-hoodie-burgundy-1795"
+ },
+ {
+  "store": "KHOTWH",
+  "item": "Mint Design 7201 Jacket",
+  "before": 828.75,
+  "after": 722.5,
+  "pct": -12.8,
+  "file": "KHOTWH.json",
+  "url": "https://khotwh.com/products/mint-design-7201-jacket"
+ },
+ {
+  "store": "نون",
+  "item": "كريستال سمن نباتي أبيض 1 كجم",
+  "before": 203.8,
+  "after": 228.15,
+  "pct": 11.9,
+  "file": "noon.json",
+  "url": "https://www.noon.com/egypt-ar/white-vegetable-ghee-1-kg/ZE6CC7235258B7ACB9735Z/p/"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "قميص فسكوز كم مشجر 78",
+  "before": 849.0,
+  "after": 749,
+  "pct": -11.8,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/قميص-فسكوز-كم-مشجر-78"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "بوكسر أولادي ديناصورات بأستك عريض",
+  "before": 175.0,
+  "after": 155,
+  "pct": -11.4,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/boys-flat-elastic-cute-dinosaurs-بوكسر-أولادي-أستك-عريض"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Boys' Gabardine Vest Jacket with Front Pockets",
+  "before": 530.0,
+  "after": 470,
+  "pct": -11.3,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/boys-gabardine-vest-jacket-with-front-pockets-23205"
+ },
+ {
+  "store": "SNUGGS EGYPT",
+  "item": "Men summer swimwear Stripes",
+  "before": 449.0,
+  "after": 399,
+  "pct": -11.1,
+  "file": "SNUGGS EGYPT.json",
+  "url": "https://snuggsegypt.com/products/men-summer-swimwear-stripes"
+ },
+ {
+  "store": "CAESAR",
+  "item": "Polyester Swim Shorts with Waterproof Design, Printed Design",
+  "before": 190.0,
+  "after": 170,
+  "pct": -10.5,
+  "file": "CAESAR.json",
+  "url": "https://caesareg.com/products/caesar-printed-swim-short-water-proof-100-polyester-fabric-4559"
+ },
+ {
+  "store": "2S EGYPT",
+  "item": "نايت شيرت حريمى قصير نص كم",
+  "before": 695.0,
+  "after": 625,
+  "pct": -10.1,
+  "file": "2S EGYPT.json",
+  "url": "https://www.2segypt.com/products/نايت-شيرت-حريمى-قصير-نص-كم-3"
+ }
+]

@@ -974,7 +974,8 @@
    "sname": "GONATIVE",
    "priceBefore": 2225.0,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "store products.json"
+   "priceSource": "store products.json",
+   "priceNote": "السعر من products.json طلع صفر — رجعنا آخر سعر معروف"
   },
   {
    "item": "Pleated Sweatpants",

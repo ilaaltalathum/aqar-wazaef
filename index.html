@@ -1745,7 +1745,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-0914-d84d47";
+  var BUILD = "2026-12-24-0917-b45a07";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5775,6 +5775,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     TABTOTAL.cmp=list.length;
     var cc=$("cmpCount");
     if(cc){ cc.hidden=false; var _sh=Math.min(state.cmpShown||12,list.length); cc.textContent=fmt(list.length)+" صنف"+(_sh<list.length?(" · بتشوف "+fmt(_sh)):"")+(mode==="check"?" · أسعار مختلفة جدًا":" · مرتب بالأرخص"); }
+    var _fr=0,_al=0; rows0.forEach(function(r){ (r.prices||[]).forEach(function(p){ _al++; if(p.stale===false) _fr++; }); });
+    var _fn=el("div","posted","بس "+fmt(_fr)+" من "+fmt(_al)+" سعر من النهاردة — الباقي معروض بتاريخه، اتأكد قبل ما تمشي."); _fn.style.fontWeight="800"; box.appendChild(_fn);
     if(!list.length){
       var msg=(state.cmpQ? ("مفيش نتايج لـ«"+String(state.cmpQ).trim()+"»") : "مفيش أصناف")+(stSel!=="all"?(" في "+stSel):"")+" في القسم ده — جرّب كلمة تانية أو «كل المتاجر».";
       box.appendChild(el("div","empty",msg)); arabizeBody(); return;

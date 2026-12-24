@@ -663,7 +663,7 @@
  "total": 38358,
  "round": {
   "date": "2026-12-24",
-  "pricesRefreshed": 0,
+  "pricesRefreshed": 1,
   "storesRefreshed": [
    "KHOTWH.json",
    "ANDORA.json",
