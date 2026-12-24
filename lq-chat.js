@@ -499,7 +499,7 @@
     fx: ["دولار", "يورو", "عمله", "تحويل", "ريال", "درهم", "سعر الدولار"],
     weather: ["الجو", "طقس", "حراره", "مطر", "درجه الحراره", "برد", "حر"]
   };
-  var TAB_NAMES = { apts: "العقارات", offers: "العروض", jobs: "الوظايف", govjobs: "الوظايف الحكومية", initiatives: "المبادرات", health: "الصحة", govsvc: "الخدمات الحكومية", courses: "الكورسات", housing: "الإسكان", gold: "الذهب", fx: "العملات", islamic: "إسلامي", radio: "الراديو", hajj: "الحج", news: "الأخبار", clothes: "الملابس", jewel: "المشغولات", cmp: "المقارنات" };
+  var TAB_NAMES = { apts: "العقارات", offers: "العروض", jobs: "الوظايف", govjobs: "الوظايف الحكومية", initiatives: "المبادرات", health: "الصحة", govsvc: "الخدمات الحكومية", courses: "الكورسات", housing: "الإسكان", gold: "الذهب", fx: "العملات", islamic: "إسلامي", radio: "الراديو", hajj: "الحج", news: "الأخبار", clothes: "الملابس", jewel: "المشغولات", cmp: "المقارنات", nafsi: "نفسي" };
 
   function detectIntent(t) {
     var n = norm(t), best = null, bestScore = 0;
@@ -614,7 +614,10 @@
   /* --------------------------------------------------- المسار النفسي */
   var PSY = {
     on: false, step: 0, hist: [], off: false, started: false, exDone: false, recDone: false, closed: false,
-    content: [],        /* [{label,href}] محتوى «رحلة الاتزان» — يتفلتر من الموقع لما ينزل */
+    content: [
+      { label: "رحلة الاتزان — الرحلة الأصلية", href: "https://ilaaltalathum.codeberg.page/rehlet-alettezan/" },
+      { label: "خلاصة الاتزان — ملخصات مركّزة", href: "https://ilaaltalathum.github.io/ittizan/" }
+    ],
     maxSteps: 6, contentShown: false
   };
   if (CFG.psych && CFG.psych.length) PSY.content = CFG.psych.slice(0, 6);
@@ -677,11 +680,22 @@
     var ex = PSY_EX[k % PSY_EX.length];
     return { t: "p", v: "تمرين نجربه دلوقتي — «" + ex.n + "»:\n" + ex.s.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n") };
   }
+  function sitePsychLinks() {
+    var p = document.getElementById("panel-nafsi");
+    if (!p) return null;
+    var out = [];
+    [].slice.call(p.querySelectorAll("a.go")).forEach(function (a) {
+      var t = String(a.textContent || "").replace(/↗/g, "").trim();
+      if (t && a.href) out.push({ label: t, href: a.href });
+    });
+    return out.length ? out.slice(0, 4) : null;
+  }
   function psyContentBlocks() {
     if (PSY.contentShown) return [];
     PSY.contentShown = true;
-    if (PSY.content && PSY.content.length) {
-      return [{ t: "p", v: "في الموقع فيه محتوى بيغطي اللي وصفته:" }, { t: "links", v: PSY.content }];
+    var links = sitePsychLinks() || PSY.content;
+    if (links && links.length) {
+      return [{ t: "p", v: "في الموقع فيه محتوى بيغطي اللي وصفته (تاب «نفسي»):" }, { t: "links", v: links }];
     }
     return [{ t: "p", v: "المحتوى النفسي في الموقع (رحلة الاتزان/خلاصة الاتزان) لسه مش منشور، فمش هوديك على لينك مش موجود. لما ينزل هجيبهولك هنا بالجلسة المناسبة." }];
   }
@@ -746,6 +760,9 @@
     var n = norm(t);
     /* الخطر بيتفحص الأول ودايمًا — حتى لو المسار النفسي مقفول */
     if (psyCrisis(n)) { PSY.on = false; PSY.off = true; return Promise.resolve(psyCrisisAnswer()); }
+    if (/(افتح|روح|وريني|شوف)/.test(n) && /نفسي/.test(n) && n.length < 30) {
+      return Promise.resolve({ action: { kind: "tab", tab: "nafsi" }, blocks: [{ t: "p", v: "فتحتلك تاب «نفسي» — فيه رحلة الاتزان وخلاصة الاتزان." }, { t: "chips", v: ["كمّل معايا", "إيه الموقع ده؟"] }] });
+    }
     if (PSY.off) {
       if (PSY_KW.test(n)) return Promise.resolve({ blocks: [
         { t: "hint", v: PSY_DISC },
@@ -1477,8 +1494,8 @@
       var ar0 = S.slots.area || prefs.area || "";
       return Promise.resolve({ action: { kind: "apts", q: ar0 }, blocks: [{ t: "p", v: "فتحتلك العقارات" + (ar0 ? " على «" + ar0 + "»" : "") + "." }] });
     }
-    if (/^(العروض|عروض|العقارات|عقارات|الوظايف|الوظائف|إسلامي|اسلامي)$/.test(n)) {
-      var tb = /عرض|عروض/.test(n) ? "offers" : /عقار/.test(n) ? "apts" : /وظ/.test(n) ? "jobs" : "islamic";
+    if (/^(العروض|عروض|العقارات|عقارات|الوظايف|الوظائف|إسلامي|اسلامي|نفسي)$/.test(n)) {
+      var tb = /عرض|عروض/.test(n) ? "offers" : /عقار/.test(n) ? "apts" : /وظ/.test(n) ? "jobs" : /نفسي/.test(n) ? "nafsi" : "islamic";
       return Promise.resolve({ action: { kind: "tab", tab: tb }, blocks: [{ t: "p", v: "فتحتلك تاب «" + TAB_NAMES[tb] + "»." }] });
     }
     if (/^(روح للتاب|كل الوظايف|كل الوظائف|كل المبادرات|كل الخدمات|كل الكورسات)/.test(n)) {
