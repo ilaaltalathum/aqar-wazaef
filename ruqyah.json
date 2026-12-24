@@ -371,6 +371,21 @@
       }
      },
      {
+      "file": "ruqyah-tts/ayn-5675.mp3",
+      "title": "دعاء أذهب البأس",
+      "repeat": 1,
+      "duration_sec": 14.76,
+      "label": "صوت مولّد",
+      "voice": "Gemini TTS — Orus (صوت مولّد، مش قارئ)",
+      "review": {
+       "transcript_letters_match_pct": 100.0,
+       "repeats_found": 1,
+       "checked_at": "2026-12-24T17:20:00+02:00",
+       "status": "مقبول",
+       "note": "النسخة الأولى (17.16ث) اترفضت: التفريغ طلع «اشفي» بياء زايدة. النسخة التانية (14.76ث): «اشف» — ١٥ كلمة مطابقة ١٠٠٪."
+      }
+     },
+     {
       "file": "ruqyah-tts/ayn-3371.mp3",
       "title": "تعويذ الحسن والحسين",
       "repeat": 1,
@@ -431,23 +446,7 @@
       }
      }
     ],
-    "pending_tts": [
-     {
-      "file": "ruqyah-tts/ayn-5675.mp3",
-      "title": "دعاء أذهب البأس",
-      "repeat": 1,
-      "duration_sec": 17.16,
-      "label": "صوت مولّد",
-      "voice": "Gemini TTS — Orus (صوت مولّد، مش قارئ)",
-      "review": {
-       "transcript_letters_match_pct": 99.3,
-       "repeats_found": 1,
-       "checked_at": "2026-12-24T17:18:00+02:00",
-       "status": "مرفوض — يتولّد تاني",
-       "note": "التفريغ فيه «اشفي» بياء زايدة على الفاء بدل «اشْفِ» — احتمال مدّ غلط"
-      }
-     }
-    ]
+    "pending_tts": []
    },
    "maqroo": {
     "parts": [
