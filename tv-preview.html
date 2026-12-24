@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: https://lq-llm.ilaaltalathum.workers.dev; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
 
-<link rel="preload" as="fetch" href="offers/index.json?v=2026-12-24-1828-813bfc" crossorigin="anonymous">
+<link rel="preload" as="fetch" href="offers/index.json?v=2026-12-24-1832-43f9b5" crossorigin="anonymous">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -851,7 +851,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-24-1828-813bfc">
+<link rel="manifest" href="manifest.json?v=2026-12-24-1832-43f9b5">
 <style id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
@@ -1100,10 +1100,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-24-1828-813bfc">
-<script src="theme-studio.js?v=2026-12-24-1828-813bfc" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-24-1828-813bfc">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-24-1828-813bfc">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-24-1832-43f9b5">
+<script src="theme-studio.js?v=2026-12-24-1832-43f9b5" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-24-1832-43f9b5">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-24-1832-43f9b5">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1774,7 +1774,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1828-813bfc";
+  var BUILD = "2026-12-24-1832-43f9b5";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5004,6 +5004,21 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       chips.appendChild(b);
     });
   }
+  function clothesSkeleton(box){
+    if(!box || box.querySelector(".clothesSkel") || box.querySelector(".card")) return;
+    var wrap=document.createElement("div"); wrap.className="clothesSkel"; wrap.setAttribute("aria-busy","true");
+    wrap.style.cssText="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;width:100%";
+    for(var i=0;i<6;i++){
+      var d=document.createElement("div"); d.className="card skel";
+      d.style.cssText="min-height:230px;border-radius:14px;background:linear-gradient(90deg,#e9eeec 25%,#f4f7f6 37%,#e9eeec 63%);background-size:400% 100%;animation:aqskel 1.4s ease infinite";
+      wrap.appendChild(d);
+    }
+    var n=document.createElement("div"); n.textContent="بيتحمّل…";
+    n.style.cssText="grid-column:1/-1;font-size:.85rem;color:#63736f;margin:2px 0";
+    wrap.appendChild(n); box.appendChild(wrap);
+  }
+  (function(){ try{ if(!document.getElementById("aqskelKf")){ var st=document.createElement("style"); st.id="aqskelKf";
+    st.textContent="@keyframes aqskel{0%{background-position:100% 50%}100%{background-position:0 50%}}"; document.head.appendChild(st); } }catch(e){} })();
   function renderClothes(gender){
     renderClothesCore(gender);
     try{ if(typeof FXCL!=="undefined") FXCL.afterRender(); }catch(e){ console.error("fxcl",e); }
@@ -5011,6 +5026,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   function renderClothesCore(gender){
     var chips=$("clothesChips");
     var box=$("clothesBody"); if(!box) return;
+    clothesSkeleton(box);
     loadJson("clothes.json").then(function(j){
       state.clothesMeta={shops:(j.shops||[]),items:(j.items||[])};
       var meta=clothesMeta();
@@ -5104,6 +5120,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       }
       if(shopSel==="all"){ ensureClothesPool(Math.max(shown, clothSortMode()!=="default"?600:shown), gender, function(){ paint(); }); }
       else { paint(); }
+    }).catch(function(){
+      box.innerHTML='<div class="empty">مقدرتش أجيب إعلانات الملابس — جرّب تحديث الصفحة.</div>';
     });
   }
 
@@ -10270,11 +10288,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-24-1828-813bfc" defer></script>
-<script src="adhan/adhan.js?v=2026-12-24-1828-813bfc" defer></script>
-<script src="adhkar.js?v=2026-12-24-1828-813bfc" defer></script>
-<script src="gold_freshness.js?v=2026-12-24-1828-813bfc" defer></script>
-<script src="quran-reader.js?v=2026-12-24-1828-813bfc" defer></script>
+<script src="lq-chat.js?v=2026-12-24-1832-43f9b5" defer></script>
+<script src="adhan/adhan.js?v=2026-12-24-1832-43f9b5" defer></script>
+<script src="adhkar.js?v=2026-12-24-1832-43f9b5" defer></script>
+<script src="gold_freshness.js?v=2026-12-24-1832-43f9b5" defer></script>
+<script src="quran-reader.js?v=2026-12-24-1832-43f9b5" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -11081,7 +11099,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-24-1828-813bfc" defer></script>
+<script src="tv.js?v=2026-12-24-1832-43f9b5" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -11103,6 +11121,6 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) check(); });
 })();
 </script>
-<script src="ruqyah-section.js?v=2026-12-24-1828-813bfc"></script>
+<script src="ruqyah-section.js?v=2026-12-24-1832-43f9b5"></script>
 </body>
 </html>
