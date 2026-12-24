@@ -225,8 +225,11 @@
     }catch(e){}
   }
   var unlockedOnce=false;
-  function firstGesture(){
+  function firstGesture(e){
     if(unlockedOnce) return;
+    /* لو الضغطة على زرار الأذان نفسه، سيبها للزرار — عشان الـplay بتاعه ياخد الـgesture (سفاري بيلغيها بعد play تاني) */
+    var t=e&&e.target;
+    if(t&&t.closest&&t.closest("#adhanGo")) return;
     unlockedOnce=true;
     unlock();
     document.removeEventListener("pointerdown",firstGesture,true);
