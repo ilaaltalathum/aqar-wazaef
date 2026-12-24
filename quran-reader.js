@@ -120,6 +120,21 @@
       .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
   }
 
+  /* الحزب = نص الجزء: (٢ك-١) = أول الجزء ك، (٢ك) = الربع الخامس من الجزء ك.
+     المصدر فيه ١٢٠ مدخل (أنصاف) فالاشتقاق من juz + rub مش من hizb. */
+  function hizbList() {
+    if (!S.idx) return [];
+    var juz = S.idx.juz || [], rub = S.idx.rub || [], out = [];
+    if (juz.length === 30 && rub.length >= 237) {
+      for (var k = 0; k < 30; k++) {
+        out.push(juz[k]);
+        out.push(rub[k * 8 + 4]);
+      }
+      return out;
+    }
+    return S.idx.hizb || [];
+  }
+
   /* ---------- audio ---------- */
   function audio() {
     var a = document.getElementById('aqAudio');
@@ -821,7 +836,7 @@
         return '<option value="' + (i + 1) + '">الجزء ' + ar(i + 1) + ' — يبدأ ' + esc(S.idx.surahs[j.s - 1].ar.replace(/^سُورَةُ\s*/, '')) + ' ' + ar(j.a) + '</option>';
       }).join(''));
     } else if (f === 'hizb') {
-      h = sel('qrFv', S.idx.hizb.map(function (j, i) {
+      h = sel('qrFv', hizbList().map(function (j, i) {
         return '<option value="' + (i + 1) + '">الحزب ' + ar(i + 1) + ' — ' + esc(S.idx.surahs[j.s - 1].ar.replace(/^سُورَةُ\s*/, '')) + ' ' + ar(j.a) + '</option>';
       }).join(''));
     } else if (f === 'rub') {
@@ -847,7 +862,7 @@
       var v = Number(fv.value);
       if (f === 'half') gotoPage(v === 1 ? 1 : 303);
       else if (f === 'juz') gotoPage(pageOf(S.idx.juz[v - 1].s, S.idx.juz[v - 1].a));
-      else if (f === 'hizb') gotoPage(pageOf(S.idx.hizb[v - 1].s, S.idx.hizb[v - 1].a));
+      else if (f === 'hizb') gotoPage(pageOf(hizbList()[v - 1].s, hizbList()[v - 1].a));
       else if (f === 'rub') gotoPage(pageOf(S.idx.rub[v - 1].s, S.idx.rub[v - 1].a));
       else if (f === 'surah') gotoPage(S.idx.surahs[v - 1].page);
     });
