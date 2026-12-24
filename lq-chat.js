@@ -9,13 +9,14 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.01";
+  var V = "1.02";
 
   var CFG = {
     name: "لاقي",
     base: "",                 // نفس أصل الموقع افتراضيًا
     worker: "",               // POST endpoint اختياري (Cloudflare Worker) للأسئلة اللي برة
     speak: false,
+    psych: [],                // [{label,href}] محتوى «رحلة الاتزان» لما ينزل على الموقع
     maxQuestions: 3
   };
   (function merge(o) { if (!o) return; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) CFG[k] = o[k]; })(window.LQ_CHAT_CONFIG);
@@ -30,10 +31,38 @@
   }
   function norm(s) {
     s = String(s == null ? "" : s);
+    /* أرقام عربية وفارسية → لاتينية */
+    s = s.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+    s = s.replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
     s = s.replace(/[\u064B-\u0652\u0670\u0640]/g, "");
     s = s.replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي");
     s = s.replace(/[^\u0621-\u064A0-9a-zA-Z%]+/g, " ");
     return s.replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  function stripAl(t) { return (t.length > 3 && t.slice(0, 2) === "ال") ? t.slice(2) : t; }
+  function tokens(s) {
+    return norm(s).split(" ").filter(Boolean).map(function (t) {
+      if (t.length > 4 && t.slice(0, 3) === "بال") t = t.slice(1);
+      return stripAl(t);
+    });
+  }
+  /* الحجم/العدد: ١٢ قطعة · 1 لتر · ٢٥٠ جرام · 6 كجم */
+  var UNITS = { "لتر": ["l", 1], "ل": ["l", 1], "مل": ["l", 0.001], "مليلتر": ["l", 0.001], "كجم": ["kg", 1], "كيلو": ["kg", 1], "كيلوجرام": ["kg", 1], "جرام": ["kg", 0.001], "جم": ["kg", 0.001], "قطعه": ["u", 1], "قطعة": ["u", 1], "عدد": ["u", 1], "حبه": ["u", 1], "عبوه": ["u", 1], "عبوة": ["u", 1], "زجاجه": ["u", 1] };
+  function parseSize(s) {
+    var t = String(s || "");
+    t = t.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+    t = t.replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+    t = t.replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647");
+    var mul = t.match(/(\d+(?:[.,]\d+)?)\s*[\u00D7xX*]\s*(\d+(?:[.,]\d+)?)\s*([\u0621-\u064A]+)/);
+    if (mul) {
+      var u2 = UNITS[stripAl(mul[3])] || UNITS[mul[3]];
+      if (u2) return { qty: parseFloat(mul[1].replace(",", ".")) * parseFloat(mul[2].replace(",", ".")) * u2[1], fam: u2[0] };
+    }
+    var m = t.match(/(\d+(?:[.,]\d+)?)\s*([\u0621-\u064A]+)/);
+    if (!m) return null;
+    var unit = UNITS[stripAl(m[2])] || UNITS[m[2]];
+    if (!unit) return null;
+    return { qty: parseFloat(m[1].replace(",", ".")) * unit[1], fam: unit[0] };
   }
   function arDigits(s) {
     return String(s).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
@@ -152,9 +181,22 @@
   /* ------------------------------------------------- offers search index */
   var IX = null, IX_P = null;
   function prepOffers(rows) {
-    var names = new Array(rows.length);
-    for (var i = 0; i < rows.length; i++) names[i] = norm(rows[i][0]);
-    return { rows: rows, names: names, at: Date.now() };
+    var names = new Array(rows.length), stores = new Array(rows.length), sizes = new Array(rows.length), sz = new Array(rows.length);
+    var storeSet = {};
+    for (var i = 0; i < rows.length; i++) {
+      names[i] = tokens(rows[i][0]).join(" ");
+      stores[i] = tokens(rows[i][1] || "").join(" ");
+      sizes[i] = tokens(rows[i][6] || "").join(" ");
+      sz[i] = parseSize(rows[i][6] || "");
+      storeSet[stores[i]] = 1;
+    }
+    var st = {};
+    Object.keys(storeSet).forEach(function (name) {
+      name.split(" ").forEach(function (t) {
+        if (t.length >= 3 && !/^\d+$/.test(t) && t !== "مارت" && t !== "دقيقه" && t !== "متجر" && t !== "ستور") st[t] = 1;
+      });
+    });
+    return { rows: rows, names: names, stores: stores, sizes: sizes, sz: sz, storeNames: Object.keys(storeSet), storeTokens: st, at: Date.now() };
   }
   var LOAD_INFO = null;
   function loadOffers(onProgress) {
@@ -178,76 +220,117 @@
     return IX_P;
   }
 
+  /* كلمات مش بتفيد البحث */
+  var QSTOP = { "افضل": 1, "احسن": 1, "عرض": 1, "عروض": 1, "سعر": 1, "اسعار": 1, "بكام": 1, "بكم": 1, "كام": 1, "في": 1, "عن": 1, "من": 1, "علي": 1, "على": 1, "عايز": 1, "عاوز": 1, "بدور": 1, "محتاج": 1, "ايه": 1, "ممكن": 1, "لي": 1, "عندكم": 1, "عندك": 1, "ارخص": 1, "رخيص": 1, "نوع": 1, "انواع": 1, "عند": 1, "فيه": 1, "موجود": 1, "هات": 1, "اجيب": 1, "دلوقتي": 1, "النهارده": 1, "لو": 1, "سمحت": 1 };
+
+  function parseQuery(q) {
+    var toks = tokens(q).filter(function (t) { return t && !QSTOP[t]; });
+    var store = null, sz = parseSize(q);
+    var famOnly = null;
+    toks = toks.filter(function (t) {
+      var u = UNITS[t] || UNITS[stripAl(t)];
+      if (u) { if (!famOnly) famOnly = u[0]; return false; }
+      return true;
+    });
+    if (sz && !sz.fam && famOnly) sz.fam = famOnly;
+    if (!sz && famOnly) sz = { qty: null, fam: famOnly };
+    if (IX && IX.storeTokens) {
+      var best = "";
+      toks.forEach(function (t) {
+        if (t.length >= 3 && IX.storeTokens[t] && t.length > best.length) best = t;
+      });
+      if (best) store = best;
+    }
+    return { tokens: toks.filter(function (t) { return t !== store; }), store: store, qty: sz ? sz.qty : null, fam: sz ? sz.fam : null };
+  }
+
+  function hasCount(rawName, q) {
+    try {
+      var re = new RegExp("(^|[^0-9])" + q + "\\s*(\\u00D7|x|X|\\*|\u0642\u0637\u0639\u0629|\u0642\u0637\u0639\u0647|\u0639\u0644\u0628\u0629|\u0639\u0644\u0628\u0647|\u0639\u0628\u0648\u0629|\u0639\u0628\u0648\u0647|\u0632\u062C\u0627\u062C\u0629|\u0632\u062C\u0627\u062C\u0647)");
+      return re.test(String(rawName || ""));
+    } catch (e) { return false; }
+  }
+  function sizeMatch(sz, pq) {
+    if (!pq.fam) return 1;
+    if (!sz || sz.fam !== pq.fam) return 0;
+    if (pq.qty == null) return 1;
+    var tol = Math.max(0.011, pq.qty * 0.02);
+    return Math.abs(sz.qty - pq.qty) <= tol ? 1 : 0;
+  }
+
   function searchOffers(q, opt) {
     opt = opt || {};
     if (!IX) return null;
-    var nq = norm(q);
-    if (!nq) return { total: 0, items: [], matched: 0 };
-    var toks = nq.split(" ").filter(Boolean);
-    var names = IX.names, rows = IX.rows;
+    var pq = parseQuery(q);
+    if (!pq.tokens.length && !pq.store) return { total: 0, items: [], matched: 0, tier: "none" };
+    var rows = IX.rows, N = IX.names, S = IX.stores, Z = IX.sizes;
+    var full = [], near = [], loose = [];
 
-    function pass(strict) {
-      var res = [];
-      for (var i = 0; i < rows.length; i++) {
-        var nm = names[i], sc = 0;
-        if (nm === nq) sc = 100;
-        else if (nm.indexOf(nq) === 0) sc = 84;
-        else if (nm.indexOf(" " + nq) > -1) sc = 66;
-        else if (nm.indexOf(nq) > -1) sc = 46;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i], price = r[3];
+      if (opt.min != null && (price == null || price < opt.min)) continue;
+      if (opt.max != null && (price == null || price > opt.max)) continue;
+      if (pq.store && S[i].indexOf(pq.store) < 0) continue;
+
+      var tokName = 0, tokSize = 0, allInName = pq.tokens.length > 0;
+      for (var t = 0; t < pq.tokens.length; t++) {
+        var tk = pq.tokens[t];
+        if (N[i].indexOf(tk) > -1) tokName++;
         else {
-          var got = 0;
-          for (var t = 0; t < toks.length; t++) { if (nm.indexOf(toks[t]) > -1) got++; }
-          if (!got) continue;
-          if (strict && got < toks.length) continue;
-          sc = 8 * got;
+          allInName = false;
+          if (Z[i].indexOf(tk) > -1) tokSize++;
         }
-        var r = rows[i], p = r[3];
-        if (opt.min != null && (p == null || p < opt.min)) continue;
-        if (opt.max != null && (p == null || p > opt.max)) continue;
-        if (opt.cat && opt.cat !== "all" && norm(r[2]) !== norm(opt.cat)) continue;
-        res.push({ sc: sc, name: r[0], store: r[1], cat: r[2], price: p, old: r[4] });
       }
-      return res;
+      var allAnywhere = (tokName + tokSize) === pq.tokens.length;
+      if (!allAnywhere) continue;
+
+      var sc = tokName * 10 + tokSize * 8;
+      if (pq.tokens.length && N[i].indexOf(pq.tokens.join(" ")) === 0) sc += 60;
+      if (allInName) sc += 20;
+      if (pq.store) sc += 15;
+
+      var item = { sc: sc, i: i, name: r[0], store: r[1], cat: r[2], price: price, old: r[4], url: r[5] || "", size: r[6] || "", sz: IX.sz[i] };
+      var nameCount = (pq.fam === "u" && pq.qty != null) ? hasCount(r[0], pq.qty) : false;
+      if (sizeMatch(IX.sz[i], pq) || nameCount) full.push(item);
+      else near.push(item);
     }
 
-    var out = pass(true);
-    if (!out.length && toks.length > 1) out = pass(false);
-    out.sort(function (a, b) {
+    var tier = full.length ? full : near;
+    var tname = full.length ? "full" : (near.length ? "near" : "none");
+
+    function unitPrice(x) {
+      if (!x.sz || !x.sz.qty || x.price == null) return Infinity;
+      return x.price / x.sz.qty;
+    }
+    tier.sort(function (a, b) {
+      if (tname === "near" && pq.qty != null) {
+        var da = (a.sz && a.sz.qty != null) ? Math.abs(a.sz.qty - pq.qty) : 1e9;
+        var db = (b.sz && b.sz.qty != null) ? Math.abs(b.sz.qty - pq.qty) : 1e9;
+        if (Math.abs(da - db) > 0.001) return da - db;
+      }
+      var ua = unitPrice(a), ub = unitPrice(b);
+      if (ua !== ub) return ua - ub;
       if (b.sc !== a.sc) return b.sc - a.sc;
-      var pa = a.price == null ? Infinity : a.price, pb = b.price == null ? Infinity : b.price;
-      return pa - pb;
+      return (a.price == null ? Infinity : a.price) - (b.price == null ? Infinity : b.price);
     });
-    var best = out.length ? out[0].sc : 0;
-    var near = out.filter(function (x) { return x.sc >= best - 20; });
-    /* لو فيه ٣+ تطابقات من أقوى درجة (الاسم يبدأ بالكلمة) دي هي المنتج نفسه،
-       والباقي غالبًا ملحقات: «واقي مرتبة» مش مرتبة */
-    var core = out.filter(function (x) { return x.sc === best; });
-    if (core.length >= 3) near = core;
-    /* تصويت الفئة: الفئة الغالبة في أقوى التطابقات تفلتر الجيران الغلط
-       (خبز لبناني مش لبن، واقي مرتبة مش مرتبة) */
-    var topCat = {}, topBest = 0;
-    out.forEach(function (x) { if (x.sc === best && x.cat) { topCat[x.cat] = (topCat[x.cat] || 0) + 1; topBest++; } });
-    var domCat = "", domN = 0;
-    Object.keys(topCat).forEach(function (k) { if (topCat[k] > domN) { domN = topCat[k]; domCat = k; } });
-    var tier = domCat ? near.filter(function (x) { return !x.cat || x.cat === domCat; }) : near;
-    if (tier.length < 3) tier = near;
+
     var seen = {}, uniq = [];
     for (var j = 0; j < tier.length && uniq.length < 400; j++) {
-      var k = norm(tier[j].name);
+      var k = tokens(tier[j].name).join(" ") + "|" + tokens(tier[j].store).join(" ");
       if (seen[k]) continue;
       seen[k] = 1; uniq.push(tier[j]);
     }
-    uniq.sort(function (a, b) {
-      var pa = a.price == null ? Infinity : a.price, pb = b.price == null ? Infinity : b.price;
-      return pa - pb;
-    });
-    var prices = uniq.filter(function (x) { return x.price != null; }).map(function (x) { return x.price; });
-    var min = prices.length ? Math.min.apply(null, prices) : null;
-    var max = prices.length ? Math.max.apply(null, prices) : null;
-    var sortedP = prices.slice().sort(function (a, b) { return a - b; });
-    var med = sortedP.length ? sortedP[Math.floor(sortedP.length / 2)] : null;
-    var stores = {}; out.forEach(function (x) { stores[x.store] = 1; });
-    return { total: out.length, matched: uniq.length, items: uniq, min: min, max: max, med: med, stores: Object.keys(stores), raw: tier };
+
+    var prices = uniq.map(function (x) { return x.price; }).filter(function (p) { return p != null; }).sort(function (a, b) { return a - b; });
+    var stores = {}; tier.forEach(function (x) { stores[x.store] = 1; });
+    return {
+      total: tier.length, matched: uniq.length, items: uniq,
+      min: prices.length ? prices[0] : null,
+      max: prices.length ? prices[prices.length - 1] : null,
+      med: prices.length ? prices[Math.floor(prices.length / 2)] : null,
+      stores: Object.keys(stores), raw: tier, tier: tname,
+      store: pq.store, qty: pq.qty, fam: pq.fam, tokens: pq.tokens
+    };
   }
 
   /* --------------------------------------------------------------- عقارات */
@@ -450,8 +533,11 @@
   function parseBudget(txt) {
     var n = norm(txt), nums = parseMoney(txt);
     if (!nums) return null;
-    if (/تحت|اقل|أقل|لحد|حدود|مش اكتر|في حدود|بحد اقصي|بحد أقصى|max/.test(n)) return { max: nums[0] };
-    if (/فوق|اكتر|أكتر|من|min/.test(n) && nums.length === 1) return { min: nums[0] };
+    /* رقم لوحده مش ميزانية: «زبادي 12 قطعه» الكميه مش سعر */
+    var cue = /(تحت|اقل|لحد|حدود|مش اكتر|في حدود|بحد اقصي|بحد اقصي|max|ميزانيه|جنيه|ج\.م|بسعر)/.test(n);
+    if (!cue) return null;
+    if (/(تحت|اقل|لحد|حدود|مش اكتر|في حدود|بحد اقصي|max|ميزانيه)/.test(n)) return { max: nums[0] };
+    if (/(فوق|اكتر|min)/.test(n) && nums.length === 1) return { min: nums[0] };
     if (nums.length >= 2) return { min: Math.min(nums[0], nums[1]), max: Math.max(nums[0], nums[1]) };
     return { max: nums[0] };
   }
@@ -474,38 +560,222 @@
     return found;
   }
 
+  /* --------------------------------------------------- المسار النفسي */
+  var PSY = {
+    on: false, step: 0, hist: [], off: false, started: false, exDone: false, recDone: false, closed: false,
+    content: [],        /* [{label,href}] محتوى «رحلة الاتزان» — يتفلتر من الموقع لما ينزل */
+    maxSteps: 6
+  };
+  if (CFG.psych && CFG.psych.length) PSY.content = CFG.psych.slice(0, 6);
+  var PSY_DISC = "أنا مساعد مش أخصائي — الكلام ده دعم ومهارات، ولو الحالة كبيرة لازم حد متخصص.";
+  var PSY_HOTLINE = { label: "خط نجدة الصحة النفسية: 16328", href: "tel:16328" };
+  var PSY_EMERG = { label: "الإسعاف والطوارئ: 123", href: "tel:123" };
+  var PSY_PLAT = { label: "المنصة الوطنية للصحة النفسية", href: "https://mentalhealth.mohp.gov.eg/" };
+  var PSY_KW = /(نفسي|نفسيا|قلق|اكتئاب|مكتئب|توتر|متوتر|مخنوق|مضايق|وحيد|لوحدي|مش قادر انام|مش عارف انام|ارق|وسواس|خوف|رهاب|رهبه|حزين|ضيقه|بكيت|منهار|مش قادر اكمل|ثقتي في نفسي|تقدير الذات|محتاج دعم نفسي|عايز اتكلم مع حد|فضفضه)/;
+  var PSY_CRIS = /(انتحار|اقتل نفسي|اذي نفسي|اجرح نفسي|جرح نفسي|مش عايز اعيش|مش عايزه اعيش|انهي حياتي|خلص علي نفسي|افضل ميت|اختفي من الدنيا|بسمع اصوات|بشوف حاجات مش موجوده|حد بيتبعني|بيتحكم فيا|مسيطر عليا|مؤامره عليا|اموت)/;
+  var PSY_Q = [
+    "إيه أكتر حاجة مضايقاك دلوقتي؟",
+    "من إمتى الحالة دي — أيام، أسابيع، ولا أطول؟",
+    "بتزيد إمتى؟ في وقت معين، مع ناس معينين، ولا من غير سبب واضح؟",
+    "إيه اللي بيخففها شوية لو حصل؟ نوم، خروجة، كلام مع حد، حاجة بتعملها؟"
+  ];
+  var PSY_FB = [
+    "فاهم. أول خطوة إننا نسمّي اللي حاسس بيه بدقة، وأنا معاك في ده.",
+    "تمام. المدة بتفرق في اختيار اللي ينفع.",
+    "ده مفيد — لما نعرف الحاجة بتيجي إمتى، بنشتغل على الموقف نفسه مش على الحالة كلها.",
+    "ده مهم. الحاجات اللي بتخفف شوية لازم نكبّرها في يومك.",
+    "خد بالك: اللي بيساعد غالبًا حاجة صغيرة ومتكررة، مش قرار كبير.",
+    "وأنا هنا. لو حبيت نكمل، قول «كمّل»، ولو خلاص كفاية قول «خلص»."
+  ];
+  var PSY_EX = [
+    { n: "تنفّس ٤-٦", s: ["اقعد وضهرك مستند.", "شهيق من الأنف ٤ ثواني.", "زفير من البق ٦ ثواني.", "كرر ٦ مرات، ولو دخت ارجع للتنفس العادي."] },
+    { n: "تفريغ ٥ دقايق", s: ["افتح نوتة أو ورقة.", "اكتب ٥ دقايق من غير توقف ومن غير تصحيح.", "متقراش اللي كتبته النهاردة."] },
+    { n: "أرضية ٥-٤-٣-٢-١", s: ["٥ حاجات شايفها.", "٤ حاجات بتلمسها.", "٣ أصوات سامعها.", "٢ ريحة.", "١ حاجة بتتقبلها."] }
+  ];
+  function psyCrisis(n) {
+    if (!PSY_CRIS.test(n)) return false;
+    if (/اموت من (الضحك|الجوع|التعب)/.test(n)) return false;
+    return true;
+  }
+  function psyCrisisAnswer() {
+    return { blocks: [
+      { t: "p", v: "اللي قلته ده مهم، ومحتاج حد متخصص معاك دلوقتي — مش حاجة تتأجل." },
+      { t: "links", v: [PSY_EMERG, PSY_HOTLINE, PSY_PLAT] },
+      { t: "p", v: "لو ينفع خلي حد معاك دلوقتي، ومتبقاش لوحدك. أنا مساعد ومش بديل عن ده، فمش هكمل معاك المسار النفسي." },
+      { t: "chips", v: ["إيه الموقع ده؟", "العروض", "شقة إيجار"] }
+    ] };
+  }
+  function psyGuard(txt) {
+    var x = String(txt || "").trim();
+    if (!x) return "";
+    var nx = norm(x);
+    /* ممنوع دوا/جرعة */
+    if (/(مليجرام|مجم|ملجم|\bmg\b|جرعه|دوا|دواء|مضاد اكتئاب|مهدي|حبوب|ريفو|زولوفت|بروزاك)/.test(nx)) return "";
+    /* ممنوع وعود شفاء */
+    if (/(هيروح|هتخف|هتشفي|هيبقي تمام|مضمون|هتخلص من القلق خلاص)/.test(nx)) return "";
+    /* ممنوع تشخيص */
+    if (/(عندك (قلق|اكتئاب|وسواس|اضطراب)|انت مصاب|تشخيصك|حالتك اسمها|ده اكتئاب|ده قلق نفسي)/.test(nx)) return "";
+    return x.slice(0, 700);
+  }
+  function psyFallback() {
+    var i = Math.min(PSY.step, PSY_FB.length - 1);
+    return PSY_FB[i];
+  }
+  function psyExercise() {
+    var k = Math.max(0, PSY.step - 2);
+    var ex = PSY_EX[k % PSY_EX.length];
+    return { t: "p", v: "تمرين نجربه دلوقتي — «" + ex.n + "»:\n" + ex.s.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n") };
+  }
+  function psyContentBlocks() {
+    if (PSY.content && PSY.content.length) {
+      return [{ t: "p", v: "في الموقع فيه محتوى بيغطي اللي وصفته:" }, { t: "links", v: PSY.content }];
+    }
+    return [{ t: "p", v: "المحتوى النفسي في الموقع (رحلة الاتزان/خلاصة الاتزان) لسه مش منشور، فمش هوديك على لينك مش موجود. لما ينزل هجيبهولك هنا بالجلسة المناسبة." }];
+  }
+  function psyCall(t) {
+    if (!CFG.worker) return Promise.resolve(null);
+    return TOOLS.worker({ q: t, mode: "psych", step: PSY.step, hist: PSY.hist.slice(-8), ctx: { tab: currentTab() } });
+  }
+  function psyStart() {
+    PSY.started = true;
+    if (!CFG.worker) {
+      PSY.on = false;
+      return Promise.resolve({ blocks: [
+        { t: "hint", v: PSY_DISC },
+        { t: "p", v: "المسار النفسي لسه مش مفعّل: محتاج الطبقة الوسيطة (AI) وهي مش منشورة. مش هقلّد عليك حوار بأسئلة جاهزة عشان يطلع صادق، ومش هدّعي إني أخصائي." },
+        { t: "p", v: "لو حاسس إنك محتاج حد دلوقتي، ده رقم مجاني وشغال ٢٤ ساعة:" },
+        { t: "links", v: [PSY_HOTLINE, PSY_PLAT] },
+        { t: "chips", v: ["إيه الموقع ده؟", "العروض", "شقة إيجار"] }
+      ] });
+    }
+    PSY.on = true; PSY.step = 0; PSY.hist = []; PSY.exDone = false; PSY.recDone = false;
+    return Promise.resolve({ blocks: [
+      { t: "hint", v: PSY_DISC },
+      { t: "p", v: "خلينا نبدأ بهدوء. " + PSY_Q[0] },
+      { t: "chips", v: ["قلق", "مضايق من غير سبب", "مش قادر أنام", "مش عارف"] }
+    ] });
+  }
+  function psyStep(t) {
+    PSY.hist.push({ role: "user", c: String(t).slice(0, 600) });
+    return psyCall(t).then(function (j) {
+      var txt = psyGuard(j && j.answer ? String(j.answer) : "");
+      if (!txt) txt = psyFallback();
+      PSY.hist.push({ role: "assistant", c: txt.slice(0, 600) });
+      var blocks = [{ t: "p", v: txt }];
+      PSY.step++;
+      if (!/؟/.test(txt) && PSY.step < PSY_Q.length) blocks.push({ t: "p", v: PSY_Q[PSY.step] });
+      if (!PSY.exDone && PSY.step >= 2) { PSY.exDone = true; blocks.push(psyExercise()); }
+      if (!PSY.recDone && PSY.step >= 3) { PSY.recDone = true; blocks.push.apply(blocks, psyContentBlocks()); }
+      if (PSY.step >= PSY_Q.length && !PSY.closed) { PSY.closed = true; blocks.push(psyClose()); }
+      if (PSY.step >= PSY.maxSteps) {
+        PSY.on = false;
+        blocks.push({ t: "p", v: "نقف هنا. لو حسّيت إنك محتاج تكمل، تقدر تبدأ من جديد في أي وقت، ولو الحالة كبيرة يبقى حد متخصص أحسن مني." });
+        blocks.push({ t: "chips", v: ["إيه الموقع ده؟", "العروض", "شقة إيجار"] });
+      } else {
+        blocks.push({ t: "chips", v: ["كمّل", "تمرين تاني", "إيه الموقع ده؟"] });
+      }
+      return { blocks: blocks };
+    });
+  }
+  function psyClose() {
+    return { t: "rows", v: [
+      ["اللي يهم دلوقتي", "تمرين واحد ثابت كل يوم + حد تتكلم معاه"],
+      ["لو الحالة كبيرة", "حد متخصص — 16328 مجاني ٢٤ ساعة"],
+      ["ولو عايز تكمل هنا", "قول «كمّل» أو «تمرين تاني»"]
+    ] };
+  }
+  function psychGate(t) {
+    if (PSY.off) return null;
+    var n = norm(t);
+    if (psyCrisis(n)) { PSY.on = false; PSY.off = true; return Promise.resolve(psyCrisisAnswer()); }
+    if (/^(خلص|قفل|بطّل|بطل) (المسار|الكلام) النفسي|^رجّعني للبوت|^اطلع بره/.test(n)) {
+      if (PSY.on) { PSY.on = false; return Promise.resolve({ blocks: [{ t: "p", v: "ماشي، رجعتك للبوت العادي." }, { t: "chips", v: ["العروض", "العقارات", "إيه الموقع ده؟"] }] }); }
+      return null;
+    }
+    if (PSY.on) {
+      if (/تمرين تاني/.test(n)) { PSY.step++; return Promise.resolve({ blocks: [psyExercise(), { t: "chips", v: ["كمّل", "إيه الموقع ده؟"] }] }); }
+      if (/من الاول|من الأول|ابدأ من جديد/.test(n)) { PSY.step = 0; PSY.exDone = false; PSY.recDone = false; PSY.closed = false; PSY.hist = []; return Promise.resolve({ blocks: [{ t: "p", v: "ماشي، من الأول. " + PSY_Q[0] }] }); }
+      return psyStep(t);
+    }
+    if (PSY_KW.test(n)) return psyStart();
+    return null;
+  }
+
   /* ------------------------------------------------------------ المحرك */
   var S = { intent: null, slots: {}, asked: 0, lastQ: "" };
   var WSTATE = null; /* ok | timeout | fail */
 
   function ask(slot, text, chips) { return { ask: slot, p: text, chips: chips }; }
 
+  function offerCard(it) {
+    var disc = it.old && it.price && it.old > it.price ? Math.round((1 - it.price / it.old) * 100) : 0;
+    var c = {
+      title: cap(it.name, 64),
+      meta: [it.store, it.size].filter(Boolean).join(" · "),
+      price: it.price,
+      old: disc ? it.old : null,
+      badge: disc ? "خصم " + fmt(disc) + "%" : ""
+    };
+    if (it.url) c.link = { label: "المنتج ↗", href: it.url };
+    c.act = { kind: "offers", q: it.name, name: it.name };
+    return c;
+  }
+
   function offersAnswer(q, slots) {
     var r = searchOffers(q, { max: slots.max, min: slots.min });
     if (!r) return loadOffers(PROG).then(function () { return offersAnswer(q, slots); });
+    if (!r.total && slots.alt && slots.alt !== q) {
+      var altQ = searchOffers(slots.alt, { max: slots.max, min: slots.min });
+      if (altQ && altQ.total) { r = altQ; q = slots.alt; }
+    }
     var blocks = [];
+
     if (!r.total) {
+      if (r.store) {
+        var bare = q.replace(r.store, "").replace(/\s+/g, " ").trim();
+        var alt = searchOffers(bare || q, { max: slots.max });
+        blocks.push({ t: "p", v: "مفيش «" + (bare || q) + "» عند «" + r.store + "» في الفهرس." });
+        if (alt && alt.total) {
+          blocks.push({ t: "p", v: "بس موجود عند " + fmt(alt.stores.length) + " متجر تاني — دي أقرب نتايج:" });
+          blocks.push({ t: "cards", v: alt.items.slice(0, 3).map(offerCard) });
+          blocks.push({ t: "chips", v: ["أرخص ٥", "روح للعروض"] });
+          return { blocks: blocks };
+        }
+      }
       return freeAPI(q).then(function (f) {
         if (f) return f;
         return { blocks: [
           { t: "p", v: "مفيش «" + q + "» في فهرس العروض (" + fmt(IX.rows.length) + " صنف). قربت من إيه؟" },
-          { t: "chips", v: ["لبن", "زيت", "مرتبة", "منظفات", "إلكترونيات", "ملابس"] }
+          { t: "chips", v: ["لبن", "زبادي", "زيت", "مرتبة", "منظفات"] }
         ] };
       });
     }
-    var budgetLine = slots.max ? " تحت " + fmt(slots.max) + " ج.م" : "";
-    blocks.push({ t: "p", v: "لقيت " + fmt(r.total) + " نتيجة لـ«" + q + "»" + budgetLine + " في " + fmt(r.stores.length) + " متجر — منها " + fmt(r.matched) + " مطابق بالاسم. أرخصهم " + money(r.min) + "." });
-    var top = r.items.slice(0, 3);
-    blocks.push({ t: "cards", v: top.map(function (it) {
-      var disc = it.old && it.price && it.old > it.price ? Math.round((1 - it.price / it.old) * 100) : 0;
-      return { title: cap(it.name, 62), meta: it.store + (it.cat ? " · " + it.cat : ""), price: it.price, old: disc ? it.old : null, badge: disc ? "خصم " + fmt(disc) + "%" : "", act: { kind: "offers", q: it.name } };
-    }) });
-    var rows = [["أرخص", money(r.min)], ["المتوسط", money(r.med)], ["نتايج مطابقة", fmt(r.total)], ["متاجر", fmt(r.stores.length)]];
+
+    var head;
+    if (r.tier === "full") {
+      head = "لقيت " + fmt(r.total) + " نتيجة مطابقة" + (r.store ? " عند «" + r.store + "»" : "") + " لـ«" + q + "»";
+    } else {
+      head = "مفيش مطابقة كاملة لـ«" + q + "»" + (r.fam ? " بالحجم/العدد المطلوب" : "") + " — دي أقرب " + fmt(r.total) + " نتيجة";
+    }
+    if (slots.max) head += " تحت " + fmt(slots.max) + " ج.م";
+    head += " في " + fmt(r.stores.length) + " متجر.";
+    blocks.push({ t: "p", v: head });
+    blocks.push({ t: "cards", v: r.items.slice(0, 3).map(offerCard) });
+
+    var rows = [["أرخص", money(r.min)], ["أغلى", money(r.max)], ["نتايج", fmt(r.total)], ["متاجر", fmt(r.stores.length)]];
+    var withSize = r.items.filter(function (x) { return x.sz && x.sz.qty; });
+    if (withSize.length) {
+      var best = withSize[0], up = best.price / best.sz.qty;
+      if (best.sz.fam === "l") rows.push(["أرخص لتر", money(Math.round(up * 100) / 100)]);
+      else if (best.sz.fam === "kg") rows.push(["أرخص كيلو", money(Math.round(up * 1000) / 10)]);
+      else rows.push(["أرخص قطعة", money(Math.round(up * 100) / 100)]);
+    }
     blocks.push({ t: "rows", v: rows });
+
     var chips = [];
     if (r.items.length > 3) chips.push("أرخص ٥");
     if (r.raw.some(function (x) { return x.old && x.price && x.old > x.price; })) chips.push("أحسن خصم");
-    chips.push(slots.max ? "من غير حد للسعر" : "تحت " + fmt(niceBudget(r.min)));
+    if (!slots.max) chips.push("تحت " + fmt(niceBudget(r.min)));
     chips.push("روح للعروض");
     blocks.push({ t: "chips", v: chips });
     savePref("lastOfferQ", q);
@@ -1110,6 +1380,7 @@
   function respond(text) {
     var t = String(text || "").trim(), n = norm(t);
     if (!t) return Promise.resolve({ blocks: [] });
+    var pz = psychGate(t); if (pz) return pz;
 
     if (/^(لا|لأ|لاء)\b/.test(n) && t.length < 22) return Promise.resolve({ blocks: [{ t: "p", v: "ماشي. تحب نبدأ بإيه؟" }, { t: "chips", v: ["عروض", "عقارات", "وظايف", "إيه الموقع ده؟"] }] });
     if (/^(روح|افتح|شوف) (للعروض|العروض)/.test(n)) {
@@ -1119,6 +1390,10 @@
     if (/^(روح|افتح|شوف) (للعقارات|العقارات)/.test(n)) {
       var ar0 = S.slots.area || prefs.area || "";
       return Promise.resolve({ action: { kind: "apts", q: ar0 }, blocks: [{ t: "p", v: "فتحتلك العقارات" + (ar0 ? " على «" + ar0 + "»" : "") + "." }] });
+    }
+    if (/^(العروض|عروض|العقارات|عقارات|الوظايف|الوظائف|إسلامي|اسلامي)$/.test(n)) {
+      var tb = /عرض|عروض/.test(n) ? "offers" : /عقار/.test(n) ? "apts" : /وظ/.test(n) ? "jobs" : "islamic";
+      return Promise.resolve({ action: { kind: "tab", tab: tb }, blocks: [{ t: "p", v: "فتحتلك تاب «" + TAB_NAMES[tb] + "»." }] });
     }
     if (/^(روح للتاب|كل الوظايف|كل الوظائف|كل المبادرات|كل الخدمات|كل الكورسات)/.test(n)) {
       var tab = /وظايف|وظائف/.test(n) ? "jobs" : /مبادر/.test(n) ? "initiatives" : /كورس/.test(n) ? "courses" : "govsvc";
@@ -1171,10 +1446,10 @@
       return Promise.resolve({ blocks: [{ t: "p", v: "تمام، تحب نبدأ بإيه؟" }, { t: "chips", v: ["عروض", "عقارات", "وظايف", "الموقع ده إيه؟"] }] });
     }
     if (intent === "offers") {
-      var pq = cleanQuery(t) || prefs.lastOfferQ;
-      if (!pq) return Promise.resolve({ ask: "product", p: "بتدور على إيه؟ اكتب اسم الصنف وأنا أدور في " + (IX ? fmt(IX.rows.length) : "٣٨٬٣٥٨") + " صنف.", chips: ["لبن", "زيت", "مرتبة", "منظفات", "شاحن"] });
-      S.intent = "offers"; S.slots = { q: pq, max: (parseBudget(t) || {}).max || null };
-      return Promise.resolve(offersAnswer(pq, S.slots));
+      if (!cleanQuery(t) && !prefs.lastOfferQ) return Promise.resolve({ ask: "product", p: "بتدور على إيه؟ اكتب اسم الصنف وأنا أدور في " + (IX ? fmt(IX.rows.length) : "٣٨٬٣٥٨") + " صنف.", chips: ["لبن", "زيت", "مرتبة", "منظفات", "شاحن"] });
+      S.intent = "offers";
+      S.slots = { q: t, alt: cleanQuery(t), max: (parseBudget(t) || {}).max || null };
+      return Promise.resolve(offersAnswer(t, S.slots));
     }
     if (intent === "apts") {
       if (!APT) return loadApts().then(function () { return respond(text); });
@@ -1198,8 +1473,8 @@
     var pq2 = cleanQuery(t);
     if (!looksQuestion && pq2) {
       S.intent = "offers";
-      S.slots = { q: pq2, max: (parseBudget(t) || {}).max || null };
-      return Promise.resolve(offersAnswer(pq2, S.slots));
+      S.slots = { q: t, alt: pq2, max: (parseBudget(t) || {}).max || null };
+      return Promise.resolve(offersAnswer(t, S.slots));
     }
     S.intent = "outside";
     return Promise.resolve(outsideAnswer(t));
@@ -1664,7 +1939,16 @@
     ask: function (t) { open(); setTimeout(function () { send(t); }, 120); },
     addArea: function (n) { open(); return addAreaFlow("ضيف منطقة " + n); },
     areas: function () { return allAreas(); },
+    psych: function () { return psychGate("محتاج دعم نفسي"); },
+    _psy: function () { return { on: PSY.on, off: PSY.off, step: PSY.step, hist: PSY.hist.length, content: PSY.content.length }; },
     _debug: function () { return { ix: IX ? IX.rows.length : 0, apts: APT ? APT.list.length : 0, areas: APT ? APT.areas.length : 0, build: BUILD }; },
+    _parse: function (q) { return { size: parseSize(q), pq: parseQuery(q) }; },
+    _row: function (i) { return { name: IX.rows[i][0], size: IX.rows[i][6], sz: IX.sz[i] }; },
+    _search: function (q) {
+      var r = searchOffers(q, {});
+      if (!r) return null;
+      return { q: q, tier: r.tier, total: r.total, matched: r.matched, stores: r.stores.length, min: r.min, max: r.max, store: r.store, qty: r.qty, fam: r.fam, top: r.items.slice(0, 3).map(function (x) { return x.name + " | " + x.store + " | " + x.size + " | " + x.price; }) };
+    },
     _bench: function (q, n) {
       if (!IX) return null;
       var k = n || 20, t = nowMs(), r;
