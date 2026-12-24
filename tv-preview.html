@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: https://lq-llm.ilaaltalathum.workers.dev; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
 
-<link rel="preload" as="fetch" href="offers/index.json?v=2026-12-24-1750-496bc2" crossorigin="anonymous">
+<link rel="preload" as="fetch" href="offers/index.json?v=2026-12-24-1755-1c90f0" crossorigin="anonymous">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -851,7 +851,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-24-1750-496bc2">
+<link rel="manifest" href="manifest.json?v=2026-12-24-1755-1c90f0">
 <style id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
@@ -1100,10 +1100,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-24-1750-496bc2">
-<script src="theme-studio.js?v=2026-12-24-1750-496bc2" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-24-1750-496bc2">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-24-1750-496bc2">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-24-1755-1c90f0">
+<script src="theme-studio.js?v=2026-12-24-1755-1c90f0" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-24-1755-1c90f0">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-24-1755-1c90f0">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1774,7 +1774,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-24-1750-496bc2";
+  var BUILD = "2026-12-24-1755-1c90f0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6310,6 +6310,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       .then(function(j){ if(j){ Object.keys(j).forEach(function(k){ COUNTS[k]=j[k]; });
         if(typeof COUNTS.apts==="number" && COUNTS.apts>0){ TOTAL.apts=TABTOTAL.apts=COUNTS.apts; }
         if(typeof COUNTS.jewel==="number" && COUNTS.jewel>0){ TOTAL.jewel=COUNTS.jewel; }
+        if(typeof COUNTS.cmp==="number" && COUNTS.cmp>0){ TOTAL.cmp=TABTOTAL.cmp=COUNTS.cmp; }
+        if(typeof COUNTS.clothes==="number" && COUNTS.clothes>0){ TOTAL.clothes=COUNTS.clothes; }
+        if(typeof COUNTS.shoes==="number" && COUNTS.shoes>0){ TOTAL.shoes=TABTOTAL.shoes=COUNTS.shoes; }
+        if(typeof COUNTS.health==="number" && COUNTS.health>0){ var hn=$("n-health"); if(hn) hn.textContent="("+fmt(COUNTS.health)+")"; }
+        if(typeof COUNTS.initiatives==="number" && COUNTS.initiatives>0){ var nn2=$("n-init"); if(nn2) nn2.textContent="("+fmt(COUNTS.initiatives)+")"; }
         updateTabCounts(); } }).catch(function(){});
     function c(url, pick){
       fetch(url+"?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
@@ -6317,18 +6322,15 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     }
     fetch("offers/index.json",{cache:"no-store"}).then(function(r){return r.json();})
       .then(function(j){ var n=(j.stores||[]).reduce(function(a,x){return a+(x.count||0);},0); if(n>0){TOTAL.offers=TABTOTAL.offers=(typeof COUNTS.offers==="number"?COUNTS.offers:n);} updateTabCounts(); }).catch(function(){});
-    fetch("cross.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
-      .then(function(j){ var _nd=function(x){ return String(x||"").replace(/[\u0660-\u0669]/g,function(d){ return String(d.charCodeAt(0)-0x0660); }).replace(/غرام/g,"جرام").replace(/كيلو ?جرام/g,"كجم").replace(/\s+/g," ").trim().toLowerCase(); }; var seen={}; (j.rows||[]).forEach(function(r){ var k=_nd(r.item)+"|"+r.size+"|"+r.unitLabel; if(!seen[k]||((r.prices||[]).length>(seen[k].prices||[]).length)) seen[k]=r; }); var n=Object.keys(seen).length; if(n>0){TOTAL.cmp=TABTOTAL.cmp=n;} updateTabCounts(); }).catch(function(){});
+    /* (اتشال من أول تحميل — بيتحمّل لما التاب يتفتح) */
     fetch("currencies.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
       .then(function(j){ var n=Object.keys(j.rates||{}).length; if(n>0){TOTAL.fx=TABTOTAL.fx=n;} updateTabCounts(); }).catch(function(){});
     fetch("gold.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
       .then(function(j){ var nt=(j&&j.types&&typeof j.types==="object")?Object.keys(j.types).length:0; var n=nt>0?nt:((j.karat&&typeof j.karat==="object")?Object.keys(j.karat).length:((j.karats||[]).length||0)); if(n>0){TOTAL.gold=TABTOTAL.gold=n;} updateTabCounts(); }).catch(function(){});
-    fetch("clothes/index.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
-      .then(function(j){ var n=(typeof j.total==="number")?j.total:(j.stores||[]).reduce(function(a,x){return a+(x.count||0);},0); if(n){ TOTAL.clothes=n; } updateTabCounts(); }).catch(function(){});
     /* (اتشال من أول تحميل — بيتحمّل لما التاب يتفتح) */
     /* (اتشال من أول تحميل — بيتحمّل لما التاب يتفتح) */
-    fetch("shoes.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
-      .then(function(j){ var n=(j.items||[]).length; if(n>0){TOTAL.shoes=TABTOTAL.shoes=n;} updateTabCounts(); }).catch(function(){});
+    /* (اتشال من أول تحميل — بيتحمّل لما التاب يتفتح) */
+    /* (اتشال من أول تحميل — بيتحمّل لما التاب يتفتح) */
     fetch("gov-housing.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
       .then(function(j){ var n=(j.items||[]).length; if(n>0){TOTAL.housing=TABTOTAL.housing=n;} updateTabCounts(); }).catch(function(){});
     fetch("courses.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
@@ -6573,16 +6575,21 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
   $("pf").onchange=function(){state.priceBand=this.value; renderApts();};
   try{ fetch("gov-services.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){ state.govsvc=(j&&j.items)?j.items:(j||[]); var gn=$("n-govsvc"); if(gn) gn.textContent="("+fmt(state.govsvc.length)+")"; }).catch(function(){}); }catch(e){}
-  try{ fetch("health.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){ state.health=(j&&j.items)?j.items:(j||[]); var hn=$("n-health"); if(hn) hn.textContent="("+fmt(state.health.length)+")"; }).catch(function(){}); }catch(e){}
-  try{ fetch("initiatives.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){ state.init=(j&&j.items)?j.items:(j||[]); var nn=$("n-init"); if(nn) nn.textContent="("+fmt(state.init.length)+")"; }).catch(function(){}); }catch(e){}
+    /* (اتشال من أول تحميل — بيتحمّل لما التاب يتفتح) */
+    /* (اتشال من أول تحميل — بيتحمّل لما التاب يتفتح) */
   loadCart(); renderCartBtn();
   loadHist().then(function(){ if(isCartOpen()) renderCartPanel(); });
   loadFx().then(function(){ renderStores(); renderCatChips(); renderOffers(); if(CROSS) renderCmp(); });
   loadPriceChanges();
-  fetch("i18n.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;})
-    .then(function(j){ if(j){ I18N=j; try{ buildLit(); }catch(e){} try{ LANG=localStorage.getItem("aq_lang")||"ar"; }catch(e){} applyLangStrings(); } }).catch(function(){});
+  window.__loadI18n=function(){
+    if(window.__i18nP) return window.__i18nP;
+    window.__i18nP=fetch("i18n.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;})
+      .then(function(j){ if(j){ I18N=j; try{ buildLit(); }catch(e){} try{ LANG=localStorage.getItem("aq_lang")||"ar"; }catch(e){} applyLangStrings(); } return j; }).catch(function(){ return null; });
+    return window.__i18nP;
+  };
+  try{ if((localStorage.getItem("aq_lang")||"ar")!=="ar") window.__loadI18n(); }catch(e){}
   var lb=document.getElementById("langBtn");
-  if(lb) lb.onclick=function(){ setLang(LANG==="en"?"ar":"en"); };
+  if(lb) lb.onclick=function(){ var me=this; window.__loadI18n().then(function(){ setLang(LANG==="en"?"ar":"en"); }); };
   renderResults();
   primeCounts();
   loadLinkAudit();
@@ -8359,11 +8366,26 @@ var FXOFF=(function(){
   (function(){
     var L=window.__AQ_LIVE=window.__AQ_LIVE||{gold:null,goldHref:"#gold",diff:null};
     function fire(){ try{ window.dispatchEvent(new Event("aq-live")); }catch(e){} }
-    fetch("gold.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){
-      if(!j) return;
-      var k=j.karat||{}, v=(k["21"]&&k["21"].sell)||j.k21||j.gold21;
-      if(v){ L.gold=Number(v); L.goldHref=j.source_url||"#gold"; fire(); }
-    }).catch(function(){});
+    function asOfText(iso){
+      try{
+        var d=new Date(iso); if(isNaN(d)) return "";
+        var hh=d.getHours(), mm=d.getMinutes(), sfx=(hh<12?"ص":"م"), h12=(hh%12)||12;
+        return String(h12)+":"+(mm<10?"0":"")+mm+" "+sfx;
+      }catch(e){ return ""; }
+    }
+    function pullGold(){
+      return fetch("gold.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+        if(!j) return;                              /* فشل: سيب آخر رقم صح مع وقته */
+        var k=j.karat||{}, v=(k["21"]&&k["21"].sell)||j.k21||j.gold21;
+        if(!v) return;
+        L.gold=Number(v); L.goldHref=j.source_url||"#gold";
+        var chip=document.getElementById("hGold"), af=chip?chip.querySelector(".asof"):null;
+        if(af){ var t=asOfText(j.as_of); if(t) af.textContent=t; }
+        fire();
+      }).catch(function(){});
+    }
+    pullGold();
+    setInterval(pullGold, 300000);   /* كل ٥ دقايق — من غير ريفريش ولا سكرول */
     try{
       var prev=parseInt(localStorage.getItem("aq_visit_count")||"0",10)||0;
       fetch("counts.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(c){
@@ -10241,11 +10263,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-24-1750-496bc2" defer></script>
-<script src="adhan/adhan.js?v=2026-12-24-1750-496bc2" defer></script>
-<script src="adhkar.js?v=2026-12-24-1750-496bc2" defer></script>
-<script src="gold_freshness.js?v=2026-12-24-1750-496bc2" defer></script>
-<script src="quran-reader.js?v=2026-12-24-1750-496bc2" defer></script>
+<script src="lq-chat.js?v=2026-12-24-1755-1c90f0" defer></script>
+<script src="adhan/adhan.js?v=2026-12-24-1755-1c90f0" defer></script>
+<script src="adhkar.js?v=2026-12-24-1755-1c90f0" defer></script>
+<script src="gold_freshness.js?v=2026-12-24-1755-1c90f0" defer></script>
+<script src="quran-reader.js?v=2026-12-24-1755-1c90f0" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -11052,7 +11074,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-24-1750-496bc2" defer></script>
+<script src="tv.js?v=2026-12-24-1755-1c90f0" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -11074,6 +11096,6 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) check(); });
 })();
 </script>
-<script src="ruqyah-section.js?v=2026-12-24-1750-496bc2"></script>
+<script src="ruqyah-section.js?v=2026-12-24-1755-1c90f0"></script>
 </body>
 </html>
