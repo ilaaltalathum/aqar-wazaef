@@ -4,14 +4,14 @@
   {
    "name": "نون",
    "file": "offers/noon.json",
-   "count": 2491,
-   "rows": 2491,
+   "count": 2592,
+   "rows": 2592,
    "verified": true,
-   "note": "أسعار صفحة المتجر الرسمية",
+   "note": "أسعار صفحة المتجر الرسمية + ٢٠٠ صف جديد مقروء من صفحات الأقسام (٢٤ ديسمبر)",
    "url": "https://www.noon.com/egypt-ar/",
-   "verifiedCount": 2491,
-   "missingLinks": 605,
-   "lastRefresh": "2026-12-23"
+   "verifiedCount": 2069,
+   "missingLinks": 523,
+   "lastRefresh": "2026-12-24"
   },
   {
    "name": "نون مينتس — ٢٠ دقيقة",
@@ -660,7 +660,7 @@
    "lastRefresh": "2026-12-23"
   }
  ],
- "total": 38358,
+ "total": 38459,
  "round": {
   "date": "2026-12-24",
   "pricesRefreshed": 0,
@@ -674,9 +674,15 @@
    "DALY DRESS.json",
    "CAESAR.json",
    "OKHTEIN.json",
-   "GONATIVE.json"
+   "GONATIVE.json",
+   "noon.json"
   ],
-  "coverage": 96.0,
-  "noUrl": 1550
+  "coverage": 96.1,
+  "noUrl": 1550,
+  "noonRebuild": {
+   "newRows": 200,
+   "superseded": 99,
+   "readAt": "2026-12-24T09:30:00+02:00"
+  }
  }
 }
