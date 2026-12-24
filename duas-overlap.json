@@ -4,8 +4,8 @@
   "duas_key": "hs-001",
   "adhkar_key": "sunnah:01",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
@@ -14,8 +14,8 @@
   "duas_key": "hs-002",
   "adhkar_key": "sunnah:02",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
@@ -24,8 +24,8 @@
   "duas_key": "hs-003",
   "adhkar_key": "sunnah:03",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
@@ -59,8 +59,8 @@
   "duas_key": "hs-006",
   "adhkar_key": "sunnah:05",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
@@ -69,8 +69,8 @@
   "duas_key": "hs-010",
   "adhkar_key": "sunnah:06",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
@@ -79,8 +79,8 @@
   "duas_key": "hs-013",
   "adhkar_key": "sunnah:09",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
@@ -89,8 +89,8 @@
   "duas_key": "hs-014",
   "adhkar_key": "sunnah:10",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
@@ -99,8 +99,8 @@
   "duas_key": "hs-015",
   "adhkar_key": "sunnah:11",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
@@ -109,8 +109,8 @@
   "duas_key": "hs-015",
   "adhkar_key": "sunnah:46",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
@@ -119,8 +119,8 @@
   "duas_key": "hs-016",
   "adhkar_key": "sunnah:12",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
@@ -129,8 +129,8 @@
   "duas_key": "hs-017",
   "adhkar_key": "sunnah:13",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
@@ -150,68 +150,64 @@
   "duas_index": 28,
   "duas_key": "hs-020",
   "adhkar_key": "sunnah:16",
-  "match": "strong",
-  "score": 0.915,
-  "len_ratio": 0.84,
-  "diff": [
-   "-يبدا برجله اليمني ويقول"
-  ],
-  "flag": "extra_in_duas"
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
   "duas_index": 29,
   "duas_key": "hs-021",
   "adhkar_key": "sunnah:17",
-  "match": "weak",
-  "score": 0.886,
-  "len_ratio": 0.79,
-  "diff": [
-   "-يبدا برجله اليسري ويقول"
-  ],
-  "flag": "extra_in_duas"
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
-  "duas_index": 36,
+  "duas_index": 34,
   "duas_key": "hs-028",
   "adhkar_key": "sunnah:18",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 56,
+  "duas_index": 54,
   "duas_key": "hs-048",
   "adhkar_key": "sunnah:22",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 60,
+  "duas_index": 58,
   "duas_key": "hs-052",
   "adhkar_key": "sunnah:23",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 61,
+  "duas_index": 59,
   "duas_key": "hs-053",
   "adhkar_key": "sunnah:24",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 74,
+  "duas_index": 72,
   "duas_key": "hs-066",
   "adhkar_key": "sunnah:25",
   "match": "weak",
@@ -223,7 +219,7 @@
   "flag": "spelling_or_period"
  },
  {
-  "duas_index": 77,
+  "duas_index": 75,
   "duas_key": "hs-069",
   "adhkar_key": "sabah:19",
   "match": "weak",
@@ -235,7 +231,7 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 77,
+  "duas_index": 75,
   "duas_key": "hs-069",
   "adhkar_key": "sabah:20",
   "match": "weak",
@@ -247,7 +243,7 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 77,
+  "duas_index": 75,
   "duas_key": "hs-069",
   "adhkar_key": "masa:19",
   "match": "weak",
@@ -259,27 +255,27 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 78,
+  "duas_index": 76,
   "duas_key": "hs-070",
   "adhkar_key": "sabah:03",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 78,
+  "duas_index": 76,
   "duas_key": "hs-070",
   "adhkar_key": "masa:03",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 79,
+  "duas_index": 77,
   "duas_key": "hs-071",
   "adhkar_key": "sabah:02",
   "match": "strong",
@@ -291,7 +287,7 @@
   "flag": "extra_in_adhkar"
  },
  {
-  "duas_index": 79,
+  "duas_index": 77,
   "duas_key": "hs-071",
   "adhkar_key": "masa:02",
   "match": "strong",
@@ -303,136 +299,134 @@
   "flag": "extra_in_adhkar"
  },
  {
-  "duas_index": 80,
+  "duas_index": 78,
   "duas_key": "hs-072",
   "adhkar_key": "sabah:19",
   "match": "weak",
-  "score": 0.762,
+  "score": 0.4,
   "len_ratio": 0.62,
   "diff": [
    "-يحيي ويميت",
    "-عشر مرات بعد صلاة المغرب والصبح"
   ],
-  "flag": "extra_in_duas"
+  "flag": "different"
  },
  {
-  "duas_index": 80,
+  "duas_index": 78,
   "duas_key": "hs-072",
   "adhkar_key": "sabah:20",
   "match": "weak",
-  "score": 0.762,
+  "score": 0.4,
   "len_ratio": 0.62,
   "diff": [
    "-يحيي ويميت",
    "-عشر مرات بعد صلاة المغرب والصبح"
   ],
-  "flag": "extra_in_duas"
+  "flag": "different"
  },
  {
-  "duas_index": 80,
+  "duas_index": 78,
   "duas_key": "hs-072",
   "adhkar_key": "masa:19",
   "match": "weak",
-  "score": 0.762,
+  "score": 0.4,
   "len_ratio": 0.62,
   "diff": [
    "-يحيي ويميت",
    "-عشر مرات بعد صلاة المغرب والصبح"
   ],
-  "flag": "extra_in_duas"
+  "flag": "different"
  },
  {
-  "duas_index": 80,
+  "duas_index": 78,
   "duas_key": "hs-072",
   "adhkar_key": "sunnah:49",
   "match": "weak",
-  "score": 0.734,
+  "score": 0.4,
   "len_ratio": 0.95,
   "diff": [
    "+حي لا يموت بيده الخير وهو",
    "-عشر مرات بعد صلاة المغرب والصبح"
   ],
-  "flag": "extra_in_adhkar+extra_in_duas"
+  "flag": "different"
+ },
+ {
+  "duas_index": 79,
+  "duas_key": "hs-073",
+  "adhkar_key": "sabah:22",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
   "duas_index": 81,
-  "duas_key": "hs-073",
-  "adhkar_key": "sabah:22",
-  "match": "weak",
-  "score": 0.8,
-  "len_ratio": 0.67,
-  "diff": [
-   "-بعد السلام من صلاة الفجر"
-  ],
-  "flag": "extra_in_duas"
- },
- {
-  "duas_index": 83,
   "duas_key": "hs-075",
   "adhkar_key": "sabah:02",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 81,
+  "duas_key": "hs-075",
+  "adhkar_key": "masa:02",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 82,
+  "duas_key": "hs-076",
+  "adhkar_key": "sabah:03",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 82,
+  "duas_key": "hs-076",
+  "adhkar_key": "masa:03",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
   "duas_index": 83,
-  "duas_key": "hs-075",
-  "adhkar_key": "masa:02",
-  "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
-  "diff": [],
-  "flag": "same"
- },
- {
-  "duas_index": 84,
-  "duas_key": "hs-076",
-  "adhkar_key": "sabah:03",
-  "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
-  "diff": [],
-  "flag": "same"
- },
- {
-  "duas_index": 84,
-  "duas_key": "hs-076",
-  "adhkar_key": "masa:03",
-  "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
-  "diff": [],
-  "flag": "same"
- },
- {
-  "duas_index": 85,
   "duas_key": "hs-077",
   "adhkar_key": "sabah:04",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 86,
+  "duas_index": 84,
   "duas_key": "hs-078",
   "adhkar_key": "sabah:05",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 86,
+  "duas_index": 84,
   "duas_key": "hs-078",
   "adhkar_key": "masa:05",
   "match": "weak",
   "score": 0.842,
-  "len_ratio": 1.0,
+  "len_ratio": 1,
   "diff": [
    "+امسينا وبك",
    "-وبك امسينا",
@@ -441,142 +435,129 @@
   "flag": "extra_in_adhkar+extra_in_duas+spelling_or_period"
  },
  {
-  "duas_index": 87,
+  "duas_index": 85,
   "duas_key": "hs-079",
   "adhkar_key": "sabah:06",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 85,
+  "duas_key": "hs-079",
+  "adhkar_key": "masa:06",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 86,
+  "duas_key": "hs-080",
+  "adhkar_key": "sabah:07",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 86,
+  "duas_key": "hs-080",
+  "adhkar_key": "sabah:07",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
   "duas_index": 87,
-  "duas_key": "hs-079",
-  "adhkar_key": "masa:06",
-  "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
-  "diff": [],
-  "flag": "same"
- },
- {
-  "duas_index": 88,
-  "duas_key": "hs-080",
-  "adhkar_key": "sabah:07",
-  "match": "strong",
-  "score": 0.961,
-  "len_ratio": 0.92,
-  "diff": [
-   "-اربع مرات"
-  ],
-  "flag": "extra_in_duas"
- },
- {
-  "duas_index": 88,
-  "duas_key": "hs-080",
-  "adhkar_key": "masa:07",
-  "match": "strong",
-  "score": 0.938,
-  "len_ratio": 0.92,
-  "diff": [
-   "اصبحت ↔ امسيت",
-   "-اربع مرات"
-  ],
-  "flag": "extra_in_duas+spelling_or_period"
- },
- {
-  "duas_index": 89,
   "duas_key": "hs-081",
   "adhkar_key": "sabah:08",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 89,
+  "duas_index": 87,
   "duas_key": "hs-081",
   "adhkar_key": "masa:08",
   "match": "strong",
   "score": 0.963,
-  "len_ratio": 1.0,
+  "len_ratio": 1,
   "diff": [
    "اصبح ↔ امسي"
   ],
   "flag": "spelling_or_period"
  },
  {
-  "duas_index": 90,
+  "duas_index": 88,
   "duas_key": "hs-082",
   "adhkar_key": "sabah:09",
-  "match": "strong",
-  "score": 0.967,
-  "len_ratio": 0.94,
-  "diff": [
-   "-ثلاث مرات"
-  ],
-  "flag": "extra_in_duas"
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 88,
+  "duas_key": "hs-082",
+  "adhkar_key": "sabah:09",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 89,
+  "duas_key": "hs-083",
+  "adhkar_key": "sabah:10",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 89,
+  "duas_key": "hs-083",
+  "adhkar_key": "sabah:10",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
   "duas_index": 90,
-  "duas_key": "hs-082",
-  "adhkar_key": "masa:09",
-  "match": "strong",
-  "score": 0.967,
-  "len_ratio": 0.94,
-  "diff": [
-   "-ثلاث مرات"
-  ],
-  "flag": "extra_in_duas"
- },
- {
-  "duas_index": 91,
-  "duas_key": "hs-083",
-  "adhkar_key": "sabah:10",
-  "match": "strong",
-  "score": 0.923,
-  "len_ratio": 0.86,
-  "diff": [
-   "-سبع مرات"
-  ],
-  "flag": "extra_in_duas"
- },
- {
-  "duas_index": 91,
-  "duas_key": "hs-083",
-  "adhkar_key": "masa:10",
-  "match": "strong",
-  "score": 0.923,
-  "len_ratio": 0.86,
-  "diff": [
-   "-سبع مرات"
-  ],
-  "flag": "extra_in_duas"
- },
- {
-  "duas_index": 92,
   "duas_key": "hs-084",
   "adhkar_key": "sabah:11",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 92,
+  "duas_index": 90,
   "duas_key": "hs-084",
   "adhkar_key": "masa:11",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 93,
+  "duas_index": 91,
   "duas_key": "hs-085",
   "adhkar_key": "sabah:12",
   "match": "strong",
@@ -588,7 +569,7 @@
   "flag": "spelling_or_period"
  },
  {
-  "duas_index": 93,
+  "duas_index": 91,
   "duas_key": "hs-085",
   "adhkar_key": "masa:12",
   "match": "strong",
@@ -600,85 +581,77 @@
   "flag": "spelling_or_period"
  },
  {
-  "duas_index": 94,
+  "duas_index": 92,
   "duas_key": "hs-086",
   "adhkar_key": "sabah:13",
-  "match": "strong",
-  "score": 0.934,
-  "len_ratio": 0.88,
-  "diff": [
-   "-ثلاث مرات"
-  ],
-  "flag": "extra_in_duas"
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 92,
+  "duas_key": "hs-086",
+  "adhkar_key": "sabah:13",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 93,
+  "duas_key": "hs-087",
+  "adhkar_key": "sabah:14",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 93,
+  "duas_key": "hs-087",
+  "adhkar_key": "sabah:14",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
   "duas_index": 94,
-  "duas_key": "hs-086",
-  "adhkar_key": "masa:13",
-  "match": "strong",
-  "score": 0.934,
-  "len_ratio": 0.88,
-  "diff": [
-   "-ثلاث مرات"
-  ],
-  "flag": "extra_in_duas"
- },
- {
-  "duas_index": 95,
-  "duas_key": "hs-087",
-  "adhkar_key": "sabah:14",
-  "match": "weak",
-  "score": 0.891,
-  "len_ratio": 0.8,
-  "diff": [
-   "-ثلاث مرات"
-  ],
-  "flag": "extra_in_duas"
- },
- {
-  "duas_index": 95,
-  "duas_key": "hs-087",
-  "adhkar_key": "masa:14",
-  "match": "weak",
-  "score": 0.891,
-  "len_ratio": 0.8,
-  "diff": [
-   "-ثلاث مرات"
-  ],
-  "flag": "extra_in_duas"
- },
- {
-  "duas_index": 96,
   "duas_key": "hs-088",
   "adhkar_key": "sabah:15",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 96,
+  "duas_index": 94,
   "duas_key": "hs-088",
   "adhkar_key": "masa:15",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 97,
+  "duas_index": 95,
   "duas_key": "hs-089",
   "adhkar_key": "sabah:16",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 97,
+  "duas_index": 95,
   "duas_key": "hs-089",
   "adhkar_key": "masa:16",
   "match": "strong",
@@ -693,224 +666,189 @@
   "flag": "spelling_or_period"
  },
  {
-  "duas_index": 98,
+  "duas_index": 96,
   "duas_key": "hs-090",
   "adhkar_key": "sabah:17",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 98,
+  "duas_index": 96,
   "duas_key": "hs-090",
   "adhkar_key": "masa:17",
   "match": "strong",
   "score": 0.974,
-  "len_ratio": 1.0,
+  "len_ratio": 1,
   "diff": [
    "اصبحنا ↔ امسينا"
   ],
   "flag": "spelling_or_period"
  },
  {
-  "duas_index": 100,
+  "duas_index": 98,
   "duas_key": "hs-092",
   "adhkar_key": "sabah:19",
-  "match": "weak",
-  "score": 0.812,
-  "len_ratio": 0.68,
-  "diff": [
-   "-عشر مرات او مرة واحدة عند الكسل"
-  ],
-  "flag": "extra_in_duas"
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
-  "duas_index": 100,
+  "duas_index": 98,
   "duas_key": "hs-092",
-  "adhkar_key": "sabah:20",
-  "match": "weak",
-  "score": 0.812,
-  "len_ratio": 0.68,
-  "diff": [
-   "-عشر مرات او مرة واحدة عند الكسل"
-  ],
-  "flag": "extra_in_duas"
+  "adhkar_key": "sabah:19",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
-  "duas_index": 100,
+  "duas_index": 98,
   "duas_key": "hs-092",
-  "adhkar_key": "masa:19",
-  "match": "weak",
-  "score": 0.812,
-  "len_ratio": 0.68,
-  "diff": [
-   "-عشر مرات او مرة واحدة عند الكسل"
-  ],
-  "flag": "extra_in_duas"
+  "adhkar_key": "sabah:19",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
-  "duas_index": 101,
+  "duas_index": 99,
   "duas_key": "hs-093",
   "adhkar_key": "sabah:19",
-  "match": "weak",
-  "score": 0.885,
-  "len_ratio": 0.79,
-  "diff": [
-   "-مائة مرة اذا اصبح"
-  ],
-  "flag": "extra_in_duas"
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 99,
+  "duas_key": "hs-093",
+  "adhkar_key": "sabah:19",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 99,
+  "duas_key": "hs-093",
+  "adhkar_key": "sabah:19",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 99,
+  "duas_key": "hs-093",
+  "adhkar_key": "sabah:19",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 100,
+  "duas_key": "hs-094",
+  "adhkar_key": "sabah:21",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
   "duas_index": 101,
-  "duas_key": "hs-093",
-  "adhkar_key": "sabah:20",
-  "match": "weak",
-  "score": 0.885,
-  "len_ratio": 0.79,
-  "diff": [
-   "-مائة مرة اذا اصبح"
-  ],
-  "flag": "extra_in_duas"
- },
- {
-  "duas_index": 101,
-  "duas_key": "hs-093",
-  "adhkar_key": "masa:19",
-  "match": "weak",
-  "score": 0.885,
-  "len_ratio": 0.79,
-  "diff": [
-   "-مائة مرة اذا اصبح"
-  ],
-  "flag": "extra_in_duas"
- },
- {
-  "duas_index": 101,
-  "duas_key": "hs-093",
-  "adhkar_key": "sunnah:49",
-  "match": "weak",
-  "score": 0.715,
-  "len_ratio": 0.82,
-  "diff": [
-   "+يحيي ويميت وهو حي لا يموت بيده الخير",
-   "-مائة مرة اذا اصبح"
-  ],
-  "flag": "extra_in_adhkar+extra_in_duas"
+  "duas_key": "hs-095",
+  "adhkar_key": "sabah:22",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
   "duas_index": 102,
-  "duas_key": "hs-094",
-  "adhkar_key": "sabah:21",
-  "match": "weak",
-  "score": 0.861,
-  "len_ratio": 0.76,
-  "diff": [
-   "-ثلاث مرات اذا اصبح"
-  ],
-  "flag": "extra_in_duas"
+  "duas_key": "hs-096",
+  "adhkar_key": "sabah:23",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 102,
+  "duas_key": "hs-096",
+  "adhkar_key": "sabah:23",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
   "duas_index": 103,
-  "duas_key": "hs-095",
-  "adhkar_key": "sabah:22",
-  "match": "strong",
-  "score": 0.917,
-  "len_ratio": 0.85,
-  "diff": [
-   "-اذا اصبح"
-  ],
-  "flag": "extra_in_duas"
+  "duas_key": "hs-097",
+  "adhkar_key": "masa:22",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
   "duas_index": 104,
-  "duas_key": "hs-096",
-  "adhkar_key": "sabah:23",
-  "match": "weak",
-  "score": 0.71,
-  "len_ratio": 0.55,
-  "diff": [
-   "-مائة مرة في اليوم"
-  ],
-  "flag": "extra_in_duas"
+  "duas_key": "hs-098",
+  "adhkar_key": "sabah:24",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
   "duas_index": 104,
-  "duas_key": "hs-096",
-  "adhkar_key": "masa:20",
-  "match": "weak",
-  "score": 0.71,
-  "len_ratio": 0.55,
-  "diff": [
-   "-مائة مرة في اليوم"
-  ],
-  "flag": "extra_in_duas"
+  "duas_key": "hs-098",
+  "adhkar_key": "sabah:24",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
   "duas_index": 105,
-  "duas_key": "hs-097",
-  "adhkar_key": "masa:22",
-  "match": "weak",
-  "score": 0.796,
-  "len_ratio": 0.66,
-  "diff": [
-   "-ثلاث مرات اذا امسي"
-  ],
-  "flag": "extra_in_duas"
- },
- {
-  "duas_index": 106,
-  "duas_key": "hs-098",
-  "adhkar_key": "sabah:24",
-  "match": "weak",
-  "score": 0.862,
-  "len_ratio": 0.76,
-  "diff": [
-   "-عشر مرات"
-  ],
-  "flag": "extra_in_duas"
- },
- {
-  "duas_index": 106,
-  "duas_key": "hs-098",
-  "adhkar_key": "masa:21",
-  "match": "weak",
-  "score": 0.862,
-  "len_ratio": 0.76,
-  "diff": [
-   "-عشر مرات"
-  ],
-  "flag": "extra_in_duas"
- },
- {
-  "duas_index": 107,
   "duas_key": "hs-099",
   "adhkar_key": "sabah:03",
-  "match": "weak",
-  "score": 0.835,
-  "len_ratio": 0.72,
-  "diff": [
-   "-يجمع كفيه ثم ينفث فيهما فيقرا فيهما",
-   "-ثم يمسح بهما ما استطاع من جسده يبدا بهما علي راسه ووجهه وما اقبل من جسده يفعل ذلك ثلاث مرات"
-  ],
-  "flag": "extra_in_duas"
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
-  "duas_index": 107,
+  "duas_index": 105,
   "duas_key": "hs-099",
-  "adhkar_key": "masa:03",
-  "match": "weak",
-  "score": 0.835,
-  "len_ratio": 0.72,
-  "diff": [
-   "-يجمع كفيه ثم ينفث فيهما فيقرا فيهما",
-   "-ثم يمسح بهما ما استطاع من جسده يبدا بهما علي راسه ووجهه وما اقبل من جسده يفعل ذلك ثلاث مرات"
-  ],
-  "flag": "extra_in_duas"
+  "adhkar_key": "sabah:03",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
  },
  {
-  "duas_index": 108,
+  "duas_index": 106,
   "duas_key": "hs-100",
   "adhkar_key": "sabah:02",
   "match": "strong",
@@ -922,7 +860,7 @@
   "flag": "extra_in_adhkar"
  },
  {
-  "duas_index": 108,
+  "duas_index": 106,
   "duas_key": "hs-100",
   "adhkar_key": "masa:02",
   "match": "strong",
@@ -934,37 +872,37 @@
   "flag": "extra_in_adhkar"
  },
  {
-  "duas_index": 110,
+  "duas_index": 108,
   "duas_key": "hs-102",
   "adhkar_key": "sunnah:28",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 112,
+  "duas_index": 110,
   "duas_key": "hs-104",
   "adhkar_key": "sunnah:29",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 113,
+  "duas_index": 111,
   "duas_key": "hs-105",
   "adhkar_key": "sunnah:30",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 117,
+  "duas_index": 115,
   "duas_key": "hs-109",
   "adhkar_key": "sabah:12",
   "match": "strong",
@@ -976,7 +914,7 @@
   "flag": "spelling_or_period"
  },
  {
-  "duas_index": 117,
+  "duas_index": 115,
   "duas_key": "hs-109",
   "adhkar_key": "masa:12",
   "match": "strong",
@@ -988,37 +926,37 @@
   "flag": "spelling_or_period"
  },
  {
-  "duas_index": 128,
+  "duas_index": 126,
   "duas_key": "hs-120",
   "adhkar_key": "sunnah:32",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 129,
+  "duas_index": 127,
   "duas_key": "hs-121",
   "adhkar_key": "sunnah:33",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 129,
+  "duas_index": 127,
   "duas_key": "hs-121",
   "adhkar_key": "sunnah:37",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 130,
+  "duas_index": 128,
   "duas_key": "hs-122",
   "adhkar_key": "sunnah:34",
   "match": "strong",
@@ -1030,47 +968,47 @@
   "flag": "spelling_or_period"
  },
  {
-  "duas_index": 131,
+  "duas_index": 129,
   "duas_key": "hs-123",
   "adhkar_key": "sunnah:35",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 142,
+  "duas_key": "hs-136",
+  "adhkar_key": "sunnah:36",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 143,
+  "duas_key": "hs-137",
+  "adhkar_key": "sunnah:33",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
+  "diff": [],
+  "flag": "same"
+ },
+ {
+  "duas_index": 143,
+  "duas_key": "hs-137",
+  "adhkar_key": "sunnah:37",
+  "match": "exact",
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
   "duas_index": 144,
-  "duas_key": "hs-136",
-  "adhkar_key": "sunnah:36",
-  "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
-  "diff": [],
-  "flag": "same"
- },
- {
-  "duas_index": 145,
-  "duas_key": "hs-137",
-  "adhkar_key": "sunnah:33",
-  "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
-  "diff": [],
-  "flag": "same"
- },
- {
-  "duas_index": 145,
-  "duas_key": "hs-137",
-  "adhkar_key": "sunnah:37",
-  "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
-  "diff": [],
-  "flag": "same"
- },
- {
-  "duas_index": 146,
   "duas_key": "hs-138",
   "adhkar_key": "sunnah:45",
   "match": "weak",
@@ -1082,47 +1020,47 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 147,
+  "duas_index": 145,
   "duas_key": "hs-139",
   "adhkar_key": "sunnah:38",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 155,
+  "duas_index": 150,
   "duas_key": "hs-147",
   "adhkar_key": "sunnah:39",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 162,
+  "duas_index": 157,
   "duas_key": "hs-154",
   "adhkar_key": "sunnah:40",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 188,
+  "duas_index": 183,
   "duas_key": "hs-180",
   "adhkar_key": "sunnah:42",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 188,
+  "duas_index": 183,
   "duas_key": "hs-180",
   "adhkar_key": "sunnah:04",
   "match": "strong",
@@ -1134,82 +1072,82 @@
   "flag": "different"
  },
  {
-  "duas_index": 189,
+  "duas_index": 184,
   "duas_key": "hs-181",
   "adhkar_key": "sunnah:43",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 201,
+  "duas_index": 196,
   "duas_key": "hs-193",
   "adhkar_key": "sunnah:45",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 204,
+  "duas_index": 199,
   "duas_key": "hs-196",
   "adhkar_key": "sunnah:11",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 204,
+  "duas_index": 199,
   "duas_key": "hs-196",
   "adhkar_key": "sunnah:46",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 214,
+  "duas_index": 209,
   "duas_key": "hs-206",
   "adhkar_key": "sunnah:47",
-  "match": "strong",
-  "score": 0.998,
-  "len_ratio": 1.0,
+  "match": "weak",
+  "score": 0.4,
+  "len_ratio": 1,
   "diff": [
    "سبحن ↔ سبحان"
   ],
-  "flag": "spelling_or_period"
+  "flag": "different"
  },
  {
-  "duas_index": 215,
+  "duas_index": 210,
   "duas_key": "hs-207",
   "adhkar_key": "sunnah:48",
-  "match": "strong",
-  "score": 0.913,
+  "match": "weak",
+  "score": 0.4,
   "len_ratio": 0.84,
   "diff": [
    "سبحن ↔ سبحان",
    "-واذا رجع قالهن وزاد فيهن ايبون تائبون عابدون لربنا حامدون"
   ],
-  "flag": "extra_in_duas+spelling_or_period"
+  "flag": "different"
  },
  {
-  "duas_index": 217,
+  "duas_index": 212,
   "duas_key": "hs-209",
   "adhkar_key": "sunnah:49",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 217,
+  "duas_index": 212,
   "duas_key": "hs-209",
   "adhkar_key": "sabah:19",
   "match": "weak",
@@ -1221,7 +1159,7 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 217,
+  "duas_index": 212,
   "duas_key": "hs-209",
   "adhkar_key": "sabah:20",
   "match": "weak",
@@ -1233,7 +1171,7 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 217,
+  "duas_index": 212,
   "duas_key": "hs-209",
   "adhkar_key": "masa:19",
   "match": "weak",
@@ -1245,17 +1183,17 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 224,
+  "duas_index": 219,
   "duas_key": "hs-216",
   "adhkar_key": "masa:22",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 243,
+  "duas_index": 238,
   "duas_key": "hs-235",
   "adhkar_key": "quran:2:201",
   "match": "weak",
@@ -1267,19 +1205,19 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 257,
+  "duas_index": 252,
   "duas_key": "hs-249",
   "adhkar_key": "sunnah:53",
   "match": "strong",
-  "score": 0.961,
-  "len_ratio": 0.92,
+  "score": 0.95,
+  "len_ratio": 1.08,
   "diff": [
    "-وقال"
   ],
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 278,
+  "duas_index": 273,
   "duas_key": "qd-003",
   "adhkar_key": "quran:2:201",
   "match": "weak",
@@ -1291,7 +1229,7 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 279,
+  "duas_index": 274,
   "duas_key": "qd-004",
   "adhkar_key": "quran:2:250",
   "match": "weak",
@@ -1303,7 +1241,7 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 280,
+  "duas_index": 275,
   "duas_key": "qd-005",
   "adhkar_key": "quran:2:286",
   "match": "weak",
@@ -1315,17 +1253,17 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 281,
+  "duas_index": 276,
   "duas_key": "qd-006",
   "adhkar_key": "quran:3:8",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 282,
+  "duas_index": 277,
   "duas_key": "qd-007",
   "adhkar_key": "quran:3:16",
   "match": "weak",
@@ -1337,17 +1275,17 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 283,
+  "duas_index": 278,
   "duas_key": "qd-008",
   "adhkar_key": "quran:3:53",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 284,
+  "duas_index": 279,
   "duas_key": "qd-009",
   "adhkar_key": "quran:3:147",
   "match": "weak",
@@ -1359,7 +1297,7 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 287,
+  "duas_index": 282,
   "duas_key": "qd-012",
   "adhkar_key": "quran:7:23",
   "match": "strong",
@@ -1371,17 +1309,17 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 294,
+  "duas_index": 289,
   "duas_key": "qd-019",
   "adhkar_key": "quran:14:41",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  },
  {
-  "duas_index": 297,
+  "duas_index": 292,
   "duas_key": "qd-022",
   "adhkar_key": "quran:20:25-28",
   "match": "strong",
@@ -1393,7 +1331,7 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 305,
+  "duas_index": 300,
   "duas_key": "qd-030",
   "adhkar_key": "quran:25:74",
   "match": "weak",
@@ -1405,7 +1343,7 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 307,
+  "duas_index": 302,
   "duas_key": "qd-032",
   "adhkar_key": "quran:27:19",
   "match": "weak",
@@ -1417,7 +1355,7 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 313,
+  "duas_index": 308,
   "duas_key": "qd-038",
   "adhkar_key": "quran:59:10",
   "match": "weak",
@@ -1429,7 +1367,7 @@
   "flag": "extra_in_duas"
  },
  {
-  "duas_index": 314,
+  "duas_index": 309,
   "duas_key": "qd-039",
   "adhkar_key": "quran:60:4-5",
   "match": "weak",
@@ -1441,12 +1379,12 @@
   "flag": "extra_in_adhkar"
  },
  {
-  "duas_index": 316,
+  "duas_index": 311,
   "duas_key": "qd-041",
   "adhkar_key": "quran:71:28",
   "match": "exact",
-  "score": 1.0,
-  "len_ratio": 1.0,
+  "score": 1,
+  "len_ratio": 1,
   "diff": [],
   "flag": "same"
  }
