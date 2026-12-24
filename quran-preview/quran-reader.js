@@ -244,9 +244,13 @@
   function loadReciters() {
     var inline = document.getElementById('quranRecitersData');
     if (inline) { try { return Promise.resolve({ reciters: JSON.parse(inline.textContent) }); } catch (e) {} }
-    return getJson(BASE + 'quran-reciters.json').catch(function () {
-      return getJson('https://mp3quran.net/api/v3/reciters?language=ar');
-    });
+    /* ملف الشيوخ موجود في جذر الموقع. لو السكربت في مجلد فرعي (معاينة) بنطلع مستوى فوق. */
+    var tries = [BASE + 'quran-reciters.json', BASE + '../quran-reciters.json', BASE + '../../quran-reciters.json'];
+    function step(i) {
+      if (i >= tries.length) return getJson('https://www.mp3quran.net/api/v3/reciters?language=ar');
+      return getJson(tries[i]).catch(function () { return step(i + 1); });
+    }
+    return step(0);
   }
   function surahText(n) {
     if (S.textCache[n]) return Promise.resolve(S.textCache[n]);
