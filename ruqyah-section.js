@@ -16,7 +16,17 @@
     AUD.src=src;
     if(window.AQ_AUDIO_STOP_ALL) window.AQ_AUDIO_STOP_ALL(AUD);
     var p = AUD.play(); if(p&&p.catch) p.catch(function(){ if(statusEl) statusEl.textContent="مش قادر يشغّل الملف — افتح صفحة المصدر."; });
-    if(statusEl) statusEl.textContent="بيشتغل: "+label;
+    if(statusEl){
+      statusEl.textContent="بيشتغل: "+label;
+      AUD.ontimeupdate=function(){
+        try{
+          var sec=Math.floor(AUD.currentTime||0);
+          var mm=String(Math.floor(sec/60)), ss=("0"+(sec%60)).slice(-2);
+          var arf=function(t){ return t.replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); };
+          statusEl.textContent="بيشتغل: "+label+" · "+arf(mm+":"+ss);
+        }catch(e){}
+      };
+    }
     AUD.onerror=function(){ if(statusEl) statusEl.textContent="الملف مش راجع من المصدر دلوقتي — افتح صفحة المصدر."; };
   }
 
