@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.13";
+  var V = "1.14";
 
   var CFG = {
     name: "لاقي",
@@ -369,21 +369,65 @@
       return USED;
     }).catch(function () { USED = []; return USED; });
   }
-  var USED_STOP = { "مستعمل": 1, "مستعمله": 1, "عايز": 1, "فيه": 1, "فين": 1, "للبيع": 1, "بيع": 1, "عندكم": 1, "بتاع": 1, "ايه": 1, "في": 1, "من": 1, "علي": 1, "لو": 1 };
+  var USED_STOP = { "مستعمل": 1, "مستعمله": 1, "عايز": 1, "فيه": 1, "فين": 1, "للبيع": 1, "بيع": 1, "عندكم": 1, "بتاع": 1, "ايه": 1, "في": 1, "من": 1, "علي": 1, "لو": 1, "عاوز": 1, "محتاج": 1, "بحتاج": 1, "ابيع": 1, "عندك": 1 };
+  /* مرادفات البحث: «عربية» لازم تلاقي «سيارات» وهكذا */
+  var USED_SYN = [
+    ["عربيه", "عربيات", "سياره", "سيارات", "اتوموبيل", "مركبات", "عجله"],
+    ["موتوسيكل", "موتوسيكلات", "دراجه", "دراجات", "سكوتر", "بسكليت"],
+    ["تليفون", "تليفونات", "موبايل", "موبايلات", "هاتف", "هواتف", "تابلت", "تابلوه", "ايفون", "سامسونج"],
+    ["تلاجه", "ثلاجه", "ثلاجات", "ديب فريزر"],
+    ["غساله", "غسالات", "غساله اطباق", "غسيل"],
+    ["تكييف", "تكييفات", "مكيف", "مكيفات"],
+    ["مروحه", "مراوح"],
+    ["سرير", "سراير", "اسره"],
+    ["مرتبه", "مراتب"],
+    ["كنبه", "كنب", "انتريه", "صالون", "اوضه نوم", "غرفه نوم"],
+    ["دهب", "ذهب", "مجوهرات", "مشغولات"],
+    ["لابتوب", "لاب توب", "كمبيوتر", "كمبيوترات", "شاشه", "شاشات", "طابعه", "طابعات", "بي سي"],
+    ["بلايستيشن", "بلاي ستيشن", "playstation", "اكس بوكس", "xbox", "العاب", "لعبه", "جيم"],
+    ["مشايه", "تريدميل", "treadmill", "رياضه", "رياضة", "لياقه", "دمبل", "اثقال"],
+    ["كتب", "كتاب", "روايه", "روايات"],
+    ["طبيخ", "طبخ", "حله", "حلة", "مطبخ", "ادوات منزليه"]
+  ];
+  function usedExpand(t) {
+    for (var i = 0; i < USED_SYN.length; i++) if (USED_SYN[i].indexOf(t) > -1) return USED_SYN[i];
+    return [t];
+  }
   function usedAnswer(q) {
     return loadUsed().then(function (list) {
       var toks = norm(q).split(" ").filter(function (t) { return t.length > 1 && !USED_STOP[t]; });
       var hits = [];
       list.forEach(function (it) {
-        var hay = norm([it.title, it.desc, it.category, it.city, it.condition].join(" "));
-        if (toks.length && toks.every(function (t) { return hay.indexOf(t) > -1; })) hits.push(it);
+        var hay = norm([it.title, it.category, it.condition].join(" "));
+        var ok = toks.length > 0;
+        for (var i = 0; i < toks.length && ok; i++) {
+          var exp = usedExpand(toks[i]), got = false;
+          for (var j = 0; j < exp.length; j++) { if (hay.indexOf(exp[j]) > -1) { got = true; break; } }
+          if (!got) ok = false;
+        }
+        if (ok) hits.push(it);
       });
       var total = (COUNTS && COUNTS.used != null && !isNaN(COUNTS.used)) ? +COUNTS.used : list.length;
       var head = "قسم المستعمل فيه " + fmt(total) + " إعلان دلوقتي";
       var blocks = [];
       var qshow = toks.length ? toks.join(" ") : q;
-      if (toks.length) blocks.push({ t: "p", v: hits.length ? head + "، وفي " + fmt(hits.length) + " مطابق لـ«" + qshow + "»:" : head + "، ومفيش مطابق لـ«" + qshow + "» — دي أحدث الإعلانات:" });
-      else blocks.push({ t: "p", v: head + " — دي أحدث الإعلانات:" });
+      if (toks.length && hits.length) {
+        blocks.push({ t: "p", v: head + "، وفي " + fmt(hits.length) + " مطابق لـ«" + qshow + "»:" });
+      } else if (toks.length) {
+        /* مفيش مطابق: نقول الأقسام اللي فيها إعلانات فعلًا */
+        var byCat = {}, order = [];
+        list.forEach(function (it) {
+          var c = (it.category || "").trim() || "أقسام تانية";
+          if (byCat[c] == null) { byCat[c] = 0; order.push(c); }
+          byCat[c]++;
+        });
+        order.sort(function (a, b) { return byCat[b] - byCat[a]; });
+        var parts = order.slice(0, 6).map(function (c) { return c + " (" + fmt(byCat[c]) + ")"; });
+        blocks.push({ t: "p", v: "مفيش «" + qshow + "» في المستعمل دلوقتي. " + head.replace("قسم المستعمل فيه ", "وفيه ") + " في أقسام تانية: " + parts.join(" · ") + "." });
+        blocks.push({ t: "p", v: "أحدث الإعلانات:" });
+      } else {
+        blocks.push({ t: "p", v: head + " — دي أحدث الإعلانات:" });
+      }
       var pick = (hits.length ? hits : list).slice(0, 4);
       if (pick.length) blocks.push({ t: "cards", v: pick.map(function (it) {
         return {
