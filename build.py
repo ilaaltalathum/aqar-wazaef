@@ -35,6 +35,7 @@ def _tag_ver(html):
         def attr(a):
             name, url = a.group(1), a.group(2)
             if url.startswith(('http://','https://','//','data:','#','mailto:','tel:')): return a.group(0)
+            url = re.sub(r'([?&])v=[^&]*', r'\1', url).rstrip('?&')
             sep = '&' if '?' in url else '?'
             return '%s="%s%sv=%s"' % (name, url, sep, build_id)
         return re.sub(r'(\b(?:src|href))="([^"]+)"', attr, tag)
