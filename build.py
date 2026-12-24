@@ -9,6 +9,11 @@ elif os.path.isdir('.git'):
     try: commit = subprocess.check_output(['git','rev-parse','--short','HEAD']).decode().strip()
     except Exception: pass
 now = datetime.datetime.now().astimezone()
+try:
+    import subprocess as _sp
+    _sp.check_call([sys.executable, 'make_counts.py'], stdout=_sp.DEVNULL)
+except Exception as _e:
+    print('WARN: make_counts failed:', _e)
 src = io.open('index.html', encoding='utf-8').read()
 h = hashlib.sha1((src + commit + now.isoformat()).encode('utf-8')).hexdigest()[:6]
 build_id = now.strftime('%Y-%m-%d-%H%M') + '-' + h

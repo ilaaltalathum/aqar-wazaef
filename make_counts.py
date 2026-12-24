@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""make_counts.py — يولّد counts.json من الداتا نفسها. مفيش رقم مكتوب بإيد."""
+import json, io, os, re
+
+def L(p, d=None):
+    try: return json.load(io.open(p, encoding='utf-8'))
+    except Exception: return d
+
+def uniq(vals):
+    seen = set()
+    for v in vals:
+        s = str(v or '').strip()
+        if s: seen.add(s)
+    return len(seen)
+
+def norm(s):
+    s = str(s or '')
+    s = re.sub('[\u0660-\u0669]', lambda m: str(ord(m.group(0)) - 0x0660), s)
+    return s.replace('غرام', 'جرام').replace('كيلو جرام', 'كجم').replace('كيلو جرام', 'كجم').strip().lower()
+
+out = {}
+# عروض: منتجات فريدة في search.json
+sr = L('offers/search.json') or []
+names = []
+for r in sr:
+    if isinstance(r, (list, tuple)):
+        names.append(r[0] if r else '')
+    elif isinstance(r, dict):
+        names.append(r.get('name') or r.get('title') or '')
+if names: out['offers'] = uniq(names)
+
+# مقارنة: صفوف فريدة بعد تطبيع الاسم/الحجم/الوحدة
+cr = (L('cross.json') or {}).get('rows') or []
+best = {}
+for r in cr:
+    k = norm(r.get('item')) + '|' + str(r.get('size')) + '|' + str(r.get('unitLabel'))
+    if k not in best or len(r.get('prices') or []) > len(best[k].get('prices') or []):
+        best[k] = r
+if cr: out['cmp'] = len(best)
+
+# ملابس: أسماء فريدة
+cf = L('clothes_full.json')
+rows = cf if isinstance(cf, list) else ((cf or {}).get('items') or (cf or {}).get('offers') or [])
+if rows:
+    out['clothes'] = uniq([(r[0] if isinstance(r, (list, tuple)) else (r.get('name') or r.get('title'))) for r in rows])
+
+# عقارات
+ap = L('apt/index.json') or {}
+if isinstance(ap, dict) and isinstance(ap.get('count'), int) and ap['count'] > 0:
+    out['apts'] = ap['count']
+elif isinstance(ap, dict) and isinstance(ap.get('items'), list):
+    out['apts'] = len(ap['items'])
+
+# وظايف خاصة
+dj = L('data.json') or {}
+if isinstance(dj.get('jobs'), list): out['jobs'] = len(dj['jobs'])
+elif isinstance(dj.get('jobs_count'), int): out['jobs'] = dj['jobs_count']
+
+# وظايف حكومية / إسكان / كورسات / أحذية / أخبار / مبادرات / صحة / خدمات
+for key, path, pick in [
+    ('govjobs', 'gov-jobs.json', None),
+    ('housing', 'gov-housing.json', 'items'),
+    ('courses', 'courses.json', None),
+    ('shoes', 'shoes.json', 'items'),
+    ('news', 'news.json', None),
+    ('initiatives', 'initiatives.json', None),
+    ('health', 'health.json', None),
+    ('govsvc', 'gov-services.json', None),
+]:
+    d = L(path)
+    if d is None: continue
+    if pick and isinstance(d, dict): d = d.get(pick) or []
+    if isinstance(d, list): out[key] = len(d)
+
+# مشغولات: أصناف (مش إجمالي منتجات المحلات)
+jw = L('jewelry.json') or {}
+if isinstance(jw.get('items'), list): out['jewel'] = len(jw['items'])
+
+# عملات / ذهب
+cur = L('currencies.json') or {}
+if isinstance(cur.get('rates'), dict): out['fx'] = len(cur['rates'])
+gd = L('gold.json') or {}
+if isinstance(gd.get('types'), list) and gd['types']: out['gold'] = len(gd['types'])
+elif isinstance(gd.get('karat'), dict): out['gold'] = len(gd['karat'])
+
+# احتفظ بمفاتيح مش محسوبة من الملف القديم
+old = L('counts.json') or {}
+for k, v in old.items():
+    if k not in out and isinstance(v, int): out[k] = v
+
+io.open('counts.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
+print(json.dumps(out, ensure_ascii=False))
