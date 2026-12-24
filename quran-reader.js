@@ -988,7 +988,7 @@
       S.surahReciter = pick || rows[0] || null;
       paintRewaya();
       paintReciters(true);
-      if (S.surahReciter) U.status.textContent = 'الشيخ: ' + recName(S.surahReciter);
+      refreshStatus();
     }).catch(function () {
       S.recitersErr = true;
       U.recList.innerHTML = '<div class="qr-status" style="padding:10px">قايمة الشيوخ ' + T + '</div>';
