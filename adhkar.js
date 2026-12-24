@@ -13,8 +13,8 @@
 
   var CSS = [
    "#adWrap{display:none;margin:0 0 6px}",
-   "#panel-islamic.ad-on > .filters,#panel-islamic.ad-on > #islBody{display:none !important}",
-   "#panel-islamic.ad-on > #adWrap{display:block}",
+   "#panel-islamic.ad-on .filters,#panel-islamic.ad-on #islBody{display:none !important}",
+   "#panel-islamic.ad-on #adWrap{display:block}",
    ".adseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 10px}",
    ".adseg button{min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font-family:inherit;font-weight:800;font-size:.9rem;cursor:pointer;padding:0 8px}",
    ".adseg button.on{background:var(--brand);border-color:var(--brand);color:#fff}",
@@ -45,7 +45,6 @@
    "#adRem{position:fixed;inset-inline-end:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:135;display:none;align-items:center;gap:8px;padding:0 12px 0 10px;height:46px;border:0;border-radius:999px;background:var(--brand-2);color:#fff;font-family:inherit;font-weight:900;font-size:.82rem;cursor:pointer;box-shadow:0 14px 30px -14px rgba(8,38,36,.7)}",
    "#adRem.on{display:inline-flex}",
    "#adRem{position:fixed}",
-   "@media(max-width:520px){#adRem{display:none!important}}",
    "#adRem .addot{position:absolute;top:-3px;inset-inline-end:-3px;width:11px;height:11px;border-radius:50%;background:#ff4d4f;border:2px solid #fff;display:none}",
    "#adRem.hasdot .addot{display:block}",
    "@keyframes adPulse{0%{transform:scale(1)}22%{transform:scale(1.07)}46%{transform:scale(1)}68%{transform:scale(1.07)}100%{transform:scale(1)}}",
@@ -178,6 +177,7 @@
     if(!panel||!wrap) return;
     st.view="a";
     panel.classList.add("ad-on");
+    try{ wrap.style.display="block"; window.__islSel="adhkar"; }catch(e){}
     var sw=$("adSwitch");
     if(sw) sw.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-adm")==="a"); });
     if(period==="m"||period==="e") setTab(period); else render();
@@ -187,6 +187,7 @@
     if(!panel) return;
     st.view="q";
     panel.classList.remove("ad-on");
+    try{ wrap.style.display="none"; window.__islSel="quran"; }catch(e){}
     var sw=$("adSwitch");
     if(sw) sw.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-adm")==="q"); });
   }
@@ -205,8 +206,8 @@
       +'<p class="adnote">'+T("النصوص من «حصن المسلم» لسعيد بن علي بن وهف القحطاني، والتخريج من تخريج الكتاب. الآيات بالرسم العثماني.","Texts from Hisn al-Muslim; verses in Uthmani script.")+'</p>';
     panel.appendChild(wrap);
     tabsEl=$("adTabs"); barEl=$("adBar"); qEl=$("adQ"); chipsEl=$("adChips"); listEl=$("adList");
-    sw.addEventListener("click",function(e){
-      var b=e.target.closest?e.target.closest("button"):null; if(!b) return;
+    panel.addEventListener("click",function(e){
+      var b=e.target.closest?e.target.closest("[data-adm]"):null; if(!b) return;
       if(b.getAttribute("data-adm")==="a") openAdhkar(); else openQuran();
     });
     tabsEl.addEventListener("click",function(e){
