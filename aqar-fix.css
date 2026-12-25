@@ -267,3 +267,11 @@ h1.brand {
 
 /* gap between the adhkar button and the Quran radio button (>=8px) */
 #prayerBar #pbAdhkar{margin-inline-start:10px !important;margin-inline-end:0 !important}
+
+/* ---------------------------------------------------------------------
+   شريحة «أذكار الصباح ×» في أعلى الصفحة كانت ٤٢px — بقت ٤٤px.
+   (٢px بس، والشريط نفسه ما اتغيّرش)
+   --------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  #adRem { min-height: 44px !important; }
+}
