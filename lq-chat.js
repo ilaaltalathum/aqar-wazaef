@@ -499,8 +499,13 @@
       return true;
     });
     list.sort(function (a, b) { return (a.price || Infinity) - (b.price || Infinity); });
-    var prices = list.map(function (a) { return a.price; }).filter(function (p) { return p != null; });
-    return { total: list.length, items: list.slice(0, 6), min: prices.length ? Math.min.apply(null, prices) : null, all: list };
+    /* المنطقة بالاسم الأول، واللي اتطابق من العنوان/الوصف بس يبقى «قريب» ومتقولش عليه إنه في المنطقة */
+    var A = o.area ? norm(o.area) : "";
+    var exact = A ? list.filter(function (a) { return norm(a.area_name || "") === A || norm(a.sub_area || "") === A; }) : list;
+    var near = A ? list.filter(function (a) { return exact.indexOf(a) < 0; }) : [];
+    var main = exact.length ? exact : list;
+    var prices = main.map(function (a) { return a.price; }).filter(function (p) { return p != null; });
+    return { total: list.length, exact: exact, near: near, items: exact.concat(near).slice(0, 6), min: prices.length ? Math.min.apply(null, prices) : null, all: list };
   }
 
   /* ------------------------------------------------------ خدمات ووظائف */
@@ -1059,7 +1064,18 @@
       return { blocks: blocks };
     }
     var dealWord = slots.deal === "rent" ? "للإيجار" : slots.deal === "sale" ? "للبيع" : "";
-    blocks.push({ t: "p", v: "في «" + area + "» " + dealWord + ": " + fmt(r.total) + " إعلان" + (slots.max ? " تحت " + fmt(slots.max) : "") + ". أرخصها " + money(r.min) + "." });
+    var exN = (r.exact || []).length, nrN = (r.near || []).length;
+    if (exN) {
+      var head = "في «" + area + "» " + dealWord + ": " + fmt(exN) + " إعلان" + (slots.max ? " تحت " + fmt(slots.max) : "") + ". أرخصها " + money(r.min) + ".";
+      if (nrN) head += " وفي " + fmt(nrN) + " إعلان في مناطق قريبة بعد كده.";
+      blocks.push({ t: "p", v: head });
+    } else {
+      var byArea = {};
+      (r.near || []).forEach(function (a) { var k = a.area_name || a.location || "مناطق تانية"; byArea[k] = (byArea[k] || 0) + 1; });
+      var nearTxt = Object.keys(byArea).sort(function (x, y) { return byArea[y] - byArea[x]; }).slice(0, 2)
+        .map(function (k) { return fmt(byArea[k]) + " في «" + k + "»"; }).join(" · ");
+      blocks.push({ t: "p", v: "مفيش في «" + area + "» نفسها" + (slots.max ? " تحت " + fmt(slots.max) : "") + " دلوقتي. بس فيه " + fmt(nrN) + " في مناطق قريبة: " + nearTxt + "." });
+    }
     blocks.push({ t: "cards", v: r.items.slice(0, 3).map(aptCard) });
     var ppm = r.all.filter(function (a) { return a.ppm; }).map(function (a) { return a.ppm; });
     if (ppm.length) blocks.push({ t: "rows", v: [["أرخص", money(r.min)], ["متوسط سعر المتر", money(Math.round(ppm.reduce(function (s, x) { return s + x; }, 0) / ppm.length))]] });
