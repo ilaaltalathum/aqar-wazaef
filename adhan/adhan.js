@@ -294,8 +294,7 @@
       + '<label class="sw"><input type="checkbox" id="adhanAuto" checked> <span id="adhanSwText">أذان تلقائي</span></label>'
       + '<select id="adhanVoice" aria-label="اختار المؤذن"></select>'
       + '<span id="adhanTitle" hidden>الأذان</span><span class="tag" id="adhanTag" hidden>تلقائي</span>'
-      + '<div class="nx" id="adhanNext" hidden></div><div class="hint" id="adhanHint" hidden></div>'
-      + '<div class="hint" id="adhanOpenNote">الأذان بيشتغل والموقع مفتوح — سيب التاب مفتوح عشان تسمعه.</div>';
+      + '<div class="nx" id="adhanNext" hidden></div><div class="hint" id="adhanHint" hidden></div>';
     if(pb.nextSibling) host.insertBefore(card, pb.nextSibling); else host.appendChild(card);
     els.sel=card.querySelector("#adhanVoice");
     els.auto=card.querySelector("#adhanAuto");
@@ -367,7 +366,7 @@
     if(!nm) return;
     if(barMode==="blocked"||barMode==="error"){
       nm.textContent=barMode==="error"?T("الأذان مش راضي يشتغل","Adhan could not start"):T("دوس لتشغيل الأذان","Tap to play the adhan");
-      sb.textContent=pending?(voiceName(pending.voice)+" · "+prayerName(pending.prayer)):T("دوس شغّل الأذان","Tap play to start");
+      sb.textContent=(pending?(voiceName(pending.voice)+" · "+prayerName(pending.prayer)+" · "):"")+T("سيب التاب مفتوح عشان تسمعه","keep this tab open to hear it");
       fl.style.width="0%";
       pb.classList.remove("hide");
       return;
@@ -398,7 +397,7 @@
       var v=pickVoice(nx.p.key,c.date);
       els.next.innerHTML='<span class="l1">'+T("الأذان الجاي: ","Next adhan: ")+"<b>"+prayerName(nx.p.key)+" "+hhmm(nx.p.mins%1440)+"</b> · "+T("بعد ","in ")+when+'</span><span class="l2">'+T("هيشتغل بصوت: ","Voice: ")+"<b>"+voiceName(v)+"</b>"+(voicePlace(v)?(" · "+voicePlace(v)):"")+'</span>';
     }
-    if(els.hint) els.hint.textContent=T("الصوت بيشتغل لوحده وقت الصلاة لو الصفحة مفتوحة. لو المتصفح منع التشغيل، هيظهر زرار «شغّل الأذان». الإيقاف بأي زرار في الكيبورد أو أي لمسة على الشاشة، أو بعلامة ✕.","Plays automatically at prayer time while the page is open. If the browser blocks it, a «Play adhan» button appears. Stop with any key, any tap, or ✕.");
+    if(els.hint) els.hint.textContent=T("الأذان بيشتغل والموقع مفتوح — سيب التاب مفتوح عشان تسمعه. لو المتصفح منع التشغيل، هيظهر زرار «شغّل الأذان». الإيقاف بأي زرار في الكيبورد أو أي لمسة على الشاشة، أو بعلامة ✕.","The adhan plays while the site is open — keep this tab open to hear it. If the browser blocks it, a «Play adhan» button appears. Stop with any key, any tap, or ✕.");
   }
 
   /* ---------- الجدولة ---------- */
