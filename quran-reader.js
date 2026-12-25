@@ -83,7 +83,7 @@
   ];
 
   var S = {
-    mode: 'listen',
+    mode: 'read',
     idx: null,
     reciters: null,
     recitersErr: false,
@@ -179,6 +179,8 @@
       + '.qr-tabs{display:flex;gap:6px;background:var(--qrb);border-radius:14px;padding:4px;margin:0 0 10px}'
       + '.qr-tab{flex:1 1 0;min-width:0;min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--qrm);font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:0 4px}'
       + '.qr-tab[aria-selected="true"]{background:var(--qra);color:#fff;box-shadow:0 2px 8px rgba(15,123,108,.25)}'
+      + '.qr-jump{display:flex;gap:6px;margin:-4px 0 10px}'
+      + '.qr-jb{flex:1 1 0;min-height:40px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:900;cursor:pointer}'
       + '.qr-card{background:var(--qrs);border:1px solid var(--qrc);border-radius:16px;padding:12px;margin:0 0 10px}'
       + '.qr-lbl{font-size:12px;font-weight:800;color:var(--qrm);margin:0 0 6px;letter-spacing:.2px}'
       + '.qr-in,.qr-sel{width:100%;max-width:100%;min-height:44px;border:1px solid var(--qrc);border-radius:12px;background:var(--qrs);font:inherit;font-size:14px;padding:0 10px;color:var(--qrd);margin:0 0 8px}'
@@ -310,11 +312,12 @@
     root.className = 'qr';
     root.innerHTML = ''
       + '<div class="qr-tabs" role="tablist">'
-      + '  <button class="qr-tab" role="tab" data-m="listen" aria-selected="true">مسموع</button>'
-      + '  <button class="qr-tab" role="tab" data-m="read" aria-selected="false">مقروء</button>'
+      + '  <button class="qr-tab" role="tab" data-m="read" aria-selected="true">مقروء</button>'
+      + '  <button class="qr-tab" role="tab" data-m="listen" aria-selected="false">مسموع</button>'
       + '  <button class="qr-tab" role="tab" data-m="memorize" aria-selected="false">تحفيظ</button>'
       + '  <button class="qr-tab" role="tab" data-m="plans" aria-selected="false">خطط الحفظ</button>'
       + '</div>'
+      + '<div class="qr-jump"><button type="button" class="qr-jb" data-jump="tafsirSec">تفسير</button><button type="button" class="qr-jb" data-jump="mushafSec">مصحف</button></div>'
 
       + '<div class="qr-pane" data-p="listen">'
       + '  <div class="qr-card">'
@@ -458,6 +461,12 @@
 
     Array.prototype.forEach.call(U.tabs, function (b) {
       b.addEventListener('click', function () { setMode(b.getAttribute('data-m')); });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('.qr-jb'), function (b) {
+      b.addEventListener('click', function () {
+        var t = document.getElementById(b.getAttribute('data-jump'));
+        if (t) t.scrollIntoView({ block: 'start' });
+      });
     });
   }
 
