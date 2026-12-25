@@ -398,6 +398,7 @@
   + "#adhanSet .seg button.on{background:var(--brand);color:#fff;border-color:var(--brand)}"
   + "#adhanSet .try{min-height:44px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-family:inherit;font-weight:900;font-size:.84rem;padding:0 18px;cursor:pointer;margin-top:8px}"
   + "#adhanSet .note{font-size:.72rem;color:var(--muted);line-height:1.7;margin:8px 0 0;border-top:1px dashed var(--line);padding-top:8px}"
+  + "#adhanSet{display:none} #panel-islamic:not([hidden]) #adhanSet{display:block}"
   + "#adhanSet .swwrap{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.84rem;font-weight:900;color:var(--ink);cursor:pointer}";
   function buildSettings(){
     if(document.getElementById("adhanSet")) return;
