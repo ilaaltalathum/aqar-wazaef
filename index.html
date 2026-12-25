@@ -339,6 +339,15 @@
   section[id^="panel-"]{scroll-margin-top:74px}
   #prayerBar{position:relative;display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:nowrap;overflow:hidden;background:rgba(15,118,110,.10);border-bottom:1px solid var(--line);padding:5px 12px;font-size:.78rem;font-weight:800;line-height:1.25;white-space:nowrap}
   #prayerBar .pbclock{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+  #prayerBar .pbdate{border:1px solid var(--line);background:var(--chip);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;min-height:32px;padding:0 8px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  #prayerBar .pbdate:active{opacity:.85}
+  #datePop{position:fixed;z-index:335;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 50px -26px rgba(0,0,0,.6);padding:10px 12px;display:none;min-width:210px}
+  #datePop.open{display:block}
+  #datePop .drow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line)}
+  #datePop .drow:first-child{border-top:0}
+  #datePop .dk{font-size:.74rem;font-weight:800;color:var(--muted)}
+  #datePop .dv{font-size:.86rem;font-weight:900}
+  @media(max-width:520px){#datePop{left:8px!important;right:8px!important;width:auto!important}}
   #prayerBar .pbnext{opacity:.95;overflow:hidden;text-overflow:ellipsis}
   #prayerBar .pbsep{opacity:.4}
   #prayerBar .pbcity{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;cursor:pointer}
@@ -934,7 +943,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-25-1630-c96ac6">
+<link rel="manifest" href="manifest.json?v=2026-12-25-1634-ab26b2">
 <style id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
@@ -1183,11 +1192,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-1630-c96ac6">
-<script src="theme-studio.js?v=2026-12-25-1630-c96ac6" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-1630-c96ac6">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-1630-c96ac6">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-25-1630-c96ac6">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-1634-ab26b2">
+<script src="theme-studio.js?v=2026-12-25-1634-ab26b2" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-1634-ab26b2">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-1634-ab26b2">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-25-1634-ab26b2">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1258,6 +1267,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 </div>
 <div id="prayerBar" aria-label="مواقيت الصلاة">
   <span id="pbClock" class="pbclock">--:--</span>
+  <button type="button" id="pbDate" class="pbdate" aria-label="التاريخ الميلادي والهجري والقبطي" aria-expanded="false">—</button>
   <span class="pbsep">·</span>
   <span id="pbNext" class="pbnext">مواقيت الصلاة…</span>
   <button type="button" id="pbCity" class="pbcity">القاهرة</button>
@@ -1863,7 +1873,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-25-1630-c96ac6";
+  var BUILD = "2026-12-25-1634-ab26b2";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10703,11 +10713,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-25-1630-c96ac6" defer></script>
-<script src="adhan/adhan.js?v=2026-12-25-1630-c96ac6" defer></script>
-<script src="adhkar.js?v=2026-12-25-1630-c96ac6" defer></script>
-<script src="gold_freshness.js?v=2026-12-25-1630-c96ac6" defer></script>
-<script src="quran-reader.js?v=2026-12-25-1630-c96ac6" defer></script>
+<script src="lq-chat.js?v=2026-12-25-1634-ab26b2" defer></script>
+<script src="adhan/adhan.js?v=2026-12-25-1634-ab26b2" defer></script>
+<script src="adhkar.js?v=2026-12-25-1634-ab26b2" defer></script>
+<script src="gold_freshness.js?v=2026-12-25-1634-ab26b2" defer></script>
+<script src="quran-reader.js?v=2026-12-25-1634-ab26b2" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -11560,7 +11570,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-25-1630-c96ac6" defer></script>
+<script src="tv.js?v=2026-12-25-1634-ab26b2" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -11615,7 +11625,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-25-1630-c96ac6"></script>
+<script src="ruqyah-section.js?v=2026-12-25-1634-ab26b2"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-inline-end:8px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -11839,9 +11849,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-1630-c96ac6">
-<script src="ph.js?v=2026-12-25-1630-c96ac6"></script>
-<script src="deadlinks.js?v=2026-12-25-1630-c96ac6" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-1634-ab26b2">
+<script src="ph.js?v=2026-12-25-1634-ab26b2"></script>
+<script src="deadlinks.js?v=2026-12-25-1634-ab26b2" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -11881,7 +11891,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-25-1630-c96ac6" defer></script>
+<script src="aqar-fix.js?v=2026-12-25-1634-ab26b2" defer></script>
 <div id="fuelSheet" role="dialog" aria-modal="true" aria-label="أسعار الوقود">
   <div class="fBox">
     <div class="fHead"><b>أسعار الوقود</b><button type="button" class="fX" id="fX" aria-label="إغلاق">✕</button></div>
@@ -11987,6 +11997,58 @@ html[data-theme="dark"] #fuelSheet .fNote{background:#2a2113;color:#f4c98a;borde
   /* رقم الزرار من الملف نفسه، مش محفور في الكود */
   var b=encodeURIComponent(document.documentElement.getAttribute("data-build")||"");
   fetch("fuel.json?v="+b,{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j&&j.items){ DATA=j; fillChip(); } }).catch(function(){});
+})();
+</script>
+<div id="datePop" role="dialog" aria-label="التاريخ"></div>
+<script>
+(function(){
+  var btn=document.getElementById("pbDate"), pop=document.getElementById("datePop");
+  if(!btn||!pop) return;
+  var HIJ=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+  var COP=["توت","بابه","هاتور","كيهك","طوبة","أمشير","برمهات","برمودة","بشنس","بؤونة","أبيب","مسرى","النسئ"];
+  var GRE=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function parts(d,cal){
+    try{
+      var f=new Intl.DateTimeFormat("en-u-ca-"+cal,{day:"numeric",month:"numeric",year:"numeric",timeZone:"Africa/Cairo"});
+      var o={}; f.formatToParts(d).forEach(function(p){ o[p.type]=p.value; });
+      return {d:parseInt(o.day,10), m:parseInt(o.month,10), y:parseInt(o.year,10)};
+    }catch(e){ return null; }
+  }
+  function greg(d){
+    try{
+      var f=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"numeric",year:"numeric",timeZone:"Africa/Cairo"});
+      var o={}; f.formatToParts(d).forEach(function(p){ o[p.type]=p.value; });
+      return {d:parseInt(o.day,10), m:parseInt(o.month,10), y:parseInt(o.year,10)};
+    }catch(e){ return {d:d.getDate(),m:d.getMonth()+1,y:d.getFullYear()}; }
+  }
+  function paint(){
+    var now=new Date();
+    var g=greg(now), h=parts(now,"islamic-umalqura"), c=parts(now,"coptic");
+    var gTxt=ar(g.d)+" "+GRE[g.m-1]+" "+ar(g.y);
+    btn.textContent=ar(g.d)+" "+GRE[g.m-1];   /* مختصر جنب الساعة */
+    btn.setAttribute("aria-label","التاريخ: "+gTxt);
+    pop.innerHTML='<div class="drow"><span class="dk">ميلادي</span><span class="dv">'+gTxt+'</span></div>'
+      +(h?('<div class="drow"><span class="dk">هجري (أم القرى)</span><span class="dv">'+ar(h.d)+" "+HIJ[h.m-1]+" "+ar(h.y)+'</span></div>'):'')
+      +(c?('<div class="drow"><span class="dk">قبطي</span><span class="dv">'+ar(c.d)+" "+COP[c.m-1]+" "+ar(c.y)+'</span></div>'):'');
+  }
+  function place(){
+    var r=btn.getBoundingClientRect();
+    var top=Math.max(8,Math.min(r.bottom+6, window.innerHeight-160));
+    if(window.innerWidth<=520){ pop.style.left="8px"; pop.style.right="8px"; pop.style.top=Math.round(top)+"px"; return; }
+    pop.style.right=""; pop.style.left=Math.round(Math.max(8,Math.min(r.left, window.innerWidth-260)))+"px"; pop.style.top=Math.round(top)+"px";
+  }
+  function open(){ paint(); place(); pop.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+  function close(){ pop.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+  btn.addEventListener("click",function(e){ e.stopPropagation(); pop.classList.contains("open")?close():open(); });
+  document.addEventListener("click",function(e){ if(!pop.classList.contains("open")) return; if(!e.target.isConnected) return; if(pop.contains(e.target)||(e.target.closest&&e.target.closest("#pbDate"))) return; close(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") close(); });
+  function nextMidnight(){
+    var now=new Date(), n=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,30);
+    setTimeout(function(){ paint(); nextMidnight(); }, Math.max(30000, n-now));
+  }
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden) paint(); });
+  paint(); nextMidnight();
 })();
 </script>
 <div id="hdrPop" role="dialog" aria-label="أسعار سريعة"></div>
