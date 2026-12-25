@@ -9,9 +9,14 @@
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function esc(s){ return String(s==null?"":s); }
 
-  function stop(){ try{ if(AUD){AUD.pause(); AUD.currentTime=0;} }catch(e){} }
+  function stop(){ try{ if(AUD){AUD.pause(); AUD.currentTime=0;} }catch(e){} try{ if(window.__aqStop) window.__aqStop(); }catch(e){} }
   function play(src,label,statusEl){
     stop();
+    if(window.__aqPlayFile){
+      window.__aqPlayFile(label, src, false);
+      if(statusEl) statusEl.textContent="بيشتغل: "+label;
+      return;
+    }
     if(!AUD){ AUD=document.createElement("audio"); AUD.setAttribute("playsinline",""); AUD.preload="none"; document.body.appendChild(AUD); }
     AUD.src=src;
     if(window.AQ_AUDIO_STOP_ALL) window.AQ_AUDIO_STOP_ALL(AUD);
