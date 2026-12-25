@@ -325,6 +325,7 @@
       + '    <div class="qr-listwrap"><div class="qr-list" id="qrRecList" role="listbox" aria-label="قايمة الشيوخ" tabindex="0"></div><i class="qr-sb" id="qrRecSb" aria-hidden="true"></i></div>'
       + '    <div class="qr-lbl">٢) السورة</div>'
       + '    <select class="qr-sel" id="qrSurah" aria-label="السورة"></select>'
+      + '    <div class="qr-status" id="qrSurahCount" style="margin:0 0 6px">—</div>'
       + '    <div class="qr-acts"><button class="qr-btn p" id="qrPlaySurah" type="button">▶ تشغيل السورة</button><span class="qr-time" id="qrTime">٠:٠٠</span></div>'
       + '  </div>'
       + '  <div class="qr-card">'
@@ -436,6 +437,7 @@
     U.rewaya = $('#qrRewaya', root); U.recCount = $('#qrRecCount', root);
     U.recSb = $('#qrRecSb', root);
     U.surah = $('#qrSurah', root); U.playSurah = $('#qrPlaySurah', root); U.time = $('#qrTime', root);
+    U.surahCount = $('#qrSurahCount', root);
     U.ayahRec = $('#qrAyahRec', root); U.from = $('#qrFrom', root); U.to = $('#qrTo', root);
     U.ayahText = $('#qrAyahText', root); U.playRange = $('#qrPlayRange', root); U.stop = $('#qrStop', root);
     U.status = $('#qrStatus', root);
@@ -612,20 +614,44 @@
   }
 
   /* سور الرواية المختارة: اتحاد سور كل الشيوخ اللي في الرواية دي (بما فيهم الشيخ المختار) */
+  /* قايمة سور كل رواية — ملف محلي مع الموقع، بيتقرأ مرة واحدة ويتكاش، صفر طلبات وقت الاستخدام */
+  var SURAH_LISTS = null, SURAH_LISTS_STATE = 0; /* 0 = مش متحمّل، 1 = بيتحمّل، 2 = جاهز، -1 = فشل */
+  function loadSurahLists(cb) {
+    if (SURAH_LISTS_STATE === 2) { if (cb) cb(); return; }
+    if (SURAH_LISTS_STATE === 1) return;
+    if (SURAH_LISTS_STATE === -1) { if (cb) cb(); return; }
+    SURAH_LISTS_STATE = 1;
+    var v = encodeURIComponent(document.documentElement.getAttribute('data-build') || '');
+    getJson('data/surah-lists.json?v=' + v)
+      .then(function (j) { SURAH_LISTS = (j && typeof j === 'object') ? j : null; SURAH_LISTS_STATE = 2; })
+      .catch(function () { SURAH_LISTS = null; SURAH_LISTS_STATE = -1; })
+      .then(function () { if (cb) { try { cb(); } catch (e) {} } });
+  }
+  /* الاتحاد فقط: لو شيخ عنده قايمة ناقصة، بناخد اتحاد الرواية من الملف — مبنى على surah_list ناقصة أبدًا */
   function riwayahSurahs() {
-    if (S.riwayah === 'all' && !S.surahReciter) return null;
-    var rows = recitersList().filter(function (r) {
-      if (S.surahReciter) return String(r.moshaf_id) === String(S.surahReciter.moshaf_id);
-      return riwayahOf(r) === S.riwayah;
-    });
-    var set = {}, any = false;
-    rows.forEach(function (r) {
-      var l = r.surah_list || [];
-      if (l.length) any = true;
-      l.forEach(function (n) { set[Number(n)] = 1; });
-    });
-    if (!any) return null;
-    return Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+    if (S.surahReciter) {
+      var own = (S.surahReciter.surah_list || []).map(Number);
+      if (own.length) {
+        var key = riwayahOf(S.surahReciter);
+        var rl = (SURAH_LISTS && SURAH_LISTS[key] && SURAH_LISTS[key].surahs) || [];
+        var set = {};
+        own.forEach(function (n) { set[n] = 1; });
+        rl.forEach(function (n) { set[Number(n)] = 1; });
+        return Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+      }
+      if (S.riwayah === 'all') return null;
+    }
+    if (S.riwayah === 'all') return null;
+    var e = SURAH_LISTS && SURAH_LISTS[S.riwayah];
+    if (e && e.surahs && e.surahs.length) return e.surahs.slice();
+    return null;
+  }
+  function surahCountLabel() {
+    if (!U.surahCount) return;
+    var list = riwayahSurahs();
+    var n = list ? list.length : 114;
+    var known = !!list || S.riwayah === 'all';
+    U.surahCount.textContent = ar(n) + ' سورة' + (known ? '' : ' · قايمة السور مش متاحة');
   }
   /* لما الرواية أو الشيخ يتغيّر: نأكد إن السورة المختارة موجودة، ونعيد بناء قايمة السور */
   function syncSurahToRiwayah() {
@@ -654,6 +680,7 @@
     var h = opts.join('');
     U.surah.innerHTML = h;
     if (U.mSurah) U.mSurah.innerHTML = h;
+    try { surahCountLabel(); } catch (e) {}
     syncRange();
   }
   /* المدى مشترك بين «مسموع» و«تحفيظ»: نفس الحالة، وكل تبويب بيعرضه لنفسه. */
@@ -1011,6 +1038,7 @@
   function wire() {
     on(U.recQ, 'input', function () { clearTimeout(U.recQ._t); U.recQ._t = setTimeout(function () { paintReciters(true); }, 150); });
     on(U.rewaya, 'change', function () { S.riwayah = U.rewaya.value || 'all'; paintReciters(true); try { syncSurahToRiwayah(); } catch (e) {} });
+    loadSurahLists(function () { try { paintSurahSelect(); } catch (e) {} });
     on(U.recList, 'scroll', function () {
       var el = U.recList;
       updateSb();
