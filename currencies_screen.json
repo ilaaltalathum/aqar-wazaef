@@ -1,0 +1,422 @@
+{
+ "as_of": "2026-12-25T15:43:29+02:00",
+ "fuel": [
+  {
+   "key": "octane80",
+   "label": "بنزين ٨٠",
+   "price_egp": 22.75,
+   "unit": "EGP_per_liter",
+   "change_24h": null,
+   "direction": null,
+   "note": "أسعار البنزين بتتحدد بقرار حكومي وبتتغير نادرًا — مفيش تغيير يومي، فالحقل null مش صفر.",
+   "source": "sarflive",
+   "source_url": "https://sarflive.com/fuel",
+   "fetched_at": "2026-12-25T15:43:29+02:00"
+  },
+  {
+   "key": "octane92",
+   "label": "بنزين ٩٢",
+   "price_egp": 24.5,
+   "unit": "EGP_per_liter",
+   "change_24h": null,
+   "direction": null,
+   "note": "أسعار البنزين بتتحدد بقرار حكومي وبتتغير نادرًا — مفيش تغيير يومي، فالحقل null مش صفر.",
+   "source": "sarflive",
+   "source_url": "https://sarflive.com/fuel",
+   "fetched_at": "2026-12-25T15:43:29+02:00"
+  },
+  {
+   "key": "octane95",
+   "label": "بنزين ٩٥",
+   "price_egp": 26.5,
+   "unit": "EGP_per_liter",
+   "change_24h": null,
+   "direction": null,
+   "note": "أسعار البنزين بتتحدد بقرار حكومي وبتتغير نادرًا — مفيش تغيير يومي، فالحقل null مش صفر.",
+   "source": "sarflive",
+   "source_url": "https://sarflive.com/fuel",
+   "fetched_at": "2026-12-25T15:43:29+02:00"
+  },
+  {
+   "key": "kerosene",
+   "label": "كيروسين",
+   "price_egp": 22.5,
+   "unit": "EGP_per_liter",
+   "change_24h": null,
+   "direction": null,
+   "note": "أسعار البنزين بتتحدد بقرار حكومي وبتتغير نادرًا — مفيش تغيير يومي، فالحقل null مش صفر.",
+   "source": "sarflive",
+   "source_url": "https://sarflive.com/fuel",
+   "fetched_at": "2026-12-25T15:43:29+02:00"
+  },
+  {
+   "key": "diesel",
+   "label": "سولار",
+   "price_egp": 22.5,
+   "unit": "EGP_per_liter",
+   "change_24h": null,
+   "direction": null,
+   "note": "أسعار البنزين بتتحدد بقرار حكومي وبتتغير نادرًا — مفيش تغيير يومي، فالحقل null مش صفر.",
+   "source": "sarflive",
+   "source_url": "https://sarflive.com/fuel",
+   "fetched_at": "2026-12-25T15:43:29+02:00"
+  },
+  {
+   "key": "lpg_cylinder",
+   "label": "أنبوبة بوتاجاز",
+   "price_egp": 300.0,
+   "unit": "EGP_per_cylinder",
+   "change_24h": null,
+   "direction": null,
+   "note": "أسعار البنزين بتتحدد بقرار حكومي وبتتغير نادرًا — مفيش تغيير يومي، فالحقل null مش صفر.",
+   "source": "sarflive",
+   "source_url": "https://sarflive.com/fuel",
+   "fetched_at": "2026-12-25T15:43:29+02:00"
+  }
+ ],
+ "generated_at": "2026-12-25T15:43:29+02:00",
+ "base": "EGP",
+ "rate_meaning_ar": "price_egp = كام جنيه مصري لـ١ من العملة، بسعر البيع عند البنك المركزي. سعر الشراء في buy_price_egp.",
+ "sources": {
+  "banks": {
+   "name": "sarflive.com",
+   "url": "https://sarflive.com/currencies",
+   "what": "أسعار كل بنك على حدة + البنك المركزي"
+  },
+  "market": {
+   "name": "iSagha",
+   "url": "https://market.isagha.com/prices/currencies",
+   "what": "سعر السوق (مطابق لبنك مصر/الأهلي في القراءة دي) + تغيّر اليوم"
+  }
+ },
+ "missing_ar": "مفيش سعر سوق موازي منشور من مصدر أوثقه — مبحطّش رقم من غير مصدر.",
+ "items": [
+  {
+   "code": "USD",
+   "flag": "🇺🇸",
+   "name_ar": "دولار أمريكي",
+   "name_en": "US Dollar",
+   "price_egp": 53.98,
+   "price_kind": "central_bank_sell",
+   "price_kind_ar": "سعر البيع عند البنك المركزي المصري (السعر الرسمي المرجعي)",
+   "buy_price_egp": 53.84,
+   "bank": {
+    "central_bank": {
+     "buy": 53.84,
+     "sell": 53.98
+    },
+    "nbe": {
+     "buy": 53.83,
+     "sell": 53.93
+    },
+    "banque_misr": {
+     "buy": 53.83,
+     "sell": 53.93
+    },
+    "best_sell": {
+     "bank": "بنك قناة السويس",
+     "rate": 53.87
+    },
+    "best_buy": {
+     "bank": "مصرف أبوظبي الإسلامي",
+     "rate": 53.95
+    },
+    "banks_count": 19,
+    "change_24h": null,
+    "change_note": "مفيش سلسلة تاريخية لسعر البنك المركزي عندي لسه — التتبعي اليومي بدأ النهاردة، فالتغيير null مش صفر."
+   },
+   "market": {
+    "name": "iSagha (سعر السوق)",
+    "buy": 53.83,
+    "sell": 53.93,
+    "change_pct": 0.19,
+    "change_abs": 0.1,
+    "source_url": "https://market.isagha.com/prices/currencies"
+   },
+   "parallel_market": null,
+   "parallel_note": "مفيش مصدر موثوق بينشر سعر السوق الموازي دلوقتي — الحقل null عن قصد، مش صفر.",
+   "change_24h": {
+    "pct": 0.0,
+    "abs": 0.0,
+    "direction": "flat",
+    "basis": "market",
+    "since": "2026-12-24T17:40:00+02:00",
+    "source": "قراءات مسجّلة لسعر السوق (iSagha)"
+   },
+   "change_7d": null,
+   "direction": "flat",
+   "fetched_at": "2026-12-25T15:43:29+02:00",
+   "source": "sarflive (بيانات البنوك) + iSagha (سعر السوق)",
+   "source_url": "https://sarflive.com/currencies/usd"
+  },
+  {
+   "code": "EUR",
+   "flag": "🇪🇺",
+   "name_ar": "يورو",
+   "name_en": "Euro",
+   "price_egp": 57.72,
+   "price_kind": "central_bank_sell",
+   "price_kind_ar": "سعر البيع عند البنك المركزي المصري (السعر الرسمي المرجعي)",
+   "buy_price_egp": 57.56,
+   "bank": {
+    "central_bank": {
+     "buy": 57.56,
+     "sell": 57.72
+    },
+    "nbe": {
+     "buy": 57.45,
+     "sell": 57.76
+    },
+    "banque_misr": {
+     "buy": 57.45,
+     "sell": 57.75
+    },
+    "best_sell": {
+     "bank": "بنك فيصل الإسلامي",
+     "rate": 57.71
+    },
+    "best_buy": {
+     "bank": "مصرف أبوظبي الإسلامي",
+     "rate": 57.58
+    },
+    "banks_count": 19,
+    "change_24h": null,
+    "change_note": "مفيش سلسلة تاريخية لسعر البنك المركزي عندي لسه — التتبعي اليومي بدأ النهاردة، فالتغيير null مش صفر."
+   },
+   "market": null,
+   "parallel_market": null,
+   "parallel_note": "مفيش مصدر موثوق بينشر سعر السوق الموازي دلوقتي — الحقل null عن قصد، مش صفر.",
+   "change_24h": {
+    "pct": 0.0,
+    "abs": 0.0,
+    "direction": "flat",
+    "basis": "market",
+    "since": "2026-12-24T15:04:00+02:00",
+    "source": "قراءات مسجّلة لسعر السوق (iSagha)"
+   },
+   "change_7d": null,
+   "direction": "flat",
+   "fetched_at": "2026-12-25T15:43:29+02:00",
+   "source": "sarflive (بيانات البنوك) + iSagha (سعر السوق)",
+   "source_url": "https://sarflive.com/currencies/eur"
+  },
+  {
+   "code": "GBP",
+   "flag": "🇬🇧",
+   "name_ar": "جنيه إسترليني",
+   "name_en": "British Pound",
+   "price_egp": 69.01,
+   "price_kind": "central_bank_sell",
+   "price_kind_ar": "سعر البيع عند البنك المركزي المصري (السعر الرسمي المرجعي)",
+   "buy_price_egp": 68.81,
+   "bank": {
+    "central_bank": {
+     "buy": 68.81,
+     "sell": 69.01
+    },
+    "nbe": {
+     "buy": 68.61,
+     "sell": 69.01
+    },
+    "banque_misr": {
+     "buy": 68.61,
+     "sell": 68.97
+    },
+    "best_sell": {
+     "bank": "بنك فيصل الإسلامي",
+     "rate": 68.92
+    },
+    "best_buy": {
+     "bank": "البنك المركزي المصري",
+     "rate": 68.81
+    },
+    "banks_count": 19,
+    "change_24h": null,
+    "change_note": "مفيش سلسلة تاريخية لسعر البنك المركزي عندي لسه — التتبعي اليومي بدأ النهاردة، فالتغيير null مش صفر."
+   },
+   "market": null,
+   "parallel_market": null,
+   "parallel_note": "مفيش مصدر موثوق بينشر سعر السوق الموازي دلوقتي — الحقل null عن قصد، مش صفر.",
+   "change_24h": null,
+   "change_7d": null,
+   "direction": null,
+   "fetched_at": "2026-12-25T15:43:29+02:00",
+   "source": "sarflive (بيانات البنوك) + iSagha (سعر السوق)",
+   "source_url": "https://sarflive.com/currencies/gbp"
+  },
+  {
+   "code": "SAR",
+   "flag": "🇸🇦",
+   "name_ar": "ريال سعودي",
+   "name_en": "Saudi Riyal",
+   "price_egp": 14.39,
+   "price_kind": "central_bank_sell",
+   "price_kind_ar": "سعر البيع عند البنك المركزي المصري (السعر الرسمي المرجعي)",
+   "buy_price_egp": 14.35,
+   "bank": {
+    "central_bank": {
+     "buy": 14.35,
+     "sell": 14.39
+    },
+    "nbe": {
+     "buy": 14.27,
+     "sell": 14.38
+    },
+    "banque_misr": {
+     "buy": 14.27,
+     "sell": 14.37
+    },
+    "best_sell": {
+     "bank": "البنك العربي الأفريقي الدولي",
+     "rate": 14.36
+    },
+    "best_buy": {
+     "bank": "مصرف أبوظبي الإسلامي",
+     "rate": 14.38
+    },
+    "banks_count": 19,
+    "change_24h": null,
+    "change_note": "مفيش سلسلة تاريخية لسعر البنك المركزي عندي لسه — التتبعي اليومي بدأ النهاردة، فالتغيير null مش صفر."
+   },
+   "market": {
+    "name": "iSagha (سعر السوق)",
+    "buy": 14.35,
+    "sell": 14.37,
+    "change_pct": 0.0,
+    "change_abs": 0.0,
+    "source_url": "https://market.isagha.com/prices/currencies"
+   },
+   "parallel_market": null,
+   "parallel_note": "مفيش مصدر موثوق بينشر سعر السوق الموازي دلوقتي — الحقل null عن قصد، مش صفر.",
+   "change_24h": {
+    "pct": 0.0,
+    "abs": 0.0,
+    "direction": "flat",
+    "basis": "market",
+    "since": "2026-12-24T17:40:00+02:00",
+    "source": "قراءات مسجّلة لسعر السوق (iSagha)"
+   },
+   "change_7d": null,
+   "direction": "flat",
+   "fetched_at": "2026-12-25T15:43:29+02:00",
+   "source": "sarflive (بيانات البنوك) + iSagha (سعر السوق)",
+   "source_url": "https://sarflive.com/currencies/sar"
+  },
+  {
+   "code": "AED",
+   "flag": "🇦🇪",
+   "name_ar": "درهم إماراتي",
+   "name_en": "UAE Dirham",
+   "price_egp": 14.7,
+   "price_kind": "central_bank_sell",
+   "price_kind_ar": "سعر البيع عند البنك المركزي المصري (السعر الرسمي المرجعي)",
+   "buy_price_egp": 14.66,
+   "bank": {
+    "central_bank": {
+     "buy": 14.66,
+     "sell": 14.7
+    },
+    "nbe": {
+     "buy": 14.64,
+     "sell": 14.69
+    },
+    "banque_misr": {
+     "buy": 14.64,
+     "sell": 14.69
+    },
+    "best_sell": {
+     "bank": "البنك التجاري الدولي",
+     "rate": 14.1
+    },
+    "best_buy": {
+     "bank": "مصرف أبوظبي الإسلامي",
+     "rate": 14.69
+    },
+    "banks_count": 19,
+    "change_24h": null,
+    "change_note": "مفيش سلسلة تاريخية لسعر البنك المركزي عندي لسه — التتبعي اليومي بدأ النهاردة، فالتغيير null مش صفر."
+   },
+   "market": {
+    "name": "iSagha (سعر السوق)",
+    "buy": 14.66,
+    "sell": 14.68,
+    "change_pct": 0.19,
+    "change_abs": 0.03,
+    "source_url": "https://market.isagha.com/prices/currencies"
+   },
+   "parallel_market": null,
+   "parallel_note": "مفيش مصدر موثوق بينشر سعر السوق الموازي دلوقتي — الحقل null عن قصد، مش صفر.",
+   "change_24h": {
+    "pct": 0.0,
+    "abs": 0.0,
+    "direction": "flat",
+    "basis": "market",
+    "since": "2026-12-24T17:40:00+02:00",
+    "source": "قراءات مسجّلة لسعر السوق (iSagha)"
+   },
+   "change_7d": null,
+   "direction": "flat",
+   "fetched_at": "2026-12-25T15:43:29+02:00",
+   "source": "sarflive (بيانات البنوك) + iSagha (سعر السوق)",
+   "source_url": "https://sarflive.com/currencies/aed"
+  },
+  {
+   "code": "KWD",
+   "flag": "🇰🇼",
+   "name_ar": "دينار كويتي",
+   "name_en": "Kuwaiti Dinar",
+   "price_egp": 174.11,
+   "price_kind": "central_bank_sell",
+   "price_kind_ar": "سعر البيع عند البنك المركزي المصري (السعر الرسمي المرجعي)",
+   "buy_price_egp": 173.61,
+   "bank": {
+    "central_bank": {
+     "buy": 173.61,
+     "sell": 174.11
+    },
+    "nbe": {
+     "buy": 170.89,
+     "sell": 173.94
+    },
+    "banque_misr": {
+     "buy": 170.89,
+     "sell": 173.88
+    },
+    "best_sell": {
+     "bank": "بنك قناة السويس",
+     "rate": 173.69
+    },
+    "best_buy": {
+     "bank": "بنك الشركة المصرفية العربية الدولية",
+     "rate": 174.77
+    },
+    "banks_count": 18,
+    "change_24h": null,
+    "change_note": "مفيش سلسلة تاريخية لسعر البنك المركزي عندي لسه — التتبعي اليومي بدأ النهاردة، فالتغيير null مش صفر."
+   },
+   "market": {
+    "name": "iSagha (سعر السوق)",
+    "buy": 174.21,
+    "sell": 174.53,
+    "change_pct": 1.1,
+    "change_abs": 1.9,
+    "source_url": "https://market.isagha.com/prices/currencies"
+   },
+   "parallel_market": null,
+   "parallel_note": "مفيش مصدر موثوق بينشر سعر السوق الموازي دلوقتي — الحقل null عن قصد، مش صفر.",
+   "change_24h": {
+    "pct": 1.1,
+    "abs": 1.9,
+    "direction": "up",
+    "basis": "market",
+    "since": "2026-12-24T17:40:00+02:00",
+    "source": "قراءات مسجّلة لسعر السوق (iSagha)"
+   },
+   "change_7d": null,
+   "direction": "up",
+   "fetched_at": "2026-12-25T15:43:29+02:00",
+   "source": "sarflive (بيانات البنوك) + iSagha (سعر السوق)",
+   "source_url": "https://sarflive.com/currencies/kwd"
+  }
+ ]
+}

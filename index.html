@@ -934,7 +934,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-25-1546-a597a7">
+<link rel="manifest" href="manifest.json?v=2026-12-25-1551-dfce02">
 <style id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
@@ -1183,11 +1183,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-1546-a597a7">
-<script src="theme-studio.js?v=2026-12-25-1546-a597a7" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-1546-a597a7">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-1546-a597a7">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-25-1546-a597a7">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-1551-dfce02">
+<script src="theme-studio.js?v=2026-12-25-1551-dfce02" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-1551-dfce02">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-1551-dfce02">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-25-1551-dfce02">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1206,8 +1206,12 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         <span class="hdr-field-ph" id="hdrFieldPh">دوّر في الموقع… أو روح لقسم</span>
         <span class="hdr-field-kbd" aria-hidden="true">/</span>
       </button>
-      <a class="hdr-chip is-fuel" id="hFuel" href="#fx" title="سعر بنزين ٩٢ — افتح شاشة أسعار الوقود"><span class="dot" aria-hidden="true"></span><span class="t">بنزين ٩٢</span><b id="hFuelVal">…</b></a>
-      <a class="hdr-chip is-gold" id="hGold" href="#gold" title="سعر جرام الدهب عيار ٢١ — افتح قسم الدهب"><span class="dot" aria-hidden="true"></span><span class="t">الدهب</span><b>٢١ · ٥٬٦٢٥</b><span class="asof" style="font-size:10px;opacity:.85;margin-inline-start:3px">٨:٤٤ م</span></a>
+      <div class="hdr-icons" id="hdrIcons" role="group" aria-label="أسعار سريعة">
+        <button type="button" class="hico" id="icoGold" aria-label="أسعار الذهب" aria-expanded="false" aria-controls="hdrPop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.5 6.4 9h7.2L16 14.5z" fill="#d9a520" stroke="#8a6a00" stroke-width="1.2"/><path d="M8 16.5 10.2 12h7.4L20 16.5z" fill="#e8b93a" stroke="#8a6a00" stroke-width="1.2"/></svg></button>
+        <button type="button" class="hico" id="icoFuel" aria-label="أسعار البنزين" aria-expanded="false" aria-controls="hdrPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="9" height="16" rx="1.6"/><path d="M6.5 7.5h4M13 10h2.5a2 2 0 0 1 2 2v4.5a1.6 1.6 0 0 0 3.2 0V9l-2.2-2.4"/></svg></button>
+        <button type="button" class="hico" id="icoCur" aria-label="أسعار العملات" aria-expanded="false" aria-controls="hdrPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3.5v17"/><path d="M15.6 7.4c0-1.6-1.6-2.6-3.6-2.6s-3.6 1-3.6 2.7 1.5 2.3 3.6 2.7 3.8 1 3.8 2.8-1.7 2.8-3.8 2.8-3.8-1-3.8-2.7"/></svg></button>
+        <button type="button" class="hico" id="icoMushaf" aria-label="المصحف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.6 4 5v13c3.5-.4 6 0 8 1.5 2-1.5 4.5-1.9 8-1.5V5c-3.5-.4-6 0-8 1.5z"/><path d="M12 6.5v13"/></svg></button>
+      </div>
       <button type="button" class="hdr-chip is-new" id="hNew" title="جديد من آخر زيارة"><span class="dot" aria-hidden="true"></span><span class="t">جديد</span><b>—</b></button>
     </div>
     <div class="status">
@@ -1859,7 +1863,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-25-1546-a597a7";
+  var BUILD = "2026-12-25-1551-dfce02";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10699,11 +10703,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-25-1546-a597a7" defer></script>
-<script src="adhan/adhan.js?v=2026-12-25-1546-a597a7" defer></script>
-<script src="adhkar.js?v=2026-12-25-1546-a597a7" defer></script>
-<script src="gold_freshness.js?v=2026-12-25-1546-a597a7" defer></script>
-<script src="quran-reader.js?v=2026-12-25-1546-a597a7" defer></script>
+<script src="lq-chat.js?v=2026-12-25-1551-dfce02" defer></script>
+<script src="adhan/adhan.js?v=2026-12-25-1551-dfce02" defer></script>
+<script src="adhkar.js?v=2026-12-25-1551-dfce02" defer></script>
+<script src="gold_freshness.js?v=2026-12-25-1551-dfce02" defer></script>
+<script src="quran-reader.js?v=2026-12-25-1551-dfce02" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -11556,7 +11560,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-25-1546-a597a7" defer></script>
+<script src="tv.js?v=2026-12-25-1551-dfce02" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -11611,7 +11615,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-25-1546-a597a7"></script>
+<script src="ruqyah-section.js?v=2026-12-25-1551-dfce02"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-inline-end:8px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -11835,9 +11839,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-1546-a597a7">
-<script src="ph.js?v=2026-12-25-1546-a597a7"></script>
-<script src="deadlinks.js?v=2026-12-25-1546-a597a7" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-1551-dfce02">
+<script src="ph.js?v=2026-12-25-1551-dfce02"></script>
+<script src="deadlinks.js?v=2026-12-25-1551-dfce02" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -11877,7 +11881,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-25-1546-a597a7" defer></script>
+<script src="aqar-fix.js?v=2026-12-25-1551-dfce02" defer></script>
 <div id="fuelSheet" role="dialog" aria-modal="true" aria-label="أسعار الوقود">
   <div class="fBox">
     <div class="fHead"><b>أسعار الوقود</b><button type="button" class="fX" id="fX" aria-label="إغلاق">✕</button></div>
@@ -11985,6 +11989,129 @@ html[data-theme="dark"] #fuelSheet .fNote{background:#2a2113;color:#f4c98a;borde
   fetch("fuel.json?v="+b,{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j&&j.items){ DATA=j; fillChip(); } }).catch(function(){});
 })();
 </script>
+<div id="hdrPop" role="dialog" aria-label="أسعار سريعة"></div>
+<script>
+(function(){
+  var pop=document.getElementById("hdrPop"); if(!pop) return;
+  var btnGold=document.getElementById("icoGold"), btnFuel=document.getElementById("icoFuel"),
+      btnCur=document.getElementById("icoCur"), btnMushaf=document.getElementById("icoMushaf");
+  var cache={}, cur=null;
+  function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function num(v,dec){
+    if(v==null||v==="") return "—"; var x=Number(v); if(!isFinite(x)) return "—";
+    var t=x.toFixed(dec==null?2:dec).replace(/\.00$/,""); var p=t.split(".");
+    p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,"٬"); return ar(p.join("٫"));
+  }
+  function pct(v){ var x=Number(v); if(!isFinite(x)) return "—"; return ar((x>0?"+":"")+x.toFixed(2).replace(".","٫"))+"٪"; }
+  function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function hhmm(iso){ try{ var d=new Date(iso); if(isNaN(d.getTime())) return ""; var h=d.getHours(),m=d.getMinutes(); return ar(h%12||12)+":"+ar((m<10?"0":"")+m)+" "+(h<12?"ص":"م"); }catch(e){ return ""; } }
+  function move(ch){
+    if(!ch) return '<span class="flat">من غير تغيير</span>';
+    var d=ch.direction, p=ch.pct, a=ch.abs, at=ch.last_changed_at?(" · "+hhmm(ch.last_changed_at)):"";
+    if(d==="flat"||(!a&&!p)) return '<span class="flat">من غير تغيير'+(at?'<span class="b">'+at.replace(" · ","")+'</span>':'')+'</span>';
+    var cls=(d==="up")?"up":"down";
+    return '<span class="'+cls+'">'+(d==="up"?"▲ ":"▼ ")+ar((a>0?"+":"−")+String(Math.abs(a||0)).replace(".","٫"))+' · '+pct(p)+at+'</span>';
+  }
+  function goldRow(it){
+    var unit=it.unit||"", sell=it.sell_price, buy=it.buy_price;
+    var unitTxt=unit.indexOf("USD")===0?"$":(unit==="EGP_total"?"ج.م إجمالي":"ج.م/جرام");
+    var head='<div class="t"><span class="n">'+esc(it.label)+(it.estimated?'<span class="tagd">تقديري</span>':'')+(it.derived?'<span class="tagd">محسوب</span>':'')+'</span>';
+    if(sell!=null) head+='<span class="s">بيع '+num(sell)+(unit==="USD_per_ounce"?" $":" ج.م")+'</span>';
+    else if(it.price_range_egp) head+='<span class="s">'+num(it.price_range_egp.min,0)+' – '+num(it.price_range_egp.max,0)+' ج.م</span>';
+    else if(it.price_by_weight) head+='<span class="s">حسب الوزن</span>';
+    else head+='<span class="s">—</span>';
+    head+='</div>';
+    var body="";
+    if(buy!=null) body+='<span class="b">شراء <b>'+num(buy)+(unit==="USD_per_ounce"?" $":" ج.م")+'</b></span>';
+    var mc=it.making_charge;
+    if(mc&&mc.min!=null) body+='<span class="b">المصنعية: <b>من '+num(mc.min,0)+' لـ '+num(mc.max,0)+' ج/جرام</b></span>';
+    body+='<span class="b">'+move(it.change_24h)+'</span>';
+    if(it.change_7d||it.change_30d){
+      body+='<span class="b">٧ يوم: '+(it.change_7d?pct(it.change_7d.pct):"—")+' · ٣٠ يوم: '+(it.change_30d?pct(it.change_30d.pct):"—")+'</span>';
+    }
+    if(it.price_by_weight&&it.price_by_weight.length){
+      body+='<span class="b">'+it.price_by_weight.slice(0,3).map(function(w){ return ar(w.weight_g)+' جم: '+num(w.min_price,0)+'–'+num(w.max_price,0); }).join(' · ')+'</span>';
+    }
+    if(it.note) body+='<span class="b">'+esc(it.note)+'</span>';
+    return '<div class="hp-r">'+head+body+'<span class="b">المصدر: '+esc(it.source||"")+'</span></div>';
+  }
+  function openPanel(which){
+    if(cur===which){ closePanel(); return; }
+    cur=which;
+    [btnGold,btnFuel,btnCur].forEach(function(b){ if(b) b.setAttribute("aria-expanded", String(b===which?false:false)); });
+    var src={gold:"gold_screen.json",fuel:"fuel.json",cur:"currencies_screen.json"}[which];
+    pop.innerHTML='<div class="hp-h"><b>'+({gold:"الذهب والفضة والماس",fuel:"أسعار البنزين",cur:"أسعار العملات"})[which]+'</b><button type="button" class="hp-x" aria-label="إغلاق">✕</button></div><div class="hp-m">بيحمّل…</div>';
+    position(which); pop.classList.add("open");
+    pop.querySelector(".hp-x").onclick=closePanel;
+    var b=encodeURIComponent(document.documentElement.getAttribute("data-build")||"");
+    (cache[src]?Promise.resolve(cache[src]):fetch(src+"?v="+b,{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ cache[src]=j; return j; }))
+      .then(function(j){ if(cur!==which) return; render(which,j); })
+      .catch(function(){ if(cur===which) pop.querySelector(".hp-m").textContent="مش متاح دلوقتي."; });
+  }
+  function render(which,j){
+    if(!j){ pop.querySelector(".hp-m").textContent="مش متاح دلوقتي."; return; }
+    var h="";
+    if(which==="gold"){
+      var items=j.items||[];
+      var g=items.filter(function(x){ return x.metal==="gold"; });
+      var s=items.filter(function(x){ return x.metal==="silver"; });
+      var d=items.filter(function(x){ return x.metal==="diamond"; });
+      h+='<div class="hp-m">آخر تحديث: <b>'+(j.as_of?hhmm(j.as_of):"—")+'</b> · سعر البيع = اللي المحل بيبيعهولك، والشراء = اللي بيشتريه منك</div>';
+      h+='<div class="hp-sec">ذهب</div>'+g.map(goldRow).join("");
+      h+='<div class="hp-sec">فضة</div>'+s.map(goldRow).join("");
+      if(d.length) h+='<div class="hp-sec">ماس — تقديري</div>'+d.map(goldRow).join("");
+      h+='<button type="button" class="hp-go" data-go="gold">روح للقسم</button>';
+      h+='<div class="hp-src">المصادر: '+(j.sources?Object.keys(j.sources).map(function(k){ return '<a href="'+esc(j.sources[k].url)+'" target="_blank" rel="noopener nofollow">'+esc(j.sources[k].name)+'</a>'; }).join(" · "):"—")+'</div>';
+    } else if(which==="fuel"){
+      var its=j.items||[];
+      h+='<div class="hp-m">آخر تحديث: <b>'+(j.updated_at?hhmm(j.updated_at):"—")+'</b>'+(j.status_now?(" · "+esc(j.status_now)):"")+'</div>';
+      its.forEach(function(it){
+        h+='<div class="hp-r"><div class="t"><span class="n">'+esc(it.name)+'</span><span class="s">'+num(it.price)+' ج.م</span></div>'
+          +'<span class="b">'+esc(it.unit||"")+'</span>'
+          +'<span class="b">'+(it.direction?esc(it.direction)+' · '+ar((it.change>0?"+":"−")+String(Math.abs(it.change)).replace(".","٫"))+' · '+pct(it.change_percent):"من غير تغيير")+'</span>'
+          +'<span class="b">آخر تغيير: '+(it.last_change_date?esc(it.last_change_date):"—")+'</span>'
+          +'<span class="b">الزيادة الجاية: '+esc(it.next_change||"مفيش موعد معلن")+'</span>'
+          +'<span class="b">المصدر: '+esc((it.source&&it.source.name)||"")+'</span></div>';
+      });
+      h+='<button type="button" class="hp-go" data-go="fx">روح للقسم</button>';
+      h+='<div class="hp-src">'+(j.last_change&&j.last_change.date?("آخر تحريك: "+esc(j.last_change.date)+" — "+esc(j.last_change.official_basis||"")):"")+'</div>';
+    } else {
+      var cs=j.items||[];
+      h+='<div class="hp-m">آخر تحديث: <b>'+(j.as_of?hhmm(j.as_of):"—")+'</b> · السعر الرسمي = <b>البنك المركزي</b> (بيع/شراء)، وسعر السوق مكتوب جنبه باسمه</div>';
+      cs.forEach(function(it){
+        var mk=it.market;
+        h+='<div class="hp-r"><div class="t"><span class="n">'+esc(it.name_ar||it.code)+'</span><span class="s">رسمي بيع '+num(it.price_egp)+'</span></div>'
+          +'<span class="b">رسمي شراء <b>'+num(it.buy_price_egp)+'</b> ج.م</span>'
+          +(mk?('<span class="b">سوق ('+esc(mk.name)+'): بيع '+num(mk.sell)+' · شراء '+num(mk.buy)+'</span>'):'')
+          +'<span class="b">'+(it.change_24h?('تغيّر: '+pct(it.change_24h.pct)+(it.change_24h.since?(" · "+hhmm(it.change_24h.since)):"")):'<span class="flat">من غير تغيير</span>')+'</span></div>';
+      });
+      h+='<button type="button" class="hp-go" data-go="fx">روح للقسم</button>';
+      h+='<div class="hp-src">المصادر: '+(j.sources?Object.keys(j.sources).map(function(k){ return '<a href="'+esc(j.sources[k].url)+'" target="_blank" rel="noopener nofollow">'+esc(j.sources[k].name)+'</a>'; }).join(" · "):"—")+'</div>';
+    }
+    pop.innerHTML='<div class="hp-h"><b>'+({gold:"الذهب والفضة والماس",fuel:"أسعار البنزين",cur:"أسعار العملات"})[which]+'</b><button type="button" class="hp-x" aria-label="إغلاق">✕</button></div>'+h;
+    pop.querySelector(".hp-x").onclick=closePanel;
+    var go=pop.querySelector(".hp-go");
+    if(go) go.onclick=function(){ var k=go.getAttribute("data-go"); closePanel(); var t=document.querySelector('.tab[data-tab="'+k+'"]'); if(t) t.click(); };
+  }
+  function position(which){
+    var b={gold:btnGold,fuel:btnFuel,cur:btnCur}[which]; if(!b) return;
+    var r=b.getBoundingClientRect();
+    if(window.innerWidth<=520){ pop.style.left="8px"; pop.style.right="8px"; pop.style.width="auto"; pop.style.top=Math.round(r.bottom+6)+"px"; return; }
+    pop.style.right=""; pop.style.width="min(420px, 92vw)";
+    var w=Math.min(420, window.innerWidth*0.92);
+    var left=Math.max(8, Math.min(r.left, window.innerWidth-w-8));
+    pop.style.left=Math.round(left)+"px"; pop.style.top=Math.round(r.bottom+6)+"px";
+  }
+  function closePanel(){ cur=null; pop.classList.remove("open"); [btnGold,btnFuel,btnCur].forEach(function(b){ if(b) b.setAttribute("aria-expanded","false"); }); }
+  window.__hdrPanelClose=closePanel;
+  if(btnGold) btnGold.onclick=function(e){ e.stopPropagation(); openPanel("gold"); btnGold.setAttribute("aria-expanded","true"); };
+  if(btnFuel) btnFuel.onclick=function(e){ e.stopPropagation(); openPanel("fuel"); btnFuel.setAttribute("aria-expanded","true"); };
+  if(btnCur) btnCur.onclick=function(e){ e.stopPropagation(); openPanel("cur"); btnCur.setAttribute("aria-expanded","true"); };
+  if(btnMushaf) btnMushaf.onclick=function(){ var t=document.querySelector('.tab[data-tab="islamic"]'); if(t) t.click(); };
+  document.addEventListener("click",function(e){ if(!pop.classList.contains("open")) return; if(pop.contains(e.target)) return; if(e.target.closest&&e.target.closest("#hdrIcons")) return; closePanel(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") closePanel(); });
+})();
+</script>
 <div id="goldSheet" role="dialog" aria-modal="true" aria-label="أسعار الدهب">
   <div class="gBox">
     <div class="gHead"><b>أسعار الدهب</b><button type="button" class="gX" id="gX" aria-label="إغلاق">✕</button></div>
@@ -11998,6 +12125,30 @@ html[data-theme="dark"] #fuelSheet .fNote{background:#2a2113;color:#f4c98a;borde
 #qrRecList .qr-rec{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin:0 0 8px;width:100%;padding:8px 12px;box-sizing:border-box}
 #favBody .empty,#housingBody .cmpwarn{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 12px}
 #adhList .adhRow{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+#hdrIcons{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
+#hdrIcons .hico{width:44px;height:44px;min-width:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+#hdrIcons .hico svg{width:22px;height:22px;display:block}
+#hdrIcons .hico[aria-expanded="true"]{background:var(--chip);border-color:var(--brand)}
+#hdrPop{position:fixed;z-index:330;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 50px -26px rgba(0,0,0,.6);padding:10px 12px 12px;max-height:72vh;overflow:auto;overscroll-behavior:contain;display:none}
+#hdrPop.open{display:block}
+#hdrPop .hp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+#hdrPop .hp-h b{font-size:.92rem;font-weight:900}
+#hdrPop .hp-x{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font-weight:900;cursor:pointer}
+#hdrPop .hp-m{font-size:.72rem;color:var(--muted);line-height:1.7;margin:0 0 8px}
+#hdrPop .hp-sec{font-size:.76rem;font-weight:900;color:var(--brand);margin:10px 0 6px}
+#hdrPop .hp-r{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 6px;background:var(--card)}
+#hdrPop .hp-r .t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#hdrPop .hp-r .n{font-size:.82rem;font-weight:900}
+#hdrPop .hp-r .s{font-size:.86rem;font-weight:900;font-variant-numeric:tabular-nums}
+#hdrPop .hp-r .b{display:block;font-size:.74rem;color:var(--muted);margin-top:2px}
+#hdrPop .hp-r .b b{color:var(--ink)}
+#hdrPop .up{color:#1b7f3b;font-weight:900}
+#hdrPop .down{color:#b3261e;font-weight:900}
+#hdrPop .flat{color:var(--muted);font-weight:800}
+#hdrPop .tagd{font-size:10px;font-weight:900;padding:1px 6px;border-radius:999px;background:var(--chip);color:var(--brand);margin-inline-start:4px}
+#hdrPop .hp-go{display:block;width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font-family:inherit;font-weight:900;font-size:.84rem;cursor:pointer}
+#hdrPop .hp-src{font-size:.7rem;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+@media(max-width:520px){#hdrPop{left:8px!important;right:8px!important;width:auto!important;top:auto!important}}
 #goldSheet{position:fixed;inset:0;z-index:320;background:rgba(6,20,18,.55);display:none;align-items:flex-end;justify-content:center;padding:0}
 #goldSheet.open{display:flex}
 #goldSheet .gBox{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:18px 18px 0 0;padding:12px 12px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -18px 40px -22px rgba(0,0,0,.6)}

@@ -1,169 +1,998 @@
 {
  "as_of": "2026-12-25T14:24:00+02:00",
- "generated_at": "2026-12-25T15:30:51+02:00",
- "source_name": "iSagha",
- "source_url": "https://market.isagha.com/prices",
- "source_scope": "one_page_all_karats",
- "source_scope_ar": "كل العيارات + الجنيه + الأونصة من نفس الصفحة الواحدة (market.isagha.com/prices) — مفيش لينك مختلف لكل عيار.",
- "price_meaning_ar": "السعر المعروض = سعر البيع (التاجر بيبيع لك). سعر الشراء موجود في buy_egp.",
- "direction_rule_ar": "الاتجاه محسوب من التغيرات المسجّلة (قيمة جديدة مختلفة عن اللي قبلها)، مش من فرق بين قراءتين متتاليتين لنفس الرقم.",
+ "generated_at": "2026-12-25T15:43:28+02:00",
+ "currency": "EGP",
+ "units_note": "sell_price/buy_price لكل جرام في الذهب والفضة، وللقطعة كاملة في الجنيه والسبيكة والألماس.",
+ "price_meaning_ar": "sell_price = اللي المحل بيبيعهولك · buy_price = اللي المحل بيشتريه منك. الاتنين منفصلين ومينفعش يتعرضوا كسعر واحد.",
+ "making_charge_note_ar": "المصنعية نطاق سوقي (جنيه لكل جرام) مش سعر محل واحد، وبتتحدد بالتصميم والماركة. بتتضاف على سعر الجرام.",
+ "direction_rule_ar": "الاتجاه من التغيرات المسجّلة، مش من فرق بين قراءتين متتاليتين لنفس الرقم.",
+ "sources": {
+  "gold": {
+   "name": "iSagha",
+   "url": "https://market.isagha.com/prices"
+  },
+  "silver": {
+   "name": "iSagha",
+   "url": "https://market.isagha.com/prices/silver"
+  },
+  "gold_history": {
+   "name": "goldinegypt",
+   "url": "https://www.goldinegypt.com/api/gold-prices/history?period=30d"
+  },
+  "diamond": {
+   "name": "projectsegy (أبريل ٢٠٢٦) + إيجي إن (٣٠ نوفمبر ٢٠٢٦)",
+   "url": "https://projectsegy.com/diamond-carat-price/"
+  }
+ },
  "items": [
   {
    "key": "karat24",
+   "metal": "gold",
    "label": "عيار ٢٤",
-   "unit": "EGP",
-   "price": 6417.25,
-   "direction": "down",
-   "direction_ar": "نقصان",
-   "change": -5.5,
-   "change_pct": -0.09,
-   "previous_price": 6422.75,
-   "changed_at": "2026-12-25T14:24:00+02:00",
-   "buy_egp": 6360.0,
-   "sell_egp": 6417.25,
-   "price_egp": 6417.25,
-   "source_name": "iSagha",
+   "karat": 24,
+   "unit": "EGP_per_gram",
+   "sell_price": 6417.25,
+   "buy_price": 6360.0,
+   "spread": 57.25,
+   "making_charge": {
+    "min": 50,
+    "max": 200,
+    "unit": "EGP_per_gram",
+    "kind": "market_range",
+    "by_type": {
+     "مشغولات تقليدية": [
+      50,
+      100
+     ],
+     "تصميمات دقيقة": [
+      100,
+      150
+     ],
+     "خليجي/إيطالي/ماركات": [
+      150,
+      200
+     ]
+    },
+    "source": "نطاقات سوق منشورة (أكتوبر–ديسمبر ٢٠٢٦)",
+    "note": "المصنعية مش سعر محل واحد ومفيش لها تسعيرة رسمية ملزمة — دي نطاقات السوق حسب نوع القطعة.",
+    "sources": [
+     {
+      "name": "iqraa24",
+      "url": "https://iqraa24.com/108991/egypt-gold-making-charge-per-gram-2026/",
+      "date": "2026-12-12"
+     },
+     {
+      "name": "elfolos",
+      "url": "https://elfolos.com/gold-workmanship-egypt-2026/",
+      "date": "2026-10-03"
+     },
+     {
+      "name": "egyin",
+      "url": "https://www.egyin.com/article/117249/",
+      "date": "2026-04-23"
+     }
+    ]
+   },
+   "change_24h": {
+    "pct": -0.09,
+    "direction": "down",
+    "abs": -5.71,
+    "last_changed_at": "2026-12-25T14:24:00+02:00",
+    "source": "iSagha"
+   },
+   "change_7d": {
+    "pct": -3.16,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "change_30d": {
+    "pct": -0.08,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "source": "iSagha",
    "source_url": "https://market.isagha.com/prices",
-   "source_scope": "same_page",
-   "prev_day_close": 6428.5,
-   "change_since_prev_day_close": -11.25,
-   "change_since_prev_day_close_pct": -0.18
+   "fetched_at": "2026-12-25T15:43:28+02:00"
   },
   {
    "key": "karat22",
+   "metal": "gold",
    "label": "عيار ٢٢",
-   "unit": "EGP",
-   "price": 5882.5,
-   "direction": "down",
-   "direction_ar": "نقصان",
-   "change": -5.0,
-   "change_pct": -0.08,
-   "previous_price": 5887.5,
-   "changed_at": "2026-12-25T14:24:00+02:00",
-   "buy_egp": 5830.0,
-   "sell_egp": 5882.5,
-   "price_egp": 5882.5,
-   "source_name": "iSagha",
+   "karat": 22,
+   "unit": "EGP_per_gram",
+   "sell_price": 5882.5,
+   "buy_price": 5830.0,
+   "spread": 52.5,
+   "making_charge": {
+    "min": 50,
+    "max": 200,
+    "unit": "EGP_per_gram",
+    "kind": "market_range",
+    "by_type": {
+     "مشغولات تقليدية": [
+      50,
+      100
+     ],
+     "تصميمات دقيقة": [
+      100,
+      150
+     ],
+     "خليجي/إيطالي/ماركات": [
+      150,
+      200
+     ]
+    },
+    "source": "نطاقات سوق منشورة (أكتوبر–ديسمبر ٢٠٢٦)",
+    "note": "المصنعية مش سعر محل واحد ومفيش لها تسعيرة رسمية ملزمة — دي نطاقات السوق حسب نوع القطعة.",
+    "sources": [
+     {
+      "name": "iqraa24",
+      "url": "https://iqraa24.com/108991/egypt-gold-making-charge-per-gram-2026/",
+      "date": "2026-12-12"
+     },
+     {
+      "name": "elfolos",
+      "url": "https://elfolos.com/gold-workmanship-egypt-2026/",
+      "date": "2026-10-03"
+     },
+     {
+      "name": "egyin",
+      "url": "https://www.egyin.com/article/117249/",
+      "date": "2026-04-23"
+     }
+    ]
+   },
+   "change_24h": {
+    "pct": -0.09,
+    "direction": "down",
+    "abs": -5.24,
+    "last_changed_at": "2026-12-25T14:24:00+02:00",
+    "source": "iSagha"
+   },
+   "change_7d": {
+    "pct": -3.16,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "محسوبة من نسبة عيار ٢٤ (المصدر التاني مش بينشر عيار ٢٢) — نسبة النقاء ثابتة"
+   },
+   "change_30d": {
+    "pct": -0.08,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "محسوبة من نسبة عيار ٢٤ (المصدر التاني مش بينشر عيار ٢٢) — نسبة النقاء ثابتة"
+   },
+   "source": "iSagha",
    "source_url": "https://market.isagha.com/prices",
-   "source_scope": "same_page",
-   "prev_day_close": 5892.75,
-   "change_since_prev_day_close": -10.25,
-   "change_since_prev_day_close_pct": -0.17
+   "fetched_at": "2026-12-25T15:43:28+02:00"
   },
   {
    "key": "karat21",
+   "metal": "gold",
    "label": "عيار ٢١",
-   "unit": "EGP",
-   "price": 5615.0,
-   "direction": "down",
-   "direction_ar": "نقصان",
-   "change": -5.0,
-   "change_pct": -0.09,
-   "previous_price": 5620.0,
-   "changed_at": "2026-12-25T14:24:00+02:00",
-   "buy_egp": 5565.0,
-   "sell_egp": 5615.0,
-   "price_egp": 5615.0,
-   "source_name": "iSagha",
+   "karat": 21,
+   "unit": "EGP_per_gram",
+   "sell_price": 5615.0,
+   "buy_price": 5565.0,
+   "spread": 50.0,
+   "making_charge": {
+    "min": 50,
+    "max": 200,
+    "unit": "EGP_per_gram",
+    "kind": "market_range",
+    "by_type": {
+     "مشغولات تقليدية": [
+      50,
+      100
+     ],
+     "تصميمات دقيقة": [
+      100,
+      150
+     ],
+     "خليجي/إيطالي/ماركات": [
+      150,
+      200
+     ]
+    },
+    "source": "نطاقات سوق منشورة (أكتوبر–ديسمبر ٢٠٢٦)",
+    "note": "المصنعية مش سعر محل واحد ومفيش لها تسعيرة رسمية ملزمة — دي نطاقات السوق حسب نوع القطعة.",
+    "sources": [
+     {
+      "name": "iqraa24",
+      "url": "https://iqraa24.com/108991/egypt-gold-making-charge-per-gram-2026/",
+      "date": "2026-12-12"
+     },
+     {
+      "name": "elfolos",
+      "url": "https://elfolos.com/gold-workmanship-egypt-2026/",
+      "date": "2026-10-03"
+     },
+     {
+      "name": "egyin",
+      "url": "https://www.egyin.com/article/117249/",
+      "date": "2026-04-23"
+     }
+    ]
+   },
+   "change_24h": {
+    "pct": -0.09,
+    "direction": "down",
+    "abs": -5.0,
+    "last_changed_at": "2026-12-25T14:24:00+02:00",
+    "source": "iSagha"
+   },
+   "change_7d": {
+    "pct": -3.18,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "change_30d": {
+    "pct": -0.09,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "source": "iSagha",
    "source_url": "https://market.isagha.com/prices",
-   "source_scope": "same_page",
-   "prev_day_close": 5625.0,
-   "change_since_prev_day_close": -10.0,
-   "change_since_prev_day_close_pct": -0.18
+   "fetched_at": "2026-12-25T15:43:28+02:00"
   },
   {
    "key": "karat18",
+   "metal": "gold",
    "label": "عيار ١٨",
-   "unit": "EGP",
-   "price": 4812.75,
-   "direction": "down",
-   "direction_ar": "نقصان",
-   "change": -4.5,
-   "change_pct": -0.09,
-   "previous_price": 4817.25,
-   "changed_at": "2026-12-25T14:24:00+02:00",
-   "buy_egp": 4770.0,
-   "sell_egp": 4812.75,
-   "price_egp": 4812.75,
-   "source_name": "iSagha",
+   "karat": 18,
+   "unit": "EGP_per_gram",
+   "sell_price": 4812.75,
+   "buy_price": 4770.0,
+   "spread": 42.75,
+   "making_charge": {
+    "min": 50,
+    "max": 200,
+    "unit": "EGP_per_gram",
+    "kind": "market_range",
+    "by_type": {
+     "مشغولات تقليدية": [
+      50,
+      100
+     ],
+     "تصميمات دقيقة": [
+      100,
+      150
+     ],
+     "خليجي/إيطالي/ماركات": [
+      150,
+      200
+     ]
+    },
+    "source": "نطاقات سوق منشورة (أكتوبر–ديسمبر ٢٠٢٦)",
+    "note": "المصنعية مش سعر محل واحد ومفيش لها تسعيرة رسمية ملزمة — دي نطاقات السوق حسب نوع القطعة.",
+    "sources": [
+     {
+      "name": "iqraa24",
+      "url": "https://iqraa24.com/108991/egypt-gold-making-charge-per-gram-2026/",
+      "date": "2026-12-12"
+     },
+     {
+      "name": "elfolos",
+      "url": "https://elfolos.com/gold-workmanship-egypt-2026/",
+      "date": "2026-10-03"
+     },
+     {
+      "name": "egyin",
+      "url": "https://www.egyin.com/article/117249/",
+      "date": "2026-04-23"
+     }
+    ]
+   },
+   "change_24h": {
+    "pct": -0.09,
+    "direction": "down",
+    "abs": -4.29,
+    "last_changed_at": "2026-12-25T14:24:00+02:00",
+    "source": "iSagha"
+   },
+   "change_7d": {
+    "pct": -3.21,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "change_30d": {
+    "pct": -0.1,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "source": "iSagha",
    "source_url": "https://market.isagha.com/prices",
-   "source_scope": "same_page",
-   "prev_day_close": 4821.5,
-   "change_since_prev_day_close": -8.75,
-   "change_since_prev_day_close_pct": -0.18
+   "fetched_at": "2026-12-25T15:43:28+02:00"
   },
   {
    "key": "karat14",
+   "metal": "gold",
    "label": "عيار ١٤",
-   "unit": "EGP",
-   "price": 3743.25,
-   "direction": "down",
-   "direction_ar": "نقصان",
-   "change": -3.5,
-   "change_pct": -0.09,
-   "previous_price": 3746.75,
-   "changed_at": "2026-12-25T14:24:00+02:00",
-   "buy_egp": 3710.0,
-   "sell_egp": 3743.25,
-   "price_egp": 3743.25,
-   "source_name": "iSagha",
+   "karat": 14,
+   "unit": "EGP_per_gram",
+   "sell_price": 3743.25,
+   "buy_price": 3710.0,
+   "spread": 33.25,
+   "making_charge": {
+    "min": 50,
+    "max": 200,
+    "unit": "EGP_per_gram",
+    "kind": "market_range",
+    "by_type": {
+     "مشغولات تقليدية": [
+      50,
+      100
+     ],
+     "تصميمات دقيقة": [
+      100,
+      150
+     ],
+     "خليجي/إيطالي/ماركات": [
+      150,
+      200
+     ]
+    },
+    "source": "نطاقات سوق منشورة (أكتوبر–ديسمبر ٢٠٢٦)",
+    "note": "المصنعية مش سعر محل واحد ومفيش لها تسعيرة رسمية ملزمة — دي نطاقات السوق حسب نوع القطعة.",
+    "sources": [
+     {
+      "name": "iqraa24",
+      "url": "https://iqraa24.com/108991/egypt-gold-making-charge-per-gram-2026/",
+      "date": "2026-12-12"
+     },
+     {
+      "name": "elfolos",
+      "url": "https://elfolos.com/gold-workmanship-egypt-2026/",
+      "date": "2026-10-03"
+     },
+     {
+      "name": "egyin",
+      "url": "https://www.egyin.com/article/117249/",
+      "date": "2026-04-23"
+     }
+    ]
+   },
+   "change_24h": {
+    "pct": -0.09,
+    "direction": "down",
+    "abs": -3.33,
+    "last_changed_at": "2026-12-25T14:24:00+02:00",
+    "source": "iSagha"
+   },
+   "change_7d": {
+    "pct": -3.23,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "change_30d": {
+    "pct": -0.13,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "source": "iSagha",
    "source_url": "https://market.isagha.com/prices",
-   "source_scope": "same_page",
-   "prev_day_close": 3750.0,
-   "change_since_prev_day_close": -6.75,
-   "change_since_prev_day_close_pct": -0.18
+   "fetched_at": "2026-12-25T15:43:28+02:00"
+  },
+  {
+   "key": "karat12",
+   "metal": "gold",
+   "label": "عيار 12",
+   "karat": 12,
+   "unit": "EGP_per_gram",
+   "sell_price": 3208.62,
+   "buy_price": 3180.0,
+   "spread": 28.62,
+   "making_charge": {
+    "min": 50,
+    "max": 200,
+    "unit": "EGP_per_gram",
+    "kind": "market_range",
+    "by_type": {
+     "مشغولات تقليدية": [
+      50,
+      100
+     ],
+     "تصميمات دقيقة": [
+      100,
+      150
+     ],
+     "خليجي/إيطالي/ماركات": [
+      150,
+      200
+     ]
+    },
+    "source": "نطاقات سوق منشورة (أكتوبر–ديسمبر ٢٠٢٦)",
+    "note": "المصنعية مش سعر محل واحد ومفيش لها تسعيرة رسمية ملزمة — دي نطاقات السوق حسب نوع القطعة.",
+    "sources": [
+     {
+      "name": "iqraa24",
+      "url": "https://iqraa24.com/108991/egypt-gold-making-charge-per-gram-2026/",
+      "date": "2026-12-12"
+     },
+     {
+      "name": "elfolos",
+      "url": "https://elfolos.com/gold-workmanship-egypt-2026/",
+      "date": "2026-10-03"
+     },
+     {
+      "name": "egyin",
+      "url": "https://www.egyin.com/article/117249/",
+      "date": "2026-04-23"
+     }
+    ]
+   },
+   "change_24h": {
+    "pct": -0.09,
+    "direction": "down",
+    "abs": -5.71,
+    "last_changed_at": "2026-12-25T14:24:00+02:00",
+    "source": "iSagha"
+   },
+   "change_7d": {
+    "pct": -3.16,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "change_30d": {
+    "pct": -0.08,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "derived": true,
+   "derivation": "سعر عيار 12 = سعر عيار ٢٤ × 12/24 (نسبة النقاء). المصدر مش بينشر العيار ده مباشرة، فالسعر محسوب من عيار ٢٤ المعلن مش مقتبس.",
+   "source": "iSagha (عيار ٢٤) + حساب نسبة النقاء",
+   "source_url": "https://market.isagha.com/prices",
+   "fetched_at": "2026-12-25T15:43:28+02:00"
+  },
+  {
+   "key": "karat10",
+   "metal": "gold",
+   "label": "عيار 10",
+   "karat": 10,
+   "unit": "EGP_per_gram",
+   "sell_price": 2673.85,
+   "buy_price": 2650.0,
+   "spread": 23.85,
+   "making_charge": {
+    "min": 50,
+    "max": 200,
+    "unit": "EGP_per_gram",
+    "kind": "market_range",
+    "by_type": {
+     "مشغولات تقليدية": [
+      50,
+      100
+     ],
+     "تصميمات دقيقة": [
+      100,
+      150
+     ],
+     "خليجي/إيطالي/ماركات": [
+      150,
+      200
+     ]
+    },
+    "source": "نطاقات سوق منشورة (أكتوبر–ديسمبر ٢٠٢٦)",
+    "note": "المصنعية مش سعر محل واحد ومفيش لها تسعيرة رسمية ملزمة — دي نطاقات السوق حسب نوع القطعة.",
+    "sources": [
+     {
+      "name": "iqraa24",
+      "url": "https://iqraa24.com/108991/egypt-gold-making-charge-per-gram-2026/",
+      "date": "2026-12-12"
+     },
+     {
+      "name": "elfolos",
+      "url": "https://elfolos.com/gold-workmanship-egypt-2026/",
+      "date": "2026-10-03"
+     },
+     {
+      "name": "egyin",
+      "url": "https://www.egyin.com/article/117249/",
+      "date": "2026-04-23"
+     }
+    ]
+   },
+   "change_24h": {
+    "pct": -0.09,
+    "direction": "down",
+    "abs": -5.71,
+    "last_changed_at": "2026-12-25T14:24:00+02:00",
+    "source": "iSagha"
+   },
+   "change_7d": {
+    "pct": -3.16,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "change_30d": {
+    "pct": -0.08,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "derived": true,
+   "derivation": "سعر عيار 10 = سعر عيار ٢٤ × 10/24 (نسبة النقاء). المصدر مش بينشر العيار ده مباشرة، فالسعر محسوب من عيار ٢٤ المعلن مش مقتبس.",
+   "source": "iSagha (عيار ٢٤) + حساب نسبة النقاء",
+   "source_url": "https://market.isagha.com/prices",
+   "fetched_at": "2026-12-25T15:43:28+02:00"
   },
   {
    "key": "pound",
+   "metal": "gold",
    "label": "الجنيه الذهب",
-   "unit": "EGP",
-   "price": 44920.0,
-   "direction": "down",
-   "direction_ar": "نقصان",
-   "change": -40.0,
-   "change_pct": -0.09,
-   "previous_price": 44960.0,
-   "changed_at": "2026-12-25T14:24:00+02:00",
-   "buy_egp": 44520.0,
-   "sell_egp": 44920.0,
-   "price_egp": 44920.0,
-   "source_name": "iSagha",
+   "karat": 21,
+   "weight_g": 8.0,
+   "unit": "EGP_total",
+   "sell_price": 44920.0,
+   "buy_price": 44520.0,
+   "spread": 400.0,
+   "making_charge": {
+    "min": 40,
+    "max": 50,
+    "unit": "EGP_per_gram",
+    "kind": "market_range",
+    "note": "الجنيه الذهب المغلف (٨ جرام عيار ٢١): ٣٠٠–٤٠٠ جنيه للجنيه كله.",
+    "sources": [
+     {
+      "name": "elfolos",
+      "url": "https://elfolos.com/gold-workmanship-egypt-2026/",
+      "date": "2026-10-03"
+     }
+    ]
+   },
+   "change_24h": {
+    "pct": -0.09,
+    "direction": "down",
+    "abs": -40.0,
+    "last_changed_at": "2026-12-25T14:24:00+02:00",
+    "source": "iSagha"
+   },
+   "change_7d": {
+    "pct": -3.18,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "نفس نسبة عيار ٢١ — الجنيه ٨ جرام عيار ٢١"
+   },
+   "change_30d": {
+    "pct": -0.09,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "نفس نسبة عيار ٢١ — الجنيه ٨ جرام عيار ٢١"
+   },
+   "source": "iSagha",
    "source_url": "https://market.isagha.com/prices",
-   "source_scope": "same_page",
-   "prev_day_close": 45000.0,
-   "change_since_prev_day_close": -80.0,
-   "change_since_prev_day_close_pct": -0.18
+   "fetched_at": "2026-12-25T15:43:28+02:00"
   },
   {
    "key": "ounce",
+   "metal": "gold",
    "label": "الأونصة",
-   "unit": "USD",
-   "price": 3637.04,
-   "direction": "up",
-   "direction_ar": "زيادة",
-   "change": 2.92,
-   "change_pct": 0.08,
-   "previous_price": 3634.12,
-   "changed_at": "2026-12-24T20:44:00+02:00",
-   "buy_usd": 3636.7,
-   "sell_usd": 3637.04,
-   "price_usd": 3637.04,
-   "source_name": "iSagha",
-   "source_url": "https://market.isagha.com/prices",
-   "source_scope": "same_page",
-   "price_egp_derived": 196146.0,
-   "derived_rate": {
-    "usd_egp": 53.93,
-    "source": "iSagha",
-    "url": "https://market.isagha.com/prices/currencies",
-    "note": "محسوب من سعر الأونصة بالدولار × سعر الدولار، مش سعر معلن"
+   "karat": 24,
+   "unit": "USD_per_ounce",
+   "sell_price": 3637.04,
+   "buy_price": 3636.7,
+   "spread": 0.34,
+   "making_charge": null,
+   "change_24h": {
+    "pct": -0.04,
+    "direction": "down",
+    "abs": -1.43,
+    "last_changed_at": "2026-12-24T20:44:00+02:00",
+    "source": "iSagha"
    },
-   "prev_day_close": 3637.04,
-   "change_since_prev_day_close": 0.0,
-   "change_since_prev_day_close_pct": 0.0,
-   "stale_note_ar": "سعر الأونصة في المصدر واقف عند ٢٠:٤٤ أمس (١٨ ساعة) — آخر تغيير مسجّل كان +٢٫٩٢ دولار، مش حركة جديدة."
+   "change_7d": null,
+   "change_30d": null,
+   "note": "الأونصة بالدولار مش بالجنيه. مفيش سلسلة تاريخية موثوقة للأونصة عندي، فالتغيير الأسبوعي والشهري null.",
+   "source": "iSagha",
+   "source_url": "https://market.isagha.com/prices",
+   "fetched_at": "2026-12-25T15:43:28+02:00"
+  },
+  {
+   "key": "bar",
+   "metal": "gold",
+   "label": "سبيكة",
+   "karat": 24,
+   "unit": "EGP_total",
+   "sell_price": null,
+   "buy_price": null,
+   "price_by_weight": [
+    {
+     "weight_g": 0.1,
+     "min_price": 835.0,
+     "max_price": 905.0,
+     "count": 2,
+     "sample_url": "https://market.isagha.com/products/9272"
+    },
+    {
+     "weight_g": 0.25,
+     "min_price": 2130.0,
+     "max_price": 2130.0,
+     "count": 1,
+     "sample_url": "https://market.isagha.com/products/9227"
+    },
+    {
+     "weight_g": 0.5,
+     "min_price": 3425.0,
+     "max_price": 4160.0,
+     "count": 3,
+     "sample_url": "https://market.isagha.com/products/9228"
+    },
+    {
+     "weight_g": 1.35,
+     "min_price": 9245.0,
+     "max_price": 9245.0,
+     "count": 1,
+     "sample_url": "https://market.isagha.com/products/9369"
+    },
+    {
+     "weight_g": 2.5,
+     "min_price": 16375.0,
+     "max_price": 16865.0,
+     "count": 3,
+     "sample_url": "https://market.isagha.com/products/9200"
+    },
+    {
+     "weight_g": 5.0,
+     "min_price": 32720.0,
+     "max_price": 33730.0,
+     "count": 4,
+     "sample_url": "https://market.isagha.com/products/1526"
+    },
+    {
+     "weight_g": 5.35,
+     "min_price": 35280.0,
+     "max_price": 35820.0,
+     "count": 2,
+     "sample_url": "https://market.isagha.com/products/9152"
+    },
+    {
+     "weight_g": 10.0,
+     "min_price": 65385.0,
+     "max_price": 65790.0,
+     "count": 3,
+     "sample_url": "https://market.isagha.com/products/171"
+    },
+    {
+     "weight_g": 20.0,
+     "min_price": 131575.0,
+     "max_price": 131575.0,
+     "count": 1,
+     "sample_url": "https://market.isagha.com/products/172"
+    },
+    {
+     "weight_g": 31.1,
+     "min_price": 201960.0,
+     "max_price": 201960.0,
+     "count": 1,
+     "sample_url": "https://market.isagha.com/products/8956"
+    },
+    {
+     "weight_g": 50.0,
+     "min_price": 328630.0,
+     "max_price": 328680.0,
+     "count": 3,
+     "sample_url": "https://market.isagha.com/products/9358"
+    }
+   ],
+   "making_charge": {
+    "min": 35,
+    "max": 210,
+    "unit": "EGP_per_gram",
+    "kind": "market_range",
+    "note": "مصنعية السبائك بتنزل كل ما الوزن يزيد (١ جم ≈ ٢١٠، ١٠٠ جم ≈ ٨٥، ١ كجم ≈ ٣٥).",
+    "sources": [
+     {
+      "name": "iSagha via البلد",
+      "url": "https://iqraa24.com/108991/egypt-gold-making-charge-per-gram-2026/",
+      "date": "2026-05-25"
+     }
+    ]
+   },
+   "change_24h": {
+    "pct": -0.09,
+    "direction": "down",
+    "abs": -5.71,
+    "last_changed_at": "2026-12-25T14:24:00+02:00",
+    "source": "iSagha"
+   },
+   "change_7d": {
+    "pct": -3.16,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "change_30d": {
+    "pct": -0.08,
+    "direction": "down",
+    "abs": null,
+    "last_changed_at": "2026-12-25",
+    "source": "goldinegypt",
+    "basis": "سلسلة يومية من مصدر تاني — النسبة محسوبة داخل سلسلته"
+   },
+   "note": "سعر السبيكة بيتغير بالوزن والشركة — مفيش سعر واحد. الجدول ده أسعار معروضة فعلاً على iSagha لكل وزن. التغيير اليومي/الأسبوعي بيتحرك مع عيار ٢٤.",
+   "source": "iSagha (منتجات)",
+   "source_url": "https://market.isagha.com/products",
+   "fetched_at": "2026-12-25T15:43:28+02:00"
+  },
+  {
+   "key": "silver999",
+   "metal": "silver",
+   "purity": 999,
+   "label": "فضة ٩٩٩",
+   "unit": "EGP_per_gram",
+   "sell_price": 79.0,
+   "buy_price": 76.0,
+   "spread": 3.0,
+   "making_charge": null,
+   "making_note": "مفيش نطاق مصنعية منشور للفضة بلاقيه موثوق — سايبه null.",
+   "change_24h": {
+    "pct": -1.25,
+    "direction": "down",
+    "abs": -1.0,
+    "last_changed_at": "2026-12-25T15:41:30+02:00",
+    "source": "iSagha"
+   },
+   "change_7d": null,
+   "change_30d": null,
+   "note": "مفيش سلسلة تاريخية للفضة عندي — التغيير الأسبوعي والشهري null لحد ما تتجمع قراءات.",
+   "source": "iSagha",
+   "source_url": "https://market.isagha.com/prices/silver",
+   "fetched_at": "2026-12-25T15:43:28+02:00"
+  },
+  {
+   "key": "silver925",
+   "metal": "silver",
+   "purity": 925,
+   "label": "فضة ٩٢٥",
+   "unit": "EGP_per_gram",
+   "sell_price": 73.25,
+   "buy_price": 70.25,
+   "spread": 3.0,
+   "making_charge": null,
+   "making_note": "مفيش نطاق مصنعية منشور للفضة بلاقيه موثوق — سايبه null.",
+   "change_24h": {
+    "pct": -1.17,
+    "direction": "down",
+    "abs": -0.87,
+    "last_changed_at": "2026-12-25T15:41:30+02:00",
+    "source": "iSagha"
+   },
+   "change_7d": null,
+   "change_30d": null,
+   "note": "مفيش سلسلة تاريخية للفضة عندي — التغيير الأسبوعي والشهري null لحد ما تتجمع قراءات.",
+   "source": "iSagha",
+   "source_url": "https://market.isagha.com/prices/silver",
+   "fetched_at": "2026-12-25T15:43:28+02:00"
+  },
+  {
+   "key": "silver800",
+   "metal": "silver",
+   "purity": 800,
+   "label": "فضة ٨٠٠",
+   "unit": "EGP_per_gram",
+   "sell_price": 63.25,
+   "buy_price": 60.75,
+   "spread": 2.5,
+   "making_charge": null,
+   "making_note": "مفيش نطاق مصنعية منشور للفضة بلاقيه موثوق — سايبه null.",
+   "change_24h": {
+    "pct": -1.17,
+    "direction": "down",
+    "abs": -0.75,
+    "last_changed_at": "2026-12-25T15:41:30+02:00",
+    "source": "iSagha"
+   },
+   "change_7d": null,
+   "change_30d": null,
+   "note": "مفيش سلسلة تاريخية للفضة عندي — التغيير الأسبوعي والشهري null لحد ما تتجمع قراءات.",
+   "source": "iSagha",
+   "source_url": "https://market.isagha.com/prices/silver",
+   "fetched_at": "2026-12-25T15:43:28+02:00"
+  },
+  {
+   "key": "diamond_0_25",
+   "metal": "diamond",
+   "label": "ألماس 0.25 قيراط",
+   "carat": 0.25,
+   "unit": "EGP_total",
+   "sell_price": null,
+   "buy_price": null,
+   "price_range_egp": null,
+   "making_charge": null,
+   "change_24h": null,
+   "change_7d": null,
+   "change_30d": null,
+   "estimated": true,
+   "note": "تقديري — السعر بيتحدد باللون والنقاء والمصنعية. مفيش نطاق منشور للوزن ده — الواجهة تعرض «—».",
+   "source": "projectsegy (أبريل ٢٠٢٦) + إيجي إن (٣٠ نوفمبر ٢٠٢٦)",
+   "source_url": "https://projectsegy.com/diamond-carat-price/",
+   "sources": [
+    {
+     "name": "إيجي إن",
+     "url": "https://www.egyin.com/article/163686/",
+     "date": "2026-11-30",
+     "fact": "متوسط قيراط الألماس ١١٩١ دولار ≈ ٦٥٬٢٧٩ جنيه"
+    }
+   ],
+   "global_usd_range": null,
+   "fetched_at": "2026-12-25T15:43:28+02:00"
+  },
+  {
+   "key": "diamond_0_5",
+   "metal": "diamond",
+   "label": "ألماس 0.5 قيراط",
+   "carat": 0.5,
+   "unit": "EGP_total",
+   "sell_price": null,
+   "buy_price": null,
+   "price_range_egp": {
+    "min": 40000,
+    "max": 55000,
+    "basis": "سوق مصر — projectsegy"
+   },
+   "making_charge": null,
+   "change_24h": null,
+   "change_7d": null,
+   "change_30d": null,
+   "estimated": true,
+   "note": "تقديري — السعر بيتحدد باللون والنقاء والمصنعية.",
+   "source": "projectsegy (أبريل ٢٠٢٦) + إيجي إن (٣٠ نوفمبر ٢٠٢٦)",
+   "source_url": "https://projectsegy.com/diamond-carat-price/",
+   "sources": [
+    {
+     "name": "إيجي إن",
+     "url": "https://www.egyin.com/article/163686/",
+     "date": "2026-11-30",
+     "fact": "متوسط قيراط الألماس ١١٩١ دولار ≈ ٦٥٬٢٧٩ جنيه"
+    }
+   ],
+   "global_usd_range": [
+    1200,
+    6000
+   ],
+   "fetched_at": "2026-12-25T15:43:28+02:00"
+  },
+  {
+   "key": "diamond_0_75",
+   "metal": "diamond",
+   "label": "ألماس 0.75 قيراط",
+   "carat": 0.75,
+   "unit": "EGP_total",
+   "sell_price": null,
+   "buy_price": null,
+   "price_range_egp": null,
+   "making_charge": null,
+   "change_24h": null,
+   "change_7d": null,
+   "change_30d": null,
+   "estimated": true,
+   "note": "تقديري — السعر بيتحدد باللون والنقاء والمصنعية. مفيش نطاق منشور للوزن ده — الواجهة تعرض «—».",
+   "source": "projectsegy (أبريل ٢٠٢٦) + إيجي إن (٣٠ نوفمبر ٢٠٢٦)",
+   "source_url": "https://projectsegy.com/diamond-carat-price/",
+   "sources": [
+    {
+     "name": "إيجي إن",
+     "url": "https://www.egyin.com/article/163686/",
+     "date": "2026-11-30",
+     "fact": "متوسط قيراط الألماس ١١٩١ دولار ≈ ٦٥٬٢٧٩ جنيه"
+    }
+   ],
+   "global_usd_range": null,
+   "fetched_at": "2026-12-25T15:43:28+02:00"
+  },
+  {
+   "key": "diamond_1",
+   "metal": "diamond",
+   "label": "ألماس 1 قيراط",
+   "carat": 1,
+   "unit": "EGP_total",
+   "sell_price": null,
+   "buy_price": null,
+   "price_range_egp": {
+    "min": 90000,
+    "max": 700000,
+    "basis": "سوق مصر — projectsegy؛ متوسط إيجي إن ٦٥٬٢٧٩"
+   },
+   "making_charge": null,
+   "change_24h": null,
+   "change_7d": null,
+   "change_30d": null,
+   "estimated": true,
+   "note": "تقديري — السعر بيتحدد باللون والنقاء والمصنعية.",
+   "source": "projectsegy (أبريل ٢٠٢٦) + إيجي إن (٣٠ نوفمبر ٢٠٢٦)",
+   "source_url": "https://projectsegy.com/diamond-carat-price/",
+   "sources": [
+    {
+     "name": "إيجي إن",
+     "url": "https://www.egyin.com/article/163686/",
+     "date": "2026-11-30",
+     "fact": "متوسط قيراط الألماس ١١٩١ دولار ≈ ٦٥٬٢٧٩ جنيه"
+    }
+   ],
+   "global_usd_range": [
+    2500,
+    20000
+   ],
+   "fetched_at": "2026-12-25T15:43:28+02:00"
+  },
+  {
+   "key": "diamond_2",
+   "metal": "diamond",
+   "label": "ألماس 2 قيراط",
+   "carat": 2,
+   "unit": "EGP_total",
+   "sell_price": null,
+   "buy_price": null,
+   "price_range_egp": {
+    "min": null,
+    "max": null,
+    "basis": "مفيش نطاق مصري منشور"
+   },
+   "making_charge": null,
+   "change_24h": null,
+   "change_7d": null,
+   "change_30d": null,
+   "estimated": true,
+   "note": "تقديري — السعر بيتحدد باللون والنقاء والمصنعية.",
+   "source": "projectsegy (أبريل ٢٠٢٦) + إيجي إن (٣٠ نوفمبر ٢٠٢٦)",
+   "source_url": "https://projectsegy.com/diamond-carat-price/",
+   "sources": [
+    {
+     "name": "إيجي إن",
+     "url": "https://www.egyin.com/article/163686/",
+     "date": "2026-11-30",
+     "fact": "متوسط قيراط الألماس ١١٩١ دولار ≈ ٦٥٬٢٧٩ جنيه"
+    }
+   ],
+   "global_usd_range": [
+    4500,
+    35000
+   ],
+   "fetched_at": "2026-12-25T15:43:28+02:00"
   }
- ],
- "prev_day_close_note_ar": "prev_day_close = آخر قيمة مسجّلة قبل منتصف ليل ٢٥ ديسمبر، ومقارنتها بالسعر الحالي.",
- "source_health_ar": "مصدر الذهب كان واقف ١٧ ساعة (٢٠:٤٤ أمس → ١٣:٥٥ النهاردة) ورجع. كل الأرقام فوق من قراءة ١٤:٢٤ النهاردة."
+ ]
 }
