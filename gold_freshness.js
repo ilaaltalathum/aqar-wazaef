@@ -49,7 +49,7 @@
     if (!changed) return;
     line(host, 'قراءة: ' + when(asOf) + ' · آخر تغير في السعر: ' + when(changed), null, '600');
     if (worst >= 6) {
-      line(host, '⚠ السعر مش متغير من ' + num(Math.round(worst), 0) + ' ساعة — السوق ممكن يكون اتحرك.',
+      line(host, '⚠ السعر مش اتغيّر من ' + num(Math.round(worst), 0) + ' ساعة — السوق ممكن يكون اتحرك.',
         '#b45309', '700');
     }
   }

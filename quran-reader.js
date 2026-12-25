@@ -318,7 +318,7 @@
 
       + '<div class="qr-pane" data-p="listen">'
       + '  <div class="qr-card">'
-      + '    <div class="qr-lbl">١) الشيخ — السورة كاملة</div>'
+      + '    <div class="qr-lbl">الشيخ والسورة</div>'
       + '    <input class="qr-in" id="qrRecQ" type="search" placeholder="دوّر على شيخ بالعربي أو اللاتيني" aria-label="بحث عن شيخ">'
       + '    <select class="qr-sel" id="qrRewaya" aria-label="الرواية"></select>'
       + '    <div class="qr-status" id="qrRecCount" style="margin:0 0 6px">—</div>'

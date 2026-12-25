@@ -72,7 +72,7 @@
 </script>
 <script>(function(){try{if(window.top!==window.self){window.top.location=window.self.location;}}catch(e){try{document.documentElement.style.display="none";}catch(_){}}})();</script>
 
-<link rel="preload" as="fetch" href="offers/index.json?v=2026-12-25-0947-0a2656" crossorigin="anonymous">
+<link rel="preload" as="fetch" href="offers/index.json?v=2026-12-25-0949-bfc51f" crossorigin="anonymous">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -936,7 +936,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-25-0947-0a2656">
+<link rel="manifest" href="manifest.json?v=2026-12-25-0949-bfc51f">
 <style id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
@@ -1185,10 +1185,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-0947-0a2656">
-<script src="theme-studio.js?v=2026-12-25-0947-0a2656" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-0947-0a2656">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-0947-0a2656">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-0949-bfc51f">
+<script src="theme-studio.js?v=2026-12-25-0949-bfc51f" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-0949-bfc51f">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-0949-bfc51f">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1859,7 +1859,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-25-0947-0a2656";
+  var BUILD = "2026-12-25-0949-bfc51f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1960,8 +1960,257 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 
   function $(id){return document.getElementById(id);}
   var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
+  /* ---- مساعدات نص عربي ---- */
+  function companyAr(c){ var t=String(c==null?"":c); return /^upwork client$/i.test(t.trim())?"عميل على Upwork":t; }
+  var CAT_AR={clothes:"ملابس",clothing:"ملابس",shoe:"أحذية",shoes:"أحذية",bags:"شنط",bag:"شنطة",accessories:"إكسسوارات",sale:"تخفيضات",women:"حريمي",men:"رجالي",kids:"أطفالي",unisex:"للجنسين"};
+  function catAr(c){ var t=String(c==null?"":c).trim(); if(!t) return ""; return CAT_AR[t.toLowerCase()]||t; }
+  function srcAr(s){ return String(s==null?"":s).replace(/isagha/ig,"آي صاغة"); }
+  function isLatinText(s){
+    var t=String(s||""), la=(t.match(/[A-Za-z]/g)||[]).length, ar2=(t.match(/[؀-ۿ]/g)||[]).length;
+    return la>0 && la>ar2;
+  }
+  /* وصف جاي من متجر: نفكّ الترميز، نشيل الشرطات السفلية، ولو إنجليزي نقلبه فاضي (قرار أحمد D01/D02) */
+  function descAr(s){
+    var t=decText(s).replace(/_/g," ").replace(/\s+/g," ").trim();
+    if(!t) return "";
+    return isLatinText(t)?"":t;
+  }
+  function curAr(c){
+    var t=String(c==null?"":c).trim().toUpperCase();
+    var m={EGP:"ج.م",USD:"دولار",SAR:"ريال",AED:"درهم",KWD:"دينار كويتي",QAR:"ريال قطري",OMR:"ريال عماني",BHD:"دينار بحريني",JOD:"دينار أردني",EUR:"يورو",GBP:"جنيه إسترليني"};
+    return m[t]||t;
+  }
+  function storeAr(s){
+    var t=String(s==null?"":s).trim();
+    if(/^نون مينتس — ٢٠ دقيقة$/.test(t)||/^نون مينتس ٢٠ دقيقة$/.test(t)) return "نون مينتس — توصيل ٢٠ دقيقة";
+    if(/^نون مينتس$/.test(t)) return "نون مينتس — توصيل عادي";
+    return t;
+  }
+  /* صيغة تاريخ واحدة في الموقع كله (قرار D15): «٢٤ ديسمبر ٢٠٢٦، ٧:٤٤ م» */
+  function fmtStamp(iso){
+    if(!iso) return "";
+    var t=String(iso).trim(), d=new Date(t);
+    if(isNaN(d.getTime())) return t;
+    var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    var out=fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear());
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(t)){
+      var hh=d.getHours(), mm=d.getMinutes(), sfx=hh<12?"ص":"م", h12=(hh%12)||12;
+      out+="، "+ar(h12)+":"+ar(("0"+mm).slice(-2))+" "+sfx;
+    }
+    return out;
+  }
+  /* ---- مساعدات نص عربي ---- */
+  function companyAr(c){ var t=String(c==null?"":c); return /^upwork client$/i.test(t.trim())?"عميل على Upwork":t; }
+  var CAT_AR={clothes:"ملابس",clothing:"ملابس",shoe:"أحذية",shoes:"أحذية",bags:"شنط",bag:"شنطة",accessories:"إكسسوارات",sale:"تخفيضات",women:"حريمي",men:"رجالي",kids:"أطفالي",unisex:"للجنسين"};
+  function catAr(c){ var t=String(c==null?"":c).trim(); if(!t) return ""; return CAT_AR[t.toLowerCase()]||t; }
+  function srcAr(s){ return String(s==null?"":s).replace(/isagha/ig,"آي صاغة"); }
+  function isLatinText(s){
+    var t=String(s||""), la=(t.match(/[A-Za-z]/g)||[]).length, ar2=(t.match(/[؀-ۿ]/g)||[]).length;
+    return la>0 && la>ar2;
+  }
+  /* وصف جاي من متجر: نفكّ الترميز، نشيل الشرطات السفلية، ولو إنجليزي نقلبه فاضي (قرار أحمد D01/D02) */
+  function descAr(s){
+    var t=decText(s).replace(/_/g," ").replace(/\s+/g," ").trim();
+    if(!t) return "";
+    return isLatinText(t)?"":t;
+  }
+  function curAr(c){
+    var t=String(c==null?"":c).trim().toUpperCase();
+    var m={EGP:"ج.م",USD:"دولار",SAR:"ريال",AED:"درهم",KWD:"دينار كويتي",QAR:"ريال قطري",OMR:"ريال عماني",BHD:"دينار بحريني",JOD:"دينار أردني",EUR:"يورو",GBP:"جنيه إسترليني"};
+    return m[t]||t;
+  }
+  function storeAr(s){
+    var t=String(s==null?"":s).trim();
+    if(/^نون مينتس — ٢٠ دقيقة$/.test(t)||/^نون مينتس ٢٠ دقيقة$/.test(t)) return "نون مينتس — توصيل ٢٠ دقيقة";
+    if(/^نون مينتس$/.test(t)) return "نون مينتس — توصيل عادي";
+    return t;
+  }
+  /* صيغة تاريخ واحدة في الموقع كله (قرار D15): «٢٤ ديسمبر ٢٠٢٦، ٧:٤٤ م» */
+  function fmtStamp(iso){
+    if(!iso) return "";
+    var t=String(iso).trim(), d=new Date(t);
+    if(isNaN(d.getTime())) return t;
+    var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    var out=fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear());
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(t)){
+      var hh=d.getHours(), mm=d.getMinutes(), sfx=hh<12?"ص":"م", h12=(hh%12)||12;
+      out+="، "+ar(h12)+":"+ar(("0"+mm).slice(-2))+" "+sfx;
+    }
+    return out;
+  }
+  /* ---- مساعدات نص عربي ---- */
+  function companyAr(c){ var t=String(c==null?"":c); return /^upwork client$/i.test(t.trim())?"عميل على Upwork":t; }
+  var CAT_AR={clothes:"ملابس",clothing:"ملابس",shoe:"أحذية",shoes:"أحذية",bags:"شنط",bag:"شنطة",accessories:"إكسسوارات",sale:"تخفيضات",women:"حريمي",men:"رجالي",kids:"أطفالي",unisex:"للجنسين"};
+  function catAr(c){ var t=String(c==null?"":c).trim(); if(!t) return ""; return CAT_AR[t.toLowerCase()]||t; }
+  function srcAr(s){ return String(s==null?"":s).replace(/isagha/ig,"آي صاغة"); }
+  function isLatinText(s){
+    var t=String(s||""), la=(t.match(/[A-Za-z]/g)||[]).length, ar2=(t.match(/[؀-ۿ]/g)||[]).length;
+    return la>0 && la>ar2;
+  }
+  /* وصف جاي من متجر: نفكّ الترميز، نشيل الشرطات السفلية، ولو إنجليزي نقلبه فاضي (قرار أحمد D01/D02) */
+  function descAr(s){
+    var t=decText(s).replace(/_/g," ").replace(/\s+/g," ").trim();
+    if(!t) return "";
+    return isLatinText(t)?"":t;
+  }
+  function curAr(c){
+    var t=String(c==null?"":c).trim().toUpperCase();
+    var m={EGP:"ج.م",USD:"دولار",SAR:"ريال",AED:"درهم",KWD:"دينار كويتي",QAR:"ريال قطري",OMR:"ريال عماني",BHD:"دينار بحريني",JOD:"دينار أردني",EUR:"يورو",GBP:"جنيه إسترليني"};
+    return m[t]||t;
+  }
+  function storeAr(s){
+    var t=String(s==null?"":s).trim();
+    if(/^نون مينتس — ٢٠ دقيقة$/.test(t)||/^نون مينتس ٢٠ دقيقة$/.test(t)) return "نون مينتس — توصيل ٢٠ دقيقة";
+    if(/^نون مينتس$/.test(t)) return "نون مينتس — توصيل عادي";
+    return t;
+  }
+  /* صيغة تاريخ واحدة في الموقع كله (قرار D15): «٢٤ ديسمبر ٢٠٢٦، ٧:٤٤ م» */
+  function fmtStamp(iso){
+    if(!iso) return "";
+    var t=String(iso).trim(), d=new Date(t);
+    if(isNaN(d.getTime())) return t;
+    var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    var out=fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear());
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(t)){
+      var hh=d.getHours(), mm=d.getMinutes(), sfx=hh<12?"ص":"م", h12=(hh%12)||12;
+      out+="، "+ar(h12)+":"+ar(("0"+mm).slice(-2))+" "+sfx;
+    }
+    return out;
+  }
+  /* ---- مساعدات نص عربي ---- */
+  function companyAr(c){ var t=String(c==null?"":c); return /^upwork client$/i.test(t.trim())?"عميل على Upwork":t; }
+  var CAT_AR={clothes:"ملابس",clothing:"ملابس",shoe:"أحذية",shoes:"أحذية",bags:"شنط",bag:"شنطة",accessories:"إكسسوارات",sale:"تخفيضات",women:"حريمي",men:"رجالي",kids:"أطفالي",unisex:"للجنسين"};
+  function catAr(c){ var t=String(c==null?"":c).trim(); if(!t) return ""; return CAT_AR[t.toLowerCase()]||t; }
+  function srcAr(s){ return String(s==null?"":s).replace(/isagha/ig,"آي صاغة"); }
+  function isLatinText(s){
+    var t=String(s||""), la=(t.match(/[A-Za-z]/g)||[]).length, ar2=(t.match(/[؀-ۿ]/g)||[]).length;
+    return la>0 && la>ar2;
+  }
+  /* وصف جاي من متجر: نفكّ الترميز، نشيل الشرطات السفلية، ولو إنجليزي نقلبه فاضي (قرار أحمد D01/D02) */
+  function descAr(s){
+    var t=decText(s).replace(/_/g," ").replace(/\s+/g," ").trim();
+    if(!t) return "";
+    return isLatinText(t)?"":t;
+  }
+  function curAr(c){
+    var t=String(c==null?"":c).trim().toUpperCase();
+    var m={EGP:"ج.م",USD:"دولار",SAR:"ريال",AED:"درهم",KWD:"دينار كويتي",QAR:"ريال قطري",OMR:"ريال عماني",BHD:"دينار بحريني",JOD:"دينار أردني",EUR:"يورو",GBP:"جنيه إسترليني"};
+    return m[t]||t;
+  }
+  function storeAr(s){
+    var t=String(s==null?"":s).trim();
+    if(/^نون مينتس — ٢٠ دقيقة$/.test(t)||/^نون مينتس ٢٠ دقيقة$/.test(t)) return "نون مينتس — توصيل ٢٠ دقيقة";
+    if(/^نون مينتس$/.test(t)) return "نون مينتس — توصيل عادي";
+    return t;
+  }
+  /* صيغة تاريخ واحدة في الموقع كله (قرار D15): «٢٤ ديسمبر ٢٠٢٦، ٧:٤٤ م» */
+  function fmtStamp(iso){
+    if(!iso) return "";
+    var t=String(iso).trim(), d=new Date(t);
+    if(isNaN(d.getTime())) return t;
+    var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    var out=fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear());
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(t)){
+      var hh=d.getHours(), mm=d.getMinutes(), sfx=hh<12?"ص":"م", h12=(hh%12)||12;
+      out+="، "+ar(h12)+":"+ar(("0"+mm).slice(-2))+" "+sfx;
+    }
+    return out;
+  }
+  /* ---- مساعدات نص عربي ---- */
+  function companyAr(c){ var t=String(c==null?"":c); return /^upwork client$/i.test(t.trim())?"عميل على Upwork":t; }
+  var CAT_AR={clothes:"ملابس",clothing:"ملابس",shoe:"أحذية",shoes:"أحذية",bags:"شنط",bag:"شنطة",accessories:"إكسسوارات",sale:"تخفيضات",women:"حريمي",men:"رجالي",kids:"أطفالي",unisex:"للجنسين"};
+  function catAr(c){ var t=String(c==null?"":c).trim(); if(!t) return ""; return CAT_AR[t.toLowerCase()]||t; }
+  function srcAr(s){ return String(s==null?"":s).replace(/isagha/ig,"آي صاغة"); }
+  function isLatinText(s){
+    var t=String(s||""), la=(t.match(/[A-Za-z]/g)||[]).length, ar2=(t.match(/[؀-ۿ]/g)||[]).length;
+    return la>0 && la>ar2;
+  }
+  /* وصف جاي من متجر: نفكّ الترميز، نشيل الشرطات السفلية، ولو إنجليزي نقلبه فاضي (قرار أحمد D01/D02) */
+  function descAr(s){
+    var t=decText(s).replace(/_/g," ").replace(/\s+/g," ").trim();
+    if(!t) return "";
+    return isLatinText(t)?"":t;
+  }
+  function curAr(c){
+    var t=String(c==null?"":c).trim().toUpperCase();
+    var m={EGP:"ج.م",USD:"دولار",SAR:"ريال",AED:"درهم",KWD:"دينار كويتي",QAR:"ريال قطري",OMR:"ريال عماني",BHD:"دينار بحريني",JOD:"دينار أردني",EUR:"يورو",GBP:"جنيه إسترليني"};
+    return m[t]||t;
+  }
+  function storeAr(s){
+    var t=String(s==null?"":s).trim();
+    if(/^نون مينتس — ٢٠ دقيقة$/.test(t)||/^نون مينتس ٢٠ دقيقة$/.test(t)) return "نون مينتس — توصيل ٢٠ دقيقة";
+    if(/^نون مينتس$/.test(t)) return "نون مينتس — توصيل عادي";
+    return t;
+  }
+  /* صيغة تاريخ واحدة في الموقع كله (قرار D15): «٢٤ ديسمبر ٢٠٢٦، ٧:٤٤ م» */
+  function fmtStamp(iso){
+    if(!iso) return "";
+    var t=String(iso).trim(), d=new Date(t);
+    if(isNaN(d.getTime())) return t;
+    var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    var out=fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear());
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(t)){
+      var hh=d.getHours(), mm=d.getMinutes(), sfx=hh<12?"ص":"م", h12=(hh%12)||12;
+      out+="، "+ar(h12)+":"+ar(("0"+mm).slice(-2))+" "+sfx;
+    }
+    return out;
+  }
+  /* ---- مساعدات نص عربي ---- */
+  function companyAr(c){ var t=String(c==null?"":c); return /^upwork client$/i.test(t.trim())?"عميل على Upwork":t; }
+  var CAT_AR={clothes:"ملابس",clothing:"ملابس",shoe:"أحذية",shoes:"أحذية",bags:"شنط",bag:"شنطة",accessories:"إكسسوارات",sale:"تخفيضات",women:"حريمي",men:"رجالي",kids:"أطفالي",unisex:"للجنسين"};
+  function catAr(c){ var t=String(c==null?"":c).trim(); if(!t) return ""; return CAT_AR[t.toLowerCase()]||t; }
+  function srcAr(s){ return String(s==null?"":s).replace(/isagha/ig,"آي صاغة"); }
+  function isLatinText(s){
+    var t=String(s||""), la=(t.match(/[A-Za-z]/g)||[]).length, ar2=(t.match(/[؀-ۿ]/g)||[]).length;
+    return la>0 && la>ar2;
+  }
+  /* وصف جاي من متجر: نفكّ الترميز، نشيل الشرطات السفلية، ولو إنجليزي نقلبه فاضي (قرار أحمد D01/D02) */
+  function descAr(s){
+    var t=decText(s).replace(/_/g," ").replace(/\s+/g," ").trim();
+    if(!t) return "";
+    return isLatinText(t)?"":t;
+  }
+  function curAr(c){
+    var t=String(c==null?"":c).trim().toUpperCase();
+    var m={EGP:"ج.م",USD:"دولار",SAR:"ريال",AED:"درهم",KWD:"دينار كويتي",QAR:"ريال قطري",OMR:"ريال عماني",BHD:"دينار بحريني",JOD:"دينار أردني",EUR:"يورو",GBP:"جنيه إسترليني"};
+    return m[t]||t;
+  }
+  function storeAr(s){
+    var t=String(s==null?"":s).trim();
+    if(/^نون مينتس — ٢٠ دقيقة$/.test(t)||/^نون مينتس ٢٠ دقيقة$/.test(t)) return "نون مينتس — توصيل ٢٠ دقيقة";
+    if(/^نون مينتس$/.test(t)) return "نون مينتس — توصيل عادي";
+    return t;
+  }
+  /* صيغة تاريخ واحدة في الموقع كله (قرار D15): «٢٤ ديسمبر ٢٠٢٦، ٧:٤٤ م» */
+  function fmtStamp(iso){
+    if(!iso) return "";
+    var t=String(iso).trim(), d=new Date(t);
+    if(isNaN(d.getTime())) return t;
+    var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    var out=fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear());
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(t)){
+      var hh=d.getHours(), mm=d.getMinutes(), sfx=hh<12?"ص":"م", h12=(hh%12)||12;
+      out+="، "+ar(h12)+":"+ar(("0"+mm).slice(-2))+" "+sfx;
+    }
+    return out;
+  }
   var BIDI=/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
-  function ar(x){ return String(x).replace(BIDI,"").replace(/[0-9]/g, function(d){ return AR_DIGITS[+d]; }); }
+  var __LAT=/[A-Za-z]/;
+  function ar(x){
+    var s=String(x).replace(BIDI,"");
+    if(!/[0-9]/.test(s)) return s;
+    var parts=s.split(/(\s+)/), prevLat=false, out=[];
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      if(/^\s*$/.test(p)){ out.push(p); continue; }
+      var lat=__LAT.test(p)||prevLat;
+      out.push(lat?p:p.replace(/[0-9]/g,function(d){ return AR_DIGITS[+d]; }));
+      prevLat=__LAT.test(p);
+    }
+    var r=out.join("");
+    r=r.replace(/([٠-٩]),(?=[٠-٩]{3}(?![٠-٩]))/g,"$1٬");
+    return r;
+  }
   var __arabMOInstalled=false;
   var __arbQueued=false;
   function arabizeBody(root){
@@ -1978,7 +2227,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           var added=muts[i].addedNodes;
           for(var j=0;j<added.length;j++){
             var n=added[j];
-            if(n.nodeType===3){ if(/[0-9]/.test(n.nodeValue)) n.nodeValue=ar(n.nodeValue); }
+            if(n.nodeType===3){ var _v=n.nodeValue; if(/[0-9]/.test(_v)||/[\u0600-\u06FF],[ \u00a0]*[\u0600-\u06FF]/.test(_v)) n.nodeValue=ar(_v.replace(/([\u0600-\u06FF]),[ \u00a0]*([\u0600-\u06FF])/g,"$1،$2")); }
             else if(n.nodeType===1){ arabize(n); }
           }
         }
@@ -1992,11 +2241,14 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       var w=document.createTreeWalker(root, 4 /* SHOW_TEXT */, null), n, list=[];
       while((n=w.nextNode())){ var p=n.parentNode; if(p && /^(SCRIPT|STYLE)$/.test(p.nodeName)) continue; list.push(n); }
       list.forEach(function(t){
-        if(!/[0-9]/.test(t.nodeValue)) return;
+        var v=t.nodeValue;
+        if(!/[0-9]/.test(v) && !/[\u0600-\u06FF],[ \u00a0]*[\u0600-\u06FF]/.test(v)) return;
         var pn=t.parentNode;
-        if(pn && pn.getAttribute && pn.getAttribute("dir")==="auto" && !/[\u0600-\u06FF]/.test(t.nodeValue)) return;
+        if(pn && pn.getAttribute && pn.getAttribute("dir")==="auto" && !/[\u0600-\u06FF]/.test(v)) return;
         if(pn && pn.closest && pn.closest('[dir="ltr"],[data-num="1"]')) return;
-        t.nodeValue=t.nodeValue.replace(/[0-9]/g,function(d){ return AR_DIGITS[+d]; });
+        /* فاصلة لاتينية وسط نص عربي = فاصلة عربية */
+        v=v.replace(/([\u0600-\u06FF]),[ \u00a0]*([\u0600-\u06FF])/g,"$1،$2");
+        t.nodeValue=ar(v);
       });
     }catch(e){}
   }
@@ -2017,6 +2269,22 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     if(!parts.length) parts.push(arD(0));
     return parts.join(" و");
   }
+  /* رقم + اسم بالعربي الصح: ١ وظيفة / وظيفتين / ٥ وظائف / ١٢ وظيفة */
+  function plNum(n,one,two,few,many){
+    var t=Math.round(Number(n)||0);
+    if(t===2) return two;
+    if(t>=3&&t<=10) return fmt(t)+" "+few;
+    return fmt(t)+" "+many;
+  }
+  function plAdj(n,twoAdj,adj){ return Math.round(Number(n)||0)===2?twoAdj:adj; }
+  /* رقم + اسم بالعربي الصح: ١ وظيفة / وظيفتين / ٥ وظائف / ١٢ وظيفة */
+  function plNum(n,one,two,few,many){
+    var t=Math.round(Number(n)||0);
+    if(t===2) return two;
+    if(t>=3&&t<=10) return fmt(t)+" "+few;
+    return fmt(t)+" "+many;
+  }
+  function plAdj(n,twoAdj,adj){ return Math.round(Number(n)||0)===2?twoAdj:adj; }
   function arPlural(n,one,two,many,generic){
     var t=Math.round(n);
     if(t<=1) return one;
@@ -2170,15 +2438,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     return e;
   }
   var AR_MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-  function arDate(d){
-    var day=fmt(d.getDate());
-    var mon=AR_MONTHS[d.getMonth()]||"";
-    var yr=ar(d.getFullYear());
-    var hh=d.getHours(), mm=("0"+d.getMinutes()).slice(-2);
-    var suf = hh<12 ? "ص" : "م";
-    var h12 = hh%12; if(h12===0) h12=12;
-    return day+" "+mon+" "+yr+" · "+fmt(h12)+":"+ar(mm)+" "+suf;
-  }
+  function arDate(d){ return fmtStamp(d instanceof Date?d.toISOString():d); }
   function dateLabel(iso){
     if(!iso) return "—";
     var d=new Date(iso);
@@ -2219,10 +2479,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     areaList().forEach(function(a){
       var on=state.selectedAreas.indexOf(a)>=0;
       var n=c[norm(a)]||0;
+      if(!n && !on) return;   /* D19: الشريحة اللي عدّادها صفر متظهرش */
       var b=el("button","chip"+(on?" active":""),a);
       b.type="button";
       b.appendChild(el("span","cnt",fmt(n)));
-      if(!n&&!on){ b.disabled=true; b.style.opacity=".4"; b.style.cursor="default"; }
       b.onclick=function(){
         var i=state.selectedAreas.indexOf(a);
         if(i>=0) state.selectedAreas.splice(i,1); else state.selectedAreas.push(a);
@@ -2450,8 +2710,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     var all=(state.data&&state.data.apartments)||[];
     var need=(COUNTS&&COUNTS.apts)?COUNTS.apts:1;
     if(!all.length || all.length<need){
-      var lr=el("div","fgroup"); lr.appendChild(el("span","flabel","بيحمّل…"));
-      host.appendChild(lr); return;
+      return;
     }
     var groups=[
       {k:"deal", label:"العقار", map:DEAL_L, get:APT_FGET.deal},
@@ -2796,6 +3055,28 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     var v=x.closes_at||x.apply_closes_at||x.deadline||"";
     return v?String(v):"";
   }
+  function aqStatusOf(x){
+    if(!x) return "open";
+    var cs=aqCloseOf(x);
+    if(cs && aqPastDate(/^\d{4}-\d{2}-\d{2}$/.test(String(cs))?(cs+"T23:59:59"):cs)) return "closed";
+    var os=x.apply_opens_at||x.open_at||null;
+    if(os){ var d=new Date(os); if(!isNaN(d.getTime()) && d.getTime()>Date.now()) return "upcoming"; }
+    var s=String(x.status||"").toLowerCase();
+    if(s==="closed"||s==="ended") return "closed";
+    if(s==="upcoming"||s==="soon") return "upcoming";
+    return "open";
+  }
+  function aqStatusOf(x){
+    if(!x) return "open";
+    var cs=aqCloseOf(x);
+    if(cs && aqPastDate(/^\d{4}-\d{2}-\d{2}$/.test(String(cs))?(cs+"T23:59:59"):cs)) return "closed";
+    var os=x.apply_opens_at||x.open_at||null;
+    if(os){ var d=new Date(os); if(!isNaN(d.getTime()) && d.getTime()>Date.now()) return "upcoming"; }
+    var s=String(x.status||"").toLowerCase();
+    if(s==="closed"||s==="ended") return "closed";
+    if(s==="upcoming"||s==="soon") return "upcoming";
+    return "open";
+  }
   function aqStatusBadge(x){
     if(!x) return null;
     var cs=aqCloseOf(x);
@@ -2872,15 +3153,15 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     if(j.work_mode) c.appendChild(el("span","badge",MODE_L[j.work_mode]||j.work_mode));
     if(j.country) c.appendChild(el("div","posted","البلد: "+j.country+(j.city?(" · "+j.city):"")));
     c.appendChild(el("div","posted","بتقبل مصريين: "+(j.accepts_egypt===true?"أيوه":(j.accepts_egypt===false?"لأ":"مش معلن"))));
-    if(j.experience_years) c.appendChild(el("div","posted","الخبرة: "+fmtN(j.experience_years)+" سنة"));
+    if(j.experience_years) c.appendChild(el("div","posted","الخبرة: "+plNum(j.experience_years,"سنة واحدة","سنتين","سنوات","سنة")));
     if(j.salary_min||j.salary_max){
       var cur=j.salary_currency||"";
-      c.appendChild(el("div","posted","الراتب: "+(j.salary_min?fmtN(j.salary_min):"?")+(j.salary_max?(" – "+fmtN(j.salary_max)):"")+" "+cur));
+      c.appendChild(el("div","posted","الراتب: "+(j.salary_min?fmtN(j.salary_min):"?")+(j.salary_max?(" – "+fmtN(j.salary_max)):"")+" "+curAr(cur)));
     } else c.appendChild(el("div","posted","الراتب: مش معلن"));
     if(j.link_dead){ var lbd=el("span","badge","اللينك الأصلي مش شغال · ٤٠٤"); lbd.style.cssText="background:#fee2e2;color:#991b1b;font-weight:800"; c.appendChild(lbd); }
     var dlb=jobDeadlineBadge(j); if(dlb) c.appendChild(dlb); else c.appendChild(el("div","posted","آخر ميعاد: مش معلن"));
-    c.appendChild(relLine("نازل", j.posted_at||j.posted, "المصدر مش بينشر تاريخ الإعلان"));
-    var comp=el("div","meta"); var s=el("span"); s.appendChild(el("b",null,j.company||"")); comp.appendChild(s); c.appendChild(comp);
+    c.appendChild(relLine("نُشر", j.posted_at||j.posted, "المصدر مش بينشر تاريخ الإعلان"));
+    var comp=el("div","meta"); var s=el("span"); s.appendChild(el("b",null,companyAr(j.company))); comp.appendChild(s); c.appendChild(comp);
     var jt=(j.description||j.note||"").trim();
     var jd=el("p","desc"+(jt?"":" empty"), jt||"مفيش وصف في الإعلان");
     c.appendChild(jd);
@@ -3035,7 +3316,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     var _je=$("jobsEmpty"); if(_je) _je.hidden=list.length>0;
     var _jt=(state.data.jobs||[]).length;
     var _jm=$("jobsMeta");
-    if(_jm) _jm.textContent=fmt(list.length)+" وظيفة معروضة"+(_jt!==list.length?(" من "+fmt(_jt)+" · مطابقة للفلتر"):"");
+    if(_jm) _jm.textContent=plNum(list.length,"وظيفة","وظيفتين","وظائف","وظيفة")+" "+plAdj(list.length,"معروضتين","معروضة")+(_jt!==list.length?(" من "+fmt(_jt)+" · مطابقة للفلتر"):"");
     TABTOTAL.jobs=_jt; updateTabCounts();
   }
 
@@ -4274,10 +4555,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     if(src){
       e.appendChild(document.createTextNode(" · المصدر: "));
       if(url && String(url).indexOf("http")===0){
-        var a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener nofollow"; a.textContent=src;
+        var a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener nofollow"; a.textContent=srcAr(src);
         a.style.cssText="color:var(--brand);font-weight:800;text-decoration:underline";
         e.appendChild(a);
-      } else { e.appendChild(document.createTextNode(src)); }
+      } else { e.appendChild(document.createTextNode(srcAr(src))); }
     }
     if(asOf){ var t=document.createElement("span"); t.textContent=" · مقروء "+seenLabel(asOf); t.style.cssText="opacity:.75"; e.appendChild(t); }
   }
@@ -4345,7 +4626,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         if(c2.eur){
           c.appendChild(el("div","price","شراء "+fmtMoney(c2.eur.buy)));
           c.appendChild(el("div","price","بيع "+fmtMoney(c2.eur.sell)));
-          var noteSrc="مصدر اليورو: البنك المركزي عبر sarflive"+(fj.eur_read_at?(" · قراءة "+seenLabel(fj.eur_read_at)):"");
+          var noteSrc="مصدر اليورو: البنك المركزي عبر sarflive";
           var ns=el("div","posted",noteSrc); ns.style.cssText="font-size:12px;color:#8a6d3b";
           if(fj.eur_source && String(fj.eur_source).indexOf("http")===0){
             var la=document.createElement("a"); la.href=fj.eur_source; la.target="_blank"; la.rel="noopener noreferrer"; la.textContent=" (المصدر)";
@@ -4359,7 +4640,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           var _pe=(_v&&_v>0)?(1/_v):r.per_egp;
           c.appendChild(el("div","price",fmtMoney(_v)+" لكل ١ "+k));
           var _lab=_hasSide?((FX_SIDE==="buy")?"سعر الشراء (آي صاغة)":"سعر البيع (آي صاغة)"):"سعر السوق (مفيش شراء/بيع منشور للعملة دي)";
-          c.appendChild(el("div","fxline",_lab+" · ١ جنيه = "+fxAmt(_pe)+" "+k));
+          /* D03: عملة قيمتها أقل من ٠٫١ جنيه — الاتجاه المعكوس بس، ممنوع تقريب يطلّع رقم غلط */
+          if(_pe && _pe<0.1) c.appendChild(el("div","fxline",_lab+" · ١ "+k+" = "+fmtN(Math.round((1/_pe)*100)/100)+" ج.م"));
+          else c.appendChild(el("div","fxline",_lab+" · ١ جنيه = "+fxAmt(_pe)+" "+k));
         }
         try{
           var _r=j.rates[k]||{};
@@ -4381,7 +4664,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         gc.innerHTML="";
         gc.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:4px 0 0";
         var _withSide=all.filter(function(x){ return x.buy!=null&&x.sell!=null; }).length;
-        gc.appendChild(el("span",null,fmt(cur.length)+" من "+fmt(all.length)+" عملة"+(cur.length<all.length?" · مطابق للفلتر":"")+" · بيع/شراء منشور لـ"+fmt(_withSide)));
+        gc.appendChild(el("span",null,fmt(cur.length)+" من "+plNum(all.length,"عملة","عملتين","عملات","عملة")+(cur.length<all.length?" · مطابق للفلتر":"")+" · بيع/شراء منشور لـ"+fmt(_withSide)));
         [["sell","بيع"],["buy","شراء"]].forEach(function(sd){ var b=document.createElement("button"); b.type="button";
           b.className="chip"+(FX_SIDE===sd[0]?" active":""); b.textContent=sd[1];
           b.onclick=function(){ FX_SIDE=sd[0]; try{ localStorage.setItem("aq_fx_side",sd[0]); }catch(e){} renderFx(); };
@@ -4812,7 +5095,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         chips.appendChild(g3);
         [].slice.call(chips.children).forEach(function(r){ r.style.cssText="width:100%;max-width:100%;box-sizing:border-box;scroll-snap-type:none"; var lb=r.querySelector(".flabel"); if(lb){ lb.style.position="sticky"; lb.style.right="0"; lb.style.background="var(--bg,#f6f8f7)"; lb.style.zIndex="2"; lb.style.paddingInlineEnd="6px"; } r.scrollLeft=0; });
       }
-      if(meta) meta.textContent=(cur.length>NF.shown?(fmt(NF.shown)+" من "+fmt(cur.length)):fmt(cur.length))+" خبر"+(NF.date==="today"?" النهاردة":"");
+      if(meta){
+        meta.textContent=(cur.length>NF.shown?(fmt(NF.shown)+" خبر من "+fmt(cur.length)):plNum(cur.length,"خبر","خبرين","أخبار","خبر"))+(NF.date==="today"?" النهاردة":"");
+        var _newest=(all||[]).map(function(x){ return x.published_at||x.checked_at||""; }).filter(Boolean).sort().pop();
+        if(_newest) meta.textContent+=" · آخر تحديث: "+fmtStamp(_newest);
+      }
       box.innerHTML="";
       if(!cur.length){ box.appendChild(el("div","empty","مفيش أخبار مطابقة للفلتر ده.")); arabizeBody(); return; }
       cur.slice(0,NF.shown).forEach(function(x){
@@ -4917,6 +5204,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     }
     return true;
   }
+  var JW_ASOF="", CUR_TOTAL=0;
   function renderJewel(kind){
     var chips=$("jewelChips"), box=$("jewelBody"), meta=$("jewelMeta");
     if(!box) return;
@@ -4930,6 +5218,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       else if(JWF.sort==="new") cur.sort(function(a,b){ return String(b.posted||"").localeCompare(String(a.posted||"")); });
       if(meta){
         var totalAll=(meta2.shops||[]).reduce(function(a2,s){return a2+(s.count||0);},0);
+        CUR_TOTAL=totalAll;
         if(JWF.shop==="all"){
           var _allFilters=(JWF.kind==="all"&&JWF.karat==="all"&&JWF.wt==="all"&&JWF.disc==="all");
           meta.textContent = _allFilters
@@ -4997,7 +5286,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           b.type="button"; b.onclick=function(){ JWF.shop=s.key; JWF.shown=60; JWF.loading=(s.label||s.key); try{ renderJewel(); }catch(e){} ensureJewelShop(s.key).then(function(){ JWF.loading=null; renderJewel(); }); }; g5.appendChild(b);
         });
         if(shops.length>10){
-          var tg=el("button","chip"+(state.jwShopsOpen?" active":""),(state.jwShopsOpen?"اقفل المحلات":("كل المحلات ("+ar(shops.length)+")")));
+          var tg=el("button","chip"+(state.jwShopsOpen?" active":""),(state.jwShopsOpen?"اقفل المحلات":("كل المحلات ("+ar(shops.length)+" محل) · "+ar(CUR_TOTAL||0)+" قطعة")));
           tg.type="button"; tg.onclick=function(){ state.jwShopsOpen=!state.jwShopsOpen; renderJewel(); }; g5.appendChild(tg);
         }
         chips.appendChild(g5);
@@ -5036,12 +5325,14 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         }
         var t=el("div","ititle",x.title||""); t.setAttribute("dir","auto"); c.appendChild(t);
         c.appendChild(el("div","ostore",(x.shopLabel||x.shop||"")+" · "+(x.kind==="gold"?"ذهب":(x.kind==="diamond"?"ألماس":"فضة"))));
-        c.appendChild(el("div","posted","العيار: "+(x.karat?String(x.karat):(x.purity?("فضة "+x.purity):"مش معلن"))+" · الوزن: "+(x.weight?fmtN(x.weight)+" جم":"مش معلن")));
+        if(x.shopLabel && /\./.test(String(x.shopLabel))){ var _sd=el("div","posted","المتجر: "+x.shopLabel); _sd.style.cssText="font-size:11px;color:var(--muted);opacity:.8"; c.appendChild(_sd); }
+        var _wLine="العيار: "+(x.karat?String(x.karat):(x.purity?("فضة "+x.purity):"مش معلن"))+(x.weight?(" · الوزن: "+fmtN(x.weight)+" جم"):"");
+        c.appendChild(el("div","posted",_wLine));
         if(x.kind==="diamond") c.appendChild(el("div","posted","الحجر: "+(x.stone||"مش معلن")+(x.carat?(" · "+x.carat+" قيراط"):"")));
         c.appendChild(el("div","price",fmtMoney(x.price)));
         if(x.before && x.before>x.price){ c.appendChild(el("div","cmpt","كان "+fmtMoney(x.before)+(x.disc?(" · خصم "+ar(Math.round(x.disc))+"٪"):""))); }
-        c.appendChild(el("div","posted",x.posted?("نازل "+postedLabel(x.posted)):"تاريخ الإعلان مش منشور على المتجر"));
-        if(x.desc){ var d1=el("div","odesc",decText(x.desc)); d1.setAttribute("dir","auto"); d1.style.cssText="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.5"; c.appendChild(d1); }
+        c.appendChild(el("div","posted","نُشر "+postedLabel(x.posted||JW_ASOF)+(x.posted?"":" (آخر تحديث سعرنا)")));
+        if(descAr(x.desc)){ var d1=el("div","odesc",descAr(x.desc)); d1.setAttribute("dir","auto"); d1.style.cssText="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.5"; c.appendChild(d1); }
         if(x.url){ var a=el("a","go","القطعة ↗"); a.href=x.url; a.target="_blank"; a.rel="noopener noreferrer"; c.appendChild(a); }
         box.appendChild(c);
       });
@@ -5254,7 +5545,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           var ph=el("div","othumb ph","مفيش صورة"); ph.style.cssText="width:100%;height:150px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#64748b;background:#eef2f0"; c.appendChild(ph);
         }
         var t=el("div","ititle",it.title||""); t.setAttribute("dir","auto"); c.appendChild(t);
-        c.appendChild(el("div","ostore",(it.shopLabel||SHOP_L[it.shop]||it.shop||"")+(it.cat?(" · "+it.cat):"")+(it.size?(" · مقاس "+it.size):"")));
+        c.appendChild(el("div","ostore",(it.shopLabel||SHOP_L[it.shop]||it.shop||"")+(it.cat?(" · "+catAr(it.cat)):"")+(it.size?(" · مقاس "+it.size):"")));
         if(it.desc && it.desc.trim() && it.desc.trim()!==(it.title||"").trim() && it.desc.indexOf("مش متاح")<0){
           var dsc2=el("div","odesc",it.desc.trim());
           dsc2.style.cssText="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.5";
@@ -5350,7 +5641,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         c.appendChild(el("div","ititle",x.title||""));
         if(x.size_range) c.appendChild(el("div","posted","المقاسات: "+x.size_range));
         c.appendChild(el("div","posted","المتجر: نون"+(x.in_stock?" · متاح":" · مش متاح")));
-        c.appendChild(relLine("نازل", x.posted_at, "تاريخ الإعلان مش منشور على نون"));
+        c.appendChild(relLine("نُشر", x.posted_at, "تاريخ الإعلان مش منشور على نون"));
         c.appendChild(relLine("آخر تأكيد", x.checked_at, "مش متاح"));
         if(x.url){ var a2=el("a","go","العرض على نون ↗"); a2.href=x.url; a2.target="_blank"; a2.rel="noopener nofollow"; c.appendChild(a2); }
         box.appendChild(c);
@@ -5366,9 +5657,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var GOVJOBS=null;
   var GOVF={auth:"all"};
-  function govDate(v){ if(!v) return ""; var d=new Date(v); if(isNaN(d.getTime())) return String(v);
-    var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-    return fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear()); }
+  function govDate(v){ return fmtStamp(v); }
   var BRANCHES=null, BRANCHES_OPEN=false;
   var CMPBOX=null, CMPBOX_OPEN=false;
   function renderCmpBox(){
@@ -5720,8 +6009,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         var svcT=el("div","posted","خدمة مستمرة"); svcT.style.cssText="color:#0b6b63;font-weight:800"; c.appendChild(svcT);
         if(x.description){ var d1=el("div","odesc",x.description); d1.setAttribute("dir","auto"); d1.style.cssText="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.55"; c.appendChild(d1); }
         if(x.requirements){ c.appendChild(el("div","posted","المطلوب: "+x.requirements)); }
-        c.appendChild(el("div","posted","الرسوم: "+(x.fees||"مش معلن")));
-        c.appendChild(el("div","posted","المدة: "+(x.duration||"مش معلن")));
+        if(x.fees||x.duration){
+          var _fd=[]; if(x.fees) _fd.push("الرسوم: "+x.fees); if(x.duration) _fd.push("المدة: "+x.duration);
+          c.appendChild(el("div","posted",_fd.join(" · ")));
+        } else c.appendChild(el("div","posted","الرسوم والمدة على البوابة الرسمية"));
         if(x.hotline){ var hl=el("a","posted","الخط الساخن: "+x.hotline); hl.href="tel:"+String(x.hotline).replace(/[^0-9+]/g,""); hl.style.cssText="color:#0b6b63;font-weight:800;text-decoration:none"; c.appendChild(hl); }
         var acts=el("div","acts");
         if(x.apply_url){ var a1=el("a","go","قدّم أونلاين ↗"); a1.href=x.apply_url; a1.target="_blank"; a1.rel="noopener nofollow"; acts.appendChild(a1); }
@@ -5742,7 +6033,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     var box=$("govBody"), chips=$("govChips"), meta=$("govMeta");
     function paint(){
       var all=(GOVJOBS||[]);
-      var st={open:0,upcoming:0,closed:0}; all.forEach(function(x){ if(st[x.status]!=null) st[x.status]++; });
+      var st={open:0,upcoming:0,closed:0}; all.forEach(function(x){ var s=aqStatusOf(x); if(st[s]!=null) st[s]++; });
       var m=mode||"all";
       state.govMode=m;
       if(GOVF.auth!=="all"){ }
@@ -5761,7 +6052,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           chips.appendChild(arow);
         }
         var st2={all:authPool.length,open:0,upcoming:0,closed:0};
-        authPool.forEach(function(x){ if(st2[x.status]!=null) st2[x.status]++; });
+        authPool.forEach(function(x){ var s=aqStatusOf(x); if(st2[s]!=null) st2[s]++; });
         var srow=el("div","fgroup"); srow.appendChild(el("span","flabel","الحالة"));
         [{k:"all",l:"الكل"},{k:"open",l:"مفتوح"},{k:"upcoming",l:"قريب"},{k:"closed",l:"مقفول"}].forEach(function(c){
           var n=st2[c.k]||0;
@@ -5772,7 +6063,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         });
         chips.appendChild(srow);
       }
-      var items=genericSort(all.filter(function(x){ return (m==="all"||x.status===m) && (GOVF.auth==="all"||x.authority===GOVF.auth); }),"govjobs",{date:["apply_closes_at","apply_opens_at"],fields:["title","authority","grade","qualification","salary","apply_url","description"]});
+      var items=genericSort(all.filter(function(x){ return (m==="all"||aqStatusOf(x)===m) && (GOVF.auth==="all"||x.authority===GOVF.auth); }),"govjobs",{date:["apply_closes_at","apply_opens_at"],fields:["title","authority","grade","qualification","salary","apply_url","description"]});
       box.innerHTML="";
       if(!items.length){ box.innerHTML='<div class="empty">مفيش وظايف حكومية في القسم ده دلوقتي.</div>'; }
       items.forEach(function(x){
@@ -5828,7 +6119,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
     loadJson("gov-housing.json").then(function(j){
       var allH=j.items||[];
       var st={open:0,upcoming:0,closed:0};
-      allH.forEach(function(x){ var s=(x.status||"open"); if(s==="soon") s="upcoming"; if(st[s]!=null) st[s]++; });
+      allH.forEach(function(x){ var s=(x.status||"open"); if(s==="soon") s="upcoming"; if(s==="open" && x.open_at){ var _o=new Date(x.open_at); if(!isNaN(_o.getTime()) && _o.getTime()>Date.now()) s="upcoming"; } if(st[s]!=null) st[s]++; });
       if(!mode){
         mode=(state.housingMode&&state.housingMode!=="auto")?state.housingMode:(["upcoming","open","closed"].filter(function(m2){ return st[m2]>0; })[0]||"open");
       }
@@ -5875,9 +6166,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       arabize(box);
     }).catch(function(){ box.innerHTML='<div class="empty">مفيش بيانات إسكان متاحة دلوقتي.</div>'; });
   }
-  function arDate(v){ if(!v) return ""; var d=new Date(v); if(isNaN(d.getTime())) return "";
-    var mo=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-    return fmt(d.getDate())+" "+mo[d.getMonth()]+" "+fmt(d.getFullYear()); }
+  function arDate(v){ return fmtStamp(v); }
   var COURSE_WARN={"mcit-digilians-3":"البوابة مش متاحة وقت الفحص — جرّب تاني"};
   var COURSEF={cost:"all",mode:"all",status:"all",field:"all",dur:"all"}; var CF_ALL=false;
   var CMODE_L={online:"أونلاين",onsite:"حضوري",hybrid:"مختلط"};
@@ -6025,11 +6314,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       if(imgs.length){ var im=document.createElement("img"); im.src=absUrl(imgs[0]); im.alt=""; im.loading="lazy"; im.decoding="async"; im.style.cssText="width:100%;height:160px;object-fit:cover;border-radius:14px"; c.appendChild(im); }
       else { var ph3=el("div","noph","مفيش صورة"); ph3.style.cssText="width:100%;height:160px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--chip);color:var(--muted);font-weight:800"; c.appendChild(ph3); }
       c.appendChild(el("div","ititle",it.title||""));
-      if(it.desc){ var d=el("p","desc",it.desc); c.appendChild(d); }
+      if(descAr(it.desc)){ var d=el("p","desc",descAr(it.desc)); c.appendChild(d); }
       if(it.price){ c.appendChild(el("div","price",fmtMoney(it.price))); c.appendChild(el("div","fxline",fmtFx(it.price))); }
       else { c.appendChild(el("div","price","السعر مش معلن")); }
       c.appendChild(el("div","ostore",(it.city||"")+(it.source?(" · "+it.source):"")));
-      if(it.posted_at) c.appendChild(el("div","posted","نازل "+postedLabel(it.posted_at)));
+      if(it.posted_at) c.appendChild(el("div","posted","نُشر "+postedLabel(it.posted_at)));
       if(it.url){ var a=el("a","go","الإعلان ↗"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
       else { c.appendChild(el("div","posted","مفيش لينك مباشر")); }
       box.appendChild(c);
@@ -6070,7 +6359,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           if(it.desc){ var d=el("p","desc",decText(it.desc)); c.appendChild(d); }
           if(it.price){ c.appendChild(el("div","price",fmtMoney(it.price))); c.appendChild(el("div","fxline",fmtFx(it.price))); }
           c.appendChild(el("div","ostore",(it.city||"")+(it.source?(" · "+it.source):"")));
-          if(it.posted_at) c.appendChild(el("div","posted","نازل "+postedLabel(it.posted_at)));
+          if(it.posted_at) c.appendChild(el("div","posted","نُشر "+postedLabel(it.posted_at)));
           if(it.url){ var a=el("a","go","الإعلان ↗"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
           box.appendChild(c);
         });
@@ -6164,7 +6453,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         sc.appendChild(b);
       };
       mk("all","كل المتاجر",rows.filter(modeOk).length);
-      names.forEach(function(nm){ mk(nm,nm,rows.filter(function(r){return modeOk(r)&&hasStore(r,nm);}).length); });
+      names.forEach(function(nm){ mk(nm,storeAr(nm),rows.filter(function(r){return modeOk(r)&&hasStore(r,nm);}).length); });
     }
     var chips=$("cmpChips"); chips.innerHTML="";
     var defs=[
@@ -7786,7 +8075,7 @@ var FXCL=(function(){
       meta.textContent="";
       if(!total) meta.textContent="الملابس لسه بتحمّل…";
       else if(!filtered) meta.textContent="مفيش نتايج — ٠ من "+fmt(poolNow().length)+" محمّل";
-      else { var line=(drawn<filtered)?("بتشوف "+fmt(drawn)+" من "+fmt(filtered)+" قطعة متاحة"):(fmt(filtered)+" قطعة متاحة"); if(filtered<total) line+=" · الكتالوج "+fmt(total); meta.textContent=line; }
+      else { var line="بتشوف "+fmt(Math.min(drawn||filtered,filtered))+" من "+plNum(filtered,"قطعة","قطعتين","قطع","قطعة")+" متاحة دلوقتي"; if(filtered<total) line+=" — الكتالوج الكامل "+fmtN(total)+" قطعة"; meta.textContent=line; }
     }
     var body=$("clothesBody");
     if(body && !document.querySelectorAll("#clothesBody .card").length && filtered===0 && total) renderEmpty(body);
@@ -8619,6 +8908,29 @@ var FXOFF=(function(){
       cands.forEach(function(c){ if(!c) return; var n=c.querySelectorAll("article.card").length; if(n>bn){ bn=n; best=c; } });
       return {host:best||panel,cards:bn};
     }
+    var EMPTY_MSG={
+      initiatives:"مفيش مبادرات مطابقة للفلتر ده — جرّب تشيل الفلتر أو تدوّر بكلمة تانية.",
+      health:"مفيش إعلانات صحية مطابقة — جرّب تشيل الفلتر أو تدوّر بكلمة تانية.",
+      courses:"مفيش كورسات مطابقة — جرّب تشيل الفلتر أو تدوّر بكلمة تانية.",
+      used:"مفيش إعلانات مستعمل مطابقة — امسح البحث أو جرّب كلمة تانية.",
+      jewel:"مفيش قطع مطابقة — اختار «كل المحلات» أو غيّر العيار.",
+      clothes:"مفيش قطع مطابقة — امسح البحث أو غيّر المتجر.",
+      housing:"مفيش طرح مطابق للفلتر ده — وريني كل الطروحات.",
+      govjobs:"مفيش وظايف حكومية مطابقة للفلتر ده — جرّب تشيل الفلتر.",
+      govsvc:"مفيش خدمات مطابقة — جرّب تشيل الفلتر أو تدوّر بكلمة تانية.",
+      shoes:"مفيش أحذية مطابقة — امسح البحث أو غيّر المقاس.",
+      jobs:"مفيش وظايف مطابقة للبحث ده — جرّب كلمة تانية.",
+      news:"مفيش أخبار مطابقة — جرّب تشيل الفلتر.",
+      cmp:"مفيش أصناف مطابقة — جرّب تشيل الفلتر.",
+      gold:"مفيش عروض مطابقة — جرّب تشيل الفلتر."
+    };
+    function showTabEmpty(panel, host, shown, total, nq){
+      var pid=panel.id.replace("panel-",""), id="emp-"+pid;
+      var e=document.getElementById(id);
+      if(!(nq && total>0 && shown===0)){ if(e && e.parentNode) e.parentNode.removeChild(e); return; }
+      if(!e){ e=document.createElement("div"); e.className="empty"; e.id=id; host.appendChild(e); }
+      e.textContent=EMPTY_MSG[pid]||"مفيش نتايج مطابقة — جرّب كلمة تانية.";
+    }
     function applyFilter(panelId, q){
       var panel=document.getElementById("panel-"+panelId); if(!panel) return 0;
       var bh=bestHost(panel,panelId), host=bh.host;
@@ -8634,6 +8946,7 @@ var FXOFF=(function(){
       var meta=panel.querySelector('[id$="Meta"]');
       if(meta && nq) meta.textContent=fmt(shown)+" من "+fmt(total)+" بعد البحث";
       else if(meta && !nq && panelId==="govsvc"){ /* leave default text */ }
+      showTabEmpty(panel, host, shown, total, nq);
       return shown;
     }
     document.addEventListener("input",function(ev){
@@ -9714,7 +10027,10 @@ var FXOFF=(function(){
       var _trav=String(x.travel_date_text||"").trim(), _dur=String(x.duration_text||"");
       if(_trav.slice(0,5)==="السفر"){ _trav=_trav.slice(5).trim(); }
       else if(_trav.slice(0,6).toLowerCase()==="travel"){ _trav=_trav.slice(6).trim(); }
-      det2.textContent=T("الطيران: ","Airline: ")+val(x.airline)+" · "+T("السفر: ","Travel: ")+val(_trav)+((_dur&&_trav.indexOf(_dur)<0)?" · "+_dur:"");
+      var _durShown=_dur;
+      if(_durShown && _trav && _trav.indexOf(_durShown)>=0) _durShown="";
+      else if(_durShown && _trav){ var _dn=_durShown.replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-0x0660);}); if(new RegExp(_dn.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(_trav)) _durShown=""; }
+      det2.textContent=T("الطيران: ","Airline: ")+val(x.airline)+" · "+T("السفر: ","Travel: ")+val(_trav)+(_durShown?(" · "+_durShown):"");
       c.appendChild(det2);
       if(x.license_conflict){ var w=document.createElement("div"); w.className="pnote"; w.style.color="#b45309"; w.textContent=T("⚠ تعارض في رقم الترخيص مع السجل الرسمي","⚠ Licence number conflicts with the official registry"); c.appendChild(w); }
       var foot=document.createElement("div"); foot.className="cfoot";
@@ -9778,7 +10094,7 @@ var FXHJ=(function(){
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function nz(v){ return (v===null||v===undefined||v===""||isNaN(v))?null:Number(v); }
   function arDigits(v){ return String(v).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
-  function num(n){ var v=Math.round(Number(n)); if(isNaN(v)) return "—"; return arDigits(String(v).replace(/\B(?=(\d{3})+(?!\d))/g,",")); }
+  function num(n){ var v=Math.round(Number(n)); if(isNaN(v)) return "—"; return arDigits(String(v).replace(/\B(?=(\d{3})+(?!\d))/g,"٬")); }
   function eg(v){ return num(v)+" ج.م"; }
   function pk(){ return (D&&D.packages)||[]; }
   function cos(){ return (D&&D.companies)||[]; }
@@ -10494,11 +10810,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-25-0947-0a2656" defer></script>
-<script src="adhan/adhan.js?v=2026-12-25-0947-0a2656" defer></script>
-<script src="adhkar.js?v=2026-12-25-0947-0a2656" defer></script>
-<script src="gold_freshness.js?v=2026-12-25-0947-0a2656" defer></script>
-<script src="quran-reader.js?v=2026-12-25-0947-0a2656" defer></script>
+<script src="lq-chat.js?v=2026-12-25-0949-bfc51f" defer></script>
+<script src="adhan/adhan.js?v=2026-12-25-0949-bfc51f" defer></script>
+<script src="adhkar.js?v=2026-12-25-0949-bfc51f" defer></script>
+<script src="gold_freshness.js?v=2026-12-25-0949-bfc51f" defer></script>
+<script src="quran-reader.js?v=2026-12-25-0949-bfc51f" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -11351,7 +11667,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-25-0947-0a2656" defer></script>
+<script src="tv.js?v=2026-12-25-0949-bfc51f" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -11406,7 +11722,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-25-0947-0a2656"></script>
+<script src="ruqyah-section.js?v=2026-12-25-0949-bfc51f"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-inline-end:8px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -11568,7 +11884,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-0947-0a2656">
-<script src="aqar-fix.js?v=2026-12-25-0947-0a2656" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-0949-bfc51f">
+<script src="aqar-fix.js?v=2026-12-25-0949-bfc51f" defer></script>
 </body>
 </html>
