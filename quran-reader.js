@@ -629,31 +629,34 @@
       .catch(function () { SURAH_LISTS = null; SURAH_LISTS_STATE = -1; })
       .then(function () { if (cb) { try { cb(); } catch (e) {} } });
   }
-  /* الاتحاد فقط: لو شيخ عنده قايمة ناقصة، بناخد اتحاد الرواية من الملف — مبنى على surah_list ناقصة أبدًا */
+  /* سور الشيخ المختار الأول — والاتحاد بس لما يبقى «كل الشيوخ» في الرواية */
   function riwayahSurahs() {
     if (S.surahReciter) {
       var own = (S.surahReciter.surah_list || []).map(Number);
-      if (own.length) {
-        var key = riwayahOf(S.surahReciter);
-        var rl = (SURAH_LISTS && SURAH_LISTS[key] && SURAH_LISTS[key].surahs) || [];
-        var set = {};
-        own.forEach(function (n) { set[n] = 1; });
-        rl.forEach(function (n) { set[Number(n)] = 1; });
-        return Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
-      }
-      if (S.riwayah === 'all') return null;
+      if (own.length) return own.sort(function (a, b) { return a - b; });
+      var tot = Number(S.surahReciter.surah_total || 0);
+      if (tot >= 114) return null;
+      var e = SURAH_LISTS && SURAH_LISTS[riwayahOf(S.surahReciter)];
+      if (e && e.surahs && e.surahs.length) return e.surahs.slice();
+      return null;
     }
     if (S.riwayah === 'all') return null;
-    var e = SURAH_LISTS && SURAH_LISTS[S.riwayah];
-    if (e && e.surahs && e.surahs.length) return e.surahs.slice();
+    var e2 = SURAH_LISTS && SURAH_LISTS[S.riwayah];
+    if (e2 && e2.surahs && e2.surahs.length) return e2.surahs.slice();
     return null;
   }
-  function surahCountLabel() {
+  function surahScopeLabel() {
+    if (S.surahReciter) return 'الشيخ المختار';
+    if (S.riwayah !== 'all') return 'كل الشيوخ';
+    return '';
+  }
+  function surahCountLabel(shownCount) {
     if (!U.surahCount) return;
     var list = riwayahSurahs();
-    var n = list ? list.length : 114;
-    var known = !!list || S.riwayah === 'all';
-    U.surahCount.textContent = ar(n) + ' سورة' + (known ? '' : ' · قايمة السور مش متاحة');
+    var n = (typeof shownCount === 'number') ? shownCount : (list ? list.length : 114);
+    var known = !!list || S.riwayah === 'all' || Number(S.surahReciter && S.surahReciter.surah_total) >= 114;
+    var scope = surahScopeLabel();
+    U.surahCount.textContent = ar(n) + ' سورة' + (scope ? ' (' + scope + ')' : '') + (known ? '' : ' · قايمة السور مش متاحة');
   }
   /* لما الرواية أو الشيخ يتغيّر: نأكد إن السورة المختارة موجودة، ونعيد بناء قايمة السور */
   function syncSurahToRiwayah() {
@@ -683,7 +686,7 @@
     var h = opts.join('');
     U.surah.innerHTML = h;
     if (U.mSurah) U.mSurah.innerHTML = h;
-    try { surahCountLabel(); } catch (e) {}
+    try { surahCountLabel(opts.length && opts[0].indexOf('مفيش سور') < 0 ? (S.idx ? (S.idx.surahs || []).filter(function (x) { return !avail || avail.indexOf(Number(x.n)) >= 0; }).length : null) : 0); } catch (e) {}
     syncRange();
   }
   /* المدى مشترك بين «مسموع» و«تحفيظ»: نفس الحالة، وكل تبويب بيعرضه لنفسه. */
