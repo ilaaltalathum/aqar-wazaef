@@ -289,3 +289,8 @@ h1.brand {
   #tickerBar .tickertrack a { display: inline-flex !important; align-items: center; min-height: 44px; }
   #bottombar button, #bottombar a { min-height: 44px !important; }
 }
+
+/* ---------------------------------------------------------------------
+   آخر كارت في أي تاب ما يتغطّاش بزر «اسألني» العائم (٥٦px + ٨ مسافة).
+   --------------------------------------------------------------------- */
+[id^="panel-"] { padding-bottom: 64px; }

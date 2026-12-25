@@ -54,8 +54,8 @@
     d.setAttribute('role','img');
     d.setAttribute('aria-label',(LABELS[tab]||'بطاقة')+(name?' — '+name:'')+' — بلا صورة');
     var mark=document.createElement('div'); mark.className='ph-card__mark';
-    var txt=shortName(name);
-    var sp=document.createElement('span'); sp.textContent=txt; if (txt.length>16) d.classList.add('ph-card--long'); mark.appendChild(sp);
+    var txt=name? shortName(name) : '';
+    if (txt){ var sp=document.createElement('span'); sp.textContent=txt; if (txt.length>16) d.classList.add('ph-card--long'); mark.appendChild(sp); }
     var badge=document.createElement('span'); badge.className='ph-card__badge';
     badge.innerHTML=(ICONS[tab]||ICONS['default'])+'<span>'+(LABELS[tab]||'بطاقة')+'</span>';
     d.appendChild(mark); d.appendChild(badge);
