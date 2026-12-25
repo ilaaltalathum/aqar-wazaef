@@ -275,3 +275,17 @@ h1.brand {
 @media (max-width: 700px) {
   #adRem { min-height: 44px !important; }
 }
+
+/* ---------------------------------------------------------------------
+   فوق ٧٠٠px (تابلت/ديسكتوب): نفس أهداف اللمس ٤٤px.
+   الموبايل (≤٧٠٠px) ما بيتغيّرش حرف — قواعده فوق لوحدها.
+   اللي كان أقل: «القاهرة» ٣١ · السابق/التالي/سرعة الشريط ٢٨.
+   --------------------------------------------------------------------- */
+@media (min-width: 701px) {
+  .hdr-bar button, .hdr-bar a, .hdr-theme, .hdr-chip, .wx-chip { min-height: 44px !important; }
+  #prayerBar button, #prayerBar label { min-height: 44px !important; }
+  #prayerBar input[type="checkbox"] { width: 24px !important; height: 24px !important; }
+  #tickerBar .tbtn { min-width: 44px !important; min-height: 44px !important; }
+  #tickerBar .tickertrack a { display: inline-flex !important; align-items: center; min-height: 44px; }
+  #bottombar button, #bottombar a { min-height: 44px !important; }
+}
