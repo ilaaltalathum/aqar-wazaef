@@ -72,7 +72,7 @@
 </script>
 <script>(function(){try{if(window.top!==window.self){window.top.location=window.self.location;}}catch(e){try{document.documentElement.style.display="none";}catch(_){}}})();</script>
 
-<link rel="preload" as="fetch" href="offers/index.json?v=2026-12-25-0806-b34a68" crossorigin="anonymous">
+<link rel="preload" as="fetch" href="offers/index.json?v=2026-12-25-0810-517ed4" crossorigin="anonymous">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -936,7 +936,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-25-0806-b34a68">
+<link rel="manifest" href="manifest.json?v=2026-12-25-0810-517ed4">
 <style id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
@@ -1185,10 +1185,10 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-0806-b34a68">
-<script src="theme-studio.js?v=2026-12-25-0806-b34a68" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-0806-b34a68">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-0806-b34a68">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-0810-517ed4">
+<script src="theme-studio.js?v=2026-12-25-0810-517ed4" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-0810-517ed4">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-0810-517ed4">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1859,7 +1859,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-25-0806-b34a68";
+  var BUILD = "2026-12-25-0810-517ed4";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -9582,7 +9582,6 @@ var FXOFF=(function(){
 </script>
 <script>
 (function(){
-  try{window.__hjBoot=["start"];}catch(e){}
   var panel=document.getElementById("panel-hajj"); if(!panel) return;
   var body=document.getElementById("hajjBody"), meta=document.getElementById("hajjMeta"), note=document.getElementById("hajjNote"),
       q=document.getElementById("hajjQ"), sortSel=document.getElementById("hajjSort"), chips=document.getElementById("hajjChips"),
@@ -9662,7 +9661,6 @@ var FXOFF=(function(){
     addRow(T("الطيران","Airline"),"airline",function(x){ return x.airline||"none"; },{none:T("غير مذكور","Not stated")},6);
   }
   function render(){
-    try{window.__hjBoot.push("render:"+(!!D)+":"+(!!body)+":"+(!!meta));}catch(e){}
     if(!D||!body) return;
     companiesChips();
     if(note) note.textContent=T("المصدر مجمّع طرف تالت (4Safar) بينشر فلايرات الشركات — الشركة هي اللي بتأكد السعر النهائي.","Prices come from a third-party aggregator (4Safar) republishing company flyers — the company confirms the final price.");
@@ -9747,7 +9745,6 @@ var FXOFF=(function(){
     try{ if(window.__FXHJ) window.__FXHJ.afterRender(); }catch(e){}
   }
   try{ window.__fxHajj={ D:function(){ return D; }, render:render }; }catch(e){}
-  try{window.__hjBoot.push("export");}catch(e){}
   function boot(){ if(STARTED) return; STARTED=true; load(); }
   document.querySelectorAll('.tab[data-tab="hajj"]').forEach(function(t){ t.addEventListener("click",boot); });
   var hfb=document.getElementById("hajjFiltersBtn"), hch=document.getElementById("hajjChips");
@@ -10105,7 +10102,6 @@ var FXHJ=(function(){
     renderSummary(); renderQuick(); renderOpen(); save();
   }
   function loadData(){
-    try{window.__hjBoot.push("loadData");}catch(e){}
     if(D) return Promise.resolve(D);
     return fetch("hajj.json",{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
       .then(function(j){
@@ -10116,7 +10112,6 @@ var FXHJ=(function(){
       });
   }
   function init(){
-    try{window.__hjBoot.push("init");}catch(e){}
     try{ baseSnap=loadSaved(); savedSnap=baseSnap; if(baseSnap) applySnap(baseSnap); }catch(e){ baseSnap=null; savedSnap=null; }
     try{ build(); }catch(e){}
     try{ loadData(); }catch(e){}
@@ -10475,11 +10470,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-25-0806-b34a68" defer></script>
-<script src="adhan/adhan.js?v=2026-12-25-0806-b34a68" defer></script>
-<script src="adhkar.js?v=2026-12-25-0806-b34a68" defer></script>
-<script src="gold_freshness.js?v=2026-12-25-0806-b34a68" defer></script>
-<script src="quran-reader.js?v=2026-12-25-0806-b34a68" defer></script>
+<script src="lq-chat.js?v=2026-12-25-0810-517ed4" defer></script>
+<script src="adhan/adhan.js?v=2026-12-25-0810-517ed4" defer></script>
+<script src="adhkar.js?v=2026-12-25-0810-517ed4" defer></script>
+<script src="gold_freshness.js?v=2026-12-25-0810-517ed4" defer></script>
+<script src="quran-reader.js?v=2026-12-25-0810-517ed4" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -11326,7 +11321,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-25-0806-b34a68" defer></script>
+<script src="tv.js?v=2026-12-25-0810-517ed4" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -11381,6 +11376,6 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-25-0806-b34a68"></script>
+<script src="ruqyah-section.js?v=2026-12-25-0810-517ed4"></script>
 </body>
 </html>
