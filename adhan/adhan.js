@@ -298,7 +298,6 @@
     card=document.createElement("div");
     card.id="adhanCard"; card.className="adhan-hdr";
     card.innerHTML='<button type="button" class="go" id="adhanGo" aria-label="اسمع الأذان">▶ الأذان</button>'
-      + '<button type="button" class="go" id="adhanSetBtn" aria-label="إعدادات الأذان">⚙ الإعدادات</button>'
       + '<span id="adhanTitle" hidden>الأذان</span><span class="tag" id="adhanTag" hidden>تلقائي</span>'
       + '<div class="nx" id="adhanNext" hidden></div><div class="hint" id="adhanHint" hidden></div>';
     if(pb.nextSibling) host.insertBefore(card, pb.nextSibling); else host.appendChild(card);
@@ -309,11 +308,6 @@
     els.hint=card.querySelector("#adhanHint");
     els.title=card.querySelector("#adhanTitle");
     els.sw=card.querySelector("#adhanSwText");
-    var setBtn=card.querySelector("#adhanSetBtn");
-    if(setBtn) setBtn.addEventListener("click",function(){
-      var sec=document.getElementById("adhanSet");
-      if(sec){ try{ sec.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){ sec.scrollIntoView(); } }
-    });
     els.go.addEventListener("click",function(){
       if(isPlaying()){ stop(); return; }
       var c=cache(), nx=nextPrayer(c);
