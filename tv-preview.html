@@ -1,3 +1,35 @@
+  function loadBook(key){
+    CURBOOK=key; SHOWN=20; ROWS=[]; LP=0; LOADING=false;
+    body.innerHTML='<div class="hd-card"><div class="hd-t">بيحمّل…</div></div>'; more.innerHTML=""; meta.textContent="";
+    var b=(MAN.books||[]).filter(function(x){ return x.book===key; })[0];
+    if(!b){ body.innerHTML='<div class="hd-card"><div class="hd-t">الكتاب مش موجود في الفهرس.</div></div>'; return; }
+    BOOK=b; PARTS=(b.files||[]).map(function(f){ return f.file||f; });
+    if(!PARTS.length){ body.innerHTML='<div class="hd-card"><div class="hd-t">مفيش ملفات للكتاب ده.</div></div>'; return; }
+    loadPart();
+  }
+  function loadPart(){
+    if(LOADING||LP>=PARTS.length) return;
+    LOADING=true;
+    if(LP===0) body.innerHTML='<div class="hd-card"><div class="hd-t">بيحمّل الجزء '+ar(1)+' من '+ar(PARTS.length)+'…</div></div>';
+    var f=PARTS[LP];
+    getJson(BASE()+f).then(function(pp){
+      if(pp&&pp.hadiths) ROWS=ROWS.concat(pp.hadiths);
+      LP++; LOADING=false; render();
+    }).catch(function(){ LOADING=false;
+      body.innerHTML='<div class="hd-card"><div class="hd-t">الجزء ' + ar(LP+1) + ' مش راضي يتحمّل — جرّب تاني.</div><div style="text-align:center;margin-top:8px"><button type="button" class="hd-btn" id="hdRetryBtn">جرّب تاني</button></div></div>';
+      var r=document.getElementById("hdRetryBtn"); if(r) r.onclick=function(){ loadPart(); };
+    });
+  }
+  function loadAll(){
+    if(LOADING||LP>=PARTS.length) return;
+    LOADING=true; more.innerHTML="";
+    body.innerHTML='<div class="hd-card"><div class="hd-t">بيحمّل باقي الأجزاء ('+ar(PARTS.length-LP)+')…</div></div>';
+    var rest=PARTS.slice(LP);
+    Promise.all(rest.map(function(f){ return getJson(BASE()+f).catch(function(){ return null; }); })).then(function(parts){
+      parts.forEach(function(pp){ if(pp&&pp.hadiths) ROWS=ROWS.concat(pp.hadiths); });
+      LP=PARTS.length; LOADING=false; render();
+    });
+  }
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -943,7 +975,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-25-1718-ff23a1">
+<link rel="manifest" href="manifest.json?v=2026-12-25-1720-33ca19">
 <style id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
@@ -1192,11 +1224,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-1718-ff23a1">
-<script src="theme-studio.js?v=2026-12-25-1718-ff23a1" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-1718-ff23a1">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-1718-ff23a1">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-25-1718-ff23a1">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-1720-33ca19">
+<script src="theme-studio.js?v=2026-12-25-1720-33ca19" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-1720-33ca19">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-1720-33ca19">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-25-1720-33ca19">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1897,7 +1929,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-25-1718-ff23a1";
+  var BUILD = "2026-12-25-1720-33ca19";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10737,11 +10769,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-25-1718-ff23a1" defer></script>
-<script src="adhan/adhan.js?v=2026-12-25-1718-ff23a1" defer></script>
-<script src="adhkar.js?v=2026-12-25-1718-ff23a1" defer></script>
-<script src="gold_freshness.js?v=2026-12-25-1718-ff23a1" defer></script>
-<script src="quran-reader.js?v=2026-12-25-1718-ff23a1" defer></script>
+<script src="lq-chat.js?v=2026-12-25-1720-33ca19" defer></script>
+<script src="adhan/adhan.js?v=2026-12-25-1720-33ca19" defer></script>
+<script src="adhkar.js?v=2026-12-25-1720-33ca19" defer></script>
+<script src="gold_freshness.js?v=2026-12-25-1720-33ca19" defer></script>
+<script src="quran-reader.js?v=2026-12-25-1720-33ca19" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -11594,7 +11626,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-25-1718-ff23a1" defer></script>
+<script src="tv.js?v=2026-12-25-1720-33ca19" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -11649,7 +11681,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-25-1718-ff23a1"></script>
+<script src="ruqyah-section.js?v=2026-12-25-1720-33ca19"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-inline-end:8px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -11885,9 +11917,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-1718-ff23a1">
-<script src="ph.js?v=2026-12-25-1718-ff23a1"></script>
-<script src="deadlinks.js?v=2026-12-25-1718-ff23a1" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-1720-33ca19">
+<script src="ph.js?v=2026-12-25-1720-33ca19"></script>
+<script src="deadlinks.js?v=2026-12-25-1720-33ca19" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -11927,7 +11959,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-25-1718-ff23a1" defer></script>
+<script src="aqar-fix.js?v=2026-12-25-1720-33ca19" defer></script>
 <div id="fuelSheet" role="dialog" aria-modal="true" aria-label="أسعار الوقود">
   <div class="fBox">
     <div class="fHead"><b>أسعار الوقود</b><button type="button" class="fX" id="fX" aria-label="إغلاق">✕</button></div>
@@ -12383,7 +12415,7 @@ html[data-theme="dark"] #mushafSec .mf-stage{background:#1b1a16}
   var bookSel=document.getElementById("hdBook"), gradeSel=document.getElementById("hdGrade"),
       q=document.getElementById("hdQ"), body=document.getElementById("hdBody"),
       meta=document.getElementById("hdMeta"), more=document.getElementById("hdMore");
-  var MAN=null, BOOK=null, ROWS=[], SHOWN=20, CURBOOK=null;
+  var MAN=null, BOOK=null, ROWS=[], SHOWN=20, CURBOOK=null, PARTS=[], LP=0, LOADING=false;
   function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   function getJson(u){ return new Promise(function(res,rej){ var x=new XMLHttpRequest(); x.open("GET",u,true); x.responseType="json";
@@ -12402,7 +12434,7 @@ html[data-theme="dark"] #mushafSec .mf-stage{background:#1b1a16}
       var t=q.value.trim(); if(!t) return true;
       return (String(x.text_ar||x.text||"")).indexOf(t)>=0;
     });
-    meta.textContent=ar(list.length)+" حديث"+(q.value.trim()?" بالبحث":"")+" · معروض "+ar(Math.min(SHOWN,list.length));
+    meta.textContent=ar(list.length)+" حديث"+(q.value.trim()?" بالبحث":"")+" · معروض "+ar(Math.min(SHOWN,list.length))+(PARTS.length?" · محمّل "+ar(LP)+" من "+ar(PARTS.length)+" جزء":"");
     body.innerHTML=list.slice(0,SHOWN).map(function(x,i){
       var gk=gradeClass(x.grade), g=GAR[gk];
       var n=x.number||x.hadith_number||"";
@@ -12410,16 +12442,22 @@ html[data-theme="dark"] #mushafSec .mf-stage{background:#1b1a16}
       var link=(BOOK&&BOOK.grade_source_url_template&&x.number)?String(BOOK.grade_source_url_template).replace("{number}",x.number):"";
       return '<article class="hd-card"><div class="hd-t">'+esc(x.text_ar||"")+'</div>'
         +'<div class="hd-r"><span class="hd-g '+gk+'">'+esc(g)+'</span>'
-        +'<span>حديث '+ar(n)+(x.edition?(" · "+esc(x.edition)):"")+'</span>'
+        +'<span>حديث '+ar(n)+(link&&x.edition?(" · ترقيم "+esc(x.edition)):"")+'</span>'
         +(x.bab?('<span>'+esc(x.bab)+'</span>'):'')
         +(link?('<a class="hd-btn" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer nofollow">افتح في sunnah</a>'):'')
         +'<button type="button" class="hd-btn" data-copy="'+i+'">انسخ</button>'
         +'<button type="button" class="hd-btn" data-mark="'+i+'">علّم</button></div>'
         +(sharh?('<div class="hd-sharh">'+esc(sharh)+'</div>'):'')
         +'</article>';
-    }).join("")||('<div class="hd-card"><div class="hd-t">'+(q.value.trim()?"مفيش أحاديث فيها «"+esc(q.value.trim())+"» في الكتاب ده بالحكم المختار.":"مفيش أحاديث بالحكم ده في الكتاب ده.")+'</div></div>');
-    more.innerHTML=list.length>SHOWN?'<button type="button" class="hd-btn" id="hdMoreBtn">شوف المزيد (+'+ar(Math.min(20,list.length-SHOWN))+')</button>':"";
+    }).join("")||('<div class="hd-card"><div class="hd-t">'+(q.value.trim()?"مفيش أحاديث فيها «"+esc(q.value.trim())+"» في الكتاب ده بالحكم المختار."+(LP<PARTS.length?" لسه فيه أجزاء مش محمّلة.":""):"مفيش أحاديث بالحكم ده في الكتاب ده.")+'</div>'
+      +(q.value.trim()&&LP<PARTS.length?'<div style="text-align:center;margin-top:8px"><button type="button" class="hd-btn" id="hdAllBtn">بحث في كل الكتاب ('+ar(PARTS.length)+' جزء)</button></div>':"")+'</div>');
+    var ba=document.getElementById("hdAllBtn"); if(ba) ba.onclick=function(){ loadAll(); };
+    var moreHtml="";
+    if(list.length>SHOWN) moreHtml='<button type="button" class="hd-btn" id="hdMoreBtn">شوف المزيد (+'+ar(Math.min(20,list.length-SHOWN))+')</button>';
+    else if(LP<PARTS.length) moreHtml='<button type="button" class="hd-btn" id="hdPartBtn">نزّل الجزء ' + ar(LP+1) + ' من ' + ar(PARTS.length) + '</button>';
+    more.innerHTML=moreHtml;
     var b=document.getElementById("hdMoreBtn"); if(b) b.onclick=function(){ SHOWN+=20; render(); };
+    var bp=document.getElementById("hdPartBtn"); if(bp) bp.onclick=function(){ loadPart(); };
     Array.prototype.forEach.call(body.querySelectorAll("[data-copy]"),function(b2){
       b2.onclick=function(){ var it=list[+b2.getAttribute("data-copy")]; try{ navigator.clipboard.writeText(String(it.text_ar||it.text||"")); b2.textContent="اتنسخ"; }catch(e){} };
     });
