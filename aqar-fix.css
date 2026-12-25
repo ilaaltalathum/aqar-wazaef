@@ -264,3 +264,6 @@ h1.brand {
     border: 1px solid #b9d3ce !important;
     box-sizing: border-box !important;
   }
+
+/* gap between the adhkar button and the Quran radio button (>=8px) */
+#prayerBar #pbAdhkar{margin-inline-start:10px !important;margin-inline-end:0 !important}
