@@ -294,7 +294,8 @@
       + '<label class="sw"><input type="checkbox" id="adhanAuto" checked> <span id="adhanSwText">أذان تلقائي</span></label>'
       + '<select id="adhanVoice" aria-label="اختار المؤذن"></select>'
       + '<span id="adhanTitle" hidden>الأذان</span><span class="tag" id="adhanTag" hidden>تلقائي</span>'
-      + '<div class="nx" id="adhanNext" hidden></div><div class="hint" id="adhanHint" hidden></div>';
+      + '<div class="nx" id="adhanNext" hidden></div><div class="hint" id="adhanHint" hidden></div>'
+      + '<div class="hint" id="adhanOpenNote">الأذان بيشتغل والموقع مفتوح — سيب التاب مفتوح عشان تسمعه.</div>';
     if(pb.nextSibling) host.insertBefore(card, pb.nextSibling); else host.appendChild(card);
     els.sel=card.querySelector("#adhanVoice");
     els.auto=card.querySelector("#adhanAuto");
