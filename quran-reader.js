@@ -594,6 +594,8 @@
     if (!r) return;
     S.surahReciter = r;
     try { localStorage.setItem('aq_quran_surah_rec', String(r.moshaf_id)); } catch (e) {}
+    /* القارئ عنده رواية واحدة: فلتر الرواية يبان على روايته بدل ما يفضل فاضي أو على «الكل» */
+    try { var rr = riwayahOf(r); if (rr) { S.riwayah = rr; paintRewaya(); } } catch (e) {}
     paintReciters(false);
     U.status.textContent = 'الشيخ: ' + recName(r) + ' — ' + (r.rewaya || '');
     try { syncSurahToRiwayah(); } catch (e) {}
@@ -659,14 +661,15 @@
       S.surahReciter = null;
       try { localStorage.removeItem('aq_quran_surah_rec'); } catch (e) {}
     }
-    var avail = riwayahSurahs();
+    var avail = riwayahSurahs(), note = '';
     if (avail && avail.length && avail.indexOf(Number(S.surah)) < 0) {
       S.surah = avail[0];
       S.from = 1; S.to = 1;
-      if (U.status) U.status.textContent = 'السورة اللي كانت مختارة مش موجودة في «' + (S.riwayah === 'all' ? 'الشيخ المختار' : S.riwayah) + '» — اخترنا ' + ar(S.surah) + ' بدلها.';
+      note = 'السورة اللي كانت مختارة مش موجودة في «' + (S.riwayah === 'all' ? 'الشيخ المختار' : S.riwayah) + '» — اخترنا ' + ar(S.surah) + ' بدلها.';
     }
     paintSurahSelect();
     refreshStatus();
+    if (note && U.status) U.status.textContent = note;
   }
   function paintSurahSelect() {
     var avail = riwayahSurahs();
