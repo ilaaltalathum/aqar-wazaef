@@ -943,7 +943,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-25-2253-920e23">
+<link rel="manifest" href="manifest.json?v=2026-12-25-2258-2ff562">
 <style id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
@@ -1192,11 +1192,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-2253-920e23">
-<script src="theme-studio.js?v=2026-12-25-2253-920e23" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-2253-920e23">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-2253-920e23">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-25-2253-920e23">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-2258-2ff562">
+<script src="theme-studio.js?v=2026-12-25-2258-2ff562" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-2258-2ff562">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-2258-2ff562">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-25-2258-2ff562">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1763,6 +1763,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
           <div id="adWrap"></div>
           <div id="adhkarLib"></div>
         </div>
+        <div id="islSec-skinah" hidden></div>
         <div id="islSec-ruqya" hidden>
           <div class="card" style="margin:8px 0">
             <div class="ititle">الرقية الشرعية</div>
@@ -1944,7 +1945,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-25-2253-920e23";
+  var BUILD = "2026-12-25-2258-2ff562";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10791,11 +10792,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-25-2253-920e23" defer></script>
-<script src="adhan/adhan.js?v=2026-12-25-2253-920e23" defer></script>
-<script src="adhkar.js?v=2026-12-25-2253-920e23" defer></script>
-<script src="gold_freshness.js?v=2026-12-25-2253-920e23" defer></script>
-<script src="quran-reader.js?v=2026-12-25-2253-920e23" defer></script>
+<script src="lq-chat.js?v=2026-12-25-2258-2ff562" defer></script>
+<script src="adhan/adhan.js?v=2026-12-25-2258-2ff562" defer></script>
+<script src="adhkar.js?v=2026-12-25-2258-2ff562" defer></script>
+<script src="gold_freshness.js?v=2026-12-25-2258-2ff562" defer></script>
+<script src="quran-reader.js?v=2026-12-25-2258-2ff562" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -10823,11 +10824,11 @@ var FXHJ=(function(){
     } finally { window.__islShowing=null; }
   };
   var SECTIONS=[
-    {k:"quran", label:"القرآن", ready:true, go:function(){ _islClick("القرآن"); }},
     {k:"adhkar", label:"الأذكار", ready:true, go:function(){ _islClick("الأذكار"); }},
     {k:"doaa", label:"الأدعية", ready:true, go:function(){ var m=document.getElementById("islSec-doaa"); if(m){ m.hidden=false; m.scrollIntoView({block:"start"}); } }},
     {k:"ruqya", label:"الرقية الشرعية", ready:true, go:function(){ var m=document.getElementById("islSec-ruqya"); if(m){ m.hidden=false; m.scrollIntoView({block:"start"}); } }},
-    {k:"zad", label:"سلسلة زاد", ready:true, go:function(){ var m=document.getElementById("islSec-zad"); if(m){ m.hidden=false; m.scrollIntoView({block:"start"}); } }}
+    {k:"zad", label:"سلسلة زاد", ready:true, go:function(){ var m=document.getElementById("islSec-zad"); if(m){ m.hidden=false; m.scrollIntoView({block:"start"}); } }},
+    {k:"skinah", label:"السكينة", ready:true, go:function(){ if(window.__skOpen) window.__skOpen(); }}
   ];
   window.ISL_SECTIONS=SECTIONS;
   /* كل قسم له حاوية خاصة — الداتا (أدعية/رقية/أذكار) تتركب جوه islSec-<key> لما توصل */
@@ -10840,6 +10841,7 @@ var FXHJ=(function(){
     Array.prototype.slice.call(_seg.children).forEach(function(b){
       b.style.cssText="min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:900;font-size:.9rem;cursor:pointer";
       b.setAttribute("data-isl", b.getAttribute("data-adm")==="q" ? "quran" : "adhkar");
+      if(b.getAttribute("data-isl")==="quran") return;   /* القرآن بقى تاب مستقل — مفيش زرار هنا */
       box.appendChild(b);
     });
     if(_seg.parentNode) _seg.parentNode.removeChild(_seg);
@@ -11649,7 +11651,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-25-2253-920e23" defer></script>
+<script src="tv.js?v=2026-12-25-2258-2ff562" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -11704,7 +11706,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-25-2253-920e23"></script>
+<script src="ruqyah-section.js?v=2026-12-25-2258-2ff562"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-inline-end:8px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -11940,9 +11942,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-2253-920e23">
-<script src="ph.js?v=2026-12-25-2253-920e23"></script>
-<script src="deadlinks.js?v=2026-12-25-2253-920e23" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-2258-2ff562">
+<script src="ph.js?v=2026-12-25-2258-2ff562"></script>
+<script src="deadlinks.js?v=2026-12-25-2258-2ff562" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -11982,7 +11984,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-25-2253-920e23" defer></script>
+<script src="aqar-fix.js?v=2026-12-25-2258-2ff562" defer></script>
 <div id="fuelSheet" role="dialog" aria-modal="true" aria-label="أسعار الوقود">
   <div class="fBox">
     <div class="fHead"><b>أسعار الوقود</b><button type="button" class="fX" id="fX" aria-label="إغلاق">✕</button></div>
@@ -13238,12 +13240,16 @@ html[data-theme="dark"] #goldSheet .gNote{color:#f4c98a}
     var mounts=document.getElementById("islSecMounts")||panel;
     var adh=document.getElementById("islSec-adhkar");   /* موجود في الـHTML */
 
-    var sk=document.getElementById("islSec-skinah");
-    if(!sk){
-      sk=document.createElement("div"); sk.id="islSec-skinah"; sk.hidden=true; mounts.appendChild(sk);
-    }
+    var sk=document.getElementById("islSec-skinah");   /* موجود في الـHTML */
+    if(!sk) return;
+    window.__skOpen=function(){
+      try{ if(window.AQ_ISL_SHOW) window.AQ_ISL_SHOW("skinah"); }catch(e){}
+      Array.prototype.forEach.call(document.querySelectorAll("#islSec-skinah,#islSec-quran,#islSec-adhkar,#islSec-doaa,#islSec-ruqya,#islSec-zad"),function(m){ m.hidden = (m.id!=="islSec-skinah"); });
+      document.querySelectorAll("#islSectionsRow button").forEach(function(x){ x.classList.toggle("on",/السكينة/.test(x.textContent||"")); });
+      buildSkinah(); sk.scrollIntoView({block:"start"});
+    };
     var row=document.getElementById("islSectionsRow");
-    if(row && !row.querySelector('[data-islgo="skinah"]')){
+    if(false){
       var b=document.createElement("button"); b.type="button"; b.setAttribute("data-islgo","skinah");
       b.textContent="السكينة"; b.style.cssText="min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:900;font-size:.9rem;cursor:pointer";
       b.onclick=function(){
