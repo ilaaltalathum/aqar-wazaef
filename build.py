@@ -76,6 +76,11 @@ if _k21:
     if _a:
         _rep += '<span class="asof" style="font-size:10px;opacity:.85;margin-inline-start:3px">' + _a + '</span>'
     src2 = src2.replace('<span class="t">الدهب</span><b>—</b>', '<span class="t">الدهب</span>' + _rep, 1)
+# ticker.json: يتعاد بناؤه **قبل** كتابة index.html** عشان الشريط ياخد نفس الجولة
+try:
+    subprocess.run([sys.executable, 'make_ticker.py'], check=False, stdout=subprocess.DEVNULL)
+except Exception:
+    pass
 # (٢) الشريط: أول ٦ عناصر من ticker.json
 src2 = re.sub(r'<div class="tickertrack" id="tickerTrack">[\s\S]*?</div>',
               '<div class="tickertrack" id="tickerTrack"></div>', src2, count=1)
@@ -101,11 +106,6 @@ for _i in range(1, len(_parts), 2):
     _parts[_i] = _tag_ver(_parts[_i])
 src2 = ''.join(_parts)
 io.open('index.html','w',encoding='utf-8').write(src2)
-# ticker.json: كل رقم دهب/عملة بيتحسب من gold.json (مش من history قديم)
-try:
-    subprocess.run([sys.executable, 'make_ticker.py'], check=False, stdout=subprocess.DEVNULL)
-except Exception:
-    pass
 io.open('version.json','w',encoding='utf-8').write(json.dumps({
     'build_id': build_id, 'built_at': now.isoformat(timespec='seconds'), 'git_commit': commit or 'unknown'
 }, ensure_ascii=False, indent=1))
