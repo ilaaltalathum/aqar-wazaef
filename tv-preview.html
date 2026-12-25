@@ -943,25 +943,28 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-26-0055-f2c5be">
+<link rel="manifest" href="manifest.json?v=2026-12-26-0058-21538f">
 <style id="hdr-date-radio-css">
   .clockdate{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:800;font-size:.78rem;white-space:nowrap;direction:rtl;unicode-bidi:isolate;border:0;background:transparent;color:inherit;padding:2px 4px;border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .clockdate:active{background:rgba(255,255,255,.22)}
   /* خانة التاريخ ما تتقصّش أبدًا — والمساحة تتوزع على اللي حواليها */
   #prayerBar #pbWhen{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0;max-width:100%}
   #prayerBar #clockDate{flex:0 0 auto;width:auto;max-width:none;min-width:max-content;overflow:visible;text-overflow:clip;white-space:nowrap}
+  @media(max-width:700px){
+    /* aqar-fix.css بيحطّ grid بـ!important على الشريط تحت ٧٠٠px — بنفرض الفليكس بأولوية أعلى */
+    html body #prayerBar{display:flex !important;grid-template-columns:none !important;grid-template-areas:none !important;flex-wrap:wrap !important;white-space:normal !important;row-gap:6px !important;column-gap:6px !important;overflow:visible !important;align-items:center !important;justify-content:flex-start !important;padding:6px 12px !important}
+    html body #prayerBar #pbWhen{order:1;flex:0 0 auto !important;display:inline-flex !important;min-width:max-content !important}
+    html body #prayerBar .pbsep{display:none !important}
+    html body #prayerBar #pbNext{order:2;flex:1 1 100% !important;min-width:0 !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;text-align:start !important;grid-area:auto !important}
+    html body #prayerBar #pbCity{order:3;flex:0 0 auto !important;grid-area:auto !important}
+    html body #prayerBar #adhanCard{order:4;flex:1 1 60px !important;min-width:0 !important;max-width:170px !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;grid-area:auto !important}
+    html body #prayerBar #adhanCard *{min-width:0}
+    html body #prayerBar #pbAdhkar{order:5;flex:0 0 auto !important;grid-area:auto !important}
+    html body #prayerBar #radioBtn{order:6;flex:0 0 auto !important;grid-area:auto !important}
+  }
   @media(max-width:560px){
     /* سطر ١: الساعة + التاريخ · سطر ٢: الصلاة الجاية بالكامل · سطر ٣: الأزرار */
     /* theme-studio.css بيحطّ display:grid على الشريط — بنفرض الفليكس بتاعنا */
-    #prayerBar{display:flex !important;grid-template-columns:none !important;flex-wrap:wrap !important;white-space:normal !important;row-gap:6px !important;column-gap:6px !important;overflow:visible !important;align-items:center !important;justify-content:flex-start !important;padding:6px 12px !important}
-    #prayerBar #pbWhen{order:1;flex:0 0 auto !important;display:inline-flex !important}
-    #prayerBar .pbsep{display:none}
-    #prayerBar #pbNext{order:2;flex:1 1 100% !important;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;text-align:start}
-    #prayerBar #pbCity{order:3;flex:0 0 auto}
-    #prayerBar #adhanCard{order:4;flex:1 1 60px;min-width:0;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    #prayerBar #adhanCard *{min-width:0}
-    #prayerBar #pbAdhkar{order:5;flex:0 0 auto}
-    #prayerBar #radioBtn{order:6;flex:0 0 auto}
   }
   #pbDate{display:none !important}
   .hdrradio{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0;flex:0 0 auto}
@@ -1234,11 +1237,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-0055-f2c5be">
-<script src="theme-studio.js?v=2026-12-26-0055-f2c5be" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-0055-f2c5be">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-0055-f2c5be">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-26-0055-f2c5be">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-0058-21538f">
+<script src="theme-studio.js?v=2026-12-26-0058-21538f" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-0058-21538f">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-0058-21538f">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-26-0058-21538f">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -2005,7 +2008,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-26-0055-f2c5be";
+  var BUILD = "2026-12-26-0058-21538f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10894,11 +10897,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-26-0055-f2c5be" defer></script>
-<script src="adhan/adhan.js?v=2026-12-26-0055-f2c5be" defer></script>
-<script src="adhkar.js?v=2026-12-26-0055-f2c5be" defer></script>
-<script src="gold_freshness.js?v=2026-12-26-0055-f2c5be" defer></script>
-<script src="quran-reader.js?v=2026-12-26-0055-f2c5be" defer></script>
+<script src="lq-chat.js?v=2026-12-26-0058-21538f" defer></script>
+<script src="adhan/adhan.js?v=2026-12-26-0058-21538f" defer></script>
+<script src="adhkar.js?v=2026-12-26-0058-21538f" defer></script>
+<script src="gold_freshness.js?v=2026-12-26-0058-21538f" defer></script>
+<script src="quran-reader.js?v=2026-12-26-0058-21538f" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -11753,7 +11756,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-26-0055-f2c5be" defer></script>
+<script src="tv.js?v=2026-12-26-0058-21538f" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -11808,7 +11811,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-26-0055-f2c5be"></script>
+<script src="ruqyah-section.js?v=2026-12-26-0058-21538f"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-inline-end:8px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -12044,9 +12047,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-0055-f2c5be">
-<script src="ph.js?v=2026-12-26-0055-f2c5be"></script>
-<script src="deadlinks.js?v=2026-12-26-0055-f2c5be" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-0058-21538f">
+<script src="ph.js?v=2026-12-26-0058-21538f"></script>
+<script src="deadlinks.js?v=2026-12-26-0058-21538f" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -12086,7 +12089,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-26-0055-f2c5be" defer></script>
+<script src="aqar-fix.js?v=2026-12-26-0058-21538f" defer></script>
 <div id="fuelSheet" role="dialog" aria-modal="true" aria-label="أسعار الوقود">
   <div class="fBox">
     <div class="fHead"><b>أسعار الوقود</b><button type="button" class="fX" id="fX" aria-label="إغلاق">✕</button></div>
