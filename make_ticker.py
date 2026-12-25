@@ -7,7 +7,7 @@ def load(p, d=None):
 items=[]
 news=load('news.json',[]) or []
 news=[n for n in news if n.get('source_url')]
-news.sort(key=lambda n:(0 if n.get('scope')=='local' else 1, -(n.get('importance') or 0), str(n.get('published_at') or '')))
+news.sort(key=lambda n:str(n.get('published_at') or ''), reverse=True)
 for n in news[:3]:
     items.append({"kind":"news","text":(n.get('title') or '')[:90],"url":n['source_url'],"ts":n.get('published_at') or ''})
 top=load('offers/top.json',[]) or []
