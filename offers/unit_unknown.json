@@ -1,0 +1,11 @@
+{
+ "skipped": {
+  "no_unit": 1730,
+  "bad_name": 42,
+  "no_price": 57
+ },
+ "rowsWithUnit": 3854,
+ "buckets": 333,
+ "compared": 57,
+ "review": []
+}
