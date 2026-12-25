@@ -934,7 +934,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-25-1140-507347">
+<link rel="manifest" href="manifest.json?v=2026-12-25-1144-01c0da">
 <style id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
@@ -1183,11 +1183,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-1140-507347">
-<script src="theme-studio.js?v=2026-12-25-1140-507347" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-1140-507347">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-1140-507347">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-25-1140-507347">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-1144-01c0da">
+<script src="theme-studio.js?v=2026-12-25-1144-01c0da" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-1144-01c0da">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-1144-01c0da">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-25-1144-01c0da">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1858,7 +1858,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-25-1140-507347";
+  var BUILD = "2026-12-25-1144-01c0da";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6595,7 +6595,12 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
       else if(typeof COUNTS[k]==="number"&&COUNTS[k]>0){ n=COUNTS[k]; }
       else { n=(typeof TOTAL[k]==="number"&&TOTAL[k]>0)?TOTAL[k]:TABTOTAL[k]; }
       var cn=a.querySelector(".scnt"); if(!cn) return;
-      if(typeof n!=="number"||(n<=0&&k!=="fav")){ cn.textContent=(k==="used"?"بحث":"\u2014"); return; }
+      if(typeof n!=="number"||(n<=0&&k!=="fav")){
+        /* آخر حل: رقم عدّاد التاب نفسه لو موجود */
+        var ce=document.querySelector('.tab[data-tab="'+k+'"] .cnt');
+        if(ce && (ce.textContent||"").trim()){ cn.textContent=ce.textContent.trim(); return; }
+        cn.textContent=(k==="used"?"بحث":"\u2014"); return;
+      }
       cn.textContent=fmt(n);
     });
   }
@@ -8606,9 +8611,10 @@ var FXOFF=(function(){
   var WALL_ICONS={tv:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/></svg>',nafsi:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>',islamic:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z"/><path d="M8 6V4h8v2M9 10h6M9 14h6"/></svg>',radio:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 000 12.8M18.4 5.6a9 9 0 010 12.8M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7"/></svg>',hajj:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M12 8v5"/></svg>',fav:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-9a4 4 0 017-2 4 4 0 017 2c0 4.5-7 9-7 9z"/><path d="M12 9v0"/></svg>',apts:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 6v11H4V9z"/><path d="M9 20v-6h6v6"/></svg>',jobs:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg>',govjobs:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>',news:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h6M7 13h6M7 17h4"/></svg>',offers:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>',clothes:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l4 2 4-2 4 4-3 3v9H7v-9L4 8z"/></svg>',jewel:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l3 6-9 10L3 10z"/><path d="M3 10h18"/></svg>',shoes:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18v-3c-4 0-6-4-10-4H3z"/><path d="M3 17v2h18v-2"/></svg>',cmp:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l-3 6h6zM19 8l-3 6h6z"/></svg>',fx:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/></svg>',gold:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="14" width="7" height="6"/><rect x="12" y="14" width="7" height="6"/><rect x="7" y="8" width="7" height="6"/></svg>',housing:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-5h6v5"/></svg>',courses:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a3 3 0 013 3v11a3 3 0 00-3-3H4z"/><path d="M20 5h-7a3 3 0 00-3 3v11a3 3 0 013-3h7z"/></svg>',used:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-9 9 9-9 9z"/><circle cx="12" cy="12" r="2"/></svg>',govsvc:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',health:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-9a4 4 0 017-2 4 4 0 017 2c0 4.5-7 9-7 9z"/></svg>',initiatives:'<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 4 1 5.5-5-2.7-5 2.7 1-5.5-4-4 5.5-.8z"/></svg>'};
   var WALL_GRAD=["linear-gradient(150deg,#0f766e,#134e4a)","linear-gradient(150deg,#155e75,#0c4a6e)","linear-gradient(150deg,#7c2d12,#431407)","linear-gradient(150deg,#4c1d95,#2e1065)","linear-gradient(150deg,#166534,#052e16)","linear-gradient(150deg,#9d174d,#500724)","linear-gradient(150deg,#b45309,#451a03)","linear-gradient(150deg,#1e40af,#172554)","linear-gradient(150deg,#3f6212,#1a2e05)","linear-gradient(150deg,#0e7490,#083344)","linear-gradient(150deg,#6d28d9,#3b0764)","linear-gradient(150deg,#be123c,#4c0519)","linear-gradient(150deg,#047857,#022c22)","linear-gradient(150deg,#a16207,#422006)","linear-gradient(150deg,#1d4ed8,#1e1b4b)","linear-gradient(150deg,#0f766e,#0b3b39)","linear-gradient(150deg,#7e22ce,#2e1065)","linear-gradient(150deg,#b91c1c,#450a0a)","linear-gradient(150deg,#15803d,#052e16)","linear-gradient(150deg,#0369a1,#082f49)","linear-gradient(150deg,#c2410c,#431407)"];
   var WALL_PHOTO={"apts":"images/apt-gal/partA/209578025/01.webp","offers":"img/sections/offers.webp","jewel":"img/sections/jewel.webp","shoes":"img/sections/shoes.webp"};
+  var WALL_NAME_FALLBACK={tv:'القنوات',nafsi:'نفسي'};
   function wallTabName(key){
-    var t=document.querySelector('.tabs .tab[data-tab="'+key+'"]');
-    if(!t) return key;
+    var t=document.querySelector('.tab[data-tab="'+key+'"]')||document.querySelector('.tabs .tab[data-tab="'+key+'"]');
+    if(!t) return WALL_NAME_FALLBACK[key]||key;
     var c=t.cloneNode(true), n=c.querySelector(".cnt"); if(n) n.parentNode.removeChild(n);
     var s=(c.textContent||"").replace(/\s+/g," ").trim();
     return s||key;
@@ -10644,11 +10650,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-25-1140-507347" defer></script>
-<script src="adhan/adhan.js?v=2026-12-25-1140-507347" defer></script>
-<script src="adhkar.js?v=2026-12-25-1140-507347" defer></script>
-<script src="gold_freshness.js?v=2026-12-25-1140-507347" defer></script>
-<script src="quran-reader.js?v=2026-12-25-1140-507347" defer></script>
+<script src="lq-chat.js?v=2026-12-25-1144-01c0da" defer></script>
+<script src="adhan/adhan.js?v=2026-12-25-1144-01c0da" defer></script>
+<script src="adhkar.js?v=2026-12-25-1144-01c0da" defer></script>
+<script src="gold_freshness.js?v=2026-12-25-1144-01c0da" defer></script>
+<script src="quran-reader.js?v=2026-12-25-1144-01c0da" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -11501,7 +11507,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-25-1140-507347" defer></script>
+<script src="tv.js?v=2026-12-25-1144-01c0da" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -11556,7 +11562,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-25-1140-507347"></script>
+<script src="ruqyah-section.js?v=2026-12-25-1144-01c0da"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-inline-end:8px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -11718,8 +11724,8 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-1140-507347">
-<script src="ph.js?v=2026-12-25-1140-507347"></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-1144-01c0da">
+<script src="ph.js?v=2026-12-25-1144-01c0da"></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -11759,6 +11765,6 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-25-1140-507347" defer></script>
+<script src="aqar-fix.js?v=2026-12-25-1144-01c0da" defer></script>
 </body>
 </html>
