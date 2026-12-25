@@ -594,6 +594,7 @@
     try { localStorage.setItem('aq_quran_surah_rec', String(r.moshaf_id)); } catch (e) {}
     paintReciters(false);
     U.status.textContent = 'الشيخ: ' + recName(r) + ' — ' + (r.rewaya || '');
+    try { syncSurahToRiwayah(); } catch (e) {}
   }
   function surahUrl(n) {
     var r = S.surahReciter; if (!r) return '';
@@ -610,13 +611,46 @@
     U.playSurah.textContent = S.playing ? '⏸ شغّال…' : '▶ تشغيل السورة';
   }
 
-  function paintSurahSelect() {
-    var avail = (S.surahReciter && S.surahReciter.surah_list && S.surahReciter.surah_list.length) ? S.surahReciter.surah_list.map(Number) : null;
-    var opts = (S.idx ? S.idx.surahs : []).map(function (s) {
-      var miss = avail && avail.indexOf(Number(s.n)) < 0;
-      return '<option value="' + s.n + '"' + (s.n === S.surah ? ' selected' : '') + (miss ? ' disabled' : '') + '>'
-        + ar(s.n) + ' — ' + esc(s.ar.replace(/^سُورَةُ\s*/, '')) + ' (' + ar(s.ayat) + ')' + (miss ? ' · مش متاح' : '') + '</option>';
+  /* سور الرواية المختارة: اتحاد سور كل الشيوخ اللي في الرواية دي (بما فيهم الشيخ المختار) */
+  function riwayahSurahs() {
+    if (S.riwayah === 'all' && !S.surahReciter) return null;
+    var rows = recitersList().filter(function (r) {
+      if (S.surahReciter) return String(r.moshaf_id) === String(S.surahReciter.moshaf_id);
+      return riwayahOf(r) === S.riwayah;
     });
+    var set = {}, any = false;
+    rows.forEach(function (r) {
+      var l = r.surah_list || [];
+      if (l.length) any = true;
+      l.forEach(function (n) { set[Number(n)] = 1; });
+    });
+    if (!any) return null;
+    return Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+  }
+  /* لما الرواية أو الشيخ يتغيّر: نأكد إن السورة المختارة موجودة، ونعيد بناء قايمة السور */
+  function syncSurahToRiwayah() {
+    if (S.surahReciter && S.riwayah !== 'all' && riwayahOf(S.surahReciter) !== S.riwayah) {
+      S.surahReciter = null;
+      try { localStorage.removeItem('aq_quran_surah_rec'); } catch (e) {}
+    }
+    var avail = riwayahSurahs();
+    if (avail && avail.length && avail.indexOf(Number(S.surah)) < 0) {
+      S.surah = avail[0];
+      S.from = 1; S.to = 1;
+      if (U.status) U.status.textContent = 'السورة اللي كانت مختارة مش موجودة في «' + (S.riwayah === 'all' ? 'الشيخ المختار' : S.riwayah) + '» — اخترنا ' + ar(S.surah) + ' بدلها.';
+    }
+    paintSurahSelect();
+    refreshStatus();
+  }
+  function paintSurahSelect() {
+    var avail = riwayahSurahs();
+    var opts = (S.idx ? S.idx.surahs : []).filter(function (s) {
+      return !avail || avail.indexOf(Number(s.n)) >= 0;
+    }).map(function (s) {
+      return '<option value="' + s.n + '"' + (s.n === S.surah ? ' selected' : '') + '>'
+        + ar(s.n) + ' — ' + esc(s.ar.replace(/^سُورَةُ\s*/, '')) + ' (' + ar(s.ayat) + ')</option>';
+    });
+    if (!opts.length) opts = ['<option value="1">مفيش سور متاحة للاختيار ده</option>'];
     var h = opts.join('');
     U.surah.innerHTML = h;
     if (U.mSurah) U.mSurah.innerHTML = h;
@@ -976,7 +1010,7 @@
   /* ---------- wiring ---------- */
   function wire() {
     on(U.recQ, 'input', function () { clearTimeout(U.recQ._t); U.recQ._t = setTimeout(function () { paintReciters(true); }, 150); });
-    on(U.rewaya, 'change', function () { S.riwayah = U.rewaya.value || 'all'; paintReciters(true); });
+    on(U.rewaya, 'change', function () { S.riwayah = U.rewaya.value || 'all'; paintReciters(true); try { syncSurahToRiwayah(); } catch (e) {} });
     on(U.recList, 'scroll', function () {
       var el = U.recList;
       updateSb();
