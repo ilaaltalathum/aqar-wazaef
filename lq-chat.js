@@ -687,6 +687,14 @@
     areas.forEach(function (a) { var na = norm(a); if (na && n.indexOf(na) > -1) found = a; });
     return found;
   }
+  /* منطقة اتسمّت بالاسم ومش عندنا إعلانات فيها — نرد عليها بالحقيقة بدل ما نجاوب على منطقة تانية */
+  function parseAreaNamed(txt) {
+    var m = String(txt || "").match(/(?:^|\s)في\s+([^\s،,.؟!]{3,20})/);
+    if (!m) return null;
+    var w = m[1].replace(/^(ال)?/, function (x) { return x; });
+    if (/^(نفسه|حدود|منطقة|القاهرة|الجيزة|مصر|الموقع|العروض|الوظايف|الاخبار|الأخبار)$/.test(w)) return null;
+    return w;
+  }
 
   /* ------------------------------------------------ حدود الـworker المحلية */
   var RL = { max: 25, hourKey: null, n: 0, warned: false };
@@ -1058,8 +1066,11 @@
         blocks.push({ t: "p", v: "بس فيه " + fmt(near.length) + " إعلان في «" + near[0].area + "» نفسها — يمكن يظبطك:" });
         blocks.push({ t: "cards", v: near.map(aptCard) });
       } else {
-        blocks.push({ t: "p", v: "المنطقة دي مسجّلة عندي، وهجيبلك أول ما ينزل فيها إعلان. تحب أضيفها في الفلتر؟" });
-        blocks.push({ t: "chips", v: ["ضيف " + area, "شوف كل العقارات"] });
+        var known = allAreas().some(function (a) { return norm(a) === norm(area); });
+        blocks.push({ t: "p", v: known
+          ? "المنطقة دي مسجّلة عندي، وهجيبلك أول ما ينزل فيها إعلان. تحب أضيفها في الفلتر؟"
+          : "مفيش عندي إعلانات في «" + area + "» دلوقتي — مش من المناطق اللي عندي فيها إعلانات. تحب أدور في منطقة قريبة؟" });
+        blocks.push({ t: "chips", v: known ? ["ضيف " + area, "شوف كل العقارات"] : allAreas().slice(0, 4).concat(["شوف كل العقارات"]) });
       }
       return { blocks: blocks };
     }
@@ -1757,8 +1768,8 @@
     if (intent === "apts") {
       if (!APT) return loadApts().then(function () { return respond(text); });
       S.intent = "apts";
-      S.slots = { area: parseArea(t), deal: parseDeal(t), max: (parseBudget(t) || {}).max || null, rooms: parseRooms(t) };
-      if (!S.slots.area && prefs.area && !parseArea(t)) S.slots.area = prefs.area;
+      S.slots = { area: parseArea(t) || parseAreaNamed(t), deal: parseDeal(t), max: (parseBudget(t) || {}).max || null, rooms: parseRooms(t) };
+      if (!S.slots.area && prefs.area) S.slots.area = prefs.area;
       return Promise.resolve(aptsAnswer(S.slots));
     }
     if (intent === "govjobs") { S.intent = "civic"; return Promise.resolve(civicAnswer("govjobs", cleanQuery(t))); }
