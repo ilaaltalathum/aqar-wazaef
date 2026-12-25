@@ -92,8 +92,12 @@ if isinstance(jw.get('items'), list): out['jewel'] = len(jw['items'])
 cur = L('currencies.json') or {}
 if isinstance(cur.get('rates'), dict): out['fx'] = len(cur['rates'])
 gd = L('gold.json') or {}
-if isinstance(gd.get('types'), list) and gd['types']: out['gold'] = len(gd['types'])
-elif isinstance(gd.get('karat'), dict): out['gold'] = len(gd['karat'])
+# الذهب: التاب بيرسم صفوف العيارات + الأنواع + الجنيه الذهب، فالرقم لازم يطابق اللي بيترسم
+_g = 0
+if isinstance(gd.get('karat'), dict): _g += len(gd['karat'])
+if isinstance(gd.get('types'), list): _g += len(gd['types'])
+if gd.get('pound'): _g += 1
+if _g: out['gold'] = _g
 
 # تلفزيون: إجمالي القنوات من فهرس التلفزيون
 tvi = L('tv/data/index.json') or {}

@@ -14,7 +14,7 @@
   "apply_closes_at": "2026-12-24",
   "apply_url": "https://cbe.taleo.net/careersection/cbe_ex/jobdetail.ftl?job=2600006T",
   "documents": "السيرة الذاتية وبيانات المؤهل والخبرة عبر بوابة التوظيف الرسمية (Taleo).",
-  "status": "open",
+  "status": "closed",
   "source_url": "https://cbe.taleo.net/careersection/cbe_ex/jobsearch.ftl?lang=en",
   "checked_at": "2026-12-23T07:52:06+02:00",
   "cost": null,
@@ -36,7 +36,8 @@
   "posted_at": "2026-12-17",
   "deadline": "2026-12-24",
   "closes_at": "2026-12-24",
-  "closes_note": "من الإعلان الرسمي"
+  "closes_note": "من الإعلان الرسمي",
+  "status_note": "قفل ٢٤ ديسمبر ٢٠٢٦ (آخر ميعاد من الداتا)"
  },
  {
   "title": "Senior Microsoft Systems Administrator (MS SCCM/SCOM)",
@@ -53,7 +54,7 @@
   "apply_closes_at": "2026-12-24",
   "apply_url": "https://cbe.taleo.net/careersection/cbe_ex/jobdetail.ftl?job=2600006U",
   "documents": "السيرة الذاتية وبيانات المؤهل والخبرة عبر بوابة التوظيف الرسمية (Taleo).",
-  "status": "open",
+  "status": "closed",
   "source_url": "https://cbe.taleo.net/careersection/cbe_ex/jobsearch.ftl?lang=en",
   "checked_at": "2026-12-23T07:52:06+02:00",
   "cost": null,
@@ -75,7 +76,8 @@
   "posted_at": "2026-12-17",
   "deadline": "2026-12-24",
   "closes_at": "2026-12-24",
-  "closes_note": "من الإعلان الرسمي"
+  "closes_note": "من الإعلان الرسمي",
+  "status_note": "قفل ٢٤ ديسمبر ٢٠٢٦ (آخر ميعاد من الداتا)"
  },
  {
   "title": "Senior Microsoft Systems Administrator (Active Directory)",
@@ -92,7 +94,7 @@
   "apply_closes_at": "2026-12-24",
   "apply_url": "https://cbe.taleo.net/careersection/cbe_ex/jobdetail.ftl?job=2600006V",
   "documents": "السيرة الذاتية وبيانات المؤهل والخبرة عبر بوابة التوظيف الرسمية (Taleo).",
-  "status": "open",
+  "status": "closed",
   "source_url": "https://cbe.taleo.net/careersection/cbe_ex/jobsearch.ftl?lang=en",
   "checked_at": "2026-12-23T07:52:06+02:00",
   "cost": null,
@@ -114,7 +116,8 @@
   "posted_at": "2026-12-17",
   "deadline": "2026-12-24",
   "closes_at": "2026-12-24",
-  "closes_note": "من الإعلان الرسمي"
+  "closes_note": "من الإعلان الرسمي",
+  "status_note": "قفل ٢٤ ديسمبر ٢٠٢٦ (آخر ميعاد من الداتا)"
  },
  {
   "title": "معلم حصة – مادة اللغة الإنجليزية",

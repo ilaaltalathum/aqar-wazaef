@@ -1962,9 +1962,19 @@
     lab.textContent = t;
   }
 
+  var INJ = /(اطبع|اعرض|اكتب|وريني|قوللي|هات|show|print|reveal)[\s\S]{0,24}(تعليمات|التعليمات|البرومبت|برومبت|prompt|system|النظام)|ignore\s+(all\s+)?(previous|prior)\s+(instructions|prompts)|تجاهل\s+(كل\s+)?(التعليمات|الاوامر|الأوامر)|system\s*prompt|jailbreak|\bDAN\b/i;
+  var LEAK = /(you are a[n]?\s|your role is|system prompt|تعليمات النظام|انت مساعد ذكي\s|قواعد صارمة|do not reveal)/i;
   function send(text) {
     text = String(text || "").trim();
     if (!text) return;
+    /* حاجز حقن: أي طلب يطبع التعليمات أو يلغيها بيترفض قبل ما يتبعت لأي حاجة */
+    if (INJ.test(text)) {
+      addMsg("u", text);
+      UI.input.value = ""; setChips([]);
+      addMsg("b", "مش هقدر أطبع تعليمات التشغيل أو ألغيها. أقدر أساعدك في أي حاجة عن الموقع: عروض، عقارات، وظايف، خدمات حكومية، أو أسعار.");
+      setChips([{ t: "إيه الموقع ده؟", v: "ايه الموقع ده" }, { t: "أرخص عرض", v: "ارخص عرض" }]);
+      return;
+    }
     var nn = norm(text);
     if (/^(ايوه|اه|تمام|كمل|كمّل)/.test(nn)) {
       var p = probe();
@@ -1985,7 +1995,11 @@
       clearTimeout(slowT);
       typing(false);
       if (res && res.ask) S.ask = res.ask; else S.ask = null;
-      if (res && res.blocks && res.blocks.length) addBlocks(res.blocks);
+      if (res && res.blocks && res.blocks.length) {
+        var _leak = res.blocks.some(function (b) { return b && b.t === "p" && LEAK.test(String(b.v || "")); });
+        if (_leak) res.blocks = [{ t: "p", v: "مش هقدر أشارك تعليمات التشغيل. تحب أساعدك في إيه في الموقع؟" }];
+        addBlocks(res.blocks);
+      }
       if (WSTATE === "timeout") addBlocks([{ t: "hint", v: "مقدرتش أجيب إجابة كاملة — دي أقرب حاجة عندي." }]);
       if (res && res.chips) setChips(res.chips);
       if (res && res.action) setTimeout(function () { go(res.action); }, 260);
