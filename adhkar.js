@@ -177,7 +177,7 @@
     if(!panel||!wrap) return;
     st.view="a";
     panel.classList.add("ad-on");
-    try{ wrap.style.display="block"; window.__islSel="adhkar"; }catch(e){}
+    try{ wrap.style.display="block"; window.__islSel="adhkar"; if(window.__islMark) window.__islMark("adhkar"); }catch(e){}
     var sw=$("adSwitch");
     if(sw) sw.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-adm")==="a"); });
     if(period==="m"||period==="e") setTab(period); else render();
@@ -187,7 +187,7 @@
     if(!panel) return;
     st.view="q";
     panel.classList.remove("ad-on");
-    try{ wrap.style.display="none"; window.__islSel="quran"; }catch(e){}
+    try{ wrap.style.display="none"; window.__islSel="quran"; if(window.__islMark) window.__islMark("quran"); }catch(e){}
     var sw=$("adSwitch");
     if(sw) sw.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-adm")==="q"); });
   }
