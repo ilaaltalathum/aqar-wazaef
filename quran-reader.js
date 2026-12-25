@@ -84,6 +84,7 @@
 
   var S = {
     mode: 'read',
+    kind: 'all',
     idx: null,
     reciters: null,
     recitersErr: false,
@@ -327,6 +328,7 @@
       + '    <div class="qr-status" id="qrRecCount" style="margin:0 0 6px">—</div>'
       + '    <div class="qr-listwrap"><div class="qr-list" id="qrRecList" role="listbox" aria-label="قايمة الشيوخ" tabindex="0"></div><i class="qr-sb" id="qrRecSb" aria-hidden="true"></i></div>'
       + '    <div class="qr-lbl">٢) السورة</div>'
+      + '    <select class="qr-sel" id="qrKind" aria-label="مكية أو مدنية"><option value="all">مكية ومدنية</option><option value="meccan">مكية</option><option value="medinan">مدنية</option></select>'
       + '    <select class="qr-sel" id="qrSurah" aria-label="السورة"></select>'
       + '    <div class="qr-status" id="qrSurahCount" style="margin:0 0 6px">—</div>'
       + '    <div class="qr-acts"><button class="qr-btn p" id="qrPlaySurah" type="button">▶ تشغيل السورة</button><span class="qr-time" id="qrTime">٠:٠٠</span></div>'
@@ -451,6 +453,7 @@
     U.memoStart = $('#qrMemoStart', root); U.memoStop = $('#qrMemoStop', root); U.memoRec = $('#qrMemoRec', root);
     U.memoProg = $('#qrMemoProg', root); U.memoBar = $('#qrMemoBar', root);
     U.memoText = $('#qrMemoText', root); U.memoToggle = $('#qrMemoToggle', root); U.memoStatus = $('#qrMemoStatus', root);
+    U.kind = $('#qrKind', root);
     U.eds = $('#qrEds', root); U.filters = $('#qrFilters', root); U.filterBox = $('#qrFilterBox', root);
     U.pageImg = $('#qrPageImg', root); U.pageSt = $('#qrPageSt', root); U.pageNum = $('#qrPageNum', root);
     U.zoomIn = $('#qrZoomIn', root); U.zoomOut = $('#qrZoomOut', root); U.zoomLbl = $('#qrZoomLbl', root);
@@ -461,6 +464,16 @@
 
     Array.prototype.forEach.call(U.tabs, function (b) {
       b.addEventListener('click', function () { setMode(b.getAttribute('data-m')); });
+    });
+    if (U.kind) U.kind.addEventListener('change', function () {
+      S.kind = this.value;
+      var first = (S.idx ? S.idx.surahs : []).filter(function (s) {
+        if (S.kind === 'all') return true;
+        var ty = String(s.type || '').toLowerCase();
+        return S.kind === 'meccan' ? ty.indexOf('mecc') === 0 : ty.indexOf('medin') === 0;
+      })[0];
+      if (first) S.surah = Number(first.n);
+      paintSurahSelect(); paintAyahText();
     });
     Array.prototype.forEach.call(root.querySelectorAll('.qr-jb'), function (b) {
       b.addEventListener('click', function () {
@@ -686,7 +699,10 @@
   function paintSurahSelect() {
     var avail = riwayahSurahs();
     var opts = (S.idx ? S.idx.surahs : []).filter(function (s) {
-      return !avail || avail.indexOf(Number(s.n)) >= 0;
+      if (avail && avail.indexOf(Number(s.n)) < 0) return false;
+      if (S.kind === 'all') return true;
+      var ty = String(s.type || '').toLowerCase();
+      return S.kind === 'meccan' ? (ty.indexOf('mecc') === 0 || ty.indexOf('مك') === 0) : (ty.indexOf('medin') === 0 || ty.indexOf('مدن') === 0);
     }).map(function (s) {
       return '<option value="' + s.n + '"' + (s.n === S.surah ? ' selected' : '') + '>'
         + ar(s.n) + ' — ' + esc(s.ar.replace(/^سُورَةُ\s*/, '')) + ' (' + ar(s.ayat) + ')</option>';
