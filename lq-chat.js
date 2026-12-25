@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.15";
+  var V = "1.17";
 
   var CFG = {
     name: "لاقي",
@@ -358,6 +358,48 @@
       stores: Object.keys(stores), raw: tier, tier: tname,
       store: pq.store, qty: pq.qty, fam: pq.fam, tokens: pq.tokens
     };
+  }
+
+  /* ------------------------------------------- أعداد إسلامية من ملفاتها */
+  var ADHKAR = null, HADBOOKS = null, ISL_P = null;
+  var ADHKAR_URL = "https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/data/adhkar-audio.json";
+  var HADITH_URL = "https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/data/hadith/manifest.json";
+  function loadIslamicNums() {
+    if (ISL_P) return ISL_P;
+    /* fetch واحد بس مش مضمون: الموقع نفسه بيقرا نفس ملف الأذكار، والرد بيتشارك فبيبقى مقروء.
+       فبنحاول، ولو الجسم مقروء أو فشل نجيب نسخة بكاش-باستر. */
+    function grab(u) {
+      function one(url) {
+        return fetch(url, { cache: "force-cache" }).then(function (r) {
+          if (!r || !r.ok) throw new Error("bad " + (r && r.status));
+          if (r.bodyUsed) throw new Error("used");
+          return r.json();
+        });
+      }
+      return one(u).catch(function () {
+        return one(u + (u.indexOf("?") < 0 ? "?" : "&") + "cb=" + Date.now());
+      }).catch(function () { return null; });
+    }
+    ISL_P = Promise.all([grab(ADHKAR_URL), grab(HADITH_URL)]).then(function (a) {
+      var ad = a[0], hb = a[1];
+      if (ad && ad.sections && ad.sections.length) {
+        var clips = 0;
+        ad.sections.forEach(function (x) { clips += (x.clips || []).length; });
+        ADHKAR = { sections: ad.sections.length, clips: clips };
+      }
+      if (hb && hb.books && hb.books.length) HADBOOKS = hb.books.length;
+      return { adhkar: ADHKAR, books: HADBOOKS };
+    });
+    return ISL_P;
+  }
+  /* الأرقام الصغيرة بالكلام — «٩» في الخط ده بتتقري زي «٠» */
+  function wordNum(n) {
+    var w = { 1: "واحد", 2: "اتنين", 3: "تلاتة", 4: "أربعة", 5: "خمسة", 6: "ستة", 7: "سبعة", 8: "تمانية", 9: "تسعة", 10: "عشرة" };
+    return w[+n] || fmt(n);
+  }
+  function wordNumF(n) {
+    var w = { 1: "واحدة", 2: "اتنين", 3: "تلاتة", 4: "أربعة", 5: "خمس", 6: "ست", 7: "سبع", 8: "تمن", 9: "تسع", 10: "عشر" };
+    return w[+n] || fmt(n);
   }
 
   /* ------------------------------------------------------------ مستعمل */
@@ -1178,7 +1220,7 @@
   }
 
   function aboutAnswer() {
-    return Promise.all([loadCivic(), loadApts().catch(function () { return null; }), (IX ? Promise.resolve(IX) : loadOffers().catch(function () { return null; }))]).then(function (a) {
+    return Promise.all([loadCivic(), loadApts().catch(function () { return null; }), (IX ? Promise.resolve(IX) : loadOffers().catch(function () { return null; })), loadIslamicNums().catch(function () { return {}; })]).then(function (a) {
       var c = a[0], counts = {}, apt = a[1];
       (function () {
         var src = c.counts || {};
@@ -1207,6 +1249,15 @@
       }
       /* كل صف بيظهر بس لو رقمه موجود في counts.json — مفيش رقم محسوب من الداتا */
       var rows = [];
+      /* إسلامي: كل رقم من مصدره — مفيش رقم مكتوب بالإيد */
+      var isl = a[3] || {};
+      var books = isl.books || null, adh = isl.adhkar || null;
+      if (counts.quran != null && !isNaN(counts.quran) && +counts.quran > 0) rows.push(["القرآن", fmt(+counts.quran) + " سورة"]);
+      if (counts.hadith != null && !isNaN(counts.hadith) && +counts.hadith > 0) {
+        rows.push(["الأحاديث", fmt(+counts.hadith) + " حديث" + (books ? " في " + wordNumF(books) + " كتب" : "")]);
+      }
+      if (adh) rows.push(["الأذكار", fmt(adh.sections) + " قسم · " + fmt(adh.clips) + " مقطع"]);
+      if (counts.adhan != null && !isNaN(counts.adhan) && +counts.adhan > 0) rows.push(["الأذان", wordNumF(counts.adhan) + " صلوات"]);
       if (offers != null || storesN != null) rows.push(["العروض", (offers == null ? "مش متاح دلوقتي" : fmt(offers) + " صنف") + (storesN == null ? "" : " من " + fmt(storesN) + " متجر")]);
       if (aptsN != null) rows.push(["العقارات", fmt(aptsN) + " إعلان"]);
       if (counts.jobs != null && !isNaN(counts.jobs)) rows.push(["الوظايف", fmt(+counts.jobs) + " وظيفة"]);
