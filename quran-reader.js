@@ -311,7 +311,8 @@
   var U = {};
   function build(root) {
     root.className = 'qr';
-    root.innerHTML = ''
+    /* المحتوى بقى مكتوب في الـHTML — لو موجود منبنيهوش تاني (hydrate بس) */
+    if (!root.querySelector('.qr-tabs')) root.innerHTML = ''
       + '<div class="qr-tabs" role="tablist">'
       + '  <button class="qr-tab" role="tab" data-m="read" aria-selected="true">مقروء</button>'
       + '  <button class="qr-tab" role="tab" data-m="listen" aria-selected="false">مسموع</button>'
