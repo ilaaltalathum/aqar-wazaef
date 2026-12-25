@@ -14,6 +14,16 @@ try:
     _sp.check_call([sys.executable, 'make_counts.py'], stdout=_sp.DEVNULL)
 except Exception as _e:
     print('WARN: make_counts failed:', _e)
+# (٠) بوابة JS: أي سكريبت داخلي أو ملف .js خارجي فيه خطأ صياغة = البيلد يفشل (ممنوع نرفع كود مكسور)
+try:
+    _g = subprocess.run([sys.executable, 'jsgate.py'], capture_output=True, text=True)
+    print((_g.stdout or '').strip())
+    if _g.returncode != 0:
+        print('FAIL: بوابة JS رفضت البيلد — شوف الرسالة فوق ومترفعش.')
+        sys.exit(1)
+except FileNotFoundError:
+    pass
+
 src = io.open('index.html', encoding='utf-8').read()
 h = hashlib.sha1((src + commit + now.isoformat()).encode('utf-8')).hexdigest()[:6]
 build_id = now.strftime('%Y-%m-%d-%H%M') + '-' + h
