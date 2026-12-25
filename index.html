@@ -943,9 +943,11 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-25-2350-900d66">
+<link rel="manifest" href="manifest.json?v=2026-12-25-2356-168d71">
 <style id="hdr-date-radio-css">
-  .clockdate{font-variant-numeric:tabular-nums;font-weight:800;font-size:.78rem;white-space:nowrap;direction:rtl;unicode-bidi:isolate}
+  .clockdate{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:800;font-size:.78rem;white-space:nowrap;direction:rtl;unicode-bidi:isolate;border:0;background:transparent;color:inherit;padding:2px 4px;border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .clockdate:active{background:rgba(255,255,255,.22)}
+  #pbDate{display:none !important}
   .hdrradio{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0;flex:0 0 auto}
   .hdrradio:active{background:rgba(255,255,255,.28)}
   .hdrradio.on{background:#fff;color:#0b4f4a;border-color:#fff}
@@ -1216,11 +1218,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-2350-900d66">
-<script src="theme-studio.js?v=2026-12-25-2350-900d66" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-2350-900d66">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-2350-900d66">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-25-2350-900d66">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-2356-168d71">
+<script src="theme-studio.js?v=2026-12-25-2356-168d71" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-2356-168d71">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-2356-168d71">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-25-2356-168d71">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1292,7 +1294,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 </div>
 <div id="prayerBar" aria-label="مواقيت الصلاة">
   <span id="pbClock" class="pbclock">--:--</span>
-  <span id="clockDate" class="clockdate" aria-live="off">—</span>
+  <button type="button" id="clockDate" class="clockdate" aria-live="off" title="بدّل التاريخ: ميلادي / هجري / قبطي">—</button>
   <span class="pbsep">·</span>
   <button type="button" id="pbDate" class="pbdate" aria-label="التاريخ الميلادي والهجري والقبطي" aria-expanded="false">—</button>
   <span id="pbNext" class="pbnext">مواقيت الصلاة…</span>
@@ -1984,7 +1986,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-25-2350-900d66";
+  var BUILD = "2026-12-25-2356-168d71";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -10831,11 +10833,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-25-2350-900d66" defer></script>
-<script src="adhan/adhan.js?v=2026-12-25-2350-900d66" defer></script>
-<script src="adhkar.js?v=2026-12-25-2350-900d66" defer></script>
-<script src="gold_freshness.js?v=2026-12-25-2350-900d66" defer></script>
-<script src="quran-reader.js?v=2026-12-25-2350-900d66" defer></script>
+<script src="lq-chat.js?v=2026-12-25-2356-168d71" defer></script>
+<script src="adhan/adhan.js?v=2026-12-25-2356-168d71" defer></script>
+<script src="adhkar.js?v=2026-12-25-2356-168d71" defer></script>
+<script src="gold_freshness.js?v=2026-12-25-2356-168d71" defer></script>
+<script src="quran-reader.js?v=2026-12-25-2356-168d71" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -11690,7 +11692,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-25-2350-900d66" defer></script>
+<script src="tv.js?v=2026-12-25-2356-168d71" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -11745,7 +11747,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-25-2350-900d66"></script>
+<script src="ruqyah-section.js?v=2026-12-25-2356-168d71"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-inline-end:8px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -11981,9 +11983,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-2350-900d66">
-<script src="ph.js?v=2026-12-25-2350-900d66"></script>
-<script src="deadlinks.js?v=2026-12-25-2350-900d66" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-2356-168d71">
+<script src="ph.js?v=2026-12-25-2356-168d71"></script>
+<script src="deadlinks.js?v=2026-12-25-2356-168d71" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -12023,7 +12025,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-25-2350-900d66" defer></script>
+<script src="aqar-fix.js?v=2026-12-25-2356-168d71" defer></script>
 <div id="fuelSheet" role="dialog" aria-modal="true" aria-label="أسعار الوقود">
   <div class="fBox">
     <div class="fHead"><b>أسعار الوقود</b><button type="button" class="fX" id="fX" aria-label="إغلاق">✕</button></div>
@@ -13372,15 +13374,50 @@ html[data-theme="dark"] #goldSheet .gNote{color:#f4c98a}
   var MONTHS_AR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   var MONTHS_EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
-  /* ---------- ١) التاريخ أفقي جنب الساعة ---------- */
+  /* ---------- ١) التاريخ أفقي جنب الساعة — زرار يبدّل ميلادي/هجري/قبطي ---------- */
   var dateEl=document.getElementById("clockDate");
+  var HIJ=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+  var COP=["توت","بابه","هاتور","كيهك","طوبة","أمشير","برمهات","برمودة","بشنس","بؤونة","أبيب","مسرى","النسئ"];
+  var MODES=["greg","hijri","coptic"];
+  var MODE_NAMES={greg:"ميلادي",hijri:"هجري",coptic:"قبطي"};
+  function mode(){ try{ var m=localStorage.getItem("aq_date_mode")||"greg"; return MODES.indexOf(m)>=0?m:"greg"; }catch(e){ return "greg"; } }
+  function partsOf(d,cal){
+    try{
+      var f=new Intl.DateTimeFormat("en-u-ca-"+cal,{day:"numeric",month:"numeric",year:"numeric",timeZone:"Africa/Cairo"});
+      var o={}; f.formatToParts(d).forEach(function(p){ o[p.type]=p.value; });
+      return {d:parseInt(o.day,10),m:parseInt(o.month,10),y:parseInt(o.year,10)};
+    }catch(e){ return null; }
+  }
   function paintDate(){
     if(!dateEl) return;
-    var d=new Date();
-    var m=isEN()?MONTHS_EN[d.getMonth()]:MONTHS_AR[d.getMonth()];
-    dateEl.textContent="· "+(isEN()?(d.getDate()+" "+m):(ar(d.getDate())+" "+m));
-    dateEl.setAttribute("title",d.toLocaleDateString(isEN()?"en-GB":"ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}));
+    var d=new Date(), m=mode(), txt="", full="";
+    if(m==="greg"){
+      var mo=isEN()?MONTHS_EN[d.getMonth()]:MONTHS_AR[d.getMonth()];
+      txt=isEN()?(d.getDate()+" "+mo):(ar(d.getDate())+" "+mo);
+      full=d.toLocaleDateString(isEN()?"en-GB":"ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    } else if(m==="hijri"){
+      var h=partsOf(d,"islamic-umalqura");
+      txt=h?(ar(h.d)+" "+(HIJ[h.m-1]||"")):"—";
+      full=h?(ar(h.d)+" "+(HIJ[h.m-1]||"")+" "+ar(h.y)+" هـ"):"—";
+    } else {
+      var c=partsOf(d,"coptic");
+      txt=c?(ar(c.d)+" "+(COP[c.m-1]||"")):"—";
+      full=c?(ar(c.d)+" "+(COP[c.m-1]||"")+" "+ar(c.y)+" ق"):"—";
+    }
+    dateEl.textContent="· "+txt;
+    dateEl.setAttribute("data-mode",m);
+    dateEl.setAttribute("aria-label","التاريخ "+MODE_NAMES[m]+": "+full+" — اضغط للتبديل");
+    dateEl.setAttribute("title",full+" ("+MODE_NAMES[m]+") — اضغط للتبديل");
   }
+  if(dateEl){
+    dateEl.addEventListener("click",function(){
+      var i=MODES.indexOf(mode());
+      var nx=MODES[(i+1)%MODES.length];
+      try{ localStorage.setItem("aq_date_mode",nx); }catch(e){}
+      paintDate();
+    });
+  }
+  window.addEventListener("aq-lang",function(){ paintDate(); });
   paintDate(); setInterval(paintDate,30000);
 
   /* ---------- ٢) أيقونة الراديو في الهيدر ---------- */
