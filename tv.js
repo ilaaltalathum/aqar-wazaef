@@ -412,7 +412,7 @@
       var s = chanState(r);
       var logo = r.g ? '<img src="' + esc(r.g) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">'
                      : '<span class="ph">' + esc((r.n || '?').slice(0, 1)) + '</span>';
-      var badge = s.on ? '<span class="badge on">شغالة</span>' : (s.any ? '<span class="badge off">مش بترد</span>' : '<span class="badge no">مفيش لينك مباشر</span>');
+      var badge = s.on ? '<span class="badge on">شغالة</span>' : (s.any ? '<span class="badge off">واقف</span>' : '<span class="badge no">مفيش لينك مباشر</span>');
       if (r.p) badge = '<span class="badge off">بث مدفوع — مش متاح</span>';
       var acts = '';
       if (r.p) {
@@ -502,7 +502,7 @@
       SPCH.on + ' شغالة من ' + SPCH.total + ' قناة رياضية</span></div>';
     show.forEach(function (x) {
       var bd = x.p ? '<span class="badge off">بث مدفوع — مش متاح</span>'
-        : (x.st === 'on' ? '<span class="badge on">شغالة</span>' : (x.st === 'dead' ? '<span class="badge off">مش بترد</span>' : '<span class="badge no">مفيش لينك مباشر</span>'));
+        : (x.st === 'on' ? '<span class="badge on">شغالة</span>' : (x.st === 'dead' ? '<span class="badge off">واقف</span>' : '<span class="badge no">مفيش لينك مباشر</span>'));
       var acts = '';
       if (!x.p && x.st === 'on' && x.u) acts = '<a href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer">تاب جديد</a>';
       else if (x.w) acts = '<a href="' + esc(x.w) + '" target="_blank" rel="noopener noreferrer">موقع القناة</a>';
