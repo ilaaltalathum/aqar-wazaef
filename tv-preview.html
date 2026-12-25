@@ -934,7 +934,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-25-1011-26af54">
+<link rel="manifest" href="manifest.json?v=2026-12-25-1015-13eda2">
 <style id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
@@ -1183,10 +1183,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-1011-26af54">
-<script src="theme-studio.js?v=2026-12-25-1011-26af54" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-1011-26af54">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-1011-26af54">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-1015-13eda2">
+<script src="theme-studio.js?v=2026-12-25-1015-13eda2" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-1015-13eda2">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-1015-13eda2">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-25-1015-13eda2">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1857,7 +1858,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-25-1011-26af54";
+  var BUILD = "2026-12-25-1015-13eda2";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4367,7 +4368,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         throw e;
       });
   }
-  function metaLine(elId, asOf, src, url){
+  function metaLine(elId, asOf, src, url, readAt){
     var e=$(elId); if(!e) return;
     e.textContent="";
     e.appendChild(document.createTextNode("آخر تحديث: "+seenLabel(asOf)));
@@ -4379,7 +4380,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
         e.appendChild(a);
       } else { e.appendChild(document.createTextNode(srcAr(src))); }
     }
-    if(asOf){ var t=document.createElement("span"); t.textContent=" · مقروء "+seenLabel(asOf); t.style.cssText="opacity:.75"; e.appendChild(t); }
+    /* باتش ٥: «مقروء» تظهر بس لو وقتها مختلف عن «آخر تحديث» */
+    var _upd=seenLabel(asOf), _read=seenLabel(readAt||asOf);
+    if(_read && _read!==_upd){ var t=document.createElement("span"); t.textContent=" · مقروء "+_read; t.style.cssText="opacity:.75"; e.appendChild(t); }
   }
   function renderFxHist(){
     var host=$("fxHist"); if(!host) return;
@@ -10629,11 +10632,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-25-1011-26af54" defer></script>
-<script src="adhan/adhan.js?v=2026-12-25-1011-26af54" defer></script>
-<script src="adhkar.js?v=2026-12-25-1011-26af54" defer></script>
-<script src="gold_freshness.js?v=2026-12-25-1011-26af54" defer></script>
-<script src="quran-reader.js?v=2026-12-25-1011-26af54" defer></script>
+<script src="lq-chat.js?v=2026-12-25-1015-13eda2" defer></script>
+<script src="adhan/adhan.js?v=2026-12-25-1015-13eda2" defer></script>
+<script src="adhkar.js?v=2026-12-25-1015-13eda2" defer></script>
+<script src="gold_freshness.js?v=2026-12-25-1015-13eda2" defer></script>
+<script src="quran-reader.js?v=2026-12-25-1015-13eda2" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -11486,7 +11489,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-25-1011-26af54" defer></script>
+<script src="tv.js?v=2026-12-25-1015-13eda2" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -11541,7 +11544,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-25-1011-26af54"></script>
+<script src="ruqyah-section.js?v=2026-12-25-1015-13eda2"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-inline-end:8px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -11703,7 +11706,47 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-1011-26af54">
-<script src="aqar-fix.js?v=2026-12-25-1011-26af54" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-1015-13eda2">
+<script src="ph.js?v=2026-12-25-1015-13eda2"></script>
+<script>
+/* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
+(function(){
+  var busy=false;
+  function tabOf(el){ var p=el.closest?el.closest('[id^="panel-"]'):null; return p?p.id.replace('panel-',''):''; }
+  function nameOf(card){
+    try{
+      var t=card.querySelector('.ititle,.ctitle,h3,h4');
+      if(t&&t.textContent.trim()) return t.textContent.trim();
+      var o=card.querySelector('.ostore');
+      if(o&&o.textContent.trim()) return o.textContent.trim();
+    }catch(e){}
+    return '';
+  }
+  function pass(){
+    if(busy||typeof window.phBlock!=="function") return;
+    busy=true;
+    try{
+      var nodes=document.querySelectorAll('.noph');
+      for(var i=0;i<nodes.length;i++){
+        var el=nodes[i];
+        if(el.__ph) continue;
+        el.__ph=1;
+        var card=el.closest?el.closest('.card'):el.parentNode;
+        var h=Math.round(el.getBoundingClientRect().height)||150;
+        var b=null;
+        try{ b=window.phBlock({name:nameOf(card||el), tab:tabOf(el), h:h, small:h<=150}); }catch(e){ b=null; }
+        if(b&&el.parentNode){ b.setAttribute('data-ph-upgraded','1'); el.parentNode.replaceChild(b,el); }
+      }
+    }catch(e){}
+    busy=false;
+  }
+  function debounce(){ clearTimeout(window.__phT); window.__phT=setTimeout(pass,220); }
+  document.addEventListener('DOMContentLoaded',debounce);
+  document.addEventListener('click',debounce,true);
+  try{ new MutationObserver(debounce).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  setTimeout(pass,1200); setTimeout(pass,3000);
+})();
+</script>
+<script src="aqar-fix.js?v=2026-12-25-1015-13eda2" defer></script>
 </body>
 </html>
