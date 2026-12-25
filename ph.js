@@ -38,6 +38,11 @@
     }
     var t=out.join(' ');
     if (t.length>max){ t=t.slice(0,max).replace(/\s+\S*$/,''); }
+    /* لو الاسم اتقطع جوّه قوس مفتوح، نرجّع لآخر كلمة كاملة قبل القوس */
+    var op=(t.match(/[\(\[\{«]/g)||[]).length, cl=(t.match(/[\)\]\}»]/g)||[]).length;
+    if (op>cl){ var cut=t.search(/[\(\[\{«][^\)\]\}»]*$/); if (cut>0) t=t.slice(0,cut); }
+    t=t.replace(/[\s\-–—،,.:؛;]+$/,'').trim();
+    if (!t) t=w[i]||w[0]||'';
     return t;
   }
   window.phBlock = function(opts){
