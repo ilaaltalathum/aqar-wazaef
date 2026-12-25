@@ -410,7 +410,7 @@
     h += '<div class="tvgrid">';
     show.forEach(function (r, i) {
       var s = chanState(r);
-      var logo = r.g ? '<img src="' + esc(r.g) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">'
+      var logo = r.g ? '<img src="' + esc(r.g) + '" alt="" loading="lazy" referrerpolicy="no-referrer"' + (r.lc ? ' class="lc"' : '') + ' onerror="this.style.visibility=\'hidden\'">'
                      : '<span class="ph">' + esc((r.n || '?').slice(0, 1)) + '</span>';
       var badge = s.on ? '<span class="badge on">شغالة</span>' : (s.any ? '<span class="badge off">واقف</span>' : '<span class="badge no">مفيش لينك مباشر</span>');
       if (r.p) badge = '<span class="badge off">بث مدفوع — مش متاح</span>';

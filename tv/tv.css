@@ -84,3 +84,6 @@ html.tv-active #panel-tv{display:block !important}
 #panel-tv.playing{padding-bottom:min(58vh,480px)}
 #panel-tv .tvplay{bottom:calc(62px + env(safe-area-inset-bottom))}
 @media(min-width:900px){#panel-tv .tvplay{inset-inline:auto;right:16px;left:16px;border-radius:16px;bottom:16px}}
+
+/* لوجو فاتح: شريحة غامقة وراه عشان يبان */
+.tvc img.lc{background:#0f172a;padding:3px;border-radius:8px;box-sizing:border-box}
