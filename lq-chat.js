@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.14";
+  var V = "1.15";
 
   var CFG = {
     name: "لاقي",
@@ -1733,8 +1733,12 @@
     }
     if (S.intent === "apts") {
       if (!APT) return loadApts().then(function () { return respond(text); });
-      var ar = parseArea(t);
-      if (ar && ar !== S.slots.area) { S.slots.area = ar; return Promise.resolve(aptsAnswer(S.slots)); }
+      var ar = parseArea(t) || parseAreaNamed(t);
+      if (ar && ar !== S.slots.area) {
+        /* منطقة جديدة: نعيد بناء كل الخانات من الرسالة نفسها بدل ما نورّث منطقة السؤال اللي فات */
+        S.slots = { area: ar, deal: parseDeal(t), max: (parseBudget(t) || {}).max || null, rooms: parseRooms(t) };
+        return Promise.resolve(aptsAnswer(S.slots));
+      }
       var dl = parseDeal(t);
       if (dl) { S.slots.deal = dl; return Promise.resolve(aptsAnswer(S.slots)); }
       var bb = parseBudget(t);
