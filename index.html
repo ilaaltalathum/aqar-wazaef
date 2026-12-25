@@ -934,7 +934,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-25-1527-d126fd">
+<link rel="manifest" href="manifest.json?v=2026-12-25-1530-e8bf22">
 <style id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
@@ -1183,11 +1183,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-1527-d126fd">
-<script src="theme-studio.js?v=2026-12-25-1527-d126fd" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-1527-d126fd">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-1527-d126fd">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-25-1527-d126fd">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-25-1530-e8bf22">
+<script src="theme-studio.js?v=2026-12-25-1530-e8bf22" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-25-1530-e8bf22">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-25-1530-e8bf22">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-25-1530-e8bf22">
 </head>
 <body>
 <header class="top" id="hdr">
@@ -1858,7 +1858,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-25-1527-d126fd";
+  var BUILD = "2026-12-25-1530-e8bf22";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -9494,11 +9494,6 @@ var FXOFF=(function(){
           +'<span class="qic" aria-hidden="true">▶</span><span class="qtxt">'+esc(T("استمع","Listen"))+'</span></button>'
           +'<span class="qstat" data-role="stat" aria-live="polite"></span>'
           +'<span class="qdur" data-role="dur">'+(d?fmtTime(d):"—")+'</span></div>');
-        h.push('<div class="qmore" data-role="more" hidden>'
-          +'<input type="range" class="qseek" data-act="seek" data-n="'+n+'" min="0" max="1000" step="1" value="0" aria-label="'+esc(T("شريط التقدم","Seek"))+'">'
-          +'<div class="qfoot"><span class="qwho" data-role="who">'+esc(nm(CUR))+' · '+esc(nm(s))+'</span>'
-          +'<a class="qdl" href="'+esc(url)+'" target="_blank" rel="noopener" download="'+pad3(n)+'.mp3">'+esc(T("تحميل","Download"))+' ⤓</a></div>'
-          +'</div>');
       } else {
         h.push('<div class="qna">'+esc(T("التلاوة مش متاحة للقارئ ده","Recitation not available for this reciter"))+'</div>');
       }
@@ -9536,8 +9531,7 @@ var FXOFF=(function(){
   function paintCard(n,kind,msg){
     var c=cardOf(n); if(!c) return;
     var st=c.querySelector('[data-role="stat"]'), btn=c.querySelector('[data-act="play"]'),
-        txt=btn?btn.querySelector(".qtxt"):null, ic=btn?btn.querySelector(".qic"):null, more=c.querySelector('[data-role="more"]');
-    if(more) more.hidden=false;
+        txt=btn?btn.querySelector(".qtxt"):null, ic=btn?btn.querySelector(".qic"):null;
     if(btn) btn.classList.toggle("on",(kind==="play"||kind==="load"));
     if(txt) txt.textContent=(kind==="play"||kind==="load")?T("وقف","Stop"):(kind==="pause"?T("كمّل","Resume"):T("استمع","Listen"));
     if(ic) ic.textContent=(kind==="play"||kind==="load")?"■":"▶";
@@ -9554,42 +9548,47 @@ var FXOFF=(function(){
   function paintTime(){
     if(!ST.n) return;
     var c=cardOf(ST.n); if(!c) return;
-    var el=c.querySelector('[data-role="dur"]'), seek=c.querySelector(".qseek");
+    var el=c.querySelector('[data-role="dur"]');
     var d=AUD&&isFinite(AUD.duration)&&AUD.duration>0?AUD.duration:durOf(CUR,ST.n);
-    var t=AUD&&isFinite(AUD.currentTime)?AUD.currentTime:0;
-    if(el) el.textContent=(t>0.2&&d>0)?(fmtTime(t)+" / "+fmtTime(d)):(d>0?fmtTime(d):"—");
-    if(seek&&d>0&&!DRAG){
-      var pct=Math.min(100,Math.max(0,t/d*100));
-      seek.value=Math.round(pct*10);
-      seek.style.setProperty("--p",pct.toFixed(1)+"%");
-    }
+    if(el) el.textContent=(d>0?fmtTime(d):"—");
   }
   function ensureAudio(){
     if(AUD) return AUD;
+    var shared=document.getElementById("aqAudio");
+    if(shared && !shared.__islBound){
+      shared.__islBound=true;
+      AUD=shared;
+      bindAudio();
+      return AUD;
+    }
     AUD=document.createElement("audio");
     AUD.id="islAudio";
     AUD.preload="none";
     AUD.setAttribute("playsinline","");
     AUD.style.display="none";
-    AUD.addEventListener("loadedmetadata",function(){
+    bindAudio();
+    document.body.appendChild(AUD);
+    return AUD;
+  }
+  function bindAudio(){
+    var a=AUD; if(!a) return;
+    a.addEventListener("loadedmetadata",function(){
       if(!ST.n||!AUD) return;
       if(isFinite(AUD.duration)&&AUD.duration>0){ setDur(CUR,ST.n,AUD.duration); paintTime(); }
     });
-    AUD.addEventListener("canplay",function(){ if(ST.n&&ST.state==="load") setState("play"); });
-    AUD.addEventListener("playing",function(){ if(ST.n) setState("play"); });
-    AUD.addEventListener("waiting",function(){ if(ST.n&&ST.state==="play") setState("load"); });
-    AUD.addEventListener("timeupdate",function(){ if(ST.n) paintTime(); });
-    AUD.addEventListener("pause",function(){ if(ST.n&&!SW&&ST.state==="play") setState("pause"); });
-    AUD.addEventListener("ended",function(){ if(ST.n){ ST.state="idle"; paintCard(ST.n,"idle"); paintTime(); } });
-    AUD.addEventListener("error",function(){ if(ST.n) setState("err"); });
-    document.body.appendChild(AUD);
-    return AUD;
+    a.addEventListener("canplay",function(){ if(ST.n&&ST.state==="load") setState("play"); });
+    a.addEventListener("playing",function(){ if(ST.n) setState("play"); });
+    a.addEventListener("waiting",function(){ if(ST.n&&ST.state==="play") setState("load"); });
+    a.addEventListener("timeupdate",function(){ if(ST.n) paintTime(); });
+    a.addEventListener("pause",function(){ if(ST.n&&!SW&&ST.state==="play") setState("pause"); });
+    a.addEventListener("ended",function(){ if(ST.n){ ST.state="idle"; paintCard(ST.n,"idle"); paintTime(); } });
+    a.addEventListener("error",function(){ if(ST.n) setState("err"); });
   }
   function stop(){
     var prev=ST.n;
     ST.n=0; ST.state="idle"; SW=false;
     if(AUD){ try{ AUD.pause(); AUD.removeAttribute("src"); AUD.load(); }catch(e){} }
-    if(prev){ var c=cardOf(prev); if(c){ var m=c.querySelector('[data-role="more"]'); if(m) m.hidden=true; } paintCard(prev,"idle"); }
+    if(prev){ paintCard(prev,"idle"); }
   }
   function play(n){
     if(!CUR){ try{ CUR=preferred(112)||RECITERS[0]||null; }catch(e){} }
@@ -9610,11 +9609,18 @@ var FXOFF=(function(){
     if(window.__aqStop){ try{ window.__aqStop(); }catch(e){} }
     var a=ensureAudio();
     ST.n=n; ST.url=url;
-    a.src=url;
     setState("load");
-    if(window.AQ_AUDIO_STOP_ALL) window.AQ_AUDIO_STOP_ALL(a);
-    var p = a.play();
-    if(p&&p.catch) p.catch(function(){ if(ST.n===n) setState("err"); });
+    var su=SUWAR.filter(function(x){ return Number(x.number)===Number(n); })[0];
+    var label=nm(CUR)+" · "+(su?nm(su):(T("سورة","Surah")+" "+fmtN(n)));
+    if(window.__aqPlayFile){
+      try{ window.__aqQueue([],0); }catch(e){}
+      window.__aqPlayFile(label,url,false);
+    } else {
+      a.src=url;
+      if(window.AQ_AUDIO_STOP_ALL) window.AQ_AUDIO_STOP_ALL(a);
+      var p = a.play();
+      if(p&&p.catch) p.catch(function(){ if(ST.n===n) setState("err"); });
+    }
     try{ localStorage.setItem(LS_LAST,JSON.stringify({r:CUR.name_ar,n:n,at:Date.now()})); }catch(e){}
   }
   function setReciter(mid){
@@ -9648,15 +9654,6 @@ var FXOFF=(function(){
       var act=b.getAttribute("data-act");
       if(act==="play") play(Number(b.getAttribute("data-n")));
       else if(act==="pick") setReciter(b.getAttribute("data-mid"));
-    });
-    body.addEventListener("pointerdown",function(ev){ if(ev.target&&ev.target.classList&&ev.target.classList.contains("qseek")) DRAG=true; });
-    body.addEventListener("pointerup",function(){ DRAG=false; });
-    body.addEventListener("input",function(ev){
-      var t=ev.target; if(!t||!t.classList||!t.classList.contains("qseek")) return;
-      if(!AUD||!ST.n||String(t.getAttribute("data-n"))!==String(ST.n)) return;
-      var d=AUD.duration; if(!isFinite(d)||d<=0) return;
-      AUD.currentTime=Math.max(0,Math.min(d,d*(Number(t.value)/1000)));
-      t.style.setProperty("--p",(Number(t.value)/10).toFixed(1)+"%");
     });
   }
   if(sel) sel.onchange=function(){ setReciter(this.value); };
@@ -10687,11 +10684,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-25-1527-d126fd" defer></script>
-<script src="adhan/adhan.js?v=2026-12-25-1527-d126fd" defer></script>
-<script src="adhkar.js?v=2026-12-25-1527-d126fd" defer></script>
-<script src="gold_freshness.js?v=2026-12-25-1527-d126fd" defer></script>
-<script src="quran-reader.js?v=2026-12-25-1527-d126fd" defer></script>
+<script src="lq-chat.js?v=2026-12-25-1530-e8bf22" defer></script>
+<script src="adhan/adhan.js?v=2026-12-25-1530-e8bf22" defer></script>
+<script src="adhkar.js?v=2026-12-25-1530-e8bf22" defer></script>
+<script src="gold_freshness.js?v=2026-12-25-1530-e8bf22" defer></script>
+<script src="quran-reader.js?v=2026-12-25-1530-e8bf22" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -11544,7 +11541,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-25-1527-d126fd" defer></script>
+<script src="tv.js?v=2026-12-25-1530-e8bf22" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -11599,29 +11596,30 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-25-1527-d126fd"></script>
+<script src="ruqyah-section.js?v=2026-12-25-1530-e8bf22"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-inline-end:8px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
 #pbAdhkar.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.aqp{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
 #aqBar{display:none;flex:1 1 100%;order:9;margin:8px 0 4px;padding:10px;box-sizing:border-box;min-width:0;
   border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 10px 24px -18px rgba(8,38,36,.55)}
 #aqBar.on{display:block}
-#aqBar .lqp-t{font-weight:900;font-size:13px;line-height:1.45;color:var(--ink);margin-bottom:6px;overflow-wrap:anywhere;
+.aqp .lqp-t{font-weight:900;font-size:13px;line-height:1.45;color:var(--ink);margin-bottom:6px;overflow-wrap:anywhere;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#aqBar .lqp-seek{display:flex;align-items:center;gap:8px}
-#aqBar .lqp-seek input[type=range]{flex:1 1 auto;min-width:0;height:44px;accent-color:var(--brand);margin:0}
-#aqBar .lqp-time{font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted);min-width:40px;text-align:center;flex:0 0 auto}
-#aqBar .lqp-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
-#aqBar .lqp-ctl>button,#aqBar .lqp-ctl>a,#aqBar .lqp-rate button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;
+.aqp .lqp-seek{display:flex;align-items:center;gap:8px}
+.aqp .lqp-seek input[type=range]{flex:1 1 auto;min-width:0;height:44px;accent-color:var(--brand);margin:0}
+.aqp .lqp-time{font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted);min-width:40px;text-align:center;flex:0 0 auto}
+.aqp .lqp-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+.aqp .lqp-ctl>button,.aqp .lqp-ctl>a,.aqp .lqp-rate button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;
   background:var(--chip);color:var(--ink);font-family:inherit;font-weight:900;font-size:14px;display:inline-flex;align-items:center;
   justify-content:center;cursor:pointer;text-decoration:none;padding:0 8px;line-height:1}
-#aqBar .lqp-rate{display:flex;gap:4px;flex:0 0 auto}
-#aqBar .lqp-rate button{font-size:12px;padding:0 6px}
-#aqBar .lqp-rate button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-#aqBar .lqp-vol{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
-#aqBar .lqp-vol input[type=range]{width:76px;height:44px;accent-color:var(--brand);margin:0}
-@media(max-width:400px){#aqBar .lqp-vol input[type=range]{width:56px}}
+.aqp .lqp-rate{display:flex;gap:4px;flex:0 0 auto}
+.aqp .lqp-rate button{font-size:12px;padding:0 6px}
+.aqp .lqp-rate button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.aqp .lqp-vol{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
+.aqp .lqp-vol input[type=range]{width:76px;height:44px;accent-color:var(--brand);margin:0}
+@media(max-width:400px){.aqp .lqp-vol input[type=range]{width:56px}}
 #adhSheet{position:fixed;inset:0;z-index:520;background:rgba(15,23,42,.45);display:none;align-items:flex-end;justify-content:center}
 #adhSheet.open{display:flex}
 #adhSheet .adhBox{background:var(--card);width:100%;max-width:640px;max-height:82vh;overflow:auto;border-radius:18px 18px 0 0;padding:12px 12px 20px;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
@@ -11664,7 +11662,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   if(radioBtn && radioBtn.parentNode){ radioBtn.parentNode.insertBefore(btn, radioBtn); } else { bar.appendChild(btn); }
 
   /* ---- player strip (progress · speed · download · stop) ---- */
-  var strip=document.createElement("div"); strip.id="aqBar";
+  var strip=document.createElement("div"); strip.id="aqBar"; strip.className="aqp";
   var RATES=[0.75,1,1.25,1.5,2];
   function rateLbl(v){ return String(v).replace(".", "٫")+"×"; }
   strip.innerHTML=
@@ -11808,9 +11806,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-1527-d126fd">
-<script src="ph.js?v=2026-12-25-1527-d126fd"></script>
-<script src="deadlinks.js?v=2026-12-25-1527-d126fd" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-25-1530-e8bf22">
+<script src="ph.js?v=2026-12-25-1530-e8bf22"></script>
+<script src="deadlinks.js?v=2026-12-25-1530-e8bf22" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -11850,6 +11848,6 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-25-1527-d126fd" defer></script>
+<script src="aqar-fix.js?v=2026-12-25-1530-e8bf22" defer></script>
 </body>
 </html>

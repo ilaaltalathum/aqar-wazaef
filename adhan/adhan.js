@@ -65,6 +65,11 @@
 
   var PRAYERS = [["Fajr","الفجر","Fajr"],["Dhuhr","الظهر","Dhuhr"],["Asr","العصر","Asr"],["Maghrib","المغرب","Maghrib"],["Isha","العشاء","Isha"]];
   var LS_ON="aq_adhan_on", LS_VOICE="aq_adhan_voice", LS_LAST="aq_adhan_last";
+  var LS_VOL="aq_adhan_vol", LS_PRE="aq_adhan_pre", LS_PRE_LAST="aq_adhan_pre_last";
+  function voiceFor(p){ return read("aq_adhan_voice_"+p) || ""; }
+  function enabledFor(p){ return read("aq_adhan_on_"+p)!=="0"; }
+  function volPct(){ var v=parseInt(read(LS_VOL)||"100",10); return isFinite(v)?Math.max(0,Math.min(100,v)):100; }
+  function preMin(){ var v=parseInt(read(LS_PRE)||"0",10); return (v===5||v===10)?v:0; }
   var SILENT="data:audio/wav;base64,UklGRiQFAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
 
   function L(){ try{ return localStorage.getItem("aq_lang")==="en"?"en":"ar"; }catch(e){ return "ar"; } }
@@ -99,6 +104,7 @@
     return Math.floor(Date.UTC(+p[0],+p[1]-1,+p[2])/86400000);
   }
   function pickVoice(prayer, dateStr){
+    var per=voiceFor(prayer); if(per){ var pv=byId(per); if(pv) return pv; }
     var chosen=read(LS_VOICE);
     if(chosen && chosen!=="auto"){ var v=byId(chosen); if(v) return v; }
     var list=VOICES.filter(function(v){ return prayer==="Fajr"?v.fajr:!v.fajr; });
@@ -123,6 +129,7 @@
     A=document.createElement("audio");
     A.id="adhanAudio"; A.preload="auto"; A.setAttribute("playsinline","");
     A.style.cssText="position:absolute;width:0;height:0;opacity:0;pointer-events:none";
+    A.volume=Math.max(0,Math.min(1,volPct()/100));
     document.body.appendChild(A);
     A.addEventListener("ended",function(){ finish(); });
     A.addEventListener("error",function(){ nextFallback(); });
@@ -291,28 +298,21 @@
     card=document.createElement("div");
     card.id="adhanCard"; card.className="adhan-hdr";
     card.innerHTML='<button type="button" class="go" id="adhanGo" aria-label="اسمع الأذان">▶ الأذان</button>'
-      + '<label class="sw"><input type="checkbox" id="adhanAuto" checked> <span id="adhanSwText">أذان تلقائي</span></label>'
-      + '<select id="adhanVoice" aria-label="اختار المؤذن"></select>'
+      + '<button type="button" class="go" id="adhanSetBtn" aria-label="إعدادات الأذان">⚙ الإعدادات</button>'
       + '<span id="adhanTitle" hidden>الأذان</span><span class="tag" id="adhanTag" hidden>تلقائي</span>'
       + '<div class="nx" id="adhanNext" hidden></div><div class="hint" id="adhanHint" hidden></div>';
     if(pb.nextSibling) host.insertBefore(card, pb.nextSibling); else host.appendChild(card);
-    els.sel=card.querySelector("#adhanVoice");
-    els.auto=card.querySelector("#adhanAuto");
+    els.auto=null;
     els.go=card.querySelector("#adhanGo");
     els.next=card.querySelector("#adhanNext");
     els.tag=card.querySelector("#adhanTag");
     els.hint=card.querySelector("#adhanHint");
     els.title=card.querySelector("#adhanTitle");
     els.sw=card.querySelector("#adhanSwText");
-    fillVoices();
-    els.sel.addEventListener("change",function(){
-      var v=this.value;
-      write(LS_VOICE, v==="auto"?null:v);
-      paintCard();
-    });
-    els.auto.addEventListener("change",function(){
-      write(LS_ON, this.checked?"1":"0");
-      paintCard();
+    var setBtn=card.querySelector("#adhanSetBtn");
+    if(setBtn) setBtn.addEventListener("click",function(){
+      var sec=document.getElementById("adhanSet");
+      if(sec){ try{ sec.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){ sec.scrollIntoView(); } }
     });
     els.go.addEventListener("click",function(){
       if(isPlaying()){ stop(); return; }
@@ -321,32 +321,163 @@
       playVoice(pickVoice(prayer,(c&&c.date)||tzNow("Africa/Cairo").date), prayer);
     });
   }
-  function fillVoices(){
-    if(!els.sel) return;
-    var cur=read(LS_VOICE)||"auto";
+  function voiceOptions(sel){
     var html='<option value="auto">'+T("تلقائي — يتغير كل يوم","Auto — changes daily")+'</option>';
     VOICES.forEach(function(v){
-      html+='<option value="'+v.id+'">'+voiceName(v)+(voicePlace(v)?(" — "+voicePlace(v)):"")+'</option>';
+      html+='<option value="'+v.id+'"'+(sel===v.id?" selected":"")+'>'+voiceName(v)+(voicePlace(v)?(" — "+voicePlace(v)):"")+'</option>';
     });
-    els.sel.innerHTML=html;
-    els.sel.value=(cur!=="auto"&&byId(cur))?cur:"auto";
+    return html;
+  }
+  function fillVoices(){
+    var rows=document.querySelectorAll("#adhanSet select[data-prayer]");
+    for(var i=0;i<rows.length;i++){
+      var k=rows[i].getAttribute("data-prayer");
+      rows[i].innerHTML=voiceOptions(voiceFor(k)||"");
+    }
   }
   function buildBar(){
     if(document.getElementById("adhanBar")){ bar=document.getElementById("adhanBar"); return; }
     bar=document.createElement("div");
     bar.id="adhanBar"; bar.setAttribute("role","region"); bar.setAttribute("aria-label","الأذان");
-    bar.innerHTML='<button type="button" class="x" id="adhanBarX" aria-label="إيقاف الأذان">✕</button>'
-      + '<div class="m"><div class="nm" id="adhanBarName"></div><div class="sb" id="adhanBarSub"></div>'
-      + '<div class="tr"><div class="fl" id="adhanBarFill"></div></div></div>'
-      + '<button type="button" class="pb hide" id="adhanBarPlay">شغّل الأذان</button>';
+    bar.className="aqp";
+    var RATES=[0.75,1,1.25,1.5,2];
+    function rateLbl(v){ return String(v).replace(".", "٫")+"×"; }
+    bar.innerHTML=
+      '<div class="lqp-t" id="adhanBarName"></div>'
+      +'<div class="lqp-seek"><span class="lqp-time" id="adhanBarCur">٠:٠٠</span>'
+      +'<input type="range" id="adhanBarSeek" min="0" max="1000" value="0" aria-label="شريط التقدم">'
+      +'<span class="lqp-time" id="adhanBarDur">٠:٠٠</span></div>'
+      +'<div class="lqp-ctl">'
+      +'<button type="button" id="adhanBarX" aria-label="إيقاف الأذان">✕</button>'
+      +'<button type="button" id="adhanBarBack" aria-label="رجوع ١٥ ثانية">⏮</button>'
+      +'<button type="button" id="adhanBarPlay" aria-label="تشغيل أو إيقاف">⏸</button>'
+      +'<button type="button" id="adhanBarFwd" aria-label="تقديم ١٥ ثانية">⏭</button>'
+      +'<div class="lqp-rate" role="group" aria-label="سرعة التشغيل">'
+      +RATES.map(function(v){ return '<button type="button" data-rate="'+v+'" aria-label="سرعة '+rateLbl(v)+'">'+rateLbl(v)+'</button>'; }).join('')
+      +'</div>'
+      +'<span class="lqp-vol"><input type="range" id="adhanBarVol" min="0" max="100" value="'+volPct()+'" aria-label="مستوى الصوت"></span>'
+      +'<a id="adhanBarDl" download aria-label="تحميل الأذان" href="#">⬇</a>'
+      +'</div>';
     document.body.appendChild(bar);
     document.getElementById("adhanBarX").addEventListener("click",function(ev){ ev.stopPropagation(); stop(); });
     document.getElementById("adhanBarPlay").addEventListener("click",function(ev){
       ev.stopPropagation();
-      if(pending){ var p=pending; pending=null; playVoice(p.voice,p.prayer); }
+      if(barMode==="blocked"||barMode==="error"){ if(pending){ var p=pending; pending=null; playVoice(p.voice,p.prayer); } return; }
+      var a=ensureAudio();
+      if(a.paused){ var pr=a.play(); if(pr&&pr.catch) pr.catch(function(){}); } else { try{ a.pause(); }catch(e){} }
     });
+    document.getElementById("adhanBarBack").addEventListener("click",function(ev){ ev.stopPropagation(); seekStep(-15); });
+    document.getElementById("adhanBarFwd").addEventListener("click",function(ev){ ev.stopPropagation(); seekStep(15); });
+    var seekEl=document.getElementById("adhanBarSeek");
+    seekEl.addEventListener("input",function(){
+      var a=ensureAudio(); var d=a.duration;
+      if(isFinite(d)&&d>0){ try{ a.currentTime=(+seekEl.value/1000)*d; }catch(e){} }
+    });
+    var volEl=document.getElementById("adhanBarVol");
+    volEl.addEventListener("input",function(){ setVolPct(+volEl.value); });
+    Array.prototype.forEach.call(bar.querySelectorAll(".lqp-rate button"),function(b){
+      b.addEventListener("click",function(){
+        var v=parseFloat(b.getAttribute("data-rate"))||1;
+        var a=ensureAudio(); a.playbackRate=v;
+        Array.prototype.forEach.call(bar.querySelectorAll(".lqp-rate button"),function(x){ x.classList.toggle("on",x===b); });
+      });
+    });
+    var first=bar.querySelector('.lqp-rate button[data-rate="1"]'); if(first) first.classList.add("on");
   }
 
+  /* ---------- قسم «إعدادات الأذان» تحت إسلامي ---------- */
+  var SETCSS=""
+  + "#adhanSet{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px;margin:0 0 12px;font-family:inherit}"
+  + "#adhanSet h3{margin:0 0 4px;font-size:.95rem;color:var(--ink);font-weight:900}"
+  + "#adhanSet .sub{font-size:.74rem;color:var(--muted);line-height:1.7;margin:0 0 8px}"
+  + "#adhanSet .prow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px dashed var(--line)}"
+  + "#adhanSet .prow:first-of-type{border-top:0}"
+  + "#adhanSet .prow .pn{flex:0 0 auto;min-width:62px;font-size:.84rem;font-weight:900;color:var(--ink)}"
+  + "#adhanSet .prow label{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.76rem;font-weight:800;color:var(--ink)}"
+  + "#adhanSet .prow input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand);margin:0}"
+  + "#adhanSet select{flex:1 1 140px;min-width:0;min-height:44px;font-family:inherit;font-weight:700;font-size:.8rem;padding:0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}"
+  + "#adhanSet .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:1px dashed var(--line)}"
+  + "#adhanSet .row .lb{flex:0 0 auto;font-size:.8rem;font-weight:900;color:var(--ink)}"
+  + "#adhanSet .row input[type=range]{flex:1 1 120px;min-width:0;height:44px;margin:0;accent-color:var(--brand)}"
+  + "#adhanSet .seg{display:flex;gap:6px;flex:0 0 auto}"
+  + "#adhanSet .seg button{min-width:48px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font-family:inherit;font-weight:900;font-size:.8rem;cursor:pointer}"
+  + "#adhanSet .seg button.on{background:var(--brand);color:#fff;border-color:var(--brand)}"
+  + "#adhanSet .try{min-height:44px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-family:inherit;font-weight:900;font-size:.84rem;padding:0 18px;cursor:pointer;margin-top:8px}"
+  + "#adhanSet .note{font-size:.72rem;color:var(--muted);line-height:1.7;margin:8px 0 0;border-top:1px dashed var(--line);padding-top:8px}"
+  + "#adhanSet .swwrap{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.84rem;font-weight:900;color:var(--ink);cursor:pointer}";
+  function buildSettings(){
+    if(document.getElementById("adhanSet")) return;
+    var panel=document.getElementById("panel-islamic");
+    if(!panel) return;
+    if(!document.getElementById("adhanSetCss")){
+      var st=document.createElement("style"); st.id="adhanSetCss"; st.textContent=SETCSS;
+      (document.head||document.documentElement).appendChild(st);
+    }
+    var sec=document.createElement("section");
+    sec.id="adhanSet"; sec.setAttribute("aria-label",T("إعدادات الأذان","Adhan settings"));
+    var html='<h3>'+T("إعدادات الأذان","Adhan settings")+'</h3>'
+      +'<p class="sub">'+T("الأذان بيشتغل والموقع مفتوح — سيب التاب مفتوح عشان تسمعه. لو المتصفح منع التشغيل، بيظهر زرار «شغّل الأذان».","The adhan plays while the site is open — keep this tab open to hear it.")+'</p>'
+      +'<label class="swwrap"><input type="checkbox" id="asOn"> '+T("أذان تلقائي","Auto adhan")+'</label>';
+    PRAYERS.forEach(function(p){
+      html+='<div class="prow"><span class="pn">'+(L()==="en"?p[2]:p[1])+'</span>'
+        +'<label><input type="checkbox" class="asOn" data-prayer="'+p[0]+'"> '+T("مفعّل","On")+'</label>'
+        +'<select data-prayer="'+p[0]+'" aria-label="'+T("مؤذن ","Voice for ")+(L()==="en"?p[2]:p[1])+'"></select></div>';
+    });
+    html+='<div class="row"><span class="lb">'+T("مستوى الصوت","Volume")+'</span>'
+      +'<input type="range" id="asVol" min="0" max="100" step="1" aria-label="'+T("مستوى الصوت","Volume")+'">'
+      +'<span class="lb" id="asVolLbl"></span></div>'
+      +'<div class="row"><span class="lb">'+T("تنبيه قبل الأذان","Alert before")+'</span>'
+      +'<div class="seg" id="asPre" role="group" aria-label="'+T("تنبيه قبل الأذان","Alert before")+'">'
+      +'<button type="button" data-pre="0">'+T("مفيش","Off")+'</button>'
+      +'<button type="button" data-pre="5">'+num(5)+T(" د"," min")+'</button>'
+      +'<button type="button" data-pre="10">'+num(10)+T(" د"," min")+'</button></div></div>'
+      +'<button type="button" class="try" id="asTry">'+T("جرّب","Try")+'</button>'
+      +'<p class="note" id="asIqama"></p>';
+    sec.innerHTML=html;
+    panel.insertBefore(sec,panel.firstChild.nextSibling||panel.firstChild);
+    fillVoices();
+
+    var on=sec.querySelector("#asOn");
+    on.checked=read(LS_ON)!=="0";
+    on.addEventListener("change",function(){ write(LS_ON,this.checked?"1":"0"); paintCard(); });
+
+    Array.prototype.forEach.call(sec.querySelectorAll(".asOn"),function(cb){
+      var k=cb.getAttribute("data-prayer");
+      cb.checked=enabledFor(k);
+      cb.addEventListener("change",function(){ write("aq_adhan_on_"+k,this.checked?"1":"0"); paintCard(); });
+    });
+    Array.prototype.forEach.call(sec.querySelectorAll("select[data-prayer]"),function(sl){
+      var k=sl.getAttribute("data-prayer");
+      sl.addEventListener("change",function(){
+        if(this.value==="auto") write("aq_adhan_voice_"+k,null); else write("aq_adhan_voice_"+k,this.value);
+        paintCard();
+      });
+    });
+    var vol=sec.querySelector("#asVol");
+    vol.value=String(volPct());
+    sec.querySelector("#asVolLbl").textContent=num(volPct())+"٪";
+    vol.addEventListener("input",function(){ setVolPct(+this.value); });
+
+    function paintPre(){
+      var cur=preMin();
+      Array.prototype.forEach.call(sec.querySelectorAll("#asPre button"),function(b){
+        b.classList.toggle("on",parseInt(b.getAttribute("data-pre"),10)===cur);
+      });
+    }
+    Array.prototype.forEach.call(sec.querySelectorAll("#asPre button"),function(b){
+      b.addEventListener("click",function(){ write(LS_PRE,b.getAttribute("data-pre")); paintPre(); });
+    });
+    paintPre();
+
+    sec.querySelector("#asTry").addEventListener("click",function(){
+      if(isPlaying()){ stop(); return; }
+      var c=cache(), nx=nextPrayer(c);
+      var k=nx&&nx.p?nx.p.key:"Dhuhr";
+      playVoice(pickVoice(k,(c&&c.date)||tzNow("Africa/Cairo").date),k);
+    });
+    var iq=sec.querySelector("#asIqama");
+    if(iq) iq.textContent=T("الإقامة: مفيش ملف صوت للإقامة في المصدر، فمفيش إعداد ليها هنا.","Iqama: the source has no iqama audio file, so there is no setting for it.");
+  }
   function prayerName(key){
     for(var i=0;i<PRAYERS.length;i++){ if(PRAYERS[i][0]===key) return L()==="en"?PRAYERS[i][2]:PRAYERS[i][1]; }
     return key||"";
@@ -359,27 +490,71 @@
   function pad2num(x){ return L()==="en"?pad2(x):num(pad2(x)); }
   function showBar(){ if(!bar) buildBar(); if(bar){ bar.classList.add("on"); paintBar(); } }
   function hideBar(){ if(bar){ bar.classList.remove("on"); barMode=""; } }
+  function mmss(t){ t=Math.max(0,Math.floor(t||0)); return num(Math.floor(t/60))+":"+pad2num(t%60); }
   function paintBar(){
     if(!bar) return;
-    var nm=bar.querySelector("#adhanBarName"), sb=bar.querySelector("#adhanBarSub"),
-        fl=bar.querySelector("#adhanBarFill"), pb=bar.querySelector("#adhanBarPlay");
+    var nm=bar.querySelector("#adhanBarName"), cur=bar.querySelector("#adhanBarCur"),
+        dur=bar.querySelector("#adhanBarDur"), sk=bar.querySelector("#adhanBarSeek"),
+        pb=bar.querySelector("#adhanBarPlay"), dl=bar.querySelector("#adhanBarDl");
     if(!nm) return;
     if(barMode==="blocked"||barMode==="error"){
       nm.textContent=barMode==="error"?T("الأذان مش راضي يشتغل","Adhan could not start"):T("دوس لتشغيل الأذان","Tap to play the adhan");
-      sb.textContent=(pending?(voiceName(pending.voice)+" · "+prayerName(pending.prayer)+" · "):"")+T("سيب التاب مفتوح عشان تسمعه","keep this tab open to hear it");
-      fl.style.width="0%";
-      pb.classList.remove("hide");
+      if(cur) cur.textContent="٠:٠٠";
+      if(dur) dur.textContent=(pending?(prayerName(pending.prayer)+" · "+voiceName(pending.voice)):"");
+      if(sk) sk.value="0";
+      if(pb) pb.textContent="▶";
       return;
     }
-    pb.classList.add("hide");
-    if(!playing){ nm.textContent=T("الأذان","Adhan"); sb.textContent=""; fl.style.width="0%"; return; }
-    nm.textContent=voiceName(playing.voice);
-    var d=(A&&isFinite(A.duration)&&A.duration>0)?A.duration:playing.voice.dur;
-    var t=A?A.currentTime:0;
-    var mm=Math.floor(t/60), ss=Math.floor(t%60);
-    sb.textContent=(playing.prayer?prayerName(playing.prayer)+" · ":"")+num(mm)+":"+pad2num(ss)+(d?(" / "+num(Math.floor(d/60))+":"+pad2num(Math.floor(d%60))):"");
-    fl.style.width=(d?Math.min(100,(t/d)*100):0)+"%";
+    if(barMode==="pre"){ return; }
+    if(!playing){ nm.textContent=T("الأذان","Adhan"); if(cur) cur.textContent="٠:٠٠"; if(dur) dur.textContent=""; return; }
+    var a=ensureAudio();
+    nm.textContent=voiceName(playing.voice)+(playing.prayer?(" · "+prayerName(playing.prayer)):"");
+    var d=(a&&isFinite(a.duration)&&a.duration>0)?a.duration:(playing.voice.dur||0);
+    var t=a?a.currentTime:0;
+    if(cur) cur.textContent=mmss(t);
+    if(dur) dur.textContent=d?mmss(d):"";
+    if(sk&&d>0) sk.value=String(Math.round(t/d*1000));
+    if(pb) pb.textContent=(a&&a.paused)?"▶":"⏸";
+    if(dl) dl.href=a&&(a.currentSrc||a.src)||"#";
   }
+  function seekStep(d){
+    var a=ensureAudio(); var t=(a.currentTime||0)+d;
+    var max=(isFinite(a.duration)&&a.duration>0)?a.duration:t;
+    try{ a.currentTime=Math.max(0,Math.min(max,t)); }catch(e){}
+    paintBar();
+  }
+  function setVolPct(v){
+    v=Math.max(0,Math.min(100,Math.round(v||0)));
+    write(LS_VOL,String(v));
+    var a=ensureAudio(); a.volume=v/100;
+    var vb=document.getElementById("adhanBarVol"); if(vb) vb.value=String(v);
+    var sv=document.getElementById("asVol"); if(sv) sv.value=String(v);
+    var sl=document.getElementById("asVolLbl"); if(sl) sl.textContent=num(v)+"٪";
+  }
+  /* تنبيه قبل الأذان: نغمة قصيرة + رسالة، من غير أي ملف صوت */
+  function preAlert(k,minsBefore){
+    barMode="pre"; showBar();
+    var nm=bar.querySelector("#adhanBarName"), cur=bar.querySelector("#adhanBarCur"), dur=bar.querySelector("#adhanBarDur");
+    if(nm) nm.textContent=T("فاضل ","In ")+num(minsBefore)+T(" دقيقة على أذان "," min: ")+prayerName(k);
+    if(cur) cur.textContent=""; if(dur) dur.textContent="";
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC){ var ac=new AC(); var t0=ac.currentTime;
+        for(var i=0;i<3;i++){
+          var o=ac.createOscillator(), g=ac.createGain();
+          o.type="sine"; o.frequency.value=660;
+          g.gain.setValueAtTime(0.0001,t0+i*0.45);
+          g.gain.exponentialRampToValueAtTime(0.25*(volPct()/100||0.25),t0+i*0.45+0.05);
+          g.gain.exponentialRampToValueAtTime(0.0001,t0+i*0.45+0.35);
+          o.connect(g); g.connect(ac.destination); o.start(t0+i*0.45); o.stop(t0+i*0.45+0.4);
+        }
+        setTimeout(function(){ try{ ac.close(); }catch(e){} },1800);
+      }
+    }catch(e){}
+    clearTimeout(preTimer);
+    preTimer=setTimeout(function(){ barMode=""; hideBar(); },45000);
+  }
+  var preTimer=null;
   function paintCard(){
     if(!els.next) return;
     if(els.title) els.title.textContent=T("الأذان","Adhan");
@@ -401,11 +576,23 @@
   }
 
   /* ---------- الجدولة ---------- */
-  var lastTry="";
+  var lastTry="", lastPre="";
   function tick(){
     var c=cache(); if(!c) return;
     var now=tzNow(c.tz);
     var key=now.date;
+    var pre=preMin();
+    if(pre>0){
+      for(var j=0;j<PRAYERS.length;j++){
+        var pk=PRAYERS[j][0], pm=mins(c.timings[pk])-pre, dp=now.mins-pm;
+        if(dp<0||dp>2) continue;
+        var pstamp=key+"|"+pk+"|"+pre;
+        if(read(LS_PRE_LAST)===pstamp || lastPre===pstamp) continue;
+        lastPre=pstamp; write(LS_PRE_LAST,pstamp);
+        if(read(LS_ON)!=="0" && enabledFor(pk)) preAlert(pk,pre);
+        break;
+      }
+    }
     for(var i=0;i<PRAYERS.length;i++){
       var k=PRAYERS[i][0], m=mins(c.timings[k]);
       var delta=now.mins-m;
@@ -414,13 +601,14 @@
       if(read(LS_LAST)===stamp || lastTry===stamp) continue;
       lastTry=stamp; write(LS_LAST,stamp);
       if(read(LS_ON)==="0") return;
+      if(!enabledFor(k)) continue;
       playVoice(pickVoice(k,key),k);
       return;
     }
   }
   var timer=null;
   function start(){
-    injectCss(); buildCard(); buildBar(); paintCard();
+    injectCss(); buildCard(); buildBar(); buildSettings(); paintCard();
     if(timer) clearInterval(timer);
     timer=setInterval(function(){ tick(); paintCard(); if(playing) paintBar(); },4000);
     tick();
