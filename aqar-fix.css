@@ -1,0 +1,266 @@
+/* =====================================================================
+   aqar-fix.css — باتش عيوب الموبايل، موقع «لاقيهالي»
+   مراجعة ٢٥ ديسمبر ٢٠٢٦ على البيلد 2026-12-25-0922-6b944e
+   المقاسات المرجعية: ٣٧٥×٦٦٧ و٤١٤×٨٩٦
+
+   كل بلوك معلَّم برقم العيب (D#) اللي بيصلحه — الأرقام زي تقرير
+   مراجعة الموبايل اللي فيه ٢٦ عيب.
+
+   التحميل: يتحط بعد آخر <style> في index.html (آخر عنصر في <head>
+   أو قبل </body>). مفيش أي قاعدة هنا بتغيّر الداتا أو الترتيب.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   D1 + D2 — الشريط العلوي بياكل ٣١٣px من ٦٦٧ (٤٧٪) و٣١٣px من ٨٩٦ (٣٥٪)
+   السبب: هيدر ١٣٧ (فيه سطر الشعار) + شريط الصلاة ١٣٢ (بيرجع لسطرين
+   وتلاتة لأن flex-wrap:wrap) + الشريط الإخباري ٤٤.
+   الإصلاح: الشعار يختفي على الموبايل، وشريط الصلاة سطر واحد بيسحب
+   أفقي، والشريط الإخباري ٤٠px. المتوقع بعد الإصلاح: ~٢٠٠px (٣٠٪).
+   --------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  header.top#hdr { padding: 6px 0 4px !important; }
+  header.top#hdr .hdr-top { padding-top: 0 !important; }
+
+  header.top#hdr .hdr-bar { padding: 4px 0 6px !important; gap: 6px !important; }
+
+  /* شريط الصلاة: سطرين — سطر معلومات + سطر أزرار. مفيش سحب أفقي
+     ومفيش أي عنصر بيطلع بره الشاشة (طلب أحمد ٢٥ ديسمبر ٩:٣٣ ص). */
+  #prayerBar {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    grid-template-areas:
+      "next next next next next next next city city clock clock clock"
+      "play play play adh adh adhan adhan adhan adhan adhan adhan adhan";
+    align-items: center !important;
+    gap: 0 6px !important;
+    padding: 2px 14px 4px !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    min-height: 0 !important;
+    flex-wrap: nowrap !important;
+    justify-content: stretch !important;
+  }
+  #prayerBar .pbclock { grid-area: clock; font-size: .68rem; padding-inline-start: 2px; text-align: start; }
+  #prayerBar .pbsep   { grid-area: sep; display: none !important; }
+  #prayerBar .pbnext  {
+    grid-area: next; max-width: none !important; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap; font-size: .66rem; min-width: 0;
+  }
+  #prayerBar .pbcity  { grid-area: city; min-height: 34px !important; padding: 0 4px !important; font-size: .66rem; }
+  #prayerBar .pbplay  { grid-area: play; min-height: 44px !important; height: 44px !important; padding: 0 4px !important; font-size: .66rem; white-space: nowrap; overflow: hidden; }
+  #prayerBar #pbAdhkar{ grid-area: adh; min-height: 44px !important; height: 44px !important; padding: 0 4px !important; font-size: .66rem; white-space: nowrap; overflow: hidden; }
+  #prayerBar #adhanCard {
+    grid-area: adhan; min-width: 0 !important; margin: 0 !important; padding: 0 !important;
+    background: none !important; border: 0 !important; box-shadow: none !important;
+    display: flex !important; align-items: center !important; gap: 6px !important;
+  }
+  #prayerBar #adhanCard .ah { margin: 0 !important; flex-wrap: nowrap !important; min-width: 0; overflow: hidden; }
+  #prayerBar #adhanCard.adhan-hdr { gap: 4px !important; overflow: hidden !important; }
+  #prayerBar #adhanCard .go { font-size: 10.5px !important; padding: 0 8px !important; min-height: 40px !important; }
+  #prayerBar #adhanCard label,
+  #prayerBar #adhanCard span:not(.go) { font-size: 9px !important; white-space: nowrap; }
+  /* عناصر زخرفية جوّه كارت الأذان مش محتاجة في الشريط */
+  #prayerBar #adhanCard .sb,
+  #prayerBar #adhanCard .tr,
+  #prayerBar #adhanCard .fl,
+  #prayerBar #adhanCard .tag { display: none !important; }
+  #prayerBar #adhanCard .go { flex: 0 1 auto !important; min-width: 0 !important; overflow: hidden; text-overflow: ellipsis; }
+  #prayerBar #adhanCard input[type="checkbox"] { width: 20px !important; height: 20px !important; }
+  #prayerBar #adhanCard .ah b,
+  #prayerBar #adhanCard .tag { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #prayerBar #adhanCard .tag { display: none !important; }
+  #tickerBar { min-height: 40px !important; }
+  #tickerBar .tickertrack { padding: 0 !important; }
+}
+
+/* ---------------------------------------------------------------------
+   D3 — الأزرار العائمة (أذكار الصباح / اسألني / استوديو الشكل) بتغطي
+   نص الكروت. كانت في نص الشاشة (y 429–593 من ٦٦٧) فوق المحتوى.
+   الإصلاح: تتجمّع فوق الشريط السفلي في عمود واحد، والمحتوى ياخد
+   padding سفلي يساوي ارتفاعها فمفيش حاجة بتفضل تحتها.
+   + D5 (بحث القسم تحت شريط السلة) بيتحل بنفس الـpadding.
+   --------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  :root { --lq-bar: 62px; --lq-gap: 8px; --lq-dock: 46px; }
+
+  /* D3 — شريحة «أذكار الصباح»: مكانش ليها مكان آمن فوق الكروت،
+     فبقت بانر في التدفق تحت الشريط الإخباري (مش عائم، مش فوق حاجة)،
+     وبتظهر مرة واحدة في الجلسة وليها زر قفل. */
+  #adRem.aq-inflow {
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 6px 10px 0 !important;
+    height: 42px !important;
+    z-index: 5 !important;
+  }
+  /* اسألني */
+  #lq-fab {
+    left: auto !important;
+    right: 10px !important;
+    bottom: calc(var(--lq-bar) + var(--lq-gap)) !important;
+  }
+  /* استوديو الشكل (أيقونة) — الناحية التانية فوق الشريط */
+  #lqs-fab {
+    left: 10px !important;
+    right: auto !important;
+    bottom: calc(var(--lq-bar) + var(--lq-gap)) !important;
+  }
+
+  /* المحتوى يقدر يتزحلق بعيد عن العمود والشريط */
+  body {
+    padding-bottom: calc(var(--lq-bar) + var(--lq-gap) + var(--lq-dock) + 10px) !important;
+  }
+
+  /* وهي بتنزل بالسكرول بتختفي، وترجع أول ما تقف أو تطلع */
+  body.aq-scroll-down #lq-fab,
+  body.aq-scroll-down #lqs-fab {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  #lq-fab, #lqs-fab { transition: opacity .18s ease, bottom .18s ease; }
+}
+
+/* ---------------------------------------------------------------------
+   D7 — روابط الشريط الإخباري ٢١٫٧px · D8 — سهمَي «السابق/التالي» ٢٨×٢٨
+   --------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  #tickerBar .tickertrack a {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 44px;
+  }
+  #tickerBar .tbtn { min-width: 44px !important; min-height: 44px !important; }
+}
+
+/* ---------------------------------------------------------------------
+   D15 — «القاهرة» ٣١px وcheckbox «أذان تلقائي» ٢٠×٢٠ في شريط الصلاة
+   --------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  #prayerBar .pbcity,
+  #prayerBar .pbplay,
+  #prayerBar .pbAdhkar,
+  #prayerBar button { min-height: 44px !important; }
+  #prayerBar input[type="checkbox"] { width: 24px !important; height: 24px !important; }
+}
+
+/* ---------------------------------------------------------------------
+   D12 — شرائح الفلتر ٣٨–٤٠px · D13 — أزرار الدول/القنوات ٣٨–٤٠px
+   D10 — «♡ حفظ» ٣١px · D11 — «قدّم/التفاصيل/الإعلان/العرض» ٣٥٫١px
+   D9 — «المزيد» ٢٣px
+   كل الأهداف بقت ≥٤٤px ارتفاع، والعرض ≥٤٤px للأزرار الأيقونية بس
+   عشان صف الشرائح ما يتكسّرش.
+   --------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  .chip, .fxc, .fxbtn, .tab { min-height: 44px !important; }
+  .card button,
+  .card a.go,
+  .card .go,
+  .card .more { min-height: 44px !important; display: inline-flex !important; align-items: center; }
+  .card button { min-width: 44px; }
+  .hdr-chip, .hdr-theme { min-height: 44px !important; }
+}
+
+/* ---------------------------------------------------------------------
+   D17 + D18 — مسافات اللمس بين شرائح الفلتر ٦px (المطلوب ≥٨px)
+   بنزوّد ٢px على الفاصل بدل ما نغيّر الـgap بتاع الحاوية.
+   --------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  .filters .chip + .chip,
+  .filters .fxc + .fxc { margin-inline-start: 2px; }
+}
+
+/* ---------------------------------------------------------------------
+   D20 — «لاقيهالي» في الهيدر: نص ٢٧px في صندوق ٢٠px (مقطوع رأسيًا)
+   الحل: نلغي القص ونكبّر سطر النص، من غير ما نغيّر مقاس الخط.
+   --------------------------------------------------------------------- */
+h1.brand {
+  overflow: visible !important;
+  line-height: 1.45 !important;
+  padding-block: 2px;
+}
+
+/* ---------------------------------------------------------------------
+   D24 — سطر الفوتر الإنجليزي التقني:
+   «Visits 1,126 · Visitors 828 · build 2026-12-25-0922-6b944e»
+   ده عدّاد داخلي، مالوش لازمة للمستخدم.
+   --------------------------------------------------------------------- */
+#hits,
+#hits + * { display: none !important; }
+
+/* ---------------------------------------------------------------------
+   D14 — حقول المدى «الميزانية من/إلى» ارتفاعها ٣٠px.
+   الحقلين فوق بعض بالتصميم (dual-range: pointer-events:none على الحقل
+   وauto على المقبض بس)، فمش تراكب حقيقي — بس المقبض ٢٦px، فبنكبّره
+   لـ٣٤px عشان يبقى أسهل في اللمس.
+   --------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  .fxdual input[type="range"]::-webkit-slider-thumb { width: 34px !important; height: 34px !important; }
+  .fxdual input[type="range"]::-moz-range-thumb { width: 30px !important; height: 30px !important; }
+  .fxdual { height: 38px !important; }
+  .fxdual .fxtrack { top: 16px !important; }
+}
+
+/* ---------------------------------------------------------------------
+   D22 + D23 — نصوص بتتقص من غير «…» في كروت كورسات وصحة.
+   الحل: أي عنوان/وصف مقصوص ياخد «…» بدل القص المقطوع.
+   --------------------------------------------------------------------- */
+.card .t,
+.card .ttl,
+.card .desc,
+.card .posted {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------------------------------
+   D16 — أزرار دايلوج المساعد «نطق الردود» ٣٢px و«اتكلم»/«إرسال» ٤٢px
+   وأزرار الإغلاق ✕ ٣٢×٣٢
+   --------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  #lq-sheet button,
+  .lq-sheet button,
+  .lq-sheet [role="button"] { min-height: 44px !important; }
+  #lq-sheet .lqx,
+  .lq-sheet .close { min-width: 44px !important; min-height: 44px !important; }
+}
+
+  /* D7 — الأربع أزرار على نفس خط القاعدة، ٤٤px، ونفس نصف قطر الحواف
+     (كانت «أذكار» مرتفعة ~١٠px وبدون بيضة زي إخواتها). */
+  #prayerBar #pbAdhkar,
+  #prayerBar .pbplay,
+  #prayerBar #adhanCard .go {
+    align-self: center !important;
+    margin: 0 !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #fff !important;
+    border: 1px solid #b9d3ce !important;
+    color: #0b3d38 !important;
+    box-sizing: border-box !important;
+  }
+  #prayerBar #adhanCard { align-items: center !important; }
+  #prayerBar #adhanCard .go { padding: 0 10px !important; }
+  /* نفس شكل البيضة لزرار «أذان تلقائي» عشان الصف يبقى متسق */
+  #prayerBar #adhanCard label.sw {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 10px !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+    border: 1px solid #b9d3ce !important;
+    box-sizing: border-box !important;
+  }
