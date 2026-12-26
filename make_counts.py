@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """make_counts.py — يولّد counts.json من الداتا نفسها. مفيش رقم مكتوب بإيد."""
-import json, io, os, re
+import json, io, os, re, glob
 
 def L(p, d=None):
     try: return json.load(io.open(p, encoding='utf-8'))
@@ -20,8 +20,13 @@ def norm(s):
     return s.replace('غرام', 'جرام').replace('كيلو جرام', 'كجم').replace('كيلو جرام', 'كجم').strip().lower()
 
 out = {}
-# عروض: منتجات فريدة في search.json
-sr = L('offers/search.json') or []
+# عروض: الملفات الفعلية اللي الصفحة بتحمّلها (offers/search/part-*.json)، وإلا الملف القديم
+sr = []
+for _pf in sorted(glob.glob('offers/search/part-*.json')):
+    _rows = L(_pf) or []
+    if isinstance(_rows, list): sr += _rows
+if not sr:
+    sr = L('offers/search.json') or []
 names = []
 for r in sr:
     if isinstance(r, (list, tuple)):
@@ -29,6 +34,13 @@ for r in sr:
     elif isinstance(r, dict):
         names.append(r.get('name') or r.get('title') or '')
 if names: out['offers'] = uniq(names)
+# كارت العروض = اسم + متجر (مش الاسم لوحده)
+pairs = []
+for r in sr:
+    if isinstance(r, (list, tuple)) and len(r) > 1: pairs.append(str(r[0] or '') + '|' + str(r[1] or ''))
+    elif isinstance(r, dict): pairs.append(str(r.get('name') or '') + '|' + str(r.get('store') or ''))
+if pairs: out['offers'] = uniq(pairs)
+out['offers_rows'] = len(sr)
 
 # مقارنة: صفوف فريدة بعد تطبيع الاسم/الحجم/الوحدة
 cr = (L('cross.json') or {}).get('rows') or []
