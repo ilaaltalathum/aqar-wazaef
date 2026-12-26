@@ -442,16 +442,25 @@
     });
   }
 
+  /* نسخة البناء في لينك البيانات — عشان ما تتقراش جولة قديمة من كاش المتصفح */
+  function BUST() {
+    var b = document.documentElement.getAttribute('data-build') || window.BUILD || '';
+    return b ? ('?v=' + encodeURIComponent(b)) : ('?t=' + Date.now());
+  }
+
   /* ---------- الرياضة ---------- */
   function renderSport(b) {
     if (!SPORT) {
       b.innerHTML = '<div class="tvempty">بيحمّل جدول المباريات…</div>';
-      getJSON(BASE + 'sports.json').then(function (d) { SPORT = d; renderSport(b); })
+      getJSON(BASE + 'sports.json' + BUST()).then(function (d) { SPORT = d; renderSport(b); })
         .catch(function () { var b2 = $('#tvBody'); if (b2) b2.innerHTML = '<div class="tvempty">جدول المباريات مش متاح دلوقتي.</div>'; });
       return;
     }
-    var ms = SPORT.matches, today = new Date();
-    var td = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+    var ms = SPORT.matches;
+    /* «النهاردة» بتوقيت القاهرة دايمًا — مش بتوقيت جهاز الزائر */
+    var td;
+    try { td = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { var t0 = new Date(); td = t0.getFullYear() + '-' + String(t0.getMonth() + 1).padStart(2, '0') + '-' + String(t0.getDate()).padStart(2, '0'); }
     var byDay = {}, days = [];
     ms.forEach(function (m) { if (!byDay[m.d]) { byDay[m.d] = []; days.push(m.d); } byDay[m.d].push(m); });
     days.sort();
@@ -493,7 +502,7 @@
     if (!box) return;
     if (!SPCH) {
       box.innerHTML = '<div class="tvempty">بيحمّل قنوات الرياضة…</div>';
-      getJSON(BASE + 'sports-channels.json').then(function (d) { SPCH = d; renderSportChannels(box); })
+      getJSON(BASE + 'sports-channels.json' + BUST()).then(function (d) { SPCH = d; renderSportChannels(box); })
         .catch(function () { box.innerHTML = '<div class="tvempty">قنوات الرياضة مش متاحة دلوقتي.</div>'; });
       return;
     }
