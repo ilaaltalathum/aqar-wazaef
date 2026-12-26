@@ -26,7 +26,7 @@
     if(F.s!=='all'&&o.s!==F.s) return false;
     if(skip!=='pr'&&F.pr!=='all'){ var r=PR.filter(function(x){return x[0]===F.pr;})[0]; if(r){ var p=Number(o.p); if(!(p>=r[1]&&p<r[2])) return false; } }
     if(skip!=='d'&&F.d!=='all'){ var dmin=Number(F.d); if(!(Number(o.d||0)>=dmin)) return false; }
-    if(skip!=='sz'&&F.sz!=='all'){ var b=brandOf(o.b); if(!b||!b.sizes||b.sizes.indexOf(F.sz)<0) return false; }
+    if(skip!=='sz'&&F.sz!=='all'){ var z=o.z||[]; if(z.indexOf(F.sz)<0) return false; }
     return true;
   }
   function brandOf(id){ if(!DATA) return null; for(var i=0;i<DATA.brands.length;i++){ if(String(DATA.brands[i].id)===String(id)) return DATA.brands[i]; } return null; }
@@ -40,7 +40,7 @@
       if(pass(o,'s')) out.s[o.s]=(out.s[o.s]||0)+1;
       if(pass(o,'pr')) PR.forEach(function(r){ var p=Number(o.p); if(p>=r[1]&&p<r[2]) out.pr[r[0]]=(out.pr[r[0]]||0)+1; });
       if(pass(o,'d')) DS.forEach(function(d){ if(Number(o.d||0)>=d) out.d[d]=(out.d[d]||0)+1; });
-      if(pass(o,'sz')){ var b=brandOf(o.b); if(b&&b.sizes) b.sizes.forEach(function(z){ out.sz[z]=(out.sz[z]||0)+1; }); }
+      if(pass(o,'sz')){ (o.z||[]).forEach(function(z){ out.sz[z]=(out.sz[z]||0)+1; }); }
     });
     return out;
   }
@@ -86,7 +86,12 @@
     var schips=[chip(T('الكل','All'),null,F.s==='all',function(){F.s='all';paint();})];
     ss.forEach(function(s){ schips.push(chip(isEn()?(s.en||s.ar):(s.ar||s.en),N.s[s.k]||0,F.s===s.k,function(){F.s=s.k;paint();})); });
     group(host,T('المتجر','Store'),schips);
-    var sizes=Object.keys(N.sz).filter(function(z){ return N.sz[z]>0; }).sort();
+    var LET=['XXS','XS','S','M','L','XL','2XL','3XL','4XL','5XL'];
+    var sizes=Object.keys(N.sz).filter(function(z){ return N.sz[z]>0; }).sort(function(a,b){
+      var ia=LET.indexOf(a), ib=LET.indexOf(b);
+      if(ia>=0||ib>=0){ return (ia<0?99:ia)-(ib<0?99:ib); }
+      return Number(a)-Number(b);
+    });
     if(sizes.length){
       var zc=[chip(T('الكل','All'),null,F.sz==='all',function(){F.sz='all';paint();})];
       sizes.slice(0,16).forEach(function(z){ zc.push(chip(z,N.sz[z],F.sz===z,function(){F.sz=z;paint();})); });
