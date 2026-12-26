@@ -56,12 +56,12 @@ a{color:inherit}
 .hdr.v1 .v1brand .mark{width:54px;height:54px;color:var(--teal)}
 .hdr.v1 .wm{font-size:1.8rem;font-weight:900;letter-spacing:-.02em;line-height:1}
 .hdr.v1 .v1hot{margin-inline-start:auto;height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:900;font-size:.8rem;cursor:pointer}
-.v1rail{position:relative;height:76px;margin-top:2px}
-.v1rail .railline{position:absolute;inset:0;width:100%;height:100%;color:var(--teal);overflow:visible}
-.v1rail .railline path{stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.v1rail{position:relative;height:82px;margin-top:2px}
+.v1rail .railline{position:absolute;inset:0;width:100%;height:100%;color:var(--teal);overflow:visible;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.v1rail .railline use{vector-effect:non-scaling-stroke}
 .v1nav{position:absolute;inset-inline:0;top:0;height:100%;display:flex;align-items:center;gap:2px;padding-inline:64px 8px;overflow-x:auto;scrollbar-width:none}
 .v1nav::-webkit-scrollbar{display:none}
-.v1nav a{flex:0 0 auto;font-size:.68rem;font-weight:800;color:var(--muted);text-decoration:none;padding:4px 7px;border-radius:999px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.v1nav a{flex:0 0 auto;font-size:.66rem;font-weight:800;color:var(--muted);text-decoration:none;padding:3px 6px;border-radius:999px;background:color-mix(in srgb,var(--bg) 92%,transparent)}
 .v1nav a.on{color:#fff;background:var(--teal)}
 .v1rail .railmark{position:absolute;bottom:18px;inset-inline-start:12px;width:40px;height:40px;color:var(--teal)}
 .hdr.v1.mini .v1top{opacity:0;position:absolute;inset-inline:0;pointer-events:none}
@@ -91,7 +91,7 @@ a{color:inherit}
 .hdr.v3{height:auto;background:linear-gradient(180deg,color-mix(in srgb,var(--teal) 10%,var(--bg)),var(--bg) 70%);border-bottom:1px solid var(--line);overflow:hidden}
 .hdr.v3 .v3bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
 .hdr.v3 .v3bg svg{position:absolute;inset-inline:0;bottom:-6px;width:200%;height:70px;animation:slide var(--pulse-dur) linear infinite}
-.hdr.v3 .v3bg path{stroke:color-mix(in srgb,var(--teal) 45%,transparent);stroke-width:2;fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hdr.v3 .v3bg svg{fill:none;stroke:color-mix(in srgb,var(--teal) 45%,transparent);stroke-width:2;stroke-linejoin:round}
 .hdr.v3 .v3top{position:relative;display:flex;align-items:center;gap:12px;padding:14px 0}
 .hdr.v3 .v3brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .hdr.v3 .v3brand .mark{width:42px;height:42px;color:var(--teal)}
