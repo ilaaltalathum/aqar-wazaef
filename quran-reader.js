@@ -623,6 +623,8 @@
     paintReciters(false);
     U.status.textContent = 'الشيخ: ' + recName(r) + ' — ' + (r.rewaya || '');
     try { syncSurahToRiwayah(); } catch (e) {}
+    /* اختيار الشيخ يشغّل التلاوة على طول — مش تحديد بس */
+    try { if (S.surah) { playSurah(); } } catch (e) {}
   }
   function surahUrl(n) {
     var r = S.surahReciter; if (!r) return '';
