@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="2026-12-26-1344-599503">
+<html lang="ar" dir="rtl" data-build="2026-12-26-1346-6d6f69">
 <head>
 <script>window.fixName=window.fixName||function(v){return String(v==null?"":v).replace(/_+/g," ").replace(/\s+/g," ").trim();};</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://lq-llm.ilaaltalathum.workers.dev https://api.aladhan.com https://api.alquran.cloud https://api.quran.com https://everyayah.com https://www.mp3quran.net https://cdn.jsdelivr.net https://raw.githubusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.rss2json.com https://api.allorigins.win https://ar.wikipedia.org https://open.er-api.com https://api.coingecko.com https://api.exchangerate-api.com https://api.sunrise-sunset.org https://api.wheretheiss.at https://api.stackexchange.com https://api.crossref.org https://api.fda.gov https://openlibrary.org https://restcountries.com https://nominatim.openstreetmap.org https://www.themealdb.com https://timeapi.io https://earthquake.usgs.gov https://hn.algolia.com https://api.mymemory.translated.net https://api.qrserver.com https://de1.api.radio-browser.info https://cucvisnvbqphmlcvammq.supabase.co https://abacus.jasoncameron.dev https://ilaaltalathum.codeberg.page https://ilaaltalathum.github.io https://news.google.com https://news.ycombinator.com https://spotthestation.nasa.gov https://mentalhealth.mohp.gov.eg https://minutes.noon.com https://www.noon.com; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -992,7 +992,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-26-1344-599503">
+<link rel="manifest" href="manifest.json?v=2026-12-26-1346-6d6f69">
 <style id="hdr-date-radio-css">
   .clockdate{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:800;font-size:.78rem;white-space:nowrap;direction:rtl;unicode-bidi:isolate;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;justify-content:center;min-height:30px;flex:0 0 auto;min-width:max-content}
   .clockdate:active{opacity:.85}
@@ -1336,11 +1336,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-1344-599503">
-<script src="theme-studio.js?v=2026-12-26-1344-599503" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-1344-599503">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-1344-599503">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-26-1344-599503">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-1346-6d6f69">
+<script src="theme-studio.js?v=2026-12-26-1346-6d6f69" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-1346-6d6f69">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-1346-6d6f69">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-26-1346-6d6f69">
 <style id="med-css">
 .medsearch{margin:8px 0 10px}
 .medsearch input{width:100%;font-family:inherit;font-size:.95rem;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
@@ -1522,6 +1522,15 @@ footer .wrap{padding:0 12px}
     <div class="dclock" style="display:flex;align-items:baseline;justify-content:center;gap:8px;margin:2px 0 8px">
       <span id="dClockNow" style="font-size:1.7rem;font-weight:900;color:var(--brand,#0a7c5a);letter-spacing:1px">--:--:--</span>
       <span id="dClockAP" style="font-size:.85rem;font-weight:900;color:var(--muted,#63736f)">—</span>
+    </div>
+    <div style="display:flex;justify-content:center;margin:0 0 8px">
+      <svg id="dClockFace" viewBox="0 0 100 100" width="132" height="132" aria-label="ساعة بعقارب" role="img">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="var(--line,#cbd5e1)" stroke-width="2.4"/>
+        <circle cx="50" cy="50" r="2.6" fill="var(--brand,#0a7c5a)"/>
+        <line id="dHourHand" x1="50" y1="50" x2="50" y2="27" stroke="var(--ink,#0f172a)" stroke-width="4.4" stroke-linecap="round"/>
+        <line id="dMinHand" x1="50" y1="50" x2="50" y2="18" stroke="var(--ink,#0f172a)" stroke-width="3" stroke-linecap="round"/>
+        <line id="dSecHand" x1="50" y1="56" x2="50" y2="14" stroke="var(--brand,#0a7c5a)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
     </div>
     <div id="dPray"></div>
     <div class="dsep"></div>
@@ -2248,7 +2257,7 @@ footer .wrap{padding:0 12px}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-26-1344-599503";
+  var BUILD = "2026-12-26-1346-6d6f69";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -11468,11 +11477,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-26-1344-599503" defer></script>
-<script src="adhan/adhan.js?v=2026-12-26-1344-599503" defer></script>
-<script src="adhkar.js?v=2026-12-26-1344-599503" defer></script>
-<script src="gold_freshness.js?v=2026-12-26-1344-599503" defer></script>
-<script src="quran-reader.js?v=2026-12-26-1344-599503" defer></script>
+<script src="lq-chat.js?v=2026-12-26-1346-6d6f69" defer></script>
+<script src="adhan/adhan.js?v=2026-12-26-1346-6d6f69" defer></script>
+<script src="adhkar.js?v=2026-12-26-1346-6d6f69" defer></script>
+<script src="gold_freshness.js?v=2026-12-26-1346-6d6f69" defer></script>
+<script src="quran-reader.js?v=2026-12-26-1346-6d6f69" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -12346,7 +12355,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-26-1344-599503" defer></script>
+<script src="tv.js?v=2026-12-26-1346-6d6f69" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -12397,7 +12406,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-26-1344-599503"></script>
+<script src="ruqyah-section.js?v=2026-12-26-1346-6d6f69"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:0;background:transparent;box-shadow:none;color:inherit;font-family:inherit;font-weight:800;font-size:0;padding:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-inline-end:2px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -12484,9 +12493,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
       '<button type="button" id="aqPrev" aria-label="السابق">⏮</button>'+
       '<button type="button" id="aqPlay" aria-label="تشغيل أو إيقاف">⏸</button>'+
       '<button type="button" id="aqNext" aria-label="التالي">⏭</button>'+
-      '<select id="aqRate" class="lqp-sel" aria-label="سرعة التشغيل">'+
-        RATES.map(function(v){ return '<option value="'+v+'">'+rateLbl(v)+'</option>'; }).join('')+
-      '</select>'+
+
       '<span class="lqp-vol"><input type="range" id="aqVol" min="0" max="100" value="100" aria-label="مستوى الصوت"></span>'+
       '<a id="aqDl" download aria-label="تحميل الملف" href="#">⬇</a>'+
       '<button type="button" id="aqClose" aria-label="إغلاق المشغّل">✕</button>'+
@@ -12505,8 +12512,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   var rateSel=document.getElementById("aqRate");
   function paintRate(){ if(rateSel) rateSel.value=String(sp); }
   function setRate(v){ sp=v; audio.playbackRate=v; paintRate(); try{ localStorage.setItem("aq_speed",String(v)); }catch(_){} }
-  if(rateSel) rateSel.onchange=function(){ setRate(parseFloat(this.value)||1); };
-  setRate(sp);
+  setRate(1);   /* سرعة واحدة ثابتة — مفيش اختيار */
 
   /* ---- volume ---- */
   var vol=1; try{ vol=parseFloat(localStorage.getItem("aq_vol")||"1"); if(!isFinite(vol)) vol=1; }catch(_){ vol=1; }
@@ -12630,9 +12636,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-1344-599503">
-<script src="ph.js?v=2026-12-26-1344-599503"></script>
-<script src="deadlinks.js?v=2026-12-26-1344-599503" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-1346-6d6f69">
+<script src="ph.js?v=2026-12-26-1346-6d6f69"></script>
+<script src="deadlinks.js?v=2026-12-26-1346-6d6f69" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -12672,7 +12678,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-26-1344-599503" defer></script>
+<script src="aqar-fix.js?v=2026-12-26-1346-6d6f69" defer></script>
 <div id="fuelSheet" role="dialog" aria-modal="true" aria-label="أسعار الوقود">
   <div class="fBox">
     <div class="fHead"><b>أسعار الوقود</b><button type="button" class="fX" id="fX" aria-label="إغلاق">✕</button></div>
@@ -13832,13 +13838,12 @@ html[data-theme="dark"] #goldSheet .gNote{color:#f4c98a}
     BAR.innerHTML='<button type="button" class="rc-i" id="rcPlay" aria-label="تشغيل أو إيقاف">⏸</button>'
       +'<div class="rc-t" id="rcTitle"></div>'
       +'<button type="button" class="rc-i" id="rcRep" aria-label="تكرار" aria-pressed="false">🔁</button>'
-      +'<select id="rcRate" class="rc-sel" aria-label="سرعة التشغيل"><option value="0.5">٠٫٥×</option><option value="0.75">٠٫٧٥×</option><option value="1">١×</option><option value="1.25">١٫٢٥×</option><option value="1.5">١٫٥×</option><option value="2">٢×</option></select>'
       +'<a class="rc-i" id="rcDl" href="#" download aria-label="تحميل">⬇</a>'
       +'<button type="button" class="rc-i" id="rcX" aria-label="اقفل المشغّل">✕</button>';
     document.body.appendChild(BAR);
     var _rep=0;
     var repEl=BAR.querySelector("#rcRep"); if(repEl) repEl.onclick=function(){ _rep=_rep?0:1; var a=player(); a.loop=!!_rep; repEl.setAttribute("aria-pressed",_rep?"true":"false"); repEl.style.opacity=_rep?"1":".6"; };
-    var rateEl=BAR.querySelector("#rcRate"); if(rateEl) rateEl.onchange=function(){ try{ cur().playbackRate=parseFloat(this.value)||1; }catch(e){} };
+    try{ player().playbackRate=1; }catch(e){}   /* سرعة واحدة ثابتة — مفيش اختيار */
     var dlEl2=BAR.querySelector("#rcDl"); if(dlEl2) dlEl2.onclick=function(){ try{ var a2=cur(); this.href=a2.currentSrc||a2.src||"#"; }catch(e){} };
     BAR.querySelector("#rcPlay").onclick=function(){
       var a=cur();
@@ -14913,6 +14918,14 @@ html[data-theme="dark"] #goldSheet .gNote{color:#f4c98a}
   function paint(){
     var d=new Date(), hh=d.getHours(), mm=d.getMinutes(), ss=d.getSeconds(), h12=hh%12||12;
     nowEl.textContent=ar(("0"+h12).slice(-2))+":"+ar(("0"+mm).slice(-2))+":"+ar(("0"+ss).slice(-2));
+    try{
+      var hh2=document.getElementById("dHourHand"), mh=document.getElementById("dMinHand"), sh=document.getElementById("dSecHand");
+      if(hh2&&mh&&sh){
+        var hAng=((hh%12)+mm/60)*30, mAng=(mm+ss/60)*6, sAng=ss*6;
+        function setHand(el,ang,len){ el.setAttribute("x2", String(50+len*Math.sin(ang*Math.PI/180)).slice(0,5)); el.setAttribute("y2", String(50-len*Math.cos(ang*Math.PI/180)).slice(0,5)); }
+        setHand(hh2,hAng,23); setHand(mh,mAng,32); setHand(sh,sAng,36);
+      }
+    }catch(e){}
     apEl.textContent=hh<12?"صباحًا":"مساءً";
     var T=getT();
     if(!T){ pray.innerHTML='<div class="drow"><span class="dk">مواقيت الصلاة</span><span class="dv">مش متاحة دلوقتي</span></div>'; return; }
