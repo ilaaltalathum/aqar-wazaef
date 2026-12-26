@@ -1,57 +1,57 @@
 {
- "as_of": "2026-12-24T20:44:00+02:00",
- "source": "آي صاغة",
+ "as_of": "2026-12-26T00:07:00+02:00",
+ "source": "iSagha",
  "source_url": "https://market.isagha.com/prices",
  "karat": {
   "14": {
-   "buy": 3716.75,
-   "sell": 3750.0,
+   "buy": 3723.25,
+   "sell": 3756.75,
    "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-24T20:44:00+02:00",
-   "static_hours": 0.1
+   "price_changed_at": "2026-12-26T00:07:00+02:00",
+   "static_hours": 9.0
   },
   "18": {
-   "buy": 4778.5,
-   "sell": 4821.5,
+   "buy": 4787.25,
+   "sell": 4830.0,
    "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-24T20:44:00+02:00",
-   "static_hours": 0.1
+   "price_changed_at": "2026-12-26T00:07:00+02:00",
+   "static_hours": 9.0
   },
   "21": {
-   "buy": 5575.0,
-   "sell": 5625.0,
+   "buy": 5585.0,
+   "sell": 5635.0,
    "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-24T20:44:00+02:00",
-   "static_hours": 0.1
+   "price_changed_at": "2026-12-26T00:07:00+02:00",
+   "static_hours": 9.0
   },
   "22": {
-   "buy": 5840.5,
-   "sell": 5892.75,
+   "buy": 5851.0,
+   "sell": 5903.25,
    "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-24T20:44:00+02:00",
-   "static_hours": 0.1
+   "price_changed_at": "2026-12-26T00:07:00+02:00",
+   "static_hours": 9.0
   },
   "24": {
-   "buy": 6371.5,
-   "sell": 6428.5,
+   "buy": 6382.75,
+   "sell": 6440.0,
    "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-24T20:44:00+02:00",
-   "static_hours": 0.1
+   "price_changed_at": "2026-12-26T00:07:00+02:00",
+   "static_hours": 9.0
   }
  },
  "pound": {
-  "buy": 44600.0,
-  "sell": 45000.0,
+  "buy": 44680.0,
+  "sell": 45080.0,
   "source_url": "https://market.isagha.com/prices",
-  "price_changed_at": "2026-12-24T20:44:00+02:00",
-  "static_hours": 0.1
+  "price_changed_at": "2026-12-26T00:07:00+02:00",
+  "static_hours": 9.0
  },
  "ounce_usd": {
   "buy": 3636.7,
   "sell": 3637.04,
   "source_url": "https://market.isagha.com/prices",
   "price_changed_at": "2026-12-24T20:44:00+02:00",
-  "static_hours": 0.1
+  "static_hours": 36.4
  },
  "note": "شراء = سعر التاجر لما يشتري منك · بيع = سعر التاجر لما يبيع لك",
  "types": [
@@ -74,7 +74,7 @@
     {
      "title": "سبيكة ذهب عيار 24 من egy",
      "price": 905.0,
-     "shop": "آي صاغة",
+     "shop": "iSagha",
      "url": "https://market.isagha.com/products/9177"
     }
    ]
@@ -140,7 +140,7 @@
     {
      "title": "سبيكة ذهب عيار 24 من بي تي سي BTC",
      "price": 9245.0,
-     "shop": "آي صاغة",
+     "shop": "iSagha",
      "url": "https://market.isagha.com/products/9369"
     }
    ]
@@ -164,7 +164,7 @@
     {
      "title": "سبيكة ذهب عيار 24",
      "price": 16375.0,
-     "shop": "آي صاغة",
+     "shop": "iSagha",
      "url": "https://market.isagha.com/products/8524"
     },
     {
@@ -331,22 +331,22 @@
    "kind": "coin",
    "karat": 21,
    "count": 8,
-   "min_price": 45615.0,
-   "max_price": 46220.0,
+   "min_price": 45735.0,
+   "max_price": 46340.0,
    "samples": [
     {
      "title": "جنيه ذهب عيار 21 من ملاك وبشرى MB",
-     "price": 45895.0,
+     "price": 46020.0,
      "url": "https://market.isagha.com/products/8509"
     },
     {
      "title": "جنيه ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
-     "price": 45815.0,
+     "price": 45935.0,
      "url": "https://market.isagha.com/products/9217"
     },
     {
      "title": "جنيه ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
-     "price": 45815.0,
+     "price": 45935.0,
      "url": "https://market.isagha.com/products/9218"
     }
    ],
@@ -358,22 +358,22 @@
    "kind": "coin",
    "karat": 21,
    "count": 7,
-   "min_price": 22800.0,
-   "max_price": 23315.0,
+   "min_price": 22860.0,
+   "max_price": 23375.0,
    "samples": [
     {
      "title": "نصف جنيه ذهب عيار 21 من بي تي سي BTC",
-     "price": 23110.0,
+     "price": 23170.0,
      "url": "https://market.isagha.com/products/1698"
     },
     {
      "title": "نصف جنيه ذهب عيار 21 من ملاك وبشرى MB",
-     "price": 23110.0,
+     "price": 23170.0,
      "url": "https://market.isagha.com/products/8511"
     },
     {
      "title": "نصف جنيه ذهب عيار 21 من لازوردى Lazurde",
-     "price": 23315.0,
+     "price": 23375.0,
      "url": "https://market.isagha.com/products/9395"
     }
    ],
@@ -385,22 +385,22 @@
    "kind": "coin",
    "karat": 21,
    "count": 8,
-   "min_price": 11355.0,
-   "max_price": 13640.0,
+   "min_price": 11385.0,
+   "max_price": 13675.0,
    "samples": [
     {
      "title": "ربع جنيه ذهب عيار 21 من بي تي سي BTC",
-     "price": 13640.0,
+     "price": 13675.0,
      "url": "https://market.isagha.com/products/9012"
     },
     {
      "title": "ربع جنيه ذهب عيار 21 من بي تي سي BTC",
-     "price": 11660.0,
+     "price": 11690.0,
      "url": "https://market.isagha.com/products/52"
     },
     {
      "title": "ربع جنيه ذهب عيار 21 من ملاك وبشرى MB",
-     "price": 11660.0,
+     "price": 11690.0,
      "url": "https://market.isagha.com/products/8510"
     }
    ],
@@ -412,12 +412,12 @@
    "kind": "coin",
    "karat": 21,
    "count": 1,
-   "min_price": 5755.0,
-   "max_price": 5755.0,
+   "min_price": 5770.0,
+   "max_price": 5770.0,
    "samples": [
     {
      "title": "ثُمن جنيه ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
-     "price": 5755.0,
+     "price": 5770.0,
      "url": "https://market.isagha.com/products/9213"
     }
    ],
@@ -429,17 +429,17 @@
    "kind": "coin",
    "karat": 21,
    "count": 2,
-   "min_price": 4620.0,
-   "max_price": 4625.0,
+   "min_price": 4630.0,
+   "max_price": 4635.0,
    "samples": [
     {
      "title": "عُشر جنية ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
-     "price": 4625.0,
+     "price": 4635.0,
      "url": "https://market.isagha.com/products/9297"
     },
     {
      "title": "عُشر جنية ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
-     "price": 4620.0,
+     "price": 4630.0,
      "url": "https://market.isagha.com/products/9357"
     }
    ],
@@ -451,22 +451,22 @@
    "kind": "coin",
    "karat": 21,
    "count": 6,
-   "min_price": 228505.0,
-   "max_price": 229270.0,
+   "min_price": 229110.0,
+   "max_price": 229880.0,
    "samples": [
     {
      "title": "خمسة جنيه ذهب عيار 21 من بي تي سي BTC",
-     "price": 229270.0,
+     "price": 229880.0,
      "url": "https://market.isagha.com/products/9019"
     },
     {
      "title": "خمسة جنيه ذهب عيار 21 من بي تي سي BTC",
-     "price": 228505.0,
+     "price": 229110.0,
      "url": "https://market.isagha.com/products/3547"
     },
     {
      "title": "خمسة جنيه ذهب عيار 21 من بي تي سي BTC",
-     "price": 228505.0,
+     "price": 229110.0,
      "url": "https://market.isagha.com/products/3546"
     }
    ],
@@ -485,10 +485,10 @@
  ],
  "types_source": "iSagha marketplace listings",
  "types_source_url": "https://market.isagha.com/products?category=gold-bars",
- "types_read_at": "2026-12-24T20:50+02:00",
+ "types_read_at": "2026-12-26T09:08+02:00",
  "types_note": "كل نوع: عدد العروض المنشورة + أقل وأعلى سعر منشور (مش متوسط ومش محسوب من وزن)",
  "missing": [
   "lira: مفيش سعر منشور"
  ],
- "stale_warning": false
+ "stale_warning": true
 }
