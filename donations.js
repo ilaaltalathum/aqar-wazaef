@@ -42,7 +42,10 @@
     if(e.type) h.appendChild(el('span','dntype',e.type));
     c.appendChild(h);
     if(!e.v) c.appendChild(el('div','dnwarn',T('غير متحققة — تأكد بنفسك قبل التبرع','Not verified — check before donating')));
-    if(e.need) c.appendChild(el('div','dnnote',T('⚠ محتاج تأكيد','⚠ Needs confirmation')));
+    if(e.need){
+      var _lab=e.needLabel||'';
+      c.appendChild(el('div','dnnote',_lab? ('⚠ '+_lab) : T('⚠ محتاج تأكيد','⚠ Needs confirmation')));
+    }
     var l=el('div','dnlic');
     if(e.lic&&e.rt){
       l.appendChild(document.createTextNode(T('رقم الإشهار: ','Licence: ')+(e.lic)));

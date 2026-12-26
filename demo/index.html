@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نبض لاقيهالي — صفحة تجربة</title>
+<meta name="theme-color" content="#0a7c5a">
+<style>
+:root{
+  --teal:#0a7c5a; --teal-2:#0f9c72; --gold:#d9a520; --ink:#0c1512; --bg:#f6faf8;
+  --line:#dbe7e2; --muted:#5b6b66; --card:#ffffff;
+  --pulse-dur:2s;
+}
+@media(prefers-color-scheme:dark){:root{--bg:#07120f;--ink:#e9f6f1;--card:#0d1f1a;--line:#1c3a32;--muted:#9db5ad}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.vlabel{display:flex;align-items:center;gap:10px;margin:44px 0 10px;font-weight:900;font-size:1.05rem}
+.vlabel i{width:34px;height:34px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-style:normal}
+.hint{color:var(--muted);font-size:.85rem;margin:0 0 14px}
+
+/* ===== الهيدر: شريط عريض → خط نبض ===== */
+.hdr{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line);height:96px;transition:height .2s cubic-bezier(.2,.7,.2,1),background .2s}
+.hdr .top{display:flex;align-items:center;gap:12px;height:96px;transition:opacity .18s,transform .2s}
+.hdr.mini{height:56px}
+.hdr.mini .top{opacity:0;transform:translateY(-8px);pointer-events:none;position:absolute;inset-inline:0}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:1.15rem;text-decoration:none;white-space:nowrap}
+.brand svg{width:44px;height:24px;color:var(--teal)}
+.search{flex:1 1 auto;display:flex;align-items:center;gap:8px;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--muted);font-size:.9rem}
+.kbd{margin-inline-start:auto;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.72rem}
+.hbtn{height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:900;cursor:pointer}
+.hbtn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.ticks{display:flex;gap:10px;align-items:center;font-size:.8rem;font-weight:800;color:var(--muted)}
+/* شريط النبض المصغّر */
+.pulsebar{position:absolute;inset-inline:0;bottom:0;height:56px;display:flex;align-items:center;gap:10px;padding:0 12px;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .2s;pointer-events:none}
+.hdr.mini .pulsebar{opacity:1;transform:none;pointer-events:auto}
+.pulsebar .pl{flex:0 0 46px;height:26px;color:var(--teal)}
+.pulsebar .pdots{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.pulsebar .pdots::-webkit-scrollbar{display:none}
+.pulsebar .pdots a{flex:0 0 auto;font-size:.72rem;font-weight:800;text-decoration:none;color:var(--muted);padding:6px 8px;border-radius:999px}
+.pulsebar .pdots a.on{color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent)}
+
+/* ===== النبض ===== */
+@keyframes beat{0%,100%{transform:scale(1);opacity:.55}12%{transform:scale(1.6);opacity:1}24%{transform:scale(1);opacity:.55}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pulse-svg{display:block;width:100%;height:auto;overflow:visible}
+.pulse-line{stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pulse-track{animation:slide var(--pulse-dur) linear infinite}
+body.hot{--pulse-dur:.6s}
+body.hot .pulse-line{stroke:#e11d48}
+@media(prefers-reduced-motion:reduce){
+  .pulse-track{animation:none!important}
+  .dot{animation:none!important}
+  .hdr,.hdr .top,.pulsebar{transition:none!important}
+}
+
+/* ===== الفوتر ===== */
+.ftr{position:relative;margin-top:56px;padding:34px 0 22px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--teal) 8%,transparent));overflow:hidden}
+.ftr .big{position:absolute;inset-inline-start:-2vw;bottom:-3vw;font-size:18vw;font-weight:900;letter-spacing:-.03em;color:color-mix(in srgb,var(--teal) 10%,transparent);line-height:.8;pointer-events:none;user-select:none}
+.ftr .pwrap{position:relative;z-index:2}
+.ftr .pdots{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;padding:0;list-style:none}
+.ftr .pdots a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:.82rem;font-weight:800;color:var(--muted)}
+.ftr .pdots .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);animation:beat var(--pulse-dur) infinite}
+.ftr .legal{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.78rem;color:var(--muted);position:relative;z-index:2}
+.ftr .prices{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;font-weight:800;color:var(--muted);margin-top:10px;position:relative;z-index:2}
+
+/* ===== محتوى وهمي ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0 0}
+.cardx{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px}
+.cardx b{display:block;font-size:.95rem;margin-bottom:4px}
+.cardx span{color:var(--muted);font-size:.8rem}
+.spacer{height:60vh}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+@media(max-width:420px){
+  .hdr,.hdr .top{height:76px}
+  .hdr.mini{height:50px}
+  .ticks,.search .kbd{display:none}
+  .brand{font-size:1rem}
+  .ftr .big{font-size:22vw}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap">
+    <p class="hint">صفحة تجربة للعلامة «نبض لاقيهالي» — ٣ نسخ، اسكرول في أي واحدة عشان تشوف الهيدر بيتحوّل، واضغط «خبر عاجل» عشان تشوف النبض بيدق أسرع.</p>
+
+    <section data-variant="a">
+      <h2 class="vlabel"><i>أ</i> هادية — شفافة + blur، خطوط رفيعة، لوجو صغير</h2>
+      <header class="hdr" data-hdr>
+        <div class="wrap top">
+          <a class="brand" href="#" aria-label="لاقيهالي — الرئيسية"><svg viewBox="0 0 120 40" aria-hidden="true" class="pl"><use href="#pulseUse"/></svg> لاقيهالي</a>
+          <div class="search" role="search"><span>دوّر في الموقع…</span><span class="kbd">/</span></div>
+          <span class="ticks">ذهب ٢١ · دولار ٤٨ · بنزين ١٢٫٧٥</span>
+          <button class="hbtn" data-hot aria-label="محاكاة خبر عاجل">خبر عاجل</button>
+        </div>
+        <div class="pulsebar" data-pulsebar></div>
+      </header>
+      <div class="grid">
+        <article class="cardx"><b>شقة ١٢٠م — المطرية</b><span>١٬٥٠٠٬٠٠٠ ج.م · ٣ غرف</span></article>
+        <article class="cardx"><b>شقة ١٤٠م — العبور</b><span>١٬٨٠٠٬٠٠٠ ج.م · ٣ غرف</span></article>
+        <article class="cardx"><b>محل ٦٠م — الزيتون</b><span>٩٥٠٬٠٠٠ ج.م</span></article>
+        <article class="cardx"><b>أرض ٣٠٠م — بدر</b><span>٢٬٢٠٠٬٠٠٠ ج.م</span></article>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section data-variant="b">
+      <h2 class="vlabel"><i>ب</i> جسورة — لوجو كبير، نبضة واضحة، تيل قوي</h2>
+      <header class="hdr" data-hdr data-bold="1">
+        <div class="wrap top">
+          <a class="brand" href="#" aria-label="لاقيهالي — الرئيسية" style="font-size:1.5rem"><svg viewBox="0 0 120 40" aria-hidden="true" class="pl" style="width:60px;height:32px"><use href="#pulseUse"/></svg> لاقيهالي</a>
+          <div class="search" role="search"><span>دوّر في الموقع…</span><span class="kbd">/</span></div>
+          <button class="hbtn pri" aria-label="كل الأقسام">الأقسام</button>
+          <button class="hbtn" data-hot aria-label="محاكاة خبر عاجل">خبر عاجل</button>
+        </div>
+        <div class="pulsebar" data-pulsebar></div>
+      </header>
+      <div class="grid">
+        <article class="cardx"><b>شقة ٩٥م — مدينة نصر</b><span>٢٬١٠٠٬٠٠٠ ج.م</span></article>
+        <article class="cardx"><b>شقة ١٦٠م — المعادي</b><span>٣٬٤٠٠٬٠٠٠ ج.م</span></article>
+        <article class="cardx"><b>فيلا — الشيخ زايد</b><span>٩٬٥٠٠٬٠٠٠ ج.م</span></article>
+        <article class="cardx"><b>مكتب — التجمع</b><span>٤٬٢٠٠٬٠٠٠ ج.م</span></article>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section data-variant="c">
+      <h2 class="vlabel"><i>ج</i> مينيمال — من غير خلفية، نص بس ونبضة رفيعة، البحث بطل</h2>
+      <header class="hdr" data-hdr data-min="1">
+        <div class="wrap top">
+          <a class="brand" href="#" aria-label="لاقيهالي — الرئيسية"><svg viewBox="0 0 120 40" aria-hidden="true" class="pl" style="width:34px;height:20px"><use href="#pulseUse"/></svg> لاقيهالي</a>
+          <div class="search" role="search" style="background:transparent;border-style:dashed"><span>ابحث…</span><span class="kbd">/</span></div>
+          <button class="hbtn" data-hot aria-label="محاكاة خبر عاجل">عاجل</button>
+        </div>
+        <div class="pulsebar" data-pulsebar></div>
+      </header>
+      <div class="grid">
+        <article class="cardx"><b>عرض: لابتوب ١٥ بوصة</b><span>٢٥٬٩٩٩ ج.م</span></article>
+        <article class="cardx"><b>عرض: غسالة ٨ كجم</b><span>١١٬٤٥٠ ج.م</span></article>
+        <article class="cardx"><b>وظيفة: محاسب</b><span>القاهرة · دوام كامل</span></article>
+        <article class="cardx"><b>وظيفة: مهندس مدني</b><span>الجيزة · خبرة ٣ سنين</span></article>
+      </div>
+      <div class="spacer"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="ftr">
+  <div class="wrap pwrap">
+    <svg viewBox="0 0 120 40" aria-hidden="true" class="pl pulse-svg" style="max-width:220px;color:var(--teal)">
+      <g class="pulse-track"><use href="#pulseUse"/><use href="#pulseUse" x="120"/></g>
+    </svg>
+    <ul class="pdots" aria-label="أقسام الموقع">
+      <li><a href="#"><span class="dot"></span>عقارات</a></li>
+      <li><a href="#"><span class="dot"></span>وظايف</a></li>
+      <li><a href="#"><span class="dot"></span>عروض</a></li>
+      <li><a href="#"><span class="dot"></span>تبرعات</a></li>
+      <li><a href="#"><span class="dot"></span>ملابس</a></li>
+      <li><a href="#"><span class="dot"></span>ذهب</a></li>
+      <li><a href="#"><span class="dot"></span>إسلامي</a></li>
+      <li><a href="#"><span class="dot"></span>أخبار</a></li>
+    </ul>
+    <div class="prices"><span>ذهب ٢١: ٤٬٨٥٠</span><span>دولار: ٤٨٫٢٠</span><span>بنزين ٩٢: ١٢٫٧٥</span><span>آخر تحديث: ١٢:٤٥ ص</span></div>
+    <div class="legal"><span>مفيش أي دفع من الموقع</span><a href="#">سياسة الخصوصية</a><a href="#">الشروط</a><a href="#">اتصل بنا</a></div>
+  </div>
+  <div class="big" aria-hidden="true">لاقيهالي</div>
+</footer>
+
+<!-- المسار الواحد للعلامة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="pulsePath" d="M0 20 H26 L34 20 L40 6 L48 34 L56 20 H86 L94 20 L100 10 L108 30 L116 20 H120"/>
+  <g id="pulseUse"><path class="pulse-line" d="M0 20 H26 L34 20 L40 6 L48 34 L56 20 H86 L94 20 L100 10 L108 30 L116 20 H120"/></g>
+</defs></svg>
+
+<script>
+(function(){
+  "use strict";
+  var PULSE_PATH = "M0 20 H26 L34 20 L40 6 L48 34 L56 20 H86 L94 20 L100 10 L108 30 L116 20 H120";
+  var SECTIONS = ["عقارات","وظايف","عروض","تبرعات","ملابس","ذهب","إسلامي","أخبار"];
+
+  /* كل شريط نبض مصغّر بيتبني من نفس المسار */
+  document.querySelectorAll("[data-pulsebar]").forEach(function(host){
+    var svg = '<svg viewBox="0 0 120 40" aria-hidden="true" class="pl"><g class="pulse-track"><use href="#pulseUse"/><use href="#pulseUse" x="120"/></g></svg>';
+    var dots = '<div class="pdots" role="tablist" aria-label="أقسام">' + SECTIONS.map(function(s,i){
+      return '<a href="#" role="tab" aria-selected="'+(i===0?'true':'false')+'"'+(i===0?' class="on"':'')+'>'+s+'</a>';
+    }).join("") + '</div>';
+    host.innerHTML = svg + dots;
+    host.querySelectorAll(".pdots a").forEach(function(a){
+      a.addEventListener("click", function(ev){
+        ev.preventDefault();
+        host.querySelectorAll(".pdots a").forEach(function(x){ x.classList.remove("on"); x.setAttribute("aria-selected","false"); });
+        a.classList.add("on"); a.setAttribute("aria-selected","true");
+      });
+    });
+  });
+
+  /* الهيدر بيتحوّل عند السكرول — transform/height بس */
+  var hdrs = [].slice.call(document.querySelectorAll("[data-hdr]"));
+  var lastMini = null, raf = 0;
+  function onScroll(){
+    if(raf) return;
+    raf = requestAnimationFrame(function(){
+      raf = 0;
+      var mini = window.scrollY > 90;
+      if(mini !== lastMini){
+        lastMini = mini;
+        hdrs.forEach(function(h){ h.classList.toggle("mini", mini); });
+      }
+    });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* خبر عاجل: النبض بيدق أسرع لحد ما المستخدم يشوفه */
+  var KEY = "aq_pulse_seen_news";
+  var seen = false;
+  try{ seen = localStorage.getItem(KEY) === "1"; }catch(e){}
+  if(!seen){
+    document.body.classList.add("hot");
+    setTimeout(function(){
+      document.body.classList.remove("hot");
+      try{ localStorage.setItem(KEY,"1"); }catch(e){}
+    }, 6000);
+  }
+  document.querySelectorAll("[data-hot]").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.body.classList.toggle("hot");
+    });
+  });
+
+  /* / يفتح البحث، Escape يقفله */
+  document.addEventListener("keydown", function(e){
+    if(e.key === "/"){
+      var s = document.querySelector(".search");
+      if(s){ e.preventDefault(); s.setAttribute("tabindex","0"); s.focus(); }
+    }
+    if(e.key === "Escape"){ document.body.classList.remove("hot"); }
+  });
+})();
+</script>
+</body>
+</html>
