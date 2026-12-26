@@ -48,17 +48,39 @@ def parse(txt):
         r"^(ال[\u0600-\u06FF]+)\s+([٠-٩]{2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)"
         r"\s*(?:-\s*(ال[\u0600-\u06FF]+)\s+([٠-٩]{2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر))?\s*$")
     items, i = [], 0
+    single = re.compile(
+        r"^(ال[\u0600-\u06FF]+)\s+([٠-٩]{2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s*$")
+    dash = ("-", "–", "—", "‐", "‑")
+    def d_of(day, mon):
+        return datetime.date(year, MONTHS[mon], _num(day))
     while i < len(lines):
-        m = pat.match(lines[i])
-        if m and i + 1 < len(lines):
-            d1 = datetime.date(year, MONTHS[m.group(3)], _num(m.group(2)))
-            d2 = datetime.date(year, MONTHS[m.group(6)], _num(m.group(5))) if m.group(4) else d1
-            items.append({"date": d1.isoformat(), "end_date": d2.isoformat(),
-                          "days": (d2 - d1).days + 1, "name": lines[i + 1],
-                          "weekday_ar": m.group(1)})
-            i += 2
+        m1 = single.match(lines[i])
+        if not m1:
+            i += 1
             continue
-        i += 1
+        d1 = d_of(m1.group(2), m1.group(3))
+        d2, name, step = d1, None, 2
+        # هل بعد اليوم ده شرطة + يوم تاني؟ يبقى مدى
+        j = i + 1
+        WD_ONLY = re.compile(r"^ال[\u0600-\u06FF]+$")
+        while j < len(lines):
+            t = lines[j].strip()
+            if (not t) or (t in dash) or WD_ONLY.match(t):
+                j += 1
+                continue
+            break
+        m3 = re.match(r"^([٠-٩]{2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)$", lines[j].strip()) if j < len(lines) else None
+        if j > i + 1 and m3 and j + 1 < len(lines):
+            d2 = d_of(m3.group(1), m3.group(2))
+            name = lines[j + 1]
+            step = (j + 2) - i
+        elif i + 1 < len(lines):
+            name = lines[i + 1]
+        i += step
+        if not name or name.strip() in dash:
+            continue                      # بند من غير اسم: مايتعرضش خالص
+        items.append({"date": d1.isoformat(), "end_date": d2.isoformat(),
+                      "days": (d2 - d1).days + 1, "name": name.strip()})
     return year, items
 
 
