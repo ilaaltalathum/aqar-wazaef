@@ -224,6 +224,38 @@
     return { rows: rows, names: names, stores: stores, sizes: sizes, sz: sz, storeNames: Object.keys(storeSet), storeTokens: st, at: Date.now() };
   }
   var LOAD_INFO = null;
+  /* فهرس العروض مقسّم ٥٦ جزء (offers/search/part-XX.json) بدل ملف ٦٫٣ ميجا واحد */
+  function loadSearchParts(onProgress) {
+    var fallback = function () { return fetchJSON("offers/search.json", onProgress); };
+    return fetch(url("offers/search/index.json"), { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (meta) {
+      var parts = (meta && meta.parts) || [];
+      if (!parts.length) return fallback();
+      var slots = [], next = 0, done = 0, PAR = 8;
+      function one() {
+        var k = next++;
+        if (k >= parts.length) return Promise.resolve();
+        return fetch(url("offers/search/" + parts[k].file), { cache: "force-cache" }).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        }).then(function (rows) {
+          slots[k] = rows || [];
+          done++;
+          if (onProgress) { try { onProgress(Math.min(0.99, done / parts.length)); } catch (e) {} }
+          return one();
+        });
+      }
+      var w = [];
+      for (var i = 0; i < PAR && i < parts.length; i++) w.push(one());
+      return Promise.all(w).then(function () {
+        var out = [];
+        for (var q = 0; q < slots.length; q++) { var a = slots[q] || []; for (var m = 0; m < a.length; m++) out.push(a[m]); }
+        return out;
+      });
+    }).catch(function () { return fallback(); });
+  }
   function loadOffers(onProgress) {
     if (IX) return Promise.resolve(IX);
     if (IX_P) return IX_P;
@@ -232,7 +264,7 @@
       return idbGet("search:" + b);
     }).then(function (cached) {
       if (cached && cached.length) return prepOffers(cached);
-      return fetchJSON("offers/search.json", onProgress).then(function (rows) {
+      return loadSearchParts(onProgress).then(function (rows) {
         var ix = prepOffers(rows);
         idbPut("search:" + BUILD, rows);
         return ix;
