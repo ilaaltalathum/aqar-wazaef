@@ -86,6 +86,7 @@
   document.addEventListener("click",function(e){
     var t=e.target&&e.target.closest?e.target.closest('.tab[data-tab]'):null; if(!t) return;
     var k=t.getAttribute("data-tab");
+    if(k==="apts"){ try{ if(window.__ensureApts) window.__ensureApts(); }catch(_){} }
     setTimeout(function(){ hydrate(document.getElementById("panel-"+k)); },0);
   },true);
   /* صور بايظة تختفي بدل ما تبان مكسورة */
@@ -2403,7 +2404,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
       return __toastFmt.format(d);
     }catch(e){ var hh=d.getHours(), mm=d.getMinutes(); return (((hh%12)||12)+"")+":"+((mm<10?"0":"")+mm)+(hh<12?" ص":" م"); }
   }
-  var DATA_URL = "data.json";
+  var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
   var BUILD = "2026-12-26-1735-bbbe67";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
@@ -7008,6 +7009,8 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
       if(!r.ok) throw new Error("HTTP "+r.status);
       return r.json();
     }).catch(function(e){
+      /* لو النسخة المقسّمة مش موجودة (كاش قديم) نرجع للملف الكامل */
+      if(DATA_URL!=="data.json"){ DATA_URL="data.json"; window.__DATA_P=null; return fetchJson(0); }
       if(tryN<2){ return new Promise(function(res){ setTimeout(res,1200); }).then(function(){ return fetchJson(tryN+1); }); }
       throw e;
     });
@@ -7015,6 +7018,12 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
     return _pr;
   }
   var APT_SPLIT=false;
+  window.__ensureApts=function(){
+    try{
+      if(state.data&&(state.data.apartments||[]).length) return;
+      loadAptIndex().then(function(mapped){ if(mapped&&state.data){ state.data.apartments=mapped; try{ renderApts(); }catch(e){} try{ updateTabCounts(); }catch(e){} } });
+    }catch(e){}
+  };
   function loadAptIndex(){
     return loadJson("apt/index.json").then(function(j){
       var items=(j&&j.items)||[];
@@ -7048,7 +7057,9 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
     var p=(initial&&emb)?Promise.resolve(emb):(emb?fetchEmbedded():fetchJson());
     if(!emb){ p=p.then(function(d){
       var idle=(window.requestIdleCallback?function(f){requestIdleCallback(f,{timeout:1500});}:function(f){setTimeout(f,60);});
-      return new Promise(function(res){ idle(function(){ loadAptIndex().then(function(mapped){ if(mapped){ d.apartments=mapped; } res(d); }); }); });
+      var needNow=((location.hash||"").indexOf("apts")>=0)||(document.documentElement.getAttribute("data-home")==="1");
+      var run=function(res){ loadAptIndex().then(function(mapped){ if(mapped){ d.apartments=mapped; } res(d); }); };
+      return new Promise(function(res){ if(needNow){ run(res); } else { idle(function(){ run(res); }); } });
     }); }
     return p
       .then(function(d){

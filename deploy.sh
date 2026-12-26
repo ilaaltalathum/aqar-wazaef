@@ -3,6 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 python3 build.py
+python3 split_data.py
 python3 gate.py after.json compare
 python3 feature_gate.py
 python3 postcheck_local.py
