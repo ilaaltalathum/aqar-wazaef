@@ -2033,7 +2033,14 @@
    "تشغيل": "Play",
    "صفّر": "Reset",
    "١١ ذكر — عدّاد وهدف": "11 dhikr — counter & goal",
-   "دوّر في الموقع… أو روح لقسم": "Search the site… or jump to a section"
+   "دوّر في الموقع… أو روح لقسم": "Search the site… or jump to a section",
+   "دوّر مرة. شوف الكل.": "Your market on one screen.",
+   "ميلادي": "Gregorian",
+   "هجري": "Hijri",
+   "قبطي": "Coptic",
+   "الفصل الحالي": "Current season",
+   "الفصل الجاي": "Next season",
+   "أقرب إجازة": "Next holiday"
   }
  }
 }
