@@ -37,6 +37,8 @@ a{color:inherit}
 .pulsebar{position:absolute;inset-inline:0;bottom:0;height:56px;display:flex;align-items:center;gap:10px;padding:0 12px;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .2s;pointer-events:none}
 .hdr.mini .pulsebar{opacity:1;transform:none;pointer-events:auto}
 .pulsebar .pl{flex:0 0 46px;height:26px;color:var(--teal)}
+.pbrand{display:none;font-weight:900;font-size:.95rem;color:var(--ink);white-space:nowrap}
+.hdr.mini .pbrand{display:inline-block}
 .pulsebar .pdots{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .pulsebar .pdots::-webkit-scrollbar{display:none}
 .pulsebar .pdots a{flex:0 0 auto;font-size:.72rem;font-weight:800;text-decoration:none;color:var(--muted);padding:6px 8px;border-radius:999px}
@@ -193,7 +195,7 @@ body.hot .pulse-line{stroke:#e11d48}
     var dots = '<div class="pdots" role="tablist" aria-label="أقسام">' + SECTIONS.map(function(s,i){
       return '<a href="#" role="tab" aria-selected="'+(i===0?'true':'false')+'"'+(i===0?' class="on"':'')+'>'+s+'</a>';
     }).join("") + '</div>';
-    host.innerHTML = svg + dots;
+    host.innerHTML = svg + '<span class="pbrand">لاقيهالي</span>' + dots;
     host.querySelectorAll(".pdots a").forEach(function(a){
       a.addEventListener("click", function(ev){
         ev.preventDefault();
