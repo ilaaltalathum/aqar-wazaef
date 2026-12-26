@@ -3,6 +3,7 @@
   var root=document.getElementById('panel-donations'); if(!root) return;
   var DATA=null, SEC='all', F={co:'all',type:'all',gov:'all',m:'all',cur:'all',cz:'all'}, LOADED=false;
   function isEn(){ return !!(window.__isEn&&window.__isEn()); }
+  var TYPE_EN={'جمعية خيرية':'Charity','مؤسسة خيرية':'Charity foundation','دار أيتام':'Orphanage','جمعية تنموية':'Development association','جمعية شرعية':'Sharia association','منصة وطنية':'National platform','مؤسسة':'Foundation','جمعية':'Association','هيئة':'Authority','مبادرة':'Initiative','وقف':'Endowment','الهلال الأحمر':'Red Crescent','الاتحاد':'Union','مؤسسة تنموية':'Development foundation'};
   function T(a,e){ return isEn()?e:a; }
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function cnt(n){ var s=el('span','cnt'); s.setAttribute('dir','ltr'); s.textContent=String(n); return s; }
@@ -81,7 +82,8 @@
       secs.forEach(function(s){
         var n=DATA.entities.filter(function(e){ return s[0]==='all'?true:e.cat===s[0]; }).length;
         if(!n && s[0]!=='all') return;   /* قسم فاضي مايظهرش */
-        var b=el('button','chip'+(SEC===s[0]?' active':''),s[1]); b.type='button';
+        var b=el('button','chip'+(SEC===s[0]?' active':'')); b.type='button';
+        var sl=el('span','lbl',s[1]); b.appendChild(sl);
         b.appendChild(cnt(n));
         b.onclick=function(){ SEC=s[0]; render(); };
         sb.appendChild(b);
@@ -95,10 +97,12 @@
         if(!keys.length) return;
         var g=el('div','ccg'); g.appendChild(el('div','ccl',title));
         var row=el('div','ccr');
-        var all=el('button','chip'+(F[key]==='all'?' active':''),T('الكل','All')); all.type='button';
+        var all=el('button','chip'+(F[key]==='all'?' active':'')); all.type='button';
+        var al=el('span','lbl',T('الكل','All')); all.appendChild(al);
         all.onclick=function(){ F[key]='all'; render(); }; row.appendChild(all);
         keys.sort(function(a,b){ return obj[b]-obj[a]; }).forEach(function(k){
-          var b=el('button','chip'+(F[key]===k?' active':''),k); b.type='button';
+          var b=el('button','chip'+(F[key]===k?' active':'')); b.type='button';
+          var lb=el('span','lbl',T(k,TYPE_EN[k]||k)); lb.setAttribute('dir','rtl'); b.appendChild(lb);
           b.appendChild(cnt(obj[k]));
           if(!obj[k]&&F[key]!==k){ b.disabled=true; b.style.opacity='.45'; }
           else b.onclick=function(){ F[key]=k; render(); };
