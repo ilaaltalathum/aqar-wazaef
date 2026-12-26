@@ -1,6 +1,6 @@
 {
  "offers": 30653,
- "offers_rows": 38886,
+ "offers_rows": 38876,
  "cmp": 108,
  "clothes": 23650,
  "apts": 1719,
@@ -20,8 +20,8 @@
  "tv": 30703,
  "tv_countries": 231,
  "tv_live": 6046,
- "med": 29538,
- "med_sa": 9220,
+ "med": 29536,
+ "med_sa": 8844,
  "world": 22,
  "used": 27,
  "islamic": 3,
