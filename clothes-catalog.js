@@ -77,12 +77,12 @@
       chip(T('إكسسوارات','Accessories'),N.c.accessories||0,F.c==='accessories',function(){F.c='accessories';paint();})
     ]);
     var bs=DATA.brands.filter(function(b){ return (N.b[String(b.id)]||0)>0 || String(F.b)===String(b.id); })
-      .sort(function(a,b){ return (N.b[String(b.id)]||0)-(N.b[String(a.id)]||0); }).slice(0,14);
+      .sort(function(a,b){ return (N.b[String(b.id)]||0)-(N.b[String(a.id)]||0); }).slice(0,60);
     var bchips=[chip(T('الكل','All'),null,F.b==='all',function(){F.b='all';paint();})];
     bs.forEach(function(b){ bchips.push(chip(isEn()?(b.en||b.ar):(b.ar||b.en),N.b[String(b.id)]||0,String(F.b)===String(b.id),function(){F.b=String(b.id);paint();})); });
     group(host,T('البراند','Brand'),bchips);
     var ss=DATA.stores.filter(function(s){ return (N.s[s.k]||0)>0 || F.s===s.k; })
-      .sort(function(a,b){ return (N.s[b.k]||0)-(N.s[a.k]||0); }).slice(0,14);
+      .sort(function(a,b){ return (N.s[b.k]||0)-(N.s[a.k]||0); }).slice(0,40);
     var schips=[chip(T('الكل','All'),null,F.s==='all',function(){F.s='all';paint();})];
     ss.forEach(function(s){ schips.push(chip(isEn()?(s.en||s.ar):(s.ar||s.en),N.s[s.k]||0,F.s===s.k,function(){F.s=s.k;paint();})); });
     group(host,T('المتجر','Store'),schips);
