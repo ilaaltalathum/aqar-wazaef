@@ -2084,7 +2084,16 @@
    "اتكلم": "Speak",
    "رسالتك": "Your message",
    "أقل من سعر المتر": "Below average price/m²",
-   "دور أرضي": "Ground floor"
+   "دور أرضي": "Ground floor",
+   "صحيح": "Sahih",
+   "حسن": "Hasan",
+   "ضعيف": "Da'if",
+   "غير محدَّد": "Unknown",
+   "حديث": "Hadith",
+   "انسخ": "Copy",
+   "علّم": "Save",
+   "الصوت لسه مش متاح": "Audio not available yet",
+   "مفيش أحاديث": "No hadiths"
   }
  }
 }
