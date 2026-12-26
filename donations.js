@@ -135,7 +135,12 @@
     var list=DATA.entities.filter(pass);
     var meta=document.getElementById('dnMeta');
     var shown=Math.min(SHOWN,list.length);
-    if(meta) meta.textContent=T('بيظهر ','Showing ')+String(shown)+T(' من ',' of ')+String(list.length)+(list.length!==DATA.entities.length?T(' (من إجمالي ',' of total ')+String(DATA.entities.length)+')':T(' جهة',' organisations'));
+    if(meta){
+      var tot=DATA.entities.length;
+      meta.textContent = isEn()
+        ? ('Showing '+shown+' of '+list.length+(list.length!==tot?(' (total '+tot+')'):' organisations'))
+        : ('بيظهر '+shown+' من '+list.length+(list.length!==tot?(' (إجمالي '+tot+')'):' جهة'));
+    }
     if(!list.length){ body.appendChild(el('div','empty',T('مفيش جهات مطابقة للفلاتر دي','No organisations match these filters'))); return; }
     var t0=(window.performance&&performance.now)?performance.now():Date.now();
     for(var i=0;i<shown;i++) body.appendChild(card(list[i]));
