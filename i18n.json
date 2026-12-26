@@ -2040,7 +2040,17 @@
    "قبطي": "Coptic",
    "الفصل الحالي": "Current season",
    "الفصل الجاي": "Next season",
-   "أقرب إجازة": "Next holiday"
+   "أقرب إجازة": "Next holiday",
+   "مواعيد الصلوات": "Prayer times",
+   "المصدر: رئاسة الجمهورية": "Source: Egyptian Presidency",
+   "الفجر": "Fajr",
+   "الظهر": "Dhuhr",
+   "العصر": "Asr",
+   "المغرب": "Maghrib",
+   "العشاء": "Isha",
+   "التاريخ الميلادي والهجري والقبطي": "Gregorian, Hijri and Coptic date",
+   "الجاية": "Next",
+   "الصلاة القادمة": "Next prayer"
   }
  }
 }
