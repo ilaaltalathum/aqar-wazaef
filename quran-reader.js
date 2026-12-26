@@ -1146,7 +1146,21 @@
         if (e.pointerType === 'mouse' && e.button !== 0) { live = false; return; }
         live = true; sx = e.clientX; sy = e.clientY;
       }, { passive: true });
+      var tSX = 0, tSY = 0, tLive = false, lastTouch = 0;
+      wrap.addEventListener('touchstart', function (e) {
+        if (!canSwipe() || !e.touches || e.touches.length !== 1) { tLive = false; return; }
+        tSX = e.touches[0].clientX; tSY = e.touches[0].clientY; tLive = true;
+      }, { passive: true });
+      wrap.addEventListener('touchend', function (e) {
+        if (!tLive) return; tLive = false; lastTouch = Date.now();
+        if (!canSwipe()) return;
+        var t = (e.changedTouches && e.changedTouches[0]); if (!t) return;
+        var dx = t.clientX - tSX, dy = t.clientY - tSY;
+        if (Math.abs(dx) < 50 || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+        gotoPage(S.page + (dx < 0 ? 1 : -1));
+      }, { passive: true });
       wrap.addEventListener('pointerup', function (e) {
+        if (Date.now() - lastTouch < 700) return;
         if (!live) return; live = false;
         if (!canSwipe()) return;
         var dx = e.clientX - sx, dy = e.clientY - sy;
