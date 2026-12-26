@@ -126,4 +126,27 @@
   window.addEventListener('aq-lang',function(){ if(LOADED) render(); });
   if(location.hash==='#donations') load();
   window.__dnLoad=load;
+
+  /* تايل «تبرعات» في شبكة كروت الرئيسية */
+  (function(){
+    var tries=0;
+    var iv=setInterval(function(){
+      tries++;
+      var host=document.getElementById('swall');
+      if(host && !host.querySelector('.stile[data-skey="donations"]')){
+        var a=document.createElement('a');
+        a.className='stile'; a.href='#donations'; a.setAttribute('data-skey','donations');
+        a.setAttribute('aria-label',T('تبرعات','Donations'));
+        a.style.cssText='background:#7c3aed';
+        var grad=document.createElement('div'); grad.className='sgrad'; a.appendChild(grad);
+        var inn=document.createElement('div'); inn.className='sin';
+        var nm=document.createElement('div'); nm.className='snm'; nm.textContent=T('تبرعات','Donations');
+        var cn=document.createElement('div'); cn.className='scnt'; cn.textContent='15';
+        inn.appendChild(nm); inn.appendChild(cn); a.appendChild(inn);
+        a.onclick=function(ev){ ev.preventDefault(); var t=document.querySelector('.tab[data-tab="donations"]'); if(t){ t.click(); try{ t.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} } };
+        host.appendChild(a);
+      }
+      if(tries>60) clearInterval(iv);
+    },300);
+  })();
 })();
