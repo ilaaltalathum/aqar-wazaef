@@ -2094,7 +2094,19 @@
    "علّم": "Save",
    "الصوت لسه مش متاح": "Audio not available yet",
    "مفيش أحاديث": "No hadiths",
-   "سعر غير مؤكد": "Price unconfirmed"
+   "سعر غير مؤكد": "Price unconfirmed",
+   "فيه لينك مباشر": "Has direct link",
+   "خصم ٥٠٪+": "50%+ off",
+   "خصم ٥٠٪": "50% off",
+   "خصم ٢٥٪+": "25%+ off",
+   "خصم ١٠٪+": "10%+ off",
+   "أرخص من ٢٥": "Under 25",
+   "أرخص من 50": "Under 50",
+   "أرخص من 25": "Under 25",
+   "متاح دلوقتي": "Available now",
+   "الكتالوج": "Catalogue",
+   "عرض محمّل": "loaded offers",
+   "فيه لينك": "Has link"
   }
  }
 }
