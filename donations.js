@@ -43,7 +43,13 @@
     c.appendChild(h);
     if(!e.v) c.appendChild(el('div','dnwarn',T('غير متحققة — تأكد بنفسك قبل التبرع','Not verified — check before donating')));
     if(e.need) c.appendChild(el('div','dnnote',T('⚠ محتاج تأكيد','⚠ Needs confirmation')));
-    if(e.lic){ var l=el('div','dnlic',T('رقم الإشهار: ','Licence: ')+(e.lic)); c.appendChild(l); }
+    if(e.lic||e.rt){
+      var l=el('div','dnlic');
+      l.appendChild(document.createTextNode(T('رقم الإشهار: ','Licence: ')+(e.lic||'—')));
+      var rt=el('span','dnrt',e.rt||T('رقم غير منشور','number not published'));
+      rt.setAttribute('dir',isEn()?'ltr':'rtl'); l.appendChild(rt); c.appendChild(l);
+    } else { c.appendChild(el('div','dnlic',T('رقم الإشهار: ','Licence: ')+T('رقم غير منشور','number not published'))); }
+    if(e.dwm){ c.appendChild(el('div','dnwarn',T('⚠ دومين مش بتاعها: '+e.dwm+' — متستخدمهوش','⚠ Not their domain: '+e.dwm+' — do not use'))); }
     if(e.notes){ var n=el('div','dnnotes',e.notes); c.appendChild(n); }
     if((e.m||[]).length){
       var wrap=el('div','dnm');
@@ -131,7 +137,8 @@
     if(LOADED) return Promise.resolve();
     var b=encodeURIComponent(document.documentElement.getAttribute('data-build')||'');
     return fetch('donations/donations.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
-      .then(function(j){ if(!j) throw 0; DATA=j; LOADED=true; render(); })
+      .then(function(j){ if(!j) throw 0; DATA=j; LOADED=true; render();
+        try{ var t=document.querySelector('.stile[data-skey="donations"] .scnt'); if(t) t.textContent=String(j.entities.length); }catch(e){} })
       .catch(function(){ var h=document.getElementById('dnBody'); if(h) h.innerHTML='<div class="empty">'+(isEn()?'Donations data is loading…':'بيانات التبرعات بتحمّل…')+'</div>'; });
   }
   document.querySelectorAll('.tab[data-tab="donations"]').forEach(function(t){ t.addEventListener('click',load); });
