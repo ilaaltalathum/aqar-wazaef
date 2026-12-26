@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="2026-12-26-1214-b67b65">
+<html lang="ar" dir="rtl" data-build="2026-12-26-1218-8c6ed8">
 <head>
 <script>window.fixName=window.fixName||function(v){return String(v==null?"":v).replace(/_+/g," ").replace(/\s+/g," ").trim();};</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://lq-llm.ilaaltalathum.workers.dev https://api.aladhan.com https://api.alquran.cloud https://api.quran.com https://everyayah.com https://www.mp3quran.net https://cdn.jsdelivr.net https://raw.githubusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.rss2json.com https://api.allorigins.win https://ar.wikipedia.org https://open.er-api.com https://api.coingecko.com https://api.exchangerate-api.com https://api.sunrise-sunset.org https://api.wheretheiss.at https://api.stackexchange.com https://api.crossref.org https://api.fda.gov https://openlibrary.org https://restcountries.com https://nominatim.openstreetmap.org https://www.themealdb.com https://timeapi.io https://earthquake.usgs.gov https://hn.algolia.com https://api.mymemory.translated.net https://api.qrserver.com https://de1.api.radio-browser.info https://cucvisnvbqphmlcvammq.supabase.co https://abacus.jasoncameron.dev https://ilaaltalathum.codeberg.page https://ilaaltalathum.github.io https://news.google.com https://news.ycombinator.com https://spotthestation.nasa.gov https://mentalhealth.mohp.gov.eg https://minutes.noon.com https://www.noon.com; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -971,7 +971,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-26-1214-b67b65">
+<link rel="manifest" href="manifest.json?v=2026-12-26-1218-8c6ed8">
 <style id="hdr-date-radio-css">
   .clockdate{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:800;font-size:.78rem;white-space:nowrap;direction:rtl;unicode-bidi:isolate;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;justify-content:center;min-height:30px;flex:0 0 auto;min-width:max-content}
   .clockdate:active{opacity:.85}
@@ -1315,11 +1315,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-1214-b67b65">
-<script src="theme-studio.js?v=2026-12-26-1214-b67b65" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-1214-b67b65">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-1214-b67b65">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-26-1214-b67b65">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-1218-8c6ed8">
+<script src="theme-studio.js?v=2026-12-26-1218-8c6ed8" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-1218-8c6ed8">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-1218-8c6ed8">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-26-1218-8c6ed8">
 <style id="med-css">
 .medsearch{margin:8px 0 10px}
 .medsearch input{width:100%;font-family:inherit;font-size:.95rem;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
@@ -2219,7 +2219,7 @@ footer .wrap{padding:0 12px}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-26-1214-b67b65";
+  var BUILD = "2026-12-26-1218-8c6ed8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -7278,14 +7278,12 @@ footer .wrap{padding:0 12px}
       im.className="medimg meddraw";
       im.textContent=String(it.name_ar||it.name_en||"?").trim().charAt(0);
       im.setAttribute("data-form",it.form||"");
-    }
-    if(_src){
+    } else if(_src){
       var i=document.createElement("img"); i.loading="lazy"; i.alt="";
       i.src=(/[^\x00-\x7F]/.test(_src)?encodeURI(_src):_src);
       i.onerror=function(){ this.style.display="none"; if(im && !im.textContent) im.textContent="💊"; };
       im.appendChild(i);
-    }
-    else { im.textContent="💊"; }
+    } else { im.textContent="💊"; }
     c.appendChild(im);
     var info=el("div","medinfo");
     var nm=el("div","medname",it.name_ar||it.name_en||"");
@@ -7298,10 +7296,10 @@ footer .wrap{padding:0 12px}
     if(sub.length) info.appendChild(el("div","medsub",sub.join(" · ")));
     var row=el("div","medrow");
     var curLabel=(MED_META&&MED_META.currency)||(MED_CC==="SA"?"SAR":"EGP");
-    if(it.price!=null) row.appendChild(el("span","medprice",medNum(it.price)+" "+curLabel));
+    if(it.price!=null){ var _pe=el("span","medprice",medNum(it.price)+" "+curLabel); _pe.setAttribute("data-raw",medNum(it.price)+" "+curLabel); row.appendChild(_pe); }
     var _showArrow=!(isSA && String(it.change_precision||"")!=="2");
-    if(_showArrow && it.change==="up"&&it.change_pct!=null) row.appendChild(el("span","medchg","▲ "+medNum(Math.round(it.change_pct),0)+"٪"));
-    else if(_showArrow && it.change==="down"&&it.change_pct!=null) row.appendChild(el("span","medchg down","▼ "+medNum(Math.round(it.change_pct),0)+"٪"));
+    if(_showArrow && it.change==="up"&&it.change_pct!=null){ var _c1=el("span","medchg","▲ "+medNum(Math.round(it.change_pct),0)+"٪"); _c1.setAttribute("data-raw","▲ "+medNum(Math.round(it.change_pct),0)+"٪"); row.appendChild(_c1); }
+    else if(_showArrow && it.change==="down"&&it.change_pct!=null){ var _c2=el("span","medchg down","▼ "+medNum(Math.round(it.change_pct),0)+"٪"); _c2.setAttribute("data-raw","▼ "+medNum(Math.round(it.change_pct),0)+"٪"); row.appendChild(_c2); }
     if(it.rx) row.appendChild(el("span","medrx","روشتة"));
     info.appendChild(row);
     var dt=(it.price_date||it.change_date||"");
@@ -7401,6 +7399,8 @@ footer .wrap{padding:0 12px}
       box.appendChild(mb);
     }
     try{ arabizeBody(); }catch(e){}
+    /* الأرقام في كروت الأدوية تفضل لاتينية زي ما هي */
+    try{ [].forEach.call(box.querySelectorAll(".medprice,.medchg"),function(e){ var rw=e.getAttribute("data-raw"); if(rw) e.textContent=rw; }); }catch(e){}
   }
   function renderMedCountry(){
     var sel=$("medCountry"); if(!sel) return;
@@ -11437,11 +11437,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-26-1214-b67b65" defer></script>
-<script src="adhan/adhan.js?v=2026-12-26-1214-b67b65" defer></script>
-<script src="adhkar.js?v=2026-12-26-1214-b67b65" defer></script>
-<script src="gold_freshness.js?v=2026-12-26-1214-b67b65" defer></script>
-<script src="quran-reader.js?v=2026-12-26-1214-b67b65" defer></script>
+<script src="lq-chat.js?v=2026-12-26-1218-8c6ed8" defer></script>
+<script src="adhan/adhan.js?v=2026-12-26-1218-8c6ed8" defer></script>
+<script src="adhkar.js?v=2026-12-26-1218-8c6ed8" defer></script>
+<script src="gold_freshness.js?v=2026-12-26-1218-8c6ed8" defer></script>
+<script src="quran-reader.js?v=2026-12-26-1218-8c6ed8" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -12302,7 +12302,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-26-1214-b67b65" defer></script>
+<script src="tv.js?v=2026-12-26-1218-8c6ed8" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -12350,7 +12350,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-26-1214-b67b65"></script>
+<script src="ruqyah-section.js?v=2026-12-26-1218-8c6ed8"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:0;background:transparent;box-shadow:none;color:inherit;font-family:inherit;font-weight:800;font-size:0;padding:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-inline-end:2px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -12583,9 +12583,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-1214-b67b65">
-<script src="ph.js?v=2026-12-26-1214-b67b65"></script>
-<script src="deadlinks.js?v=2026-12-26-1214-b67b65" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-1218-8c6ed8">
+<script src="ph.js?v=2026-12-26-1218-8c6ed8"></script>
+<script src="deadlinks.js?v=2026-12-26-1218-8c6ed8" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -12625,7 +12625,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-26-1214-b67b65" defer></script>
+<script src="aqar-fix.js?v=2026-12-26-1218-8c6ed8" defer></script>
 <div id="fuelSheet" role="dialog" aria-modal="true" aria-label="أسعار الوقود">
   <div class="fBox">
     <div class="fHead"><b>أسعار الوقود</b><button type="button" class="fX" id="fX" aria-label="إغلاق">✕</button></div>
