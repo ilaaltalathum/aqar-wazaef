@@ -61,11 +61,13 @@ a{color:inherit}
 .v1rail .railline use{vector-effect:non-scaling-stroke}
 .v1nav{position:absolute;inset-inline:0;top:0;height:100%;display:flex;align-items:flex-start;padding:12px 10px 0;padding-inline-start:62px;overflow-x:auto;scrollbar-width:none}
 .v1nav::-webkit-scrollbar{display:none}
-.v1nav a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:26px;text-decoration:none;font-size:.66rem;font-weight:800;color:var(--muted);padding:0 7px;background:none}
+.v1nav a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:26px;text-decoration:none;font-size:.74rem;font-weight:800;color:var(--muted);padding:0 9px;background:none}
+.v1more{font-size:1.05rem!important;font-weight:900;color:var(--teal)!important}
+@media(max-width:420px){.v1nav a:nth-child(n+7){display:none}.v1nav.open a:nth-child(n+7){display:flex}.v1nav.open .v1more{display:none}}
 .v1nav a i{display:block;width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--teal) 55%,transparent)}
 .v1nav a.on{color:var(--teal)}
 .v1nav a.on i{width:10px;height:10px;background:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 16%,transparent);margin:-2px 0}
-.v1rail .railmark{position:absolute;bottom:28px;inset-inline-start:12px;width:40px;height:40px;color:var(--teal)}
+.v1rail .railmark{position:absolute;bottom:44px;inset-inline-start:12px;width:40px;height:40px;color:var(--teal)}
 .hdr.v1.mini .v1top{opacity:0;position:absolute;inset-inline:0;pointer-events:none}
 .hdr.v1.mini{height:56px}
 .hdr.v1.mini .v1rail{height:56px;margin-top:0}
@@ -157,8 +159,8 @@ body.hot .pulse-line{stroke:#e11d48}
   .hdr.v3 .v3nav{display:flex;order:3;flex:1 1 100%;margin:0}
   .v1rail{height:88px}
   .v1nav{padding-top:8px;padding-inline-start:54px}
-  .v1nav a{gap:22px;font-size:.62rem;padding:0 6px}
-  .v1rail .railmark{width:34px;height:34px;bottom:24px;inset-inline-start:8px}
+  .v1nav a{gap:22px;font-size:.7rem;padding:0 7px}
+  .v1rail .railmark{width:34px;height:34px;bottom:40px;inset-inline-start:8px}
   .hdr .top{height:auto;flex-wrap:wrap;padding:8px 0 10px;row-gap:8px}
   .brand{font-size:1rem;flex:1 1 auto}
   .brand svg{width:34px;height:18px}
@@ -193,7 +195,7 @@ body.hot .pulse-line{stroke:#e11d48}
         <div class="v1rail">
           <svg class="railline" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><use href="#railPath"/></svg>
           <svg class="mark railmark" aria-hidden="true"><use href="#mark"/></svg>
-          <nav class="v1nav" aria-label="أقسام"><a href="#" class=on><span>عقارات</span><i></i></a><a href="#"><span>وظايف</span><i></i></a><a href="#"><span>عروض</span><i></i></a><a href="#"><span>تبرعات</span><i></i></a><a href="#"><span>ملابس</span><i></i></a><a href="#"><span>ذهب</span><i></i></a><a href="#"><span>إسلامي</span><i></i></a><a href="#"><span>أخبار</span><i></i></a></nav>
+          <nav class="v1nav" aria-label="أقسام"><a href="#" class=on><span>عقارات</span><i></i></a><a href="#"><span>وظايف</span><i></i></a><a href="#"><span>عروض</span><i></i></a><a href="#"><span>تبرعات</span><i></i></a><a href="#"><span>ملابس</span><i></i></a><a href="#" class="v1more" aria-label="باقي الأقسام"><span>+</span><i></i></a><a href="#"><span>ذهب</span><i></i></a><a href="#"><span>إسلامي</span><i></i></a><a href="#"><span>أخبار</span><i></i></a></nav>
         </div>
       </header>
       <div class="grid">
@@ -279,7 +281,7 @@ body.hot .pulse-line{stroke:#e11d48}
   <path id="pulsePath" d="M0 20 H26 L34 20 L40 6 L48 34 L56 20 H86 L94 20 L100 10 L108 30 L116 20 H120"/>
   <symbol id="mark" viewBox="0 0 100 100">
     <rect x="3" y="3" width="94" height="94" rx="27" fill="currentColor"/>
-    <path d="M64 16V40L80 28L64 54V64q0 18-18 18H30" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M64 16V40L75 31L64 49V64q0 18-18 18H30" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="markB" viewBox="0 0 100 100">
     <rect x="3" y="3" width="94" height="94" rx="27" fill="currentColor"/>
@@ -299,6 +301,7 @@ body.hot .pulse-line{stroke:#e11d48}
 (function(){
   "use strict";
   var PULSE_PATH = "M0 20 H26 L34 20 L40 6 L48 34 L56 20 H86 L94 20 L100 10 L108 30 L116 20 H120";
+  document.querySelectorAll(".v1more").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();b.parentElement.classList.toggle("open");});});
   var SECTIONS = ["عقارات","وظايف","عروض","تبرعات","ملابس","ذهب","إسلامي","أخبار"];
 
   /* كل شريط نبض مصغّر بيتبني من نفس المسار */
