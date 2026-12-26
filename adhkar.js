@@ -51,7 +51,7 @@
    "#adRem.pulse{animation:adPulse 1.5s ease-in-out 3}",
    "@media (prefers-reduced-motion: reduce){#adRem.pulse{animation:none}}",
    "#adRem .adic{width:22px;height:22px;flex:0 0 auto;display:block}",
-   "#adRem .adx{width:22px;height:22px;flex:0 0 auto;border-radius:50%;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;line-height:1;margin-inline-start:2px}",
+   "#adRem .adx{width:22px;height:22px;flex:0 0 auto;border-radius:50%;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;line-height:1;margin-inline-start:8px}",
    "@media(max-width:360px){#adRem{font-size:.76rem;padding:0 10px 0 8px;height:44px}}",
    ".adnote{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 0;font-weight:700}"
   ].join("\n");
