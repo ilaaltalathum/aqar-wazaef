@@ -1,7 +1,7 @@
 /* قسم التبرعات — عرض جهات موثقة وغير موثقة. مفيش أي دفع من الموقع. */
 (function(){
   var root=document.getElementById('panel-donations'); if(!root) return;
-  var DATA=null, SEC='all', F={co:'all',type:'all',gov:'all',m:'all',cur:'all',cz:'all'}, LOADED=false;
+  var DATA=null, SHOWN=60, SEC='all', F={co:'all',type:'all',gov:'all',m:'all',cur:'all',cz:'all'}, LOADED=false;
   function isEn(){ return !!(window.__isEn&&window.__isEn()); }
   var TYPE_EN={'جمعية خيرية':'Charity','مؤسسة خيرية':'Charity foundation','دار أيتام':'Orphanage','جمعية تنموية':'Development association','جمعية شرعية':'Sharia association','منصة وطنية':'National platform','مؤسسة':'Foundation','جمعية':'Association','هيئة':'Authority','مبادرة':'Initiative','وقف':'Endowment','الهلال الأحمر':'Red Crescent','الاتحاد':'Union','مؤسسة تنموية':'Development foundation'};
   function T(a,e){ return isEn()?e:a; }
@@ -96,7 +96,7 @@
         var b=el('button','chip'+(SEC===s[0]?' active':'')); b.type='button';
         var sl=el('span','lbl',s[1]); b.appendChild(sl);
         b.appendChild(cnt(n));
-        b.onclick=function(){ SEC=s[0]; render(); };
+        b.onclick=function(){ SEC=s[0]; SHOWN=60; render(); };
         sb.appendChild(b);
       });
     }
@@ -110,13 +110,13 @@
         var row=el('div','ccr');
         var all=el('button','chip'+(F[key]==='all'?' active':'')); all.type='button';
         var al=el('span','lbl',T('الكل','All')); all.appendChild(al);
-        all.onclick=function(){ F[key]='all'; render(); }; row.appendChild(all);
+        all.onclick=function(){ F[key]='all'; SHOWN=60; render(); }; row.appendChild(all);
         keys.sort(function(a,b){ return obj[b]-obj[a]; }).forEach(function(k){
           var b=el('button','chip'+(F[key]===k?' active':'')); b.type='button';
           var lb=el('span','lbl',T(k,TYPE_EN[k]||k)); lb.setAttribute('dir','rtl'); b.appendChild(lb);
           b.appendChild(cnt(obj[k]));
           if(!obj[k]&&F[key]!==k){ b.disabled=true; b.style.opacity='.45'; }
-          else b.onclick=function(){ F[key]=k; render(); };
+          else b.onclick=function(){ F[key]=k; SHOWN=60; render(); };
           row.appendChild(b);
         });
         g.appendChild(row); fb.appendChild(g);
@@ -128,15 +128,25 @@
       grp(T('طريقة التبرع','Donation method'),N.m,'m');
       grp(T('العملة','Currency'),N.cur,'cur');
       var clr=document.getElementById('dnClear');
-      if(clr){ clr.hidden=!anyOn; clr.onclick=function(){ F={co:'all',type:'all',gov:'all',m:'all'}; render(); }; }
+      if(clr){ clr.hidden=!anyOn; clr.onclick=function(){ F={co:'all',type:'all',gov:'all',m:'all'}; SHOWN=60; render(); }; }
     }
     var body=document.getElementById('dnBody'); if(!body) return;
     body.innerHTML='';
     var list=DATA.entities.filter(pass);
     var meta=document.getElementById('dnMeta');
-    if(meta) meta.textContent=T('بيظهر ','Showing ')+String(list.length)+T(' من ',' of ')+String(DATA.entities.length);
+    var shown=Math.min(SHOWN,list.length);
+    if(meta) meta.textContent=T('بيظهر ','Showing ')+String(shown)+T(' من ',' of ')+String(list.length)+(list.length!==DATA.entities.length?T(' (من إجمالي ',' of total ')+String(DATA.entities.length)+')':T(' جهة',' organisations'));
     if(!list.length){ body.appendChild(el('div','empty',T('مفيش جهات مطابقة للفلاتر دي','No organisations match these filters'))); return; }
-    list.forEach(function(e){ body.appendChild(card(e)); });
+    var t0=(window.performance&&performance.now)?performance.now():Date.now();
+    for(var i=0;i<shown;i++) body.appendChild(card(list[i]));
+    var t1=(window.performance&&performance.now)?performance.now():Date.now();
+    window.__dnLastMs=Math.round(t1-t0);
+    if(list.length>shown){
+      var more=el('button','chip dmore',T('شوف ٦٠ كمان ('+String(shown)+' من '+String(list.length)+')','Show 60 more ('+String(shown)+' of '+String(list.length)+')'));
+      more.type='button'; more.style.cssText='margin:12px auto;display:block;min-height:44px;font-weight:900';
+      more.onclick=function(){ SHOWN+=60; render(); };
+      body.appendChild(more);
+    }
   }
   function load(){
     if(LOADED) return Promise.resolve();
