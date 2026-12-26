@@ -68,6 +68,45 @@ a{color:inherit}
 .hdr.v1.mini{height:56px}
 .hdr.v1.mini .v1rail{height:56px;margin-top:0}
 .hdr.v1.mini .railmark{width:32px;height:32px;bottom:12px}
+/* ===== النسخة ٢: التايبوغرافي ===== */
+.hdr.v2{height:auto;background:var(--bg);border-bottom:1px solid var(--line)}
+.hdr.v2 .v2top{display:flex;align-items:flex-end;gap:12px;padding:14px 0 6px}
+.hdr.v2 .v2brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.hdr.v2 .v2brand .mark{width:34px;height:34px;color:var(--teal);margin-bottom:6px}
+.hdr.v2 .v2wm{font-size:clamp(2.2rem,7.2vw,3.4rem);font-weight:900;line-height:.92;letter-spacing:-.03em}
+.hdr.v2 .v2hot{margin-inline-start:auto;margin-bottom:8px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-weight:900;font-size:.74rem;cursor:pointer}
+.hdr.v2 .v2line{display:flex;align-items:center;gap:16px;padding:0 0 10px}
+.hdr.v2 .v2search{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;height:32px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--muted);font-size:.86rem}
+.hdr.v2 .v2nav{display:flex;gap:15px;flex:0 0 auto;overflow-x:auto;scrollbar-width:none}
+.hdr.v2 .v2nav::-webkit-scrollbar{display:none}
+.hdr.v2 .v2nav a{font-size:.68rem;font-weight:800;color:var(--muted);text-decoration:none;white-space:nowrap}
+.hdr.v2 .v2nav a.on{color:var(--teal)}
+.hdr.v2.mini{height:56px}
+.hdr.v2.mini .v2top{padding:8px 0;align-items:center}
+.hdr.v2.mini .v2wm{font-size:1.15rem}
+.hdr.v2.mini .v2brand .mark{width:26px;height:26px;margin-bottom:0}
+.hdr.v2.mini .v2line{display:none}
+.hdr.v2.mini .v2hot{height:30px;margin-bottom:0}
+/* ===== النسخة ٣: الطبقات ===== */
+.hdr.v3{height:auto;background:linear-gradient(180deg,color-mix(in srgb,var(--teal) 10%,var(--bg)),var(--bg) 70%);border-bottom:1px solid var(--line);overflow:hidden}
+.hdr.v3 .v3bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hdr.v3 .v3bg svg{position:absolute;inset-inline:0;bottom:-6px;width:200%;height:70px;animation:slide var(--pulse-dur) linear infinite}
+.hdr.v3 .v3bg path{stroke:color-mix(in srgb,var(--teal) 45%,transparent);stroke-width:2;fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hdr.v3 .v3top{position:relative;display:flex;align-items:center;gap:12px;padding:14px 0}
+.hdr.v3 .v3brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.hdr.v3 .v3brand .mark{width:42px;height:42px;color:var(--teal)}
+.hdr.v3 .v3wm{font-size:1.35rem;font-weight:900;letter-spacing:-.01em}
+.hdr.v3 .v3nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-inline-start:8px}
+.hdr.v3 .v3nav::-webkit-scrollbar{display:none}
+.hdr.v3 .v3nav a{font-size:.68rem;font-weight:800;color:var(--muted);text-decoration:none;white-space:nowrap;padding:5px 8px;border-radius:999px;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(6px)}
+.hdr.v3 .v3nav a.on{color:#fff;background:var(--teal)}
+.hdr.v3 .v3hot{margin-inline-start:auto;height:36px;padding:0 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(8px);color:var(--ink);font:inherit;font-weight:900;font-size:.76rem;cursor:pointer}
+.hdr.v3.mini{height:58px}
+.hdr.v3.mini .v3top{padding:8px 0}
+.hdr.v3.mini .v3wm{font-size:1.05rem}
+.hdr.v3.mini .v3brand .mark{width:30px;height:30px}
+.hdr.v3.mini .v3nav{display:none}
+.hdr.v3.mini .v3hot{height:30px}
 /* ===== النبض ===== */
 @keyframes beat{0%,100%{transform:scale(1);opacity:.55}12%{transform:scale(1.6);opacity:1}24%{transform:scale(1);opacity:.55}}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -106,6 +145,12 @@ body.hot .pulse-line{stroke:#e11d48}
   .v1rail{height:64px}
   .v1nav{padding-inline:56px 6px}
   .v1rail .railmark{width:34px;height:34px;bottom:15px;inset-inline-start:8px}
+  .hdr.v2 .v2wm{font-size:2.4rem}
+  .hdr.v2 .v2brand .mark{width:28px;height:28px;margin-bottom:4px}
+  .hdr.v2 .v2line{gap:10px}
+  .hdr.v2 .v2nav{gap:11px}
+  .hdr.v3 .v3wm{font-size:1.15rem}
+  .hdr.v3 .v3nav{display:none}
   .hdr .top{height:auto;flex-wrap:wrap;padding:8px 0 10px;row-gap:8px}
   .brand{font-size:1rem;flex:1 1 auto}
   .brand svg{width:34px;height:18px}
@@ -151,15 +196,19 @@ body.hot .pulse-line{stroke:#e11d48}
     </section>
 
     <section data-variant="b">
-      <h2 class="vlabel"><i>ب</i> جسورة — لوجو كبير، نبضة واضحة، تيل قوي</h2>
-      <header class="hdr" data-hdr data-bold="1">
-        <div class="wrap top">
-          <a class="brand" href="#" aria-label="لاقيهالي — الرئيسية" style="font-size:1.5rem"><svg viewBox="0 0 120 40" aria-hidden="true" class="pl" style="width:60px;height:32px"><use href="#pulseUse"/></svg> لاقيهالي</a>
-          <div class="search" role="search"><span>دوّر في الموقع…</span><span class="kbd">/</span></div>
-          <button class="hbtn pri" aria-label="كل الأقسام">الأقسام</button>
-          <button class="hbtn" data-hot aria-label="محاكاة خبر عاجل">خبر عاجل</button>
+      <h2 class="vlabel"><i>٢</i> التايبوغرافي — الاسم هو البطل، البحث سطر رفيع، الأقسام في آخر السطر</h2>
+      <header class="hdr v2" data-hdr>
+        <div class="wrap v2top">
+          <a class="v2brand" href="#" aria-label="لاقيهالي — الرئيسية">
+            <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+            <span class="v2wm">لاقيهالي</span>
+          </a>
+          <button class="v2hot" data-hot>عاجل</button>
         </div>
-        <div class="pulsebar" data-pulsebar></div>
+        <div class="wrap v2line">
+          <div class="v2search" role="search"><span>دوّر في الموقع…</span><span class="kbd">/</span></div>
+          <nav class="v2nav" aria-label="أقسام"><a href="#" class="on">عقارات</a><a href="#">وظايف</a><a href="#">عروض</a><a href="#">تبرعات</a><a href="#">ملابس</a><a href="#">ذهب</a><a href="#">إسلامي</a><a href="#">أخبار</a></nav>
+        </div>
       </header>
       <div class="grid">
         <article class="cardx"><b>شقة ٩٥م — مدينة نصر</b><span>٢٬١٠٠٬٠٠٠ ج.م</span></article>
@@ -171,14 +220,17 @@ body.hot .pulse-line{stroke:#e11d48}
     </section>
 
     <section data-variant="c">
-      <h2 class="vlabel"><i>ج</i> مينيمال — من غير خلفية، نص بس ونبضة رفيعة، البحث بطل</h2>
-      <header class="hdr" data-hdr data-min="1">
-        <div class="wrap top">
-          <a class="brand" href="#" aria-label="لاقيهالي — الرئيسية"><svg viewBox="0 0 120 40" aria-hidden="true" class="pl" style="width:34px;height:20px"><use href="#pulseUse"/></svg> لاقيهالي</a>
-          <div class="search" role="search" style="background:transparent;border-style:dashed"><span>ابحث…</span><span class="kbd">/</span></div>
-          <button class="hbtn" data-hot aria-label="محاكاة خبر عاجل">عاجل</button>
+      <h2 class="vlabel"><i>٣</i> الطبقات — خلفية متدرجة + زجاج، والنبضة عنصر متحرك في الخلف</h2>
+      <header class="hdr v3" data-hdr>
+        <div class="v3bg" aria-hidden="true"><svg viewBox="0 0 1200 100" preserveAspectRatio="none"><use href="#railPath"/></svg></div>
+        <div class="wrap v3top">
+          <a class="v3brand" href="#" aria-label="لاقيهالي — الرئيسية">
+            <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+            <span class="v3wm">لاقيهالي</span>
+          </a>
+          <nav class="v3nav" aria-label="أقسام"><a href="#" class="on">عقارات</a><a href="#">وظايف</a><a href="#">عروض</a><a href="#">تبرعات</a><a href="#">ذهب</a></nav>
+          <button class="v3hot" data-hot>عاجل</button>
         </div>
-        <div class="pulsebar" data-pulsebar></div>
       </header>
       <div class="grid">
         <article class="cardx"><b>عرض: لابتوب ١٥ بوصة</b><span>٢٥٬٩٩٩ ج.م</span></article>
