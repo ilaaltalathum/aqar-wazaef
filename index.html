@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="2026-12-26-2359-046711">
+<html lang="ar" dir="rtl" data-build="2026-12-27-0003-f56907">
 <head>
 <script>window.fixName=window.fixName||function(v){return String(v==null?"":v).replace(/_+/g," ").replace(/\s+/g," ").trim();};window.__isEn=window.__isEn||function(){try{return (localStorage.getItem("aq_lang")||"ar")==="en";}catch(e){return false;}};window.L=window.L||function(){try{return (localStorage.getItem("aq_lang")==="en")?"en":"ar";}catch(e){return "ar";}};
 /* اللغة تتقرا وتتطبق قبل أول رسم: ?lang=en أو الاختيار المحفوظ */
@@ -453,6 +453,8 @@ try{
   #jewelBody .ititle{font-size:.86rem;line-height:1.4}
   .gal img,.resgal img{aspect-ratio:4/3;width:100%;height:auto;object-fit:cover}
   .apttitle{font-size:.95rem;font-weight:900;line-height:1.45;margin:2px 0 4px;color:var(--ink)}
+  .aptwarn{background:rgba(180,83,9,.12);color:#b45309;font-weight:800;font-size:.76rem;padding:4px 8px;border-radius:8px;margin:2px 0 4px;display:inline-block}
+  .price.unverified{text-decoration:line-through;opacity:.6}
   .aptmeta{font-size:.78rem;color:var(--muted);line-height:1.7;margin:2px 0}
   .aptgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:6px 0 4px}
   .aptcell{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;border-bottom:1px dashed #e6ecea;padding:3px 0}
@@ -1018,7 +1020,7 @@ try{
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-26-2359-046711">
+<link rel="manifest" href="manifest.json?v=2026-12-27-0003-f56907">
 <style id="hdr-date-radio-css">
   .clockdate{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:800;font-size:.78rem;white-space:nowrap;direction:rtl;unicode-bidi:isolate;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;justify-content:center;min-height:30px;flex:0 0 auto;min-width:max-content}
   .clockdate:active{opacity:.85}
@@ -1392,11 +1394,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-2359-046711">
-<script src="theme-studio.js?v=2026-12-26-2359-046711" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-2359-046711">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-2359-046711">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-26-2359-046711">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-27-0003-f56907">
+<script src="theme-studio.js?v=2026-12-27-0003-f56907" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-27-0003-f56907">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-27-0003-f56907">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-27-0003-f56907">
 <style id="med-css">
 .medsearch{margin:8px 0 10px}
 .medsearch input{width:100%;font-family:inherit;font-size:.95rem;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
@@ -2489,7 +2491,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-26-2359-046711";
+  var BUILD = "2026-12-27-0003-f56907";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3210,9 +3212,13 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
     var c=el("article","card aptc");
     var gal=gallery(r); if(gal) c.appendChild(gal);
     if(r.title){ var h=el("h3","apttitle",r.title); h.setAttribute("dir","auto"); c.appendChild(h); }
-    var p=el("div","price",fmtMoney(r.price));
+    var _ppm=(typeof r.ppm==="number"&&isFinite(r.ppm))?r.ppm:null;
+    var _outlier=(_ppm!==null && (_ppm>200000 || _ppm<500));
+    var p=el("div","price"+( _outlier?" unverified":""),fmtMoney(r.price));
     p.setAttribute("title",String(r.price)+" ج.م"); p.setAttribute("data-num","1");
+    if(_outlier) p.setAttribute("title",String(r.price)+" ج.م · سعر المتر "+fmtN(_ppm)+" ج.م — خارج النطاق المعقول");
     c.appendChild(p);
+    if(_outlier) c.appendChild(el("div","aptwarn",(window.__isEn()?"⚠ Price not verified — outside the normal range":"⚠ سعر غير مؤكد — خارج النطاق المعقول")));
     if(r.area || r.sub_area){
       var locTxt=[r.area||"", r.sub_area||"", (r.deal?(DEAL_L[r.deal]||r.deal):"")].filter(function(x){ return x; }).join(" · ");
       c.appendChild(el("div","aptmeta",locTxt));
@@ -7898,7 +7904,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
       var cur=(MED_META&&MED_META.currency)||(MED_CC==="SA"?"SAR":"EGP");
       var rows=[];
       function row(k,v){ if(v==null||v==="") return; rows.push('<div class="medsh-r"><span class="medsh-k">'+k+'</span><span class="medsh-v">'+String(v)+'</span></div>'); }
-      if(d.image){ rows.push('<div class="medsh-img"><img src="'+(/[^\x00-\x7F]/.test(d.image)?encodeURI(d.image):d.image)+'&v=2026-12-26-2359-046711" alt="" loading="lazy"></div>'); }
+      if(d.image){ rows.push('<div class="medsh-img"><img src="'+(/[^\x00-\x7F]/.test(d.image)?encodeURI(d.image):d.image)+'&v=2026-12-27-0003-f56907" alt="" loading="lazy"></div>'); }
       row("الاسم بالإنجليزي", d.name_en);
       row("المادة الفعّالة", d.active);
       row("الشركة", d.company);
@@ -12140,13 +12146,13 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-26-2359-046711" defer></script>
-<script src="adhan/adhan.js?v=2026-12-26-2359-046711" defer></script>
-<script src="adhkar.js?v=2026-12-26-2359-046711" defer></script>
-<script src="gold_freshness.js?v=2026-12-26-2359-046711" defer></script>
-<script src="quran-reader.js?v=2026-12-26-2359-046711" defer></script>
-<script src="clothes-catalog.js?v=2026-12-26-2359-046711" defer></script>
-<script src="donations.js?v=2026-12-26-2359-046711" defer></script>
+<script src="lq-chat.js?v=2026-12-27-0003-f56907" defer></script>
+<script src="adhan/adhan.js?v=2026-12-27-0003-f56907" defer></script>
+<script src="adhkar.js?v=2026-12-27-0003-f56907" defer></script>
+<script src="gold_freshness.js?v=2026-12-27-0003-f56907" defer></script>
+<script src="quran-reader.js?v=2026-12-27-0003-f56907" defer></script>
+<script src="clothes-catalog.js?v=2026-12-27-0003-f56907" defer></script>
+<script src="donations.js?v=2026-12-27-0003-f56907" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -13094,7 +13100,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-26-2359-046711" defer></script>
+<script src="tv.js?v=2026-12-27-0003-f56907" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -13154,7 +13160,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-26-2359-046711"></script>
+<script src="ruqyah-section.js?v=2026-12-27-0003-f56907"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:0;background:transparent;box-shadow:none;color:inherit;font-family:inherit;font-weight:800;font-size:0;padding:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-inline-end:2px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -13387,9 +13393,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 
 <link rel="preconnect" href="https://duas-audio.ilaaltalathum.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="https://duas-audio.ilaaltalathum.workers.dev">
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-2359-046711">
-<script src="ph.js?v=2026-12-26-2359-046711"></script>
-<script src="deadlinks.js?v=2026-12-26-2359-046711" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-27-0003-f56907">
+<script src="ph.js?v=2026-12-27-0003-f56907"></script>
+<script src="deadlinks.js?v=2026-12-27-0003-f56907" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -13429,7 +13435,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-26-2359-046711" defer></script>
+<script src="aqar-fix.js?v=2026-12-27-0003-f56907" defer></script>
 <div id="fuelSheet" role="dialog" aria-modal="true" aria-label="أسعار الوقود">
   <div class="fBox">
     <div class="fHead"><b>أسعار الوقود</b><button type="button" class="fX" id="fX" aria-label="إغلاق">✕</button></div>
@@ -16062,11 +16068,25 @@ html.tv-mode .tabbar{position:sticky;top:52px;z-index:60}
     var l=document.createElement('button'); l.type='button'; l.setAttribute('data-k','prev'); l.textContent='◀'; l.setAttribute('aria-label','القسم السابق'); l.onclick=function(){ stepTab(-1); }; bar.appendChild(l);
     var r=document.createElement('button'); r.type='button'; r.setAttribute('data-k','next'); r.textContent='▶'; r.setAttribute('aria-label','القسم التالي'); r.onclick=function(){ stepTab(1); }; bar.appendChild(r);
     var x=document.createElement('button'); x.type='button'; x.setAttribute('data-k','close'); x.textContent='اقفل ✕'; x.onclick=exitTV; bar.appendChild(x);
+    var d=document.createElement('div'); d.id='tvDots'; d.style.cssText='display:flex;align-items:center;gap:5px;margin-inline-start:8px;flex-wrap:wrap;max-width:40vw';
+    bar.appendChild(d);
     document.body.appendChild(bar);
   }
   function setRot(){
     if(rotTimer){ clearInterval(rotTimer); rotTimer=null; }
-    if(rotOn){ rotTimer=setInterval(function(){ stepTab(1); }, 20000); }
+    if(rotOn){ rotTimer=setInterval(function(){ stepTab(1); paintDots(); }, 15000); }
+    paintDots();
+  }
+  function paintDots(){
+    var d=document.getElementById('tvDots'); if(!d) return;
+    var bs=tabButtons(); if(!bs.length) return;
+    var i=bs.map(function(b){return b.getAttribute('data-tab');}).indexOf(curTab());
+    if(d.children.length!==bs.length){
+      d.innerHTML='';
+      bs.forEach(function(b,k){ var s=document.createElement('i'); s.style.cssText='width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.28);display:inline-block'; d.appendChild(s); });
+    }
+    for(var k=0;k<d.children.length;k++) d.children[k].style.background=(k===i)?'#2dd4bf':'rgba(255,255,255,.28)';
+    var rb=document.getElementById('tvRot'); if(rb) rb.classList.toggle('on',rotOn);
   }
   function tvLabels(){
     var en=(window.__isEn&&window.__isEn());
@@ -16091,7 +16111,8 @@ html.tv-mode .tabbar{position:sticky;top:52px;z-index:60}
   function enterTV(){
     buildBar();
     document.documentElement.classList.add('tv-mode');
-    syncName();
+    if(!rotOn){ rotOn=true; setRot(); }
+    syncName(); paintDots();
     try{ if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){}); }catch(e){}
     window.scrollTo(0,0);
     try{ window.dispatchEvent(new CustomEvent('aq-tv',{detail:{on:true}})); }catch(e){}
@@ -16127,8 +16148,9 @@ html.tv-mode .tabbar{position:sticky;top:52px;z-index:60}
     else if(k==='Enter'){ var a=document.activeElement; if(a&&a!==document.body){ if(a.click) a.click(); } }
     else if(k==='Escape'){ exitTV(); }
     else if(k==='t'||k==='T'){ var rb=document.getElementById('tvRot'); if(rb) rb.click(); }
+    else if(k===' '||k==='Spacebar'){ e.preventDefault(); var rb2=document.getElementById('tvRot'); if(rb2) rb2.click(); }
   },true);
-  document.addEventListener('click',function(ev){ if(document.documentElement.classList.contains('tv-mode')) syncName(); },true);
+  document.addEventListener('click',function(ev){ if(document.documentElement.classList.contains('tv-mode')){ syncName(); paintDots(); } },true);
   /* تايل في درج الأدوات */
   (function(){
     var tries=0;
