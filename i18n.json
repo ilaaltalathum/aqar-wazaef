@@ -2055,7 +2055,18 @@
    "المواقيت محسوبة للمدينة المختارة": "Times calculated for the selected city",
    "تم التحديث": "Updated",
    "بحث أو قسم": "Search or section",
-   "مفيش نتايج بالفلتر ده.": "No results for this filter."
+   "مفيش نتايج بالفلتر ده.": "No results for this filter.",
+   "رجوع لكروت الأقسام": "Back to sections",
+   "اسمع الأذان": "Play adhan",
+   "إغلاق": "Close",
+   "سرعة الشريط": "Ticker speed",
+   "السلة": "Cart",
+   "بالصور": "With photos",
+   "مفروش": "Furnished",
+   "جاهز للسكن": "Move-in ready",
+   "الميزانية من": "Budget from",
+   "الميزانية إلى": "Budget to",
+   "زي آخر مرة": "Same as last time"
   }
  }
 }
