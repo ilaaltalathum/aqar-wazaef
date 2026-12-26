@@ -1,0 +1,120 @@
+{
+ "year": 2027,
+ "source_url": "https://www.nriag.sci.eg/wp-content/uploads/2026/11/arabic2026-Final-WEB.pdf",
+ "source_name": "المعهد القومي للبحوث الفلكية — الدليل الفلكي ١٤٤٨هـ",
+ "fetched_at": "2026-12-26T07:20:00+02:00",
+ "items": [
+  {
+   "date": "2027-01-07",
+   "end_date": "2027-01-07",
+   "days": 1,
+   "name": "عيد الميلاد المجيد",
+   "status": "fixed",
+   "source_url": "https://www.nriag.sci.eg/wp-content/uploads/2026/11/arabic2026-Final-WEB.pdf",
+   "source_name": "المعهد القومي للبحوث الفلكية — الدليل الفلكي ١٤٤٨هـ"
+  },
+  {
+   "date": "2027-01-25",
+   "end_date": "2027-01-25",
+   "days": 1,
+   "name": "عيد ثورة ٢٥ يناير وعيد الشرطة",
+   "status": "fixed",
+   "source_url": "https://www.nriag.sci.eg/wp-content/uploads/2026/11/arabic2026-Final-WEB.pdf",
+   "source_name": "المعهد القومي للبحوث الفلكية — الدليل الفلكي ١٤٤٨هـ"
+  },
+  {
+   "date": "2027-03-09",
+   "end_date": "2027-03-10",
+   "days": 2,
+   "name": "عيد الفطر المبارك (اليومان الأول والثاني)",
+   "status": "pending",
+   "note": "مبدئي · معلّق على الرؤية",
+   "source_url": "https://www.nriag.sci.eg/wp-content/uploads/2026/11/arabic2026-Final-WEB.pdf",
+   "source_name": "المعهد القومي للبحوث الفلكية — الدليل الفلكي ١٤٤٨هـ"
+  },
+  {
+   "date": "2027-04-25",
+   "end_date": "2027-04-25",
+   "days": 1,
+   "name": "عيد تحرير سيناء",
+   "status": "fixed",
+   "source_url": "https://www.nriag.sci.eg/wp-content/uploads/2026/11/arabic2026-Final-WEB.pdf",
+   "source_name": "المعهد القومي للبحوث الفلكية — الدليل الفلكي ١٤٤٨هـ"
+  },
+  {
+   "date": "2027-05-01",
+   "end_date": "2027-05-01",
+   "days": 1,
+   "name": "عيد العمال",
+   "status": "fixed",
+   "source_url": "https://www.nriag.sci.eg/wp-content/uploads/2026/11/arabic2026-Final-WEB.pdf",
+   "source_name": "المعهد القومي للبحوث الفلكية — الدليل الفلكي ١٤٤٨هـ"
+  },
+  {
+   "date": "2027-05-03",
+   "end_date": "2027-05-03",
+   "days": 1,
+   "name": "عيد شم النسيم",
+   "status": "fixed",
+   "source_url": "https://www.nriag.sci.eg/wp-content/uploads/2026/11/arabic2026-Final-WEB.pdf",
+   "source_name": "المعهد القومي للبحوث الفلكية — الدليل الفلكي ١٤٤٨هـ"
+  },
+  {
+   "date": "2027-05-15",
+   "end_date": "2027-05-17",
+   "days": 3,
+   "name": "وقفة عرفة وعيد الأضحى المبارك",
+   "status": "pending",
+   "note": "مبدئي · معلّق على الرؤية",
+   "source_url": "https://www.nriag.sci.eg/wp-content/uploads/2026/11/arabic2026-Final-WEB.pdf",
+   "source_name": "المعهد القومي للبحوث الفلكية — الدليل الفلكي ١٤٤٨هـ"
+  },
+  {
+   "date": null,
+   "end_date": null,
+   "days": 1,
+   "name": "رأس السنة الهجرية ١٤٤٩هـ",
+   "status": "pending",
+   "note": "التاريخ لسه ما اتعنش رسميًا",
+   "source_url": "https://sis.gov.eg/ar/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%8A%D8%B5%D8%AF%D8%B1-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7-%D9%88%D8%B2%D8%A7%D8%B1%D9%8A-%D8%A7-%D8%A8%D8%B4%D8%A3%D9%86-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF-%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A3%D8%B9%D9%8A%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%8A-%D8%AA-%D8%B9%D8%AF-%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%A8%D8%A3%D8%AC%D8%B1-%D9%83%D8%A7%D9%85%D9%84-%D9%84%D9%84%D8%B9%D9%85%D8%A7%D9%84/",
+   "source_name": "الهيئة العامة للاستعلامات — قرار وزاري ٢٩٤/٢٠٢٥"
+  },
+  {
+   "date": "2027-06-30",
+   "end_date": "2027-06-30",
+   "days": 1,
+   "name": "عيد ثورة ٣٠ يونيو",
+   "status": "fixed",
+   "source_url": "https://sis.gov.eg/ar/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%8A%D8%B5%D8%AF%D8%B1-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7-%D9%88%D8%B2%D8%A7%D8%B1%D9%8A-%D8%A7-%D8%A8%D8%B4%D8%A3%D9%86-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF-%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A3%D8%B9%D9%8A%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%8A-%D8%AA-%D8%B9%D8%AF-%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%A8%D8%A3%D8%AC%D8%B1-%D9%83%D8%A7%D9%85%D9%84-%D9%84%D9%84%D8%B9%D9%85%D8%A7%D9%84/",
+   "source_name": "الهيئة العامة للاستعلامات — قرار وزاري ٢٩٤/٢٠٢٥"
+  },
+  {
+   "date": "2027-07-23",
+   "end_date": "2027-07-23",
+   "days": 1,
+   "name": "عيد ثورة ٢٣ يوليو",
+   "status": "fixed",
+   "source_url": "https://sis.gov.eg/ar/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%8A%D8%B5%D8%AF%D8%B1-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7-%D9%88%D8%B2%D8%A7%D8%B1%D9%8A-%D8%A7-%D8%A8%D8%B4%D8%A3%D9%86-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF-%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A3%D8%B9%D9%8A%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%8A-%D8%AA-%D8%B9%D8%AF-%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%A8%D8%A3%D8%AC%D8%B1-%D9%83%D8%A7%D9%85%D9%84-%D9%84%D9%84%D8%B9%D9%85%D8%A7%D9%84/",
+   "source_name": "الهيئة العامة للاستعلامات — قرار وزاري ٢٩٤/٢٠٢٥"
+  },
+  {
+   "date": null,
+   "end_date": null,
+   "days": 1,
+   "name": "المولد النبوي الشريف ١٤٤٩هـ",
+   "status": "pending",
+   "note": "التاريخ لسه ما اتعنش رسميًا",
+   "source_url": "https://sis.gov.eg/ar/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%8A%D8%B5%D8%AF%D8%B1-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7-%D9%88%D8%B2%D8%A7%D8%B1%D9%8A-%D8%A7-%D8%A8%D8%B4%D8%A3%D9%86-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF-%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A3%D8%B9%D9%8A%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%8A-%D8%AA-%D8%B9%D8%AF-%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%A8%D8%A3%D8%AC%D8%B1-%D9%83%D8%A7%D9%85%D9%84-%D9%84%D9%84%D8%B9%D9%85%D8%A7%D9%84/",
+   "source_name": "الهيئة العامة للاستعلامات — قرار وزاري ٢٩٤/٢٠٢٥"
+  },
+  {
+   "date": "2027-10-06",
+   "end_date": "2027-10-06",
+   "days": 1,
+   "name": "عيد القوات المسلحة",
+   "status": "fixed",
+   "source_url": "https://sis.gov.eg/ar/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%8A%D8%B5%D8%AF%D8%B1-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7-%D9%88%D8%B2%D8%A7%D8%B1%D9%8A-%D8%A7-%D8%A8%D8%B4%D8%A3%D9%86-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF-%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A3%D8%B9%D9%8A%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%8A-%D8%AA-%D8%B9%D8%AF-%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%A8%D8%A3%D8%AC%D8%B1-%D9%83%D8%A7%D9%85%D9%84-%D9%84%D9%84%D8%B9%D9%85%D8%A7%D9%84/",
+   "source_name": "الهيئة العامة للاستعلامات — قرار وزاري ٢٩٤/٢٠٢٥"
+  }
+ ]
+}

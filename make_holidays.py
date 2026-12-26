@@ -90,11 +90,24 @@ def main():
         year, items = parse(txt)
         if not items:
             raise ValueError("no items parsed")
+        stamp = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
         data = {"source_url": SRC, "source_name": "رئاسة الجمهورية — العطلات الرسمية",
-                "year": year, "fetched_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
-                "items": items}
+                "year": year, "fetched_at": stamp, "items": items}
+        # سنة ٢٠٢٧ مكتوبة بإيدينا من مصادر رسمية (المعهد الفلكي + قرار وزاري ٢٩٤/٢٠٢٥)
+        # وبتتحفظ في holidays-2027.json — مش بتتلمس من السحب التلقائي.
+        block = {"year": year, "source_url": SRC,
+                 "source_name": "رئاسة الجمهورية — العطلات الرسمية",
+                 "fetched_at": stamp, "items": items}
+        years = [block]
+        try:
+            nxt = json.load(io.open("holidays-2027.json", encoding="utf-8"))
+            if nxt.get("items"):
+                years.append(nxt)
+        except Exception as e:
+            print("holidays: no 2027 file (%s)" % e)
+        data["years"] = years
         io.open(OUT, "w", encoding="utf-8").write(json.dumps(data, ensure_ascii=False, indent=1))
-        print("holidays:", len(items), "for", year)
+        print("holidays:", len(items), "for", year, "+", len(data["years"])-1, "curated year(s)")
         return 0
     except Exception as e:
         # fallback: آخر نسخة محفوظة تفضل زي ما هي
