@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="2026-12-26-1338-ffad5a">
+<html lang="ar" dir="rtl" data-build="2026-12-26-1339-086f1d">
 <head>
 <script>window.fixName=window.fixName||function(v){return String(v==null?"":v).replace(/_+/g," ").replace(/\s+/g," ").trim();};</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://lq-llm.ilaaltalathum.workers.dev https://api.aladhan.com https://api.alquran.cloud https://api.quran.com https://everyayah.com https://www.mp3quran.net https://cdn.jsdelivr.net https://raw.githubusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.rss2json.com https://api.allorigins.win https://ar.wikipedia.org https://open.er-api.com https://api.coingecko.com https://api.exchangerate-api.com https://api.sunrise-sunset.org https://api.wheretheiss.at https://api.stackexchange.com https://api.crossref.org https://api.fda.gov https://openlibrary.org https://restcountries.com https://nominatim.openstreetmap.org https://www.themealdb.com https://timeapi.io https://earthquake.usgs.gov https://hn.algolia.com https://api.mymemory.translated.net https://api.qrserver.com https://de1.api.radio-browser.info https://cucvisnvbqphmlcvammq.supabase.co https://abacus.jasoncameron.dev https://ilaaltalathum.codeberg.page https://ilaaltalathum.github.io https://news.google.com https://news.ycombinator.com https://spotthestation.nasa.gov https://mentalhealth.mohp.gov.eg https://minutes.noon.com https://www.noon.com; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -492,6 +492,23 @@
   body.aq-isl-open #adRem, body.aq-isl-open #lq-fab, body.aq-isl-open #lqs-fab{display:none !important}
   html[data-tf="1"] #lqs-fab, html[data-tf="1"] #lq-fab, html[data-tf="1"] #adRem{display:none !important}
   body.aq-quran-open #lqs-fab, body.aq-quran-open #lq-fab, body.aq-quran-open #adRem{display:none !important}
+  .hico.hicoFlat{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;color:var(--brand,#0a7c5a)}
+  .hico.hicoFlat svg{width:22px;height:22px}
+  .hico.hicoFlat[aria-expanded="true"]{color:var(--brand,#0a7c5a);opacity:.85}
+  #medDrop{position:fixed;z-index:9500;top:64px;left:8px;right:8px;max-width:460px;margin:0 auto;background:var(--card,#fff);border:1px solid var(--line,#cbd5e1);border-radius:16px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45);padding:10px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;max-height:76vh}
+  #medDrop[hidden]{display:none !important}
+  #medDrop .mdh{display:flex;gap:6px;align-items:center}
+  #medDrop #mdQ{flex:1 1 auto;min-width:0;min-height:44px;border:1px solid var(--line,#cbd5e1);border-radius:12px;padding:0 10px;font-family:inherit;font-weight:800;font-size:.84rem;background:var(--card,#fff);color:var(--ink,#0f172a)}
+  #medDrop #mdX{flex:0 0 auto;min-height:44px;min-width:44px;border:1px solid var(--line,#cbd5e1);border-radius:12px;background:var(--chip,#eef2f2);color:var(--ink,#0f172a);font-family:inherit;font-weight:900;font-size:1rem;cursor:pointer}
+  #medDrop .mdf{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #medDrop .mdf select{min-height:40px;min-width:0;border:1px solid var(--line,#cbd5e1);border-radius:10px;background:var(--chip,#eef2f2);color:var(--ink,#0f172a);font-family:inherit;font-weight:800;font-size:.76rem;padding:0 6px}
+  #medDrop .mdl{overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px}
+  #medDrop .mdr{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line,#cbd5e1);border-radius:12px;background:var(--card,#fff);cursor:pointer;text-align:right}
+  #medDrop .mdr:active{background:var(--chip,#eef2f2)}
+  #medDrop .mdr .nm{flex:1 1 auto;min-width:0;font-size:.8rem;font-weight:900;color:var(--ink,#0f172a);line-height:1.5}
+  #medDrop .mdr .sub{display:block;font-size:.7rem;font-weight:700;color:var(--muted,#63736f);margin-top:2px}
+  #medDrop .mdr .pr{flex:0 0 auto;font-size:.78rem;font-weight:900;color:var(--brand,#0a7c5a)}
+  #medDrop .mdst{font-size:.72rem;font-weight:800;color:var(--muted,#63736f);padding:2px 4px}
   .desc.empty{color:#94a3b8;font-style:normal}
   .more{border:0;background:none;color:var(--brand);font-family:inherit;font-size:.78rem;font-weight:700;padding:0;cursor:pointer;align-self:flex-start}
   .loc{font-size:.78rem;color:#475569;display:flex;flex-direction:column;gap:2px;align-items:flex-start;width:100%}
@@ -973,7 +990,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-26-1338-ffad5a">
+<link rel="manifest" href="manifest.json?v=2026-12-26-1339-086f1d">
 <style id="hdr-date-radio-css">
   .clockdate{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:800;font-size:.78rem;white-space:nowrap;direction:rtl;unicode-bidi:isolate;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;justify-content:center;min-height:30px;flex:0 0 auto;min-width:max-content}
   .clockdate:active{opacity:.85}
@@ -1317,11 +1334,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-1338-ffad5a">
-<script src="theme-studio.js?v=2026-12-26-1338-ffad5a" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-1338-ffad5a">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-1338-ffad5a">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-26-1338-ffad5a">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-1339-086f1d">
+<script src="theme-studio.js?v=2026-12-26-1339-086f1d" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-1339-086f1d">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-1339-086f1d">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-26-1339-086f1d">
 <style id="med-css">
 .medsearch{margin:8px 0 10px}
 .medsearch input{width:100%;font-family:inherit;font-size:.95rem;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
@@ -1408,6 +1425,8 @@ footer .wrap{padding:0 12px}
         <button type="button" class="hico" id="icoFuel" aria-label="أسعار البنزين" aria-expanded="false" aria-controls="hdrPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="9" height="16" rx="1.6"/><path d="M6.5 7.5h4M13 10h2.5a2 2 0 0 1 2 2v4.5a1.6 1.6 0 0 0 3.2 0V9l-2.2-2.4"/></svg></button>
         <button type="button" class="hico" id="icoCur" aria-label="أسعار العملات" aria-expanded="false" aria-controls="hdrPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3.5v17"/><path d="M15.6 7.4c0-1.6-1.6-2.6-3.6-2.6s-3.6 1-3.6 2.7 1.5 2.3 3.6 2.7 3.8 1 3.8 2.8-1.7 2.8-3.8 2.8-3.8-1-3.8-2.7"/></svg></button>
         <button type="button" class="hico" id="icoMushaf" aria-label="المصحف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.6 4 5v13c3.5-.4 6 0 8 1.5 2-1.5 4.5-1.9 8-1.5V5c-3.5-.4-6 0-8 1.5z"/><path d="M12 6.5v13"/></svg></button>
+        <button type="button" class="hico hicoFlat" id="icoDua" aria-label="أدعية" title="الأدعية"><svg viewBox="0 0 24 24" fill="none" stroke="var(--brand,#0a7c5a)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 12.9c0-1 .8-1.8 1.8-1.8s1.8.8 1.8 1.8v2.2"/><path d="M8.2 11.7V8.5a1.6 1.6 0 0 1 3.2 0v3.1"/><path d="M11.4 11.6V7.7a1.6 1.6 0 0 1 3.2 0v3.9"/><path d="M14.6 11.6V9.1a1.6 1.6 0 0 1 3.2 0v4.4"/><path d="M3.7 15.5c.8 3.1 3.5 5 8.3 5s7.5-1.9 8.3-5"/></svg></button>
+        <button type="button" class="hico hicoFlat" id="icoMed" aria-label="الأدوية — بحث سريع وفلاتر" aria-expanded="false" aria-controls="medDrop" title="الأدوية"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-42 12 12)"><rect x="5.2" y="8.6" width="13.6" height="6.8" rx="3.4" fill="#e9f7f1" stroke="var(--brand,#0a7c5a)" stroke-width="1.5"/><path d="M5.2 12a3.4 3.4 0 0 1 3.4-3.4h3.4v6.8H8.6A3.4 3.4 0 0 1 5.2 12z" fill="var(--brand,#0a7c5a)"/><path d="M12 8.6v6.8" stroke="var(--brand,#0a7c5a)" stroke-width="1.2"/></g></svg></button>
         <button type="button" id="pbCity" class="pbcity pbset" aria-label="إعدادات الموقع — الدولة والمدينة" title="إعدادات الموقع"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64h.08a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></button>
       </div>
       <button type="button" class="hdr-chip is-new" id="hNew" title="جديد من آخر زيارة"><span class="dot" aria-hidden="true"></span><span class="t">جديد</span><b>—</b></button>
@@ -2221,7 +2240,7 @@ footer .wrap{padding:0 12px}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-26-1338-ffad5a";
+  var BUILD = "2026-12-26-1339-086f1d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -11441,11 +11460,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-26-1338-ffad5a" defer></script>
-<script src="adhan/adhan.js?v=2026-12-26-1338-ffad5a" defer></script>
-<script src="adhkar.js?v=2026-12-26-1338-ffad5a" defer></script>
-<script src="gold_freshness.js?v=2026-12-26-1338-ffad5a" defer></script>
-<script src="quran-reader.js?v=2026-12-26-1338-ffad5a" defer></script>
+<script src="lq-chat.js?v=2026-12-26-1339-086f1d" defer></script>
+<script src="adhan/adhan.js?v=2026-12-26-1339-086f1d" defer></script>
+<script src="adhkar.js?v=2026-12-26-1339-086f1d" defer></script>
+<script src="gold_freshness.js?v=2026-12-26-1339-086f1d" defer></script>
+<script src="quran-reader.js?v=2026-12-26-1339-086f1d" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -12319,7 +12338,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-26-1338-ffad5a" defer></script>
+<script src="tv.js?v=2026-12-26-1339-086f1d" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -12370,7 +12389,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-26-1338-ffad5a"></script>
+<script src="ruqyah-section.js?v=2026-12-26-1339-086f1d"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:0;background:transparent;box-shadow:none;color:inherit;font-family:inherit;font-weight:800;font-size:0;padding:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-inline-end:2px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -12603,9 +12622,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-1338-ffad5a">
-<script src="ph.js?v=2026-12-26-1338-ffad5a"></script>
-<script src="deadlinks.js?v=2026-12-26-1338-ffad5a" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-1339-086f1d">
+<script src="ph.js?v=2026-12-26-1339-086f1d"></script>
+<script src="deadlinks.js?v=2026-12-26-1339-086f1d" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -12645,7 +12664,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-26-1338-ffad5a" defer></script>
+<script src="aqar-fix.js?v=2026-12-26-1339-086f1d" defer></script>
 <div id="fuelSheet" role="dialog" aria-modal="true" aria-label="أسعار الوقود">
   <div class="fBox">
     <div class="fHead"><b>أسعار الوقود</b><button type="button" class="fX" id="fX" aria-label="إغلاق">✕</button></div>
@@ -14599,6 +14618,125 @@ html[data-theme="dark"] #goldSheet .gNote{color:#f4c98a}
   }
   document.addEventListener("click",function(){ setTimeout(init,300); },true);
   setInterval(init,1500);
+})();
+</script>
+
+<div id="medDrop" role="dialog" aria-label="بحث الأدوية" hidden>
+  <div class="mdh">
+    <input id="mdQ" type="search" placeholder="اسم الدوا بالعربي أو اللاتيني أو المادة الفعالة…" aria-label="بحث الأدوية" autocomplete="off">
+    <button id="mdX" type="button" aria-label="اقفل">✕</button>
+  </div>
+  <div class="mdf">
+    <select id="mdCountry" aria-label="الدولة"><option value="EG">مصر</option><option value="SA">السعودية</option></select>
+    <select id="mdGroup" aria-label="المجموعة العلاجية"><option value="all">كل المجموعات</option></select>
+    <select id="mdForm" aria-label="الشكل الدوائي"><option value="all">كل الأشكال</option></select>
+    <select id="mdSort" aria-label="ترتيب السعر"><option value="pop">الأكثر شيوعًا</option><option value="asc">السعر: الأقل</option><option value="desc">السعر: الأعلى</option></select>
+    <select id="mdRx" aria-label="نوع الصرف"><option value="all">كل الأنواع</option><option value="otc">بدون روشتة</option><option value="rx">بروشتة</option></select>
+  </div>
+  <div id="mdList" class="mdl"></div>
+</div>
+<script>
+(function(){
+  var ICON=document.getElementById("icoMed"), BOX=document.getElementById("medDrop");
+  if(!ICON||!BOX) return;
+  var Q=BOX.querySelector("#mdQ"), X=BOX.querySelector("#mdX"),
+      CS=BOX.querySelector("#mdCountry"), GR=BOX.querySelector("#mdGroup"),
+      FM=BOX.querySelector("#mdForm"), SR=BOX.querySelector("#mdSort"),
+      RX=BOX.querySelector("#mdRx"), LIST=BOX.querySelector("#mdList");
+  var ROWS={}, META={}, cur="EG", ready=false;
+  function ver(u){ var b=document.documentElement.getAttribute("data-build")||""; return b? u+(u.indexOf("?")>-1?"&":"?")+"v="+encodeURIComponent(b) : u; }
+  function norm(s){ return String(s==null?"":s).toLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[\u0623\u0625\u0622]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647").replace(/\s+/g," ").trim(); }
+  function ar(v){ return String(v).replace(/[0-9]/g,function(d){ return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[+d]; }); }
+  function money(v,cc){ var n=(v==null||isNaN(+v))?null:(+v); if(n==null) return "—"; return n.toFixed(2)+" "+(cc==="SA"?"ر.س":"ج.م"); }
+  function load(cc){
+    if(ROWS[cc]){ fillFilters(cc); render(); return; }
+    LIST.innerHTML='<div class="mdst">بنجهّب كتالوج '+cc+'…</div>';
+    fetch(ver("med/"+cc.toLowerCase()+"/medicines-meta.json"),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(m){
+      META[cc]=m;
+      return fetch(ver("med/"+cc.toLowerCase()+"/medicines-index.json"),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(ix){
+        var c=ix.columns||{}, d=ix.dict||{}, n=(c.id||[]).length, out=[];
+        for(var i=0;i<n;i++){
+          out.push({id:c.id[i],name_ar:c.name_ar[i]||"",name_en:c.name_en[i]||"",
+            active:(d.actives||[])[c.active_i[i]]||"",company:(d.companies||[])[c.company_i[i]]||"",
+            form:(d.forms||[])[c.form_i[i]]||"",group:(d.groups||[])[c.group_i[i]]||"",
+            price:c.price[i],rx:c.rx[i]});
+        }
+        ROWS[cc]=out; fillFilters(cc); render();
+      });
+    }).catch(function(){ LIST.innerHTML='<div class="mdst">مش قادرين نحمّل كتالوج '+cc+' دلوقتي.</div>'; });
+  }
+  function fillFilters(cc){
+    var m=META[cc]||{};
+    var g=(m.groups||[]).slice().sort(function(a,b){ return (b.count||0)-(a.count||0); });
+    GR.innerHTML='<option value="all">كل المجموعات</option>'+g.map(function(x){ return '<option value="'+String(x.key).replace(/"/g,"&quot;")+'">'+x.key+' ('+ar(x.count)+')</option>'; }).join("");
+    var f=(m.forms||[]).slice().sort(function(a,b){ return (b.count||0)-(a.count||0); });
+    FM.innerHTML='<option value="all">كل الأشكال</option>'+f.map(function(x){ return '<option value="'+String(x.key).replace(/"/g,"&quot;")+'">'+x.key+' ('+ar(x.count)+')</option>'; }).join("");
+  }
+  function render(){
+    var rows=ROWS[cur]||[];
+    if(!rows.length) return;
+    var q=norm(Q.value||""), g=GR.value, f=FM.value, rx=RX.value, sort=SR.value;
+    var out=rows;
+    if(q) out=out.filter(function(it){ return norm(it.name_ar).indexOf(q)>=0 || norm(it.name_en).indexOf(q)>=0 || norm(it.active).indexOf(q)>=0 || norm(it.company).indexOf(q)>=0; });
+    if(g!=="all") out=out.filter(function(it){ return it.group===g; });
+    if(f!=="all") out=out.filter(function(it){ return it.form===f; });
+    if(rx==="otc") out=out.filter(function(it){ return !it.rx; });
+    else if(rx==="rx") out=out.filter(function(it){ return !!it.rx; });
+    if(sort==="asc") out=out.slice().sort(function(a,b){ return (a.price||0)-(b.price||0); });
+    else if(sort==="desc") out=out.slice().sort(function(a,b){ return (b.price||0)-(a.price||0); });
+    var head='<div class="mdst">'+ar(out.length)+' نتيجة'+(q?' لـ«'+Q.value+'»':'')+' · بنعرض '+ar(Math.min(30,out.length))+'</div>';
+    var html=head;
+    out.slice(0,30).forEach(function(it,i){
+      html+='<div class="mdr" data-i="'+out.indexOf(it)+'"><div class="nm">'+it.name_ar+
+        '<span class="sub">'+(it.form||"")+(it.group?" · "+it.group:"")+(it.active?" · "+it.active.slice(0,28):"")+'</span></div><div class="pr">'+money(it.price,cur)+'</div></div>';
+    });
+    if(!out.length) html='<div class="mdst">مفيش نتايج — جرّب كلمة تانية أو شيل فلتر.</div>';
+    LIST.innerHTML=html;
+    Array.prototype.forEach.call(LIST.querySelectorAll(".mdr"),function(el){
+      el.onclick=function(){ var idx=+el.getAttribute("data-i"); var it=out[idx]; if(it) pick(it); };
+    });
+  }
+  function pick(it){
+    close();
+    var tab=document.querySelector('.tab[data-tab="med"]'); if(tab) tab.click();
+    setTimeout(function(){
+      var cs=document.getElementById("medCountry");
+      if(cs && cs.value!==cur){ cs.value=cur; cs.dispatchEvent(new Event("change",{bubbles:true})); }
+      setTimeout(function(){
+        var q=document.getElementById("medQ");
+        if(q){ q.value=it.name_ar||it.name_en||""; q.dispatchEvent(new Event("input",{bubbles:true})); }
+        try{ var p=document.getElementById("panel-med"); if(p) p.scrollIntoView({block:"start"}); }catch(e){}
+      },700);
+    },260);
+  }
+  function open(){
+    if(!BOX.hidden) return;
+    BOX.hidden=false; ICON.setAttribute("aria-expanded","true");
+    cur=(CS.value||"EG"); load(cur);
+    setTimeout(function(){ try{ Q.focus(); }catch(e){} },120);
+  }
+  function close(){ BOX.hidden=true; ICON.setAttribute("aria-expanded","false"); }
+  ICON.onclick=function(e){ e.stopPropagation(); if(BOX.hidden) open(); else close(); };
+  X.onclick=close;
+  CS.onchange=function(){ cur=this.value; Q.value=""; GR.value="all"; FM.value="all"; RX.value="all"; SR.value="pop"; load(cur); };
+  [GR,FM,RX,SR].forEach(function(sel){ sel.onchange=render; });
+  var t=null; Q.oninput=function(){ clearTimeout(t); t=setTimeout(render,160); };
+  document.addEventListener("click",function(e){ if(BOX.hidden) return; if(BOX.contains(e.target)||e.target===ICON||ICON.contains(e.target)) return; close(); },true);
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !BOX.hidden){ close(); } });
+  window.__medDropOpen=open; window.__medDropClose=close;
+
+  /* أيقونة الأدعية: تفتح قسم الأدعية في التاب الإسلامي */
+  var DI=document.getElementById("icoDua");
+  if(DI) DI.onclick=function(){
+    var t2=document.querySelector('.tab[data-tab="islamic"]'); if(t2) t2.click();
+    setTimeout(function(){
+      var b=null, q=document.querySelectorAll("#panel-islamic button");
+      for(var i=0;i<q.length;i++){ if((q[i].textContent||"").trim()==="الأدعية"){ b=q[i]; break; } }
+      if(b) b.click();
+      else if(window.AQ_ISL_SHOW) window.AQ_ISL_SHOW("doaa");
+      setTimeout(function(){ var m=document.getElementById("islSec-doaa"); if(m) m.scrollIntoView({block:"start"}); },700);
+    },420);
+  };
 })();
 </script>
 </body>
