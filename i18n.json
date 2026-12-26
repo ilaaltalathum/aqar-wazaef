@@ -2052,7 +2052,10 @@
    "الجاية": "Next",
    "الصلاة القادمة": "Next prayer",
    "عاجل": "Breaking",
-   "المواقيت محسوبة للمدينة المختارة": "Times calculated for the selected city"
+   "المواقيت محسوبة للمدينة المختارة": "Times calculated for the selected city",
+   "تم التحديث": "Updated",
+   "بحث أو قسم": "Search or section",
+   "مفيش نتايج بالفلتر ده.": "No results for this filter."
   }
  }
 }
