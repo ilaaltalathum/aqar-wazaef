@@ -2008,7 +2008,26 @@
    "أراضي": "Land",
    "القرآن — اختار اللي عايزه": "Quran — pick what you want",
    "لاقيهالي — كل رقم على الموقع له مصدره ووقته.": "Laqihaly — every number has its source and time.",
-   "مساعد لاقيهالي · من غير نت بعد أول تحميل": "Laqihaly assistant · works offline after first load"
+   "مساعد لاقيهالي · من غير نت بعد أول تحميل": "Laqihaly assistant · works offline after first load",
+   "السبحة": "Tasbih",
+   "صفر": "Reset",
+   "هدف": "Goal",
+   "الصباح": "Morning",
+   "المساء": "Evening",
+   "النوم": "Sleep",
+   "الاستيقاظ": "Waking up",
+   "الوضوء": "Ablution",
+   "اللباس": "Clothing",
+   "الخروج من المنزل": "Leaving home",
+   "دخول المنزل": "Entering home",
+   "دخول المسجد": "Entering the mosque",
+   "الصلاة": "Prayer",
+   "الطعام": "Food",
+   "الأدعية والسبحة": "Duas & Tasbih",
+   "مؤذنين": "muezzins",
+   "أقسام": "sections",
+   "ذكر": "dhikr",
+   "مقاطع": "clips"
   }
  }
 }
