@@ -43,12 +43,17 @@
     c.appendChild(h);
     if(!e.v) c.appendChild(el('div','dnwarn',T('غير متحققة — تأكد بنفسك قبل التبرع','Not verified — check before donating')));
     if(e.need) c.appendChild(el('div','dnnote',T('⚠ محتاج تأكيد','⚠ Needs confirmation')));
-    if(e.lic||e.rt){
-      var l=el('div','dnlic');
-      l.appendChild(document.createTextNode(T('رقم الإشهار: ','Licence: ')+(e.lic||'—')));
-      var rt=el('span','dnrt',e.rt||T('رقم غير منشور','number not published'));
-      rt.setAttribute('dir',isEn()?'ltr':'rtl'); l.appendChild(rt); c.appendChild(l);
-    } else { c.appendChild(el('div','dnlic',T('رقم الإشهار: ','Licence: ')+T('رقم غير منشور','number not published'))); }
+    var l=el('div','dnlic');
+    if(e.lic&&e.rt){
+      l.appendChild(document.createTextNode(T('رقم الإشهار: ','Licence: ')+(e.lic)));
+      var rt=el('span','dnrt',e.rt); rt.setAttribute('dir',isEn()?'ltr':'rtl'); l.appendChild(rt);
+    } else if(e.lic){
+      l.appendChild(document.createTextNode(T('رقم الإشهار: ','Licence: ')+(e.lic)));
+      var rt2=el('span','dnrt warn',T('النوع غير موثق','type not documented')); rt2.setAttribute('dir',isEn()?'ltr':'rtl'); l.appendChild(rt2);
+    } else {
+      l.appendChild(document.createTextNode(T('مفيش رقم إشهار منشور','No licence number published')));
+    }
+    c.appendChild(l);
     if(e.dwm){ c.appendChild(el('div','dnwarn',T('⚠ دومين مش بتاعها: '+e.dwm+' — متستخدمهوش','⚠ Not their domain: '+e.dwm+' — do not use'))); }
     if(e.notes){ var n=el('div','dnnotes',e.notes); c.appendChild(n); }
     if((e.m||[]).length){
