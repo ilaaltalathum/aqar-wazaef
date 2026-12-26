@@ -1,0 +1,13 @@
+{
+ "countries": [
+  {
+   "code": "EG",
+   "name_ar": "مصر",
+   "currency": "EGP",
+   "count": 29538,
+   "file": "eg/medicines-index.json",
+   "updated_at": "2026-12-26"
+  }
+ ],
+ "generated_at": "2026-12-26"
+}

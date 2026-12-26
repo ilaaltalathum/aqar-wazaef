@@ -1,0 +1,267 @@
+{
+ "country": "EG",
+ "currency": "EGP",
+ "generated_at": "2026-12-26",
+ "count": 29538,
+ "with_image": 7118,
+ "with_price": 29537,
+ "with_active": 24689,
+ "changed": 9880,
+ "changed_dated": 37,
+ "changed_undated": 9816,
+ "groups": [
+  {
+   "key": "أخرى",
+   "count": 9375
+  },
+  {
+   "key": "الأورام",
+   "count": 444
+  },
+  {
+   "key": "فيتامينات ومكملات",
+   "count": 3667
+  },
+  {
+   "key": "العناية بالفم",
+   "count": 231
+  },
+  {
+   "key": "الصحة النفسية والأعصاب",
+   "count": 1353
+  },
+  {
+   "key": "القلب والضغط",
+   "count": 1353
+  },
+  {
+   "key": "تطعيمات",
+   "count": 67
+  },
+  {
+   "key": "المعدة والقولون",
+   "count": 1142
+  },
+  {
+   "key": "مسكنات وخوافض حرارة",
+   "count": 1377
+  },
+  {
+   "key": "الحساسية والجهاز التنفسي",
+   "count": 1163
+  },
+  {
+   "key": "العناية بالبشرة",
+   "count": 2599
+  },
+  {
+   "key": "مضاد حيوي",
+   "count": 1884
+  },
+  {
+   "key": "العظام والفيتامينات",
+   "count": 87
+  },
+  {
+   "key": "مضاد فيروسات",
+   "count": 250
+  },
+  {
+   "key": "مساج وعلاج طبيعي",
+   "count": 532
+  },
+  {
+   "key": "السكري",
+   "count": 562
+  },
+  {
+   "key": "العناية بالشعر",
+   "count": 981
+  },
+  {
+   "key": "التخسيس",
+   "count": 166
+  },
+  {
+   "key": "الكوليسترول والدهون",
+   "count": 363
+  },
+  {
+   "key": "العناية النسائية",
+   "count": 314
+  },
+  {
+   "key": "محاليل",
+   "count": 194
+  },
+  {
+   "key": "مطهرات",
+   "count": 140
+  },
+  {
+   "key": "ألبان وأغذية طبية",
+   "count": 262
+  },
+  {
+   "key": "العيون",
+   "count": 205
+  },
+  {
+   "key": "كورتيزون",
+   "count": 169
+  },
+  {
+   "key": "الروماتيزم والمفاصل",
+   "count": 179
+  },
+  {
+   "key": "مضاد فطريات",
+   "count": 324
+  },
+  {
+   "key": "الأورام والمناعة",
+   "count": 68
+  },
+  {
+   "key": "المسالك",
+   "count": 68
+  },
+  {
+   "key": "أدوية الأطفال",
+   "count": 12
+  },
+  {
+   "key": "مستلزمات طبية",
+   "count": 7
+  }
+ ],
+ "forms": [
+  {
+   "key": "syrup",
+   "count": 1522
+  },
+  {
+   "key": "tab",
+   "count": 8661
+  },
+  {
+   "key": "vial",
+   "count": 1453
+  },
+  {
+   "key": "sachet",
+   "count": 1150
+  },
+  {
+   "key": "spray",
+   "count": 729
+  },
+  {
+   "key": "cream",
+   "count": 2612
+  },
+  {
+   "key": "other",
+   "count": 3147
+  },
+  {
+   "key": "drops",
+   "count": 1027
+  },
+  {
+   "key": "amp",
+   "count": 835
+  },
+  {
+   "key": "supp",
+   "count": 197
+  },
+  {
+   "key": "cap",
+   "count": 3598
+  },
+  {
+   "key": "susp",
+   "count": 679
+  },
+  {
+   "key": "gel",
+   "count": 1295
+  },
+  {
+   "key": "lotion",
+   "count": 564
+  },
+  {
+   "key": "solution",
+   "count": 706
+  },
+  {
+   "key": "shampoo",
+   "count": 501
+  },
+  {
+   "key": "oint",
+   "count": 280
+  },
+  {
+   "key": "serum",
+   "count": 269
+  },
+  {
+   "key": "lozenge",
+   "count": 61
+  },
+  {
+   "key": "inhaler",
+   "count": 54
+  },
+  {
+   "key": "powder",
+   "count": 115
+  },
+  {
+   "key": "patch",
+   "count": 55
+  },
+  {
+   "key": "emulsion",
+   "count": 19
+  },
+  {
+   "key": "eff_tab",
+   "count": 9
+  }
+ ],
+ "sources": [
+  {
+   "field": "الاسم والمادة الفعالة والشركة والباركود والاستخدامات",
+   "name": "eg-drugs (GitHub, CC-BY-4.0)",
+   "url": "https://github.com/mahmoudfalous/eg-drugs",
+   "snapshot": "2026-10-30"
+  },
+  {
+   "field": "السعر الحالي والتوفر والصورة",
+   "name": "Chefaa — كتالوج صيدلية أونلاين (واجهة بحث عامة)",
+   "url": "https://www.chefaa.com/eg-ar",
+   "snapshot": "2026-12-26"
+  },
+  {
+   "field": "السعر الرسمي وتاريخ التخفيض",
+   "name": "هيئة الدواء المصرية — قائمة الأسعار المنشورة",
+   "url": "https://www.youm7.com/story/2026/12/25/7668177",
+   "snapshot": "2026-12-25"
+  },
+  {
+   "field": "التحقق من التسجيل الرسمي",
+   "name": "Egyptian Drug Database (EDA)",
+   "url": "https://eservices.edaegypt.gov.eg/EDASearch/SearchRegDrugs.aspx",
+   "note": "بحث برمز تحقق يدوي، غير قابل للسحب الآلي"
+  }
+ ],
+ "notes": [
+  "السعر الحالي من كتالوج Chefaa بتاريخ اليوم؛ ولو الدواء غير موجود هناك يُستخدم سعر eg-drugs بتاريخ 2026-10-30.",
+  "تاريخ التغيّر يكون مؤكدًا فقط في حالتين: قائمة هيئة الدواء المنشورة، أو تغيّر رصده التحديث اليومي (snapshots).",
+  "الصورة من كتالوج Chefaa (cdn.chefaa.com) ومستضافة عندهم، مش عندنا."
+ ]
+}
