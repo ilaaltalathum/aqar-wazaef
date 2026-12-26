@@ -117,6 +117,11 @@ if isinstance(tvi.get('total'), int): out['tv'] = tvi['total']
 if isinstance(tvi.get('countries'), int): out['tv_countries'] = tvi['countries']
 if isinstance(tvi.get('working'), int): out['tv_live'] = tvi['working']
 
+# دول: عدد الدول في فهرس الدول
+_cw = L('countries/index.json') or {}
+if isinstance(_cw.get('total'), int): out['world'] = _cw['total']
+elif isinstance(_cw.get('countries'), list): out['world'] = len(_cw['countries'])
+
 # مستعمل: عدد إعلانات الملف الثابت
 us = L('used-results/used.json') or {}
 if isinstance(us.get('items'), list): out['used'] = len(us['items'])
