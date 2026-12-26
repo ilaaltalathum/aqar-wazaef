@@ -2050,7 +2050,9 @@
    "العشاء": "Isha",
    "التاريخ الميلادي والهجري والقبطي": "Gregorian, Hijri and Coptic date",
    "الجاية": "Next",
-   "الصلاة القادمة": "Next prayer"
+   "الصلاة القادمة": "Next prayer",
+   "عاجل": "Breaking",
+   "المواقيت محسوبة للمدينة المختارة": "Times calculated for the selected city"
   }
  }
 }
