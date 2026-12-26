@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="2026-12-26-1456-dff133">
+<html lang="ar" dir="rtl" data-build="2026-12-26-1500-1ce490">
 <head>
 <script>window.fixName=window.fixName||function(v){return String(v==null?"":v).replace(/_+/g," ").replace(/\s+/g," ").trim();};</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://lq-llm.ilaaltalathum.workers.dev https://api.aladhan.com https://api.alquran.cloud https://api.quran.com https://everyayah.com https://www.mp3quran.net https://cdn.jsdelivr.net https://raw.githubusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.rss2json.com https://api.allorigins.win https://ar.wikipedia.org https://open.er-api.com https://api.coingecko.com https://api.exchangerate-api.com https://api.sunrise-sunset.org https://api.wheretheiss.at https://api.stackexchange.com https://api.crossref.org https://api.fda.gov https://openlibrary.org https://restcountries.com https://nominatim.openstreetmap.org https://www.themealdb.com https://timeapi.io https://earthquake.usgs.gov https://hn.algolia.com https://api.mymemory.translated.net https://api.qrserver.com https://de1.api.radio-browser.info https://cucvisnvbqphmlcvammq.supabase.co https://abacus.jasoncameron.dev https://ilaaltalathum.codeberg.page https://ilaaltalathum.github.io https://news.google.com https://news.ycombinator.com https://spotthestation.nasa.gov https://mentalhealth.mohp.gov.eg https://minutes.noon.com https://www.noon.com; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -1009,7 +1009,7 @@
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-26-1456-dff133">
+<link rel="manifest" href="manifest.json?v=2026-12-26-1500-1ce490">
 <style id="hdr-date-radio-css">
   .clockdate{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:800;font-size:.78rem;white-space:nowrap;direction:rtl;unicode-bidi:isolate;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;justify-content:center;min-height:30px;flex:0 0 auto;min-width:max-content}
   .clockdate:active{opacity:.85}
@@ -1370,11 +1370,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-1456-dff133">
-<script src="theme-studio.js?v=2026-12-26-1456-dff133" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-1456-dff133">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-1456-dff133">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-26-1456-dff133">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-1500-1ce490">
+<script src="theme-studio.js?v=2026-12-26-1500-1ce490" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-1500-1ce490">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-1500-1ce490">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-26-1500-1ce490">
 <style id="med-css">
 .medsearch{margin:8px 0 10px}
 .medsearch input{width:100%;font-family:inherit;font-size:.95rem;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
@@ -2155,6 +2155,12 @@ footer .wrap{padding:0 12px}
       <div class="chips" id="islChips" style="display:none"></div>
       <div class="row2" style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap">
         <input type="search" id="islQ" placeholder="دوّر على سورة بالاسم…" aria-label="بحث في السور" style="flex:1 1 auto;min-width:0;min-height:44px">
+        <select id="islSort" aria-label="ترتيب السور" style="flex:0 0 auto;min-height:44px;max-width:44%;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.78rem;font-weight:800">
+          <option value="mushaf">الترتيب المصحفي</option>
+          <option value="long">الأطول أولًا</option>
+          <option value="short">الأقصر أولًا</option>
+          <option value="old">الأقدم نزولًا</option>
+        </select>
         <div class="resultcount" id="islMeta" style="flex:0 0 auto;margin:0;white-space:nowrap">بيتحمّل…</div>
       </div>
     </div>
@@ -2294,7 +2300,7 @@ footer .wrap{padding:0 12px}
   }
   var DATA_URL = "data.json";
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-26-1456-dff133";
+  var BUILD = "2026-12-26-1500-1ce490";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -7431,7 +7437,7 @@ footer .wrap{padding:0 12px}
       var cur=(MED_META&&MED_META.currency)||(MED_CC==="SA"?"SAR":"EGP");
       var rows=[];
       function row(k,v){ if(v==null||v==="") return; rows.push('<div class="medsh-r"><span class="medsh-k">'+k+'</span><span class="medsh-v">'+String(v)+'</span></div>'); }
-      if(d.image){ rows.push('<div class="medsh-img"><img src="'+(/[^\x00-\x7F]/.test(d.image)?encodeURI(d.image):d.image)+'&v=2026-12-26-1456-dff133" alt="" loading="lazy"></div>'); }
+      if(d.image){ rows.push('<div class="medsh-img"><img src="'+(/[^\x00-\x7F]/.test(d.image)?encodeURI(d.image):d.image)+'&v=2026-12-26-1500-1ce490" alt="" loading="lazy"></div>'); }
       row("الاسم بالإنجليزي", d.name_en);
       row("المادة الفعّالة", d.active);
       row("الشركة", d.company);
@@ -10249,8 +10255,8 @@ var FXOFF=(function(){
   var panel=document.getElementById("panel-islamic"); if(!panel) return;
   var q=document.getElementById("islQ"), body=document.getElementById("islBody"), meta=document.getElementById("islMeta"),
       chips=document.getElementById("islChips"), back=document.getElementById("islBack"), sel=document.getElementById("islReciter");
-  var RECITERS=[], SHEIKHS=[], SUWAR=[], CUR=null, MODE="surahs", STARTED=false;
-  var ISLF={type:"all", juz:"all"};
+  var RECITERS=[], SHEIKHS=[], SUWAR=[], QI=null, CUR=null, MODE="surahs", STARTED=false;
+  var ISLF={type:"all", juz:"all", sort:"mushaf"};
   var LS_REC="aq_quran_reciter", LS_DUR="aq_quran_dur", LS_LAST="aq_last_surah";
   var DUR={}, AUD=null, ST={n:0,url:"",state:"idle"}, SW=false, DRAG=false;
   function L(){ try{ return localStorage.getItem("aq_lang")==="en"?"en":"ar"; }catch(e){ return "ar"; } }
@@ -10321,11 +10327,12 @@ var FXOFF=(function(){
     });
     if(MODE==="surahs" && SUWAR.length){
       var all=SUWAR;
-      function sJuz(x){ var pg=x.start_page||1; if(pg<=200) return "j1"; if(pg<=400) return "j2"; return "j3"; }
+      function sJuzList(x){ if(!QI||!QI.juz) return []; var a=x.start_page||1, b=x.end_page||a, out=[];
+        QI.juz.forEach(function(j){ if(!(j.end_page<a||j.start_page>b)) out.push(String(j.juz)); }); return out; }
       function sType(x){ return x.type==="makki"?"makki":"madani"; }
       function sPass(x,skip){
         if(skip!=="type" && ISLF.type!=="all" && sType(x)!==ISLF.type) return false;
-        if(skip!=="juz" && ISLF.juz!=="all" && sJuz(x)!==ISLF.juz) return false;
+        if(skip!=="juz" && ISLF.juz!=="all" && sJuzList(x).indexOf(String(ISLF.juz))<0) return false;
         return true;
       }
       function rowFor(label){
@@ -10354,7 +10361,25 @@ var FXOFF=(function(){
         });
       }
       addGroup(T("نوع السورة","Revelation"),"type",sType,{makki:T("مكية","Makki"),madani:T("مدنية","Madani")});
-      addGroup(T("الجزء","Juz"),"juz",sJuz,{j1:T("١–١٠","1–10"),j2:T("١١–٢٠","11–20"),j3:T("٢١–٣٠","21–30")});
+      (function(){
+        if(!QI||!QI.juz) return;
+        var row=rowFor(T("الجزء (١–٣٠)","Juz (1–30)"));
+        var allN=all.filter(function(x){ return sPass(x,"juz"); }).length;
+        var ac=document.createElement("button"); ac.type="button"; ac.className="chip"+(ISLF.juz==="all"?" active":"");
+        ac.textContent=T("كل الأجزاء","All juz")+" "+fmtN(allN);
+        ac.onclick=function(){ ISLF.juz="all"; fillChips(); renderSurahs(); };
+        row.appendChild(ac);
+        QI.juz.forEach(function(j){
+          var n=all.filter(function(x){ return sPass(x,"juz") && sJuzList(x).indexOf(String(j.juz))>=0; }).length;
+          var b=document.createElement("button"); b.type="button";
+          b.className="chip"+(String(ISLF.juz)===String(j.juz)?" active":"");
+          b.textContent=fmtN(j.juz)+" "+fmtN(n);
+          b.title=T("الجزء ","Juz ")+fmtN(j.juz)+" · "+T("صفحات ","pages ")+fmtN(j.start_page)+"–"+fmtN(j.end_page)+" · "+T("يبدأ من ","starts ")+fmtN(j.surah)+":"+fmtN(j.ayah);
+          if(!n && String(ISLF.juz)!==String(j.juz)){ b.disabled=true; b.style.opacity=".45"; }
+          else b.onclick=function(){ ISLF.juz=String(j.juz); fillChips(); renderSurahs(); };
+          row.appendChild(b);
+        });
+      })();
     }
     try{
       var on=chips.querySelector(".chip.active");
@@ -10373,7 +10398,17 @@ var FXOFF=(function(){
     var nq=((q&&q.value)||"").trim().toLowerCase();
     var list=SUWAR.slice().sort(function(a,b){ return a.number-b.number; });
     if(ISLF.type!=="all") list=list.filter(function(x){ return (x.type==="makki"?"makki":"madani")===ISLF.type; });
-    if(ISLF.juz!=="all") list=list.filter(function(x){ var pg=x.start_page||1; var j=(pg<=200)?"j1":((pg<=400)?"j2":"j3"); return j===ISLF.juz; });
+    if(ISLF.juz!=="all") list=list.filter(function(x){
+      var a=x.start_page||1, b=x.end_page||a, jj=+ISLF.juz;
+      var row=(QI&&QI.juz||[]).filter(function(j){ return j.juz===jj; })[0];
+      if(!row) return true;
+      return !(row.end_page<a || row.start_page>b);
+    });
+    var _srt=ISLF.sort||"mushaf";
+    if(_srt==="long") list.sort(function(a,b){ return (b.ayahs||0)-(a.ayahs||0)||a.number-b.number; });
+    else if(_srt==="short") list.sort(function(a,b){ return (a.ayahs||0)-(b.ayahs||0)||a.number-b.number; });
+    else if(_srt==="old") list.sort(function(a,b){ return ((a.rev||999)-(b.rev||999))||a.number-b.number; });
+    else list.sort(function(a,b){ return a.number-b.number; });
     if(nq) list=list.filter(function(s){
       return String(s.number).indexOf(nq)>=0 ||
         String(s.name_ar||"").toLowerCase().indexOf(nq)>=0 ||
@@ -10533,11 +10568,17 @@ var FXOFF=(function(){
   function load(){
     var b=encodeURIComponent(document.documentElement.getAttribute("data-build")||"");
     function g(f){ return fetch(f+"?v="+b,{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); }
-    return Promise.all([g("quran-reciters.json"),g("quran-surahs.json"),g("quran-durations.json")]).then(function(a){
+    return Promise.all([g("quran-reciters.json"),g("quran-surahs.json"),g("quran-durations.json"),g("quran-index.json")]).then(function(a){
       var j=a[0]||{};
       RECITERS=(j.reciters||[]).slice();
       SHEIKHS=(j.sheikhs||[]).slice();
       SUWAR=((a[1]||{}).suwar||[]).slice();
+      /* حدود الأجزاء والصفحات وترتيب النزول: من quran-index.json (مأخوذة من الـAPI، مش محسوبة بقسمة) */
+      QI=a[3]||null;
+      if(QI&&QI.surahs){
+        var _m={}; QI.surahs.forEach(function(q){ _m[q.n]=q; });
+        SUWAR.forEach(function(x){ var q=_m[x.number]; if(q){ x.start_page=q.start_page; x.end_page=q.end_page; x.ayahs=q.ayahs; x.rev=q.rev; } });
+      }
       var dj=a[2];
       if(dj&&dj.moshafs) Object.keys(dj.moshafs).forEach(function(k){ if(!DUR[k]) DUR[k]=dj.moshafs[k]; });
       if(!RECITERS.length||!SUWAR.length){ setMeta(T("القرآن مش متاح دلوقتي","Quran unavailable right now")); return; }
@@ -10545,6 +10586,8 @@ var FXOFF=(function(){
       fillSelect(); fillChips(); renderSurahs();
     }).catch(function(){ setMeta(T("القرآن مش متاح دلوقتي","Quran unavailable right now")); });
   }
+  var _sortEl=document.getElementById("islSort");
+  if(_sortEl) _sortEl.onchange=function(){ ISLF.sort=_sortEl.value; renderSurahs(); };
   if(body){
     body.addEventListener("click",function(ev){
       var t=ev.target; if(!t||!t.closest) return;
@@ -11582,11 +11625,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-26-1456-dff133" defer></script>
-<script src="adhan/adhan.js?v=2026-12-26-1456-dff133" defer></script>
-<script src="adhkar.js?v=2026-12-26-1456-dff133" defer></script>
-<script src="gold_freshness.js?v=2026-12-26-1456-dff133" defer></script>
-<script src="quran-reader.js?v=2026-12-26-1456-dff133" defer></script>
+<script src="lq-chat.js?v=2026-12-26-1500-1ce490" defer></script>
+<script src="adhan/adhan.js?v=2026-12-26-1500-1ce490" defer></script>
+<script src="adhkar.js?v=2026-12-26-1500-1ce490" defer></script>
+<script src="gold_freshness.js?v=2026-12-26-1500-1ce490" defer></script>
+<script src="quran-reader.js?v=2026-12-26-1500-1ce490" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -12460,7 +12503,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-26-1456-dff133" defer></script>
+<script src="tv.js?v=2026-12-26-1500-1ce490" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -12511,7 +12554,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-26-1456-dff133"></script>
+<script src="ruqyah-section.js?v=2026-12-26-1500-1ce490"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:0;background:transparent;box-shadow:none;color:inherit;font-family:inherit;font-weight:800;font-size:0;padding:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-inline-end:2px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -12742,9 +12785,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 })();
 </script>
 
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-1456-dff133">
-<script src="ph.js?v=2026-12-26-1456-dff133"></script>
-<script src="deadlinks.js?v=2026-12-26-1456-dff133" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-1500-1ce490">
+<script src="ph.js?v=2026-12-26-1500-1ce490"></script>
+<script src="deadlinks.js?v=2026-12-26-1500-1ce490" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -12784,7 +12827,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-26-1456-dff133" defer></script>
+<script src="aqar-fix.js?v=2026-12-26-1500-1ce490" defer></script>
 <div id="fuelSheet" role="dialog" aria-modal="true" aria-label="أسعار الوقود">
   <div class="fBox">
     <div class="fHead"><b>أسعار الوقود</b><button type="button" class="fX" id="fX" aria-label="إغلاق">✕</button></div>

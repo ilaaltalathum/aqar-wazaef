@@ -1,0 +1,248 @@
+{
+"source": "api.alquran.cloud/v1/quran/quran-uthmani (juz + page per ayah)",
+"generated": "2026-12-26",
+"total_ayahs": 6236,
+"pages": 604,
+"juz": [
+{
+"juz": 1,
+"start_page": 1,
+"end_page": 21,
+"surah": 1,
+"ayah": 1,
+"ayahs": 148
+},
+{
+"juz": 2,
+"start_page": 22,
+"end_page": 41,
+"surah": 2,
+"ayah": 142,
+"ayahs": 111
+},
+{
+"juz": 3,
+"start_page": 42,
+"end_page": 61,
+"surah": 2,
+"ayah": 253,
+"ayahs": 126
+},
+{
+"juz": 4,
+"start_page": 62,
+"end_page": 81,
+"surah": 3,
+"ayah": 93,
+"ayahs": 131
+},
+{
+"juz": 5,
+"start_page": 82,
+"end_page": 101,
+"surah": 4,
+"ayah": 24,
+"ayahs": 124
+},
+{
+"juz": 6,
+"start_page": 102,
+"end_page": 120,
+"surah": 4,
+"ayah": 148,
+"ayahs": 110
+},
+{
+"juz": 7,
+"start_page": 121,
+"end_page": 141,
+"surah": 5,
+"ayah": 82,
+"ayahs": 149
+},
+{
+"juz": 8,
+"start_page": 142,
+"end_page": 161,
+"surah": 6,
+"ayah": 111,
+"ayahs": 142
+},
+{
+"juz": 9,
+"start_page": 162,
+"end_page": 181,
+"surah": 7,
+"ayah": 88,
+"ayahs": 159
+},
+{
+"juz": 10,
+"start_page": 182,
+"end_page": 200,
+"surah": 8,
+"ayah": 41,
+"ayahs": 127
+},
+{
+"juz": 11,
+"start_page": 201,
+"end_page": 221,
+"surah": 9,
+"ayah": 93,
+"ayahs": 151
+},
+{
+"juz": 12,
+"start_page": 222,
+"end_page": 241,
+"surah": 11,
+"ayah": 6,
+"ayahs": 170
+},
+{
+"juz": 13,
+"start_page": 242,
+"end_page": 261,
+"surah": 12,
+"ayah": 53,
+"ayahs": 154
+},
+{
+"juz": 14,
+"start_page": 262,
+"end_page": 281,
+"surah": 15,
+"ayah": 1,
+"ayahs": 227
+},
+{
+"juz": 15,
+"start_page": 282,
+"end_page": 301,
+"surah": 17,
+"ayah": 1,
+"ayahs": 185
+},
+{
+"juz": 16,
+"start_page": 302,
+"end_page": 321,
+"surah": 18,
+"ayah": 75,
+"ayahs": 269
+},
+{
+"juz": 17,
+"start_page": 322,
+"end_page": 341,
+"surah": 21,
+"ayah": 1,
+"ayahs": 190
+},
+{
+"juz": 18,
+"start_page": 342,
+"end_page": 361,
+"surah": 23,
+"ayah": 1,
+"ayahs": 202
+},
+{
+"juz": 19,
+"start_page": 362,
+"end_page": 381,
+"surah": 25,
+"ayah": 21,
+"ayahs": 339
+},
+{
+"juz": 20,
+"start_page": 382,
+"end_page": 401,
+"surah": 27,
+"ayah": 56,
+"ayahs": 171
+},
+{
+"juz": 21,
+"start_page": 402,
+"end_page": 421,
+"surah": 29,
+"ayah": 46,
+"ayahs": 178
+},
+{
+"juz": 22,
+"start_page": 422,
+"end_page": 441,
+"surah": 33,
+"ayah": 31,
+"ayahs": 169
+},
+{
+"juz": 23,
+"start_page": 442,
+"end_page": 461,
+"surah": 36,
+"ayah": 28,
+"ayahs": 357
+},
+{
+"juz": 24,
+"start_page": 462,
+"end_page": 481,
+"surah": 39,
+"ayah": 32,
+"ayahs": 175
+},
+{
+"juz": 25,
+"start_page": 482,
+"end_page": 501,
+"surah": 41,
+"ayah": 47,
+"ayahs": 246
+},
+{
+"juz": 26,
+"start_page": 502,
+"end_page": 521,
+"surah": 46,
+"ayah": 1,
+"ayahs": 195
+},
+{
+"juz": 27,
+"start_page": 522,
+"end_page": 541,
+"surah": 51,
+"ayah": 31,
+"ayahs": 399
+},
+{
+"juz": 28,
+"start_page": 542,
+"end_page": 561,
+"surah": 58,
+"ayah": 1,
+"ayahs": 137
+},
+{
+"juz": 29,
+"start_page": 562,
+"end_page": 581,
+"surah": 67,
+"ayah": 1,
+"ayahs": 431
+},
+{
+"juz": 30,
+"start_page": 582,
+"end_page": 604,
+"surah": 78,
+"ayah": 1,
+"ayahs": 564
+}
+]
+}
