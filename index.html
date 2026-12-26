@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="2026-12-26-2216-52dafd">
+<html lang="ar" dir="rtl" data-build="2026-12-26-2220-6693b5">
 <head>
 <script>window.fixName=window.fixName||function(v){return String(v==null?"":v).replace(/_+/g," ").replace(/\s+/g," ").trim();};window.__isEn=window.__isEn||function(){try{return (localStorage.getItem("aq_lang")||"ar")==="en";}catch(e){return false;}};window.L=window.L||function(){try{return (localStorage.getItem("aq_lang")==="en")?"en":"ar";}catch(e){return "ar";}};
 /* اللغة تتقرا وتتطبق قبل أول رسم: ?lang=en أو الاختيار المحفوظ */
@@ -1018,7 +1018,7 @@ try{
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-26-2216-52dafd">
+<link rel="manifest" href="manifest.json?v=2026-12-26-2220-6693b5">
 <style id="hdr-date-radio-css">
   .clockdate{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:800;font-size:.78rem;white-space:nowrap;direction:rtl;unicode-bidi:isolate;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;justify-content:center;min-height:30px;flex:0 0 auto;min-width:max-content}
   .clockdate:active{opacity:.85}
@@ -1387,11 +1387,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-2216-52dafd">
-<script src="theme-studio.js?v=2026-12-26-2216-52dafd" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-2216-52dafd">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-2216-52dafd">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-26-2216-52dafd">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-2220-6693b5">
+<script src="theme-studio.js?v=2026-12-26-2220-6693b5" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-2220-6693b5">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-2220-6693b5">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-26-2220-6693b5">
 <style id="med-css">
 .medsearch{margin:8px 0 10px}
 .medsearch input{width:100%;font-family:inherit;font-size:.95rem;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
@@ -2413,7 +2413,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-26-2216-52dafd";
+  var BUILD = "2026-12-26-2220-6693b5";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3501,7 +3501,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
       if(keys.length<2) return;
       var row=el("div","fgroup");
       row.appendChild(el("span","flabel",window.__tr(g.label)));
-      var ac=el("button","chip"+(JOBF[g.k]==="all"?" active":""),"الكل"+fmt(jobsFiltered().length));
+      var ac=el("button","chip"+(JOBF[g.k]==="all"?" active":""),"الكل "+fmt(jobsFiltered().length));
       ac.type="button"; ac.onclick=function(){ JOBF[g.k]="all"; renderJobFieldChips(); renderJobs(); };
       row.appendChild(ac);
       keys.forEach(function(v){
@@ -5946,7 +5946,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
         if(shops.length>1){
           var g2=el("div","fgroup"); g2.appendChild(el("span","flabel","المتجر"));
           var total=shops.reduce(function(a,s){return a+(s.count||0);},0);
-          var ac=el("button","chip"+(CLOTHF.shop==="all"?" active":""),"الكل"+fmt(clothFeed("all").length));
+          var ac=el("button","chip"+(CLOTHF.shop==="all"?" active":""),"الكل "+fmt(clothFeed("all").length));
           ac.type="button"; ac.onclick=function(){ CLOTHF.shop="all"; state.clothesShown=60; renderClothes(gender); }; g2.appendChild(ac);
           var keys=shops.map(function(s){return s.key;});
           var lab={}; shops.forEach(function(s){ lab[s.key]=s.label; });
@@ -6260,7 +6260,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
           var keys=Object.keys(vals).filter(function(k){return k!=="__all";}).sort(function(a,b){return (vals[b]||0)-(vals[a]||0);});
           if(!keys.length) return;
           var row=el("div","fgroup"); row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;scroll-snap-type:none"; row.appendChild(el("span","flabel",window.__tr(g.label)));
-          var ac=el("button","chip"+(INITF[g.k]==="all"?" active":""),"الكل"+fmt((fc[g.k]||{}).__all||0));
+          var ac=el("button","chip"+(INITF[g.k]==="all"?" active":""),"الكل "+fmt((fc[g.k]||{}).__all||0));
           ac.type="button"; ac.onclick=function(){ INITF[g.k]="all"; renderInitiatives(); }; row.appendChild(ac);
           keys.forEach(function(v){
             var n=vals[v]||0;
@@ -6362,7 +6362,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
           var keys=Object.keys(vals).filter(function(k){return k!=="__all";}).sort(function(a,b){return (vals[b]||0)-(vals[a]||0);});
           if(!keys.length) return;
           var row=el("div","fgroup"); row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;scroll-snap-type:none"; row.appendChild(el("span","flabel",window.__tr(g.label)));
-          var ac=el("button","chip"+(HLTHF[g.k]==="all"?" active":""),"الكل"+fmt((fc[g.k]||{}).__all||0));
+          var ac=el("button","chip"+(HLTHF[g.k]==="all"?" active":""),"الكل "+fmt((fc[g.k]||{}).__all||0));
           ac.type="button"; ac.onclick=function(){ HLTHF[g.k]="all"; renderHealth(); }; row.appendChild(ac);
           keys.forEach(function(v){
             var n=vals[v]||0;
@@ -6431,7 +6431,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
           var keys=Object.keys(vals).filter(function(k){return k!=="__all";}).sort(function(a,b){return (vals[b]||0)-(vals[a]||0);});
           if(!keys.length) return;
           var row=el("div","fgroup"); row.appendChild(el("span","flabel",window.__tr(g.label)));
-          var ac=el("button","chip"+(GSVF[g.k]==="all"?" active":""),"الكل"+fmt((fc[g.k]||{}).__all||0));
+          var ac=el("button","chip"+(GSVF[g.k]==="all"?" active":""),"الكل "+fmt((fc[g.k]||{}).__all||0));
           ac.type="button"; ac.onclick=function(){ GSVF[g.k]="all"; renderGovSvc(); }; row.appendChild(ac);
           keys.forEach(function(v){
             var n=vals[v]||0;
@@ -6489,7 +6489,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
         var auths={}; all.forEach(function(x){ if(x.authority) auths[x.authority]=(auths[x.authority]||0)+1; });
         if(Object.keys(auths).length>1){
           var arow=el("div","fgroup"); arow.appendChild(el("span","flabel","الجهة"));
-          var ac=el("button","chip"+(GOVF.auth==="all"?" active":""),"الكل"+fmt(all.length));
+          var ac=el("button","chip"+(GOVF.auth==="all"?" active":""),"الكل "+fmt(all.length));
           ac.type="button"; ac.onclick=function(){ GOVF.auth="all"; renderGovJobs(state.govMode||"all"); }; arow.appendChild(ac);
           Object.keys(auths).forEach(function(a){
             var b2=el("button","chip"+(GOVF.auth===a?" active":""),a+fmt(auths[a]));
@@ -6661,7 +6661,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
       }
       function allChip(row,key){
         var n=all.filter(function(x){ return courseMatch(x,key); }).length;
-        var ac=el("button","chip"+(COURSEF[key]==="all"?" active":""),"الكل"+fmt(n));
+        var ac=el("button","chip"+(COURSEF[key]==="all"?" active":""),"الكل "+fmt(n));
         ac.type="button"; ac.onclick=function(){ COURSEF[key]="all"; renderCourses(mode); };
         row.appendChild(ac);
       }
@@ -7809,7 +7809,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
       var cur=(MED_META&&MED_META.currency)||(MED_CC==="SA"?"SAR":"EGP");
       var rows=[];
       function row(k,v){ if(v==null||v==="") return; rows.push('<div class="medsh-r"><span class="medsh-k">'+k+'</span><span class="medsh-v">'+String(v)+'</span></div>'); }
-      if(d.image){ rows.push('<div class="medsh-img"><img src="'+(/[^\x00-\x7F]/.test(d.image)?encodeURI(d.image):d.image)+'&v=2026-12-26-2216-52dafd" alt="" loading="lazy"></div>'); }
+      if(d.image){ rows.push('<div class="medsh-img"><img src="'+(/[^\x00-\x7F]/.test(d.image)?encodeURI(d.image):d.image)+'&v=2026-12-26-2220-6693b5" alt="" loading="lazy"></div>'); }
       row("الاسم بالإنجليزي", d.name_en);
       row("المادة الفعّالة", d.active);
       row("الشركة", d.company);
@@ -12024,11 +12024,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-26-2216-52dafd" defer></script>
-<script src="adhan/adhan.js?v=2026-12-26-2216-52dafd" defer></script>
-<script src="adhkar.js?v=2026-12-26-2216-52dafd" defer></script>
-<script src="gold_freshness.js?v=2026-12-26-2216-52dafd" defer></script>
-<script src="quran-reader.js?v=2026-12-26-2216-52dafd" defer></script>
+<script src="lq-chat.js?v=2026-12-26-2220-6693b5" defer></script>
+<script src="adhan/adhan.js?v=2026-12-26-2220-6693b5" defer></script>
+<script src="adhkar.js?v=2026-12-26-2220-6693b5" defer></script>
+<script src="gold_freshness.js?v=2026-12-26-2220-6693b5" defer></script>
+<script src="quran-reader.js?v=2026-12-26-2220-6693b5" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -12976,7 +12976,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-26-2216-52dafd" defer></script>
+<script src="tv.js?v=2026-12-26-2220-6693b5" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -13036,7 +13036,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-26-2216-52dafd"></script>
+<script src="ruqyah-section.js?v=2026-12-26-2220-6693b5"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:0;background:transparent;box-shadow:none;color:inherit;font-family:inherit;font-weight:800;font-size:0;padding:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-inline-end:2px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -13269,9 +13269,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 
 <link rel="preconnect" href="https://duas-audio.ilaaltalathum.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="https://duas-audio.ilaaltalathum.workers.dev">
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-2216-52dafd">
-<script src="ph.js?v=2026-12-26-2216-52dafd"></script>
-<script src="deadlinks.js?v=2026-12-26-2216-52dafd" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-2220-6693b5">
+<script src="ph.js?v=2026-12-26-2220-6693b5"></script>
+<script src="deadlinks.js?v=2026-12-26-2220-6693b5" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -13311,7 +13311,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-26-2216-52dafd" defer></script>
+<script src="aqar-fix.js?v=2026-12-26-2220-6693b5" defer></script>
 <div id="fuelSheet" role="dialog" aria-modal="true" aria-label="أسعار الوقود">
   <div class="fBox">
     <div class="fHead"><b>أسعار الوقود</b><button type="button" class="fX" id="fX" aria-label="إغلاق">✕</button></div>
@@ -15372,7 +15372,7 @@ html[data-theme="dark"] #goldSheet .gNote{color:#f4c98a}
   var list=document.getElementById('dmTasList'), head=document.getElementById('dmTasbih');
   if(!list||!head) return;
   var ITEMS=null, KEY='tasbih_v1';
-  function ar(v){ return String(v).replace(/[0-9]/g,function(d){ return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
+  function ar(v){ if(window.__isEn&&window.__isEn()) return String(v); return String(v).replace(/[0-9]/g,function(d){ return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
   function esc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function state(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(_){ return {}; } }
   function save(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(_){} }
