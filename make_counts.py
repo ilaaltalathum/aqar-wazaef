@@ -117,6 +117,10 @@ if isinstance(tvi.get('total'), int): out['tv'] = tvi['total']
 if isinstance(tvi.get('countries'), int): out['tv_countries'] = tvi['countries']
 if isinstance(tvi.get('working'), int): out['tv_live'] = tvi['working']
 
+# أدوية: عدد أصناف الدولة اللي في الفهرس
+_mm = L('med/eg/medicines-meta.json') or {}
+if isinstance(_mm.get('count'), int) and _mm['count']>0: out['med'] = _mm['count']
+
 # دول: عدد الدول في فهرس الدول
 _cw = L('countries/index.json') or {}
 if isinstance(_cw.get('total'), int): out['world'] = _cw['total']
