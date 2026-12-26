@@ -1,0 +1,114 @@
+/* قسم التبرعات — عرض جهات موثقة وغير موثقة. مفيش أي دفع من الموقع. */
+(function(){
+  var root=document.getElementById('panel-donations'); if(!root) return;
+  var DATA=null, SEC='all', F={type:'all',gov:'all',m:'all'}, LOADED=false;
+  function isEn(){ return !!(window.__isEn&&window.__isEn()); }
+  function T(a,e){ return isEn()?e:a; }
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function copy(v,btn){
+    var done=function(){ var old=btn.textContent; btn.textContent=T('اتنسخ ✓','Copied ✓'); setTimeout(function(){ btn.textContent=old; },1400); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(String(v)).then(done,done); }
+    else { try{ var ta=document.createElement('textarea'); ta.value=String(v); document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }catch(e){} }
+  }
+  function inSec(e){ return SEC==='all'||e.cat===SEC; }
+  function pass(e){
+    if(!inSec(e)) return false;
+    if(F.type!=='all'&&e.type!==F.type) return false;
+    if(F.gov!=='all'){ var ok=false; (e.br||[]).forEach(function(b){ if((b.g||'')===F.gov) ok=true; }); if(!ok) return false; }
+    if(F.m!=='all'){ var ok2=false; (e.m||[]).forEach(function(m){ if((m.t||'')===F.m) ok2=true; }); if(!ok2) return false; }
+    return true;
+  }
+  function card(e){
+    var c=el('article','card dnc'+(e.v?'':' unv'));
+    var h=el('div','dnh');
+    h.appendChild(el('b',null,e.name||''));
+    if(e.type) h.appendChild(el('span','dntype',e.type));
+    c.appendChild(h);
+    if(!e.v) c.appendChild(el('div','dnwarn',T('غير متحققة — تأكد بنفسك قبل التبرع','Not verified — check before donating')));
+    if(e.need) c.appendChild(el('div','dnnote',T('⚠ محتاج تأكيد','⚠ Needs confirmation')));
+    if(e.lic){ var l=el('div','dnlic',T('رقم الإشهار: ','Licence: ')+(e.lic)); c.appendChild(l); }
+    if(e.notes){ var n=el('div','dnnotes',e.notes); c.appendChild(n); }
+    if((e.m||[]).length){
+      var wrap=el('div','dnm');
+      e.m.forEach(function(m){
+        var row=el('div','dnmrow');
+        row.appendChild(el('span','dnmt',m.t||''));
+        row.appendChild(el('span','dnmv',String(m.v||'')));
+        var b=el('button','dncopy',T('نسخ','Copy')); b.type='button';
+        b.setAttribute('aria-label',T('انسخ ','Copy ')+(m.t||''));
+        b.onclick=function(){ copy(m.v,b); };
+        row.appendChild(b);
+        wrap.appendChild(row);
+      });
+      c.appendChild(wrap);
+    }
+    if((e.br||[]).length){
+      var bs=el('div','dnbr');
+      e.br.slice(0,6).forEach(function(b){
+        var line=[b.g,b.c,b.a].filter(Boolean).join(' · ');
+        var r=el('div','dnbrr');
+        r.appendChild(el('span',null,line));
+        if(b.p){ var pb=el('button','dncopy','📞 '+b.p); pb.type='button'; pb.onclick=function(){ copy(b.p,pb); }; r.appendChild(pb); }
+        bs.appendChild(r);
+      });
+      c.appendChild(bs);
+    }
+    if(e.url){ var a=el('a','dngo',T('صفحة الجهة ↗','Organisation page ↗')); a.href=e.url; a.target='_blank'; a.rel='noopener nofollow'; c.appendChild(a); }
+    return c;
+  }
+  function render(){
+    if(!DATA) return;
+    var secs=[['all',T('الكل','All')],['sharia',T('الجمعية الشرعية','Sharia association')],['assoc',T('جمعيات ومؤسسات','Charities')],['orphans',T('دور أيتام','Orphanages')],['posts',T('بوستات موثقة','Verified posts')]];
+    var sb=document.getElementById('dnSecs'); if(sb){ sb.innerHTML='';
+      secs.forEach(function(s){
+        var n=DATA.entities.filter(function(e){ return s[0]==='all'?true:e.cat===s[0]; }).length;
+        var b=el('button','chip'+(SEC===s[0]?' active':''),s[1]); b.type='button';
+        b.appendChild(el('span','cnt',String(n)));
+        b.onclick=function(){ SEC=s[0]; render(); };
+        sb.appendChild(b);
+      });
+    }
+    var fb=document.getElementById('dnFilters'); if(fb){ fb.innerHTML='';
+      var types={}, govs={}, ms={};
+      DATA.entities.filter(inSec).forEach(function(e){
+        if(e.type) types[e.type]=(types[e.type]||0)+1;
+        (e.br||[]).forEach(function(b){ if(b.g) govs[b.g]=(govs[b.g]||0)+1; });
+        (e.m||[]).forEach(function(m){ if(m.t) ms[m.t]=(ms[m.t]||0)+1; });
+      });
+      function grp(title,obj,key){
+        var keys=Object.keys(obj); if(!keys.length) return;
+        var g=el('div','ccg'); g.appendChild(el('div','ccl',title));
+        var row=el('div','ccr');
+        var all=el('button','chip'+(F[key]==='all'?' active':''),T('الكل','All')); all.type='button';
+        all.onclick=function(){ F[key]='all'; render(); }; row.appendChild(all);
+        keys.forEach(function(k){
+          var b=el('button','chip'+(F[key]===k?' active':''),k); b.type='button';
+          b.appendChild(el('span','cnt',String(obj[k])));
+          b.onclick=function(){ F[key]=k; render(); }; row.appendChild(b);
+        });
+        g.appendChild(row); fb.appendChild(g);
+      }
+      grp(T('النوع','Type'),types,'type');
+      grp(T('المحافظة','Governorate'),govs,'gov');
+      grp(T('طريقة التبرع','Donation method'),ms,'m');
+    }
+    var body=document.getElementById('dnBody'); if(!body) return;
+    body.innerHTML='';
+    var list=DATA.entities.filter(pass);
+    var meta=document.getElementById('dnMeta');
+    if(meta) meta.textContent=T('بيظهر ','Showing ')+String(list.length)+T(' من ',' of ')+String(DATA.entities.length);
+    if(!list.length){ body.appendChild(el('div','empty',T('مفيش جهات مطابقة للفلاتر دي','No organisations match these filters'))); return; }
+    list.forEach(function(e){ body.appendChild(card(e)); });
+  }
+  function load(){
+    if(LOADED) return Promise.resolve();
+    var b=encodeURIComponent(document.documentElement.getAttribute('data-build')||'');
+    return fetch('donations/donations.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ if(!j) throw 0; DATA=j; LOADED=true; render(); })
+      .catch(function(){ var h=document.getElementById('dnBody'); if(h) h.innerHTML='<div class="empty">'+(isEn()?'Donations data is loading…':'بيانات التبرعات بتحمّل…')+'</div>'; });
+  }
+  document.querySelectorAll('.tab[data-tab="donations"]').forEach(function(t){ t.addEventListener('click',load); });
+  window.addEventListener('aq-lang',function(){ if(LOADED) render(); });
+  if(location.hash==='#donations') load();
+  window.__dnLoad=load;
+})();
