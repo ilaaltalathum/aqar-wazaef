@@ -368,7 +368,15 @@
       rem.classList.remove("hasdot");
       var t=document.querySelector('.tab[data-tab="islamic"]');
       if(t) t.click();
-      setTimeout(function(){ openAdhkar(p||"m"); },60);
+      /* التاب بيرسم بعد الضغط، وبيرجّع القسم الافتراضي «القرآن» — فبنعيد التثبيت مرتين */
+      setTimeout(function(){ try{ openAdhkar(p||"m"); }catch(e){} },60);
+      setTimeout(function(){
+        try{
+          if(window.AQ_ISL_SELECT) window.AQ_ISL_SELECT("adhkar");
+          window.__islSel="adhkar";
+          openAdhkar(p||"m");
+        }catch(e){}
+      },500);
     });
     document.body.appendChild(rem);
   }
