@@ -939,6 +939,14 @@
     U.pageNum.textContent = 'صفحة ' + ar(p) + ' من ' + ar(P.length);
     U.pageLbl.textContent = ar(p) + ' / ' + ar(P.length);
     U.pageSrc.textContent = 'المصدر: ' + edition().src;
+    /* قائمة «اختار السورة» في كارت التفسير تتزامن مع سورة الصفحة */
+    try {
+      var ts = document.getElementById('tfSurah');
+      if (ts && String(ts.value) !== String(start.s)) {
+        ts.value = String(start.s);
+        try { ts.dispatchEvent(new Event('change', { bubbles: true })); } catch (e2) {}
+      }
+    } catch (e1) {}
     loadImg(p);
     U.pagePrev.disabled = p <= 1;
     U.pageNext.disabled = p >= P.length;
