@@ -55,7 +55,7 @@
    "@media(max-width:360px){#adRem{font-size:.76rem;padding:0 10px 0 8px;height:44px}}",
    ".adnote{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 0;font-weight:700}"
   ].join("\n");
-  var st={view:"a",tab:"m",filter:"all",q:""};
+  var st={view:"a",tab:"m",filter:"all",q:"",grp:"all"};
   var panel=null, wrap=null, listEl=null, tabsEl=null, barEl=null, progEl=null, qEl=null, chipsEl=null;
 
   function injectCSS(){
@@ -85,6 +85,11 @@
     v=(v>=max)?0:v+1;
     if(v===0) delete prog.c[k]; else prog.c[k]=v;
     saveProg(); return v;
+  }
+  function groupsOf(tab){
+    var arr=itemsOf(tab)||[], seen={}, out=[];
+    for(var i=0;i<arr.length;i++){ var g=String(arr[i].g||"").trim(); if(g && !seen[g]){ seen[g]=1; out.push(g); } }
+    return out;
   }
   function itemsOf(tab){
     if(tab==="m") return D.m;
@@ -116,8 +121,9 @@
     if(!listEl) return;
     var tab=st.tab, h="";
     if(tab==="m"||tab==="e"){
-      var arr=itemsOf(tab);
-      for(var i=0;i<arr.length;i++) h+=cardHTML(tab,i,arr[i],i);
+      var all=itemsOf(tab), arr=[];
+      for(var i=0;i<all.length;i++){ if(st.grp&&st.grp!=="all" && String(all[i].g||"")!==st.grp) continue; arr.push({i:i,it:all[i]}); }
+      for(var k2=0;k2<arr.length;k2++) h+=cardHTML(tab,arr[k2].i,arr[k2].it,k2);
     } else {
       var q=(st.q||"").trim();
       var rows=[];
@@ -156,6 +162,17 @@
   }
   function renderChips(){
     if(!chipsEl) return;
+    if(st.tab==="m"||st.tab==="e"){
+      var gs=groupsOf(st.tab), all2=(itemsOf(st.tab)||[]).length;
+      chipsEl.style.display="flex";
+      var hh='<button type="button" data-adg="all" class="'+((!st.grp||st.grp==="all")?"on":"")+'">'+T("الكل","All")+" ("+n2s(all2)+")"+'</button>';
+      for(var gi=0;gi<gs.length;gi++){
+        var cnt=0, a3=itemsOf(st.tab)||[];
+        for(var aj=0;aj<a3.length;aj++){ if(String(a3[aj].g||"")===gs[gi]) cnt++; }
+        hh+='<button type="button" data-adg="'+esc(gs[gi])+'" class="'+((st.grp===gs[gi])?"on":"")+'">'+esc(gs[gi])+" ("+n2s(cnt)+")"+'</button>';
+      }
+      chipsEl.innerHTML=hh; return;
+    }
     if(st.tab!=="d"){ chipsEl.style.display="none"; chipsEl.innerHTML=""; return; }
     chipsEl.style.display="flex";
     var c=[["all",T("الكل","All")],["d",T("من السنة","Sunnah")+" ("+n2s(D.d.length)+")"],["q",T("من القرآن","Qur'an")+" ("+n2s(D.q.length)+")"]];
@@ -169,6 +186,7 @@
   }
   function setTab(t){
     st.tab=t;
+    st.grp="all";
     if(t!=="d") st.q="";
     if(qEl) qEl.value="";
     render();
@@ -247,6 +265,8 @@
     });
     chipsEl.addEventListener("click",function(e){
       var b=e.target.closest?e.target.closest("button"):null; if(!b) return;
+      var g=b.getAttribute("data-adg");
+      if(g!==null){ st.grp=g; renderChips(); renderList(); return; }
       st.filter=b.getAttribute("data-adf"); renderChips(); renderList();
     });
     qEl.addEventListener("input",function(){ st.q=this.value; renderList(); });
