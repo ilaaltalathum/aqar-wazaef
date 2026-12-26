@@ -76,6 +76,11 @@ if _k21:
     if _a:
         _rep += '<span class="asof" style="font-size:10px;opacity:.85;margin-inline-start:3px">' + _a + '</span>'
     src2 = src2.replace('<span class="t">الدهب</span><b>—</b>', '<span class="t">الدهب</span>' + _rep, 1)
+# holidays.json: من صفحة رئاسة الجمهورية — ولو ما رجعتش، آخر نسخة محفوظة بتفضل
+try:
+    subprocess.run([sys.executable, 'make_holidays.py'], check=False, stdout=subprocess.DEVNULL, timeout=30)
+except Exception:
+    pass
 # ticker.json: يتعاد بناؤه **قبل** كتابة index.html** عشان الشريط ياخد نفس الجولة
 try:
     subprocess.run([sys.executable, 'make_ticker.py'], check=False, stdout=subprocess.DEVNULL)
