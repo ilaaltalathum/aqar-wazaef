@@ -1,6 +1,6 @@
 /* قسم الملابس — كتالوج بفلاتر تدريجية (بيانات من clothes/catalog.json) */
 (function(){
-  var root=document.getElementById('ccRoot'); if(!root) return;
+  var root=document.getElementById('panel-fashion'); if(!root) return;
   var DATA=null, LOADED=false, SHOWN=60;
   var F={g:'all',c:'all',b:'all',s:'all',sz:'all',pr:'all',d:'all'};
   var PR=[['0-500',0,500],['500-1000',500,1000],['1000-2000',1000,2000],['2000-5000',2000,5000],['5000-',5000,1e12]];
