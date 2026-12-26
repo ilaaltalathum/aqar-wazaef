@@ -118,8 +118,12 @@ if isinstance(tvi.get('countries'), int): out['tv_countries'] = tvi['countries']
 if isinstance(tvi.get('working'), int): out['tv_live'] = tvi['working']
 
 # أدوية: عدد أصناف الدولة اللي في الفهرس
+_mi = L('med/index.json') or {}
+_mc = {c.get('code'): c for c in (_mi.get('countries') or []) if isinstance(c, dict)}
 _mm = L('med/eg/medicines-meta.json') or {}
 if isinstance(_mm.get('count'), int) and _mm['count']>0: out['med'] = _mm['count']
+_msa = L('med/sa/medicines-meta.json') or {}
+if isinstance(_msa.get('count'), int) and _msa['count']>0: out['med_sa'] = _msa['count']
 
 # دول: عدد الدول في فهرس الدول
 _cw = L('countries/index.json') or {}
