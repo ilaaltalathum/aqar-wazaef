@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.17";
+  var V = "1.18";
 
   var CFG = {
     name: "لاقي",
@@ -341,18 +341,30 @@
       var allAnywhere = (tokName + tokSize) === pq.tokens.length;
       if (!allAnywhere) continue;
 
-      var sc = tokName * 10 + tokSize * 8;
+      var whole = 0;
+      for (var w2 = 0; w2 < pq.tokens.length; w2++) {
+        var tw2 = pq.tokens[w2];
+        if (tw2.length > 2 && new RegExp("(^|[^\\u0621-\\u064A0-9])" + tw2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^\\u0621-\\u064A0-9]|$)").test(N[i])) whole++;
+      }
+      var sc = tokName * 10 + tokSize * 8 + whole * 12;
       if (pq.tokens.length && N[i].indexOf(pq.tokens.join(" ")) === 0) sc += 60;
       if (allInName) sc += 20;
       if (pq.store) sc += 15;
 
-      var item = { sc: sc, i: i, name: r[0], store: cleanStore(r[1]), cat: r[2], price: price, old: r[4], url: r[5] || "", size: r[6] || "", sz: IX.sz[i] };
+      var item = { sc: sc, whole: whole, i: i, name: r[0], store: cleanStore(r[1]), cat: r[2], price: price, old: r[4], url: r[5] || "", size: r[6] || "", sz: IX.sz[i] };
       var nameCount = (pq.fam === "u" && pq.qty != null) ? hasCount(r[0], pq.qty) : false;
       if (sizeMatch(IX.sz[i], pq) || nameCount) full.push(item);
       else near.push(item);
     }
 
     var tier = full.length ? full : near;
+    /* لو فيه نتايج فيها الكلمة كلمة كاملة، نشيل اللي جت من مجرد احتواء («لبن» جوه «لبنانية») */
+    var maxTok = 0;
+    for (var mt = 0; mt < pq.tokens.length; mt++) if (pq.tokens[mt].length > maxTok) maxTok = pq.tokens[mt].length;
+    if (tier.length > 3 && maxTok <= 4) {
+      var strong = tier.filter(function (x) { return x.whole > 0; });
+      if (strong.length >= 3) tier = strong;
+    }
     var tname = full.length ? "full" : (near.length ? "near" : "none");
 
     function unitPrice(x) {
@@ -526,21 +538,36 @@
     /* العدد دايمًا من العناصر المحمّلة نفسها، مش من حقل ممكن يكون قديم */
     return { list: list, areas: areas, byArea: byArea, updated: updated || "", count: list.length || count || 0 };
   }
+  var APT_P = null;
+  function fromDataFile(name) {
+    return fetchJSON(name).then(function (d) {
+      var list = ((d && d.apartments) || []).map(function (a) {
+        return { title: a.title, price: a.price, area: a.area_sqm, area_name: a.area, rooms: a.rooms,
+                 deal: a.deal, source: a.source, source_url: a.link, description: a.description };
+      });
+      if (!list.length) throw new Error("empty " + name);
+      return buildApt(list, d && d.apartments_updated, d && d.apartments_count);
+    });
+  }
+  /* المصادر بالترتيب — والموقع غيّر أسماء ملفاته قبل كده، فبنحاول التلاتة */
   function loadApts() {
     if (APT) return Promise.resolve(APT);
-    return fetchJSON("apt/index.json").then(function (d) {
-      APT = buildApt((d && d.items) || [], d && d.generated_at, d && d.count);
+    if (APT_P) return APT_P;                       /* طلب واحد مشترك مهما اتسأل في نفس اللحظة */
+    APT_P = fetchJSON("apt/index.json").then(function (d) {
+      var items = (d && d.items) || [];
+      if (!items.length) throw new Error("empty apt/index.json");
+      APT = buildApt(items, d && d.generated_at, d && d.count);
       return APT;
-    }).catch(function () {
-      return fetchJSON("data.json").then(function (d) {
-        var list = ((d && d.apartments) || []).map(function (a) {
-          return { title: a.title, price: a.price, area: a.area_sqm, area_name: a.area, rooms: a.rooms,
-                   deal: a.deal, source: a.source, source_url: a.link, description: a.description };
-        });
-        APT = buildApt(list, d && d.apartments_updated, d && d.apartments_count);
+    }).catch(function () { return fromDataFile("data.json"); })
+      .catch(function () { return fromDataFile("data-core.json"); })
+      .catch(function () { return fetchJSON("apt/index.json").then(function (d) {
+        var items = (d && d.items) || [];
+        if (!items.length) throw new Error("empty retry");
+        APT = buildApt(items, d && d.generated_at, d && d.count);
         return APT;
-      });
-    });
+      }); })
+      .then(function (v) { APT_P = null; return v; }, function (e) { APT_P = null; throw e; });
+    return APT_P;
   }
   function customAreas() { return LSget("lq_areas_v1", []); }
   function addCustomArea(name, geo) {
@@ -708,6 +735,12 @@
       KW[k].forEach(function (w) { if (kwHit(n, w)) s += (w.split(" ").length + 1) * wgt; });
       if (s > bestScore) { bestScore = s; best = k; }
     });
+    /* «شقة» + اسم منطقة معروفة = عقارات، حتى لو كلمة زي «أرخص» شدّت ناحية العروض */
+    if (KW.apts.some(function (w) { return kwHit(n, w); })) {
+      var hitArea = false;
+      try { hitArea = allAreas().some(function (a) { var an = norm(a); return an && an.length > 2 && n.indexOf(an) > -1; }); } catch (e) {}
+      if (hitArea || /(^|\s)(ارخص|اقل)\s+(ال)?(شقه|شقق|ايجار|تمليك)/.test(n)) return "apts";
+    }
     if (/^(سلام|هاي|اهلا|ازيك|صباح|مساء|شكرا|تسلم|تمام|ماشي|اوك|ok|thanks)/.test(n)) return "smalltalk";
     if (/^(ايوه|أيوه|اه|ايوة|لأ|لا|لاء|ماشي|تمام|اوك|ok)\b/.test(n) && bestScore === 0) return "affirm";
     return bestScore > 0 ? best : null;
@@ -1366,7 +1399,8 @@
   var FREE = {
     /* --- طقس --- */
     weather: {
-      what: "الطقس الحالي والتوقعات", src: "open-meteo.com", re: /(الجو|طقس|حراره|مطر|(^|\s)ال?برد(\s|$)|حر |رطوبه)/,
+      /* «مطر» لازم تبقى كلمة لوحدها — «المطرية» اسم منطقة مش سؤال طقس */
+      what: "الطقس الحالي والتوقعات", src: "open-meteo.com", re: /(الجو|طقس|حراره|(^|[^\u0621-\u064A])مطر([^\u0621-\u064A]|$)|(^|\s)ال?برد(\s|$)|حر |رطوبه)/,
       run: function (q) {
         var city = /اسكندري|إسكندري|alex/i.test(q) ? [31.2001, 29.9187, "الإسكندرية"] : [30.0444, 31.2357, "القاهرة"];
         return jget("https://api.open-meteo.com/v1/forecast?latitude=" + city[0] + "&longitude=" + city[1] +
@@ -2136,9 +2170,21 @@
       if (CFG.speak) speak(lastText(res));
     }).catch(function (e) {
       clearTimeout(slowT);
-      typing(false);
       if (window.__ERR) window.__ERR.push("send: " + String(e && (e.stack || e.message || e)));
-      addMsg("b", "حصلت مشكلة بسيطة في التحميل. جرّب تاني، أو دوس على «إيه الموقع ده؟».");
+      /* أغلب الفشل تحميل مؤقت (ملف بيتغيّر وقت الرفع) — بنحاول تاني مرة واحدة بهدوء قبل ما نقول لأي حد */
+      return respond(text).then(function (res) {
+        typing(false);
+        if (res && res.ask) S.ask = res.ask; else S.ask = null;
+        if (res && res.blocks && res.blocks.length) addBlocks(res.blocks);
+        if (res && res.chips) setChips(res.chips);
+        if (res && res.action) setTimeout(function () { go(res.action); }, 260);
+        UI.status.textContent = "إجابة من داتا الموقع";
+        window.__LQ_LAST = { dt: Math.round(nowMs() - t0), load: 0, cold: false, retried: true };
+      }).catch(function (e2) {
+        typing(false);
+        if (window.__ERR) window.__ERR.push("retry: " + String(e2 && (e2.stack || e2.message || e2)));
+        addMsg("b", "حصلت مشكلة بسيطة في التحميل. جرّب تاني، أو دوس على «إيه الموقع ده؟».");
+      });
     }).then(function () { PROG = null; setTimeout(function () { WSTATE = null; }, 50); });
   }
   function lastText(res) {
