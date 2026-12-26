@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="2026-12-26-2043-0a6690">
+<html lang="ar" dir="rtl" data-build="2026-12-26-2046-c34394">
 <head>
 <script>window.fixName=window.fixName||function(v){return String(v==null?"":v).replace(/_+/g," ").replace(/\s+/g," ").trim();};window.__isEn=window.__isEn||function(){try{return (localStorage.getItem("aq_lang")||"ar")==="en";}catch(e){return false;}};window.L=window.L||function(){try{return (localStorage.getItem("aq_lang")==="en")?"en":"ar";}catch(e){return "ar";}};
 /* اللغة تتقرا وتتطبق قبل أول رسم: ?lang=en أو الاختيار المحفوظ */
@@ -1018,7 +1018,7 @@ try{
   try{ if(!location.hash) document.documentElement.setAttribute("data-home","1"); }catch(e){}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json?v=2026-12-26-2043-0a6690">
+<link rel="manifest" href="manifest.json?v=2026-12-26-2046-c34394">
 <style id="hdr-date-radio-css">
   .clockdate{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:800;font-size:.78rem;white-space:nowrap;direction:rtl;unicode-bidi:isolate;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;justify-content:center;min-height:30px;flex:0 0 auto;min-width:max-content}
   .clockdate:active{opacity:.85}
@@ -1387,11 +1387,11 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
 </style>
 <script>(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();</script>
-<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-2043-0a6690">
-<script src="theme-studio.js?v=2026-12-26-2043-0a6690" defer></script>
-<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-2043-0a6690">
-<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-2043-0a6690">
-<link rel="stylesheet" href="placeholder.css?v=2026-12-26-2043-0a6690">
+<link rel="stylesheet" href="theme-studio.css?v=2026-12-26-2046-c34394">
+<script src="theme-studio.js?v=2026-12-26-2046-c34394" defer></script>
+<link rel="stylesheet" href="tv/tv.css?v=2026-12-26-2046-c34394">
+<link rel="stylesheet" href="ruqyah-section.css?v=2026-12-26-2046-c34394">
+<link rel="stylesheet" href="placeholder.css?v=2026-12-26-2046-c34394">
 <style id="med-css">
 .medsearch{margin:8px 0 10px}
 .medsearch input{width:100%;font-family:inherit;font-size:.95rem;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
@@ -2413,7 +2413,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-26-2043-0a6690";
+  var BUILD = "2026-12-26-2046-c34394";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2770,6 +2770,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
   function fmtN(n){
     if(n===null||n===undefined||n==="") return "";
     var x=Number(n); if(isNaN(x)) return "";
+    if(window.__isEn&&window.__isEn()){ try{ return x.toLocaleString("en-US"); }catch(e){ return String(x); } }
     var parts=String(Math.round(x*100)/100).split(".");
     parts[0]=grp(parts[0],"٬");
     return ar(parts.join("."));
@@ -7742,7 +7743,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
       var cur=(MED_META&&MED_META.currency)||(MED_CC==="SA"?"SAR":"EGP");
       var rows=[];
       function row(k,v){ if(v==null||v==="") return; rows.push('<div class="medsh-r"><span class="medsh-k">'+k+'</span><span class="medsh-v">'+String(v)+'</span></div>'); }
-      if(d.image){ rows.push('<div class="medsh-img"><img src="'+(/[^\x00-\x7F]/.test(d.image)?encodeURI(d.image):d.image)+'&v=2026-12-26-2043-0a6690" alt="" loading="lazy"></div>'); }
+      if(d.image){ rows.push('<div class="medsh-img"><img src="'+(/[^\x00-\x7F]/.test(d.image)?encodeURI(d.image):d.image)+'&v=2026-12-26-2046-c34394" alt="" loading="lazy"></div>'); }
       row("الاسم بالإنجليزي", d.name_en);
       row("المادة الفعّالة", d.active);
       row("الشركة", d.company);
@@ -9691,7 +9692,7 @@ var FXOFF=(function(){
 (function(){
   var BUILD = (function(){ return document.documentElement.getAttribute("data-build")||""; })();
   function norm(s){ return String(s||"").toLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[\u0623\u0625\u0622]/g,"ا").replace(/\u0649/g,"ي").replace(/\u0629/g,"ه").replace(/\s+/g," ").trim(); }
-  function fmt(x){ try{ return Number(x).toLocaleString("ar-EG"); }catch(e){ return String(x); } }
+  function fmt(x){ try{ if(window.__isEn&&window.__isEn()) return Number(x).toLocaleString("en-US"); return Number(x).toLocaleString("ar-EG"); }catch(e){ return String(x); } }
   (function(){ var ARD="٠١٢٣٤٥٦٧٨٩"; function toAscii(t){ return String(t).replace(/[٠-٩]/g,function(d){ return String(ARD.indexOf(d)); }); }
     ["build","hits"].forEach(function(id){ var el=document.getElementById(id); if(!el) return;
       el.setAttribute("dir","ltr"); el.setAttribute("data-num","1"); el.style.direction="ltr"; el.style.unicodeBidi="isolate";
@@ -10594,7 +10595,7 @@ var FXOFF=(function(){
   function L(){ try{ return localStorage.getItem("aq_lang")==="en"?"en":"ar"; }catch(e){ return "ar"; } }
   function T(ar,en){ return window.__isEn()?en:ar; }
   function nm(o){ return window.__isEn()?((o&&(o.name_en||o.name_ar))||""):((o&&(o.name_ar||o.name_en))||""); }
-  function fmtN(n){ var s=String(n); return window.__isEn()?s:s.replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function fmtN(n){ var s=String(n); return window.__isEn()?((typeof n==="number")?n.toLocaleString("en-US"):s):s.replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
   function setMeta(t){ if(meta) meta.textContent=t; }
   function pad3(n){ return ("00"+n).slice(-3); }
@@ -11957,11 +11958,11 @@ var FXHJ=(function(){
   };
 })();
 </script>
-<script src="lq-chat.js?v=2026-12-26-2043-0a6690" defer></script>
-<script src="adhan/adhan.js?v=2026-12-26-2043-0a6690" defer></script>
-<script src="adhkar.js?v=2026-12-26-2043-0a6690" defer></script>
-<script src="gold_freshness.js?v=2026-12-26-2043-0a6690" defer></script>
-<script src="quran-reader.js?v=2026-12-26-2043-0a6690" defer></script>
+<script src="lq-chat.js?v=2026-12-26-2046-c34394" defer></script>
+<script src="adhan/adhan.js?v=2026-12-26-2046-c34394" defer></script>
+<script src="adhkar.js?v=2026-12-26-2046-c34394" defer></script>
+<script src="gold_freshness.js?v=2026-12-26-2046-c34394" defer></script>
+<script src="quran-reader.js?v=2026-12-26-2046-c34394" defer></script>
 <script>
 (function(){
   /* أقسام تاب إسلامي — بتتبني من مصفوفة، عشان الأدعية والرقية يتركبوا لما الداتا توصل من غير إعادة بناء التاب */
@@ -12909,7 +12910,7 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
   setTimeout(setB,600); setTimeout(setB,1800); setTimeout(setB,4000);
 })();
 </script>
-<script src="tv.js?v=2026-12-26-2043-0a6690" defer></script>
+<script src="tv.js?v=2026-12-26-2046-c34394" defer></script>
 <script>
 /* زرار «فيه نسخة جديدة» — بيقارن version.json بالبيلد اللي في الصفحة */
 (function(){
@@ -12969,7 +12970,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   }catch(e){}
 };
 </script>
-<script src="ruqyah-section.js?v=2026-12-26-2043-0a6690"></script>
+<script src="ruqyah-section.js?v=2026-12-26-2046-c34394"></script>
 <style id="aqAdhCss">
 #pbAdhkar{border:0;background:transparent;box-shadow:none;color:inherit;font-family:inherit;font-weight:800;font-size:0;padding:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-inline-end:2px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -13202,9 +13203,9 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
 
 <link rel="preconnect" href="https://duas-audio.ilaaltalathum.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="https://duas-audio.ilaaltalathum.workers.dev">
-<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-2043-0a6690">
-<script src="ph.js?v=2026-12-26-2043-0a6690"></script>
-<script src="deadlinks.js?v=2026-12-26-2043-0a6690" defer></script>
+<link rel="stylesheet" href="aqar-fix.css?v=2026-12-26-2046-c34394">
+<script src="ph.js?v=2026-12-26-2046-c34394"></script>
+<script src="deadlinks.js?v=2026-12-26-2046-c34394" defer></script>
 <script>
 /* يحوّل أي «مفيش صورة» قديم لبلوك بديل بنفس المقاس — من غير ما نلمس الـ٩ مواضع */
 (function(){
@@ -13244,7 +13245,7 @@ window.AQ_AUDIO_STOP_ALL=function(keep){
   setTimeout(pass,1200); setTimeout(pass,3000);
 })();
 </script>
-<script src="aqar-fix.js?v=2026-12-26-2043-0a6690" defer></script>
+<script src="aqar-fix.js?v=2026-12-26-2046-c34394" defer></script>
 <div id="fuelSheet" role="dialog" aria-modal="true" aria-label="أسعار الوقود">
   <div class="fBox">
     <div class="fHead"><b>أسعار الوقود</b><button type="button" class="fX" id="fX" aria-label="إغلاق">✕</button></div>
