@@ -1,7 +1,7 @@
 /* قسم التبرعات — عرض جهات موثقة وغير موثقة. مفيش أي دفع من الموقع. */
 (function(){
   var root=document.getElementById('panel-donations'); if(!root) return;
-  var DATA=null, SEC='all', F={type:'all',gov:'all',m:'all'}, LOADED=false;
+  var DATA=null, SEC='all', F={co:'all',type:'all',gov:'all',m:'all'}, LOADED=false;
   function isEn(){ return !!(window.__isEn&&window.__isEn()); }
   function T(a,e){ return isEn()?e:a; }
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
@@ -12,12 +12,23 @@
     else { try{ var ta=document.createElement('textarea'); ta.value=String(v); document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }catch(e){} }
   }
   function inSec(e){ return SEC==='all'||e.cat===SEC; }
-  function pass(e){
+  function pass(e,skip){
     if(!inSec(e)) return false;
-    if(F.type!=='all'&&e.type!==F.type) return false;
-    if(F.gov!=='all'){ var ok=false; (e.br||[]).forEach(function(b){ if((b.g||'')===F.gov) ok=true; }); if(!ok) return false; }
-    if(F.m!=='all'){ var ok2=false; (e.m||[]).forEach(function(m){ if((m.t||'')===F.m) ok2=true; }); if(!ok2) return false; }
+    if(skip!=='co'&&F.co!=='all'&&(e.co||'مصر')!==F.co) return false;
+    if(skip!=='type'&&F.type!=='all'&&e.type!==F.type) return false;
+    if(skip!=='gov'&&F.gov!=='all'){ var ok=false; (e.br||[]).forEach(function(b){ if((b.g||'')===F.gov) ok=true; }); if(!ok) return false; }
+    if(skip!=='m'&&F.m!=='all'){ var ok2=false; (e.m||[]).forEach(function(m){ if((m.t||'')===F.m) ok2=true; }); if(!ok2) return false; }
     return true;
+  }
+  function cascCounts(){
+    var o={co:{},type:{},gov:{},m:{}};
+    DATA.entities.filter(inSec).forEach(function(e){
+      if(pass(e,'co')){ var c=e.co||'مصر'; o.co[c]=(o.co[c]||0)+1; }
+      if(pass(e,'type')&&e.type) o.type[e.type]=(o.type[e.type]||0)+1;
+      if(pass(e,'gov')) (e.br||[]).forEach(function(b){ if(b.g) o.gov[b.g]=(o.gov[b.g]||0)+1; });
+      if(pass(e,'m')) (e.m||[]).forEach(function(m){ if(m.t) o.m[m.t]=(o.m[m.t]||0)+1; });
+    });
+    return o;
   }
   function card(e){
     var c=el('article','card dnc'+(e.v?'':' unv'));
@@ -71,28 +82,30 @@
       });
     }
     var fb=document.getElementById('dnFilters'); if(fb){ fb.innerHTML='';
-      var types={}, govs={}, ms={};
-      DATA.entities.filter(inSec).forEach(function(e){
-        if(e.type) types[e.type]=(types[e.type]||0)+1;
-        (e.br||[]).forEach(function(b){ if(b.g) govs[b.g]=(govs[b.g]||0)+1; });
-        (e.m||[]).forEach(function(m){ if(m.t) ms[m.t]=(ms[m.t]||0)+1; });
-      });
+      var N=cascCounts();
+      var anyOn=(F.co!=='all'||F.type!=='all'||F.gov!=='all'||F.m!=='all');
       function grp(title,obj,key){
-        var keys=Object.keys(obj); if(!keys.length) return;
+        var keys=Object.keys(obj).filter(function(k){ return obj[k]>0 || F[key]===k; });
+        if(!keys.length) return;
         var g=el('div','ccg'); g.appendChild(el('div','ccl',title));
         var row=el('div','ccr');
         var all=el('button','chip'+(F[key]==='all'?' active':''),T('الكل','All')); all.type='button';
         all.onclick=function(){ F[key]='all'; render(); }; row.appendChild(all);
-        keys.forEach(function(k){
+        keys.sort(function(a,b){ return obj[b]-obj[a]; }).forEach(function(k){
           var b=el('button','chip'+(F[key]===k?' active':''),k); b.type='button';
           b.appendChild(cnt(obj[k]));
-          b.onclick=function(){ F[key]=k; render(); }; row.appendChild(b);
+          if(!obj[k]&&F[key]!==k){ b.disabled=true; b.style.opacity='.45'; }
+          else b.onclick=function(){ F[key]=k; render(); };
+          row.appendChild(b);
         });
         g.appendChild(row); fb.appendChild(g);
       }
-      grp(T('النوع','Type'),types,'type');
-      grp(T('المحافظة','Governorate'),govs,'gov');
-      grp(T('طريقة التبرع','Donation method'),ms,'m');
+      grp(T('الدولة','Country'),N.co,'co');
+      grp(T('النوع','Type'),N.type,'type');
+      grp(T('المحافظة','Governorate'),N.gov,'gov');
+      grp(T('طريقة التبرع','Donation method'),N.m,'m');
+      var clr=document.getElementById('dnClear');
+      if(clr){ clr.hidden=!anyOn; clr.onclick=function(){ F={co:'all',type:'all',gov:'all',m:'all'}; render(); }; }
     }
     var body=document.getElementById('dnBody'); if(!body) return;
     body.innerHTML='';
