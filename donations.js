@@ -5,6 +5,7 @@
   function isEn(){ return !!(window.__isEn&&window.__isEn()); }
   function T(a,e){ return isEn()?e:a; }
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function cnt(n){ var s=el('span','cnt'); s.setAttribute('dir','ltr'); s.textContent=String(n); return s; }
   function copy(v,btn){
     var done=function(){ var old=btn.textContent; btn.textContent=T('اتنسخ ✓','Copied ✓'); setTimeout(function(){ btn.textContent=old; },1400); };
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(String(v)).then(done,done); }
@@ -62,8 +63,9 @@
     var sb=document.getElementById('dnSecs'); if(sb){ sb.innerHTML='';
       secs.forEach(function(s){
         var n=DATA.entities.filter(function(e){ return s[0]==='all'?true:e.cat===s[0]; }).length;
+        if(!n && s[0]!=='all') return;   /* قسم فاضي مايظهرش */
         var b=el('button','chip'+(SEC===s[0]?' active':''),s[1]); b.type='button';
-        b.appendChild(el('span','cnt',String(n)));
+        b.appendChild(cnt(n));
         b.onclick=function(){ SEC=s[0]; render(); };
         sb.appendChild(b);
       });
@@ -83,7 +85,7 @@
         all.onclick=function(){ F[key]='all'; render(); }; row.appendChild(all);
         keys.forEach(function(k){
           var b=el('button','chip'+(F[key]===k?' active':''),k); b.type='button';
-          b.appendChild(el('span','cnt',String(obj[k])));
+          b.appendChild(cnt(obj[k]));
           b.onclick=function(){ F[key]=k; render(); }; row.appendChild(b);
         });
         g.appendChild(row); fb.appendChild(g);
