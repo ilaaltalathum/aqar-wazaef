@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1848-9a05b0";
+  var BUILD = "2026-12-27-1905-5eb0c5";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3276,8 +3276,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           var out=all.filter(newsPass);
           NF[key]=saved; return out;
         }
-        var g0=el("div","fgroup"); g0.appendChild(el("span","flabel","التاريخ"));
-        [{k:"today",l:"النهاردة"},{k:"yday",l:"أمس"},{k:"7",l:"آخر ٧ أيام"},{k:"30",l:"آخر ٣٠ يوم"},{k:"all",l:"الكل"}].forEach(function(c){
+        var _enN=(window.__isEn&&window.__isEn())?true:false;
+        var g0=el("div","fgroup"); g0.appendChild(el("span","flabel",_enN?"Date":"التاريخ"));
+        [{k:"today",l:_enN?"Today":"النهاردة"},{k:"yday",l:_enN?"Yesterday":"أمس"},{k:"7",l:_enN?"Last 7 days":"آخر ٧ أيام"},{k:"30",l:_enN?"Last 30 days":"آخر ٣٠ يوم"},{k:"all",l:_enN?"All":"الكل"}].forEach(function(c){
           var n=poolFor("date",c.k).length;
           var b=el("button","chip"+(NF.date===c.k?" active":""),c.l); b.type="button";
           b.appendChild(el("span","cnt",String(n)));
@@ -3930,7 +3931,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       row.appendChild(el("div","posted","أرخص: "+it.cheap_store+" — "+fmtMoney(it.cheap)));
       if(it.max) row.appendChild(el("div","posted","أغلى: "+fmtMoney(it.max)));
       row.appendChild(el("div","posted","الفرق: "+fmtMoney(it.spread)+(it.pct?(" ("+fmtN(it.pct)+"٪)"):"")));
-      row.appendChild(el("div","posted",it.date?("تاريخ السعر: "+it.date):"تاريخ السعر مش متاح"));
+      row.appendChild(el("div","posted",it.date?((window.__isEn()?"Price date: ":"تاريخ السعر: ")+it.date):(window.__isEn()?"Price date not available":"تاريخ السعر مش متاح")));
       wrap.appendChild(row);
     });
     if(items.length>60) wrap.appendChild(el("div","posted","بيان أول ٦٠ مقارنة من "+fmt(items.length)+" — الباقي في الملف الكامل."));
@@ -5814,19 +5815,24 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     info.appendChild(row);
     /* مصدر السعر وتاريخه: «سعر سوق (Chefaa) · ٢٦ ديسمبر ٢٠٢٦» بدل ما نفترض إن كل سعر النهاردة */
     if(it.price_label_ar){
-      var _pl=el("div","medplabel",it.price_label_ar);
+      var _plTxt=it.price_label_ar;
+      if(window.__isEn&&window.__isEn()){
+        _plTxt=String(_plTxt).replace(/^\s*سعر\s*(ال)?سوق/,"Market price").replace(/^\s*السعر\s*الرسمي/,"Official price").replace(/^\s*سعر\s*السوق/,"Market price");
+      }
+      var _pl=el("div","medplabel",_plTxt);
       _pl.style.cssText="font-size:.62rem;opacity:.72;margin:3px 0 0;line-height:1.5"+(it.price_is_current===false?";color:#b45309":"");
       info.appendChild(_pl);
     }
     var dt=(it.price_date||it.change_date||"");
-    var _lab=(isSA? "السعر الرسمي — هيئة الغذاء والدواء · " : "تاريخ السعر: ");
-    var line=el("div","meddate",_lab+(dt?seenLabel(dt):(isSA?"":"التاريخ غير معلن")));
+    var _enM=(window.__isEn&&window.__isEn())?true:false;
+    var _lab=(isSA? (_enM?"Official price — SFDA · ":"السعر الرسمي — هيئة الغذاء والدواء · ") : (_enM?"Price date: ":"تاريخ السعر: "));
+    var line=el("div","meddate",_lab+(dt?seenLabel(dt):(isSA?"":(_enM?"date not stated":"التاريخ غير معلن"))));
     if(it.name_en) line.title=it.name_en+(it.reg_no?(" · reg "+it.reg_no):"");
     var su=it.url||((MED_LINKS&&MED_LINKS[it.id])||"");
     if(su){
       var al=document.createElement("a");
       al.href=su; al.target="_blank"; al.rel="noopener nofollow";
-      al.className="medsrc"; al.textContent="المصدر ↗";
+      al.className="medsrc"; al.textContent=(window.__isEn&&window.__isEn())?"Source ↗":"المصدر ↗";
       line.appendChild(document.createTextNode(" · "));
       line.appendChild(al);
     }
@@ -5965,7 +5971,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(MED_META&&MED_META.generated_at) _l2+=(_l2?" · ":"")+"الفهرس: "+seenLabel(MED_META.generated_at);
       var _l3="";
       if(MED_META&&MED_META.price_date_min) _l3="أقدم سعر: "+seenLabel(MED_META.price_date_min)+" · "+fmt(MED_META.price_date_recent_pct||0)+"٪ محدّثة خلال أسبوع";
-      else _l3="تاريخ السعر: غير متاح";
+      else _l3=(window.__isEn()?"Price date: not available":"تاريخ السعر: غير متاح");
       meta.innerHTML=[_l1,_l2,_l3].filter(Boolean).map(function(x){
         return '<span style="display:block;line-height:1.55">'+x.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>';
       }).join("");
@@ -7666,7 +7672,9 @@ var FXOFF=(function(){
     var n=0;
     var allN=0; try{ stores().forEach(function(st){ allN+=(st._count!=null?st._count:((st.offers||[]).length)); }); }catch(e){}
     var note=el("span","fxc ghost"); note.style.pointerEvents="none"; note.style.opacity=".75";
-    note.textContent=(window.__isEn()?"Available now: ":"متاح دلوقتي: ")+window.liveNum("panel-offers",pool.length,window.__isEn())+(window.__isEn()?" · Catalogue: ":" · الكتالوج: ")+fmt(allN);
+    /* رقم واحد للكتالوج من counts.json — مجموع عدّادات المتاجر كان بيطلع رقم تاني (٣٦٢٣٦ مقابل ٣٠٦٥٣) */
+    var _catN=(typeof COUNTS==="object"&&COUNTS&&typeof COUNTS.offers==="number")?COUNTS.offers:allN;
+    note.textContent=(window.__isEn()?"Available now: ":"متاح دلوقتي: ")+window.liveNum("panel-offers",pool.length,window.__isEn())+(window.__isEn()?" · Catalogue: ":" · الكتالوج: ")+fmt(_catN);
     host.appendChild(note); n++;
     SMART.forEach(function(s){
       if(smartOn(s.k)) return;

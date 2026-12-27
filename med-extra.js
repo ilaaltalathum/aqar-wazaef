@@ -95,19 +95,22 @@
 
   function build(){
     var host=document.querySelector('#whSec .whfilters'); if(!host) return;
+    var _ENg=(window.__isEn&&window.__isEn())?{EG:"Egypt",SA:"Saudi Arabia",AE:"UAE",KW:"Kuwait",QA:"Qatar",BH:"Bahrain",OM:"Oman",JO:"Jordan",LB:"Lebanon",IQ:"Iraq",LY:"Libya",SD:"Sudan",YE:"Yemen",SY:"Syria",PS:"Palestine",MA:"Morocco",DZ:"Algeria",TN:"Tunisia",
+             egypt:"Egypt",saudi:"Saudi Arabia",uae:"UAE",kuwait:"Kuwait",qatar:"Qatar",bahrain:"Bahrain",oman:"Oman",jordan:"Jordan",lebanon:"Lebanon"}:null;
     var cs={}, gs={}, ts={}, ss={};
     cs.__n={}; gs.__n={}; ts.__n={}; ss.__n={};
     DATA.forEach(function(w){
-      if(has(w.country)){ var k=w.country; cs[k]=w.country_ar||k; cs.__n[k]=(cs.__n[k]||0)+1; }
+      if(has(w.country)){ var k=w.country; cs[k]=(_ENg&&_ENg[k])?(_ENg[k]):(w.country_ar||k); cs.__n[k]=(cs.__n[k]||0)+1; }
       if(has(w.governorate)){ gs[w.governorate]=w.governorate; gs.__n[w.governorate]=(gs.__n[w.governorate]||0)+1; }
       if(has(w.type)){ ts[w.type]=TYPE_AR[w.type]||w.type; ts.__n[w.type]=(ts.__n[w.type]||0)+1; }
       if(has(w.confidence)){ ss[w.confidence]=CONF_AR[w.confidence]||w.confidence; ss.__n[w.confidence]=(ss.__n[w.confidence]||0)+1; }
     });
     var sc=document.getElementById('whCountry'), sg=document.getElementById('whGov'), st=document.getElementById('whType'), sp=document.getElementById('whPub');
-    if(sc) fillSel(sc,'كل الدول',cs,F.c);
-    if(sg) fillSel(sg,'كل المحافظات',gs,F.g);
-    if(st) fillSel(st,'كل الأنواع',ts,F.t);
-    if(sp) fillSel(sp,'كل المصادر',ss,F.s);
+    var _EN=!!(window.__isEn&&window.__isEn());
+    if(sc) fillSel(sc,_EN?'All countries':'كل الدول',cs,F.c);
+    if(sg) fillSel(sg,_EN?'All governorates':'كل المحافظات',gs,F.g);
+    if(st) fillSel(st,_EN?'All types':'كل الأنواع',ts,F.t);
+    if(sp) fillSel(sp,_EN?'All sources':'كل المصادر',ss,F.s);
     [['whCountry','c'],['whGov','g'],['whType','t'],['whPub','s']].forEach(function(pair){
       var s=document.getElementById(pair[0]); if(!s||s.__bound) return; s.__bound=1;
       s.addEventListener('change',function(){ F[pair[1]]=s.value; render(); });

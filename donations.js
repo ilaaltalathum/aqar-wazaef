@@ -205,6 +205,14 @@
         inn.appendChild(nm); inn.appendChild(cn); a.appendChild(inn);
         a.onclick=function(ev){ ev.preventDefault(); var t=document.querySelector('.tab[data-tab="donations"]'); if(t){ t.click(); try{ t.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} } };
         host.appendChild(a);
+        /* البلاطة لازم تتكلم بنفس لغة الصفحة لما تتغيّر */
+        try{
+          window.addEventListener('aq-lang',function(){
+            var tt=document.querySelector('.stile[data-skey="donations"]'); if(!tt) return;
+            var l1=tt.querySelector('.snm'); if(l1) l1.textContent=T('تبرعات','Donations');
+            tt.setAttribute('aria-label',T('تبرعات','Donations'));
+          });
+        }catch(e){}
       }
       if(tries>60) clearInterval(iv);
     },300);

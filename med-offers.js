@@ -100,10 +100,11 @@
       sel.value='all';
     }
     var sc=document.getElementById('ofCat'), sch=document.getElementById('ofChain'), sb=document.getElementById('ofBand'), su=document.getElementById('ofCur');
-    if(sc) opts('category','كل الأقسام',sc);
-    if(sch) opts('chain','كل السلاسل',sch);
-    if(su) opts('currency','كل العملات',su);
-    if(sb){ sb.innerHTML=''; var a0=document.createElement('option'); a0.value='all'; a0.textContent='كل نسب الخصم'; sb.appendChild(a0);
+    var _EN=!!(window.__isEn&&window.__isEn());
+    if(sc) opts('category',_EN?'All categories':'كل الأقسام',sc);
+    if(sch) opts('chain',_EN?'All chains':'كل السلاسل',sch);
+    if(su) opts('currency',_EN?'All currencies':'كل العملات',su);
+    if(sb){ sb.innerHTML=''; var a0=document.createElement('option'); a0.value='all'; a0.textContent=_EN?'All discount bands':'كل نسب الخصم'; sb.appendChild(a0);
       BANDS.forEach(function(b){ var o=document.createElement('option'); o.value=b[0]; o.textContent=b[1]; sb.appendChild(o); }); sb.value='all'; }
     [['ofCat','cat'],['ofChain','chain'],['ofBand','band'],['ofCur','cur']].forEach(function(p){
       var s=document.getElementById(p[0]); if(!s||s.__b) return; s.__b=1;
