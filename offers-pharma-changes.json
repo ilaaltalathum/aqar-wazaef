@@ -1,0 +1,477 @@
+{
+  "generated_at": "2026-12-27T20:27:03+02:00",
+  "as_of": "2026-12-27T20:27:03+02:00",
+  "prev_as_of": "2026-12-27T14:26:46+02:00",
+  "added_count": 28,
+  "removed_count": 20,
+  "price_changed_count": 1,
+  "added": [
+    {
+      "id": "of-a04dc38369",
+      "chain": "صيدليات الدواء",
+      "product_name": "ريميل، لاستينج بروفوكاليبس أحمر الشفاه كم أب روزيس 220 - 1 قطعة",
+      "price_before": 65.0,
+      "price_after": 19.5,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-5a20002eed",
+      "chain": "لايف فارمسي",
+      "product_name": "صن شاين نيوترشن كروميوم بيكولينيت 500ميكروغرام أقراص 100",
+      "price_before": 72.98,
+      "price_after": 14.6,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-92c0f6df5b",
+      "chain": "لايف فارمسي",
+      "product_name": "أديرما بروتكت للبشرة الدهنية المعرضة لحب الشباب (SPF50+) 40 مل",
+      "price_before": 76.13,
+      "price_after": 15.23,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-d553590fa8",
+      "chain": "لايف فارمسي",
+      "product_name": "أورغانيك إيرث كالسيوم نباتي 60 كبسولة",
+      "price_before": 91.88,
+      "price_after": 18.38,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-bdc6151598",
+      "chain": "لايف فارمسي",
+      "product_name": "صن شاين نيوتريشن رويال جيلي 500 مجم 100 كبسولة هلامية",
+      "price_before": 99.75,
+      "price_after": 19.95,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-f308726674",
+      "chain": "لايف فارمسي",
+      "product_name": "راديانت بلاتينوم ماغنيسيوم 400 ملغ، لتخفيف التوتر، النوم، استعادة العضلات ودعم الأعصاب 90 قرص",
+      "price_before": 110.25,
+      "price_after": 40.01,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-77cb83908b",
+      "chain": "لايف فارمسي",
+      "product_name": "كيكي هيلث هيمالايا شيلاجيت ريزين نقي، معادن أثرية، حمض الفولفيك ومحفز طبيعي للطاقة، 30 غ",
+      "price_before": 236.25,
+      "price_after": 99.0,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-32d2f86d1d",
+      "chain": "لايف فارمسي",
+      "product_name": "أورجانيك إيرث ماغنيسيوم 60 كبسولة",
+      "price_before": 147.0,
+      "price_after": 67.31,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-95b7c1978c",
+      "chain": "لايف فارمسي",
+      "product_name": "نورديك صن شاين أوميغا 1280 ملغ + COQ10 100 ملغ – سوفتجيل عالية الفعالية لدعم القلب والدماغ والطاقة – 100 كبسولة",
+      "price_before": 366.45,
+      "price_after": 189.0,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-3ff89c81cc",
+      "chain": "صيدليات الدواء",
+      "product_name": "لايفبوى، غسول اليدين ضد البكتيريا بالفحم والنعناع - 450 مل",
+      "price_before": 30.0,
+      "price_after": 12.01,
+      "currency": "SAR",
+      "new_to_site": false
+    },
+    {
+      "id": "of-2a44a39f3a",
+      "chain": "لايف فارمسي",
+      "product_name": "صن شاين نيوتريشين هير ماكس 100 حبة",
+      "price_before": 236.25,
+      "price_after": 142.0,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-9532b87cd0",
+      "chain": "لايف فارمسي",
+      "product_name": "أورجانيك إيرث فيتامين D3 + K2، يدعم صحة العظام والمناعة، 60 كبسولة",
+      "price_before": 187.95,
+      "price_after": 117.9,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-0d444cbd82",
+      "chain": "لايف فارمسي",
+      "product_name": "أورجانيك إيرث بروبيوتكس للنساء كبسولات 30",
+      "price_before": 288.75,
+      "price_after": 186.5,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-9355663c16",
+      "chain": "لايف فارمسي",
+      "product_name": "صن شاين نيوتريشن فيغور ماكس أقراص 120 قطعة",
+      "price_before": 366.45,
+      "price_after": 240.45,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-46b31dacfc",
+      "chain": "لايف فارمسي",
+      "product_name": "صن شاين نيوتريشين ديرما جلو 60 حبة",
+      "price_before": 366.45,
+      "price_after": 243.67,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-38eaa62a2c",
+      "chain": "لايف فارمسي",
+      "product_name": "صن شاين نيوترشن ألتيميت هير كبسولات مالتي فيتامين 90",
+      "price_before": 294.0,
+      "price_after": 205.8,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-56035f3d47",
+      "chain": "لايف فارمسي",
+      "product_name": "جهاز قياس ضغط الدم من أعلى الذراع من تريستر",
+      "price_before": 236.25,
+      "price_after": 166.95,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-70eb793c8c",
+      "chain": "لايف فارمسي",
+      "product_name": "شرائط اختبار سكر الدم تريستر 3 × 50 شرائط",
+      "price_before": 208.95,
+      "price_after": 156.45,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-e7f4f19e57",
+      "chain": "لايف فارمسي",
+      "product_name": "لايف مناديل وجه 200 ورقة × طبقتين",
+      "price_before": 2.63,
+      "price_after": 2.0,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-7efb03cf92",
+      "chain": "لايف فارمسي",
+      "product_name": "سيميلاك توتال كمفورت المرحلة 3 ، 12 شهر - 3 سنوات ، 820 جرام ، سهل الهضم ، العناية بالبطن",
+      "price_before": 96.72,
+      "price_after": 76.95,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-f786ff61c5",
+      "chain": "لايف فارمسي",
+      "product_name": "سيميلاك توتال كومفورت المرحلة 2، من 6 إلى 12 شهرا، 820 جم، حليب الأطفال الصناعي.",
+      "price_before": 99.58,
+      "price_after": 79.95,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-c3de7e9964",
+      "chain": "لايف فارمسي",
+      "product_name": "سيميلاك أدفانس جولد 2 تركيبة حليب 800 جم",
+      "price_before": 101.69,
+      "price_after": 83.75,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-c58fa7de56",
+      "chain": "لايف فارمسي",
+      "product_name": "أبتاميل أدفانس تركيبة حليب خالية من زيت النخيل 2 800غ",
+      "price_before": 98.81,
+      "price_after": 82.95,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-7d14ee38cb",
+      "chain": "لايف فارمسي",
+      "product_name": "حليب اس-26 جولد مرحلة-3 1600جم",
+      "price_before": 158.03,
+      "price_after": 137.96,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-86612e1bc8",
+      "chain": "لايف فارمسي",
+      "product_name": "نان أوبتيبرو المرحلة 3 1800 غ",
+      "price_before": 165.03,
+      "price_after": 144.07,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-e9d294a825",
+      "chain": "صيدليات الدواء",
+      "product_name": "سنترم، فيتامينات متعددة، للرجال - 30 قرص",
+      "price_before": 37.38,
+      "price_after": 25.04,
+      "currency": "SAR",
+      "new_to_site": false
+    },
+    {
+      "id": "of-41583b30a6",
+      "chain": "صيدليات الدواء",
+      "product_name": "سنترم، فيتامينات متعددة، للنساء - 30 قرص",
+      "price_before": 37.38,
+      "price_after": 25.04,
+      "currency": "SAR",
+      "new_to_site": false
+    },
+    {
+      "id": "of-69e4f0dd0d",
+      "chain": "بوتس الخليج",
+      "product_name": "Additiva Vitamin C 1000mg Red Effervescent Tablets 20's ",
+      "price_before": 29.5,
+      "price_after": 15.0,
+      "currency": "AED",
+      "new_to_site": false
+    }
+  ],
+  "removed": [
+    {
+      "id": "of-ef1b6fa5bd",
+      "chain": "لايف فارمسي",
+      "product_name": "لايف لاصق جروح معقم - 30 قطعة",
+      "price_after": 2.0,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-22b3b1dcc3",
+      "chain": "صيدليات الدواء",
+      "product_name": "كيرا، مقشر للجسم، بالقهوة والشوكولاته - 200 جم",
+      "price_after": 21.61,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-460c2baca8",
+      "chain": "لايف فارمسي",
+      "product_name": "كوزركس أدفانسد سنايل 92 أول إن ون كريم 100غ",
+      "price_after": 33.55,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-13782f38aa",
+      "chain": "بوتس الخليج",
+      "product_name": "Nature's Answer Dermabrite With Glutathione Vegetarian Capsules 60's ",
+      "price_after": 227.5,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-5d12534a79",
+      "chain": "لايف فارمسي",
+      "product_name": "كوزركس تونر علاج توضيح AHA/BHA 150 مل",
+      "price_after": 19.99,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-c87b753b2d",
+      "chain": "لايف فارمسي",
+      "product_name": "ميديكوب قناع كولاجين الليلي، شد وترطيب وتوهج أثناء النوم، 75 مل",
+      "price_after": 57.0,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-2687bab0e2",
+      "chain": "لايف فارمسي",
+      "product_name": "Medicube PDRN Pink Collagen Capsule Cream, Brightening, Firming and Glass Glow Moisturizer, 55g",
+      "price_after": 58.0,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-d14efa743b",
+      "chain": "لايف فارمسي",
+      "product_name": "Medicube Zero Pore Blackhead Mud Mask, Clay Mask for Pore Tightening and Sebum Care, 100g",
+      "price_after": 58.0,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-5547c2251b",
+      "chain": "لايف فارمسي",
+      "product_name": "Medicube AGE-R Booster Pro X2 Facial Device Pink",
+      "price_after": 645.0,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-7f7d00a5a3",
+      "chain": "لايف فارمسي",
+      "product_name": "صن شاين نوترشن - حبوب اوميجا 3 المركزة 950 ملغ - 100 كبسولة",
+      "price_after": 169.0,
+      "currency": "AED",
+      "still_on_site": true,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-f865cff9ef",
+      "chain": "لايف فارمسي",
+      "product_name": "لايف – ملح ملحي فسيولوجي جرعة واحدة 20X5 مل",
+      "price_after": 19.95,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-6b8003312c",
+      "chain": "لايف فارمسي",
+      "product_name": "كبسولات هيدروكسيكت هاردكور ايليت من مصل تك - 110 كبسولة",
+      "price_after": 54.94,
+      "currency": "AED",
+      "still_on_site": true,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-c0e62a3614",
+      "chain": "لايف فارمسي",
+      "product_name": "سكين 1004 سينتيلا تون برايتنينغ صن سكرين 50 مل",
+      "price_after": 29.0,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-6068578fb6",
+      "chain": "لايف فارمسي",
+      "product_name": "Panadol Advance 24 Tablets",
+      "price_after": 10.5,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-7231212233",
+      "chain": "لايف فارمسي",
+      "product_name": "بانادول كولد آند فلو أول إن ون - لأعراض البرد والإنفلونزا مع السعال الصدري، 24 قرص",
+      "price_after": 17.95,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-dbd7c5c591",
+      "chain": "لايف فارمسي",
+      "product_name": "Otrivin 0.1% Adult Nasal Spray for fast effective Nasal Congestion Relief, 10ml",
+      "price_after": 23.95,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-d11a67652b",
+      "chain": "صيدليات الدواء",
+      "product_name": "ألودنت، معجون الأسنان للأسنان الحساسة - 100 مل",
+      "price_after": 16.5,
+      "currency": "SAR",
+      "still_on_site": true,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-acd9575df6",
+      "chain": "لايف فارمسي",
+      "product_name": "24 قرص بانادول مايجرين",
+      "price_after": 25.99,
+      "currency": "AED",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-370b494bac",
+      "chain": "صيدليات الدواء",
+      "product_name": "سنترم، سلفر، فيتامينات متعددة، 50 + للكبار - 30 قرص",
+      "price_after": 17.19,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    },
+    {
+      "id": "of-828e9c8a20",
+      "chain": "صيدليات الدواء",
+      "product_name": "فوار سي، 1000 مجم، فيتامين سي، فوار - 10 أكياس",
+      "price_after": 9.38,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": false
+    }
+  ],
+  "price_changed": [
+    {
+      "id": "of-2c08e912d8",
+      "chain": "صيدلية.كوم",
+      "product_name": "لوكس سائل استحمام رومانسية الكركديه 500 مل",
+      "old_price_after": 15.03,
+      "new_price_after": 28.3,
+      "old_price_before": 46.95,
+      "new_price_before": 46.95,
+      "currency": "SAR"
+    }
+  ],
+  "note": "removed.gone_confirmed=true يعني العرض اختفى من صفحة الصيدلية في دورتين متتاليتين (اخفيه). false يعني لسه محتاج تأكيد أو خرج من التحديد بس (سيبه معروض)."
+}
