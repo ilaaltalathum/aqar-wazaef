@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1927-375598";
+  var BUILD = "2026-12-27-1932-6b296e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1870,6 +1870,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       .catch(function(){ PCH_READY=true; return PCH; });
   }
   function offerRow(o, showStore){
+    var _enO=(window.__isEn&&window.__isEn())?true:false;
     var r=el("div","offerrow");
     r.appendChild(offerThumb(o));
     var nm=el("div","nm");
@@ -1882,13 +1883,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(o.store) meta.appendChild(document.createTextNode((showStore?"":"· ")+o.store));
     if(o.seen){
       var ago=Math.max(0,Math.round((Date.now()-Date.parse(o.seen))/60000));
-      var agoTxt = ago<60 ? ("من "+ar(ago)+" دقيقة") : (ago<1440 ? ("من "+ar(Math.round(ago/60))+" ساعة") : ("من "+ar(Math.round(ago/1440))+" يوم"));
-      var rl=el("span","seenlbl","اتأكدنا منه "+agoTxt+" · "+priceReadLabel(o.seen));
+      var agoTxt = _enO ? relAge(o.seen) : (ago<60 ? ("من "+ar(ago)+" دقيقة") : (ago<1440 ? ("من "+ar(Math.round(ago/60))+" ساعة") : ("من "+ar(Math.round(ago/1440))+" يوم")));
+      var rl=el("span","seenlbl",(_enO?"checked ":"اتأكدنا منه ")+agoTxt+" · "+priceReadLabel(o.seen));
       meta.appendChild(rl);
     }
-    if(o.unv){ var ub=el("span","badge unv","سعر غير مؤكد — مرجع تجميعي"); meta.appendChild(ub); }
-    if(o.priceSource && /aggregator/i.test(String(o.priceSource))){ var agb=el("span","badge agg","سعر من موقع تجميع"); agb.title=String(o.priceSource); meta.appendChild(agb); }
-    if(o.priceHold){ var hb=el("span","badge","السعر مش متحقق"); hb.title=String(o.priceHold); meta.appendChild(hb); }
+    if(o.unv){ var ub=el("span","badge unv",_enO?"Price unconfirmed — aggregator source":"سعر غير مؤكد — مرجع تجميعي"); meta.appendChild(ub); }
+    if(o.priceSource && /aggregator/i.test(String(o.priceSource))){ var agb=el("span","badge agg",_enO?"Price from an aggregator":"سعر من موقع تجميع"); agb.title=String(o.priceSource); meta.appendChild(agb); }
+    if(o.priceHold){ var hb=el("span","badge",_enO?"Price not verified":"السعر مش متحقق"); hb.title=String(o.priceHold); meta.appendChild(hb); }
     /* سعر قديم بلا قراءة جديدة: يفضل معروض بتاريخه — مش بيتشال ومش بيتقدم كإنه سعر النهاردة */
     if(!o.readAt && !o.priceHold && !o.priceUnavailable && !o.ref && o.price && /كارفور|carrefour/i.test(String(o.store||""))){
       var _sb=el("span","badge",(window.__isEn&&window.__isEn())?("Old price — "+(o.seen?dateLabel(o.seen):"date unknown")):("سعر قديم — "+(o.seen?dateLabel(o.seen):"تاريخ غير معروف")));
@@ -1896,7 +1897,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       meta.appendChild(_sb);
     }
     if(o.priceUnavailable || o.priceUnconfirmedSince){
-      var ub=el("span","badge unc","سعر غير مؤكد");
+      var ub=el("span","badge unc",(window.__isEn&&window.__isEn())?"Price unconfirmed":"سعر غير مؤكد");
       ub.style.cssText="background:#fee2e2;color:#991b1b;font-weight:900;border:1px solid #fca5a5";
       ub.title=String(o.priceNote||"السعر مش مؤكد من صفحة المنتج");
       meta.appendChild(ub);
@@ -1914,21 +1915,21 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     }catch(e){}
 
     if(o.ref || o.skind==="ref"){
-      var rb=el("span","badge ref","مرجع: طلبات"+(o.sdate?(" · "+o.sdate):""));
+      var rb=el("span","badge ref",((window.__isEn&&window.__isEn())?"Reference: Talabat":"مرجع: طلبات")+(o.sdate?(" · "+o.sdate):""));
       meta.appendChild(rb);
     }
     nm.appendChild(meta);
     r.appendChild(nm);
     if(o.branch){
-      var bn=el("div","pr","فرع"); pr=bn; r.appendChild(pr);
+      var bn=el("div","pr",(window.__isEn&&window.__isEn())?"branch":"فرع"); pr=bn; r.appendChild(pr);
       return r;
     }
     var pr=el("div","pr");
-    if(o.priceHold){ pr.appendChild(document.createTextNode("السعر غير متاح")); }
+    if(o.priceHold){ pr.appendChild(document.createTextNode((window.__isEn&&window.__isEn())?"Price not available":"السعر غير متاح")); }
     else {
       pr.appendChild(document.createTextNode(fmtMoney(o.price)));
       if(o.old && o.old>o.price){ var od=el("span","old"); od.appendChild(document.createTextNode(fmtMoney(o.old))); pr.appendChild(od); }
-      if(o.disc){ var ds=el("span","disc","خصم "); ds.appendChild(bdi(fmt(o.disc)+"٪")); pr.appendChild(ds); }
+      if(o.disc){ var ds=el("span","disc",(window.__isEn&&window.__isEn())?"off ":"خصم "); ds.appendChild(bdi(fmt(o.disc)+"٪")); pr.appendChild(ds); }
     }
     r.appendChild(pr);
     if(!o.priceHold && !o.ref && o.skind!=="ref"){
@@ -1945,13 +1946,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var url=(o.url||"").trim();
     var linkNote=String(o.linkNote||o.urlNote||"").trim();
     if(url){
-      var lbl = o.sec ? "القسم في المتجر ↗" : "العرض ↗";
+      var _enL=(window.__isEn&&window.__isEn())?true:false;
+      var lbl = o.sec ? (_enL?"Store section ↗":"القسم في المتجر ↗") : (_enL?"Offer ↗":"العرض ↗");
       var a=el("a","go", lbl);
       a.href=url; a.target="_blank"; a.rel="noopener nofollow";
       a.title=(o.item||"")+(o.sec?" — بيفتح قسم المتجر":(o.priceSource?(" — "+o.priceSource):""));
       acts.appendChild(a);
     } else {
-      var dbtn=el("button","go off","مفيش لينك مباشر — شوفه على المتجر");
+      var dbtn=el("button","go off",(window.__isEn&&window.__isEn())?"No direct link — see it on the store":"مفيش لينك مباشر — شوفه على المتجر");
       dbtn.type="button"; dbtn.disabled=true; dbtn.setAttribute("aria-disabled","true");
       dbtn.title=linkNote||"مفيش لينك منتج مباشر على صفحة المتجر";
       acts.appendChild(dbtn);
@@ -2193,6 +2195,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function priceReadLabel(iso){
     var t=String(iso||""); if(t.length<16) return "";
     var hh=parseInt(t.slice(11,13),10), mm=t.slice(14,16);
+    if(window.__isEn&&window.__isEn()){
+      var ap=hh<12?"AM":"PM"; var h12e=hh%12; if(!h12e) h12e=12;
+      return h12e+":"+mm+" "+ap;
+    }
     var suffix=hh<12?"ص":"م";
     var h12=hh%12; if(!h12) h12=12;
     return ar(h12)+":"+ar(mm)+" "+suffix;
@@ -4568,7 +4574,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       c.appendChild(el("div","ostore",(it.city||"")+(it.source?(" · "+it.source):"")));
       if(it.posted_at) c.appendChild(el("div","posted","نُشر "+postedLabel(it.posted_at)));
       if(it.url){ var a=el("a","go","الإعلان ↗"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
-      else { c.appendChild(el("div","posted","مفيش لينك مباشر")); }
+      else { c.appendChild(el("div","posted",(window.__isEn&&window.__isEn())?"No direct link":"مفيش لينك مباشر")); }
       box.appendChild(c);
     });
     if(meta) meta.textContent=plNum(items.length,"إعلان","إعلانين","إعلانات","إعلان");
@@ -5071,6 +5077,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     set("goSearchG","btn.search"); set("refreshLabel","btn.refresh");
     var _rl=$("refreshLabel"); if(_rl && LANG==="ar") _rl.textContent="تحديث البيانات"; /* keep single-refresh label */
     set("qg","ph.stores","placeholder"); set("qj","ph.jobs","placeholder"); set("qused","ph.used","placeholder"); set("qcmp","ph.cmp","placeholder");
+    set("medQ","ph.med","placeholder"); set("newsQ","ph.news","placeholder");
     set("goalBtn","btn.goal");
     var lb=$("langBtn");
     if(lb){ lb.textContent=(LANG==="en")?(d["btn.langToAr"]||"عربي"):(d["btn.langToEn"]||"English"); lb.title=(LANG==="en"?"العربية":"English"); }
@@ -5978,16 +5985,19 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         : "اكتب اسم الدواء أو جزء منه — أو اختار من الأكثر شيوعًا تحت.";
     }catch(e){}
     var cnt=$("medCount"), meta=$("medMeta");
-    if(cnt) cnt.textContent=(q? fmt(rows.length)+" نتيجة" : "بتشوف "+fmt(Math.min(MEDF.shown,rows.length))+" من "+fmt(rows.length))+" · الكتالوج "+fmt((MED_META&&MED_META.count)||total)+" صنف";
+    var _enMed=(window.__isEn&&window.__isEn())?true:false;
+    if(cnt) cnt.textContent=_enMed
+      ? ((q? fmt(rows.length)+" results" : "Showing "+fmt(Math.min(MEDF.shown,rows.length))+" of "+fmt(rows.length))+" · Catalogue "+fmt((MED_META&&MED_META.count)||total)+" items")
+      : ((q? fmt(rows.length)+" نتيجة" : "بتشوف "+fmt(Math.min(MEDF.shown,rows.length))+" من "+fmt(rows.length))+" · الكتالوج "+fmt((MED_META&&MED_META.count)||total)+" صنف");
     /* الهيدر كله من داتا الدولة المختارة: الدولة · المصادر بنسبها · تاريخ الفهرس · أقدم سعر */
     var _ccName=(MED_META&&MED_META.country_ar)||((MED_CC==="SA")?"السعودية":"مصر");
     if(meta){
       var _srcs=(MED_META&&MED_META.price_sources)||[];
       var _srcTxt=_srcs.map(function(x){ return x.label+(x.pct<100?(" ("+fmt(x.pct)+"٪)"):""); }).join(" · ");
       /* ٣ سطور قصيرة بدل سطر متكوّم: الدولة · المصادر (+الفهرس) · أقدم سعر + نسبة التحديث */
-      var _l1="الدولة: "+_ccName;
+      var _l1=(window.__isEn&&window.__isEn()?"Country: ":"الدولة: ")+_ccName;
       var _l2="";
-      if(_srcTxt) _l2="المصادر: "+_srcTxt;
+      if(_srcTxt) _l2=(window.__isEn&&window.__isEn()?"Sources: ":"المصادر: ")+_srcTxt;
       if(MED_META&&MED_META.generated_at) _l2+=(_l2?" · ":"")+"الفهرس: "+seenLabel(MED_META.generated_at);
       var _l3="";
       if(MED_META&&MED_META.price_date_min) _l3="أقدم سعر: "+seenLabel(MED_META.price_date_min)+" · "+fmt(MED_META.price_date_recent_pct||0)+"٪ محدّثة خلال أسبوع";
@@ -6021,7 +6031,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     sel.innerHTML="";
     list.forEach(function(c){
       var o=document.createElement("option");
-      o.value=c.code; o.textContent=(c.name_ar||c.code)+" ("+fmt(c.count)+")";
+      o.value=c.code;
+      var _CO_EN={EG:"Egypt",SA:"Saudi Arabia",AE:"UAE",KW:"Kuwait",QA:"Qatar",BH:"Bahrain",OM:"Oman",JO:"Jordan",IQ:"Iraq",LY:"Libya",SD:"Sudan",YE:"Yemen",SY:"Syria",PS:"Palestine",MA:"Morocco",DZ:"Algeria",TN:"Tunisia",LB:"Lebanon"};
+      o.textContent=(((window.__isEn&&window.__isEn())?(_CO_EN[c.code]||c.name_en||c.name_ar||c.code):(c.name_ar||c.code)))+" ("+fmt(c.count)+")";
       if((MED_CC||"EG")===c.code) o.selected=true;
       sel.appendChild(o);
     });
@@ -6149,7 +6161,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     });
   }
   function goTab(name){
-    if(name==='clothes') name='fashion';   /* بانل واحد للملابس */
+    if(name==='fashion') name='clothes';   /* تاب واحد للملابس (data-tab=clothes) — __tabGo بيوجّه للبانل */
     var btn=document.querySelector('.tab[data-tab="'+name+'"]');
     if(btn) btn.click();
   }
