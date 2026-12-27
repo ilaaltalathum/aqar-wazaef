@@ -41,6 +41,14 @@ for r in sr:
     elif isinstance(r, dict): pairs.append(str(r.get('name') or '') + '|' + str(r.get('store') or ''))
 if pairs: out['offers'] = uniq(pairs)
 out['offers_rows'] = len(sr)
+# فئات العروض بعددها من الكتالوج الكامل — الشرائح بتتبني منها، مش من الكروت المحمّلة
+_cats = {}
+for r in sr:
+    c = None
+    if isinstance(r, (list, tuple)) and len(r) > 2: c = r[2]
+    elif isinstance(r, dict): c = r.get('category')
+    if c: _cats[str(c)] = _cats.get(str(c), 0) + 1
+if _cats: out['offers_categories'] = _cats
 
 # مقارنة: صفوف فريدة بعد تطبيع الاسم/الحجم/الوحدة
 cr = (L('cross.json') or {}).get('rows') or []
