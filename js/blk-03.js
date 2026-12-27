@@ -247,6 +247,7 @@
   function applyDefaults(){
     if(DEF_DONE) return; 
     var savedTag=""; try{ savedTag=localStorage.getItem("aq_radio_tag")||""; }catch(e){}
+    if(savedTag==="__all__"){ CURTAG=""; DEF_DONE=true; return; }   /* المستخدم اختار «الكل» صراحة */
     if(savedTag){ CURTAG=savedTag; DEF_DONE=true; return; }
     var t=pickDefaultTag();
     if(t){ CURTAG=t; }
@@ -292,7 +293,7 @@
     row.appendChild(sp); tagsBox.appendChild(row);
     var all=document.createElement("button"); all.type="button"; all.className="chip"+(CURTAG?"":" active");
     all.textContent=T("الكل","All")+" "+LIST.length;
-    all.onclick=function(){ CURTAG=""; try{ localStorage.setItem("aq_radio_tag",""); }catch(e){} fillTags(); render(); }; row.appendChild(all);
+    all.onclick=function(){ CURTAG=""; try{ localStorage.setItem("aq_radio_tag","__all__"); }catch(e){} fillTags(); render(); }; row.appendChild(all);
     var lim=RT_ALL?sorted.length:Math.min(8,sorted.length);
     sorted.slice(0,lim).forEach(function(l){
       var n=groups[l]||0;
@@ -349,7 +350,7 @@
         if(CURTAG){
           var _has=false;
           for(var _i=0;_i<got.length;_i++){ if(labelsOf(got[_i]).indexOf(CURTAG)>=0){ _has=true; break; } }
-          if(!_has){ CURTAG=""; try{ localStorage.setItem("aq_radio_tag",""); }catch(e){} }
+          if(!_has){ CURTAG=""; try{ localStorage.setItem("aq_radio_tag","__all__"); }catch(e){} }
         }
         fillTags(); render();
       })
