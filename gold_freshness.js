@@ -56,6 +56,17 @@
     });
     if (!changed) return;
     line(host, 'قراءة: ' + when(asOf) + ' · آخر تغير في السعر: ' + when(changed), null, '600');
+    /* أساس الحقل (إنه أول قراءة شفنا فيها الرقم، مش وقت تغيّر السوق) في tooltip — مش في السطر */
+    try {
+      var basis = null;
+      if (obj.karat) {
+        Object.keys(obj.karat).forEach(function (k) {
+          var v = obj.karat[k];
+          if (v && v.price_changed_at === changed && v.price_changed_at_basis) basis = v.price_changed_at_basis;
+        });
+      }
+      if (basis && host.lastElementChild) host.lastElementChild.title = basis;
+    } catch (e) {}
     if (worst >= 6) {
       line(host, '⚠ السعر مش اتغيّر من ' + num(Math.round(worst), 0) + ' ساعة — السوق ممكن يكون اتحرك.',
         '#b45309', '700');

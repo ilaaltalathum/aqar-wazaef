@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-27T11:00:11+02:00",
+ "as_of": "2026-12-27T11:30:04+02:00",
  "source": "goldinegypt",
  "source_url": "https://www.goldinegypt.com/api/gold-prices",
  "karat": {
@@ -7,41 +7,49 @@
    "buy": 3725,
    "sell": 3765,
    "source": "goldinegypt",
-   "age_hours": 0.3,
+   "age_hours": 0.2,
    "source_note_ar": "goldinegypt · محدّث 11:00",
    "source_url": "https://www.goldinegypt.com/api/gold-prices",
    "price_changed_at": "2026-12-27T11:00:11+02:00",
-   "static_hours": 0.3
+   "static_hours": 0.7,
+   "read_at": "2026-12-27T11:41:56+02:00",
+   "price_changed_at_basis": "أول قراءة شفنا فيها الرقم ده (قراءتنا كل ساعة) — الـAPI بيرجّع وقت snapshot مش وقت تغيير"
   },
   "18": {
    "buy": 4785,
    "sell": 4840,
    "source": "goldinegypt",
-   "age_hours": 0.3,
+   "age_hours": 0.2,
    "source_note_ar": "goldinegypt · محدّث 11:00",
    "source_url": "https://www.goldinegypt.com/api/gold-prices",
    "price_changed_at": "2026-12-27T11:00:11+02:00",
-   "static_hours": 0.3
+   "static_hours": 0.7,
+   "read_at": "2026-12-27T11:41:56+02:00",
+   "price_changed_at_basis": "أول قراءة شفنا فيها الرقم ده (قراءتنا كل ساعة) — الـAPI بيرجّع وقت snapshot مش وقت تغيير"
   },
   "21": {
    "buy": 5585,
    "sell": 5645,
    "source": "goldinegypt",
-   "age_hours": 0.3,
+   "age_hours": 0.2,
    "source_note_ar": "goldinegypt · محدّث 11:00",
    "source_url": "https://www.goldinegypt.com/api/gold-prices",
    "price_changed_at": "2026-12-27T11:00:11+02:00",
-   "static_hours": 0.3
+   "static_hours": 0.7,
+   "read_at": "2026-12-27T11:41:56+02:00",
+   "price_changed_at_basis": "أول قراءة شفنا فيها الرقم ده (قراءتنا كل ساعة) — الـAPI بيرجّع وقت snapshot مش وقت تغيير"
   },
   "24": {
    "buy": 6385,
    "sell": 6450,
    "source": "goldinegypt",
-   "age_hours": 0.3,
+   "age_hours": 0.2,
    "source_note_ar": "goldinegypt · محدّث 11:00",
    "source_url": "https://www.goldinegypt.com/api/gold-prices",
    "price_changed_at": "2026-12-27T11:00:11+02:00",
-   "static_hours": 0.3
+   "static_hours": 0.7,
+   "read_at": "2026-12-27T11:41:56+02:00",
+   "price_changed_at_basis": "أول قراءة شفنا فيها الرقم ده (قراءتنا كل ساعة) — الـAPI بيرجّع وقت snapshot مش وقت تغيير"
   },
   "22": {
    "buy": 5852.92,
@@ -49,11 +57,13 @@
    "source": "goldinegypt",
    "derived": true,
    "derivation": "عيار ٢٢ = عيار ٢٤ × 22/24",
-   "age_hours": 0.3,
+   "age_hours": 0.2,
    "source_note_ar": "goldinegypt · محدّث 11:00",
    "source_url": "https://www.goldinegypt.com/api/gold-prices",
    "price_changed_at": "2026-12-27T11:00:11+02:00",
-   "static_hours": 0.3
+   "static_hours": 0.7,
+   "read_at": "2026-12-27T11:41:56+02:00",
+   "price_changed_at_basis": "أول قراءة شفنا فيها الرقم ده (قراءتنا كل ساعة) — الـAPI بيرجّع وقت snapshot مش وقت تغيير"
   }
  },
  "pound": {
@@ -61,23 +71,27 @@
   "sell": 45040.0,
   "source_url": "https://market.isagha.com/prices",
   "price_changed_at": "2026-12-26T17:59:00+02:00",
-  "static_hours": 17.3
+  "static_hours": 17.7,
+  "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر",
+  "source_note_ar": "iSagha · محدّث 17:59"
  },
  "ounce_usd": {
   "buy": 3636.7,
   "sell": 3637.04,
   "source_url": "https://market.isagha.com/prices",
   "price_changed_at": "2026-12-24T20:44:00+02:00",
-  "static_hours": 62.6
+  "static_hours": 63.0,
+  "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر",
+  "source_note_ar": "iSagha · محدّث 20:44"
  },
  "note": "شراء = سعر التاجر لما يشتري منك · بيع = سعر التاجر لما يبيع لك · الأرقام المعروضة من goldinegypt لأنه الأحدث؛ الجنيه والأونصة من iSagha ولهم وقتهم الخاص",
- "page_checked_at": "2026-12-27T11:17:57+02:00",
+ "page_checked_at": "2026-12-27T11:41:54+02:00",
  "second_source": {
   "name": "goldinegypt",
   "url": "https://www.goldinegypt.com/api/gold-prices",
   "karat21_sell": 5645,
   "karat24_sell": 6450,
-  "as_of": "2026-12-27T09:00:11.079Z",
+  "as_of": "2026-12-27T09:30:04.908Z",
   "note": "مصدر تاني للمقارنة بس — الرقم المنشور على الموقع من iSagha"
  },
  "sources": [
@@ -86,15 +100,15 @@
    "url": "https://market.isagha.com/prices",
    "as_of": "2026-12-26T17:59:00+02:00",
    "karat21": 5630.0,
-   "age_hours": 17.32,
+   "age_hours": 17.72,
    "paused": false
   },
   {
    "name": "goldinegypt",
    "url": "https://www.goldinegypt.com/api/gold-prices",
-   "as_of": "2026-12-27T11:00:11+02:00",
+   "as_of": "2026-12-27T11:30:04+02:00",
    "karat21": 5645,
-   "age_hours": 0.3,
+   "age_hours": 0.2,
    "paused": false
   }
  ],
@@ -102,8 +116,8 @@
  "sources_diff_21": 15.0,
  "sources_conflict": false,
  "displayed_source": "goldinegypt",
- "page_updated_at": "2026-12-27T11:00:11+02:00",
- "age_hours": 0.3,
+ "page_updated_at": "2026-12-27T11:30:04+02:00",
+ "age_hours": 0.2,
  "is_stale": false,
  "stale_note_ar": null,
  "types": [
@@ -537,10 +551,11 @@
  ],
  "types_source": "iSagha marketplace listings",
  "types_source_url": "https://market.isagha.com/products?category=gold-bars",
- "types_read_at": "2026-12-27T11:17+02:00",
+ "types_read_at": "2026-12-27T11:41+02:00",
  "types_note": "كل نوع: عدد العروض المنشورة + أقل وأعلى سعر منشور (مش متوسط ومش محسوب من وزن)",
  "missing": [
   "lira: مفيش سعر منشور"
  ],
+ "read_at": "2026-12-27T11:41:56+02:00",
  "stale_warning": false
 }
