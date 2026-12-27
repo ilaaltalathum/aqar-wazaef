@@ -140,4 +140,12 @@ for k, v in old.items():
     if k not in out and isinstance(v, int): out[k] = v
 
 io.open('counts.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
+try:
+    _o = L('offers.json') or {}
+    _st = _o.get('stores') or []
+    if _st:
+        out['offers_verified'] = sum(int(x.get('count') or 0) for x in _st)
+        out['offers_stores'] = len(_st)
+except Exception:
+    pass
 print(json.dumps(out, ensure_ascii=False))
