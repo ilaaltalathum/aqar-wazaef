@@ -10,7 +10,7 @@
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0245-1cdeab";
+  var BUILD = "2026-12-27-0251-b324c0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4284,7 +4284,7 @@
   }
   function renderCourses(mode){
     var cfb=$("coursesFiltersBtn"), cch=$("coursesChips");
-    if(cfb && cch && !cfb.dataset.wired){ cfb.dataset.wired="1"; cfb.onclick=function(){ var open=cch.style.display!=="none"; cch.style.display=open?"none":"flex"; cfb.setAttribute("aria-expanded",open?"false":"true"); cfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
+    if(cfb && cch && !cfb.dataset.wired){ cfb.dataset.wired="1"; cfb.onclick=function(){ var open=getComputedStyle(cch).display!=="none"; cch.style.display=open?"none":"flex"; cfb.setAttribute("aria-expanded",open?"false":"true"); cfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
     var chips=$("coursesChips");
     function buildChips(all){
       if(!chips) return;
@@ -5853,11 +5853,11 @@
     ssort.onchange=function(){ try{ localStorage.setItem("aq_sort_shoes",this.value); }catch(e){} renderShoes(state.gender||"all"); };
   }
   var ifb=$("initFiltersBtn"), ichipsEl=$("initChips");
-  if(ifb && ichipsEl){ ifb.onclick=function(){ var open=ichipsEl.style.display!=="none"; ichipsEl.style.display=open?"none":"flex"; ifb.setAttribute("aria-expanded",open?"false":"true"); ifb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
+  if(ifb && ichipsEl){ ifb.onclick=function(){ var open=getComputedStyle(ichipsEl).display!=="none"; ichipsEl.style.display=open?"none":"flex"; ifb.setAttribute("aria-expanded",open?"false":"true"); ifb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
   var hfb=$("healthFiltersBtn"), hchipsEl=$("healthChips");
-  if(hfb && hchipsEl){ hfb.onclick=function(){ var open=hchipsEl.style.display!=="none"; hchipsEl.style.display=open?"none":"flex"; hfb.setAttribute("aria-expanded",open?"false":"true"); hfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
+  if(hfb && hchipsEl){ hfb.onclick=function(){ var open=getComputedStyle(hchipsEl).display!=="none"; hchipsEl.style.display=open?"none":"flex"; hfb.setAttribute("aria-expanded",open?"false":"true"); hfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
   var nfb=$("newsFiltersBtn"), nchipsEl=$("newsChips");
-  if(nfb && nchipsEl){ nfb.onclick=function(){ var open=nchipsEl.style.display!=="none"; nchipsEl.style.display=open?"none":"flex"; nfb.setAttribute("aria-expanded",open?"false":"true"); nfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
+  if(nfb && nchipsEl){ nfb.onclick=function(){ var open=getComputedStyle(nchipsEl).display!=="none"; nchipsEl.style.display=open?"none":"flex"; nfb.setAttribute("aria-expanded",open?"false":"true"); nfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
   var nq=$("newsQ");
   if(nq){ var nqt=null; nq.addEventListener("input",function(){ var v=this.value; clearTimeout(nqt); nqt=setTimeout(function(){ NF.q=v; NF.shown=30; renderNews(); },180); }); }
   var nsort=$("newsSort");
@@ -7404,8 +7404,12 @@ var FXOFF=(function(){
     if(!filtered){ oc.textContent="مفيش نتايج — ٠ من "+fmt(total)+" عرض محمّل"; return; }
     /* رقم واحد للحقيقة (الكتالوج من counts.json)، والباقي مسمّى: بتشوف / محمّل */
     var _cat=(typeof COUNTS.offers==="number")?COUNTS.offers:total;
-    var line="بتشوف "+fmt(drawn)+(filtered?(" من "+fmt(filtered)):"")+" · محمّل "+fmt(total)+" · الكتالوج "+fmt(_cat);
+    var line="بتشوف "+fmt(drawn)+(filtered?(" من "+fmt(filtered)):"")+" · محمّل "+fmt(total)+" · "+fmt(_cat)+" صنف في الكتالوج";
     oc.appendChild(document.createTextNode(line));
+    try{ var _vr=window.__OFFERS_VERIFIED; if(_vr){ var _sp=document.createElement("span");
+      _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px";
+      _sp.textContent=fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر";
+      oc.appendChild(_sp); } }catch(e){}
   }
   var sheetT=null;
   function afterRender(){
