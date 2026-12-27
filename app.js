@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1741-770d80";
+  var BUILD = "2026-12-27-1744-b1956e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1371,7 +1371,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       _je.hidden=list.length>0;
       var _q=(state.qj||"").trim(), _tot=(state.data.jobs||[]).length;
       if(!_je.hidden){
-        _je.textContent = _q
+        _je.textContent = (!state.data || !state.data.jobs)
+          ? (window.__isEn()? 'Loading…' : 'بيحمّل…')
+          : _q
           ? (window.__isEn()? ('No matches for \u00ab'+_q+'\u00bb \u2014 0 of '+fmt(_tot)) : ('\u0645\u0641\u064a\u0634 \u0646\u062a\u0627\u064a\u062c \u0644\u0640 \u00ab'+_q+'\u00bb \u2014 \u0660 \u0645\u0646 '+fmt(_tot)))
           : (window.__isEn()? 'No jobs in this section yet.' : '\u0645\u0641\u064a\u0634 \u0648\u0638\u0627\u064a\u0641 \u0641\u064a \u0627\u0644\u0642\u0633\u0645 \u062f\u0647 \u0644\u0633\u0647.');
       }
@@ -4649,6 +4651,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function renderCmp(){
     var box=$("cmpBody"); if(!box) return;
     box.innerHTML="";
+    /* فرّق بين «لسه بيحمّل» و«مفيش بيانات»: قبل وصول المقارنة مفيش رسالة فراغ */
+    if(!CROSS){
+      (window.skelInto||function(){})(box);
+      if(!box.children.length){ box.appendChild(el("div","empty",(window.__isEn&&window.__isEn())?"Loading…":"بيحمّل…")); }
+      return;
+    }
     (window.skelInto||function(){})(box);
     var rows0=(CROSS&&CROSS.rows)||[];
     var q=norm(state.cmpQ||"");
