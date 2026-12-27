@@ -781,6 +781,8 @@ footer .wrap{padding:0 12px}
   /* صف التاريخ/الأذان يختفي مع الهيدر المضغوط بدل ما يفضل معلّق فوق المحتوى */
   header.top#hdr.is-min ~ #prayerBar{display:none!important}
   body:has(header.top#hdr.is-min) #prayerBar{display:none!important}
+  /* «شوف المزيد» يبقى عنصر كامل العرض تحت الجريد مش شريحة في نص الصف */
+  .pbtn,#hdMoreBtn{grid-column:1/-1!important;justify-self:center!important;align-self:center!important;margin:16px auto 6px!important;min-width:240px!important;max-width:420px!important;width:auto!important}
   /* تابات القرآن: صف أفقي فوق المحتوى على الديسكتوب بدل عمود جانبي */
   #qrLevels{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;width:100%!important;height:auto!important;min-height:0!important}
   #qrLevels>button{position:static!important;float:none!important;width:auto!important;min-width:0!important;max-width:none!important;flex:0 0 auto!important;margin:0!important}
