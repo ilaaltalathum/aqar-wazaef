@@ -1,0 +1,424 @@
+{
+ "as_of": "2026-12-27",
+ "how_to_use": "فلتر على مستوى المتجر: delivery==\"كل مصر\" → يظهر تحت «بيوصّل مصر». المستبعدين (مش بيوصّلوا مصر) يتشالوا. غير متحقق → يتعرض بوسم «التوصيل غير متحقق».",
+ "counts": {
+  "feed_shops": 44,
+  "confirmed_all_egypt": 11,
+  "cairo_giza_only": 2,
+  "unverified": 31
+ },
+ "shops": {
+  "10up": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن مش متاحة",
+   "source_url": "https://10up.eg.myshopify.com/policies/shipping-policy"
+  },
+  "2segypt": {
+   "delivery": "كل مصر",
+   "evidence": "كلفة الشحن شحن مجاني على جميع الطلبات التي تزيد عن 1,899 جنيه مصري في جميع أنحاء مصر الشحن العادي : 80 جنيه مصري للطلبات أقل من 1,899 جنيه (جميع المحافظات) مدة",
+   "source_url": "https://www.2segypt.com/policies/shipping-policy"
+  },
+  "andora": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://www.andoraeg.com/policies/shipping-policy"
+  },
+  "antibasic": {
+   "delivery": "كل مصر",
+   "evidence": "--color-background); } Winter Collection — out now · cash on delivery across Egypt Winter Collection — out now · cash on delivery across Egypt .color-custom-top",
+   "source_url": "https://anti-basic.com/policies/shipping-policy"
+  },
+  "aors": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://aors.shop/policies/shipping-policy"
+  },
+  "ashya": {
+   "delivery": "كل مصر",
+   "evidence": "y Time: We process, ship, and deliver orders within 2–5 business days across Egypt. Please note that delivery times may vary during holidays or promotional peri",
+   "source_url": "https://ashyaegypt.net/policies/shipping-policy"
+  },
+  "axis": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://axis-shop.com/policies/shipping-policy"
+  },
+  "aym": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن مش متاحة",
+   "source_url": "https://aym.eg.myshopify.com/policies/shipping-policy"
+  },
+  "caesar": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://caesareg.com/policies/shipping-policy"
+  },
+  "chic": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://chic-eg.com/policies/shipping-policy"
+  },
+  "creative": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://creative-egy.myshopify.com/policies/shipping-policy"
+  },
+  "dalydress": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://dalydress.com/policies/shipping-policy"
+  },
+  "dockland": {
+   "delivery": "القاهرة والجيزة بس",
+   "evidence": "Close sidebar Search for... Shipping policy Our shipping time is : to Cairo and Giza in 24 hours to 72 hours maximum. out of Cairo and Giza 72 hours to 144 hour",
+   "source_url": "https://dockland.myshopify.com/policies/shipping-policy"
+  },
+  "elbayat": {
+   "delivery": "كل مصر",
+   "evidence": "xt{text-align:center !important} الشحن سياسة الشحن أماكن الشحن بنشحن لكل محافظات مصر. مصاريف الشحن المحافظة سعر الشحن القاهرة والجيزة وحلوان 65 ج.م 6 أكتوبر 70",
+   "source_url": "https://elbayat-elmasry.myshopify.com/policies/shipping-policy"
+  },
+  "elkhordawaty": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن مش متاحة",
+   "source_url": "https://el.khordawaty.myshopify.com/policies/shipping-policy"
+  },
+  "elvira": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن مش متاحة",
+   "source_url": "https://elvira.eg.myshopify.com/policies/shipping-policy"
+  },
+  "faby": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن مش متاحة",
+   "source_url": "https://fab.egy.myshopify.com/policies/shipping-policy"
+  },
+  "fb1tz1jj": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن مش متاحة",
+   "source_url": "https://fb1tz1.jj.myshopify.com/policies/shipping-policy"
+  },
+  "funkify": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://funkify.store/policies/shipping-policy"
+  },
+  "ganofficial": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://ganofficial.com/policies/shipping-policy"
+  },
+  "gonative": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://gonative.eg/policies/shipping-policy"
+  },
+  "heka": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://hekaegy.com/policies/shipping-policy"
+  },
+  "jaithebrand": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://jaithebrand.myshopify.com/policies/shipping-policy"
+  },
+  "khotwh": {
+   "delivery": "كل مصر",
+   "evidence": "lts Scarves Socks Perfumes Shipping policy SHIPPING & RETURNS We ship all over Egypt within 2-5 business days (Friday & Saturday are not Business Days) Delivery",
+   "source_url": "https://khotwh.com/policies/shipping-policy"
+  },
+  "lcwaikiki": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://www.lcwaikiki.eg/policies/shipping-policy"
+  },
+  "modish": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://modisheg.shop/policies/shipping-policy"
+  },
+  "noon": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن مش متاحة",
+   "source_url": "https://www.noon.com/policies/shipping-policy"
+  },
+  "norieg": {
+   "delivery": "كل مصر",
+   "evidence": "Shipping policy Shipping Policy We currently ship to all governorates across Egypt. Delivery times - Cairo & Giza: within 3–5 working days - Other governorates:",
+   "source_url": "https://norieg.com/policies/shipping-policy"
+  },
+  "novaronlinestore": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://novaronlinestore.com/policies/shipping-policy"
+  },
+  "okhtein": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://okhtein.com/policies/shipping-policy"
+  },
+  "oliveegypt": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://oliveegypt.com/policies/shipping-policy"
+  },
+  "pharaonic": {
+   "delivery": "القاهرة والجيزة بس",
+   "evidence": "store   \" \" Account Wishlist Cart 0 Shipping policy Shipping Policy (Cairo & Giza) You can open the package upon delivery to check the fabric and size. If you",
+   "source_url": "https://bypharaonic.com/policies/shipping-policy"
+  },
+  "philan": {
+   "delivery": "كل مصر",
+   "evidence": "pify-policy__title{display: none !important} Shipping policy Shipping all over Egypt We deliver to every governorate in Egypt. Orders are delivered within 5 day",
+   "source_url": "https://philanbrand.myshopify.com/policies/shipping-policy"
+  },
+  "qadim": {
+   "delivery": "كل مصر",
+   "evidence": "App +20 115 540 2255 · qadim.store@outlook.com الشحن والتوصيل بنوصّل لكل محافظات مصر. الطلبات المتاحة بتتجهز خلال ١–٣ أيام عمل، و حجز شتاء ٢٦ بيتشحن يوم ١٥ أكتو",
+   "source_url": "https://qadim-eg.com/policies/shipping-policy"
+  },
+  "royaltext": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن مش متاحة",
+   "source_url": "https://royal.text.myshopify.com/policies/shipping-policy"
+  },
+  "seerah": {
+   "delivery": "كل مصر",
+   "evidence": "عيد التوصيل تقديرية وليست مضمونة. مناطق التوصيل تقوم Seerah بالتوصيل لجميع محافظات مصر. قد يتوفر التوصيل في نفس اليوم أو اليوم التالي أو الشحن السريع في مناطق م",
+   "source_url": "https://seerah.shop/policies/shipping-policy"
+  },
+  "shaghaff": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://shaghaff-eg.myshopify.com/policies/shipping-policy"
+  },
+  "shestore": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://she-store-eg.myshopify.com/policies/shipping-policy"
+  },
+  "snuggsegypt": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://snuggsegypt.com/policies/shipping-policy"
+  },
+  "stately": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن مش متاحة",
+   "source_url": "https://stately.eg.myshopify.com/policies/shipping-policy"
+  },
+  "sutra": {
+   "delivery": "كل مصر",
+   "evidence": "Shipping policy | SUTRA سترة Skip to content الدفع عند الاستلام لكل محافظات مصر جديد: هودي البرنتد بكلمات عربية استبدال واسترجاع خلال 14 يوم أونلاين أو من",
+   "source_url": "https://sutra-stores.com/policies/shipping-policy"
+  },
+  "townteam": {
+   "delivery": "كل مصر",
+   "evidence": "OLLECTIONS Language English العربية Account Wishlist Contact Delivery all over Egypt MEN Shop all MEN Winter Wear Shop all Winter Wear Sweatshirts Pullovers Jac",
+   "source_url": "https://townteam.com/policies/shipping-policy"
+  },
+  "vogystore": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://vogystore.myshopify.com/policies/shipping-policy"
+  },
+  "wya": {
+   "delivery": "غير متحقق",
+   "evidence": "صفحة الشحن موجودة بدون نص صريح على التغطية",
+   "source_url": "https://wyameg.myshopify.com/policies/shipping-policy"
+  }
+ },
+ "confirmed": [
+  "2segypt",
+  "antibasic",
+  "ashya",
+  "elbayat",
+  "khotwh",
+  "norieg",
+  "philan",
+  "qadim",
+  "seerah",
+  "sutra",
+  "townteam"
+ ],
+ "cairo_only": [
+  "dockland",
+  "pharaonic"
+ ],
+ "unverified": [
+  "10up",
+  "andora",
+  "aors",
+  "axis",
+  "aym",
+  "caesar",
+  "chic",
+  "creative",
+  "dalydress",
+  "elkhordawaty",
+  "elvira",
+  "faby",
+  "fb1tz1jj",
+  "funkify",
+  "ganofficial",
+  "gonative",
+  "heka",
+  "jaithebrand",
+  "lcwaikiki",
+  "modish",
+  "noon",
+  "novaronlinestore",
+  "okhtein",
+  "oliveegypt",
+  "royaltext",
+  "shaghaff",
+  "shestore",
+  "snuggsegypt",
+  "stately",
+  "vogystore",
+  "wya"
+ ],
+ "external_stores": {
+  "noon": {
+   "name_ar": null,
+   "url": "https://www.noon.com",
+   "delivery": "غير متحقق",
+   "evidence": "المصدر: بيانات الموقع المسحوبة من صفحات المتجر"
+  },
+  "jumia": {
+   "name_ar": "جوميا",
+   "url": "https://www.jumia.com.eg/mlp-fashion-clearance/",
+   "delivery": "مؤكد: بيوصّل المحافظات",
+   "evidence": "صفحة مواعيد الشحن فيها جدول لكل محافظة (جوميا إكسبريس / شحن عادي): https://www.jumia.com.eg/ar/sp-delivery-timelines/"
+  },
+  "amazon_eg": {
+   "name_ar": "أمازون مصر",
+   "url": "https://www.amazon.eg/-/en/Fashion/b?ie=UTF8&node=18018165031",
+   "delivery": "مؤكد: بيشحن داخل مصر",
+   "evidence": "صفحة Free Shipping by Amazon: الشحن المجاني متاح للطلبات اللي بتتوصل داخل مصر"
+  },
+  "hm_eg": {
+   "name_ar": "إتش آند إم مصر",
+   "url": "https://eg.hm.com/en/",
+   "delivery": "مؤكد: كل مناطق مصر",
+   "evidence": "صفحة Delivery Information: \"We deliver to all areas across Egypt\""
+  },
+  "adidas_eg": {
+   "name_ar": "أديداس مصر",
+   "url": "https://www.adidas.com.eg/en/",
+   "delivery": "مؤكد: مصر (مع استثناءات مناطق نائية)",
+   "evidence": "صفحة Shipping: القاهرة الكبرى ٣-٤ أيام عمل، والمتجر بيقول إنه بيشحن في مصر مع تحفظ على بعض المناطق النائية"
+  },
+  "puma_eg": {
+   "name_ar": "بوما مصر",
+   "url": "https://eg.puma.com/en-eg",
+   "delivery": "غير متحقق",
+   "evidence": "متجر شوبيفاي شغال بالجنيه"
+  },
+  "nike_eg": {
+   "name_ar": "نايك مصر",
+   "url": "https://www.nike.com/eg/",
+   "delivery": "غير متحقق",
+   "evidence": "الموقع موجود؛ لسه محتاج نتأكد لو فيه بيع أونلاين ولا دليل فروع بس"
+  },
+  "zara_eg": {
+   "name_ar": "زارا مصر",
+   "url": "https://www.zara.com/eg/en/",
+   "delivery": "غير متحقق",
+   "evidence": "واجهة مصر موجودة"
+  },
+  "defacto_eg": {
+   "name_ar": "ديفاكتو مصر",
+   "url": "https://www.defacto.com.eg/en-eg",
+   "delivery": "مؤكد: توصيل لكل المناطق",
+   "evidence": "صفحة الشحن: رسوم ٥٥-٨٥ ج.م حسب المنطقة، توصيل ١-٤ أيام عمل عبر أرامكس: https://www.defacto.com.eg/en-eg/static/cargo-delivery"
+  },
+  "lcw_eg": {
+   "name_ar": "إل سي وايكيكي مصر",
+   "url": "https://www.lcwaikiki.eg/en/",
+   "delivery": "غير متحقق",
+   "evidence": "صفحة المساعدة: التوصيل ٣-٧ أيام عمل (من غير نص صريح على المحافظات)"
+  },
+  "mango_eg": {
+   "name_ar": "مانجو مصر",
+   "url": "https://shop.mango.com/eg/en",
+   "delivery": "غير متحقق",
+   "evidence": "واجهة مصر موجودة"
+  },
+  "max_eg": {
+   "name_ar": "ماكس مصر",
+   "url": "https://www.maxfashion.com/eg/en/",
+   "delivery": "غير متحقق",
+   "evidence": "واجهة مصر موجودة"
+  },
+  "shein": {
+   "name_ar": "شي إن",
+   "url": "https://ar.shein.com/",
+   "delivery": "غير متحقق",
+   "evidence": "الموقع بيبيع بالجنيه؛ وعليه عروض على نون"
+  },
+  "next_eg": {
+   "name_ar": "نكست مصر",
+   "url": "https://www.nextdirect.com/eg/en",
+   "delivery": "مؤكد: بيوصّل مصر",
+   "evidence": "صفحة Delivery Key Information: شحن مجاني فوق ١٥٠٠ ج.م وإلا ١٥٠ ج.م للطلب"
+  },
+  "aldo_eg": {
+   "name_ar": "ألدو مصر",
+   "url": "https://aldoshoes.com.eg/",
+   "delivery": "مؤكد: كل مواقع مصر",
+   "evidence": "صفحة الشحن: \"We currently deliver to all locations across Egypt\" — التوصيل ٢-٥ أيام عمل"
+  },
+  "ms": {
+   "name_ar": "ماركس آند سبنسر",
+   "url": "https://www.marksandspencer.com/en/selectcountry",
+   "delivery": "غير متحقق: توصيل مصر مش متأكد",
+   "evidence": "المتجر العالمي عنده اختيار دولة؛ مصر مش متأكد إنها متاحة للتوصيل. فروع مصر موجودة (Al-Futtaim)"
+  },
+  "ra_sport": {
+   "name_ar": "آر إيه سبورت",
+   "url": "https://ra-sport.com/",
+   "delivery": "مؤكد: بيوصّل مواقع في كل مصر",
+   "evidence": "صفحة الشحن: بيوصّل مواقع في كل مصر؛ شحن مجاني فوق ٦٠٠٠ ج.م للقاهرة والجيزة وإسكندرية بس"
+  },
+  "toot": {
+   "name_ar": "توت",
+   "url": "https://tooot.store/",
+   "delivery": "مؤكد: القاهرة والجيزة ١-٢ يوم، باقي المحافظات ٢-٥ أيام",
+   "evidence": "صفحة الشحن على المتجر"
+  },
+  "cottonshub": {
+   "name_ar": "كوتونز هَب",
+   "url": "https://cottonshub.com/",
+   "delivery": "مؤكد: كل محافظات مصر",
+   "evidence": "الموقع: توصيل لكل محافظات مصر ٣-٥ أيام، شحن ثابت ١٢٥ ج.م"
+  }
+ },
+ "excluded_no_egypt_delivery": [
+  {
+   "key": "centrepoint",
+   "name_en": "Centrepoint",
+   "name_ar": "سنتربوينت",
+   "status": "فروع في مصر؛ الأونلاين مش مصري",
+   "evidence": "رابط /eg/en بيحوّل لـ /ae/en (الإمارات) — يعني مفيش واجهة مصر أونلاين؛ وبيضم سبلاش وبيبي شوب وشو مارت",
+   "source": "h"
+  },
+  {
+   "key": "ounass",
+   "name_en": "OUNASS",
+   "name_ar": "أوناس",
+   "status": "مستبعد",
+   "evidence": "صفحة أوناس بتقول إن الطلب متاح من الإمارات/السعودية/قطر/البحرين/الكويت/عمان بس — مصر مش في القائمة",
+   "source": "h"
+  },
+  {
+   "key": "namshi",
+   "name_en": "Namshi",
+   "name_ar": "نمشي",
+   "status": "مستبعد",
+   "evidence": "صفحة اختيار الدولة على namshi.com بتعرض السعودية/الإمارات/الكويت/قطر/البحرين/عمان بس — مصر مش موجودة (٢٦ ديسمبر ٢٠٢٦)",
+   "source": "h"
+  }
+ ]
+}

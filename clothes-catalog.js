@@ -2,7 +2,7 @@
 (function(){
   var root=document.getElementById('panel-fashion'); if(!root) return;
   var DATA=null, LOADED=false, SHOWN=60;
-  var FEED={on:false,index:null,files:[],next:0,per:1000,labels:{}};
+  var FEED={on:false,index:null,files:[],next:0,per:1000,labels:{},deliv:{}};
   var CATNORM={'ملابس':'clothes','clothes':'clothes','تيشيرت':'clothes','قميص':'clothes','بنطلون':'clothes','فستان':'clothes','جاكيت':'clothes','أحذية':'shoes','shoes':'shoes','شنط':'bags','bags':'bags','إكسسوارات':'accessories','accessories':'accessories'};
   function catNorm(c){ return CATNORM[String(c||'').trim()]||'other'; }
   function norm(o){
@@ -53,6 +53,7 @@
     if(F.g!=='all'&&o.g!==F.g) return false;
     if(F.c!=='all'&&o.c!==F.c) return false;
     if(F.b!=='all'){ if(F.b==='none'){ if(o.b) return false; } else if(String(o.b||'')!==F.b) return false; }
+    if(F.dl&&F.dl!=='all'){ var _d=(FEED.deliv[o.s]||{}).delivery||''; if(F.dl==='all_eg'){ if(_d!=='كل مصر') return false; } else if(F.dl==='cairo'){ if(_d!=='القاهرة والجيزة') return false; } else if(F.dl==='unv'){ if(_d==='كل مصر'||_d==='القاهرة والجيزة') return false; } }
     if(F.s!=='all'&&o.s!==F.s) return false;
     if(skip!=='pr'&&F.pr!=='all'){ var r=PR.filter(function(x){return x[0]===F.pr;})[0]; if(r){ var p=Number(o.p); if(!(p>=r[1]&&p<r[2])) return false; } }
     if(skip!=='d'&&F.d!=='all'){ var dmin=Number(F.d); if(!(Number(o.d||0)>=dmin)) return false; }
@@ -119,6 +120,13 @@
     var schips=[chip(T('الكل','All'),null,F.s==='all',function(){F.s='all';paint();})];
     ss.forEach(function(s){ schips.push(chip(isEn()?(s.en||s.ar):(s.ar||s.en),N.s[s.k]||0,F.s===s.k,function(){F.s=s.k;paint();})); });
     group(host,T('المتجر','Store'),schips);
+    if(FEED.on){
+      var dchips=[chip(T('الكل','All'),null,!F.dl||F.dl==='all',function(){F.dl='all';paint();})];
+      dchips.push(chip(T('بيوصّل مصر','Delivers Egypt'),null,F.dl==='all_eg',function(){F.dl='all_eg';paint();}));
+      dchips.push(chip(T('القاهرة والجيزة','Cairo & Giza'),null,F.dl==='cairo',function(){F.dl='cairo';paint();}));
+      dchips.push(chip(T('غير متحقق','Unverified'),null,F.dl==='unv',function(){F.dl='unv';paint();}));
+      group(host,T('التوصيل','Delivery'),dchips);
+    }
     var LET=['XXS','XS','S','M','L','XL','2XL','3XL','4XL','5XL'];
     var sizes=Object.keys(N.sz).filter(function(z){ return N.sz[z]>0; }).sort(function(a,b){
       var ia=LET.indexOf(a), ib=LET.indexOf(b);
@@ -182,7 +190,10 @@
       c.appendChild(pr);
       var f=el('div','ccf');
       f.appendChild(el('span','ccs',(s&&(isEn()?(s.en||s.ar):(s.ar||s.en)))||o.sn||''));
-      var dl=el('span','ccdl'+(s&&s.ok?' ok':' unk'), s&&s.ok?T('توصيل مؤكد','Delivery confirmed'):T('توصيل غير مؤكد','Delivery unconfirmed'));
+      var _dst=(s&&s.deliv)||'';
+      var dl=el('span','ccdl'+(_dst==='كل مصر'?' ok':' unk'),
+        _dst==='كل مصر'?T('توصيل مؤكد','Delivery confirmed'):
+        (_dst==='القاهرة والجيزة'?T('القاهرة والجيزة بس','Cairo & Giza only'):T('التوصيل غير متحقق','Delivery unverified')));
       f.appendChild(dl);
       if(o.cf==='unconfirmed') f.appendChild(el('span','ccu',T('سعر غير مؤكد','Price unconfirmed')));
       c.appendChild(f);
@@ -202,6 +213,9 @@
       .then(function(ix){
         if(!ix||!ix.files||!ix.files.length) throw 0;
         FEED.on=true; FEED.index=ix; FEED.files=ix.files; FEED.next=0; FEED.per=ix.per_file||1000;
+        fetch('clothes/shops-delivery.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(dj){
+          if(dj&&dj.shops){ FEED.deliv=dj.shops; DATA.stores.forEach(function(st){ var d=FEED.deliv[st.k]; if(d){ st.deliv=d.delivery; st.ok=(d.delivery==='كل مصر'); } }); if(LOADED){ render(); cards(); } }
+        }).catch(function(){});
         DATA={offers:[],brands:(ix.brands||[]).map(function(x){ return {id:x.id,ar:x.label_ar,en:x.label,count:x.count}; }),
           stores:(ix.shops||[]).map(function(s){ return {k:s.key,ar:s.key,en:s.key,count:s.count,ok:false}; }),
           total:ix.total||0, brandTotals:ix.brand_counts_total||{}, sizeTotals:ix.sizes||[],
@@ -225,11 +239,63 @@
     SHOWN+= (FEED.on?FEED.per:60); cards();
   };
   var clr=document.getElementById('ccClear');
-  if(clr) clr.onclick=function(){ ['g','c','b','s','sz','pr','d'].forEach(function(k){ F[k]='all'; }); SHOWN=(FEED.on?FEED.per:60); paint(); };
+  if(clr) clr.onclick=function(){ ['g','c','b','s','sz','pr','d','dl'].forEach(function(k){ F[k]='all'; }); SHOWN=(FEED.on?FEED.per:60); paint(); };
   var open=document.getElementById('ccFiltersBtn');
   if(open) open.onclick=function(){ var w=document.getElementById('ccFilters'); if(!w) return; var vis=w.style.display!=='none'; w.style.display=vis?'none':'block'; open.setAttribute('aria-expanded',vis?'false':'true'); };
   document.querySelectorAll('.tab[data-tab="fashion"]').forEach(function(t){ t.addEventListener('click',function(){ load(); }); });
   window.addEventListener('aq-lang',function(){ if(LOADED){ render(); activeChips(); cards(); } });
   if(location.hash==='#fashion') load();
+  /* براندات وعروض — من clothes/catalog.json، قسم منفصل تحت الفيد */
+  var CAT=null, CATB='all', CATSHOW=60;
+  function catLoad(){
+    if(CAT) return Promise.resolve();
+    var b=encodeURIComponent(document.documentElement.getAttribute('data-build')||'');
+    return fetch('clothes/catalog.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ if(!j||!j.offers) return; CAT=j; catRender(); }).catch(function(){});
+  }
+  function catStore(k){ if(!CAT) return null; for(var i=0;i<(CAT.stores||[]).length;i++){ if(CAT.stores[i].key===k) return CAT.stores[i]; } return null; }
+  function catRender(){
+    if(!CAT) return;
+    var cnt=document.getElementById('ccbCount'); if(cnt) cnt.textContent=fmt(CAT.offers.length);
+    var ch=document.getElementById('ccbChips');
+    if(ch){ ch.innerHTML='';
+      ch.appendChild(chip(T('الكل','All'),CAT.offers.length,CATB==='all',function(){CATB='all';CATSHOW=60;catRender();}));
+      var seen={}, order=[];
+      CAT.offers.forEach(function(o){ var k=o.brand||''; if(!seen[k]){ seen[k]=0; order.push(k); } seen[k]++; });
+      order.sort(function(a,b){ return seen[b]-seen[a]; }).slice(0,14).forEach(function(k){
+        var lab=k||T('من غير براند','No brand');
+        ch.appendChild(chip(lab,seen[k],CATB===k,function(){CATB=k;CATSHOW=60;catRender();}));
+      });
+    }
+    var body=document.getElementById('ccbBody'); if(!body) return;
+    var list=CAT.offers.filter(function(o){ return CATB==='all'||(o.brand||'')===CATB; });
+    var meta=document.getElementById('ccbMeta');
+    if(meta) meta.textContent=T('بتشوف ','Showing ')+fmt(Math.min(CATSHOW,list.length))+T(' من ',' of ')+fmt(list.length)+T(' عرض',' offers');
+    body.innerHTML='';
+    list.slice(0,CATSHOW).forEach(function(o){
+      var c=el('article','card ccc');
+      var st=catStore(o.store)||{};
+      c.appendChild(el('div','cch',isEn()?(st.name_en||o.store):(st.name_ar||o.store)));
+      c.appendChild(el('div','cct',o.title||''));
+      var pr=el('div','ccp');
+      pr.appendChild(el('span','ccnow',fmt(o.price)+T(' ج.م',' EGP')));
+      if(o.price_before&&Number(o.price_before)>Number(o.price)) pr.appendChild(el('span','ccwas',fmt(o.price_before)));
+      if(o.discount_pct) pr.appendChild(el('span','ccd',fmt(o.discount_pct)+'%'));
+      c.appendChild(pr);
+      var f=el('div','ccf');
+      var _dv=st.delivery||'';
+      f.appendChild(el('span','ccdl'+(_dv.indexOf('كل')===0?' ok':' unk'),
+        _dv.indexOf('كل')===0?T('توصيل مؤكد','Delivery confirmed'):T('التوصيل غير متحقق','Delivery unverified')));
+      c.appendChild(f);
+      if(o.url){ var a=el('a','ccgo',T('شوف العرض ↗','See offer ↗')); a.href=o.url; a.target='_blank'; a.rel='noopener nofollow'; c.appendChild(a); }
+      body.appendChild(c);
+    });
+    var more=document.getElementById('ccbMore');
+    if(more) more.hidden=list.length<=CATSHOW;
+  }
+  var _bm=document.getElementById('ccbMore');
+  if(_bm){ _bm.onclick=function(){ CATSHOW+=60; catRender(); }; }
+  var _det=document.getElementById('ccBrands');
+  if(_det){ _det.addEventListener('toggle',function(){ if(_det.open) catLoad(); }); }
   window.__ccLoad=load;
 })();
