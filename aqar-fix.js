@@ -77,6 +77,7 @@
      مرة واحدة في الجلسة، وليها زر قفل.
      ------------------------------------------------------------------- */
   var adhShown = false;
+  window.__aqDockAdhkar = dockAdhkar;
   function dockAdhkar() {
     var el = document.getElementById('adRem');
     if (!el) return;

@@ -443,4 +443,7 @@
     });
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
+  /* العنصر بيتخلق هنا — فبننده الـdock فورًا بدل ما نستنى polling.
+     #adRem لازم تبقى في التدفق مش position:fixed فوق الكروت. */
+  try{ if(window.__aqDockAdhkar) window.__aqDockAdhkar(); }catch(e){}
 })();
