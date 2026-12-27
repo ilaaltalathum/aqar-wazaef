@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2306-169e40";
+  var BUILD = "2026-12-28-0044-ee05f8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2108,9 +2108,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     /* الشرائح من الكتالوج الكامل مش من البول المعروض: الزائر لازم يشوف كل الفئات (٥٤) وأعدادها،
        والفلتر هو اللي يختار. (كانت بتتبني من الكروت المعروضة فتطلع ١٩ فئة بس.) */
     var all=allOffers();
-    var cats={}, _catTotal=0;
+    var cats={}, _catTotal=0, _MERGED=null;
+    try{ if(window.COUNTS&&COUNTS.offers_categories_merged) _MERGED=COUNTS.offers_categories_merged; }catch(e){}
     try{
-      if(window.COUNTS&&COUNTS.offers_categories){
+      if(_MERGED){
+        /* العدد للزائر = منتجات مختلفة، مش صفوف (الصنف الواحد بيتكرر في كل متجر) */
+        Object.keys(_MERGED).forEach(function(k){ var m=_MERGED[k]; cats[k]=(typeof m==='object')?(m.products||0):(m||0); _catTotal+=cats[k]; });
+      } else if(window.COUNTS&&COUNTS.offers_categories){
         Object.keys(COUNTS.offers_categories).forEach(function(k){ cats[k]=COUNTS.offers_categories[k]; _catTotal+=cats[k]; });
       }
     }catch(e){}
@@ -5216,13 +5220,44 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     }
     try{
       if(state.tab==="shoes"){ renderShoes(state.gender||"all"); }
-      if(state.tab==="fashion"||state.tab==="clothes"){ if(window.__ccLoad) window.__ccLoad(); renderClothes(state.gender||"all"); }
+      if(state.tab==="fashion"||state.tab==="clothes"){
+        /* نداء صريح + حارس: التاب ممكن يفتح قبل ما السكربت يجهز، والمستمع مش مضمون */
+        try{ if(window.__ccEnsure) window.__ccEnsure(); else if(window.__ccLoad) window.__ccLoad(); }catch(e){}
+        setTimeout(function(){ try{ var h=document.getElementById('ccBody'); if(h && !h.children.length && window.__ccEnsure) window.__ccEnsure(); }catch(e){} },1000);
+        renderClothes(state.gender||"all");
+      }
     }catch(e){}
     try{ var _ni=document.getElementById("nafsiIntro"); if(_ni){ var _t2=(LANG==="en")?_ni.getAttribute("data-en"):_ni.getAttribute("data-ar"); if(_t2) _ni.textContent=_t2; } }catch(e){}
     try{ window.dispatchEvent(new Event("aq-lang")); }catch(e){}
     try{ if(window.__wallRelabel) window.__wallRelabel(); }catch(e){}
   }
   /* تبديل اللغة فورًا من أي مكان (درج الإعدادات مثلًا) — من غير reload */
+  /* ارتفاع الهيدر الحقيقي: كان --hdr-h ثابت (١٣٥/١٣٦/١٤١/٧٥) ومحدش بيقيسه،
+     فأي اختلاف (لغة، سطر زيادة، شاشة) بيسيب فراغ أو يغطّي محتوى. بنقيسه ونكتبه. */
+  (function(){
+    function measureHdr(){
+      try{
+        var h=document.getElementById("hdr");
+        if(!h) return;
+        var r=h.getBoundingClientRect();
+        var hh=Math.round(r.height);
+        if(!hh) return;
+        var cur=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr-h"))||0;
+        if(Math.abs(cur-hh)>1) document.documentElement.style.setProperty("--hdr-h", hh+"px");
+        document.documentElement.style.setProperty("--hdr-h-measured", hh+"px");
+      }catch(e){}
+    }
+    window.__measureHdr=measureHdr;
+    try{
+      var h=document.getElementById("hdr");
+      if(h && window.ResizeObserver){ new ResizeObserver(measureHdr).observe(h); }
+    }catch(e){}
+    measureHdr();
+    setTimeout(measureHdr,300); setTimeout(measureHdr,1200); setTimeout(measureHdr,3000);
+    try{ window.addEventListener("resize",measureHdr); window.addEventListener("orientationchange",measureHdr); }catch(e){}
+    try{ window.addEventListener("aq-lang",function(){ setTimeout(measureHdr,60); }); }catch(e){}
+  })();
+
   /* مقدمة «نفسي»: عنصر ثابت في HTML — بنعيد تطبيق اللغة عليه بعد أي رسم (كان بيفضل عربي في EN) */
   function __applyNafsiIntro(){
     try{
@@ -5611,8 +5646,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var UNIT_PL={housing:"إعلانات",govjobs:"وظايف",courses:"كورسات",initiatives:"مبادرات",health:"خدمات",jewel:"قطع",shoes:"موديلات"};
       var setCnt=function(txt,unit){
         cn.textContent=String(txt);
+        cn.style.whiteSpace="nowrap";
         if(unit){ var u=document.createElement("span"); u.className="scntu"; u.textContent=" "+unit;
           u.style.cssText="font-size:.62em;font-weight:700;opacity:.85"; cn.appendChild(u); }
+        /* نص بالكلمة أطول من رقم — بنصغّره شوية عشان البلاطة تفضل سطرين زي جيرانها */
+        if(String(txt).length>5){ cn.style.fontSize=".72em"; }
       };
       if(typeof n==="number"&&n===0){ cn.textContent=(window.__isEn())?"Empty":"فاضي"; return; }
       if(typeof n!=="number"||(n<=0&&k!=="fav")){
@@ -6443,6 +6481,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
               var cc=document.getElementById("ccBody");
               if(cc && cc.children.length) return;           /* الفيد رسم خلاص */
               if(window.__lazyLoad) window.__lazyLoad("clothes");
+              if(typeof window.__ccEnsure==="function"){ window.__ccEnsure(); return; }
               if(typeof window.__ccLoad==="function"){ window.__ccLoad(); return; }   /* فيد الكتالوج */
               renderClothes(state.gender||"all");
             }catch(e){}

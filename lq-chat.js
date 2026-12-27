@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.30";
+  var V = "1.31";
 
   var CFG = {
     name: "لاقي",
@@ -756,6 +756,8 @@
     var n = norm(t), best = null, bestScore = 0;
     if (/(?:^|\s)(?:ال)?مستعمل(?:ه)?(?:\s|$)|قسم المستعمل|بيع مستعمل/.test(n)) return "used";
     if (/(تبرع|تبرعات|اتبرع|أتبرع|جمعي|جمعيات|صدق|زكا|زكاه|دور ايتام|ايتام|خيري)/.test(n)) return "donations";
+    if (/(اقسام العروض|أقسام العروض|فئات العروض|تصنيفات العروض|اقسام العرض|أقسام العرض)/.test(n)) return "offers_cats";
+    if (/(كام|كم) (صنف|قطعة|قطعه) (في |فى )?(قسم |تصنيف )?(ملابس|احذيه|أحذية|اكسسوارات|إكسسوارات|شنط|بقاله|بقالة|منظفات|مراتب|الكترونيات|إلكترونيات|مشروبات|البان|ألبان)/.test(n)) return "offers_cat_one";
     if (/(ملابس|هدوم|براند|برند|مقاس|لبس|فساتين|جزمه|جزمة|شنطه|شنطة)/.test(n)) return "clothes";
     if (/(قنوات|تلفزيون|اقسام)/.test(n)) return "about";
     Object.keys(KW).forEach(function (k) {
@@ -1183,6 +1185,62 @@
     }) });
     blocks.push({ t: "chips", v: ["أرخص ٥", "تحت " + fmt(niceBudget(r.min)), "روح للعروض"] });
     return { blocks: blocks };
+  }
+
+  /* دمج التصنيفات المكررة (عربي + إنجليزي) — نفس اللي بيتعرض في شيب واحد على الموقع */
+  var CAT_ALIAS = [
+    ["ملابس", "clothes"],
+    ["احذيه", "shoes"],
+    ["اكسسوارات", "accessories"],
+    ["شنط", "bags"]
+  ];
+  function catNorm(x) { return norm(String(x || "")); }
+  function catMerged() {
+    var c = (COUNTS && COUNTS.offers_categories) || null;
+    if (!c) return null;
+    var out = [], used = {};
+    Object.keys(c).forEach(function (k) {
+      if (used[k]) return;
+      var pair = CAT_ALIAS.filter(function (p) { return catNorm(p[0]) === catNorm(k) || catNorm(p[1]) === catNorm(k); })[0];
+      if (pair) {
+        var a = catNorm(pair[0]), b = catNorm(pair[1]);
+        var sum = 0, label = null;
+        Object.keys(c).forEach(function (k2) {
+          if (catNorm(k2) === a || catNorm(k2) === b) { sum += (+c[k2] || 0); used[k2] = 1; if (catNorm(k2) === a) label = k2; }
+        });
+        out.push({ name: label || pair[0], n: sum });
+      } else {
+        used[k] = 1;
+        out.push({ name: k, n: +c[k] || 0 });
+      }
+    });
+    out.sort(function (x, y) { return y.n - x.n; });
+    return out;
+  }
+  function offersCatsAnswer() {
+    return loadCivic().catch(function () { return null; }).then(function () {
+      var m = catMerged();
+      if (!m || !m.length) return { blocks: [{ t: "p", v: "مش عندي الرقم ده دلوقتي." }], chips: ["العروض", "أرخص لبن", "إيه الموقع ده؟"] };
+      var top = m.slice(0, 8);
+      var txt = top.map(function (x) { return x.name + " " + fmt(x.n); }).join(" · ");
+      var rows = (COUNTS && COUNTS.offers_rows != null) ? fmt(+COUNTS.offers_rows) : null;
+      var prods = (COUNTS && COUNTS.offers != null) ? fmt(+COUNTS.offers) : null;
+      var line = (rows && prods) ? ("الأعداد دي صفوف في فهرس العروض (" + rows + " صف)، والمنتجات المختلفة " + prods + " صنف.") : "";
+      return { blocks: [{ t: "p", v: "أكبر الأقسام: " + txt + "." }, { t: "p", v: line }], chips: ["أرخص لبن", "الملابس", "شقة إيجار"] };
+    });
+  }
+  function offersCatOneAnswer(t) {
+    return loadCivic().catch(function () { return null; }).then(function () {
+      var m = catMerged();
+      if (!m || !m.length) return { blocks: [{ t: "p", v: "مش عندي الرقم ده دلوقتي." }], chips: ["أقسام العروض"] };
+      var n = norm(t), hit = null;
+      m.forEach(function (x) { var xn = catNorm(x.name); if (xn && n.indexOf(xn) > -1) hit = x; });
+      if (!hit) {
+        CAT_ALIAS.forEach(function (p) { if (!hit && (n.indexOf(catNorm(p[0])) > -1 || n.indexOf(catNorm(p[1])) > -1)) { var xn = catNorm(p[0]); m.forEach(function (x) { if (catNorm(x.name) === xn) hit = x; }); } });
+      }
+      if (!hit) return { blocks: [{ t: "p", v: "مش عندي الرقم ده." }], chips: ["أقسام العروض"] };
+      return { blocks: [{ t: "p", v: "قسم «" + hit.name + "» فيه " + fmt(hit.n) + " صف في فهرس العروض." }], chips: ["أرخص لبن", "أقسام العروض"] };
+    });
   }
 
   function donationsAnswer() {
@@ -2009,6 +2067,8 @@
     }
     if (intent === "used") { S.intent = "used"; return usedAnswer(t); }
     if (intent === "donations") return donationsAnswer();
+    if (intent === "offers_cats") return offersCatsAnswer();
+    if (intent === "offers_cat_one") return offersCatOneAnswer(t);
     if (intent === "clothes") return clothesAnswer();
     if (intent === "offers") {
       if (!cleanQuery(t) && !prefs.lastOfferQ) return Promise.resolve({ ask: "product", p: "بتدور على إيه؟ اكتب اسم الصنف وأنا أدور في " + offersCountText() + " صنف.", chips: ["لبن", "زيت", "مرتبة", "منظفات", "شاحن"] });

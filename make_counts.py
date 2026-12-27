@@ -49,6 +49,29 @@ for r in sr:
     elif isinstance(r, dict): c = r.get('category')
     if c: _cats[str(c)] = _cats.get(str(c), 0) + 1
 if _cats: out['offers_categories'] = _cats
+# نسخة مدمجة: صفوف + منتجات مختلفة لكل تصنيف (المفتاحين بصيغتين = تصنيف واحد)
+if sr:
+    _SYN = {'clothes':'ملابس','shoes':'أحذية','accessories':'إكسسوارات','bags':'شنط'}
+    _agg = {}
+    _seen = {}
+    for r in sr:
+        if isinstance(r, (list, tuple)) and len(r) > 2:
+            nm, st, cat = r[0], r[1], r[2]
+        elif isinstance(r, dict):
+            nm, st, cat = r.get('name'), r.get('store'), r.get('category')
+        else:
+            continue
+        if not cat: continue
+        c = _SYN.get(str(cat).strip(), str(cat).strip())
+        a = _agg.setdefault(c, {'rows': 0, 'products': 0, 'keys': []})
+        a['rows'] += 1
+        if str(cat).strip() not in a['keys']: a['keys'].append(str(cat).strip())
+        key = (c, norm(nm or ''))
+        if key not in _seen:
+            _seen[key] = 1
+            a['products'] += 1
+    if _agg:
+        out['offers_categories_merged'] = {k: {'rows': v['rows'], 'products': v['products'], 'keys': v['keys']} for k, v in sorted(_agg.items(), key=lambda kv: -kv[1]['rows'])}
 
 # مقارنة: صفوف فريدة بعد تطبيع الاسم/الحجم/الوحدة
 cr = (L('cross.json') or {}).get('rows') or []

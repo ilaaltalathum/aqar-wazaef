@@ -223,21 +223,29 @@ html body #prayerBar #clockDate{font-size:10px !important;padding:0 6px !importa
   .seasonline{font-size:.72rem;line-height:1.5;font-weight:700;opacity:.92;margin:2px 0 0;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   @media(max-width:380px){ .seasonline{font-size:.68rem;letter-spacing:-.1px} .clockdate{font-size:.72rem} }
   .dscrim{position:fixed;inset:0;background:rgba(4,32,30,.55);z-index:340}
-  .dsheet{position:fixed;inset-inline:0;inset-block-end:0;z-index:350;display:flex;justify-content:center;padding:0 8px calc(10px + env(safe-area-inset-bottom))}
+  .dsheet{position:fixed;inset-inline:0;inset-block-end:0;z-index:350;display:flex;justify-content:center;
+    /* مسافة للشريط السفلي العايم عشان الكارت مايلبسش عليه */
+    padding:0 8px calc(76px + env(safe-area-inset-bottom))}
   .dsheet[hidden]{display:none}
-  .dcard{width:100%;max-width:440px;background:var(--card,#fff);color:var(--ink,#123);border:1px solid var(--line,#dde);border-radius:16px;box-shadow:0 24px 60px -24px rgba(0,0,0,.5);padding:12px 12px 10px}
+  .dcard{width:100%;max-width:440px;background:var(--card,#fff);color:var(--ink,#123);border:1px solid var(--line,#dde);border-radius:16px;box-shadow:0 24px 60px -24px rgba(0,0,0,.5);padding:12px 12px 10px;
+    /* كان بيكبر لفوق ويطلع بره الشاشة (زرار الإغلاق كان يختفي) */
+    max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .dcard .dhead{position:sticky;top:0;z-index:2;background:inherit;padding-bottom:6px}
   .dhead{display:flex;align-items:center;gap:8px;margin:0 0 6px}
   .dtitle{font-weight:900;font-size:.95rem;flex:1 1 auto}
   .dclose{border:0;background:transparent;color:inherit;font-size:1rem;width:34px;height:34px;border-radius:10px;cursor:pointer}
   .drow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 2px;border-top:1px dashed var(--line,#dde);font-family:inherit;font-size:.85rem;color:inherit;background:transparent;border-inline:0;border-block-end:0;width:100%;text-align:start}
   .drow:first-of-type{border-top:0}
-  .dbtn{cursor:pointer;border-radius:10px}
-  .dbtn[aria-pressed="true"]{background:rgba(15,118,110,.14)}
+  .dbtn{cursor:pointer;border-radius:10px;outline:none}
+  .dbtn:focus{outline:none}
+  .dbtn:focus-visible{outline:2px solid var(--brand,#0a7c5a);outline-offset:-2px}
+  .dbtn[aria-pressed="true"]{background:rgba(15,118,110,.14);box-shadow:inset 0 0 0 1px rgba(15,118,110,.18)}
+  .drow.dbtn{padding-inline:8px;margin-inline:0}
   .dbtn:active{background:rgba(15,118,110,.22)}
   .dk{font-weight:800;opacity:.75;flex:0 0 auto}
   .dv{font-weight:900;font-variant-numeric:tabular-nums;text-align:end}
   .dsep{height:1px;background:var(--line,#dde);margin:6px 0}
-  .dhlist{display:flex;flex-direction:column;gap:4px;max-height:190px;overflow:auto;margin:2px 0 0;padding-inline-end:6px}
+  .dhlist{display:flex;flex-direction:column;gap:4px;margin:2px 0 0;padding-inline-end:6px}
   .dhrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.8rem;padding:4px 2px;border-top:1px dashed var(--line,#dde)}
   .dhrow b{font-weight:900}
   .dhrow span{opacity:.82;font-variant-numeric:tabular-nums;flex:0 0 auto}
@@ -1052,7 +1060,7 @@ html[data-theme="dark"] #mushafSec .mf-arrow{background:rgba(20,20,20,.8);color:
 #hdrPop .hp-src{font-size:.7rem;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
 @media(max-width:520px){#hdrPop{left:8px!important;right:8px!important;width:auto!important}}
 /* بانل الذهب/البنزين/العملة: تحت الهيدر مش فوقه */
-#hdrPop{top:calc(var(--hdrh, 52px) + 8px)!important;max-height:calc(100vh - var(--hdrh, 52px) - 24px)}
+#hdrPop{top:calc(var(--hdr-h, 52px) + 8px)!important;max-height:calc(100vh - var(--hdr-h, 52px) - 24px)}
 #goldSheet{position:fixed;inset:0;z-index:320;background:rgba(6,20,18,.55);display:none;align-items:flex-end;justify-content:center;padding:0}
 #goldSheet.open{display:flex}
 #goldSheet .gBox{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:18px 18px 0 0;padding:12px 12px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -18px 40px -22px rgba(0,0,0,.6)}

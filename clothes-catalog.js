@@ -206,7 +206,33 @@
     if(more){ more.hidden = (list.length<=SHOWN) && !(FEED.on && FEED.next<FEED.files.length); }
   }
   function paint(){ writeURL(); render(); activeChips(); cards(); }
+  var LOADING=null, LASTERR=null;
   function load(){
+    /* تحميل واحد في المرة، والفشل بيتسجل بدل ما يختفي */
+    if(LOADED) return Promise.resolve();
+    if(LOADING) return LOADING;
+    LOADING = _loadOnce().then(function(r){ LOADING=null; return r; }, function(e){ LOADING=null; LASTERR=e||'unknown'; throw e; });
+    return LOADING;
+  }
+  /* الحارس: التاب مفتوح و#ccBody فاضي → نعيد النداء لحد ٣ مرات، وبعدها نكتب السبب في الكونسول */
+  function ensure(tries){
+    tries=tries||0;
+    var host=document.getElementById('ccBody');
+    if(host && host.children.length>0) return Promise.resolve(true);
+    return Promise.resolve(load()).catch(function(e){ LASTERR=e||LASTERR; })
+      .then(function(){
+        return new Promise(function(res){
+          setTimeout(function(){
+            var h=document.getElementById('ccBody');
+            if(h && h.children.length>0) return res(true);
+            if(tries<2) return res(ensure(tries+1));
+            try{ console.error('[clothes] #ccBody empty after '+(tries+1)+' tries · LOADED='+LOADED+' · err='+LASTERR); }catch(e){}
+            res(false);
+          },900);
+        });
+      });
+  }
+  function _loadOnce(){
     if(LOADED) return Promise.resolve();
     var b=encodeURIComponent(document.documentElement.getAttribute('data-build')||'');
     return fetch('clothes/feed/index.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
@@ -220,7 +246,8 @@
           stores:(ix.shops||[]).map(function(s){ return {k:s.key,ar:s.key,en:s.key,count:s.count,ok:false}; }),
           total:ix.total||0, brandTotals:ix.brand_counts_total||{}, sizeTotals:ix.sizes||[],
           sizeNo:(ix.size_counts_total&&ix.size_counts_total.without_size)||0};
-        return feedNext().then(function(){ if(!DATA.offers.length) throw 0; SHOWN=FEED.per; LOADED=true; readURL(); paint(); });
+        /* ٦٠ كارت أول ما يفتح (مش ١٠٠٠) — «شوف المزيد» بيزوّد. الرسم بـ١٠٠٠ كارت كان بيعمل DOM ٢٦ ألف عنصر */
+        return feedNext().then(function(){ if(!DATA.offers.length) throw 0; SHOWN=Math.min(60,FEED.per); LOADED=true; readURL(); paint(); });
       })
       .catch(function(){
         return fetch('clothes/catalog.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
@@ -239,7 +266,7 @@
     SHOWN+= (FEED.on?FEED.per:60); cards();
   };
   var clr=document.getElementById('ccClear');
-  if(clr) clr.onclick=function(){ ['g','c','b','s','sz','pr','d','dl'].forEach(function(k){ F[k]='all'; }); SHOWN=(FEED.on?FEED.per:60); paint(); };
+  if(clr) clr.onclick=function(){ ['g','c','b','s','sz','pr','d','dl'].forEach(function(k){ F[k]='all'; }); SHOWN=(FEED.on?Math.min(60,FEED.per):60); paint(); };
   var open=document.getElementById('ccFiltersBtn');
   if(open) open.onclick=function(){ var w=document.getElementById('ccFilters'); if(!w) return; var vis=w.style.display!=='none'; w.style.display=vis?'none':'block'; open.setAttribute('aria-expanded',vis?'false':'true'); };
   /* التاب واحد دلوقتي واسمه clothes — الربط القديم على fashion بقى ميت */
@@ -307,4 +334,5 @@
   var _det=document.getElementById('ccBrands');
   if(_det){ _det.addEventListener('toggle',function(){ if(_det.open) catLoad(); }); }
   window.__ccLoad=load;
+  window.__ccEnsure=ensure;
 })();
