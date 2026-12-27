@@ -44,6 +44,12 @@
     });
     return o;
   }
+  function setIntro(){
+    var el=document.getElementById('dnIntro'); if(!el) return;
+    el.innerHTML = isEn()
+      ? 'Charities with official donation channels. <b>No payment happens on this site</b> — every button leads to the organisation\'s own channel.'
+      : 'جهات خيرية بطرق التبرع الرسمية. <b>مفيش أي دفع من الموقع</b> — كل زرار بيودّي على قناة الجهة نفسها.';
+  }
   function card(e){
     if(e.verified===false) e.v=false;
     var c=el('article','card dnc'+(e.v?'':' unv'));
@@ -96,6 +102,7 @@
   function render(){
     if(!DATA) return;
     var secs=[['all',T('الكل','All')],['sharia',T('الجمعية الشرعية','Sharia association')],['assoc',T('جمعيات ومؤسسات','Charities')],['orphans',T('دور أيتام','Orphanages')],['posts',T('بوستات موثقة','Verified posts')]];
+    setIntro();
     var sb=document.getElementById('dnSecs'); if(sb){ sb.innerHTML='';
       secs.forEach(function(s){
         var n=DATA.entities.filter(function(e){ return s[0]==='all'?true:e.cat===s[0]; }).length;
