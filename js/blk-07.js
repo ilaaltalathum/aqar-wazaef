@@ -925,12 +925,12 @@
         if(cb){ nm=String(cb.textContent||"").split("—")[0].replace(/\s*\([^)]*\)\s*$/,"").trim() || key.replace(/_/g," "); }
         else nm=key.replace(/_/g," ");
       }
-      if(m) m.textContent=nm+" · "+n+" ذكر";
+      if(m) m.textContent=nm+" · "+ar(n)+" ذكر";
     }
     function mk(key,label,n){
       var b=document.createElement("button"); b.type="button"; b.className="chip"; b.setAttribute("role","tab");
       b.setAttribute("data-sec",key); b.style.whiteSpace="nowrap";
-      b.textContent=label+(n!=null?(" ("+n+")"):"");
+      b.textContent=label+(n!=null?(" ("+ar(n)+")"):"");   /* عربي من أول frame */
       b.onclick=function(){ show(key); };
       bar.appendChild(b); return b;
     }

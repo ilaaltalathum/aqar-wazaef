@@ -643,7 +643,7 @@
       if(x.chapter && String(x.chapter).trim() && !duaSameTitle(_dt2,{text:x.chapter})) c.appendChild(el("div","posted","الباب: "+x.chapter));
       var clamped=(x.text||"").length>120;
       if(x.source) c.appendChild(el("div","posted","المصدر: "+x.source));
-      if(x.takhrij) c.appendChild(el("div","posted","التخريج: "+x.takhrij));
+      if(x.takhrij) c.appendChild(el("div","posted","التخريج — "+String(x.takhrij||"").replace(/^\s*الآيات\s*:\s*/,"الآيات — ")));
       if(x.virtue_masri) c.appendChild(el("div","posted","الفضل: "+x.virtue_masri));   /* بس لو موجود */
       if(x.meaning_masri){ var mm=el("div","posted","بالمصري: "+x.meaning_masri); c.appendChild(mm); }
       body.appendChild(c);

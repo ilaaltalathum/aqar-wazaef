@@ -434,7 +434,7 @@
       + '  </div>'
       + '  <div class="qr-page">'
       + '    <div class="qr-pagehead"><span id="qrPageSurah">—</span><span class="pn" id="qrPageNum">—</span></div>'
-      + '    <div class="qr-zoom"><button class="qr-btn" id="qrZoomOut" type="button">− تصغير</button><span id="qrZoomLbl">١٠٠٪</span><button class="qr-btn" id="qrZoomIn" type="button">+ تكبير</button></div>'
+      + '    <div class="qr-zoom"><button class="qr-btn" id="qrZoomOut" type="button">− تصغير</button><span id="qrZoomLbl" dir="ltr">١٠٠٪</span><button class="qr-btn" id="qrZoomIn" type="button">+ تكبير</button></div>'
       + '    <div class="qr-imgwrap"><div class="st" id="qrPageSt">بيتحمّل…</div><img id="qrPageImg" alt="صفحة المصحف" decoding="async" style="visibility:hidden"></div>'
       + '    <div class="qr-pagenav">'
       + '      <button class="qr-btn" id="qrPageNext" type="button">‹ اللي بعدها</button>'
