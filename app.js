@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1932-6b296e";
+  var BUILD = "2026-12-27-1936-f0389a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6191,7 +6191,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       try{ document.body.classList.toggle("aq-quran-open", state.tab==="quran"); }catch(e){}
       if(state.tab==="gold"){ renderGold(); }
       if(state.tab==="jewel"){ renderJewel(state.jewelCat||"all"); }
-      if(state.tab==="clothes"){ renderClothes(state.gender||"all"); }
+      if(state.tab==="clothes"||state.tab==="fashion"){ renderClothes(state.gender||"all"); }   /* البانل واحد: fashion */
       if(state.tab==="shoes"){ try{ (window.skelInto||function(){})(document.getElementById("shoesBody")); }catch(e){} renderShoes(state.gender||"all"); }
       if(state.tab==="housing"){ renderHousing(state.housingMode||"auto"); }
       if(state.tab==="govjobs"){ renderGovJobs(state.govMode||"all"); }
