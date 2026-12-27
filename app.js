@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1237-d23e5a";
+  var BUILD = "2026-12-27-1238-137483";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -817,6 +817,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var any=APT_FKEYS.some(function(k){ return APTF[k]!=="all"; });
     return !!(state.selectedAreas.length || state.subAreas.length || (state.priceBand&&state.priceBand!=="all") || (state.ppmBand&&state.ppmBand!=="all") ||
       state.prMin!=null || state.prMax!=null || state.szMin!=null || state.szMax!=null ||
+      (state.aptKind && state.aptKind!=="all") ||
       (typeof FXAPT!=="undefined" && FXAPT.anySmart()) || any || (state.q&&state.q.trim()));
   }
   // ---- faceted filter tree (data-driven, counts = union in group, intersect across groups) ----
