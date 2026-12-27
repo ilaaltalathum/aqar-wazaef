@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0916-4632f1";
+  var BUILD = "2026-12-27-0917-915b12";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1472,11 +1472,19 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     return {text:txt, cls:(m<60?"fresh":(m<360?"warm":"stale"))};
   }
   var PHC=["#0f766e","#b45309","#7c3aed","#be123c","#1d4ed8","#4d7c0f","#a21caf","#0e7490"];
+  /* صور العروض بتيجي من CDN المتاجر بأحجامها الأصلية (511KB لصورة كارت صغير).
+     shopify بيدعم ?width= — بنطلب مقاس الكارت بدل الأصل. الأصل نفسه مش بيتغيّر. */
+  function thumbUrl(u,w){
+    try{ if(/cdn\.shopify\.com\//i.test(u)) return u + (u.indexOf("?")>=0?"&":"?") + "width=" + w; }catch(e){}
+    return u;
+  }
+  window.__thumbUrl=thumbUrl;
   function offerThumb(o){
     var letter=String(o.item||"?").trim().charAt(0)||"?";
     if(o.img){
       var im=document.createElement("img");
-      im.className="othumb"; im.src=o.img; im.alt=""; im.loading="lazy"; im.decoding="async"; im.setAttribute("referrerpolicy","no-referrer");
+      im.className="othumb"; im.src=thumbUrl(o.img,360); im.alt=""; im.loading="lazy"; im.decoding="async"; im.setAttribute("referrerpolicy","no-referrer");
+      try{ if(/cdn\.shopify\.com\//i.test(o.img)){ im.srcset=thumbUrl(o.img,360)+" 360w, "+thumbUrl(o.img,720)+" 720w"; im.sizes="(max-width:520px) 45vw, 160px"; } }catch(e){}
       im.onerror=function(){ var fb=phBlock(letter); if(this.parentNode) this.parentNode.replaceChild(fb,this); };
       return im;
     }
