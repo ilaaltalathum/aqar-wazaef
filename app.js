@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0644-8d8eda";
+  var BUILD = "2026-12-27-0644-b616fd";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2603,7 +2603,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(tryN<2){ return new Promise(function(res){ setTimeout(res,900); }).then(function(){ return loadJson(f,tryN+1); }); }
         throw e;
       });
-    if(tryN===0){ JSONCACHE[f]=pr; pr.catch(function(){ delete JSONCACHE[f]; }); }
+    if(tryN===0){ JSONCACHE[f]=pr; pr.catch(function(){ delete JSONCACHE[f]; });
+      try{ window.__LQ_JSON=window.__LQ_JSON||{}; window.__LQ_JSON[f]=pr; pr.catch(function(){ try{ delete window.__LQ_JSON[f]; }catch(e){} }); }catch(e){} }
     return pr;
   }
   function metaLine(elId, asOf, src, url, readAt){
@@ -5204,7 +5205,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     /* (اتشال من أول تحميل — بيتحمّل لما التاب يتفتح) */
     fetch("gov-housing.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
       .then(function(j){ var n=(j.items||[]).length; if(n>0){TOTAL.housing=TABTOTAL.housing=n;} updateTabCounts(); }).catch(function(){});
-    fetch("courses.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
+    loadJson("courses.json")
       .then(function(j){ var n=(Array.isArray(j)?j:(j.items||[])).length; if(n>0){TOTAL.courses=TABTOTAL.courses=n;} updateTabCounts(); }).catch(function(){});
   }
   function filterState(){

@@ -126,6 +126,7 @@
   function fetchJSON(name, onProgress) {
     if (D.cache[name]) return Promise.resolve(D.cache[name]);
     if (D.pending[name]) return D.pending[name];
+    try { if (window.__LQ_JSON && window.__LQ_JSON[name]) return window.__LQ_JSON[name]; } catch (e) {}
     var bust = url(name) + "&cb=" + (++CBSEQ) + Date.now().toString(36);
     D.pending[name] = withT(fetch(bust, { cache: "force-cache" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
