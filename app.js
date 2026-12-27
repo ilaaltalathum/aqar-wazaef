@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2235-6dd7ec";
+  var BUILD = "2026-12-27-2239-fad74a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5599,6 +5599,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       else if(typeof COUNTS[k]==="number"&&COUNTS[k]>0){ n=COUNTS[k]; }
       else { n=(typeof TOTAL[k]==="number"&&TOTAL[k]>0)?TOTAL[k]:TABTOTAL[k]; }
       var cn=a.querySelector(".scnt"); if(!cn) return;
+      /* الرقم المفرد (٥) بيتقري صفر على البلاطة الصغيرة — بنضيف وحدة صغيرة جنبه */
+      var UNIT={housing:["إعلان","listings"],govjobs:["وظيفة","jobs"],courses:["كورس","courses"],initiatives:["مبادرة","initiatives"],health:["خدمة","services"],jewel:["قطعة","pieces"],shoes:["موديل","styles"]};
+      var setCnt=function(txt,unit){
+        cn.textContent=String(txt);
+        if(unit){ var u=document.createElement("span"); u.className="scntu"; u.textContent=" "+unit;
+          u.style.cssText="font-size:.62em;font-weight:700;opacity:.85"; cn.appendChild(u); }
+      };
       if(typeof n==="number"&&n===0){ cn.textContent=(window.__isEn())?"Empty":"فاضي"; return; }
       if(typeof n!=="number"||(n<=0&&k!=="fav")){
         /* آخر حل: رقم عدّاد التاب نفسه لو موجود */
@@ -5609,7 +5616,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(pn){ var nc=pn.querySelectorAll('article.card').length; if(!nc) nc=pn.querySelectorAll('a.go').length; cn.textContent=fmt(nc); return; }
         cn.textContent=(k==="fav")?((window.__isEn())?"Empty":"فاضي"):(k==="used")?((window.__isEn())?"Search":"بحث"):"\u2014"; return;
       }
-      cn.textContent=(window.__isEn()&&typeof n==="number")?n.toLocaleString("en-US"):fmt(n);
+      var _un=UNIT[k]?((window.__isEn&&window.__isEn())?UNIT[k][1]:UNIT[k][0]):null;
+      setCnt((window.__isEn()&&typeof n==="number")?n.toLocaleString("en-US"):fmt(n), (typeof n==="number"&&n<10)?_un:null);
     });
   }
   window.__syncWall=syncWallCounts;
