@@ -73,11 +73,18 @@
       .then(function(j){ CACHE[cc]=j; CUR=j; buildFilters(); render(); })
       .catch(function(){ if(box){ box.innerHTML=''; box.appendChild(el('div','phempty','البيانات مش راضية تنزل. جرّب تاني.')); } });
   }
+  function msg(t){ var m=document.getElementById('phNearMsg'); if(m){ m.textContent=t||''; m.hidden=!t; } }
   function near(){
-    if(!navigator.geolocation) return;
+    if(!navigator.geolocation){ msg('المتصفح مش بيدعم تحديد الموقع — اختار المحافظة من الفلتر.'); return; }
+    msg('بنجيب موقعك…');
     navigator.geolocation.getCurrentPosition(function(p){
-      NEAR={lat:p.coords.latitude,lng:p.coords.longitude}; SHOWN=60; render();
-    },function(){ NEAR=null; },{maximumAge:60000,timeout:8000});
+      NEAR={lat:p.coords.latitude,lng:p.coords.longitude}; SHOWN=60;
+      msg('مرتب بالأقرب لموقعك — '+num(recs().filter(function(r){return has(r.lat)&&has(r.lng);}).length)+' صيدلية عندها إحداثيات في الدولة دي.');
+      render();
+    },function(err){
+      NEAR=null;
+      msg(err&&err.code===1 ? 'مرفوض الوصول لموقعك — اختار المحافظة من الفلتر بدل كده.' : 'مش قادر أحدد موقعك دلوقتي — اختار المحافظة من الفلتر.');
+    },{maximumAge:60000,timeout:8000});
   }
   function show(on){
     var sec=document.getElementById('phSec'); if(!sec) return;
