@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2118-332f1b";
+  var BUILD = "2026-12-27-2122-af58e9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1935,7 +1935,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     else {
       pr.appendChild(document.createTextNode(fmtMoney(o.price)));
       if(o.old && o.old>o.price){ var od=el("span","old"); od.appendChild(document.createTextNode(fmtMoney(o.old))); pr.appendChild(od); }
-      if(o.disc){ var ds=el("span","disc",(window.__isEn&&window.__isEn())?"off ":"خصم "); ds.appendChild(bdi(fmt(o.disc)+"٪")); pr.appendChild(ds); }
+      if(o.disc){ var ds=el("span","disc",(window.__isEn&&window.__isEn())?"off ":"خصم "); ds.appendChild(bdi(fmt(o.disc)+((window.__isEn&&window.__isEn())?"%":"٪"))); pr.appendChild(ds); }
     }
     r.appendChild(pr);
     if(!o.priceHold && !o.ref && o.skind!=="ref"){
@@ -5090,8 +5090,20 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     set("goSearchG","btn.search"); set("refreshLabel","btn.refresh");
     var _rl=$("refreshLabel"); if(_rl && LANG==="ar") _rl.textContent="تحديث البيانات"; /* keep single-refresh label */
     set("qg","ph.stores","placeholder"); set("qj","ph.jobs","placeholder"); set("qused","ph.used","placeholder"); set("qcmp","ph.cmp","placeholder");
+    set("qo","ph.offers","placeholder");
     set("medQ","ph.med","placeholder"); set("newsQ","ph.news","placeholder");
     set("goalBtn","btn.goal");
+    /* زرا «الأقسام» في الهيدر و«الأقسام ▴» في الشريط: نصوص HTML ثابتة، بنبدّل النص بس */
+    try{
+      var _enS=(LANG==="en");
+      document.querySelectorAll("#hdrBackCardsTop,#hdrBackCards").forEach(function(b){
+        [].forEach.call(b.childNodes,function(nd){
+          if(nd.nodeType===3 && nd.textContent.trim()==="الأقسام") nd.textContent=_enS?" Sections ":" الأقسام ";
+        });
+      });
+      var _sb=document.getElementById("secback");
+      if(_sb) _sb.textContent=_enS?"Sections ▴":"الأقسام ▴";
+    }catch(e){}
     var lb=$("langBtn");
     if(lb){ lb.textContent=(LANG==="en")?(d["btn.langToAr"]||"عربي"):(d["btn.langToEn"]||"English"); lb.title=(LANG==="en"?"العربية":"English"); }
     var ln=$("langNote"); if(ln){ ln.hidden=(LANG!=="en"); }
