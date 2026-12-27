@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1238-788339";
+  var BUILD = "2026-12-27-1243-86ed5e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -943,7 +943,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(state._aptRetry<3){
         state._aptRetry++;
         box.innerHTML="";
-        var wt=el("div","empty","بيحمّل الشقق… (محاولة "+state._aptRetry+" من ٣)");
+        var wt=el("div","empty","بيحمّل الشقق…");
         box.appendChild(wt);
         setTimeout(function(){ try{ if(typeof load==="function") load({silent:true}); }catch(e){} }, 900*state._aptRetry);
         if($("aptsEmpty")) $("aptsEmpty").hidden=true;
@@ -972,7 +972,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       defs.forEach(function(d){
         var b=document.createElement("button"); b.type="button";
         b.className="chip"+((state.aptKind||"all")===d.k?" active":"");
-        b.textContent=window.__tr(d.l)+" "+(window.__isEn()?Number(cnt[d.k]||0).toLocaleString("en-US"):fmt(cnt[d.k]||0));
+        var _cl=(all.length? (window.__isEn()?Number(cnt[d.k]||0).toLocaleString("en-US"):fmt(cnt[d.k]||0)) : "\u2026");
+        b.textContent=window.__tr(d.l)+" "+_cl;
         b.onclick=function(){ state.aptKind=d.k; state.aptShown=24; renderApts(); };
         host.appendChild(b);
       });
