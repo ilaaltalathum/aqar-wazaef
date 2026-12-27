@@ -1250,3 +1250,12 @@ html[data-clock-skin="11"],html[data-clock-skin="13"] .clkface{width:240px;heigh
 #skRing{display:none}
 #skRing text{font-family:inherit;font-weight:800}
 </style>
+/* ديسكتوب: الوقت والتاريخ نص عادي في شريط الصلاة، من غير مربعات — وزر تشغيل الأذان يتشال (الموبايل زي ما هو) */
+@media(min-width:768px){
+  #prayerBar #pbClock,#prayerBar #clockDate,#prayerBar #pbDate{
+    border:0!important;background:transparent!important;box-shadow:none!important;
+    padding:0!important;border-radius:0!important;min-height:0!important;height:auto!important;
+  }
+  #prayerBar #pbClock:hover,#prayerBar #pbDate:hover,#prayerBar #clockDate:hover{background:transparent!important}
+  #prayerBar #pbPlay{display:none!important}
+}
