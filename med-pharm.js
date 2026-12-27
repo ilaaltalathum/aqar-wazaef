@@ -56,7 +56,9 @@
     if(sel){
       sel.innerHTML='';
       var o0=document.createElement('option'); o0.value='all'; o0.textContent='كل المحافظات'; sel.appendChild(o0);
-      ((CUR&&CUR.meta&&CUR.meta.admin1_names)||[]).forEach(function(n){ var o=document.createElement('option'); o.value=n; o.textContent=n; sel.appendChild(o); });
+      var c=(IDX&&IDX.countries||[]).filter(function(x){return x.cc===CC;})[0]||{};
+      var names=(c.admin1_names)||(CUR&&CUR.meta&&CUR.meta.admin1_names)||[];
+      names.forEach(function(n){ var o=document.createElement('option'); o.value=n; o.textContent=n; sel.appendChild(o); });
       sel.value='all'; A1='all';
     }
   }
