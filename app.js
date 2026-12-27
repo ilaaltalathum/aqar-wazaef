@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0055-188f05";
+  var BUILD = "2026-12-28-0057-b8ee9f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1873,7 +1873,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
             (list||[]).forEach(function(x){
               var k=(x.store||"")+"|"+(x.item||"");
               if(skip[k]) return;
-              if(typeof x.pct!=="number" || Math.abs(x.pct)<30) return;
+              if(typeof x.pct!=="number" || Math.abs(x.pct)<10) return;   /* الملف ١٠٪ — العتبة ٣٠ كانت بتسقط كل الصفوف */
               PCH[k]={pct:x.pct, before:x.before, after:x.after};
             });
             PCH_READY=true;
@@ -6453,6 +6453,26 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       }
     }
     if(!h) return;
+    /* لينك مباشر للملابس: #clothes أو #fashion لازم يفعّل panel-fashion (كان بيسيب panel-apts ظاهر) */
+    if(h==="clothes"||h==="fashion"){
+      var pf=document.getElementById("panel-fashion");
+      if(pf){
+        window.__routeDone=true;
+        var tb=document.querySelector('.tab[data-tab="clothes"]')||document.querySelector('.tab[data-tab="fashion"]');
+        if(tb){ tb.click(); }
+        setTimeout(function(){
+          try{
+            var p2=document.getElementById("panel-fashion");
+            if(p2) p2.hidden=false;
+            ["apts","offers","jobs"].forEach(function(k){ var o=document.getElementById("panel-"+k); if(o) o.hidden=true; });
+            document.documentElement.removeAttribute("data-home"); document.body.classList.remove("wallmode");
+            try{ if(window.__ccEnsure) window.__ccEnsure(); }catch(e){}
+            if(location.hash!=="#clothes") history.replaceState(null,"","#clothes");
+          }catch(e){}
+        },120);
+        return;
+      }
+    }
     tries=tries||0;
     if(document.querySelector('.tab[data-tab="'+h+'"]')){ window.__routeDone=true; goTab(h); return; }
     /* تاب بيتبني من سكربت خارجي (tv/quran/adhkar): نستنى لحد ١٢ ثانية قبل ما نستسلم */

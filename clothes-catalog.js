@@ -175,7 +175,8 @@
     list.sort(function(a,b){ return (b.d||0)-(a.d||0); });
     var meta=document.getElementById('ccMeta');
     var _tot=(list.length<DATA.offers.length)?list.length:((FEED.on&&DATA.total)?DATA.total:list.length);
-    if(meta) meta.textContent=T('بتشوف ','Showing ')+fmt(Math.min(SHOWN,list.length))+T(' من ',' of ')+fmt(_tot)+T(' عرض',' offers');
+    /* الرقم الكبير صفوف (نفس المنتج في أكتر من متجر) — بنقولها صريحة بدل ما تضلّل */
+    if(meta) meta.textContent=T('بتشوف ','Showing ')+fmt(Math.min(SHOWN,list.length))+T(' من ',' of ')+fmt(_tot)+T(' صف',' rows');
     host.innerHTML='';
     list.slice(0,SHOWN).forEach(function(o){
       var c=el('article','card ccc');
