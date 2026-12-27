@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1719-4bd936";
+  var BUILD = "2026-12-27-1722-3fd39d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1840,6 +1840,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(o.unv){ var ub=el("span","badge unv","سعر غير مؤكد — مرجع تجميعي"); meta.appendChild(ub); }
     if(o.priceSource && /aggregator/i.test(String(o.priceSource))){ var agb=el("span","badge agg","سعر من موقع تجميع"); agb.title=String(o.priceSource); meta.appendChild(agb); }
     if(o.priceHold){ var hb=el("span","badge","السعر مش متحقق"); hb.title=String(o.priceHold); meta.appendChild(hb); }
+    /* سعر قديم بلا قراءة جديدة: يفضل معروض بتاريخه — مش بيتشال ومش بيتقدم كإنه سعر النهاردة */
+    if(!o.readAt && !o.priceHold && !o.priceUnavailable && !o.ref && o.price){
+      var _sb=el("span","badge",(window.__isEn&&window.__isEn())?("Old price — "+(o.seen?dateLabel(o.seen):"date unknown")):("سعر قديم — "+(o.seen?dateLabel(o.seen):"تاريخ غير معروف")));
+      _sb.style.cssText="background:#fef3c7;color:#92400e;font-weight:900";
+      meta.appendChild(_sb);
+    }
     if(o.priceUnavailable || o.priceUnconfirmedSince){
       var ub=el("span","badge unc","سعر غير مؤكد");
       ub.style.cssText="background:#fee2e2;color:#991b1b;font-weight:900;border:1px solid #fca5a5";
