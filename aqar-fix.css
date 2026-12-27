@@ -337,3 +337,15 @@ body.wallmode #swall .stile { min-height: 154px; }
   #lq-fab { transform: scale(.86); transform-origin: left bottom; bottom: 66px; }
   #lq-fab span { font-size: .82rem; }
 }
+
+/* ===== 2026-12-28: #fuelSheet كان ظاهر فاضي (position:static) وقاعدة css/app.css مش واصلة ===== */
+#fuelSheet{position:fixed;inset:0;z-index:320;display:none;align-items:flex-end;justify-content:center;padding:0;background:rgba(6,20,18,.55)}
+#fuelSheet.open{display:flex}
+#fuelSheet[hidden]{display:none!important}
+
+/* ===== 2026-12-28: صفوف الشيب كانت بتطلع برّه الشاشة على ٣٩٠ (body.scrollWidth 458) ===== */
+@media(max-width:899px){
+  .filters > .chips,#cmpStoreChips,#cmpChips,#ccChips{max-width:100%;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .filters > .chips::-webkit-scrollbar,#cmpStoreChips::-webkit-scrollbar,#cmpChips::-webkit-scrollbar{display:none}
+  .filters > .chips > .chip,#cmpStoreChips > .chip,#cmpChips > .chip{flex:0 0 auto}
+}

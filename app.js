@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0057-b8ee9f";
+  var BUILD = "2026-12-28-0104-f49c21";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1859,6 +1859,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     return wrap;
   }
   var PCH={}, PCH_READY=false;
+  /* مفتاح موحّد: المسافات الغريبة (nbsp) كانت بتخلي ٣ صفوف مش متطابقة */
+  function pchKey(store,item){ return String(store||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim()+"|"+String(item||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim(); }
   function loadPriceChanges(){
     if(PCH_READY) return Promise.resolve(PCH);
     return fetch("offers/price-changes-10pct.json?v="+encodeURIComponent(BUILD),{cache:"no-store"})
@@ -1867,11 +1869,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var skip={};
         return fetch("offers/truncation-fixes.json?v="+encodeURIComponent(BUILD),{cache:"no-store"})
           .then(function(r){ return r.ok? r.json() : []; })
-          .then(function(fx){ (fx||[]).forEach(function(x){ skip[(x.store||"")+"|"+(x.item||"")]=1; }); })
+          .then(function(fx){ (fx||[]).forEach(function(x){ skip[pchKey(x.store,x.item)]=1; }); })
           .catch(function(){})
           .then(function(){
             (list||[]).forEach(function(x){
-              var k=(x.store||"")+"|"+(x.item||"");
+              var k=pchKey(x.store,x.item);
               if(skip[k]) return;
               if(typeof x.pct!=="number" || Math.abs(x.pct)<10) return;   /* الملف ١٠٪ — العتبة ٣٠ كانت بتسقط كل الصفوف */
               PCH[k]={pct:x.pct, before:x.before, after:x.after};
@@ -1917,7 +1919,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       meta.appendChild(ub);
     }
     try{
-      var _pk=(o.store||"")+"|"+(o.item||"");
+      var _pk=pchKey(o.store,o.item);
       var _pc=PCH[_pk];
       if(_pc){
         var up=_pc.pct>0;

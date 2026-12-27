@@ -171,12 +171,25 @@
   }
   function cards(){
     var host=document.getElementById('ccBody'); if(!host) return;
+    /* حارس السباق: الزرار أو الرسم قبل ما الكتالوج يجهز كان بيرمي TypeError */
+    if(!DATA || !DATA.offers){
+      var mb0=document.getElementById('ccMore'); if(mb0){ mb0.disabled=true; mb0.hidden=false; mb0.textContent=T('بيحمّل الكتالوج…','Loading catalogue…'); }
+      return;
+    }
+    var mbx=document.getElementById('ccMore'); if(mbx) mbx.disabled=false;
     var list=DATA.offers.filter(function(o){ return pass(o); });
     list.sort(function(a,b){ return (b.d||0)-(a.d||0); });
     var meta=document.getElementById('ccMeta');
     var _tot=(list.length<DATA.offers.length)?list.length:((FEED.on&&DATA.total)?DATA.total:list.length);
     /* الرقم الكبير صفوف (نفس المنتج في أكتر من متجر) — بنقولها صريحة بدل ما تضلّل */
-    if(meta) meta.textContent=T('بتشوف ','Showing ')+fmt(Math.min(SHOWN,list.length))+T(' من ',' of ')+fmt(_tot)+T(' صف',' rows');
+    /* المنتجات الأول (اللي تهم الزائر) والصفوف جنبها — الرقم الكبير يبقى مفهوم مش مضلّل */
+    var _prods=(FEED.on && FEED.index && FEED.index.products) || (DATA && DATA.meta && DATA.meta.products) || 0;
+    if(meta){
+      var _shownTxt=T('بتشوف ','Showing ')+fmt(Math.min(SHOWN,list.length))+T(' من ',' of ');
+      meta.textContent = _prods
+        ? (_shownTxt+fmt(_prods)+T(' منتج',' products')+T(' · ',' · ')+fmt(_tot)+T(' صف',' rows'))
+        : (_shownTxt+fmt(_tot)+T(' صف',' rows'));
+    }
     host.innerHTML='';
     list.slice(0,SHOWN).forEach(function(o){
       var c=el('article','card ccc');
@@ -259,12 +272,15 @@
   var btn=document.getElementById('ccMore');
   if(btn) btn.onclick=function(){
     var self=this;
-    if(FEED.on && SHOWN>=DATA.offers.length && FEED.next<FEED.files.length){
+    /* دفعات ٦٠ زي العروض — قبل كده كانت الضغطة بتزود ١٠٠٠ كارت مرة واحدة */
+    if(!LOADED || !DATA || !DATA.offers){ self.disabled=true; load().then(function(){ self.disabled=false; render(); cards(); }).catch(function(){ self.disabled=false; }); return; }
+    SHOWN+=60;
+    if(SHOWN>DATA.offers.length && FEED.on && FEED.next<FEED.files.length){
       self.disabled=true;
-      feedNext().then(function(ok){ self.disabled=false; if(ok){ SHOWN=DATA.offers.length; render(); cards(); } });
+      feedNext().then(function(ok){ self.disabled=false; if(ok){ render(); cards(); } });
       return;
     }
-    SHOWN+= (FEED.on?FEED.per:60); cards();
+    cards();
   };
   var clr=document.getElementById('ccClear');
   if(clr) clr.onclick=function(){ ['g','c','b','s','sz','pr','d','dl'].forEach(function(k){ F[k]='all'; }); SHOWN=(FEED.on?Math.min(60,FEED.per):60); paint(); };
