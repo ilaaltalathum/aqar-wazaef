@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1650-76ada7";
+  var BUILD = "2026-12-27-1652-6988a5";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -250,16 +250,30 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     return parts.join(" و");
   }
   /* رقم + اسم بالعربي الصح: ١ وظيفة / وظيفتين / ٥ وظائف / ١٢ وظيفة */
+  var PL_EN={"قطعة":"items","وظيفة":"jobs","مبادرة":"initiatives","عملة":"currencies","عرض":"offers","سنة":"years","خدمة":"services","خبر":"news","إعلان":"listings","إعلان صحي":"health listings","برنامج":"programmes","صيدلية":"pharmacies","جهة":"organisations","حذاء":"pairs","مستشفى":"hospitals","طبيب":"doctors"};
   function plNum(n,one,two,few,many){
     var t=Math.round(Number(n)||0);
+    if(window.__isEn&&window.__isEn()){
+      var u=PL_EN[many]||PL_EN[few];
+      if(!u) return fmt(t)+" "+many;
+      if(t===1) u=u.replace(/ies$/,'y').replace(/s$/,'');
+      return fmt(t)+" "+u;
+    }
     if(t===2) return two;
     if(t>=3&&t<=10) return fmt(t)+" "+few;
     return fmt(t)+" "+many;
   }
   function plAdj(n,twoAdj,adj){ return Math.round(Number(n)||0)===2?twoAdj:adj; }
   /* رقم + اسم بالعربي الصح: ١ وظيفة / وظيفتين / ٥ وظائف / ١٢ وظيفة */
+  var PL_EN={"قطعة":"items","وظيفة":"jobs","مبادرة":"initiatives","عملة":"currencies","عرض":"offers","سنة":"years","خدمة":"services","خبر":"news","إعلان":"listings","إعلان صحي":"health listings","برنامج":"programmes","صيدلية":"pharmacies","جهة":"organisations","حذاء":"pairs","مستشفى":"hospitals","طبيب":"doctors"};
   function plNum(n,one,two,few,many){
     var t=Math.round(Number(n)||0);
+    if(window.__isEn&&window.__isEn()){
+      var u=PL_EN[many]||PL_EN[few];
+      if(!u) return fmt(t)+" "+many;
+      if(t===1) u=u.replace(/ies$/,'y').replace(/s$/,'');
+      return fmt(t)+" "+u;
+    }
     if(t===2) return two;
     if(t>=3&&t<=10) return fmt(t)+" "+few;
     return fmt(t)+" "+many;
