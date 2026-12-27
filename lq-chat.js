@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.22";
+  var V = "1.23";
 
   var CFG = {
     name: "لاقي",
@@ -1848,8 +1848,11 @@
   function qLang(t) {
     var s = String(t || "");
     var ar = (s.match(/[\u0621-\u064A]/g) || []).length;
+    var arWords = (s.match(/[\u0621-\u064A]{2,}/g) || []).length;
     var la = (s.match(/[A-Za-z]/g) || []).length;
-    return (la > 0 && la >= ar) ? "en" : "ar";
+    /* فيه كلمة عربية حقيقية = السؤال عربي، إلا لو اللاتيني أغلب بكتير (٤×) */
+    if (arWords > 0 && ar >= 2) return (la > ar * 4) ? "en" : "ar";
+    return (la > 0) ? "en" : "ar";
   }
   function cnum(k) {
     return (COUNTS && COUNTS[k] != null && !isNaN(COUNTS[k])) ? fmt(+COUNTS[k]) : "not available right now";

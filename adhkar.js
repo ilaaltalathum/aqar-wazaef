@@ -411,6 +411,7 @@
     rem.querySelector(".adlb").textContent=isM?T("أذكار الصباح","Morning adhkar"):T("أذكار المساء","Evening adhkar");
     rem.setAttribute("aria-label",isM?"أذكار الصباح":"أذكار المساء");
     rem.classList.add("on");
+    try{ if(rem.dataset.aqdismiss!=="1" && (rem.style.display==="none"||!rem.style.display)) rem.style.display="inline-flex"; }catch(e){}
     if(key!==lastKey){
       lastKey=key;
       rem.classList.remove("pulse");

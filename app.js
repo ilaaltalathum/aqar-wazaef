@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2113-a4b92d";
+  var BUILD = "2026-12-27-2118-332f1b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8140,14 +8140,19 @@ try{window.__APPEND=Math.round(performance.now());}catch(e){}
       tk.insertAdjacentElement('afterend', el);
     }
     el.classList.add('aq-inflow');
-    var seen = false;
-    try { seen = sessionStorage.getItem('aq_adrem_seen') === '1'; } catch (e) {}
-    if (seen && !adhShown) { el.style.display = 'none'; return; }
-    el.style.display = 'flex';
+    /* «مش بيظهر» ≠ «اتقفل»: الشيب يظهر طول ما adhkar.js شايفه مستحق (كلاس on)
+       والقفل بس بإيد المستخدم (dataset.aqdismiss) — الـinline display:none القديم
+       كان بيخفي الشيب نهائي في تاني زيارة للجلسة حتى لو on موجود. */
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem('aq_adrem_dismissed') === '1'; } catch (e) {}
+    if (dismissed || el.dataset.aqdismiss === '1') { el.style.display = 'none'; return; }
+    el.style.display = el.classList.contains('on') ? 'inline-flex' : 'none';
     if (!adhShown) {
       adhShown = true;
-      try { sessionStorage.setItem('aq_adrem_seen', '1'); } catch (e) {}
-      el.addEventListener('click', function () { el.style.display = 'none'; });
+      el.addEventListener('click', function () {
+        el.style.display = 'none'; el.dataset.aqdismiss = '1';
+        try { sessionStorage.setItem('aq_adrem_dismissed', '1'); } catch (e) {}
+      });
     }
   }
   /* adhkar.js بيتحمّل بعد window.load فبيخلق #adRem متأخر — بنعيد الـdock
