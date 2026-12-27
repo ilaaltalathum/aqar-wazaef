@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1759-706ade";
+  var BUILD = "2026-12-27-1759-58fab1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3806,7 +3806,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(chips){ chips.innerHTML="";
         var _en=(window.__isEn&&window.__isEn())?true:false;
         [{k:"all",l:_en?"All":"الكل"},{k:"men",l:_en?"Men":"رجالي"},{k:"women",l:_en?"Women":"حريمي"},{k:"kids",l:_en?"Kids":"أطفالي"}].forEach(function(c){
-          var b=el("button","chip"+(gender===c.k?" active":""),c.l+fmt(cnt[c.k]||0));
+          var b=el("button","chip"+(gender===c.k?" active":""),c.l+" \u00b7 "+fmt(cnt[c.k]||0));
           b.type="button"; b.onclick=function(){ SHOES_SHOWN=60; state.gender=c.k; renderShoes(c.k); };
           chips.appendChild(b);
         });
