@@ -345,6 +345,12 @@
           var _nm=String(_op.textContent||"").replace(/\s*\([^)]*\)\s*$/,"").trim();
           _op.textContent=_nm+" ("+String(got.length).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];})+")";
         } }catch(e){}
+        /* لو النوع المختار مش موجود في البلد الجديدة، ارجع «الكل» بدل شاشة فاضية */
+        if(CURTAG){
+          var _has=false;
+          for(var _i=0;_i<got.length;_i++){ if(labelsOf(got[_i]).indexOf(CURTAG)>=0){ _has=true; break; } }
+          if(!_has){ CURTAG=""; try{ localStorage.setItem("aq_radio_tag",""); }catch(e){} }
+        }
         fillTags(); render();
       })
       .catch(function(){
