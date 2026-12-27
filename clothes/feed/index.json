@@ -875,5 +875,11 @@
 "key": "shestore",
 "count": 5
 }
-]
+],
+"ordering": "كل متجر موزّع بالتساوي على طول الفيد (positions proportional)",
+"variant_groups": {
+"groups": 2037,
+"items": 7014,
+"note": "variant_group = معرّف مشترك لمجموعة نفس العنوان+المتجر+السعر"
+}
 }
