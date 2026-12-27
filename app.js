@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1457-5dd29b";
+  var BUILD = "2026-12-27-1457-bb7b13";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6755,7 +6755,7 @@ var FXAPT=(function(){
     var line;
     if(EN){ line=(drawn<filtered)?("Showing "+num(drawn)+" of "+num(filtered)+" results"):(num(filtered)+" results"); if(filtered<total) line+=" · of "+num(total); }
     else {
-    if(drawn<filtered) line="بتشوف "+fmt(drawn)+" من "+fmt(filtered)+" نتيجة";
+    if(drawn<filtered) line=(window.__isEn&&window.__isEn())?("Showing "+fmt(drawn)+" of "+fmt(filtered)+" results"):("بتشوف "+fmt(drawn)+" من "+fmt(filtered)+" نتيجة");
     else line=fmt(filtered)+" نتيجة";
     if(filtered<total) line+=" · من أصل "+fmt(total);
     }
@@ -7330,7 +7330,7 @@ var FXSH=(function(){
       meta.textContent="";
       if(!total) meta.textContent="الأحذية لسه بتحمّل…";
       else if(!filtered) meta.textContent="مفيش نتايج — ٠ من "+fmt(allItems().length)+" حذاء";
-      else { var line=(drawn<filtered)?("بتشوف "+fmt(drawn)+" من "+fmt(filtered)+" حذاء متاح"):(fmt(filtered)+" حذاء متاح"); if(filtered<total) line+=" · الكتالوج "+fmt(total); meta.textContent=line; }
+      else { var _en2=(window.__isEn&&window.__isEn()); var line=_en2?((drawn<filtered)?("Showing "+fmt(drawn)+" of "+fmt(filtered)+" shoes"):(fmt(filtered)+" shoes available")):((drawn<filtered)?("بتشوف "+fmt(drawn)+" من "+fmt(filtered)+" حذاء متاح"):(fmt(filtered)+" حذاء متاح")); if(filtered<total) line+=(_en2?" · Catalogue ":" · الكتالوج ")+fmt(total); meta.textContent=line; }
     }
     var body=$("shoesBody");
     if(body && !document.querySelectorAll("#shoesBody .card").length && filtered===0 && total) renderEmpty(body);
