@@ -58,7 +58,7 @@
       '<div class="tvhead">' +
         '<div class="tvsub" role="tablist">' +
           '<button type="button" data-v="ch" class="on">القنوات</button>' +
-          '<button type="button" data-v="sp">الرياضة</button>' +
+          '<button type="button" data-v="sp">'+__t('الرياضة','Sports')+'</button>' +
         '</div>' +
         '<div class="tvstat" id="tvStat"></div>' +
       '</div>' +
@@ -373,7 +373,7 @@
     var qualList = Object.keys(quals).sort(function (a, b) { return parseInt(b) - parseInt(a); });
 
     var h = '<div class="tvfilters">' +
-      '<div class="tvrow"><button type="button" class="tvback" id="tvBack">‹ كل البلاد</button>' +
+      '<div class="tvrow"><button type="button" class="tvback" id="tvBack">'+__t('‹ كل البلاد','‹ All countries')+'</button>' +
       '<b style="font-size:.92rem">' + esc(cr.f + ' ' + cr.n) + '</b>' +
       '<button type="button" class="tvtoggle' + (ST.onlyOn ? ' on' : '') + '" id="tvOn">متاح دلوقتي</button>' +
       '<button type="button" class="tvtoggle tvfbtn" id="tvFBtn">الفلاتر</button></div>' +
@@ -503,7 +503,7 @@
       arr.forEach(function (m) { h += matchHTML(m); });
     });
     h += '</div>';
-    h += '<div class="tvday">قنوات الرياضة <span>كل القنوات الرياضية بكل بلد وحالتها</span></div><div id="tvSportCh" class="tvsport"></div>';
+    h += '<div class="tvday">'+__t('قنوات الرياضة','Sports channels')+' <span>'+__t('كل القنوات الرياضية بكل بلد وحالتها','Every sports station by country and status')+'</span></div><div id="'+tvSportCh+'" class="tvsport"></div>';
     h += '<p class="tvnote">كل مباراة في الجدول ده جاية من ' + esc(SPORT.srcName) + ' بلينكها. مفيش مباراة مكتوبة من غير مصدر. الجدول بيغطي ' + esc(SPORT.window) + ' بس — اللي بعده مش موجود في المصدر.</p>';
     b.innerHTML = h;
     renderSportChannels(document.getElementById('tvSportCh'));
