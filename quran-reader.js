@@ -912,6 +912,21 @@
   function loadImg(p) {
     var ed = edition();
     var img = U.pageImg;
+    if (!img) return;
+    /* ممنوع نحمّل صورة المصحف (CDN خارجي) قبل ما القسم يبان — كانت بتعلّق load ١٥ ثانية */
+    if (!img.offsetParent) {
+      if (!U._io && typeof IntersectionObserver !== 'undefined') {
+        try {
+          U._io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+              if (e.isIntersecting) { try { U._io.disconnect(); } catch (x) {} U._io = null; loadImg(S.page || p); }
+            });
+          }, { rootMargin: '200px' });
+          U._io.observe(img);
+        } catch (e) {}
+      }
+      return;
+    }
     U.pageSt.style.display = 'flex';
     U.pageSt.innerHTML = 'بيتحمّل…';
     img.style.visibility = 'hidden';
@@ -919,7 +934,7 @@
     img.onload = function () {
       U.pageSt.style.display = 'none';
       img.style.visibility = 'visible';
-      if (p < 604) { var nx = new Image(); nx.src = ed.url(p + 1); }
+      if (p < 604 && img.offsetParent) { var nx = new Image(); nx.src = ed.url(p + 1); }
     };
     img.onerror = function () {
       if (img.dataset.step === '0') { img.dataset.step = '1'; img.src = ed.alt(p); return; }
