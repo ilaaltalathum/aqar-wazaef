@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0845-b5b83b";
+  var BUILD = "2026-12-27-0847-8471f9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6857,11 +6857,17 @@ var FXCL=(function(){
       meta.textContent="";
       var _en=window.__isEn();
       if(!total) meta.textContent=_en?"Clothes are still loading…":"الملابس لسه بتحمّل…";
+      else if(!poolNow().length) meta.textContent=((Date.now()-(window.__CLOADT||(window.__CLOADT=Date.now())))<9000)?(_en?"Loading…":"بيحمّل…"):(_en?"Couldn't load — try refreshing":"تعذر التحميل — جرّب تحديث");
       else if(!filtered) meta.textContent=_en?("No results — 0 of "+poolNow().length+" loaded"):("مفيش نتايج — ٠ من "+fmt(poolNow().length)+" محمّل");
       else { var line=_en?("Showing "+Math.min(drawn||filtered,filtered)+" of "+filtered+" items available"):("بتشوف "+fmt(Math.min(drawn||filtered,filtered))+" من "+plNum(filtered,"قطعة","قطعتين","قطع","قطعة")+" متاحة دلوقتي"); if(filtered<total) line+=_en?(" — full catalogue "+fmtN(total)):(" — الكتالوج الكامل "+fmtN(total)+" قطعة"); meta.textContent=line; }
     }
     var body=$("clothesBody");
-    if(body && !document.querySelectorAll("#clothesBody .card").length && filtered===0 && total) renderEmpty(body);
+    if(body && !document.querySelectorAll("#clothesBody .card").length && filtered===0 && total && poolNow().length) renderEmpty(body);
+    else if(body && !poolNow().length && !document.querySelectorAll("#clothesBody .card").length){
+      var _cl=(Date.now()-(window.__CLOADT||(window.__CLOADT=Date.now())))<9000;
+      var _cm=_cl?(window.__isEn()?"Loading…":"بيحمّل…"):(window.__isEn()?"Couldn't load — try refreshing":"تعذر التحميل — جرّب تحديث");
+      body.innerHTML='<div class="empty">'+_cm+'</div>';
+    }
     renderSummary(); renderQuick(); renderOpen(); save();
   }
   function init(){
