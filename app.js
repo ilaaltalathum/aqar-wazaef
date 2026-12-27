@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1732-d2efab";
+  var BUILD = "2026-12-27-1736-848eef";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1203,15 +1203,16 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     c.appendChild(top);
     c.appendChild(el("div","price",j.title));
     if(j.work_mode) c.appendChild(el("span","badge",MODE_L[j.work_mode]||j.work_mode));
-    if(j.country) c.appendChild(el("div","posted","البلد: "+j.country+(j.city?(" · "+j.city):"")));
-    c.appendChild(el("div","posted","بتقبل مصريين: "+(j.accepts_egypt===true?"أيوه":(j.accepts_egypt===false?"لأ":"مش معلن"))));
-    if(j.experience_years) c.appendChild(el("div","posted","الخبرة: "+plNum(j.experience_years,"سنة واحدة","سنتين","سنوات","سنة")));
+    var _je=(window.__isEn&&window.__isEn());
+    if(j.country) c.appendChild(el("div","posted",(_je?"Country: ":"البلد: ")+j.country+(j.city?(" · "+j.city):"")));
+    c.appendChild(el("div","posted",(_je?"Accepts Egyptians: ":"بتقبل مصريين: ")+(j.accepts_egypt===true?(_je?"Yes":"أيوه"):(j.accepts_egypt===false?(_je?"No":"لأ"):(_je?"Not stated":"مش معلن")))));
+    if(j.experience_years) c.appendChild(el("div","posted",(_je?"Experience: ":"الخبرة: ")+plNum(j.experience_years,"سنة واحدة","سنتين","سنوات","سنة")));
     if(j.salary_min||j.salary_max){
       var cur=j.salary_currency||"";
-      c.appendChild(el("div","posted","الراتب: "+(j.salary_min?fmtN(j.salary_min):"?")+(j.salary_max?(" – "+fmtN(j.salary_max)):"")+" "+curAr(cur)));
-    } else c.appendChild(el("div","posted","الراتب: مش معلن"));
+      c.appendChild(el("div","posted",(_je?"Salary: ":"الراتب: ")+(j.salary_min?fmtN(j.salary_min):"?")+(j.salary_max?(" – "+fmtN(j.salary_max)):"")+" "+curAr(cur)));
+    } else c.appendChild(el("div","posted",_je?"Salary: not stated":"الراتب: مش معلن"));
     if(j.link_dead){ var lbd=el("span","badge","اللينك الأصلي مش شغال · ٤٠٤"); lbd.style.cssText="background:#fee2e2;color:#991b1b;font-weight:800"; c.appendChild(lbd); }
-    var dlb=jobDeadlineBadge(j); if(dlb) c.appendChild(dlb); else c.appendChild(el("div","posted","آخر ميعاد: مش معلن"));
+    var dlb=jobDeadlineBadge(j); if(dlb) c.appendChild(dlb); else c.appendChild(el("div","posted",_je?"Deadline: not stated":"آخر ميعاد: مش معلن"));
     c.appendChild(relLine("نُشر", j.posted_at||j.posted, "المصدر مش بينشر تاريخ الإعلان"));
     var comp=el("div","meta"); var s=el("span"); s.appendChild(el("b",null,companyAr(j.company))); comp.appendChild(s); c.appendChild(comp);
     var jt=(j.description||j.note||"").trim();
