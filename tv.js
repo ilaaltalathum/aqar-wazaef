@@ -387,12 +387,17 @@
       '<div id="tvList"></div>';
     b.innerHTML = h;
 
+    /* تصنيفات القنوات جاية عربي من الداتا — خريطة EN للأنماط المعروفة، وغيرها يفضل زي ما هو */
+    var CAT_EN = {'ديني':'Religious','أفلام':'Movies','افلام':'Movies','مسلسلات':'Series','موسيقى':'Music','ترفيه':'Entertainment',
+      'لايف ستايل':'Lifestyle','وثائقي':'Documentary','كوميدي':'Comedy','ثقافة':'Culture','عائلي':'Family','طبخ':'Cooking',
+      'رياضة':'Sports','أخبار':'News','أطفال':'Kids','تعليمي':'Educational','منوعات':'Variety','أغاني':'Songs','برامج':'Shows'};
     var cc = $('#tvCats');
     var all = el('button', 'tvchip' + (ST.cat === 'all' ? ' on' : ''), __t('الكل ','All ') + '<b>' + ((window.__isEn&&window.__isEn())?window.__num(ST.onlyOn ? onCount : ROWS.length):(ST.onlyOn ? onCount : ROWS.length)) + '</b>');
     all.type = 'button'; all.onclick = function () { ST.cat = 'all'; ST.page = 1; renderChannels(b); };
     cc.appendChild(all);
     catList.forEach(function (k) {
-      var c = el('button', 'tvchip' + (ST.cat === k ? ' on' : ''), esc(k) + ' <b>' + cats[k] + '</b>');
+      var _kl = (window.__isEn&&window.__isEn()) ? (CAT_EN[String(k).trim()] || String(k)) : String(k);
+      var c = el('button', 'tvchip' + (ST.cat === k ? ' on' : ''), esc(_kl) + ' <b>' + ((window.__isEn&&window.__isEn())?window.__num(cats[k]):cats[k]) + '</b>');
       c.type = 'button'; c.onclick = function () { ST.cat = k; ST.page = 1; renderChannels(b); };
       cc.appendChild(c);
     });
@@ -430,7 +435,7 @@
       if (r.p) {
         acts = r.w ? '<a href="' + esc(r.w) + '" target="_blank" rel="noopener noreferrer">موقع القناة</a>' : '';
       } else if (s.best) {
-        acts = '<button type="button" class="p" data-play="' + i + '">شغّل</button>' +
+        acts = '<button type="button" class="p" data-play="' + i + '">' + __t('شغّل','Play') + '</button>' +
                '<a href="' + esc(s.best[1]) + '" target="_blank" rel="noopener noreferrer">تاب جديد</a>';
       } else if (r.w) {
         acts = '<a href="' + esc(r.w) + '" target="_blank" rel="noopener noreferrer">موقع القناة</a>';
