@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.25";
+  var V = "1.26";
 
   var CFG = {
     name: "لاقي",
@@ -601,6 +601,8 @@
       if (o.deal && o.deal !== "all" && a.deal && a.deal !== o.deal) return false;
       /* نوع العقار: «شقة» ماينفعش ترجّع مقابر/مدافن حتى لو المنطقة اتطابقت */
       if (o.kind && a.kind && a.kind !== o.kind) return false;
+      /* الداتا فيها مصانع/مقابر متصنّفة land أو shop — العنوان هو الحكم */
+      if (o.excludeRe && o.excludeRe.test(String(a.title || ""))) return false;
       if (o.area) {
         var hay = norm([a.area_name, a.sub_area, a.title, a.description].join(" "));
         if (hay.indexOf(norm(o.area)) < 0) return false;
@@ -620,7 +622,14 @@
     var exact = A ? list.filter(function (a) { return norm(a.area_name || "") === A || norm(a.sub_area || "") === A; }) : list;
     var near = A ? list.filter(function (a) { return exact.indexOf(a) < 0; }) : [];
     var main = exact.length ? exact : list;
-    var prices = main.map(function (a) { return a.price; }).filter(function (p) { return p != null; });
+    /* سعر مش منطقي: أقل من ١٠٠ ج.م للمتر في أرض/محل مستحيل في مصر — غالبًا سعر متر أو إيجار مكتوب غلط.
+       ممنوع نستخدمه في «أرخصها»، وبيتوسم على الكارت بدل ما يختفي. */
+    list.forEach(function (a) {
+      var sq = a.size_m2 || a.area_sqm || a.size || a.area;
+      a.__suspect = !!(a.price && sq && (a.price / sq) < 100 && (a.kind === "land" || a.kind === "shop"));
+    });
+    var main2 = main.filter(function (a) { return !a.__suspect; });
+    var prices = main2.map(function (a) { return a.price; }).filter(function (p) { return p != null; });
     return { total: list.length, exact: exact, near: near, items: exact.concat(near).slice(0, 6), min: prices.length ? Math.min.apply(null, prices) : null, all: list };
   }
 
@@ -1211,7 +1220,11 @@
     if (/(^|\s)(شقه|شقة|شقق|اوضه|أوضة|اوضة|غرفه|غرفة|سكن|سكني|apartment|flat)/.test(_q)) wantKind = "apartment";
     else if (/(^|\s)(محل|محلات|تجاري|shop|store)/.test(_q)) wantKind = "shop";
     else if (/(^|\s)(ارض|أرض|اراضي|أراضي|قطعه|قطعة|فدان|land)/.test(_q)) wantKind = "land";
-    var r = searchApts({ area: area, deal: slots.deal, max: slots.max, rooms: slots.rooms, kind: wantKind });
+    var excludeRe = null;
+    if (wantKind === "land") excludeRe = /مقبر|مدفن|مصنع|هنجر|مخزن|جراج|شاليه/;
+    else if (wantKind === "apartment") excludeRe = /مقبر|مدفن|مصنع|هنجر|محل تجاري|جراج/;
+    else if (wantKind === "shop") excludeRe = /مقبر|مدفن|شقة|شقق|هنجر/;
+    var r = searchApts({ area: area, deal: slots.deal, max: slots.max, rooms: slots.rooms, kind: wantKind, excludeRe: excludeRe });
     var blocks = [];
     if (!r.total) {
       var why = (slots.deal === "rent" ? "مفيش إيجار" : slots.deal === "sale" ? "مفيش تمليك" : "مفيش إعلان") + " في «" + area + "»" + (slots.max ? " تحت " + fmt(slots.max) : "") + " دلوقتي.";
@@ -1259,7 +1272,7 @@
       title: cap(a.title || "شقة", 70),
       meta: [a.area_name || a.location, sqm ? fmt(sqm) + " م²" : "", a.rooms ? fmt(a.rooms) + " غرف" : "", a.deal === "rent" && a.rent_period ? a.rent_period : "", a.source].filter(Boolean).join(" · "),
       price: a.price,
-      badge: a.deal === "rent" ? "إيجار" : a.deal === "sale" ? "تمليك" : "",
+      badge: a.__suspect ? "السعر مش منطقي — راجع الإعلان" : (a.deal === "rent" ? "إيجار" : a.deal === "sale" ? "تمليك" : ""),
       link: a.source_url ? { label: "الإعلان ↗", href: a.source_url } : null,
       act: { kind: "apts", q: a.area_name || "", name: a.title }
     };
