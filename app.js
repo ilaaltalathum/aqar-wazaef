@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0126-9378a5";
+  var BUILD = "2026-12-28-0126-c4ddbc";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5800,7 +5800,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     });
     var t=(state.tab||"apts"), q=p.toString();
     var h=t+(q?("?"+q):"");
-    if(location.hash.replace("#","")!==h) history.replaceState(null,"","#"+h);
+    /* فتح تاب = خطوة في الهيستوري (pushState) · تغيير فلتر جوه نفس التاب = replaceState
+       قبل كده كان كله replaceState فالرجوع بيقفز برّه الموقع */
+    if(location.hash.replace("#","")!==h){
+      try{
+        if(window.__lastPushedTab!==t){ window.__lastPushedTab=t; history.pushState(null,"","#"+h); }
+        else history.replaceState(null,"","#"+h);
+      }catch(e){ try{ history.replaceState(null,"","#"+h); }catch(e2){} }
+    }
   }
   function applyHash(){
     var h=location.hash.replace("#","");
