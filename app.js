@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0414-9c9d2f";
+  var BUILD = "2026-12-27-0420-75f471";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4741,7 +4741,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var _startBg=function(){
       if(window.__aptBgStarted) return; window.__aptBgStarted=1;
       (function next(n){
-        if(n>20) return;
+        if(n>=(COUNTS.apt_pages||20)) return;
         setTimeout(function(){
           loadJson("apt/p"+n+".json").then(function(k){
             var more=(k&&k.items)||[];

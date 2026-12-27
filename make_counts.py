@@ -148,5 +148,11 @@ try:
         out['stores'] = len(_st)
 except Exception:
     pass
+try:
+    import glob as _g3
+    _ap = sorted(_g3.glob('apt/p*.json'))
+    if _ap: out['apt_pages'] = len(_ap)
+except Exception:
+    pass
 io.open('counts.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
 print(json.dumps(out, ensure_ascii=False))
