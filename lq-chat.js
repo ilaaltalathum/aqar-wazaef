@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.19";
+  var V = "1.20";
 
   var CFG = {
     name: "لاقي",
@@ -1814,7 +1814,58 @@
     return { blocks: blocks };
   }
 
+  /* ---------- الوضع الإنجليزي: لغة الرد تتبع لغة السؤال، مش لغة الصفحة ---------- */
+  function L(ar, en) {
+    try { return ((localStorage.getItem("aq_lang") || "ar") === "en") ? en : ar; } catch (e) { return ar; }
+  }
+  function qLang(t) {
+    var s = String(t || "");
+    var ar = (s.match(/[\u0621-\u064A]/g) || []).length;
+    var la = (s.match(/[A-Za-z]/g) || []).length;
+    return (la > 0 && la >= ar) ? "en" : "ar";
+  }
+  function cnum(k) {
+    return (COUNTS && COUNTS[k] != null && !isNaN(COUNTS[k])) ? fmt(+COUNTS[k]) : "not available right now";
+  }
+  var EN_CHIPS = [
+    { t: "Apartments", v: "شقة للبيع في العبور" },
+    { t: "Hadith", v: "عدد الأحاديث" },
+    { t: "Jobs", v: "وظايف" },
+    { t: "Medicines", v: "أدوية" }
+  ];
+  function enIntro() {
+    return { blocks: [
+      { t: "p", v: "I'm «La2i», the assistant inside La2ehaly. Site data — apartments, hadith, medicines, jobs — is in Arabic, so content answers come back in Arabic. Numbers and labels follow the page language." },
+      { t: "p", v: "Ask in Arabic for a specific answer, or tap one below." }
+    ], chips: EN_CHIPS };
+  }
+  function enReply(text) {
+    var n = String(text || "").toLowerCase();
+    return loadCivic().catch(function () { return null; }).then(function () {
+      if (/apartment|flat|rent|buy|villa|housing|real estate|property/.test(n)) {
+        var k = (COUNTS && COUNTS.apts_by_kind) || null;
+        var head = "The site has " + cnum("apts") + " property listings" +
+          (k ? " (" + fmt(k.apartment) + " apartments · " + fmt(k.land) + " land · " + fmt(k.shop) + " shops)" : "") + ".";
+        var ar = parseAreaNamed(text) || parseArea(text) || null;
+        return Promise.resolve(aptsAnswer({ area: ar })).then(function (r) {
+          var blocks = [{ t: "p", v: head }];
+          if (ar && r && r.blocks && r.blocks.length) blocks.push({ t: "p", v: "Listings and area names are in Arabic — closest match:" });
+          else if (!ar) blocks.push({ t: "p", v: "Tell me the area in Arabic (for example المطرية or العبور) and I'll list the cheapest listings there." });
+          return { blocks: blocks.concat((r && r.blocks) || []), chips: (r && r.chips) || EN_CHIPS, ask: r && r.ask };
+        }, function () { return enIntro(); });
+      }
+      if (/hadith|sunnah/.test(n)) return { blocks: [{ t: "p", v: "The site indexes " + cnum("hadith") + " hadith. The texts are Arabic; open the Islamic tab to read them." }], chips: EN_CHIPS };
+      if (/job|vacanc|career|hiring/.test(n)) return { blocks: [{ t: "p", v: "There are " + cnum("jobs") + " jobs and " + cnum("govjobs") + " government jobs. Listings are Arabic; open the Jobs tab." }], chips: EN_CHIPS };
+      if (/medicine|drug|pharma|medication/.test(n)) return { blocks: [{ t: "p", v: "The site indexes " + cnum("med") + " medicines (" + cnum("med_sa") + " in Saudi Arabia). Names are Arabic; open the Medicine tab." }], chips: EN_CHIPS };
+      if (/gold/.test(n)) return { blocks: [{ t: "p", v: "Gold prices are on the site (" + cnum("gold") + " cards), sourced from Ay-Sagha. Labels are Arabic." }], chips: EN_CHIPS };
+      return enIntro();
+    });
+  }
   function respond(text) {
+    if (qLang(text) !== "en") return respondAr(text);
+    return Promise.resolve(enReply(text)).catch(function () { return enIntro(); });
+  }
+  function respondAr(text) {
     var t = String(text || "").trim(), n = norm(t);
     if (!t) return Promise.resolve({ blocks: [] });
     var pz = psychGate(t); if (pz) return pz;
@@ -2022,8 +2073,8 @@
       '<div id="lq-msgs" aria-live="polite"></div>' +
       '<div id="lq-chips"></div>' +
       '<form id="lq-form"><button type="button" id="lq-mic" aria-label="اتكلم"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button>' +
-      '<input id="lq-in" placeholder="اكتب أو اتكلم…" autocomplete="off" enterkeyhint="send" aria-label="رسالتك">' +
-      '<button type="submit" id="lq-send">إرسال</button></form>';
+      '<input id="lq-in" placeholder="' + L("اكتب أو اتكلم…", "Type or talk…") + '" autocomplete="off" enterkeyhint="send" aria-label="' + L("رسالتك", "Your message") + '">' +
+      '<button type="submit" id="lq-send">' + L("إرسال", "Send") + '</button></form>';
     document.body.appendChild(sh);
     UI.sheet = sh;
     UI.msgs = $("#lq-msgs", sh);
@@ -2103,9 +2154,11 @@
     UI.chips.innerHTML = "";
     if (!list || !list.length) return;
     list.forEach(function (c) {
-      var b = el("button", "lq-chip", c);
+      var label = (c && typeof c === "object") ? (c.t || c.v || "") : c;
+      var val = (c && typeof c === "object") ? (c.v || c.t || "") : c;
+      var b = el("button", "lq-chip", label);
       b.type = "button";
-      b.onclick = function () { send(c); };
+      b.onclick = function () { send(val); };
       UI.chips.appendChild(b);
     });
   }
@@ -2173,11 +2226,11 @@
         window.__LQ_LAST = { dt: dt, load: 0, cold: false, worker: WSTATE };
       } else if (LOAD_INFO && Date.now() - LOAD_INFO.at < 4000) {
         var only = Math.max(0, dt - LOAD_INFO.ms);
-        UI.status.textContent = "إجابة من داتا الموقع";
+        UI.status.textContent = L("إجابة من داتا الموقع", "Answer from site data");
         window.__LQ_LAST = { dt: only, load: LOAD_INFO.ms, cold: true };
         LOAD_INFO = null;
       } else {
-        UI.status.textContent = "إجابة من داتا الموقع";
+        UI.status.textContent = L("إجابة من داتا الموقع", "Answer from site data");
         window.__LQ_LAST = { dt: dt, load: 0, cold: false };
       }
       if (CFG.speak) speak(lastText(res));
@@ -2191,7 +2244,7 @@
         if (res && res.blocks && res.blocks.length) addBlocks(res.blocks);
         if (res && res.chips) setChips(res.chips);
         if (res && res.action) setTimeout(function () { go(res.action); }, 260);
-        UI.status.textContent = "إجابة من داتا الموقع";
+        UI.status.textContent = L("إجابة من داتا الموقع", "Answer from site data");
         window.__LQ_LAST = { dt: Math.round(nowMs() - t0), load: 0, cold: false, retried: true };
       }).catch(function (e2) {
         typing(false);
@@ -2311,7 +2364,12 @@
       setChips(["أيوه كمّل", "لأ، حاجة تانية"]);
       return;
     }
-    addMsg("b", "أهلاً، أنا «لاقي»، مساعد جوه لاقيهالي.\nاسألني أي حاجة: صنف في العروض، شقة، وظيفة، خدمة حكومية، أو حتى «إيه الموقع ده؟» — وأنا أضيّق معاك لحد ما نوصل لأحسن اختيار وأوديك عليه.");
+    addMsg("b", (function () {
+      try {
+        if ((localStorage.getItem("aq_lang") || "ar") === "en") return "Hi — I'm «La2i», the assistant inside La2ehaly.\nSite data (apartments, hadith, medicines, jobs) is in Arabic, so content answers come in Arabic. Ask in Arabic, or tap a chip below.";
+      } catch (e) {}
+      return "أهلاً، أنا «لاقي»، مساعد جوه لاقيهالي.\nاسألني أي حاجة: صنف في العروض، شقة، وظيفة، خدمة حكومية، أو حتى «إيه الموقع ده؟» — وأنا أضيّق معاك لحد ما نوصل لأحسن اختيار وأوديك عليه.";
+    })());
     setChips(["أرخص لبن", "شقة إيجار", "وظيفة", "إيه الموقع ده؟", "إيه اللي على الشاشة؟"]);
   }
 
