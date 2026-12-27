@@ -1,13 +1,14 @@
 /* ===== مخازن الأدوية — قسم جوه تاب الأدوية ===== */
 (function(){
-  var DATA=null, ERR='', F={c:'all',t:'all',p:'all'};
+  var DATA=null, ERR='', F={c:'all',g:'all',t:'all',s:'all'};
   var TYPE_AR={
     national_distributor:'موزع وطني', distributor:'موزع', regional_distributor:'موزع إقليمي',
     wholesaler_repartiteur:'موزع جملة', licensed_warehouse:'مخزن مرخّص',
     importer_agent:'مستورد / وكيل', hospital_supplier:'مورد مستشفيات',
     retail_chain:'سلسلة صيدليات', state_owned_distributor:'موزع مملوك للدولة'
   };
-  var PUB_AR={yes:'بيتعامل مع الجمهور', no:'بالفاتورة — للصيدليات', unknown:'مش متأكد'};
+  var PUB_AR={yes:'بيتعامل مع الجمهور', no:'بالفاتورة — للصيدليات'};
+  var CONF_AR={official_regulator:'مصدر رسمي', official_site:'مصدر رسمي', third_party_directory:'دليل تجاري'};
 
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function has(v){ return v!==null && v!==undefined && String(v).trim()!==''; }
@@ -24,9 +25,10 @@
 
     var badges=el('div','whbadges');
     var p=w.deals_with_public||'unknown';
-    badges.appendChild(el('span','whb whb-'+p, PUB_AR[p]||PUB_AR.unknown));
+    if(p==='yes'||p==='no') badges.appendChild(el('span','whb whb-'+p, PUB_AR[p]));
     if(has(w.type)) badges.appendChild(el('span','whb whb-t', TYPE_AR[w.type]||w.type));
     if(has(w.license_serial)) badges.appendChild(el('span','whb whb-l','ترخيص '+w.license_serial));
+    if(has(w.confidence)) badges.appendChild(el('span','whb whb-c'+(w.confidence==='third_party_directory'?' whb-dir':''), CONF_AR[w.confidence]||w.confidence));
     c.appendChild(badges);
 
     if(has(w.address)) c.appendChild(el('div','whaddr',w.address));
@@ -44,7 +46,10 @@
     if(has(w.whatsapp)){ var wa=document.createElement('a'); wa.className='whbtn'; wa.href='https://wa.me/'+String(w.whatsapp).replace(/[^\d]/g,''); wa.target='_blank'; wa.rel='noopener'; wa.textContent='واتساب'; row.appendChild(wa); }
     if(has(w.website)){ var ws=document.createElement('a'); ws.className='whbtn'; ws.href=w.website; ws.target='_blank'; ws.rel='noopener nofollow'; ws.textContent='الموقع'; row.appendChild(ws); }
     if(has(w.email)){ var em=document.createElement('a'); em.className='whbtn'; em.href='mailto:'+w.email; em.textContent='إيميل'; row.appendChild(em); }
-    if(row.children.length) c.appendChild(row);
+    if(row.children.length){
+      c.appendChild(row);
+      if(has(w.phone)&&w.confidence==='third_party_directory') c.appendChild(el('div','whpv','الرقم من دليل تجاري — مش متحقق'));
+    }
 
     if(Array.isArray(w.unverified)&&w.unverified.length){
       c.appendChild(el('div','whwarn','⚠ مش متحقق: '+w.unverified.slice(0,3).join(' · ')));
@@ -69,8 +74,9 @@
     if(!DATA){ box.appendChild(el('div','whempty','بيتحمّل…')); return; }
     var rows=DATA.filter(function(w){
       if(F.c!=='all' && w.country!==F.c) return false;
+      if(F.g!=='all' && (w.governorate||'')!==F.g) return false;
       if(F.t!=='all' && w.type!==F.t) return false;
-      if(F.p!=='all' && (w.deals_with_public||'unknown')!==F.p) return false;
+      if(F.s!=='all' && (w.confidence||'')!==F.s) return false;
       return true;
     });
     var cnt=document.getElementById('whCount');
@@ -81,18 +87,20 @@
 
   function build(){
     var host=document.getElementById('whFilters'); if(!host) return;
-    var cs={}, ts={}, ps={};
-    cs.__n={}; ts.__n={}; ps.__n={};
+    var cs={}, gs={}, ts={}, ss={};
+    cs.__n={}; gs.__n={}; ts.__n={}; ss.__n={};
     DATA.forEach(function(w){
       if(has(w.country)){ var k=w.country; cs[k]=w.country_ar||k; cs.__n[k]=(cs.__n[k]||0)+1; }
+      if(has(w.governorate)){ gs[w.governorate]=w.governorate; gs.__n[w.governorate]=(gs.__n[w.governorate]||0)+1; }
       if(has(w.type)){ ts[w.type]=TYPE_AR[w.type]||w.type; ts.__n[w.type]=(ts.__n[w.type]||0)+1; }
-      var p=w.deals_with_public||'unknown'; ps[p]=PUB_AR[p]; ps.__n[p]=(ps.__n[p]||0)+1;
+      if(has(w.confidence)){ ss[w.confidence]=CONF_AR[w.confidence]||w.confidence; ss.__n[w.confidence]=(ss.__n[w.confidence]||0)+1; }
     });
-    var sc=document.getElementById('whCountry'), st=document.getElementById('whType'), sp=document.getElementById('whPub');
+    var sc=document.getElementById('whCountry'), sg=document.getElementById('whGov'), st=document.getElementById('whType'), sp=document.getElementById('whPub');
     if(sc) fillSel(sc,'كل الدول',cs,F.c);
+    if(sg) fillSel(sg,'كل المحافظات',gs,F.g);
     if(st) fillSel(st,'كل الأنواع',ts,F.t);
-    if(sp) fillSel(sp,'الكل',ps,F.p);
-    [['whCountry','c'],['whType','t'],['whPub','p']].forEach(function(pair){
+    if(sp) fillSel(sp,'كل المصادر',ss,F.s);
+    [['whCountry','c'],['whGov','g'],['whType','t'],['whPub','s']].forEach(function(pair){
       var s=document.getElementById(pair[0]); if(!s||s.__bound) return; s.__bound=1;
       s.addEventListener('change',function(){ F[pair[1]]=s.value; render(); });
     });
