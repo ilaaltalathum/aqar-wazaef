@@ -10,7 +10,7 @@
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0241-ab2067";
+  var BUILD = "2026-12-27-0245-1cdeab";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2279,7 +2279,7 @@
       var rows=ALLP.rows||[];
       list.innerHTML="";
       rows.slice(0,ALLP.shown).forEach(function(r){ try{ list.appendChild(offerRow({store:r[1],item:r[0],category:r[2],price:r[3],old:r[4],url:r[5]||"",size:r[6]||""},true)); }catch(e){} });
-      var oc=$("offersCount"); if(oc){ oc.hidden=false; var _oN=(typeof COUNTS.offers==="number"?COUNTS.offers:rows.length); oc.textContent=(window.__isEn()?("Showing "+fmt(Math.min(ALLP.shown,rows.length))+" of "+fmt(rows.length)+" loaded offers · Catalogue "+fmt(_oN)):("بتشوف "+fmt(Math.min(ALLP.shown,rows.length))+" من "+fmt(rows.length)+" عرض محمّل · الكتالوج "+fmt(_oN))); }
+      var oc=$("offersCount"); if(oc){ oc.hidden=false; var _oN=(typeof COUNTS.offers==="number"?COUNTS.offers:rows.length); oc.textContent=(window.__isEn()?("Showing "+fmt(Math.min(ALLP.shown,rows.length))+" of "+fmt(rows.length)+" loaded offers · "+fmt(_oN)+" items in catalogue"):("بتشوف "+fmt(Math.min(ALLP.shown,rows.length))+" من "+fmt(rows.length)+" عرض محمّل · "+fmt(_oN)+" صنف في الكتالوج"));try{ var _vr=(window.__OFFERS_VERIFIED||null); if(_vr){ var _sp=document.createElement("span"); _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px"; _sp.textContent=(window.__isEn()?(_vr.rows+" price offers from "+_vr.stores+" stores"):(fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر")); oc.appendChild(_sp); } }catch(e){} }
       if(ALLP.shown<rows.length){
         var mb=el("button","go","زوّد ٦٠ ("+fmt(rows.length-ALLP.shown)+" فاضل)"); mb.type="button"; mb.style.gridColumn="1/-1";
         mb.onclick=function(){ ALLP.shown+=60; paintAll(); };
@@ -5131,6 +5131,12 @@
     if(typeof refreshClearButtons==="function") refreshClearButtons();
     try{ if(window.__syncWall) window.__syncWall(); }catch(e){}
   }
+  function loadOffersMeta(){
+    fetch("offers.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ if(!j||!j.stores) return; var rows=0; j.stores.forEach(function(s){ rows+=Number(s.count)||0; });
+        window.__OFFERS_VERIFIED={rows:rows, stores:j.stores.length};
+        try{ if(typeof renderOffers==="function") renderOffers(); }catch(e){} }).catch(function(){});
+  }
   function loadAptGal(){
     fetch("apt-gal.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){ if(!j) return; APT_GAL=j; if(state.data&&(state.data.apartments||[]).length) renderApts(); }).catch(function(){});
@@ -5984,7 +5990,7 @@
     btn.onclick=function(){ var n=host.querySelectorAll(".fgroup").length; btn.textContent="كل الفلاتر ("+fmt(n)+")"; document.body.classList.add("fsheet"); };
     if(back) back.onclick=function(){ document.body.classList.remove("fsheet"); };
   })();
-  loadRemote(); loadAptGal();
+  loadRemote(); loadAptGal(); loadOffersMeta();
   setInterval(function(){load({silent:true});}, 12*60*60*1000);
   setInterval(tickRel, 60*1000); /* تحديث تلقائي مرتين في اليوم */
   setInterval(function(){ try{ addRefreshButtons(); }catch(e){} }, 2000);
