@@ -7,6 +7,19 @@
       meta=document.getElementById("hdMeta"), more=document.getElementById("hdMore");
   var MAN=null, BOOK=null, ROWS=[], SHOWN=20, CURBOOK=null, PARTS=[], LP=0, LOADING=false;
   var AUDIOBASE="https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/audio/hadith/";
+  /* الصوت: محلي في ريبو الموقع الأول، ولو 404 نرجع لـaqar-assets — والنتيجة تتكاش لكل ملف */
+  var __AUDCACHE={};
+  function pickAudio(file, cb){
+    var key=String(CURBOOK||"")+"/"+String(file||"");
+    if(__AUDCACHE[key]){ cb(__AUDCACHE[key]); return; }
+    var local="audio/hadith/bukhari/"+file;
+    var remote=AUDIOBASE+key;
+    try{
+      fetch(local,{method:"HEAD",cache:"force-cache"}).then(function(r){
+        var u=r&&r.ok?local:remote; __AUDCACHE[key]=u; cb(u);
+      }).catch(function(){ __AUDCACHE[key]=remote; cb(remote); });
+    }catch(e){ cb(remote); }
+  }
   var HDV="read";
   var AUD={}, AUDIOEL=null, PLAYING=null;
   function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
@@ -38,7 +51,7 @@
       b2.onclick=function(){
         var num=b2.getAttribute("data-play"), a2=AUD[num]; if(!a2) return;
         var ttl="حديث "+ar(num)+((BOOK&&BOOK.name_ar)?(" — "+BOOK.name_ar):"");
-        if(window.__recPlay) window.__recPlay(AUDIOBASE+CURBOOK+"/"+a2.file,b2,ttl);
+        if(window.__recPlay) pickAudio(a2.file,function(u){ window.__recPlay(u,b2,ttl); });
       };
     });
   }
@@ -122,7 +135,7 @@
       b2.onclick=function(){
         var num=b2.getAttribute("data-play"), a2=AUD[num]; if(!a2) return;
         var ttl="حديث "+ar(num)+((BOOK&&BOOK.name_ar)?(" — "+BOOK.name_ar):"");
-        if(window.__recPlay){ window.__recPlay(AUDIOBASE+CURBOOK+"/"+a2.file, b2, ttl); return; }
+        if(window.__recPlay){ pickAudio(a2.file,function(u){ window.__recPlay(u, b2, ttl); }); return; }
       };
     });
     Array.prototype.forEach.call(body.querySelectorAll("[data-mark]"),function(b2){
