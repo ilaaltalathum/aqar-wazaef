@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0143-eeb2d4";
+  var BUILD = "2026-12-28-0145-364964";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2688,8 +2688,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var parts=[];
     if(d.apartments_updated) parts.push("الشقق: "+dateLabel(d.apartments_updated));
     if(d.jobs_updated) parts.push("الوظايف: "+dateLabel(d.jobs_updated));
-    var txt="آخر تحديث — "+(parts.join(" · ")||"—");
-    var shortTxt=(window.__isEn()?"Last updated: ":"آخر تحديث: ")+(d.apartments_updated?dateLabel(d.apartments_updated):"—");
+    var txt="آخر تحديث للبيانات — "+(parts.join(" · ")||"—");
+    var shortTxt=(window.__isEn()?"Data last updated: ":"آخر تحديث للبيانات: ")+(d.apartments_updated?dateLabel(d.apartments_updated):"—");
     var st=$("stamp"); st.textContent=shortTxt; st.title=txt;
     var fs=$("footStamp"); if(fs){ fs.textContent=txt; }
   }
