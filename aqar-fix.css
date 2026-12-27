@@ -349,3 +349,12 @@ body.wallmode #swall .stile { min-height: 154px; }
   .filters > .chips::-webkit-scrollbar,#cmpStoreChips::-webkit-scrollbar,#cmpChips::-webkit-scrollbar{display:none}
   .filters > .chips > .chip,#cmpStoreChips > .chip,#cmpChips > .chip{flex:0 0 auto}
 }
+
+/* ===== 2026-12-28: إطارات الهيدر — أحمد شايفها. صندوق واحد بس: البحث ===== */
+#pbClock,#clockDate,#pbDate,.pbclock,.pbdate,.clockdate{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0 2px!important;min-height:0!important;height:auto!important}
+#pbClock:hover,#pbDate:hover,#clockDate:hover,#pbClock:active,#pbDate:active,#clockDate:active,.pbclock:hover,.pbclock:active{background:transparent!important;box-shadow:none!important}
+.hdrtemp,.hdr-chip,.hchip,.hdrtemp-i{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.hdr-chip.is-new{border:0!important;background:transparent!important}
+.hc-back,.hc-back2,#hdrBackCards,#hdrBackCardsTop{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;color:#fff!important}
+.hdr-top button,.hdr-compact button{border-color:transparent}
+#hdr .hdr-top > button:not(#hdrSearch),#hdr .hdr-compact > button:not(#hdrSearch){border:0!important;background:transparent!important;box-shadow:none!important}
