@@ -244,9 +244,10 @@ h1.brand {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    background: #fff !important;
-    border: 1px solid #b9d3ce !important;
-    color: #0b3d38 !important;
+    /* مفيش خلفية/إطار: الأزرار دي جوه شريط الصلاة والتصميم الأصلي بدون صندوق */
+    background: transparent !important;
+    border: 0 !important;
+    color: inherit !important;
     box-sizing: border-box !important;
   }
   #prayerBar #adhanCard { align-items: center !important; }
@@ -260,8 +261,8 @@ h1.brand {
     min-height: 44px !important;
     padding: 0 10px !important;
     border-radius: 999px !important;
-    background: #fff !important;
-    border: 1px solid #b9d3ce !important;
+    background: transparent !important;
+    border: 0 !important;
     box-sizing: border-box !important;
   }
 
@@ -283,7 +284,8 @@ h1.brand {
    --------------------------------------------------------------------- */
 @media (min-width: 701px) {
   .hdr-bar button, .hdr-bar a, .hdr-theme, .hdr-chip, .wx-chip { min-height: 44px !important; }
-  #prayerBar button, #prayerBar label { min-height: 44px !important; }
+  /* ٤٤px لأزرار اللمس بس — مش للساعة والتاريخ (كانوا بيتحبسوا في صندوق ٤٤px) */
+  #prayerBar .pbplay, #prayerBar .pbAdhkar, #prayerBar #pbAdhkar, #prayerBar #adhanCard .go, #prayerBar #adhanCard label.sw { min-height: 44px !important; }
   #prayerBar input[type="checkbox"] { width: 24px !important; height: 24px !important; }
   #tickerBar .tbtn { min-width: 44px !important; min-height: 44px !important; }
   #tickerBar .tickertrack a { display: inline-flex !important; align-items: center; min-height: 44px; }
