@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.20";
+  var V = "1.21";
 
   var CFG = {
     name: "لاقي",
@@ -2067,7 +2067,7 @@
 
     var sh = el("div"); sh.id = "lq-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", "مساعد لاقيهالي");
     sh.innerHTML =
-      '<div id="lq-hd"><div id="lq-av">ل</div><div class="lq-ht"><b>لاقي</b><small id="lq-status">مساعد لاقيهالي · من غير نت بعد أول تحميل</small></div>' +
+      '<div id="lq-hd"><div id="lq-av">ل</div><div class="lq-ht"><b>لاقي</b><small id="lq-status">' + L("مساعد لاقيهالي · من غير نت بعد أول تحميل", "La2ehaly assistant · works offline after first load") + '</small></div>' +
       '<button type="button" id="lq-speak" aria-label="نطق الردود" title="نطق الردود"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>' +
       '<button type="button" id="lq-close" aria-label="اقفل">✕</button></div>' +
       '<div id="lq-msgs" aria-live="polite"></div>' +
@@ -2370,7 +2370,8 @@
       } catch (e) {}
       return "أهلاً، أنا «لاقي»، مساعد جوه لاقيهالي.\nاسألني أي حاجة: صنف في العروض، شقة، وظيفة، خدمة حكومية، أو حتى «إيه الموقع ده؟» — وأنا أضيّق معاك لحد ما نوصل لأحسن اختيار وأوديك عليه.";
     })());
-    setChips(["أرخص لبن", "شقة إيجار", "وظيفة", "إيه الموقع ده؟", "إيه اللي على الشاشة؟"]);
+    var _enIntro=false; try{ _enIntro=((localStorage.getItem("aq_lang")||"ar")==="en"); }catch(e){}
+    setChips(_enIntro ? EN_CHIPS : ["أرخص لبن", "شقة إيجار", "وظيفة", "إيه الموقع ده؟", "إيه اللي على الشاشة؟"]);
   }
 
   /* ------------------------------------------------------------- صوت */

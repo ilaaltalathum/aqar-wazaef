@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1316-4d6488";
+  var BUILD = "2026-12-27-1339-ef404e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3134,7 +3134,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(gc){
         gc.innerHTML="";
         gc.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:4px 0 0";
-        var gtxt=el("span",null,fmt(cur.length)+" من "+fmt(all.length)+" سعر معروض"+(cur.length===0?" · مفيش مطابقة":(cur.length<all.length?" · مطابق للفلتر":"")));
+        var gtxt=el("span",null,(window.__isEn&&window.__isEn())? (fmt(cur.length)+" of "+fmt(all.length)+" prices shown"+(cur.length===0?" · no match":(cur.length<all.length?" · matches filter":""))) : (fmt(cur.length)+" من "+fmt(all.length)+" سعر معروض"+(cur.length===0?" · مفيش مطابقة":(cur.length<all.length?" · مطابق للفلتر":""))));
         gc.appendChild(gtxt);
         var sel=document.createElement("select"); sel.id="goldSort";
         sel.setAttribute("aria-label","ترتيب أسعار الذهب");
@@ -5151,7 +5151,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     try{
       var w=document.createTreeWalker((root&&root.nodeType===1)?root:document.body,NodeFilter.SHOW_TEXT,null), n, list=[];
       while(n=w.nextNode()){ if(n.nodeValue && /[\u0660-\u0669]/.test(n.nodeValue)) list.push(n); }
-      list.forEach(function(t){ t.nodeValue=t.nodeValue.replace(/[\u0660-\u0669]/g,function(ch){ return String(ch.charCodeAt(0)-0x0660); }).replace(/\u066C/g,","); });
+      list.forEach(function(t){ t.nodeValue=t.nodeValue.replace(/[\u0660-\u0669]/g,function(ch){ return String(ch.charCodeAt(0)-0x0660); }).replace(/\u066C/g,",").replace(/\u066B/g,"."); });
     }catch(e){}
   }
   var AR2EN=null, EN2AR=null;
