@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1936-f0389a";
+  var BUILD = "2026-12-27-1941-59be28";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6165,10 +6165,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var btn=document.querySelector('.tab[data-tab="'+name+'"]');
     if(btn) btn.click();
   }
-  if(location.hash){
-    var h=location.hash.replace("#","");
-    if(document.querySelector('.tab[data-tab="'+h+'"]')) setTimeout(function(){ goTab(h); },400);
+  window.goTab=goTab;
+  function hashRoute(tries){
+    var h=(location.hash||"").replace("#",""); if(!h) return;
+    tries=tries||0;
+    if(document.querySelector('.tab[data-tab="'+h+'"]')){ goTab(h); return; }
+    /* تاب بيتبني من سكربت خارجي (tv/quran/adhkar): نستنى لحد ١٢ ثانية قبل ما نستسلم */
+    if(tries<24) setTimeout(function(){ hashRoute(tries+1); },500);
   }
+  if(location.hash) setTimeout(function(){ hashRoute(0); },300);
   window.addEventListener("hashchange",function(){ var h=location.hash.replace("#",""); if(h) goTab(h); });
   window.__tabGo=function(t){
     if(!t) return;
@@ -6191,7 +6196,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       try{ document.body.classList.toggle("aq-quran-open", state.tab==="quran"); }catch(e){}
       if(state.tab==="gold"){ renderGold(); }
       if(state.tab==="jewel"){ renderJewel(state.jewelCat||"all"); }
-      if(state.tab==="clothes"||state.tab==="fashion"){ renderClothes(state.gender||"all"); }   /* البانل واحد: fashion */
+      if(state.tab==="clothes"||state.tab==="fashion"){
+        try{ if(window.__lazyLoad) window.__lazyLoad("clothes"); }catch(e){}   /* clothes-catalog.js (فيد الـ32 ملف) */
+        renderClothes(state.gender||"all");
+      }
       if(state.tab==="shoes"){ try{ (window.skelInto||function(){})(document.getElementById("shoesBody")); }catch(e){} renderShoes(state.gender||"all"); }
       if(state.tab==="housing"){ renderHousing(state.housingMode||"auto"); }
       if(state.tab==="govjobs"){ renderGovJobs(state.govMode||"all"); }
