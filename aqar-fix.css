@@ -326,6 +326,6 @@ h1.brand {
    ٢٩.٩px، والحبر محتاج ٤٠px — فالجزء النازل من ٧ و٠ بيتقطع عند حد الكارت
    (scrollHeight ٤٠ مقابل clientHeight ٣٠). بنوسّع السطر والكارت مع بعض.
    --------------------------------------------------------------------- */
-#swall .stile .scnt { line-height: 1.5; }
-body.wallmode #swall .stile { min-height: 146px; }
-#swall .stile { min-height: 118px; }
+#swall .stile .scnt { line-height: 1.75; }
+body.wallmode #swall .stile { min-height: 154px; }
+#swall .stile { min-height: 124px; }
