@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2038-a4275c";
+  var BUILD = "2026-12-27-2043-a64268";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -407,6 +407,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var v=Number(egp);
     if(!isFinite(v)||v<=0) return "";
     var u=toUsd(v), sr=toSar(v);
+    if(window.__isEn&&window.__isEn()) return "\u2248 "+fxAmt(u)+" USD \u00b7 \u2248 "+fxAmt(sr)+" SAR";
     return "\u2248 "+fxAmt(u)+" دولار \u00b7 \u2248 "+fxAmt(sr)+" ريال";
   }
   function fxLine(egp){ return fmtFx(egp); }
@@ -2527,12 +2528,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         offs.forEach(function(o){ var _k=norm(o.item||""); if(!_grp[_k]){ _grp[_k]={first:o,n:0}; _ord.push(_k); } _grp[_k].n++; });
         _ord.forEach(function(_k){
           var _g=_grp[_k]; var _row=offerRow(_g.first,false);
-          if(_g.n>1){ try{ var _ti=_row.querySelector(".ititle"); if(_ti){ var _gb=el("span","badge", _g.n+" أحجام"); _gb.style.marginInlineStart="6px"; _ti.appendChild(_gb); } }catch(e){} }
+          if(_g.n>1){ try{ var _ti=_row.querySelector(".ititle"); if(_ti){ var _gb=el("span","badge", (window.__isEn()?(_g.n+" sizes"):(_g.n+" أحجام"))); _gb.style.marginInlineStart="6px"; _ti.appendChild(_gb); } }catch(e){} }
           c.appendChild(_row);
         });
         var foot=el("div","foot");
         if(moreN>0 && state.store==="all"){
-          var mb=el("button","go","المزيد ("+fmt(moreN)+")");
+          var mb=el("button","go",(window.__isEn()?"More (":"المزيد (")+fmt(moreN)+")");
           mb.type="button";
           mb.onclick=function(){ state.offShow=(state.offShow||24)+60; renderOffers(); };
           foot.appendChild(mb);
@@ -5119,6 +5120,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         },600);
       }
     }
+    try{
+      if(state.tab==="shoes"){ renderShoes(state.gender||"all"); }
+      if(state.tab==="fashion"||state.tab==="clothes"){ if(window.__ccLoad) window.__ccLoad(); renderClothes(state.gender||"all"); }
+    }catch(e){}
     try{ var _ni=document.getElementById("nafsiIntro"); if(_ni){ var _t2=(LANG==="en")?_ni.getAttribute("data-en"):_ni.getAttribute("data-ar"); if(_t2) _ni.textContent=_t2; } }catch(e){}
     try{ window.dispatchEvent(new Event("aq-lang")); }catch(e){}
     try{ if(window.__wallRelabel) window.__wallRelabel(); }catch(e){}
@@ -6183,7 +6188,25 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   window.goTab=goTab;
   function hashRoute(tries){
-    var h=(location.hash||"").replace("#",""); if(!h) return;
+    var h=(location.hash||"").replace("#","");
+    if(h==="adhkar"){
+      /* مفيش تاب adhkar: القسم جوه panel-islamic — نفتحه ونكشف #islSec-adhkar */
+      var ib=document.querySelector('.tab[data-tab="islamic"]');
+      if(ib){ window.__routeDone=true; ib.click();
+        setTimeout(function(){
+          try{
+            var m=document.getElementById("islSec-adhkar");
+            if(m){ m.hidden=false; var ms=document.getElementById("islSecMounts");
+              if(ms) [].forEach.call(ms.children,function(x){ if(x!==m) x.hidden=true; });
+              if(window.AQ_ISL_SHOW) window.AQ_ISL_SHOW("adhkar");
+              m.scrollIntoView({block:"start"});
+            }
+          }catch(e){}
+        },600);
+        return;
+      }
+    }
+    if(!h) return;
     tries=tries||0;
     if(document.querySelector('.tab[data-tab="'+h+'"]')){ window.__routeDone=true; goTab(h); return; }
     /* تاب بيتبني من سكربت خارجي (tv/quran/adhkar): نستنى لحد ١٢ ثانية قبل ما نستسلم */

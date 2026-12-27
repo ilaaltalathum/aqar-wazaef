@@ -8,8 +8,9 @@
   function num(n){try{var x=Number(n);if(!isFinite(x))return '—';return x.toLocaleString('ar-EG',{maximumFractionDigits:2});}catch(e){return String(n);}}
   function fmtDate(iso){
     try{ var d=new Date(iso); if(isNaN(d.getTime())) return '';
-      var ar=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'});
-      return ar.format(d);
+      var loc=isEn()?'en-GB':'ar-EG';
+      var f=new Intl.DateTimeFormat(loc,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'});
+      return f.format(d);
     }catch(e){ return String(iso||'').slice(0,10); }
   }
   function fresh(){ /* as_of أقدم من ١٢ ساعة؟ */
