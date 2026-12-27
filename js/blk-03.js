@@ -984,7 +984,9 @@
         var n=vals[v]||0;
         var b=document.createElement("button"); b.type="button";
         b.className="chip"+(HAJJF[key]===v?" active":"");
-        b.textContent=(map[v]||v)+" "+fmtN(n);
+        var _lb=(map[v]||v);
+        try{ if(window.__isEn&&window.__isEn()&&window.__tr){ var _t2=window.__tr(_lb); if(_t2&&_t2!==_lb) _lb=_t2; } }catch(e){}
+        b.textContent=_lb+" "+fmtN(n);
         if(!n && HAJJF[key]!==v){ b.disabled=true; b.style.opacity=".45"; }
         else b.onclick=function(){ HAJJF[key]=v; companiesChips(); render(); };
         row.appendChild(b);
