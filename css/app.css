@@ -232,7 +232,8 @@ html body #prayerBar #clockDate{font-size:10px !important;padding:0 6px !importa
   .dsheet[hidden]{display:none}
   .dcard{width:100%;max-width:440px;background:var(--card,#fff);color:var(--ink,#123);border:1px solid var(--line,#dde);border-radius:16px;box-shadow:0 24px 60px -24px rgba(0,0,0,.5);padding:12px 12px 10px;
     /* كان بيكبر لفوق ويطلع بره الشاشة (زرار الإغلاق كان يختفي) */
-    max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+    /* الشيت عنده padding-bottom ٧٦px ملزوق تحت — لازم يتخصم من سقف الكارت وإلا يطلع فوق الشاشة */
+    max-height:calc(100dvh - 24px - 76px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .dcard .dhead{position:sticky;top:0;z-index:2;background:inherit;padding-bottom:6px}
   .dhead{display:flex;align-items:center;gap:8px;margin:0 0 6px}
   .dtitle{font-weight:900;font-size:.95rem;flex:1 1 auto}

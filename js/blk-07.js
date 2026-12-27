@@ -571,7 +571,7 @@
         var dd=new Date(x.date+"T00:00:00");
         var wd=dd.toLocaleDateString("ar-EG",{weekday:"long"});
         var yx=dd.getFullYear();
-        var badge=(x.status==="pending")?('<i class="hp">'+((x.note&&x.note.indexOf("لسه")>-1)?"التاريخ لسه ما اتعنش":"مبدئي · معلّق على الرؤية")+'</i>'):"";
+        var badge=(x.status==="pending")?('<i class="hp">'+((x.note&&x.note.indexOf("لسه")>-1)?"التاريخ لسه ما اتعلنش":"مبدئي · معلّق على الرؤية")+'</i>'):"";
         return '<div class="dhrow"><b>'+x.name+badge+'</b><span>'+wd+" "+arDate(x.date)+(x.days>1?(" · "+ar(x.days)+" أيام"):"")+' <i class="hy">'+ar(yx)+'</i>'+'</span></div>';
       }).join("");
     } else {
@@ -580,7 +580,7 @@
     }
     if(undated.length){
       listEl.innerHTML+=undated.map(function(x){
-        return '<div class="dhrow"><b>'+x.name+'</b><span>'+(x.note||"التاريخ لسه ما اتعنش رسميًا")+'</span></div>';
+        return '<div class="dhrow"><b>'+x.name+'</b><span>'+(x.note||"التاريخ لسه ما اتعلنش رسميًا")+'</span></div>';
       }).join("");
     }
     if(srcEl){
