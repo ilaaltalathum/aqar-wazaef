@@ -3,7 +3,7 @@
 @media(min-width:768px){
   #prayerBar #pbClock,#prayerBar #clockDate,#prayerBar #pbDate{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0!important;min-height:0!important;height:auto!important}
   #prayerBar #pbClock:hover,#prayerBar #pbDate:hover,#prayerBar #clockDate:hover{background:transparent!important}
-  #prayerBar #pbPlay,#prayerBar #adhanGo{display:none!important}
+  html body #prayerBar #adhanGo,html body #prayerBar #pbPlay,html body #prayerBar .pbplay{display:none!important;visibility:hidden!important;width:0!important;min-width:0!important;max-width:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
 }
 <style id="fx-css">
   /* ===== FX filter experience (mobile-first) ===== */
