@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2215-ae77d8";
+  var BUILD = "2026-12-27-2220-c2a5f2";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1985,6 +1985,22 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
 
   function renderCmpCount(){ var n=$("n-cmp"); if(n && CROSS) n.textContent=fmt((CROSS.rows||[]).length); }
+  /* ملاحظة المتجر جاية عربي من offers/index.json — في EN بنترجم الأنماط المعروفة بس،
+     وأي حاجة مش معروفة بتفضل زي ما هي (ممنوع نخترع نص) */
+  function noteEn(t){
+    var s0=String(t||"");
+    if(!(window.__isEn&&window.__isEn()) || !/[\u0621-\u064A]/.test(s0)) return s0;
+    var out=s0
+      .replace(/أسعار صفحة المتجر الرسمية/g,"Official store-page prices")
+      .replace(/([\d\u0660-\u0669]+)\s*صف جديد مقروء من صفحات الأقسام/g,function(m,d){ return arDigits(d)+" new rows read from section pages"; })
+      .replace(/صفحات الأقسام/g,"section pages")
+      .replace(/أسعار طلبات بتتقرأ من التطبيق/g,"Talabat prices read from the app")
+      .replace(/بتتجمع دلوقتي/g,"being collected now")
+      .replace(/([\u0660-\u0669]+)/g,function(d){ return String(d.charCodeAt(0)-0x0660); })
+      .replace(/يناير/g,"Jan").replace(/فبراير/g,"Feb").replace(/مارس/g,"Mar").replace(/أبريل/g,"Apr").replace(/مايو/g,"May").replace(/يونيو/g,"Jun").replace(/يوليو/g,"Jul").replace(/أغسطس/g,"Aug").replace(/سبتمبر/g,"Sep").replace(/أكتوبر/g,"Oct").replace(/نوفمبر/g,"Nov").replace(/ديسمبر/g,"Dec");
+    return out;
+  }
+  window.__noteEn=noteEn;
   function ensureStore(name){
     var st=stores().filter(function(x){return x.name===name;})[0];
     if(!st||st._full||!st.file) return Promise.resolve();
@@ -2532,7 +2548,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var last=mine.map(function(o){return o.seen||"";}).sort().pop();
         if(last){ var s2=el("span"); s2.appendChild(document.createTextNode((window.__isEn()?"Last pull: ":"آخر سحب: ")+String(last).slice(0,10))); stats.appendChild(s2); }
         c.appendChild(stats);
-        if(st.note){ var nt=el("p","desc",st.note); nt.style.webkitLineClamp="3"; c.appendChild(nt); }
+        if(st.note){ var nt=el("p","desc",noteEn(st.note)); nt.style.webkitLineClamp="3"; c.appendChild(nt); }
         var oc=$("offersCount");
         if(oc && qn){ oc.hidden=false; oc.textContent=fmt(mine.length)+" نتيجة لـ«"+String(state.qo).trim()+"»"+(state.store!=="all"?(" في "+state.store):""); }
         else if(oc){ oc.hidden=true; }
