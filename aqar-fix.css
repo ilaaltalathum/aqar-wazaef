@@ -397,10 +397,10 @@ body.wallmode #swall .stile { min-height: 154px; }
   #prayerBar #pbDate,#prayerBar #pbClock,#prayerBar #clockDate,#prayerBar .pbdate,#prayerBar .pbclock{font-size:11px!important;font-weight:800!important}
 }
 
-/* ===== 2026-12-28 (٥): أيقونات الذهب/الوقود/العملات كانت ٠×٠ (قواعد css/app.css مش واصلة) ===== */
-#hdrIcons{display:inline-flex!important;align-items:center!important;gap:4px!important;flex:0 0 auto!important}
-#hdrIcons .hico,#icoGold,#icoFuel,#icoCur{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;opacity:.95!important}
-#hdrIcons .hico svg,#icoGold svg,#icoFuel svg,#icoCur svg{width:22px!important;height:22px!important;display:block!important}
+/* ===== 2026-12-28 (٥): الأيقونات التلاتة مش عيب — blk-08.js بينقل #hdrIcons جوه #appsSheet
+   وبيحط display:contents، فقياسها ٠×٠ وهو الشيت مقفول طبيعي. ممنوع نفرض عليها مقاس
+   وإلا شبكة الشيت تتكسر. القاعدة اتشالت. =====
+#appsSheet #hdrIcons .hico{min-width:44px!important;min-height:44px!important}
 /* السلة: فوق الشريط السفلي دايمًا */
 #cartPanel{position:fixed!important;top:auto!important;bottom:calc(var(--bb-h,66px) + env(safe-area-inset-bottom) + 8px)!important;max-height:calc(100dvh - var(--bb-h,66px) - 24px)!important;overflow:auto!important}
 /* الأقسام في الهيدر بتفتح نفس الدرج — زرار ☰ مش لازم على الديسكتوب */
