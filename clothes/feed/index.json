@@ -576,12 +576,7 @@
 ],
 "brand_counts_total": {
 "with_brand": 29323,
-"without_brand": 2419,
-"by_source": {
-"null": 2419,
-"store": 27799,
-"title": 1524
-}
+"without_brand": 2419
 },
 "colors": [
 {
@@ -653,6 +648,52 @@
 "count": 13692
 }
 ],
+"sizes": [
+{
+"label": "L",
+"count": 11787
+},
+{
+"label": "XL",
+"count": 11675
+},
+{
+"label": "M",
+"count": 11223
+},
+{
+"label": "2XL",
+"count": 10101
+},
+{
+"label": "3XL",
+"count": 5344
+},
+{
+"label": "S",
+"count": 2788
+},
+{
+"label": "4XL",
+"count": 1753
+},
+{
+"label": "XXL",
+"count": 1079
+},
+{
+"label": "5XL",
+"count": 945
+},
+{
+"label": "XS",
+"count": 149
+}
+],
+"size_counts_total": {
+"with_size": 13640,
+"without_size": 18102
+},
 "shops": [
 {
 "key": "khotwh",

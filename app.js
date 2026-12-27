@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1550-6f88a3";
+  var BUILD = "2026-12-27-1559-38542a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3124,11 +3124,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           if(c2.sample){ var sl=el("a","go alt","أمثلة الأسعار ↗"); sl.href=c2.sample; sl.target="_blank"; sl.rel="noopener nofollow"; c.appendChild(sl); }
         } else if(c2.kind==="ounce"){
           c.appendChild(el("div","price",arD(Number(c2.usd).toFixed(2))+" دولار"));
-          if(c2.usdBuy!==null&&c2.usdBuy!==undefined) c.appendChild(el("div","cmpt","شراء: "+arD(Number(c2.usdBuy).toFixed(2))+" دولار"));
+          if(c2.usdBuy!==null&&c2.usdBuy!==undefined) c.appendChild(el("div","cmpt",(window.__isEn&&window.__isEn())?("Buy: "+Number(c2.usdBuy).toFixed(2)+" USD"):("شراء: "+arD(Number(c2.usdBuy).toFixed(2))+" دولار")));
         } else {
           c.appendChild(el("div","price",fmtMoney(c2.sell)));
           /* كارت العيار: بيع · شراء بس. التحويلات للعملات مكانها كارت الأونصة */
-          c.appendChild(el("div","cmpt","شراء: "+fmtMoney(c2.buy)));
+          var _enB=(window.__isEn&&window.__isEn()); c.appendChild(el("div","cmpt",_enB?("Buy: "+fmt(c2.buy)+" EGP"):("شراء: "+fmtMoney(c2.buy))));
         }
         box.appendChild(c);
       });
