@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2104-2fe359";
+  var BUILD = "2026-12-27-2109-de429e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6248,20 +6248,28 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   window.goTab=goTab;
   function hashRoute(tries){
+    /* كتم قصير: منع الباس التاني اللي بيجي من كتابة التاب للهاش */
+    if(window.__routeMute && Date.now()<window.__routeMute) return;
     var h=(location.hash||"").replace("#","");
     if(h==="adhkar"){
-      /* مفيش تاب adhkar: القسم جوه panel-islamic — نفتحه ونكشف #islSec-adhkar */
+      /* مفيش تاب adhkar: القسم جوه panel-islamic — بنفتحه بـopenAdhkar() من adhkar.js
+         (هي اللي بتعمل ad-on + __islSel + __islMark) والهاش يفضل #adhkar بـreplaceState
+         عشان مايتطلقش hashchange يعيد الرسم ويخفي القسم تاني. */
       var ib=document.querySelector('.tab[data-tab="islamic"]');
-      if(ib){ window.__routeDone=true; ib.click();
+      if(ib){
+        window.__routeDone=true;
+        window.__routeMute=Date.now()+2500;
+        ib.click();
+        try{ history.replaceState(null,"","#adhkar"); }catch(e){}
         setTimeout(function(){
           try{
+            if(window.AQ_ADH_OPEN) window.AQ_ADH_OPEN();
             var m=document.getElementById("islSec-adhkar");
             if(m){ m.hidden=false; var ms=document.getElementById("islSecMounts");
-              if(ms) [].forEach.call(ms.children,function(x){ if(x!==m) x.hidden=true; });
-              m.scrollIntoView({block:"start"});
-            }
+              if(ms) [].forEach.call(ms.children,function(x){ if(x!==m) x.hidden=true; }); }
           }catch(e){}
-        },600);
+          try{ history.replaceState(null,"","#adhkar"); }catch(e){}
+        },800);
         return;
       }
     }
