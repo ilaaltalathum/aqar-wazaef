@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1811-e7162b";
+  var BUILD = "2026-12-27-1811-3fd03f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4953,7 +4953,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     opts=opts||{};
     var silent=!!opts.silent, initial=!!opts.initial;
     var btn=$("refresh")||$("refreshAll");
-    if(!silent){ if(btn) btn.classList.add("loading"); var _rl0=$("refreshLabel"); if(_rl0) _rl0.textContent="بيحدّث…"; }
+    if(!silent){
+      if(btn) btn.classList.add("loading"); var _rl0=$("refreshLabel"); if(_rl0) _rl0.textContent="بيحدّث…";
+      /* تحديث يدوي: الوظايف بترجع لحالة «بيحمّل» لحد ما الداتا توصل — مش رسالة فراغ */
+      state.jobsState="loading"; try{ if(state.tab==="jobs") renderJobs(); }catch(_jl){}
+    }
     var emb=embedded();
     var p=(initial&&emb)?Promise.resolve(emb):(emb?fetchEmbedded():fetchJson());
     if(!emb){ p=p.then(function(d){
