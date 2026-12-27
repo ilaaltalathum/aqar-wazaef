@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0524-9c2ff6";
+  var BUILD = "2026-12-27-0525-15e88b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4624,10 +4624,16 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         else if(p.ref) top.appendChild(el("span","tagref","مرجع"));
         cell.appendChild(top);
         var v;
-        if(p.url){ v=el("a","cmpv",""); v.href=p.url; v.target="_blank"; v.rel="noopener nofollow"; v.appendChild(document.createTextNode(fmtMoney(p.price))); }
+        var _unav = p.priceUnavailable || p.priceUnconfirmedSince || (r.hasUnconfirmed && !p.ref);
+        if(_unav){
+          /* سعر قديم على صنف مش متوفر أسوأ من «غير متوفر» — منعرضش رقم */
+          v=el("div","cmpv","غير متوفر");
+          v.style.cssText="color:#991b1b;font-weight:900";
+        }
+        else if(p.url){ v=el("a","cmpv",""); v.href=p.url; v.target="_blank"; v.rel="noopener nofollow"; v.appendChild(document.createTextNode(fmtMoney(p.price))); }
         else { v=el("div","cmpv",""); v.appendChild(document.createTextNode(fmtMoney(p.price))); }
         cell.appendChild(v);
-        if(p.unitPrice!=null && p.unitLabel){ var up=el("div","cmpt",fmtN(p.unitPrice)+" "+p.unitLabel); up.style.fontWeight="800"; cell.appendChild(up); }
+        if(!_unav && p.unitPrice!=null && p.unitLabel){ var up=el("div","cmpt",fmtN(p.unitPrice)+" "+p.unitLabel); up.style.fontWeight="800"; cell.appendChild(up); }
         if(p.unitSource==="name-derived"){ var ud=el("span","badge src","حجم مقدّر"); ud.title="الحجم مشتق من اسم المنتج، مش من المتجر"; cell.appendChild(ud); }
         /* سعر غير مؤكد: من صفحة المنتج نفسها (priceUnconfirmedSince / priceUnavailable) أو من الصف (hasUnconfirmed) */
         var _unconf = p.priceUnconfirmedSince || p.priceUnavailable || (r.hasUnconfirmed && !p.ref);
