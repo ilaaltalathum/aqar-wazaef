@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مؤشرات — أسعار المتر والتضخم الشخصي</title>
+<meta name="description" content="مؤشر أسعار المتر للبيع في الأحياء المتاحة، ومؤشر تضخم شخصي بسلتك من أسعار المتاجر. كل رقم محسوب من الملف ومكتوب إزاي.">
+<meta name="theme-color" content="#0b6b63">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="https://ilaaltalathum.github.io/aqar-wazaef/">رجوع للموقع</a>
+    <h1>مؤشرات</h1>
+    <p class="sub">أرقام محسوبة من ملفات الموقع، وكل رقم مكتوب جنبه إزاي اتحسب.</p>
+  </div>
+</header>
+
+<nav class="tabs wrap" role="tablist" aria-label="أقسام المؤشرات">
+  <button class="tab on" id="tab-re" role="tab" aria-selected="true" aria-controls="pane-re">مؤشر العقارات</button>
+  <button class="tab" id="tab-inf" role="tab" aria-selected="false" aria-controls="pane-inf">التضخم الشخصي</button>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ العقارات ============ -->
+<section id="pane-re" role="tabpanel" aria-labelledby="tab-re">
+
+  <div id="reBody">
+    <div class="load" id="reLoad">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>بنقرأ ملف العقارات (٢٬١٨٦ إعلان) ونحسب…</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ التضخم ============ -->
+<section id="pane-inf" role="tabpanel" aria-labelledby="tab-inf" hidden>
+
+  <div class="snap warn" id="infSnap">
+    <span class="snapTag">مفيش تاريخ كفاية</span>
+    <span><b>التاريخ هيبدأ يبان بعد ٣٠ يوم من التسجيل.</b> مفيش عندنا سلسلة أسعار يومية لسه، فمش بنطلع نسبة تضخم. اللي بنعرضه دلوقتي: <b>تكلفة سلتك النهاردة</b> + <b>مقارنة بين المتاجر النهاردة</b>.</span>
+  </div>
+
+  <div class="card build">
+    <div class="rowBetween">
+      <h2>التضخم — يبدأ يبان بعد ٣٠ يوم</h2>
+      <span class="dayBadge" id="dayBadge">اليوم ٠ من ٣٠</span>
+    </div>
+    <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+    <p class="hint" id="buildNote">بنحسب…</p>
+  </div>
+
+  <div class="card">
+    <h2>سلتك</h2>
+    <p class="hint">اختار البنود اللي بتشتريها فعلًا. السعر بيتقري من ملف المتجر المختار، والصنف اللي بيتمثل البند بيتعرض باسمه وحجمه — مش رقم مخترع.</p>
+    <div class="cats" id="cats" role="group" aria-label="بنود السلة"></div>
+    <div class="row storeRow">
+      <label for="store">المتجر</label>
+      <select id="store">
+        <option value="carrefour">كارفور</option>
+        <option value="kazyon">كازيون</option>
+        <option value="noon_express">نون مينتس (٢٠ دقيقة)</option>
+        <option value="noon">نون</option>
+        <option value="alhana">الهنا ماركت</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="basket" class="card">
+    <div class="load"><div class="spinner" aria-hidden="true"></div><p>بنقرأ أسعار المتجر…</p></div>
+  </div>
+
+  <div class="card">
+    <div class="rowBetween">
+      <h2>نفس السلة في المتاجر</h2>
+      <button class="btn" id="cmpBtn">قارن المتاجر</button>
+    </div>
+    <p class="hint">بيقرأ ملفات ٤ متاجر (ثقيل شوية) — بيتحسب بس لما تضغط. المقارنة بسعر الباكيت المتاح في كل متجر، مش نفس المنتج بالضرورة.</p>
+    <div id="cmpOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>اللي عندنا من تاريخ أسعار</h2>
+    <p class="hint">ملف واحد فيه تغييرات ≥ ١٠٪. بيتحمّل لما تضغط، عشان تعرف بالظبط هو فيه إيه.</p>
+    <button class="btn" id="histBtn">افتح ملف التغييرات</button>
+    <div id="histOut"></div>
+  </div>
+
+  <div class="card quiet">
+    <h2>الأدوية</h2>
+    <p class="hint" id="medNote">بنقرأ ملف الأدوية…</p>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <p><b>مصادر الأرقام:</b> <a href="https://ilaaltalathum.github.io/aqar-wazaef/apt/index.json">apt/index.json</a> · <a href="https://ilaaltalathum.github.io/aqar-wazaef/offers/index.json">offers/index.json</a> · <a href="https://ilaaltalathum.github.io/aqar-wazaef/offers/price-changes-10pct.json">offers/price-changes-10pct.json</a> · <a href="https://ilaaltalathum.github.io/aqar-wazaef/med/eg/medicines-index.json">med/eg/medicines-index.json</a></p>
+  <p class="tiny">المرجع الخارجي للمقارنة: <a href="https://aqarhawk.com/market-prices/areas" target="_blank" rel="noopener">AqarHawk — أسعار الشقق في مصر حسب المنطقة</a>، آخر تحديث ٢٥ ديسمبر ٢٠٢٦. المرجع ده أسعار مطلوبة في إعلانات برضه، مش أسعار بيع مقفولة.</p>
+  <p class="tiny">الصفحة دي بتقرأ الملفات مباشرة من الموقع بالروابط المطلقة، ومبتعدّلش أي بيانات.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

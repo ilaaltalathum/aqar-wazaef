@@ -351,10 +351,22 @@ body.wallmode #swall .stile { min-height: 154px; }
 }
 
 /* ===== 2026-12-28: إطارات الهيدر — أحمد شايفها. صندوق واحد بس: البحث ===== */
-#pbClock,#clockDate,#pbDate,.pbclock,.pbdate,.clockdate{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0 2px!important;min-height:0!important;height:auto!important}
+#pbClock,#clockDate,#pbDate,.pbclock,.pbdate,.clockdate{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0 4px!important;min-height:44px!important;min-width:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:auto!important}
 #pbClock:hover,#pbDate:hover,#clockDate:hover,#pbClock:active,#pbDate:active,#clockDate:active,.pbclock:hover,.pbclock:active{background:transparent!important;box-shadow:none!important}
 .hdrtemp,.hdr-chip,.hchip,.hdrtemp-i{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
 .hdr-chip.is-new{border:0!important;background:transparent!important}
 .hc-back,.hc-back2,#hdrBackCards,#hdrBackCardsTop{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;color:#fff!important}
 .hdr-top button,.hdr-compact button{border-color:transparent}
 #hdr .hdr-top > button:not(#hdrSearch),#hdr .hdr-compact > button:not(#hdrSearch){border:0!important;background:transparent!important;box-shadow:none!important}
+
+/* ===== 2026-12-28 (٢): الطقس وباقي أزرار الهيدر بلا إطار ولا خلفية ===== */
+.wx-chip,.wx-chip:active{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0 4px!important;color:#fff!important}
+.hdrtemp,.hdr-chip,.hchip,.hdrradio,.hdr-theme,.hico,#hdrIcons button,#hdrApps{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+#appsSheet button{border-color:transparent!important}
+/* أيقونة كل الأدوات ٤٤×٤٤ على الموبايل (كانت ٢٦×٢٩) */
+#hdrApps{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important}
+#hdrApps svg{width:26px!important;height:26px!important}
+/* شيبس عادي/مضاد كان مقصوص ٢٤px على حد الشاشة */
+@media(max-width:430px){
+  #adRem{inset-inline-end:8px!important;inset-inline-start:auto!important;width:auto!important;max-width:calc(100vw - 24px)!important;min-width:44px!important;padding-inline:12px!important;overflow:visible!important}
+}
