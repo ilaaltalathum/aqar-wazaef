@@ -1,0 +1,5011 @@
+{
+  "country": "SA",
+  "generated_at": "2026-12-27",
+  "key_fields": [
+    "name_en",
+    "active",
+    "form",
+    "strength",
+    "pack",
+    "package_size",
+    "package_type",
+    "price"
+  ],
+  "duplicate_groups": 53,
+  "duplicate_rows_collapsed": 59,
+  "group_sizes": {
+    "2": 48,
+    "4": 1,
+    "3": 4
+  },
+  "rows_before_merge": 9220,
+  "rows_after_merge": 9161,
+  "existing_index_count": 8844,
+  "rebuilt_index_count": 9161,
+  "old_five_field_ambiguous_candidates": 23,
+  "ambiguous_candidates_resolved_by_exact_price_and_package": 19,
+  "ambiguous_candidates_without_exact_match_left_unmerged": 4,
+  "missing_ids_with_one_existing_index_match_on_exact_key": 57,
+  "missing_ids_without_existing_index_match_on_exact_key": 319,
+  "top_ids_repointed": [
+    {
+      "old_id": "sa-0901233074",
+      "new_id": "sa-173-149-99"
+    },
+    {
+      "old_id": "sa-2107222339",
+      "new_id": "sa-433-149-16"
+    },
+    {
+      "old_id": "sa-1210222712",
+      "new_id": "sa-295-149-04"
+    },
+    {
+      "old_id": "sa-157-149-98",
+      "new_id": "sa-2911211392"
+    },
+    {
+      "old_id": "sa-2602256941",
+      "new_id": "sa-2602256939"
+    },
+    {
+      "old_id": "sa-H0000000074",
+      "new_id": "sa-1407210865"
+    },
+    {
+      "old_id": "sa-1808210946",
+      "new_id": "sa-1808210943"
+    },
+    {
+      "old_id": "sa-1808210944",
+      "new_id": "sa-1808210945"
+    },
+    {
+      "old_id": "sa-1009260476",
+      "new_id": "sa-1009260474"
+    },
+    {
+      "old_id": "sa-1210222706",
+      "new_id": "sa-1210222705"
+    },
+    {
+      "old_id": "sa-284-149-04",
+      "new_id": "sa-1210222708"
+    },
+    {
+      "old_id": "sa-285-149-04",
+      "new_id": "sa-1210222708"
+    },
+    {
+      "old_id": "sa-283-149-04",
+      "new_id": "sa-1210222708"
+    },
+    {
+      "old_id": "sa-2101256707",
+      "new_id": "sa-H0000005313"
+    },
+    {
+      "old_id": "sa-0802269106",
+      "new_id": "sa-0502269100"
+    }
+  ],
+  "top_duplicate_slots_replaced": 15,
+  "source_snapshot_conflicts": [],
+  "groups": [
+    {
+      "canonical_id": "sa-0309234093",
+      "member_ids": [
+        "sa-0309234092",
+        "sa-0309234093"
+      ],
+      "merged_ids": [
+        "sa-0309234092"
+      ],
+      "identity_key": {
+        "name_en": "Hulio",
+        "active": "ADALIMUMAB",
+        "form": "محلول للحقن",
+        "strength": "40",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 1889.1
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0309234092",
+          "fields": {
+            "reg_no": {
+              "canonical": "0309234093",
+              "merged": "0309234092"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0309234093",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0309234092"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1407210865",
+      "member_ids": [
+        "sa-H0000000074",
+        "sa-1407210865"
+      ],
+      "merged_ids": [
+        "sa-H0000000074"
+      ],
+      "identity_key": {
+        "name_en": "PROTON IV",
+        "active": "PANTOPRAZOLE",
+        "form": "مسحوق لتحضير محلول للحقن",
+        "strength": "40",
+        "pack": "",
+        "package_size": "1",
+        "package_type": "Vial",
+        "price": 17.05
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-H0000000074",
+          "fields": {
+            "company": {
+              "canonical": "SPIMACO ADDWAEIH",
+              "merged": "SPIMACO"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1407210865",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=H0000000074"
+            },
+            "reg_no": {
+              "canonical": "1407210865",
+              "merged": "H0000000074"
+            },
+            "name_ar": {
+              "canonical": "PROTON IV",
+              "merged": "بروتون للحقن الوريدي"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-2907245673",
+      "member_ids": [
+        "sa-2907245673",
+        "sa-2907245681"
+      ],
+      "merged_ids": [
+        "sa-2907245681"
+      ],
+      "identity_key": {
+        "name_en": "RESOCAL 99.934% POWDER FOR USE IN DRINKING WATER",
+        "active": "CALCIUM POLYSTYRENE SULFONATE",
+        "form": "مسحوق لتحضير مستعلق بالفم / بالشرج",
+        "strength": "99.934",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 197.35
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2907245681",
+          "fields": {
+            "reg_no": {
+              "canonical": "2907245673",
+              "merged": "2907245681"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=2907245673",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2907245681"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1808210945",
+      "member_ids": [
+        "sa-1808210945",
+        "sa-1808210944"
+      ],
+      "merged_ids": [
+        "sa-1808210944"
+      ],
+      "identity_key": {
+        "name_en": "Trexon",
+        "active": "CEFTRIAXONE",
+        "form": "مسحوق ومذيب لتحضير محلول للحقن",
+        "strength": "500",
+        "pack": "",
+        "package_size": "1",
+        "package_type": "Vial",
+        "price": 10.35
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1808210944",
+          "fields": {
+            "route": {
+              "canonical": "Intramuscular use",
+              "merged": "Intravenous use"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1808210945",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1808210944"
+            },
+            "reg_no": {
+              "canonical": "1808210945",
+              "merged": "1808210944"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-386-149-09",
+      "member_ids": [
+        "sa-265-149-02",
+        "sa-386-149-09"
+      ],
+      "merged_ids": [
+        "sa-265-149-02"
+      ],
+      "identity_key": {
+        "name_en": "PERITONEAL DIALYSIS (F-A) WITH 1.36% DEX",
+        "active": "DEXTROSE,SODIUM CHLORIDE, CALCIUM CHLORIDE,MAGNESIUM CHLORIDE,SODIUM LACTATE,POTASSIUM CHLORIDE",
+        "form": "محلول لغسيل الكلى البريتوني",
+        "strength": "14.96,5.6,0.26,0.15,10,0.3",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 8.75
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-265-149-02",
+          "fields": {
+            "reg_no": {
+              "canonical": "386-149-09",
+              "merged": "265-149-02"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=386-149-09",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=265-149-02"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1210222708",
+      "member_ids": [
+        "sa-283-149-04",
+        "sa-285-149-04",
+        "sa-1210222708",
+        "sa-284-149-04"
+      ],
+      "merged_ids": [
+        "sa-283-149-04",
+        "sa-285-149-04",
+        "sa-284-149-04"
+      ],
+      "identity_key": {
+        "name_en": "DEXTROSE 5%",
+        "active": "DEXTROSE",
+        "form": "محلول للحقن",
+        "strength": "5",
+        "pack": "",
+        "package_size": "1",
+        "package_type": "Bag",
+        "price": 3.4
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-283-149-04",
+          "fields": {
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1210222708",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=283-149-04"
+            },
+            "reg_no": {
+              "canonical": "1210222708",
+              "merged": "283-149-04"
+            }
+          }
+        },
+        {
+          "id": "sa-285-149-04",
+          "fields": {
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1210222708",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=285-149-04"
+            },
+            "reg_no": {
+              "canonical": "1210222708",
+              "merged": "285-149-04"
+            }
+          }
+        },
+        {
+          "id": "sa-284-149-04",
+          "fields": {
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1210222708",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=284-149-04"
+            },
+            "reg_no": {
+              "canonical": "1210222708",
+              "merged": "284-149-04"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1312200329",
+      "member_ids": [
+        "sa-1312200330",
+        "sa-1312200329"
+      ],
+      "merged_ids": [
+        "sa-1312200330"
+      ],
+      "identity_key": {
+        "name_en": "Nucala",
+        "active": "MEPOLIZUMAB",
+        "form": "محلول للحقن",
+        "strength": "100",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 4709.35
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1312200330",
+          "fields": {
+            "reg_no": {
+              "canonical": "1312200329",
+              "merged": "1312200330"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1312200329",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1312200330"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-2608258115",
+      "member_ids": [
+        "sa-2608258115",
+        "sa-2608258116"
+      ],
+      "merged_ids": [
+        "sa-2608258116"
+      ],
+      "identity_key": {
+        "name_en": "OLIMEL N12E",
+        "active": "Glucose with calcium solution, Amino acid with electrolytes solution and Lipid emulsion,Glucose with calcium solution,Amino acid with electrolytes solution,Lipid emulsion",
+        "form": "مستحلب للتسريب",
+        "strength": "27.5,14.2,17.5,100",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 631.15
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2608258116",
+          "fields": {
+            "reg_no": {
+              "canonical": "2608258115",
+              "merged": "2608258116"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=2608258115",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2608258116"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0403269229",
+      "member_ids": [
+        "sa-0403269230",
+        "sa-0403269229",
+        "sa-0403269228"
+      ],
+      "merged_ids": [
+        "sa-0403269230",
+        "sa-0403269228"
+      ],
+      "identity_key": {
+        "name_en": "YESINTEK",
+        "active": "USTEKINUMAB",
+        "form": "محلول للحقن",
+        "strength": "90",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 7217.15
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0403269230",
+          "fields": {
+            "reg_no": {
+              "canonical": "0403269229",
+              "merged": "0403269230"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0403269229",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0403269230"
+            }
+          }
+        },
+        {
+          "id": "sa-0403269228",
+          "fields": {
+            "reg_no": {
+              "canonical": "0403269229",
+              "merged": "0403269228"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0403269229",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0403269228"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1604269448",
+      "member_ids": [
+        "sa-1604269447",
+        "sa-1604269448"
+      ],
+      "merged_ids": [
+        "sa-1604269447"
+      ],
+      "identity_key": {
+        "name_en": "Steqeyma",
+        "active": "USTEKINUMAB",
+        "form": "محلول للحقن",
+        "strength": "90",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 6106.8
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1604269447",
+          "fields": {
+            "reg_no": {
+              "canonical": "1604269448",
+              "merged": "1604269447"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1604269448",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1604269447"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0807257712",
+      "member_ids": [
+        "sa-0807257712",
+        "sa-0807257711"
+      ],
+      "merged_ids": [
+        "sa-0807257711"
+      ],
+      "identity_key": {
+        "name_en": "Hadlima",
+        "active": "ADALIMUMAB",
+        "form": "محلول للحقن",
+        "strength": "40",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 1889.1
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0807257711",
+          "fields": {
+            "reg_no": {
+              "canonical": "0807257712",
+              "merged": "0807257711"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0807257712",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0807257711"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1705269743",
+      "member_ids": [
+        "sa-1705269742",
+        "sa-1705269743"
+      ],
+      "merged_ids": [
+        "sa-1705269742"
+      ],
+      "identity_key": {
+        "name_en": "Brenzys",
+        "active": "ETANERCEPT",
+        "form": "محلول للحقن",
+        "strength": "50",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 1742.45
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1705269742",
+          "fields": {
+            "reg_no": {
+              "canonical": "1705269743",
+              "merged": "1705269742"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1705269743",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1705269742"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-173-149-99",
+      "member_ids": [
+        "sa-173-149-99",
+        "sa-0901233074"
+      ],
+      "merged_ids": [
+        "sa-0901233074"
+      ],
+      "identity_key": {
+        "name_en": "SODIUM CHLORIDE 0.45% INF.",
+        "active": "SODIUM CHLORIDE",
+        "form": "للتسريب الوريدي",
+        "strength": "0.45",
+        "pack": "",
+        "package_size": "1",
+        "package_type": "Bag",
+        "price": 7.45
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0901233074",
+          "fields": {
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=173-149-99",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0901233074"
+            },
+            "reg_no": {
+              "canonical": "173-149-99",
+              "merged": "0901233074"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0706222143",
+      "member_ids": [
+        "sa-0706222143",
+        "sa-0706222141"
+      ],
+      "merged_ids": [
+        "sa-0706222141"
+      ],
+      "identity_key": {
+        "name_en": "PETHIDINE PETHIDINE 50 mg/ml injection BP",
+        "active": "PETHIDINE",
+        "form": "حقنة",
+        "strength": "50",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 30.1
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0706222141",
+          "fields": {
+            "reg_no": {
+              "canonical": "0706222143",
+              "merged": "0706222141"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0706222143",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0706222141"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-3001221647",
+      "member_ids": [
+        "sa-3001221646",
+        "sa-3001221647"
+      ],
+      "merged_ids": [
+        "sa-3001221646"
+      ],
+      "identity_key": {
+        "name_en": "ENTYVIO",
+        "active": "VEDOLIZUMAB",
+        "form": "محلول للحقن",
+        "strength": "108",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 4079.15
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-3001221646",
+          "fields": {
+            "reg_no": {
+              "canonical": "3001221647",
+              "merged": "3001221646"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=3001221647",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=3001221646"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-2008260341",
+      "member_ids": [
+        "sa-2008260341",
+        "sa-2008260340"
+      ],
+      "merged_ids": [
+        "sa-2008260340"
+      ],
+      "identity_key": {
+        "name_en": "Xolair",
+        "active": "OMALIZUMAB",
+        "form": "محلول للحقن",
+        "strength": "300",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 3593.7
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2008260340",
+          "fields": {
+            "reg_no": {
+              "canonical": "2008260341",
+              "merged": "2008260340"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=2008260341",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2008260340"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-295-149-04",
+      "member_ids": [
+        "sa-295-149-04",
+        "sa-1210222712"
+      ],
+      "merged_ids": [
+        "sa-1210222712"
+      ],
+      "identity_key": {
+        "name_en": "SODIUM CHLORIDE 0.9% INFUSION",
+        "active": "SODIUM CHLORIDE",
+        "form": "للتسريب الوريدي",
+        "strength": "0.9",
+        "pack": "",
+        "package_size": "1",
+        "package_type": "Bag",
+        "price": 3.15
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1210222712",
+          "fields": {
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=295-149-04",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1210222712"
+            },
+            "reg_no": {
+              "canonical": "295-149-04",
+              "merged": "1210222712"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-39-549-90",
+      "member_ids": [
+        "sa-38-549-90",
+        "sa-39-549-90"
+      ],
+      "merged_ids": [
+        "sa-38-549-90"
+      ],
+      "identity_key": {
+        "name_en": "ATROPINE SULF.E.S 100MCG-ML",
+        "active": "ATROPINE SULFATE",
+        "form": "محلول للحقن",
+        "strength": "100",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 30.65
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-38-549-90",
+          "fields": {
+            "reg_no": {
+              "canonical": "39-549-90",
+              "merged": "38-549-90"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=39-549-90",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=38-549-90"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0303269220",
+      "member_ids": [
+        "sa-0303269222",
+        "sa-0303269220"
+      ],
+      "merged_ids": [
+        "sa-0303269222"
+      ],
+      "identity_key": {
+        "name_en": "Hyrimoz",
+        "active": "ADALIMUMAB",
+        "form": "محلول للحقن",
+        "strength": "80",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 2098.65
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0303269222",
+          "fields": {
+            "reg_no": {
+              "canonical": "0303269220",
+              "merged": "0303269222"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0303269220",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0303269222"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0904269402",
+      "member_ids": [
+        "sa-0904269402",
+        "sa-0904269404"
+      ],
+      "merged_ids": [
+        "sa-0904269404"
+      ],
+      "identity_key": {
+        "name_en": "Sitovab",
+        "active": "USTEKINUMAB",
+        "form": "محلول للحقن",
+        "strength": "90",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 6106.8
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0904269404",
+          "fields": {
+            "reg_no": {
+              "canonical": "0904269402",
+              "merged": "0904269404"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0904269402",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0904269404"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1603233378",
+      "member_ids": [
+        "sa-2008260338",
+        "sa-1603233378",
+        "sa-2008260339"
+      ],
+      "merged_ids": [
+        "sa-2008260338",
+        "sa-2008260339"
+      ],
+      "identity_key": {
+        "name_en": "Xolair",
+        "active": "OMALIZUMAB",
+        "form": "محلول للحقن",
+        "strength": "75",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 898.4
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2008260338",
+          "fields": {
+            "reg_no": {
+              "canonical": "1603233378",
+              "merged": "2008260338"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1603233378",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2008260338"
+            }
+          }
+        },
+        {
+          "id": "sa-2008260339",
+          "fields": {
+            "reg_no": {
+              "canonical": "1603233378",
+              "merged": "2008260339"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1603233378",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2008260339"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1507210881",
+      "member_ids": [
+        "sa-1507210882",
+        "sa-1507210881"
+      ],
+      "merged_ids": [
+        "sa-1507210882"
+      ],
+      "identity_key": {
+        "name_en": "Idacio",
+        "active": "ADALIMUMAB",
+        "form": "محلول للحقن",
+        "strength": "40",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 2035.35
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1507210882",
+          "fields": {
+            "reg_no": {
+              "canonical": "1507210881",
+              "merged": "1507210882"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1507210881",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1507210882"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0202269048",
+      "member_ids": [
+        "sa-0202269048",
+        "sa-0202269049"
+      ],
+      "merged_ids": [
+        "sa-0202269049"
+      ],
+      "identity_key": {
+        "name_en": "Glucentra",
+        "active": "SEMAGLUTIDE",
+        "form": "محلول للحقن",
+        "strength": "1.34",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 322.15
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0202269049",
+          "fields": {
+            "reg_no": {
+              "canonical": "0202269048",
+              "merged": "0202269049"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0202269048",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0202269049"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-276-149-03",
+      "member_ids": [
+        "sa-135-149-97",
+        "sa-276-149-03"
+      ],
+      "merged_ids": [
+        "sa-135-149-97"
+      ],
+      "identity_key": {
+        "name_en": "DEXTRAN-70 6% IN DEXTROSE 5% Infusion*",
+        "active": "DEXTRAN 70,DEXTROSE",
+        "form": "محلول",
+        "strength": "6,5",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 25.05
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-135-149-97",
+          "fields": {
+            "reg_no": {
+              "canonical": "276-149-03",
+              "merged": "135-149-97"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=276-149-03",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=135-149-97"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-429-149-16",
+      "member_ids": [
+        "sa-431-149-16",
+        "sa-429-149-16"
+      ],
+      "merged_ids": [
+        "sa-431-149-16"
+      ],
+      "identity_key": {
+        "name_en": "BALANCED ELECTROLYTES pH 5 and 5% dextrose solution for infusion",
+        "active": "DEXTROSE,SODIUM CHLORIDE,SODIUM GLUCONATE,SODIUM ACETATE,POTASSIUM CHLORIDE,MAGNESIUM CHLORIDE",
+        "form": "محلول",
+        "strength": "55,5.26,5.02,3.68,0.37,0.3",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 18.0
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-431-149-16",
+          "fields": {
+            "reg_no": {
+              "canonical": "429-149-16",
+              "merged": "431-149-16"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=429-149-16",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=431-149-16"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0206257517",
+      "member_ids": [
+        "sa-0206257517",
+        "sa-0206257518"
+      ],
+      "merged_ids": [
+        "sa-0206257518"
+      ],
+      "identity_key": {
+        "name_en": "Tasylev",
+        "active": "SEMAGLUTIDE",
+        "form": "محلول للحقن",
+        "strength": "1.34",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 397.7
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0206257518",
+          "fields": {
+            "reg_no": {
+              "canonical": "0206257517",
+              "merged": "0206257518"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0206257517",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0206257518"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1210222705",
+      "member_ids": [
+        "sa-1210222706",
+        "sa-1210222705"
+      ],
+      "merged_ids": [
+        "sa-1210222706"
+      ],
+      "identity_key": {
+        "name_en": "DEXTROSE 5%",
+        "active": "DEXTROSE",
+        "form": "محلول للحقن",
+        "strength": "5",
+        "pack": "",
+        "package_size": "1",
+        "package_type": "Bag",
+        "price": 4.1
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1210222706",
+          "fields": {
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1210222705",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1210222706"
+            },
+            "reg_no": {
+              "canonical": "1210222705",
+              "merged": "1210222706"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0607260080",
+      "member_ids": [
+        "sa-0907260087",
+        "sa-0607260080"
+      ],
+      "merged_ids": [
+        "sa-0907260087"
+      ],
+      "identity_key": {
+        "name_en": "Untilyra",
+        "active": "USTEKINUMAB",
+        "form": "محلول للحقن",
+        "strength": "90",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 6106.8
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0907260087",
+          "fields": {
+            "reg_no": {
+              "canonical": "0607260080",
+              "merged": "0907260087"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0607260080",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0907260087"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1910222761",
+      "member_ids": [
+        "sa-1910222762",
+        "sa-1910222761"
+      ],
+      "merged_ids": [
+        "sa-1910222762"
+      ],
+      "identity_key": {
+        "name_en": "SIMLANDI 40MG/0.4ML SOLUTION FOR INJECTION PFS",
+        "active": "ADALIMUMAB",
+        "form": "محلول للحقن",
+        "strength": "40",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 1889.1
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1910222762",
+          "fields": {
+            "reg_no": {
+              "canonical": "1910222761",
+              "merged": "1910222762"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1910222761",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1910222762"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1612258795",
+      "member_ids": [
+        "sa-1612258795",
+        "sa-1612258794"
+      ],
+      "merged_ids": [
+        "sa-1612258794"
+      ],
+      "identity_key": {
+        "name_en": "Lugyda",
+        "active": "SEMAGLUTIDE",
+        "form": "محلول للحقن",
+        "strength": "1.34",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 357.95
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1612258794",
+          "fields": {
+            "reg_no": {
+              "canonical": "1612258795",
+              "merged": "1612258794"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1612258795",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1612258794"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0110200176",
+      "member_ids": [
+        "sa-0110200176",
+        "sa-0110200175"
+      ],
+      "merged_ids": [
+        "sa-0110200175"
+      ],
+      "identity_key": {
+        "name_en": "Hyrimoz",
+        "active": "ADALIMUMAB",
+        "form": "محلول للحقن",
+        "strength": "40",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 1469.05
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0110200175",
+          "fields": {
+            "reg_no": {
+              "canonical": "0110200176",
+              "merged": "0110200175"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0110200176",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0110200175"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0112258688",
+      "member_ids": [
+        "sa-1012258772",
+        "sa-0112258688"
+      ],
+      "merged_ids": [
+        "sa-1012258772"
+      ],
+      "identity_key": {
+        "name_en": "Herocan",
+        "active": "Varenicline tartrate",
+        "form": "قرص",
+        "strength": "0.5",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 110.8
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1012258772",
+          "fields": {
+            "reg_no": {
+              "canonical": "0112258688",
+              "merged": "1012258772"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0112258688",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1012258772"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1005269633",
+      "member_ids": [
+        "sa-1005269633",
+        "sa-1005269634"
+      ],
+      "merged_ids": [
+        "sa-1005269634"
+      ],
+      "identity_key": {
+        "name_en": "Qfitlia",
+        "active": "Fitusiran",
+        "form": "محلول للحقن",
+        "strength": "100",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 318352.9
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1005269634",
+          "fields": {
+            "reg_no": {
+              "canonical": "1005269633",
+              "merged": "1005269634"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1005269633",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1005269634"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0502269100",
+      "member_ids": [
+        "sa-0802269106",
+        "sa-0502269100"
+      ],
+      "merged_ids": [
+        "sa-0802269106"
+      ],
+      "identity_key": {
+        "name_en": "Amaglime",
+        "active": "GLIMEPIRIDE",
+        "form": "قرص",
+        "strength": "2",
+        "pack": "",
+        "package_size": "500",
+        "package_type": "Blister",
+        "price": 228.35
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0802269106",
+          "fields": {
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0502269100",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0802269106"
+            },
+            "reg_no": {
+              "canonical": "0502269100",
+              "merged": "0802269106"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-2911211392",
+      "member_ids": [
+        "sa-157-149-98",
+        "sa-2911211392"
+      ],
+      "merged_ids": [
+        "sa-157-149-98"
+      ],
+      "identity_key": {
+        "name_en": "SODIUM CHLORIDE 0.9% INFUSION",
+        "active": "SODIUM CHLORIDE",
+        "form": "للتسريب الوريدي",
+        "strength": "0.9",
+        "pack": "",
+        "package_size": "1",
+        "package_type": "Bag",
+        "price": 9.25
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-157-149-98",
+          "fields": {
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=2911211392",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=157-149-98"
+            },
+            "reg_no": {
+              "canonical": "2911211392",
+              "merged": "157-149-98"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-2602256939",
+      "member_ids": [
+        "sa-2602256939",
+        "sa-2602256941"
+      ],
+      "merged_ids": [
+        "sa-2602256941"
+      ],
+      "identity_key": {
+        "name_en": "PARACETAMOL B.Braun 10 mg/ml solution for infusion",
+        "active": "PARACETAMOL",
+        "form": "محلول للتسريب",
+        "strength": "10",
+        "pack": "",
+        "package_size": "1",
+        "package_type": "Vial",
+        "price": 14.35
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2602256941",
+          "fields": {
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=2602256939",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2602256941"
+            },
+            "reg_no": {
+              "canonical": "2602256939",
+              "merged": "2602256941"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-H0000005313",
+      "member_ids": [
+        "sa-H0000005313",
+        "sa-2101256707"
+      ],
+      "merged_ids": [
+        "sa-2101256707"
+      ],
+      "identity_key": {
+        "name_en": "Flamotal 600 mg",
+        "active": "IBUPROFEN",
+        "form": "قرص",
+        "strength": "600",
+        "pack": "",
+        "package_size": "20",
+        "package_type": "Strip",
+        "price": 8.25
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2101256707",
+          "fields": {
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=H0000005313",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2101256707"
+            },
+            "reg_no": {
+              "canonical": "H0000005313",
+              "merged": "2101256707"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-2305210745",
+      "member_ids": [
+        "sa-2305210746",
+        "sa-2305210745"
+      ],
+      "merged_ids": [
+        "sa-2305210746"
+      ],
+      "identity_key": {
+        "name_en": "Abrilada",
+        "active": "ADALIMUMAB",
+        "form": "محلول للحقن",
+        "strength": "40",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 2955.8
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2305210746",
+          "fields": {
+            "reg_no": {
+              "canonical": "2305210745",
+              "merged": "2305210746"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=2305210745",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2305210746"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-2011258627",
+      "member_ids": [
+        "sa-2011258627",
+        "sa-2011258628"
+      ],
+      "merged_ids": [
+        "sa-2011258628"
+      ],
+      "identity_key": {
+        "name_en": "OMVOH",
+        "active": "Mirikizumab",
+        "form": "محلول للحقن",
+        "strength": "100",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 4805.8
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2011258628",
+          "fields": {
+            "reg_no": {
+              "canonical": "2011258627",
+              "merged": "2011258628"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=2011258627",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2011258628"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-2204269492",
+      "member_ids": [
+        "sa-2204269492",
+        "sa-2204269494"
+      ],
+      "merged_ids": [
+        "sa-2204269494"
+      ],
+      "identity_key": {
+        "name_en": "Propofol-Farmak",
+        "active": "PROPOFOL",
+        "form": "مستحلب للحقن/ للتسريب",
+        "strength": "10",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 58.6
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2204269494",
+          "fields": {
+            "reg_no": {
+              "canonical": "2204269492",
+              "merged": "2204269494"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=2204269492",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2204269494"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0112258686",
+      "member_ids": [
+        "sa-0112258686",
+        "sa-1012258773"
+      ],
+      "merged_ids": [
+        "sa-1012258773"
+      ],
+      "identity_key": {
+        "name_en": "Herocan",
+        "active": "Varenicline tartrate",
+        "form": "قرص",
+        "strength": "1",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 179.65
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1012258773",
+          "fields": {
+            "reg_no": {
+              "canonical": "0112258686",
+              "merged": "1012258773"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0112258686",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1012258773"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0303269223",
+      "member_ids": [
+        "sa-0303269223",
+        "sa-0303269221"
+      ],
+      "merged_ids": [
+        "sa-0303269221"
+      ],
+      "identity_key": {
+        "name_en": "Hyrimoz",
+        "active": "ADALIMUMAB",
+        "form": "محلول للحقن",
+        "strength": "40",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 2098.65
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0303269221",
+          "fields": {
+            "reg_no": {
+              "canonical": "0303269223",
+              "merged": "0303269221"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0303269223",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0303269221"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1808222509",
+      "member_ids": [
+        "sa-1808222509",
+        "sa-1808222517",
+        "sa-1808222515"
+      ],
+      "merged_ids": [
+        "sa-1808222517",
+        "sa-1808222515"
+      ],
+      "identity_key": {
+        "name_en": "DIANEAL PD4 GLUCOSE 2.27% SOLUTION FOR PERITONEAL DIALYSIS",
+        "active": "SODIUM CHLORIDE,SODIUM LACTATE,CALCIUM CHLORIDE,GLUCOSE,MAGNESIUM CHLORIDE",
+        "form": "محلول لغسيل الكلى البريتوني",
+        "strength": "0.567,0.392,0.0257,2.27,0.0184",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 60.0
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1808222517",
+          "fields": {
+            "reg_no": {
+              "canonical": "1808222509",
+              "merged": "1808222517"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1808222509",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1808222517"
+            }
+          }
+        },
+        {
+          "id": "sa-1808222515",
+          "fields": {
+            "reg_no": {
+              "canonical": "1808222509",
+              "merged": "1808222515"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1808222509",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1808222515"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-433-149-16",
+      "member_ids": [
+        "sa-2107222339",
+        "sa-433-149-16"
+      ],
+      "merged_ids": [
+        "sa-2107222339"
+      ],
+      "identity_key": {
+        "name_en": "SODIUM CHLORIDE 0.45% INFUSION",
+        "active": "SODIUM CHLORIDE",
+        "form": "للتسريب الوريدي",
+        "strength": "0.45",
+        "pack": "",
+        "package_size": "1",
+        "package_type": "Bag",
+        "price": 7.45
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2107222339",
+          "fields": {
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=433-149-16",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2107222339"
+            },
+            "reg_no": {
+              "canonical": "433-149-16",
+              "merged": "2107222339"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-2602244982",
+      "member_ids": [
+        "sa-2103245068",
+        "sa-2602244982"
+      ],
+      "merged_ids": [
+        "sa-2103245068"
+      ],
+      "identity_key": {
+        "name_en": "Nepexto",
+        "active": "ETANERCEPT",
+        "form": "محلول للحقن",
+        "strength": "50",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 2738.3
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2103245068",
+          "fields": {
+            "reg_no": {
+              "canonical": "2602244982",
+              "merged": "2103245068"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=2602244982",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2103245068"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-2803245124",
+      "member_ids": [
+        "sa-2803245124",
+        "sa-0605269601"
+      ],
+      "merged_ids": [
+        "sa-0605269601"
+      ],
+      "identity_key": {
+        "name_en": "ABRYSVO",
+        "active": "RSV SUBGROUP A STABILISED PREFUSION F,RSV SUBGROUP B STABILISED PREFUSION F",
+        "form": "مسحوق ومذيب لتحضير محلول للحقن",
+        "strength": "60,60",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 8161.8
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0605269601",
+          "fields": {
+            "reg_no": {
+              "canonical": "2803245124",
+              "merged": "0605269601"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=2803245124",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0605269601"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-0811234440",
+      "member_ids": [
+        "sa-0412258727",
+        "sa-0811234440"
+      ],
+      "merged_ids": [
+        "sa-0412258727"
+      ],
+      "identity_key": {
+        "name_en": "EXTRANEAL 7.5% w/v solution",
+        "active": "PERITONEAL DIALYSIS SOLUTION",
+        "form": "محلول لغسيل الكلى البريتوني",
+        "strength": "7.5",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 70.55
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-0412258727",
+          "fields": {
+            "reg_no": {
+              "canonical": "0811234440",
+              "merged": "0412258727"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=0811234440",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=0412258727"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1808210943",
+      "member_ids": [
+        "sa-1808210943",
+        "sa-1808210946"
+      ],
+      "merged_ids": [
+        "sa-1808210946"
+      ],
+      "identity_key": {
+        "name_en": "Trexon",
+        "active": "CEFTRIAXONE",
+        "form": "مسحوق ومذيب لتحضير محلول للحقن",
+        "strength": "1",
+        "pack": "",
+        "package_size": "1",
+        "package_type": "Vial",
+        "price": 15.5
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1808210946",
+          "fields": {
+            "route": {
+              "canonical": "Intramuscular use",
+              "merged": "Intravenous use"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1808210943",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1808210946"
+            },
+            "reg_no": {
+              "canonical": "1808210943",
+              "merged": "1808210946"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-2204269491",
+      "member_ids": [
+        "sa-2204269491",
+        "sa-2204269493"
+      ],
+      "merged_ids": [
+        "sa-2204269493"
+      ],
+      "identity_key": {
+        "name_en": "Propofol-Farmak",
+        "active": "PROPOFOL",
+        "form": "مستحلب للحقن/ للتسريب",
+        "strength": "20",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 107.05
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2204269493",
+          "fields": {
+            "reg_no": {
+              "canonical": "2204269491",
+              "merged": "2204269493"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=2204269491",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2204269493"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1603233379",
+      "member_ids": [
+        "sa-2008260337",
+        "sa-1603233379",
+        "sa-2008260342"
+      ],
+      "merged_ids": [
+        "sa-2008260337",
+        "sa-2008260342"
+      ],
+      "identity_key": {
+        "name_en": "Xolair",
+        "active": "OMALIZUMAB",
+        "form": "محلول للحقن",
+        "strength": "150",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 1796.85
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2008260337",
+          "fields": {
+            "reg_no": {
+              "canonical": "1603233379",
+              "merged": "2008260337"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1603233379",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2008260337"
+            }
+          }
+        },
+        {
+          "id": "sa-2008260342",
+          "fields": {
+            "reg_no": {
+              "canonical": "1603233379",
+              "merged": "2008260342"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1603233379",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2008260342"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-1009260474",
+      "member_ids": [
+        "sa-1009260476",
+        "sa-1009260474"
+      ],
+      "merged_ids": [
+        "sa-1009260476"
+      ],
+      "identity_key": {
+        "name_en": "5% w/v Dextrose Injection USP",
+        "active": "DEXTROSE",
+        "form": "للتسريب الوريدي",
+        "strength": "5",
+        "pack": "",
+        "package_size": "1",
+        "package_type": "Bag",
+        "price": 4.1
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1009260476",
+          "fields": {
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=1009260474",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1009260476"
+            },
+            "reg_no": {
+              "canonical": "1009260474",
+              "merged": "1009260476"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-H0000006911",
+      "member_ids": [
+        "sa-H0000006911",
+        "sa-2107257776"
+      ],
+      "merged_ids": [
+        "sa-2107257776"
+      ],
+      "identity_key": {
+        "name_en": "Altan",
+        "active": "PRUCALOPRIDE",
+        "form": "قرص",
+        "strength": "2",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 161.75
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-2107257776",
+          "fields": {
+            "reg_no": {
+              "canonical": "H0000006911",
+              "merged": "2107257776"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=H0000006911",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=2107257776"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonical_id": "sa-H0000032763",
+      "member_ids": [
+        "sa-H0000032763",
+        "sa-1805269770"
+      ],
+      "merged_ids": [
+        "sa-1805269770"
+      ],
+      "identity_key": {
+        "name_en": "Glipza",
+        "active": "SAXAGLIPTIN",
+        "form": "قرص",
+        "strength": "5",
+        "pack": "",
+        "package_size": null,
+        "package_type": null,
+        "price": 98.25
+      },
+      "non_key_differences": [
+        {
+          "id": "sa-1805269770",
+          "fields": {
+            "reg_no": {
+              "canonical": "H0000032763",
+              "merged": "1805269770"
+            },
+            "source_url": {
+              "canonical": "https://sfda.gov.sa/en/details_data?nid=17582&id=H0000032763",
+              "merged": "https://sfda.gov.sa/en/details_data?nid=17582&id=1805269770"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "merged_alias_records": [
+    {
+      "canonical_id": "sa-0309234093",
+      "merged_id": "sa-0309234092",
+      "record": {
+        "id": "sa-0309234092",
+        "name_ar": "هوليو",
+        "name_en": "Hulio",
+        "active": "ADALIMUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "40",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الروماتيزم والمناعة",
+        "group": "الروماتيزم والمناعة",
+        "barcode": "",
+        "reg_no": "0309234092",
+        "price": 1889.1,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            1889.1,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0309234092",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-1407210865",
+      "merged_id": "sa-H0000000074",
+      "record": {
+        "id": "sa-H0000000074",
+        "name_ar": "بروتون للحقن الوريدي",
+        "name_en": "PROTON IV",
+        "active": "PANTOPRAZOLE",
+        "company": "SPIMACO",
+        "form": "مسحوق لتحضير محلول للحقن",
+        "form_key": "solution",
+        "strength": "40",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "المعدة والقولون",
+        "group": "المعدة والقولون",
+        "barcode": "",
+        "reg_no": "H0000000074",
+        "price": 17.05,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            17.05,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=H0000000074",
+        "cheaper_alt": 1,
+        "atc": "A02BC02",
+        "package_type": "Vial",
+        "package_size": "1",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Intravenous use"
+      }
+    },
+    {
+      "canonical_id": "sa-2907245673",
+      "merged_id": "sa-2907245681",
+      "record": {
+        "id": "sa-2907245681",
+        "name_ar": "ريزوكال ٩٩,٩٣٤ ٪",
+        "name_en": "RESOCAL 99.934% POWDER FOR USE IN DRINKING WATER",
+        "active": "CALCIUM POLYSTYRENE SULFONATE",
+        "company": "",
+        "form": "مسحوق لتحضير مستعلق بالفم / بالشرج",
+        "form_key": "suspension",
+        "strength": "99.934",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "فيتامينات ومكملات",
+        "group": "فيتامينات ومكملات",
+        "barcode": "",
+        "reg_no": "2907245681",
+        "price": 197.35,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            197.35,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2907245681",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-1808210945",
+      "merged_id": "sa-1808210944",
+      "record": {
+        "id": "sa-1808210944",
+        "name_ar": "تريكسون",
+        "name_en": "Trexon",
+        "active": "CEFTRIAXONE",
+        "company": "EIPICO",
+        "form": "مسحوق ومذيب لتحضير محلول للحقن",
+        "form_key": "solution",
+        "strength": "500",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "مضاد حيوي",
+        "group": "مضاد حيوي",
+        "barcode": "",
+        "reg_no": "1808210944",
+        "price": 10.35,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            10.35,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1808210944",
+        "cheaper_alt": 0,
+        "atc": "J01DD04",
+        "package_type": "Vial",
+        "package_size": "1",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Intravenous use"
+      }
+    },
+    {
+      "canonical_id": "sa-386-149-09",
+      "merged_id": "sa-265-149-02",
+      "record": {
+        "id": "sa-265-149-02",
+        "name_ar": "PERITONEAL DIALYSIS (F-A) WITH 1.36% DEX",
+        "name_en": "PERITONEAL DIALYSIS (F-A) WITH 1.36% DEX",
+        "active": "DEXTROSE,SODIUM CHLORIDE, CALCIUM CHLORIDE,MAGNESIUM CHLORIDE,SODIUM LACTATE,POTASSIUM CHLORIDE",
+        "company": "",
+        "form": "محلول لغسيل الكلى البريتوني",
+        "form_key": "solution",
+        "strength": "14.96,5.6,0.26,0.15,10,0.3",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "فيتامينات ومكملات",
+        "group": "فيتامينات ومكملات",
+        "barcode": "",
+        "reg_no": "265-149-02",
+        "price": 8.75,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            8.75,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=265-149-02",
+        "cheaper_alt": 0
+      }
+    },
+    {
+      "canonical_id": "sa-1210222708",
+      "merged_id": "sa-283-149-04",
+      "record": {
+        "id": "sa-283-149-04",
+        "name_ar": "دكستروز 5%",
+        "name_en": "DEXTROSE 5%",
+        "active": "DEXTROSE",
+        "company": "Pharmaceutical Solution Industries (PSI)",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "5",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "283-149-04",
+        "price": 3.4,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            3.4,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=283-149-04",
+        "cheaper_alt": 1,
+        "atc": "V06DC01",
+        "package_type": "Bag",
+        "package_size": "1",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Intravenous use"
+      }
+    },
+    {
+      "canonical_id": "sa-1210222708",
+      "merged_id": "sa-285-149-04",
+      "record": {
+        "id": "sa-285-149-04",
+        "name_ar": "دكستروز 5%",
+        "name_en": "DEXTROSE 5%",
+        "active": "DEXTROSE",
+        "company": "Pharmaceutical Solution Industries (PSI)",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "5",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "285-149-04",
+        "price": 3.4,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            3.4,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=285-149-04",
+        "cheaper_alt": 1,
+        "atc": "V06DC01",
+        "package_type": "Bag",
+        "package_size": "1",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Intravenous use"
+      }
+    },
+    {
+      "canonical_id": "sa-1210222708",
+      "merged_id": "sa-284-149-04",
+      "record": {
+        "id": "sa-284-149-04",
+        "name_ar": "دكستروز 5%",
+        "name_en": "DEXTROSE 5%",
+        "active": "DEXTROSE",
+        "company": "Pharmaceutical Solution Industries (PSI)",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "5",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "284-149-04",
+        "price": 3.4,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            3.4,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=284-149-04",
+        "cheaper_alt": 1,
+        "atc": "V06DC01",
+        "package_type": "Bag",
+        "package_size": "1",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Intravenous use"
+      }
+    },
+    {
+      "canonical_id": "sa-1312200329",
+      "merged_id": "sa-1312200330",
+      "record": {
+        "id": "sa-1312200330",
+        "name_ar": "نوكالا",
+        "name_en": "Nucala",
+        "active": "MEPOLIZUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "100",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "1312200330",
+        "price": 4709.35,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            4709.35,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1312200330",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-2608258115",
+      "merged_id": "sa-2608258116",
+      "record": {
+        "id": "sa-2608258116",
+        "name_ar": "اوليمل ان تولف اي",
+        "name_en": "OLIMEL N12E",
+        "active": "Glucose with calcium solution, Amino acid with electrolytes solution and Lipid emulsion,Glucose with calcium solution,Amino acid with electrolytes solution,Lipid emulsion",
+        "company": "",
+        "form": "مستحلب للتسريب",
+        "form_key": "infusion",
+        "strength": "27.5,14.2,17.5,100",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "فيتامينات ومكملات",
+        "group": "فيتامينات ومكملات",
+        "barcode": "",
+        "reg_no": "2608258116",
+        "price": 631.15,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            631.15,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2608258116",
+        "cheaper_alt": 0
+      }
+    },
+    {
+      "canonical_id": "sa-0403269229",
+      "merged_id": "sa-0403269230",
+      "record": {
+        "id": "sa-0403269230",
+        "name_ar": "يسينتيك",
+        "name_en": "YESINTEK",
+        "active": "USTEKINUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "90",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "0403269230",
+        "price": 7217.15,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            7217.15,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0403269230",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-0403269229",
+      "merged_id": "sa-0403269228",
+      "record": {
+        "id": "sa-0403269228",
+        "name_ar": "يسينتيك",
+        "name_en": "YESINTEK",
+        "active": "USTEKINUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "90",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "0403269228",
+        "price": 7217.15,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            7217.15,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0403269228",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-1604269448",
+      "merged_id": "sa-1604269447",
+      "record": {
+        "id": "sa-1604269447",
+        "name_ar": "ستكيما",
+        "name_en": "Steqeyma",
+        "active": "USTEKINUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "90",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "1604269447",
+        "price": 6106.8,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            6106.8,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1604269447",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-0807257712",
+      "merged_id": "sa-0807257711",
+      "record": {
+        "id": "sa-0807257711",
+        "name_ar": "ھادلیما",
+        "name_en": "Hadlima",
+        "active": "ADALIMUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "40",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الروماتيزم والمناعة",
+        "group": "الروماتيزم والمناعة",
+        "barcode": "",
+        "reg_no": "0807257711",
+        "price": 1889.1,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            1889.1,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0807257711",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-1705269743",
+      "merged_id": "sa-1705269742",
+      "record": {
+        "id": "sa-1705269742",
+        "name_ar": "برنزيس",
+        "name_en": "Brenzys",
+        "active": "ETANERCEPT",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "50",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الروماتيزم والمناعة",
+        "group": "الروماتيزم والمناعة",
+        "barcode": "",
+        "reg_no": "1705269742",
+        "price": 1742.45,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            1742.45,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1705269742",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-173-149-99",
+      "merged_id": "sa-0901233074",
+      "record": {
+        "id": "sa-0901233074",
+        "name_ar": "كلوريد الصوديوم 0.45%",
+        "name_en": "SODIUM CHLORIDE 0.45% INF.",
+        "active": "SODIUM CHLORIDE",
+        "company": "Pharmaceutical Solution Industries (PSI)",
+        "form": "للتسريب الوريدي",
+        "form_key": "infusion",
+        "strength": "0.45",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الدم والتخثر",
+        "group": "الدم والتخثر",
+        "barcode": "",
+        "reg_no": "0901233074",
+        "price": 7.45,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            7.45,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0901233074",
+        "cheaper_alt": 1,
+        "atc": "B05CB01",
+        "package_type": "Bag",
+        "package_size": "1",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Parenteral use"
+      }
+    },
+    {
+      "canonical_id": "sa-0706222143",
+      "merged_id": "sa-0706222141",
+      "record": {
+        "id": "sa-0706222141",
+        "name_ar": "PETHIDINE PETHIDINE 50 mg/ml injection BP",
+        "name_en": "PETHIDINE PETHIDINE 50 mg/ml injection BP",
+        "active": "PETHIDINE",
+        "company": "",
+        "form": "حقنة",
+        "form_key": "injection",
+        "strength": "50",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "0706222141",
+        "price": 30.1,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            30.1,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0706222141",
+        "cheaper_alt": 0
+      }
+    },
+    {
+      "canonical_id": "sa-3001221647",
+      "merged_id": "sa-3001221646",
+      "record": {
+        "id": "sa-3001221646",
+        "name_ar": "ENTYVIO",
+        "name_en": "ENTYVIO",
+        "active": "VEDOLIZUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "108",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "3001221646",
+        "price": 4079.15,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            4079.15,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=3001221646",
+        "cheaper_alt": 0
+      }
+    },
+    {
+      "canonical_id": "sa-2008260341",
+      "merged_id": "sa-2008260340",
+      "record": {
+        "id": "sa-2008260340",
+        "name_ar": "زولير",
+        "name_en": "Xolair",
+        "active": "OMALIZUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "300",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "2008260340",
+        "price": 3593.7,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            3593.7,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2008260340",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-295-149-04",
+      "merged_id": "sa-1210222712",
+      "record": {
+        "id": "sa-1210222712",
+        "name_ar": "كلوريد الصوديوم 0.9%",
+        "name_en": "SODIUM CHLORIDE 0.9% INFUSION",
+        "active": "SODIUM CHLORIDE",
+        "company": "Pharmaceutical Solution Industries (PSI)",
+        "form": "للتسريب الوريدي",
+        "form_key": "infusion",
+        "strength": "0.9",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الدم والتخثر",
+        "group": "الدم والتخثر",
+        "barcode": "",
+        "reg_no": "1210222712",
+        "price": 3.15,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            3.15,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1210222712",
+        "cheaper_alt": 1,
+        "atc": "B05CB01",
+        "package_type": "Bag",
+        "package_size": "1",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Parenteral use"
+      }
+    },
+    {
+      "canonical_id": "sa-39-549-90",
+      "merged_id": "sa-38-549-90",
+      "record": {
+        "id": "sa-38-549-90",
+        "name_ar": "أتروبین سلفات 100 مايكرو جم-مل",
+        "name_en": "ATROPINE SULF.E.S 100MCG-ML",
+        "active": "ATROPINE SULFATE",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "100",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "38-549-90",
+        "price": 30.65,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            30.65,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=38-549-90",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-0303269220",
+      "merged_id": "sa-0303269222",
+      "record": {
+        "id": "sa-0303269222",
+        "name_ar": "هيريموز",
+        "name_en": "Hyrimoz",
+        "active": "ADALIMUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "80",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الروماتيزم والمناعة",
+        "group": "الروماتيزم والمناعة",
+        "barcode": "",
+        "reg_no": "0303269222",
+        "price": 2098.65,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            2098.65,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0303269222",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-0904269402",
+      "merged_id": "sa-0904269404",
+      "record": {
+        "id": "sa-0904269404",
+        "name_ar": "سيتوفاب",
+        "name_en": "Sitovab",
+        "active": "USTEKINUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "90",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "0904269404",
+        "price": 6106.8,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            6106.8,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0904269404",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-1603233378",
+      "merged_id": "sa-2008260338",
+      "record": {
+        "id": "sa-2008260338",
+        "name_ar": "زولير",
+        "name_en": "Xolair",
+        "active": "OMALIZUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "75",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "2008260338",
+        "price": 898.4,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            898.4,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2008260338",
+        "cheaper_alt": 0
+      }
+    },
+    {
+      "canonical_id": "sa-1603233378",
+      "merged_id": "sa-2008260339",
+      "record": {
+        "id": "sa-2008260339",
+        "name_ar": "زولير",
+        "name_en": "Xolair",
+        "active": "OMALIZUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "75",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "2008260339",
+        "price": 898.4,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            898.4,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2008260339",
+        "cheaper_alt": 0
+      }
+    },
+    {
+      "canonical_id": "sa-1507210881",
+      "merged_id": "sa-1507210882",
+      "record": {
+        "id": "sa-1507210882",
+        "name_ar": "ايداسيو",
+        "name_en": "Idacio",
+        "active": "ADALIMUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "40",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الروماتيزم والمناعة",
+        "group": "الروماتيزم والمناعة",
+        "barcode": "",
+        "reg_no": "1507210882",
+        "price": 2035.35,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            2035.35,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1507210882",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-0202269048",
+      "merged_id": "sa-0202269049",
+      "record": {
+        "id": "sa-0202269049",
+        "name_ar": "جلوسينترا",
+        "name_en": "Glucentra",
+        "active": "SEMAGLUTIDE",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "1.34",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "السكري",
+        "group": "السكري",
+        "barcode": "",
+        "reg_no": "0202269049",
+        "price": 322.15,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            322.15,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0202269049",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-276-149-03",
+      "merged_id": "sa-135-149-97",
+      "record": {
+        "id": "sa-135-149-97",
+        "name_ar": "DEXTRAN-70 6% IN DEXTROSE 5% Infusion*",
+        "name_en": "DEXTRAN-70 6% IN DEXTROSE 5% Infusion*",
+        "active": "DEXTRAN 70,DEXTROSE",
+        "company": "",
+        "form": "محلول",
+        "form_key": "solution",
+        "strength": "6,5",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "محاليل وريدية",
+        "group": "محاليل وريدية",
+        "barcode": "",
+        "reg_no": "135-149-97",
+        "price": 25.05,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            25.05,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=135-149-97",
+        "cheaper_alt": 0
+      }
+    },
+    {
+      "canonical_id": "sa-429-149-16",
+      "merged_id": "sa-431-149-16",
+      "record": {
+        "id": "sa-431-149-16",
+        "name_ar": "محلول متوزان + ديكستروز",
+        "name_en": "BALANCED ELECTROLYTES pH 5 and 5% dextrose solution for infusion",
+        "active": "DEXTROSE,SODIUM CHLORIDE,SODIUM GLUCONATE,SODIUM ACETATE,POTASSIUM CHLORIDE,MAGNESIUM CHLORIDE",
+        "company": "",
+        "form": "محلول",
+        "form_key": "solution",
+        "strength": "55,5.26,5.02,3.68,0.37,0.3",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "فيتامينات ومكملات",
+        "group": "فيتامينات ومكملات",
+        "barcode": "",
+        "reg_no": "431-149-16",
+        "price": 18.0,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            18.0,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=431-149-16",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-0206257517",
+      "merged_id": "sa-0206257518",
+      "record": {
+        "id": "sa-0206257518",
+        "name_ar": "تاسيليف",
+        "name_en": "Tasylev",
+        "active": "SEMAGLUTIDE",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "1.34",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "السكري",
+        "group": "السكري",
+        "barcode": "",
+        "reg_no": "0206257518",
+        "price": 397.7,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            397.7,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0206257518",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-1210222705",
+      "merged_id": "sa-1210222706",
+      "record": {
+        "id": "sa-1210222706",
+        "name_ar": "دكستروز 5%",
+        "name_en": "DEXTROSE 5%",
+        "active": "DEXTROSE",
+        "company": "Pharmaceutical Solution Industries (PSI)",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "5",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "1210222706",
+        "price": 4.1,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            4.1,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1210222706",
+        "cheaper_alt": 1,
+        "atc": "V06DC01",
+        "package_type": "Bag",
+        "package_size": "1",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Intravenous use"
+      }
+    },
+    {
+      "canonical_id": "sa-0607260080",
+      "merged_id": "sa-0907260087",
+      "record": {
+        "id": "sa-0907260087",
+        "name_ar": "أنتيليرا",
+        "name_en": "Untilyra",
+        "active": "USTEKINUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "90",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "0907260087",
+        "price": 6106.8,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            6106.8,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0907260087",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-1910222761",
+      "merged_id": "sa-1910222762",
+      "record": {
+        "id": "sa-1910222762",
+        "name_ar": "سيملاندي",
+        "name_en": "SIMLANDI 40MG/0.4ML SOLUTION FOR INJECTION PFS",
+        "active": "ADALIMUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "40",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الروماتيزم والمناعة",
+        "group": "الروماتيزم والمناعة",
+        "barcode": "",
+        "reg_no": "1910222762",
+        "price": 1889.1,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            1889.1,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1910222762",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-1612258795",
+      "merged_id": "sa-1612258794",
+      "record": {
+        "id": "sa-1612258794",
+        "name_ar": "لوجیدا",
+        "name_en": "Lugyda",
+        "active": "SEMAGLUTIDE",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "1.34",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "السكري",
+        "group": "السكري",
+        "barcode": "",
+        "reg_no": "1612258794",
+        "price": 357.95,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            357.95,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1612258794",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-0110200176",
+      "merged_id": "sa-0110200175",
+      "record": {
+        "id": "sa-0110200175",
+        "name_ar": "هيرموز",
+        "name_en": "Hyrimoz",
+        "active": "ADALIMUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "40",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الروماتيزم والمناعة",
+        "group": "الروماتيزم والمناعة",
+        "barcode": "",
+        "reg_no": "0110200175",
+        "price": 1469.05,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            1469.05,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0110200175",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-0112258688",
+      "merged_id": "sa-1012258772",
+      "record": {
+        "id": "sa-1012258772",
+        "name_ar": "هيروكان",
+        "name_en": "Herocan",
+        "active": "Varenicline tartrate",
+        "company": "",
+        "form": "قرص",
+        "form_key": "film-coated_tablet",
+        "strength": "0.5",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "1012258772",
+        "price": 110.8,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            110.8,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1012258772",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-1005269633",
+      "merged_id": "sa-1005269634",
+      "record": {
+        "id": "sa-1005269634",
+        "name_ar": "كفيتيليا",
+        "name_en": "Qfitlia",
+        "active": "Fitusiran",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "100",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "1005269634",
+        "price": 318352.9,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            318352.9,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1005269634",
+        "cheaper_alt": 0
+      }
+    },
+    {
+      "canonical_id": "sa-0502269100",
+      "merged_id": "sa-0802269106",
+      "record": {
+        "id": "sa-0802269106",
+        "name_ar": "أماجلايم",
+        "name_en": "Amaglime",
+        "active": "GLIMEPIRIDE",
+        "company": "Middle East Pharmaceutical Industries Co Ltd Avalon Pharma",
+        "form": "قرص",
+        "form_key": "tablet",
+        "strength": "2",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "المعدة والقولون",
+        "group": "المعدة والقولون",
+        "barcode": "",
+        "reg_no": "0802269106",
+        "price": 228.35,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            228.35,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0802269106",
+        "cheaper_alt": 1,
+        "atc": "A10BB12",
+        "package_type": "Blister",
+        "package_size": "500",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Oral use"
+      }
+    },
+    {
+      "canonical_id": "sa-2911211392",
+      "merged_id": "sa-157-149-98",
+      "record": {
+        "id": "sa-157-149-98",
+        "name_ar": "كلوريد الصوديوم 0.9%",
+        "name_en": "SODIUM CHLORIDE 0.9% INFUSION",
+        "active": "SODIUM CHLORIDE",
+        "company": "Pharmaceutical Solution Industries (PSI)",
+        "form": "للتسريب الوريدي",
+        "form_key": "infusion",
+        "strength": "0.9",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الدم والتخثر",
+        "group": "الدم والتخثر",
+        "barcode": "",
+        "reg_no": "157-149-98",
+        "price": 9.25,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            9.25,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=157-149-98",
+        "cheaper_alt": 1,
+        "atc": "B05CB01",
+        "package_type": "Bag",
+        "package_size": "1",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Parenteral use"
+      }
+    },
+    {
+      "canonical_id": "sa-2602256939",
+      "merged_id": "sa-2602256941",
+      "record": {
+        "id": "sa-2602256941",
+        "name_ar": "باراسيتامول بى براون 10 ملجم/مل",
+        "name_en": "PARACETAMOL B.Braun 10 mg/ml solution for infusion",
+        "active": "PARACETAMOL",
+        "company": "B. BRAUN",
+        "form": "محلول للتسريب",
+        "form_key": "solution",
+        "strength": "10",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الصحة النفسية والأعصاب",
+        "group": "الصحة النفسية والأعصاب",
+        "barcode": "",
+        "reg_no": "2602256941",
+        "price": 14.35,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            14.35,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2602256941",
+        "cheaper_alt": 1,
+        "atc": "N02BE01",
+        "package_type": "Vial",
+        "package_size": "1",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Intravenous use"
+      }
+    },
+    {
+      "canonical_id": "sa-H0000005313",
+      "merged_id": "sa-2101256707",
+      "record": {
+        "id": "sa-2101256707",
+        "name_ar": "فلاموتال 600 مجم",
+        "name_en": "Flamotal 600 mg",
+        "active": "IBUPROFEN",
+        "company": "Future Pharmaceutical Industries",
+        "form": "قرص",
+        "form_key": "film-coated_tablet",
+        "strength": "600",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "العظام والمفاصل",
+        "group": "العظام والمفاصل",
+        "barcode": "",
+        "reg_no": "2101256707",
+        "price": 8.25,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            8.25,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2101256707",
+        "cheaper_alt": 1,
+        "atc": "M01AE01",
+        "package_type": "Strip",
+        "package_size": "20",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Oral use"
+      }
+    },
+    {
+      "canonical_id": "sa-2305210745",
+      "merged_id": "sa-2305210746",
+      "record": {
+        "id": "sa-2305210746",
+        "name_ar": "أبريلادا",
+        "name_en": "Abrilada",
+        "active": "ADALIMUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "40",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الروماتيزم والمناعة",
+        "group": "الروماتيزم والمناعة",
+        "barcode": "",
+        "reg_no": "2305210746",
+        "price": 2955.8,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            2955.8,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2305210746",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-2011258627",
+      "merged_id": "sa-2011258628",
+      "record": {
+        "id": "sa-2011258628",
+        "name_ar": "أمڤو",
+        "name_en": "OMVOH",
+        "active": "Mirikizumab",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "100",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "2011258628",
+        "price": 4805.8,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            4805.8,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2011258628",
+        "cheaper_alt": 0
+      }
+    },
+    {
+      "canonical_id": "sa-2204269492",
+      "merged_id": "sa-2204269494",
+      "record": {
+        "id": "sa-2204269494",
+        "name_ar": "بروبوفول - فارماك",
+        "name_en": "Propofol-Farmak",
+        "active": "PROPOFOL",
+        "company": "",
+        "form": "مستحلب للحقن/ للتسريب",
+        "form_key": "injection",
+        "strength": "10",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "2204269494",
+        "price": 58.6,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            58.6,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2204269494",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-0112258686",
+      "merged_id": "sa-1012258773",
+      "record": {
+        "id": "sa-1012258773",
+        "name_ar": "هيروكان",
+        "name_en": "Herocan",
+        "active": "Varenicline tartrate",
+        "company": "",
+        "form": "قرص",
+        "form_key": "film-coated_tablet",
+        "strength": "1",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "1012258773",
+        "price": 179.65,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            179.65,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1012258773",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-0303269223",
+      "merged_id": "sa-0303269221",
+      "record": {
+        "id": "sa-0303269221",
+        "name_ar": "هيريموز",
+        "name_en": "Hyrimoz",
+        "active": "ADALIMUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "40",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الروماتيزم والمناعة",
+        "group": "الروماتيزم والمناعة",
+        "barcode": "",
+        "reg_no": "0303269221",
+        "price": 2098.65,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            2098.65,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0303269221",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-1808222509",
+      "merged_id": "sa-1808222517",
+      "record": {
+        "id": "sa-1808222517",
+        "name_ar": "دايانيل بي دي 4 جلوكوز 2.27 %",
+        "name_en": "DIANEAL PD4 GLUCOSE 2.27% SOLUTION FOR PERITONEAL DIALYSIS",
+        "active": "SODIUM CHLORIDE,SODIUM LACTATE,CALCIUM CHLORIDE,GLUCOSE,MAGNESIUM CHLORIDE",
+        "company": "",
+        "form": "محلول لغسيل الكلى البريتوني",
+        "form_key": "solution",
+        "strength": "0.567,0.392,0.0257,2.27,0.0184",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "فيتامينات ومكملات",
+        "group": "فيتامينات ومكملات",
+        "barcode": "",
+        "reg_no": "1808222517",
+        "price": 60.0,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            60.0,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1808222517",
+        "cheaper_alt": 0
+      }
+    },
+    {
+      "canonical_id": "sa-1808222509",
+      "merged_id": "sa-1808222515",
+      "record": {
+        "id": "sa-1808222515",
+        "name_ar": "دايانيل بي دي 4 جلوكوز 2.27 %",
+        "name_en": "DIANEAL PD4 GLUCOSE 2.27% SOLUTION FOR PERITONEAL DIALYSIS",
+        "active": "SODIUM CHLORIDE,SODIUM LACTATE,CALCIUM CHLORIDE,GLUCOSE,MAGNESIUM CHLORIDE",
+        "company": "",
+        "form": "محلول لغسيل الكلى البريتوني",
+        "form_key": "solution",
+        "strength": "0.567,0.392,0.0257,2.27,0.0184",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "فيتامينات ومكملات",
+        "group": "فيتامينات ومكملات",
+        "barcode": "",
+        "reg_no": "1808222515",
+        "price": 60.0,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            60.0,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1808222515",
+        "cheaper_alt": 0
+      }
+    },
+    {
+      "canonical_id": "sa-433-149-16",
+      "merged_id": "sa-2107222339",
+      "record": {
+        "id": "sa-2107222339",
+        "name_ar": "كلوريد الصوديوم 0.45%",
+        "name_en": "SODIUM CHLORIDE 0.45% INFUSION",
+        "active": "SODIUM CHLORIDE",
+        "company": "Pharmaceutical Solution Industries (PSI)",
+        "form": "للتسريب الوريدي",
+        "form_key": "infusion",
+        "strength": "0.45",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الدم والتخثر",
+        "group": "الدم والتخثر",
+        "barcode": "",
+        "reg_no": "2107222339",
+        "price": 7.45,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            7.45,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2107222339",
+        "cheaper_alt": 1,
+        "atc": "B05CB01",
+        "package_type": "Bag",
+        "package_size": "1",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Parenteral use"
+      }
+    },
+    {
+      "canonical_id": "sa-2602244982",
+      "merged_id": "sa-2103245068",
+      "record": {
+        "id": "sa-2103245068",
+        "name_ar": "نيبكستو",
+        "name_en": "Nepexto",
+        "active": "ETANERCEPT",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "50",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "الروماتيزم والمناعة",
+        "group": "الروماتيزم والمناعة",
+        "barcode": "",
+        "reg_no": "2103245068",
+        "price": 2738.3,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            2738.3,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2103245068",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-2803245124",
+      "merged_id": "sa-0605269601",
+      "record": {
+        "id": "sa-0605269601",
+        "name_ar": "أبريسفو",
+        "name_en": "ABRYSVO",
+        "active": "RSV SUBGROUP A STABILISED PREFUSION F,RSV SUBGROUP B STABILISED PREFUSION F",
+        "company": "",
+        "form": "مسحوق ومذيب لتحضير محلول للحقن",
+        "form_key": "solution",
+        "strength": "60,60",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "0605269601",
+        "price": 8161.8,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            8161.8,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0605269601",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-0811234440",
+      "merged_id": "sa-0412258727",
+      "record": {
+        "id": "sa-0412258727",
+        "name_ar": "إكسترانيل 7.5 % للغسيل الصفاقي / البريتوني",
+        "name_en": "EXTRANEAL 7.5% w/v solution",
+        "active": "PERITONEAL DIALYSIS SOLUTION",
+        "company": "",
+        "form": "محلول لغسيل الكلى البريتوني",
+        "form_key": "solution",
+        "strength": "7.5",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "0412258727",
+        "price": 70.55,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            70.55,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=0412258727",
+        "cheaper_alt": 0
+      }
+    },
+    {
+      "canonical_id": "sa-1808210943",
+      "merged_id": "sa-1808210946",
+      "record": {
+        "id": "sa-1808210946",
+        "name_ar": "تريكسون",
+        "name_en": "Trexon",
+        "active": "CEFTRIAXONE",
+        "company": "EIPICO",
+        "form": "مسحوق ومذيب لتحضير محلول للحقن",
+        "form_key": "solution",
+        "strength": "1",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "مضاد حيوي",
+        "group": "مضاد حيوي",
+        "barcode": "",
+        "reg_no": "1808210946",
+        "price": 15.5,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            15.5,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1808210946",
+        "cheaper_alt": 1,
+        "atc": "J01DD04",
+        "package_type": "Vial",
+        "package_size": "1",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Intravenous use"
+      }
+    },
+    {
+      "canonical_id": "sa-2204269491",
+      "merged_id": "sa-2204269493",
+      "record": {
+        "id": "sa-2204269493",
+        "name_ar": "بروبوفول - فارماك",
+        "name_en": "Propofol-Farmak",
+        "active": "PROPOFOL",
+        "company": "",
+        "form": "مستحلب للحقن/ للتسريب",
+        "form_key": "injection",
+        "strength": "20",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "2204269493",
+        "price": 107.05,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            107.05,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2204269493",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-1603233379",
+      "merged_id": "sa-2008260337",
+      "record": {
+        "id": "sa-2008260337",
+        "name_ar": "زولير",
+        "name_en": "Xolair",
+        "active": "OMALIZUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "150",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "2008260337",
+        "price": 1796.85,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            1796.85,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2008260337",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-1603233379",
+      "merged_id": "sa-2008260342",
+      "record": {
+        "id": "sa-2008260342",
+        "name_ar": "زولير",
+        "name_en": "Xolair",
+        "active": "OMALIZUMAB",
+        "company": "",
+        "form": "محلول للحقن",
+        "form_key": "solution",
+        "strength": "150",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "2008260342",
+        "price": 1796.85,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            1796.85,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2008260342",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-1009260474",
+      "merged_id": "sa-1009260476",
+      "record": {
+        "id": "sa-1009260476",
+        "name_ar": "حقن دكستروز 5%",
+        "name_en": "5% w/v Dextrose Injection USP",
+        "active": "DEXTROSE",
+        "company": "ADVANCED PHARMACEUTICAL FACTORY APF",
+        "form": "للتسريب الوريدي",
+        "form_key": "infusion",
+        "strength": "5",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "1009260476",
+        "price": 4.1,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": true,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            4.1,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1009260476",
+        "cheaper_alt": 1,
+        "atc": "V06DC01",
+        "package_type": "Bag",
+        "package_size": "1",
+        "legal_status": "Prescription",
+        "marketing_status": "Marketed",
+        "manufacturer": "",
+        "authorization_status": "Valid",
+        "route": "Intravenous use"
+      }
+    },
+    {
+      "canonical_id": "sa-H0000006911",
+      "merged_id": "sa-2107257776",
+      "record": {
+        "id": "sa-2107257776",
+        "name_ar": "ألتان",
+        "name_en": "Altan",
+        "active": "PRUCALOPRIDE",
+        "company": "",
+        "form": "قرص",
+        "form_key": "film-coated_tablet",
+        "strength": "2",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "أخرى",
+        "group": "أخرى",
+        "barcode": "",
+        "reg_no": "2107257776",
+        "price": 161.75,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            161.75,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=2107257776",
+        "cheaper_alt": 1
+      }
+    },
+    {
+      "canonical_id": "sa-H0000032763",
+      "merged_id": "sa-1805269770",
+      "record": {
+        "id": "sa-1805269770",
+        "name_ar": "جليبزا",
+        "name_en": "Glipza",
+        "active": "SAXAGLIPTIN",
+        "company": "",
+        "form": "قرص",
+        "form_key": "film-coated_tablet",
+        "strength": "5",
+        "pack": "",
+        "class_raw": "",
+        "class_ar": "السكري",
+        "group": "السكري",
+        "barcode": "",
+        "reg_no": "1805269770",
+        "price": 98.25,
+        "price_source": "SFDA",
+        "price_date": "2026-12-26",
+        "price_prev": null,
+        "price_prev_source": null,
+        "price_prev_date": null,
+        "change": null,
+        "change_amount": null,
+        "change_pct": null,
+        "change_date": null,
+        "change_basis": null,
+        "change_precision": "none",
+        "change_note_ar": null,
+        "image": null,
+        "in_stock": null,
+        "rx": null,
+        "popularity": 0,
+        "uses": "",
+        "warnings": [],
+        "history": [
+          [
+            "2026-12-26",
+            98.25,
+            "sfda"
+          ]
+        ],
+        "source_url": "https://sfda.gov.sa/en/details_data?nid=17582&id=1805269770",
+        "cheaper_alt": 0
+      }
+    }
+  ]
+}

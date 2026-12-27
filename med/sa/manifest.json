@@ -1,0 +1,148 @@
+{
+  "country": "SA",
+  "currency": "SAR",
+  "generated_at": "2026-12-27",
+  "count": 9161,
+  "detail_rows": 9161,
+  "rows_before_merge": 9220,
+  "merged_duplicates": 59,
+  "duplicate_groups": 53,
+  "old_five_field_ambiguous_candidates": 23,
+  "resolved_by_full_exact_key": 19,
+  "unresolved_ambiguous_left_as_rows": 4,
+  "top_count": 2000,
+  "snapshot_price_count": 9161,
+  "detail_file_count": 32,
+  "detail_counts": [
+    {
+      "file": "part-00.json",
+      "count": 311
+    },
+    {
+      "file": "part-01.json",
+      "count": 306
+    },
+    {
+      "file": "part-02.json",
+      "count": 268
+    },
+    {
+      "file": "part-03.json",
+      "count": 285
+    },
+    {
+      "file": "part-04.json",
+      "count": 278
+    },
+    {
+      "file": "part-05.json",
+      "count": 279
+    },
+    {
+      "file": "part-06.json",
+      "count": 286
+    },
+    {
+      "file": "part-07.json",
+      "count": 301
+    },
+    {
+      "file": "part-08.json",
+      "count": 288
+    },
+    {
+      "file": "part-09.json",
+      "count": 274
+    },
+    {
+      "file": "part-10.json",
+      "count": 269
+    },
+    {
+      "file": "part-11.json",
+      "count": 302
+    },
+    {
+      "file": "part-12.json",
+      "count": 295
+    },
+    {
+      "file": "part-13.json",
+      "count": 297
+    },
+    {
+      "file": "part-14.json",
+      "count": 257
+    },
+    {
+      "file": "part-15.json",
+      "count": 308
+    },
+    {
+      "file": "part-16.json",
+      "count": 262
+    },
+    {
+      "file": "part-17.json",
+      "count": 292
+    },
+    {
+      "file": "part-18.json",
+      "count": 274
+    },
+    {
+      "file": "part-19.json",
+      "count": 279
+    },
+    {
+      "file": "part-20.json",
+      "count": 254
+    },
+    {
+      "file": "part-21.json",
+      "count": 269
+    },
+    {
+      "file": "part-22.json",
+      "count": 328
+    },
+    {
+      "file": "part-23.json",
+      "count": 306
+    },
+    {
+      "file": "part-24.json",
+      "count": 268
+    },
+    {
+      "file": "part-25.json",
+      "count": 288
+    },
+    {
+      "file": "part-26.json",
+      "count": 286
+    },
+    {
+      "file": "part-27.json",
+      "count": 302
+    },
+    {
+      "file": "part-28.json",
+      "count": 299
+    },
+    {
+      "file": "part-29.json",
+      "count": 286
+    },
+    {
+      "file": "part-30.json",
+      "count": 292
+    },
+    {
+      "file": "part-31.json",
+      "count": 272
+    }
+  ],
+  "none_string_occurrences": 0,
+  "source_revision": "4893d96a"
+}
