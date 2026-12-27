@@ -52,10 +52,12 @@ for r in cr:
 if cr: out['cmp'] = len(best)
 
 # ملابس: أسماء فريدة
-# ملابس: من نفس الملف اللي التاب بيعرضه (clothes/catalog.json) — العدّاد = الصفوف الفعلية
-_cat = L('clothes/catalog.json')
-if _cat and isinstance(_cat.get('offers'), list):
-    out['clothes'] = len(_cat['offers'])
+# ملابس: التاب بيرندر من clothes/<shop>.json والعدّاد بتاعه = مجموع shops[].count في clothes.json.
+# (clothes/catalog.json ملف بحث — التاب مش بيقراه، فمينفعش يبقى هو العدّاد)
+_cj = L('clothes.json') or {}
+_sh = _cj.get('shops') or []
+if _sh:
+    out['clothes'] = sum(int(x.get('count') or 0) for x in _sh)
 else:
     cf = L('clothes_full.json')
     rows = cf if isinstance(cf, list) else ((cf or {}).get('items') or (cf or {}).get('offers') or [])
