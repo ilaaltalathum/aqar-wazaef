@@ -620,8 +620,10 @@
         var badge=el("div","posted","موجود كذلك في «أذكار»");
         badge.style.cssText="color:var(--brand);font-weight:900";
         mcard.appendChild(badge);
-        mcard.appendChild(el("div","ititle",duaTitle(x)));
-        var mt2=el("div","desc",x.text||""); mt2.setAttribute("dir","auto"); mcard.appendChild(mt2);
+        var _dt1=duaTitle(x);
+        mcard.appendChild(el("div","ititle",_dt1));
+        if(!duaSameTitle(_dt1,x)){ var mt2=el("div","desc",x.text||""); mt2.setAttribute("dir","auto"); mcard.appendChild(mt2); }
+        if(x.chapter && String(x.chapter).trim() && !duaSameTitle(_dt1,{text:x.chapter})) mcard.appendChild(el("div","posted","الباب: "+x.chapter));
         if(x.source) mcard.appendChild(el("div","posted","المصدر: "+x.source));
         var gb=el("button","go alt","افتح في الأذكار ↗"); gb.type="button";
         gb.onclick=function(){
@@ -633,8 +635,11 @@
         mcard.appendChild(gb); body.appendChild(mcard); return;
       }
       var c=el("div","card"); c.style.margin="8px 0";
-      c.appendChild(el("div","ititle",fixName(x.title||"")));
-      var t=el("div","desc",x.text||""); t.setAttribute("dir","auto"); c.appendChild(t);
+      var _dt2=duaTitle(x);
+      c.appendChild(el("div","ititle",_dt2));
+      var t=el("div","desc",x.text||"");
+      if(!duaSameTitle(_dt2,x)){ t.setAttribute("dir","auto"); c.appendChild(t); } else { t=el("div","posted",""); }
+      if(x.chapter && String(x.chapter).trim() && !duaSameTitle(_dt2,{text:x.chapter})) c.appendChild(el("div","posted","الباب: "+x.chapter));
       var clamped=(x.text||"").length>120;
       if(x.source) c.appendChild(el("div","posted","المصدر: "+x.source));
       if(x.takhrij) c.appendChild(el("div","posted","التخريج: "+x.takhrij));
@@ -661,10 +666,7 @@
     if(t && t.indexOf("\u2026")<0) return fixName(t);
     if(!full) return fixName(t);
     /* نص قصير: العنوان = الباب، والنص نفسه بيتعرض تحته — بدل تكرار النص مرتين */
-    if(strip(full).length<=90){
-      var ch=String(x.chapter||"").trim();
-      return fixName(ch||full);
-    }
+    if(strip(full).length<=90) return fixName(full);
     var words=full.split(/\s+/), acc="", i;
     for(i=0;i<words.length;i++){
       var nxt=(acc?acc+" ":"")+words[i];
@@ -676,6 +678,10 @@
     return fixName(acc+"\u2026");
   }
   window.__duaTitle=duaTitle;
+  function duaSameTitle(t,x){
+    var n=function(v){ return String(v||"").replace(/\s+/g," ").replace(/[\u064B-\u0652\u0670]/g,"").trim(); };
+    return n(t)===n(x.text||"");
+  }
   function loadDuas(cb){
     if(DUAS){ cb&&cb(); return; }
     Promise.all([
