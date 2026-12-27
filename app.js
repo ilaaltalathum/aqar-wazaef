@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1841-8dcd6f";
+  var BUILD = "2026-12-27-1846-ab65b0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1389,6 +1389,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       /* لسه بيحمّل أو الفيتش فشل: مفيش رسالة فراغ خالص */
       if(_jstate==="loading"){
         /* نص واحد بس: السكلتون بيشيل الكلمة، والرسالة المخفية تتكتب بس لو السكلتون مش متاح */
+        box.innerHTML="";   /* كروت قديمة وقت التحميل = ادّعاء إن الداتا وصلت */
         var _lbl=(window.__isEn()? 'Loading…' : 'بيحمّل…');
         var _sk0=0; try{ (window.skelInto||function(){})(box,_lbl); _sk0=box.querySelectorAll(".skel").length; }catch(e){}
         if(_je){ _je.hidden=!!_sk0; _je.textContent=_lbl; }
@@ -5019,7 +5020,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       })
       .catch(function(e){
         setChecked(false, false);
-        if(!(state.data&&state.data.jobs&&state.data.jobs.length)){
+        /* فشل التحديث = err، حتى لو فيه كروت قديمة معروضة (القديم مش دليل إن التحديث نجح) */
+        if(!silent || !(state.data&&state.data.jobs&&state.data.jobs.length)){
           state.jobsState="err";
           try{ renderJobs(); }catch(_je2){}
         }
