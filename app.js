@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0121-2bf5c9";
+  var BUILD = "2026-12-28-0122-aceb4c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2523,8 +2523,20 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     } else {
       var catSel=(state.cat!=="all");
       var catOk=function(o){ return !catSel || o.category===state.cat; };
-      var anyOffFilter=(catSel || (state.store&&state.store!=="all") || (state.discMin||0)>0 || (state.pmin!==null&&state.pmin!==undefined&&state.pmin!=="") || (state.pmax!==null&&state.pmax!==undefined&&state.pmax!=="") || (state.sinceDays||0)>0);
+      var anyOffFilter=(state.pchOnly || catSel || (state.store&&state.store!=="all") || (state.discMin||0)>0 || (state.pmin!==null&&state.pmin!==undefined&&state.pmin!=="") || (state.pmax!==null&&state.pmax!==undefined&&state.pmax!=="") || (state.sinceDays||0)>0);
+      /* شيب «اتغيّر سعره +١٠٪» — من غيره الـ٢٣٦ صف مش واصلين للزائر */
+      (function(){
+        var host=$("pchChips"); if(!host) return;
+        host.innerHTML="";
+        var n=0; try{ n=Object.keys(PCH||{}).length; }catch(e){ n=0; }
+        if(!n) return;
+        var b=el("button","chip"+(state.pchOnly?" active":""),"اتغيّر سعره +١٠٪ ("+fmt(n)+")");
+        b.type="button";
+        b.onclick=function(){ state.pchOnly=!state.pchOnly; renderOffers(); };
+        host.appendChild(b);
+      })();
       var offPred=function(o){
+        if(state.pchOnly){ try{ if(!PCH[pchKey(o.store,o.item)]) return false; }catch(e){} }
         if(!catOk(o)) return false;
         if((state.discMin||0)>0 && (o.disc||0)<state.discMin) return false;
         if(state.pmin!==null&&state.pmin!==undefined&&state.pmin!==""&&(o.price||0)<Number(state.pmin)) return false;
