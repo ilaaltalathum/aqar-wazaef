@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2201-ee657c";
+  var BUILD = "2026-12-27-2205-2a4a99";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4963,6 +4963,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
                   posted_at:x.posted_at,size_m2:x.area,rooms:x.rooms,baths:x.baths,finish:x.finish,
                   floor:x.floor,payment:x.payment,image_count:x.image_count,desc:x.description,
                   link:x.source_url||null,source:x.source,imgs:(x.images||[]),location:x.area_name,_split:true,
+                  price_flag:x.price_flag||null,
                   ppm:(x.price&&x.area)?Math.round(x.price/x.area):null};
         }
         return {id:x.i,title:x.t,price:x.p,area:x.a,sub_area:x.s,deal:x.d,rent_period:x.rp,

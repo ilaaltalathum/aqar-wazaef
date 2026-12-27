@@ -3,11 +3,15 @@
  "offers_rows": 38876,
  "cmp": 108,
  "clothes": 31742,
- "apts": 1905,
+ "apts": 2186,
  "apts_by_kind": {
-  "apartment": 1275,
-  "land": 182,
-  "shop": 448
+  "apartment": 1485,
+  "land": 142,
+  "shop": 483,
+  "factory": 38,
+  "warehouse": 32,
+  "cemetery": 5,
+  "garage": 1
  },
  "jobs": 19,
  "stores": 55,
@@ -38,7 +42,7 @@
  "adhan": 5,
  "offers_verified": 36236,
  "offers_stores": 55,
- "apt_pages": 7,
+ "apt_pages": 8,
  "mushaf_pages": 604,
  "donations": 746,
  "donations_countries": 22,
