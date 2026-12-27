@@ -128,6 +128,7 @@
     var med=document.getElementById('medBody'), fil=document.querySelector('#panel-med .filters');
     if(med) med.hidden=on;
     if(fil) fil.hidden=on;
+    var ofs=document.getElementById('ofSec'); if(on&&ofs) ofs.hidden=true;
     var btns=document.querySelectorAll('#medSubnav button');
     Array.prototype.forEach.call(btns,function(b){ b.classList.toggle('on',(b.getAttribute('data-med')==='wh')===on); });
     if(on) load();

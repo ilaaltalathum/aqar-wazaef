@@ -1,0 +1,206 @@
+{
+  "section": "أهم العروض",
+  "section_slug": "top-offers",
+  "generated_at": "2026-12-27T07:25:19+02:00",
+  "as_of": "2026-12-27T07:25:19+02:00",
+  "refresh_interval_hours": 6,
+  "next_refresh_at": "2026-12-27T13:25:19+02:00",
+  "counts": {
+    "total": 284,
+    "by_chain": {
+      "صيدليات سيف": 30,
+      "صيدليات عبدالخالق وجمال": 30,
+      "العربية للصيدليات": 43,
+      "صيدليات النهدي": 31,
+      "صيدليات الدواء": 45,
+      "صيدلية.كوم": 27,
+      "لايف فارمسي": 33,
+      "بوتس الخليج": 45
+    },
+    "by_country": {
+      "EG": 103,
+      "SA": 103,
+      "AE": 78
+    },
+    "by_currency": {
+      "EGP": 103,
+      "SAR": 103,
+      "AED": 78
+    },
+    "by_category": {
+      "مستحضرات تجميل": 115,
+      "منتجات صيدليات": 103,
+      "مكملات غذائية": 58,
+      "أدوية": 8
+    },
+    "found_before_cap": {
+      "صيدليات سيف": 141,
+      "صيدليات عبدالخالق وجمال": 105,
+      "العربية للصيدليات": 99,
+      "صيدليات النهدي": 130,
+      "صيدليات الدواء": 70,
+      "لايف فارمسي": 33,
+      "بوتس الخليج": 119,
+      "صيدلية.كوم": 34
+    },
+    "product_links": 169,
+    "offers_page_links": 115,
+    "with_start_date": 0,
+    "with_expiry_date": 0,
+    "with_image": 283,
+    "verified": 284
+  },
+  "sources": [
+    {
+      "chain": "صيدليات سيف",
+      "chain_slug": "seif",
+      "country": "EG",
+      "url": "https://seif-online.com/ar",
+      "status": "ok",
+      "offers_found": 141,
+      "offers_included": 30,
+      "checked_at": "2026-12-27T07:25:19+02:00",
+      "note": "المتجر الأونلاين الرسمي: /ar/products/deals?sort=high-discount + الصفحة الرئيسية"
+    },
+    {
+      "chain": "صيدليات عبدالخالق وجمال",
+      "chain_slug": "ag",
+      "country": "EG",
+      "url": "https://agpharmacies.com/offers",
+      "status": "ok",
+      "offers_found": 105,
+      "offers_included": 30,
+      "checked_at": "2026-12-27T07:25:19+02:00",
+      "note": "صفحة العروض الرسمية: 107 منتج مخفّض بسعر قديم وجديد"
+    },
+    {
+      "chain": "العربية للصيدليات",
+      "chain_slug": "almasry",
+      "country": "EG",
+      "url": "https://www.almasrypharmacy.com/arabic/offers.html",
+      "status": "ok",
+      "offers_found": 99,
+      "offers_included": 43,
+      "checked_at": "2026-12-27T07:25:19+02:00",
+      "note": "صفحات العروض الرسمية: offers.html و15% و10% و70% وتصفيات و1+1"
+    },
+    {
+      "chain": "صيدليات النهدي",
+      "chain_slug": "nahdi",
+      "country": "SA",
+      "url": "https://www.nahdionline.com/ar-sa/plp/beauty-deals",
+      "status": "ok",
+      "offers_found": 130,
+      "offers_included": 31,
+      "checked_at": "2026-12-27T07:25:19+02:00",
+      "note": "صفحات العروض الرسمية: beauty-deals و clearance50/60/70 و beauty-clearance1 — السعر الخاص والسعر العادي اتأكدوا على صفحة المنتج"
+    },
+    {
+      "chain": "صيدليات الدواء",
+      "chain_slug": "aldawaa",
+      "country": "SA",
+      "url": "https://www.al-dawaa.com/ar/offers/c/offers",
+      "status": "ok",
+      "offers_found": 70,
+      "offers_included": 45,
+      "checked_at": "2026-12-27T07:25:19+02:00",
+      "note": "اتقرأ من المتصفح (السيرفر بيرفض بـ403): صفحة العروض + عروض الفيتامينات + العناية الشخصية + التصفية — نسبة الخصم مكتوبة على الكارت"
+    },
+    {
+      "chain": "صيدلية.كوم",
+      "chain_slug": "sidalih",
+      "country": "SA",
+      "url": "https://sidalih.com/collections/all-offers",
+      "status": "ok",
+      "offers_found": 34,
+      "offers_included": 27,
+      "checked_at": "2026-12-27T07:25:19+02:00",
+      "note": "اتقرأ من المتصفح: صفحة العروض (Regular price / Sale price + نسبة الخصم)"
+    },
+    {
+      "chain": "لايف فارمسي",
+      "chain_slug": "lifepharmacy",
+      "country": "AE",
+      "url": "https://www.lifepharmacy.com/ae-ar/life-year-end-sale",
+      "status": "ok",
+      "offers_found": 33,
+      "offers_included": 33,
+      "checked_at": "2026-12-27T07:25:19+02:00",
+      "note": "اتقرأ من المتصفح: صفحة تخفيضات نهاية السنة — السعر بالدرهم + السعر قبل + نسبة مكتوبة"
+    },
+    {
+      "chain": "بوتس الخليج",
+      "chain_slug": "boots",
+      "country": "AE",
+      "url": "https://ae.boots.com/en/shop-big-boots-sale",
+      "status": "ok",
+      "offers_found": 119,
+      "offers_included": 45,
+      "checked_at": "2026-12-27T07:25:19+02:00",
+      "note": "اتقرأ من المتصفح: صفحات Big Boots Sale (فيتامينات/رعاية صحية/بشرة/شعر) — الكارت مكتوب عليه (Save X%) والسعرين"
+    }
+  ],
+  "unavailable_sources": [
+    {
+      "chain": "صيدليات العزبي",
+      "chain_slug": "elezaby",
+      "country": "EG",
+      "url": "https://elezabypharmacy.com/",
+      "status": "no_offers_page",
+      "note": "الموقع الرسمي تعريفي (فروع/تطبيق) ومفيش صفحة عروض بأسعار؛ العروض على تيك توك والتطبيق مش على صفحة الموقع. التطبيق مش متاح لينا."
+    },
+    {
+      "chain": "١٩٠١١",
+      "chain_slug": "19011",
+      "country": "EG",
+      "url": "https://www.19011.com/",
+      "status": "retrying",
+      "note": "الموقع بيرجع 521 — محاولة رقم 1 على التوالي (آخر محاولة 2026-12-27T07:25:19+02:00). هيتم الاستبعاد بعد ٣ محاولات فاشلة متتالية.",
+      "consecutive_failures": 1,
+      "last_attempt": "2026-12-27T07:25:19+02:00"
+    },
+    {
+      "chain": "صيدليات رشدي",
+      "chain_slug": "roshdy",
+      "country": "EG",
+      "url": "https://www.roshdypharmacies.com/",
+      "status": "no_offers_page",
+      "note": "الموقع الرسمي مفيش فيه صفحة عروض ولا أسعار مخفضة"
+    },
+    {
+      "chain": "مصر للصيدليات",
+      "chain_slug": "misr",
+      "country": "EG",
+      "url": "https://misr-online.com/ar/",
+      "status": "no_before_price",
+      "note": "الرئيسية فيها «العرض لفترة محدودة» بسعر واحد بدون سعر قبل الخصم، ومفيش صفحة عروض (offers.html بيرجع 403/404)"
+    },
+    {
+      "chain": "صيدليات لوتس",
+      "chain_slug": "lotus",
+      "country": "EG",
+      "url": "https://www.lotusonline.com/ar/collections/offers",
+      "status": "no_before_price",
+      "note": "صفحة العروض بسعر واحد بدون سعر قبل الخصم"
+    }
+  ],
+  "fields": {
+    "product_name": "اسم المنتج كما هو على صفحة الصيدلية",
+    "chain": "السلسلة · chain_slug: مفتاح ثابت للفلترة · country: EG/SA · currency: EGP/SAR",
+    "category": "دواء / مكمل غذائي / مستحضرات تجميل / منتجات صيدليات (تصنيف آلي بالكلمات المفتاحية)",
+    "price_before": "السعر قبل الخصم بعملة السلسلة كما هو منشور · price_after: السعر بعد الخصم · savings: الفرق",
+    "discount_percent": "نسبة الخصم · discount_source: stated_on_page أو computed_from_listed_prices",
+    "starts_at": "تاريخ بداية العرض أو null لو الصفحة مش منشورة تاريخ",
+    "expires_at": "تاريخ نهاية العرض أو null — والواجهة لازم تكتب «العرض ساري وقت آخر فحص: …»",
+    "link_type": "product = لينك صفحة منتج · offers_page = لينك صفحة العروض (الواجهة تكتب «شوف في صفحة العروض»)",
+    "image_url": "صورة المنتج من صفحة الصيدلية · as_of: وقت آخر فحص بتوقيت القاهرة · verified: true = اتقرأ من صفحة الصيدلية بسعرين منشورين"
+  },
+  "removal_policy": "الفلتر بيخفي أي عرض expires_at بتاعه فات. وبما إن معظم السلاسل مش بتنشر تاريخ نهاية، التحقق الدوري كل ٦ ساعات هو اللي بيشيل العروض اللي اختفت أو اتغير سعرها، والواجهة تعرض بس آخر فحص ليه أقل من ١٢ ساعة.",
+  "rules_applied": [
+    "كل عرض منشور على صفحة الصيدلية نفسها؛ مفيش أخبار أو صفحات تجميع",
+    "مفيش سعر أو نسبة مخترعة؛ أي حقل غير متحقق = null",
+    "العروض اللي ملهاش سعر قبل الخصم منشور اتستبعدت",
+    "المنتجات اللي نفدت من المخزون اتستبعدت",
+    "٢٠ عرض كحد أقصى لكل سلسلة لكل قسم و٥٥ لكل سلسلة، الأعلى خصمًا أولًا، والترتيب متبادل بين السلاسل"
+  ]
+}
