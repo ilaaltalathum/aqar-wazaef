@@ -939,9 +939,9 @@
       }
     });
   }
-  var HSTARS_L={"5":"٥ نجوم","4":"٤ نجوم","3":"٣ نجوم","2":"٢ نجوم","none":"غير مذكور"};
+  var HSTARS_L={"5":T("٥ نجوم","5 stars"),"4":T("٤ نجوم","4 stars"),"3":T("٣ نجوم","3 stars"),"2":T("٢ نجوم","2 stars"),"none":T("غير مذكور","Not stated")};
   var HNIGHTS_L={short:"٧ ليالي أو أقل",mid:"٨–١٠ ليالي",long:"١١+ ليلة",none:"غير مذكور"};
-  var HPRICE_L={p1:"أقل من ٦٠ ألف",p2:"٦٠–١٠٠ ألف",p3:"١٠٠ ألف وأكتر",none:"غير مذكور"};
+  var HPRICE_L={p1:T("أقل من ٦٠ ألف","Under 60k"),p2:T("٦٠–١٠٠ ألف","60–100k"),p3:T("١٠٠ ألف وأكتر","100k+"),none:T("غير مذكور","Not stated")};
   function hNights(x){ var t=(x.makkah_nights||0)+(x.madinah_nights||0); if(!t) return "none"; if(t<=7) return "short"; if(t<=10) return "mid"; return "long"; }
   function hPrice(x){ var v=x.price_egp; if(!v) return "none"; if(v<60000) return "p1"; if(v<100000) return "p2"; return "p3"; }
   function hStars(x){ var v=x.makkah_hotel_stars; return (v===null||v===undefined||v==="")?"none":String(v); }
@@ -1124,7 +1124,7 @@ var FXHJ=(function(){
   function nts(x){ return (nz(x.makkah_nights)||0)+(nz(x.madinah_nights)||0); }
   function anySet(o){ for(var k in o){ if(o[k]) return true; } return false; }
   var DIST=[
-    {k:"d500", l:"أقل من ٥٠٠ م من الحرم", s:"قريب من الحرم", t:function(x){ var d=nz(x.makkah_distance_m); return d!=null&&d<=500; }},
+    {k:"d500", l:T("أقل من ٥٠٠ م من الحرم","Under 500 m from the Haram"), s:T("قريب من الحرم","Near the Haram"), t:function(x){ var d=nz(x.makkah_distance_m); return d!=null&&d<=500; }},
     {k:"d1200",l:"٥٠٠ م – ١٫٢ كم", s:"٥٠٠ م – ١٫٢ كم", t:function(x){ var d=nz(x.makkah_distance_m); return d!=null&&d>500&&d<=1200; }},
     {k:"d2000",l:"١٫٢ – ٢ كم", s:"١٫٢ – ٢ كم", t:function(x){ var d=nz(x.makkah_distance_m); return d!=null&&d>1200&&d<=2000; }},
     {k:"dfar", l:"أبعد من ٢ كم", s:"أبعد من ٢ كم", t:function(x){ var d=nz(x.makkah_distance_m); return d!=null&&d>2000; }}
@@ -1283,8 +1283,8 @@ var FXHJ=(function(){
     }
     var sug=[];
     if(!S.dist.d500){ sug.push({t:DIST[0].s,n:countOpt("dist",DIST[0]),on:function(){ S.dist.d500=true; }}); }
-    if(S.prMax==null||S.prMax>45000){ sug.push({t:"لحد ٤٥ ألف",n:countPrice(45000),on:function(){ S.prMin=null; S.prMax=45000; }}); }
-    if(!S.stars["5"]){ sug.push({t:"٥ نجوم",n:countOpt("stars",{t:function(x){ return nz(x.makkah_hotel_stars)===5; }}),on:function(){ S.stars["5"]=true; }}); }
+    if(S.prMax==null||S.prMax>45000){ sug.push({t:T("لحد ٤٥ ألف","Up to 45k"),n:countPrice(45000),on:function(){ S.prMin=null; S.prMax=45000; }}); }
+    if(!S.stars["5"]){ sug.push({t:T("٥ نجوم","5 stars"),n:countOpt("stars",{t:function(x){ return nz(x.makkah_hotel_stars)===5; }}),on:function(){ S.stars["5"]=true; }}); }
     if(!S.dur.n7){ sug.push({t:"حتى ٧ ليالي",n:countOpt("dur",DURS[0]),on:function(){ S.dur.n7=true; }}); }
     var al=airList().filter(function(a){ return a.n>=10; })[0];
     if(al && !S.air[al.k]){ sug.push({t:al.l,n:countOpt("air",{t:function(x){ return airKey(x)===al.k; }}),on:function(){ S.air[al.k]=true; }}); }
@@ -1401,7 +1401,7 @@ var FXHJ=(function(){
     });
     var gs=el("div","fxg"); gs.appendChild(el("h4",null,"الترتيب"));
     var sel=document.createElement("select"); sel.setAttribute("aria-label","ترتيب الباقات");
-    [["price-asc","الأرخص أول"],["price-desc","الأغلى أول"],["dist","الأقرب للحرم"],["stars","أعلى نجوم"],["dur","الأطول مدة"]].forEach(function(o){
+    [["price-asc",T("الأرخص أول","Cheapest first")],["price-desc",T("الأغلى أول","Most expensive first")],["dist",T("الأقرب للحرم","Closest to the Haram")],["stars",T("أعلى نجوم","Most stars")],["dur",T("الأطول مدة","Longest stay")]].forEach(function(o){
       var op=document.createElement("option"); op.value=o[0]; op.textContent=window.__optLabel(o[1]); if(S.sort===o[0]) op.selected=true; sel.appendChild(op);
     });
     sel.onchange=function(){ S.sort=this.value; var s1=$("hajjSort"); if(s1) s1.value=this.value; buildSheet(); paint(); rerender(); };
