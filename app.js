@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0855-2fbaed";
+  var BUILD = "2026-12-27-0857-ebff8d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -7593,6 +7593,16 @@ try{window.__APPEND=Math.round(performance.now());}catch(e){}
       el.addEventListener('click', function () { el.style.display = 'none'; });
     }
   }
+  /* adhkar.js بيتحمّل بعد window.load فبيخلق #adRem متأخر — بنعيد الـdock
+     لحد ما يظهر (محدود ٣٠ ثانية) وإلا بيفضل position:fixed فوق الكروت. */
+  (function(){
+    var n=0, iv=setInterval(function(){
+      n++;
+      try{ dockAdhkar(); }catch(e){}
+      var el=document.getElementById('adRem');
+      if((el && el.classList.contains('aq-inflow')) || n>60) clearInterval(iv);
+    }, 500);
+  })();
 
   /* -------------------------------------------------------------------
      D1 — سطر الصلاة في شريط الصلاة بادئ بـ«الصلاة الجاية:» وبيتقصّ
