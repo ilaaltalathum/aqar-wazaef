@@ -185,6 +185,9 @@
   .clockdate{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:800;font-size:.78rem;white-space:nowrap;direction:rtl;unicode-bidi:isolate;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;justify-content:center;min-height:30px;flex:0 0 auto;min-width:max-content}
   .clockdate:active{opacity:.85}
   /* خانة التاريخ ما تتقصّش أبدًا — والمساحة تتوزع على اللي حواليها */
+  /* صف التاريخ/الأذان يختفي مع الهيدر المضغوط — كان جوه @media(min-width:1024px) فمكانش بيشتغل على الموبايل */
+  header.top#hdr.is-min ~ #prayerBar{display:none!important}
+  body:has(header.top#hdr.is-min) #prayerBar{display:none!important}
   #prayerBar #pbWhen{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0;max-width:100%}
   #prayerBar #clockDate{flex:0 0 auto;width:auto;max-width:none;min-width:max-content;overflow:visible;text-overflow:clip;white-space:nowrap}
   @media(max-width:700px){
@@ -802,9 +805,6 @@ footer .wrap{padding:0 12px}
   #bottombar.bbar-foot .bbtn{flex:0 1 220px;min-height:42px}
   #bottombar.bbar-foot #navfab{flex:0 0 120px!important;min-width:0!important;max-width:120px!important;position:static!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important}
   body:has(#bottombar.bbar-foot) main.wrap{padding-bottom:16px!important}
-  /* صف التاريخ/الأذان يختفي مع الهيدر المضغوط بدل ما يفضل معلّق فوق المحتوى */
-  header.top#hdr.is-min ~ #prayerBar{display:none!important}
-  body:has(header.top#hdr.is-min) #prayerBar{display:none!important}
   /* «شوف المزيد» يبقى عنصر كامل العرض تحت الجريد مش شريحة في نص الصف */
   .pbtn,#hdMoreBtn{grid-column:1/-1!important;justify-self:center!important;align-self:center!important;margin:16px auto 6px!important;min-width:240px!important;max-width:420px!important;width:auto!important}
   /* تابات القرآن: صف أفقي فوق المحتوى على الديسكتوب بدل عمود جانبي */
