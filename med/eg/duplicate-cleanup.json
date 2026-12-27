@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-27",
+  "removed_detail_ids": [
+    "eg19758",
+    "eg25038",
+    "eg31010",
+    "eg32539"
+  ],
+  "retained_counterparts": {
+    "eg19758": "eg19757",
+    "eg25038": "eg25037",
+    "eg31010": "eg125",
+    "eg32539": "eg15225"
+  },
+  "retained_detail_count": 29534,
+  "raw_detail_count_before_dedup": 29538,
+  "actual_index_rows": 29534,
+  "merged_duplicates": 4,
+  "id_references_outside_detail_rows": [],
+  "links_map_had_removed_keys": [],
+  "barcode_aliases": {
+    "eg25037": {
+      "primary": "6223005441270",
+      "additional": [],
+      "merged_from": [
+        "eg25038"
+      ]
+    },
+    "eg125": {
+      "primary": "6221076050773",
+      "additional": [
+        "6221076013440"
+      ],
+      "merged_from": [
+        "eg31010"
+      ]
+    },
+    "eg15225": {
+      "primary": "6224007331996",
+      "additional": [],
+      "merged_from": [
+        "eg32539"
+      ]
+    }
+  },
+  "barcode_note": "Primary barcodes were filled where the retained record was blank. For eg125, both distinct barcodes are preserved in the sidecar."
+}
