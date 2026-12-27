@@ -47,12 +47,28 @@ if src2 == src and build_id not in src:
 import re as _re
 try:
     _c = json.load(io.open('counts.json', encoding='utf-8'))
-    # عدد جهات التبرعات من الملف نفسه — مش رقم مكتوب بالإيد
+    # أعداد مشتقة من الداتا نفسها — مش أرقام مكتوبة بالإيد
     try:
         _d = json.load(io.open('donations/donations.json', encoding='utf-8'))
         _ents = _d.get('entities') if isinstance(_d, dict) else None
         if isinstance(_ents, list) and _ents:
             _c['donations'] = len(_ents)
+            _cc = {e.get('cc') for e in _ents if e.get('cc')}
+            if _cc:
+                _c['donations_countries'] = len(_cc)
+    except Exception:
+        pass
+    try:
+        _ix = json.load(io.open('clothes/feed/index.json', encoding='utf-8'))
+        if isinstance(_ix, dict) and isinstance(_ix.get('shops'), list) and _ix['shops']:
+            _c['clothes_stores'] = len(_ix['shops'])
+    except Exception:
+        pass
+    try:
+        _sd = json.load(io.open('clothes/shops-delivery.json', encoding='utf-8'))
+        _n = (_sd.get('counts') or {}).get('confirmed_all_egypt') if isinstance(_sd, dict) else None
+        if isinstance(_n, int) and _n:
+            _c['clothes_delivery'] = _n
     except Exception:
         pass
     src2 = _re.sub(r'var COUNTS=\{[^}]*\}; /\* COUNT_HINT \*/', 'var COUNTS=%s; /* COUNT_HINT */' % json.dumps(_c, ensure_ascii=False), src2, count=1)

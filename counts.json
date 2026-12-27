@@ -40,5 +40,8 @@
  "offers_stores": 55,
  "apt_pages": 7,
  "mushaf_pages": 604,
- "donations": 747
+ "donations": 747,
+ "donations_countries": 22,
+ "clothes_stores": 45,
+ "clothes_delivery": 11
 }

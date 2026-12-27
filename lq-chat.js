@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.21";
+  var V = "1.22";
 
   var CFG = {
     name: "لاقي",
@@ -742,6 +742,8 @@
   function detectIntent(t) {
     var n = norm(t), best = null, bestScore = 0;
     if (/(?:^|\s)(?:ال)?مستعمل(?:ه)?(?:\s|$)|قسم المستعمل|بيع مستعمل/.test(n)) return "used";
+    if (/(تبرع|تبرعات|اتبرع|أتبرع|جمعي|جمعيات|صدق|زكا|زكاه|دور ايتام|ايتام|خيري)/.test(n)) return "donations";
+    if (/(ملابس|هدوم|براند|برند|مقاس|لبس|فساتين|جزمه|جزمة|شنطه|شنطة)/.test(n)) return "clothes";
     if (/(قنوات|تلفزيون|اقسام)/.test(n)) return "about";
     Object.keys(KW).forEach(function (k) {
       var s = 0, wgt = (k === "gold") ? 3 : 1;
@@ -1168,6 +1170,31 @@
     }) });
     blocks.push({ t: "chips", v: ["أرخص ٥", "تحت " + fmt(niceBudget(r.min)), "روح للعروض"] });
     return { blocks: blocks };
+  }
+
+  function donationsAnswer() {
+    return loadCivic().catch(function () { return null; }).then(function () {
+      var c = COUNTS || {};
+      var n = (c.donations != null && !isNaN(c.donations)) ? fmt(+c.donations) : null;
+      var cn = (c.donations_countries != null && !isNaN(c.donations_countries)) ? fmt(+c.donations_countries) : null;
+      var p1 = n ? ("فيه " + n + " جهة خيرية" + (cn ? " في " + cn + " دولة عربية" : "") + "، بفلاتر دولة ونوع ومحافظة وطريقة تبرع.") : "قسم التبرعات فيه جهات خيرية بفلاتر دولة ونوع ومحافظة وطريقة تبرع.";
+      return { blocks: [
+        { t: "p", v: p1 },
+        { t: "p", v: "الموقع مبياخدش فلوس — كل لينك بيودّي لصفحة الجهة الرسمية." }
+      ], action: { kind: "tab", tab: "donations" }, chips: ["افتح التبرعات", "شقة للبيع", "وظايف"] };
+    });
+  }
+  function clothesAnswer() {
+    return loadCivic().catch(function () { return null; }).then(function () {
+      var c = COUNTS || {};
+      var n = (c.clothes != null && !isNaN(c.clothes)) ? fmt(+c.clothes) : null;
+      var st = (c.clothes_stores != null && !isNaN(c.clothes_stores)) ? fmt(+c.clothes_stores) : null;
+      var dl = (c.clothes_delivery != null && !isNaN(c.clothes_delivery)) ? fmt(+c.clothes_delivery) : null;
+      var p1 = n ? ("فيه " + n + " قطعة ملابس وأحذية" + (st ? " من " + st + " متجر" : "") + "، بفلاتر نوع ومقاس وسعر.") : "قسم الملابس فيه قطع بفلاتر نوع ومقاس وسعر.";
+      var blocks = [{ t: "p", v: p1 }];
+      blocks.push({ t: "p", v: "الأسعار من صفحات المتاجر نفسها، والشراء من المتجر مش من الموقع." + (dl ? " " + dl + " متجر بيوصّلوا مصر كلها." : "") });
+      return { blocks: blocks, action: { kind: "tab", tab: "clothes" }, chips: ["افتح الملابس", "أرخص مرتبة", "شقة إيجار"] };
+    });
   }
 
   function aptsAnswer(slots) {
@@ -1944,6 +1971,8 @@
       return Promise.resolve({ blocks: [{ t: "p", v: "تمام، تحب نبدأ بإيه؟" }, { t: "chips", v: ["عروض", "عقارات", "وظايف", "الموقع ده إيه؟"] }] });
     }
     if (intent === "used") { S.intent = "used"; return usedAnswer(t); }
+    if (intent === "donations") return donationsAnswer();
+    if (intent === "clothes") return clothesAnswer();
     if (intent === "offers") {
       if (!cleanQuery(t) && !prefs.lastOfferQ) return Promise.resolve({ ask: "product", p: "بتدور على إيه؟ اكتب اسم الصنف وأنا أدور في " + offersCountText() + " صنف.", chips: ["لبن", "زيت", "مرتبة", "منظفات", "شاحن"] });
       S.intent = "offers";
