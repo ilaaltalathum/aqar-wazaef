@@ -52,9 +52,20 @@
     }
     if(has(o.price_before)) pr.appendChild(el('s','ofwas',num(o.price_before)+' '+(CUR[o.currency]||'')));
     c.appendChild(pr);
+    var _ch=PCHG[o.id];
+    if(_ch && has(_ch.old) && has(_ch.now) && Number(_ch.old)!==Number(_ch.now)){
+      var up=(Number(_ch.now)>Number(_ch.old));
+      var cur2=(CUR[_ch.cur]||CUR[o.currency]||'');
+      var bd=el('div','ofchg',(isEn()?('was '+num(_ch.old)+' → now '+num(_ch.now)+' '+cur2):('كان '+num(_ch.old)+' → بقى '+num(_ch.now)+' '+cur2)));
+      bd.style.cssText='margin:2px 0 0;font-size:.78rem;font-weight:900;padding:2px 8px;border-radius:999px;display:inline-block;'+
+        (up?'background:#fee2e2;color:#991b1b':'background:#dcfce7;color:#166534');
+      c.appendChild(bd);
+    }
 
     var st=el('div','ofstat');
-    st.textContent = o.expires_at ? ('العرض ساري لحد '+fmtDate(o.expires_at)) : ('العرض ساري وقت آخر فحص: '+fmtDate(D.as_of));
+    st.textContent = o.expires_at
+      ? (isEn()?('Offer valid until '+fmtDate(o.expires_at)):('العرض ساري لحد '+fmtDate(o.expires_at)))
+      : (isEn()?('Offer valid at last check: '+fmtDate(D.as_of)):('العرض ساري وقت آخر فحص: '+fmtDate(D.as_of)));
     c.appendChild(st);
 
     if(has(o.url)){
@@ -68,11 +79,13 @@
     var box=document.getElementById('ofBody'); if(!box) return;
     box.innerHTML='';
     var head=document.getElementById('ofHead');
-    if(ERR){ if(head) head.textContent=''; box.appendChild(el('div','ofempty','مش قادر أحمّل العروض دلوقتي.')); return; }
-    if(!D){ box.appendChild(el('div','ofempty','بيتحمّل…')); return; }
+    if(ERR){ if(head) head.textContent=''; box.appendChild(el('div','ofempty',isEn()?"Couldn't load the offers right now.":'مش قادر أحمّل العروض دلوقتي.')); return; }
+    if(!D){ box.appendChild(el('div','ofempty',isEn()?'Loading…':'بيتحمّل…')); return; }
     if(head){
       var chains={}; (D.offers||[]).forEach(function(o){ chains[o.chain]=1; });
-      head.textContent=(D.count||0)+' عرض من '+Object.keys(chains).length+' سلاسل — آخر فحص '+fmtDate(D.as_of);
+      head.textContent=isEn()
+        ? ((D.count||0)+' offers from '+Object.keys(chains).length+' chains — last check '+fmtDate(D.as_of))
+        : ((D.count||0)+' عرض من '+Object.keys(chains).length+' سلاسل — آخر فحص '+fmtDate(D.as_of));
       if(!fresh()){ head.textContent += ' ⚠ آخر تحديث متأخر'; head.classList.add('ofstale'); }
     }
     var rows=list();
@@ -114,10 +127,24 @@
     if(clr&&!clr.__b){ clr.__b=1; clr.addEventListener('click',function(){ F={cat:'all',chain:'all',band:'all',cur:'all'};
       ['ofCat','ofChain','ofBand','ofCur'].forEach(function(id){ var s=document.getElementById(id); if(s) s.value='all'; }); render(); }); }
   }
+  var PCHG={};
+  function loadChanges(){
+    return fetch('offers-pharma-changes.json?v='+(window.BUILD||''),{cache:'no-store'})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){
+        PCHG={};
+        ((j&&j.price_changed)||[]).forEach(function(x){
+          if(!x||!x.id) return;
+          PCHG[x.id]={old:x.old_price_after,now:x.new_price_after,cur:x.currency};
+        });
+      }).catch(function(){});
+  }
   function load(){
     if(D) return;
-    fetch('offers-pharma.json?v='+(window.BUILD||'')).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-      .then(function(j){ D=j; build(); render(); }).catch(function(){ ERR='1'; render(); });
+    Promise.all([
+      fetch('offers-pharma.json?v='+(window.BUILD||'')).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }),
+      loadChanges()
+    ]).then(function(a){ D=a[0]; build(); render(); }).catch(function(){ ERR='1'; render(); });
   }
   function show(on){
     var sec=document.getElementById('ofSec'); if(!sec) return;
