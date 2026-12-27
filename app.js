@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1949-ba7d8a";
+  var BUILD = "2026-12-27-1953-70a0c8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -376,6 +376,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var a=Math.abs(v);
     var str=(Math.round(a*100)%100===0)? String(Math.round(a)) : a.toFixed(2);
     var bits=str.split(".");
+    if(window.__isEn&&window.__isEn()){
+      /* EN: لاتيني + فاصلة إنجليزي + EGP — ممنوع «ج.م» في وضع إنجليزي */
+      var en=Number(str).toLocaleString("en-US",{maximumFractionDigits:2});
+      return (v<0?"-":"")+en+" EGP";
+    }
     bits[0]=bits[0].replace(/\B(?=(\d{3})+(?!\d))/g,"٬");
     return (v<0?"-":"")+arD(bits.join("\u066B"))+" ج.م";
   }
