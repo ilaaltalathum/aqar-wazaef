@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0539-86f022";
+  var BUILD = "2026-12-27-0601-002846";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4460,16 +4460,30 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   function searchUsed(){
     var q=($("qused").value||"").trim();
-    if(!q) return;
-    var box=$("usedBody"); box.innerHTML='<div class="empty">بنسجّل طلبك…</div>';
-    fetch(SB_URL+"/rest/v1/search_requests",{method:"POST",headers:Object.assign({Prefer:"return=minimal"},sbHeaders()),
-      body:JSON.stringify({kind:"used",query:q,note:"طلب من تاب مستعمل",handled:false})})
-      .then(function(r){ return r.text().then(function(t){ var id=null; try{ id=JSON.parse(t)[0].id; }catch(e){} return {ok:r.ok,status:r.status,id:id}; }); })
-      .then(function(res){
-        if(!res.ok){ box.innerHTML='<div class="empty">مش قادرين نسجّل الطلب دلوقتي (كود '+res.status+').</div>'; return; }
-        renderUsedResults(res.id, q);
-      })
-      .catch(function(){ box.innerHTML='<div class="empty">مش قادرين نسجّل الطلب دلوقتي — جرّب تاني.</div>'; });
+    if(!q){ loadUsedStatic(); return; }
+    var box=$("usedBody"), meta=$("usedMeta");
+    /* ١) نتايج فورية من الإعلانات المنزّلة — البحث مايستناش السيرفر */
+    if(meta) meta.textContent="بندوّر…";
+    loadJson("used-results/used.json?v="+encodeURIComponent(BUILD)).then(function(j){
+      var all=(j&&j.items)||[];
+      var t=q.toLowerCase();
+      var hits=all.filter(function(it){
+        var s=[it.title,it.desc,it.city,it.source,it.shop,it.shopLabel,(it.tags||[]).join(" ")].join(" ").toLowerCase();
+        return s.indexOf(t)>-1;
+      });
+      if(!hits.length){
+        box.innerHTML='<div class="empty">مفيش نتايج لـ«'+q.replace(/[<>&]/g,"")+'» في الإعلانات المنزّلة. سجّلنا طلبك وبنلف على المواقع.</div>';
+        if(meta) meta.textContent="٠ نتيجة";
+        return;
+      }
+      var items=genericSort(hits,"used",{date:["posted_at"],price:["price"],fields:["title","desc","price","url","images","city","source"]});
+      drawUsed(items, meta, box);
+    }).catch(function(){ if(box) box.innerHTML='<div class="empty">مش قادرين نبحث دلوقتي — جرّب تاني.</div>'; });
+    /* ٢) تسجيل الطلب في الخلفية — من غير ما يعطّل الشاشة */
+    try{
+      fetch(SB_URL+"/rest/v1/search_requests",{method:"POST",headers:Object.assign({Prefer:"return=minimal"},sbHeaders()),
+        body:JSON.stringify({kind:"used",query:q,note:"طلب من تاب مستعمل",handled:false})}).catch(function(){});
+    }catch(e){}
   }
   var FXLOADED=false;
   function loadFx(){
@@ -5897,6 +5911,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     applyTheme(localStorage.getItem("aq_theme")||"auto");
   })();
   var gu=$("goUsed"); if(gu){ gu.onclick=searchUsed; }
+  try{ var _qu=$("qused"); if(_qu){ _qu.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); searchUsed(); } }); } }catch(e){}
   var lr=$("liveRefresh"); if(lr){ lr.onclick=doLiveRefresh; }
   var gc=$("goCmp"); if(gc){ gc.onclick=function(){ state.cmpQ=$("qcmp").value; state.cmpShown=12; renderCmp(); }; }
   var qc=$("qcmp"); if(qc){ qc.onkeydown=function(e){ if(e.key==="Enter"){ state.cmpQ=this.value; renderCmp(); } }; qc.oninput=function(){ state.cmpQ=this.value; renderCmp(); }; }
