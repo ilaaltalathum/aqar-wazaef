@@ -914,7 +914,9 @@
     var img = U.pageImg;
     if (!img) return;
     /* ممنوع نحمّل صورة المصحف (CDN خارجي) قبل ما القسم يبان — كانت بتعلّق load ١٥ ثانية */
-    if (!img.offsetParent) {
+    var _r = img.getBoundingClientRect();
+    var _vis = _r.width > 0 && _r.height > 0 && _r.bottom > 0 && _r.top < (window.innerHeight || 800);
+    if (!_vis) {
       if (!U._io && typeof IntersectionObserver !== 'undefined') {
         try {
           U._io = new IntersectionObserver(function (es) {
