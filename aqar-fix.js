@@ -125,6 +125,11 @@
     watchNext();
     setTimeout(dockAdhkar, 900);
     setTimeout(dockAdhkar, 2600);
+    /* adhkar.js بيتحمّل بعد window.load، فبيخلق #adRem متأخر — بنعيد المحاولة
+       لحد ما يظهر (محدود)، وإلا بيفضل position:fixed فوق الكروت. */
+    (function(){ var n=0; var iv=setInterval(function(){ n++; dockAdhkar();
+      var el=document.getElementById('adRem');
+      if((el&&el.classList.contains('aq-inflow'))||n>40) clearInterval(iv); }, 500); })();
     setTimeout(watchNext, 900);
     setTimeout(watchNext, 2600);
     window.addEventListener('resize', fixPlaceholder);
