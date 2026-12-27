@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1243-86ed5e";
+  var BUILD = "2026-12-27-1246-bdd564";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -468,7 +468,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var box=$("areaChips"); if(!box) return; box.innerHTML="";
     var c=counts(), total=aptFiltered().length;
     var all=el("button","chip"+(state.selectedAreas.length===0?" active":""),"الكل");
-    all.type="button"; all.appendChild(el("span","cnt",fmt(total)));
+    all.type="button";
+    var _hasRows=!!(state.data&&state.data.apartments&&state.data.apartments.length);
+    all.appendChild(el("span","cnt",_hasRows?fmt(total):"\u2026"));
     all.onclick=function(){state.selectedAreas=[]; renderChips(); renderApts();};
     box.appendChild(all);
     areaList().forEach(function(a){
