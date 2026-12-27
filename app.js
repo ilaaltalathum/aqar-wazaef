@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1652-6988a5";
+  var BUILD = "2026-12-27-1652-7e2726";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3404,12 +3404,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         pool.forEach(function(x){ var k=x.kind||x.type; if(totK[k]!==undefined) totK[k]++; });
         var catalogN=0; (meta2.shops||[]).forEach(function(s){ catalogN+=s.count||0; });
         var g1=el("div","fgroup"); g1.appendChild(el("span","flabel","النوع"));
-        [{k:"all",l:"الكل",n:tot},{k:"gold",l:"ذهب",n:totK.gold},{k:"diamond",l:"ألماس",n:totK.diamond},{k:"silver",l:"فضة",n:totK.silver}].forEach(function(c){
-          var b=el("button","chip"+(JWF.kind===c.k?" active":""),c.l+fmt(c.n));
+        [{k:"all",l:"الكل",e:"All",n:tot},{k:"gold",l:"ذهب",e:"Gold",n:totK.gold},{k:"diamond",l:"ألماس",e:"Diamond",n:totK.diamond},{k:"silver",l:"فضة",e:"Silver",n:totK.silver}].forEach(function(c){
+          var b=el("button","chip"+(JWF.kind===c.k?" active":""),((window.__isEn&&window.__isEn())?(c.e||c.l):c.l)+fmt(c.n));
           b.type="button"; b.onclick=function(){ JWF.kind=c.k; JWF.shown=60; JWF.loading=c.l; try{ renderJewel(); }catch(e){} ensureJewelKind(c.k).then(function(){ JWF.loading=null; renderJewel(); }); }; g1.appendChild(b);
         });
         chips.appendChild(g1);
-        var g2=el("div","fgroup"); g2.appendChild(el("span","flabel","العيار"));
+        var g2=el("div","fgroup"); g2.appendChild(el("span","flabel",(window.__isEn&&window.__isEn())?"Karat":"العيار"));
         var ac=el("button","chip"+(JWF.karat==="all"?" active":""),"الكل");
         ac.type="button"; ac.onclick=function(){ JWF.karat="all"; renderJewel(); }; g2.appendChild(ac);
         var kc={}, knull=0;
@@ -3490,7 +3490,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           var ph=el("div","noph","مفيش صورة"); ph.style.cssText="width:100%;height:150px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#64748b;background:#eef2f0"; c.appendChild(ph);
         }
         var t=el("div","ititle",fixName(x.title||"")); t.setAttribute("dir","auto"); c.appendChild(t);
-        c.appendChild(el("div","ostore",(x.shopLabel||x.shop||"")+" · "+(x.kind==="gold"?"ذهب":(x.kind==="diamond"?"ألماس":"فضة"))));
+        var _enK=(window.__isEn&&window.__isEn());
+        c.appendChild(el("div","ostore",(x.shopLabel||x.shop||"")+" · "+(_enK?(x.kind==="gold"?"Gold":(x.kind==="diamond"?"Diamond":"Silver")):(x.kind==="gold"?"ذهب":(x.kind==="diamond"?"ألماس":"فضة")))));
         if(x.shopLabel && /\./.test(String(x.shopLabel))){ var _sd=el("div","posted","المتجر: "+x.shopLabel); _sd.style.cssText="font-size:11px;color:var(--muted);opacity:.8"; c.appendChild(_sd); }
         var _wLine="العيار: "+(x.karat?String(x.karat):(x.purity?("فضة "+x.purity):"مش معلن"))+(x.weight?(" · الوزن: "+fmtN(x.weight)+" جم"):"");
         c.appendChild(el("div","posted",_wLine));
