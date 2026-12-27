@@ -255,7 +255,10 @@
     if (IDX) { render(); return; }
     var st = $('#tvStat'); if (st) st.textContent = 'بيحمّل…';
     getJSON(BASE + 'data/index.json').then(function (d) {
-      IDX = d; render();
+      IDX = d;
+      /* البانل ميفتحش فاضي: لو مفيش بلد مختار، افتح على مصر وقنواتها فورًا (وفي «‹ كل البلاد» للرجوع) */
+      if (!ST.cc) { try { pickCountry('EG'); return; } catch (e) {} }
+      render();
     }).catch(function () {
       var st2 = $('#tvStat'); if (st2) st2.textContent = 'مش قادر يحمّل البيانات';
       var b = $('#tvBody'); if (b) b.innerHTML = '<div class="tvempty">البيانات مش متاحة دلوقتي.</div>';
