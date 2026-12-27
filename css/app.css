@@ -778,6 +778,8 @@ footer .wrap{padding:0 12px}
   #bottombar.bbar-foot .bbtn{flex:0 1 220px;min-height:42px}
   #bottombar.bbar-foot #navfab{flex:0 0 120px!important;min-width:0!important;max-width:120px!important;position:static!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important}
   body:has(#bottombar.bbar-foot) main.wrap{padding-bottom:16px!important}
+  /* التيكر على نفس عمود الهيدر والمحتوى */
+  #tickerBar{width:min(100% - 2rem,1180px)!important;margin-inline:auto!important;border-radius:12px!important}
   /* شبكة البلاطات (الأقسام) على نفس حد الهيدر والمحتوى */
   #swall{width:min(100% - 2rem,1180px)!important;margin-inline:auto!important;padding-inline:0!important}
 }
