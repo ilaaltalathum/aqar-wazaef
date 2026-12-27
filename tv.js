@@ -1,4 +1,6 @@
 /* تلفزيون — تاب مستقل بيضيف نفسه للصفحة. مفيش أي تعديل على index.html غير سطر الـscript. */
+
+  function __t(ar,en){ return (window.__isEn&&window.__isEn())?en:ar; }
 (function () {
   'use strict';
   var BASE = 'tv/';
@@ -276,7 +278,7 @@
     var st = $('#tvStat');
     var sub = document.querySelectorAll('#panel-tv .tvsub button');
     for (var i = 0; i < sub.length; i++) sub[i].classList.toggle('on', sub[i].getAttribute('data-v') === ST.view);
-    if (st) st.textContent = IDX.total + ' قناة · ' + IDX.countries + ' بلد · ' + IDX.working + ' شغالة';
+    if (st) st.textContent = (window.__isEn&&window.__isEn()) ? (window.__num(IDX.total)+' stations · '+window.__num(IDX.countries)+' countries · '+window.__num(IDX.working)+' live') : (IDX.total + ' قناة · ' + IDX.countries + ' بلد · ' + IDX.working + ' شغالة');
     if (ST.view === 'sp') return renderSport(b);
     if (!ST.cc) return renderCountries(b);
     return renderChannels(b);
@@ -304,7 +306,7 @@
         var c = el('button', 'tvco' + (r.c === ST.cc ? ' sel' : ''),
           '<span class="fl">' + esc(r.c) + '</span><span class="nm">' + esc(r.n) + '</span><span class="ct">' + r.on + ' \u0634\u063a\u0627\u0644\u0629</span>');
         c.type = 'button';
-        c.title = r.on + ' شغالة من ' + r.t + ' قناة';
+        c.title = __t(r.on + ' شغالة من ' + r.t + ' قناة', r.on + ' live of ' + r.t + ' stations');
         c.onclick = function () { pickCountry(r.c); };
         box.appendChild(c);
       });
@@ -414,7 +416,7 @@
     ROWS.forEach(function (r) { if (chanState(r).on) onAll++; });
     var show = rows.slice(0, ST.page * PAGE);
     var h = '<div class="tvrow" style="margin:2px 0 0"><span style="font-size:.76rem;font-weight:800;color:var(--muted)">' +
-      (ST.onlyOn ? (rows.length + ' شغالة من ' + ROWS.length + ' قناة') : (rows.length + ' قناة · ' + onAll + ' شغالة'))
+      (window.__isEn&&window.__isEn()) ? (ST.onlyOn ? (window.__num(rows.length)+' live of '+window.__num(ROWS.length)+' stations') : (window.__num(rows.length)+' stations · '+window.__num(onAll)+' live')) : (ST.onlyOn ? (rows.length + ' شغالة من ' + ROWS.length + ' قناة') : (rows.length + ' قناة · ' + onAll + ' شغالة'))
       + (ST.cat !== 'all' ? ' · ' + esc(ST.cat) : '') + '</span></div>';
     if (!rows.length) { box.innerHTML = h + '<div class="tvempty">مفيش قناة بالفلتر ده.</div>'; return; }
     h += '<div class="tvgrid">';
@@ -422,7 +424,7 @@
       var s = chanState(r);
       var logo = r.g ? '<img src="' + esc(r.g) + '" alt="" loading="lazy" referrerpolicy="no-referrer"' + (r.lc ? ' class="lc"' : '') + ' onerror="this.style.visibility=\'hidden\'">'
                      : '<span class="ph">' + esc((r.n || '?').slice(0, 1)) + '</span>';
-      var badge = s.on ? '<span class="badge on">شغالة</span>' : (s.any ? '<span class="badge off">واقف</span>' : '<span class="badge no">مفيش لينك مباشر</span>');
+      var badge = s.on ? ('<span class="badge on">'+__t('شغالة','Live')+'</span>') : (s.any ? ('<span class="badge off">'+__t('واقف','Down')+'</span>') : ('<span class="badge no">'+__t('مفيش لينك مباشر','No direct link')+'</span>'));
       if (r.p) badge = '<span class="badge off">بث مدفوع — مش متاح</span>';
       var acts = '';
       if (r.p) {
@@ -518,10 +520,10 @@
     }
     var rows = SPCH.channels, show = rows.slice(0, SPCHPAGE);
     var h = '<div class="tvrow" style="margin:2px 0 4px"><span style="font-size:.76rem;font-weight:800;color:var(--muted)">' +
-      SPCH.on + ' شغالة من ' + SPCH.total + ' قناة رياضية</span></div>';
+      (__t(SPCH.on + ' شغالة من ' + SPCH.total + ' قناة رياضية', window.__num(SPCH.on)+' live of '+window.__num(SPCH.total)+' sports stations'))+'</span></div>';
     show.forEach(function (x) {
       var bd = x.p ? '<span class="badge off">بث مدفوع — مش متاح</span>'
-        : (x.st === 'on' ? '<span class="badge on">شغالة</span>' : (x.st === 'dead' ? '<span class="badge off">واقف</span>' : '<span class="badge no">مفيش لينك مباشر</span>'));
+        : (x.st === 'on' ? ('<span class="badge on">'+__t('شغالة','Live')+'</span>') : (x.st === 'dead' ? ('<span class="badge off">'+__t('واقف','Down')+'</span>') : ('<span class="badge no">'+__t('مفيش لينك مباشر','No direct link')+'</span>')));
       var acts = '';
       if (!x.p && x.st === 'on' && x.u) acts = '<a href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer">تاب جديد</a>';
       else if (x.w) acts = '<a href="' + esc(x.w) + '" target="_blank" rel="noopener noreferrer">موقع القناة</a>';
