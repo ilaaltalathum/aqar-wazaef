@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2232-78e45c";
+  var BUILD = "2026-12-27-2235-6dd7ec";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3778,6 +3778,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     try{ if(typeof FXCL!=="undefined") FXCL.afterRender(); }catch(e){ console.error("fxcl",e); }
   }
   function renderClothesCore(gender){
+    /* بانل الملابس القديم ميت: clothes-catalog.js هو اللي بيرسم (#ccBody · ١٠٠٠ كارت).
+       كان بيفضل يكتب «بتشوف ٦٠ من ٧٣» في DOM مخفي وبيوقّع أي حد بيقرا الصفحة. */
+    try{ var _m=$("clothesMeta"); if(_m) _m.textContent=""; var _b=$("clothesBody"); if(_b) _b.innerHTML=""; }catch(e){}
+    return;
     var chips=$("clothesChips");
     var box=$("clothesBody"); if(!box) return;
     clothesSkeleton(box);
