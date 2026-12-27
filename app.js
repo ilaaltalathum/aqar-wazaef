@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0954-82b780";
+  var BUILD = "2026-12-27-0956-0b2798";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3437,8 +3437,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         c.appendChild(el("div","posted",_wLine));
         if(x.kind==="diamond") c.appendChild(el("div","posted","الحجر: "+(x.stone||"مش معلن")+(x.carat?(" · "+x.carat+" قيراط"):"")));
         var _p=(x.price===null||x.price===undefined||x.price==="")?null:Number(x.price);
-        c.appendChild(el("div","price", _p===null? "السعر غير متاح" : fmtMoney(_p)));
-        if(_p===null){ var _w=(x.weight?(fmt(x.weight)+" جم · "):""); c.appendChild(el("div","cmpt",_w+"محتاج نتأكد من السعر قبل ما نعرضه")); }
+        c.appendChild(el("div","price", _p===null? (x.quoteOnly? "بالطلب" : "السعر غير متاح") : fmtMoney(_p)));
+        if(_p===null){ var _w=(x.weight?(fmt(x.weight)+" جم · "):""); c.appendChild(el("div","cmpt", x.quoteOnly? (_w+"المحل بيبيع بالطلب — السعر عند الاستفسار") : (_w+"محتاج نتأكد من السعر قبل ما نعرضه"))); }
         if(x.before && x.before>x.price){ c.appendChild(el("div","cmpt","كان "+fmtMoney(x.before)+(x.disc?(" · خصم "+ar(Math.round(x.disc))+"٪"):""))); }
         c.appendChild(el("div","posted","نُشر "+postedLabel(x.posted||JW_ASOF)+(x.posted?"":" (آخر تحديث سعرنا)")));
         if(descAr(x.desc)){ var d1=el("div","odesc",descAr(x.desc)); d1.setAttribute("dir","auto"); d1.style.cssText="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.5"; c.appendChild(d1); }
