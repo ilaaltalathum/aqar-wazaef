@@ -214,6 +214,15 @@
           });
         }catch(e){}
       }
+      else if(host){
+        /* البلاطة موجودة: خلّي ليبلها متبع اللغة الحالية (اللغة بتتطبق بعد إنشاء البلاطة) */
+        var ex=host.querySelector('.stile[data-skey="donations"]');
+        if(ex){
+          var want=T('تبرعات','Donations');
+          var lab=ex.querySelector('.snm'); if(lab && lab.textContent!==want) lab.textContent=want;
+          if(ex.getAttribute('aria-label')!==want) ex.setAttribute('aria-label',want);
+        }
+      }
       if(tries>60) clearInterval(iv);
     },300);
   })();
