@@ -137,7 +137,7 @@
   html[data-theme="dark"] #navdrawer a:hover,html[data-theme="dark"] #navdrawer a.cur{background:#232c36}
   #secbar{position:sticky;top:0;z-index:120;display:none;align-items:center;justify-content:space-between;gap:10px;width:min(100% - 24px,1600px);max-width:100%;overflow:hidden;box-sizing:border-box;margin:8px auto;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 24px -20px rgba(8,38,36,.6)}
   #secbar.show{display:flex}
-  html{scroll-padding-top:calc(var(--hdrh, 52px) + 10px)}
+  html{scroll-padding-top:calc(var(--hdr-h, 52px) + 10px)}
   header.top{position:sticky;top:0;z-index:130;padding:8px 0 !important;backdrop-filter:saturate(140%) blur(6px)}
   header.top .wrap{display:flex;align-items:center;gap:10px;min-height:52px}
   header.top .brand{margin:0 !important;font-size:clamp(1.05rem,1.2vw + .7rem,1.45rem) !important}
