@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2043-6b959a";
+  var BUILD = "2026-12-27-2047-de9548";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6198,7 +6198,6 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
             var m=document.getElementById("islSec-adhkar");
             if(m){ m.hidden=false; var ms=document.getElementById("islSecMounts");
               if(ms) [].forEach.call(ms.children,function(x){ if(x!==m) x.hidden=true; });
-              if(window.AQ_ISL_SHOW) window.AQ_ISL_SHOW("adhkar");
               m.scrollIntoView({block:"start"});
             }
           }catch(e){}
