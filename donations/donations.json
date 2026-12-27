@@ -144,8 +144,8 @@
    "lic": "555 / 2007 — رقم قيد معلن ذاتياً",
    "licSrc": "https://mekeg.org",
    "notes": "موقع رسمي يعمل (misrelkheir.org) ولها نطاق آخر mekeg.org. لا ينشر IBAN؛ التبرع أونلاين ومن منافذ فوري/مصاري/أمان/سداد وبيي ومكاتب البريد وأجهزة ATM (شبابيك 2021).",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -448,8 +448,8 @@
    "lic": null,
    "licSrc": "https://57357.org",
    "notes": "موقع رسمي يعمل.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -1052,8 +1052,8 @@
    "lic": null,
    "licSrc": "https://www.megakheir.com/ngos",
    "notes": "مدرجة في ميجا خير؛ بلا موقع رسمي متحقق.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -1299,8 +1299,8 @@
    "lic": "قرار رئاسي 149 / 2024 — عضو مؤسس رقم 28 — قرار رئاسي/عضو مؤسس",
    "licSrc": "https://www.megakheir.com/ngos",
    "notes": "مبادرة/مؤسسة حياة كريمة؛ الموقع لم يستجب للتحقق الآلي وقت الفحص.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "تحويل بنكي"
@@ -1655,8 +1655,8 @@
    "lic": null,
    "licSrc": "https://www.megakheir.com/ngos",
    "notes": "مدرجة في ميجا خير؛ بلا موقع رسمي متحقق.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -1889,8 +1889,8 @@
    "lic": null,
    "licSrc": "https://www.megakheir.com/ngos",
    "notes": "موقع رسمي يعمل (egyptiancurebank.com) وصفحة تبرع للزكاة.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -2454,8 +2454,8 @@
    "lic": "2141 لسنة 2011 — إفصاح المؤسسة على صفحة «التعريف» بموقعها الرسمي",
    "licSrc": "https://islah.eg/",
    "notes": "صفحات الحالات بدون تاريخ نشر؛ المبالغ من الموقع نفسه. رقم الإشهار إفصاح ذاتي.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": true,
    "me": [
     "تحويل بنكي",
@@ -3040,8 +3040,8 @@
    "lic": null,
    "licSrc": "https://jhco.org.jo",
    "notes": "موقع رسمي يعمل (JHCO).",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -3107,23 +3107,23 @@
     }
    ],
    "m": [],
-   "url": null,
-   "url_down": true,
+   "url": "https://alhanane.org",
+   "url_down": false,
    "dwm": null,
    "v": true,
    "chk": "2026-12-27",
-   "ed": null,
-   "exp_dom": null,
-   "exp_kw": null,
+   "ed": "alhanane.org",
+   "exp_dom": "alhanane.org",
+   "exp_kw": "الحنان",
    "dok": true,
    "lic": null,
    "licSrc": "https://www.civilsociety-jo.net/ar/organizations/13",
    "notes": "من دليل منظمات المجتمع المدني الأردني (وزارة التنمية الاجتماعية)؛ بلا موقع متحقق.",
-   "guard": "unreachable",
-   "kw_unverified": false,
+   "guard": "unreachable_soft",
+   "kw_unverified": true,
    "need": false,
    "me": [],
-   "ns": true
+   "ns": false
   },
   {
    "id": "B:jo-11",
@@ -3969,8 +3969,8 @@
    "lic": null,
    "licSrc": null,
    "notes": "موقع رسمي يعمل؛ استجابة طوارئ غزة.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "تحويل بنكي"
@@ -4045,8 +4045,8 @@
    "lic": null,
    "licSrc": "https://www.taawon.org",
    "notes": "موقع رسمي بصفحة Bank Details. IBANs منشورة رسمياً.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": true,
    "me": [
     "تحويل بنكي"
@@ -4087,8 +4087,8 @@
    "lic": null,
    "licSrc": null,
    "notes": "موقع رسمي يعمل.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -5132,8 +5132,8 @@
    "lic": null,
    "licSrc": null,
    "notes": "موقع رسمي يعمل.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -5292,8 +5292,8 @@
    "lic": null,
    "licSrc": null,
    "notes": "موقع رسمي يعمل؛ صفحة كفالة الأيتام.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -5638,8 +5638,8 @@
    "lic": null,
    "licSrc": "https://violetsyria.org",
    "notes": "موقع رسمي؛ صفحة كفالة الأيتام.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -6460,8 +6460,8 @@
    "lic": null,
    "licSrc": null,
    "notes": "موقع رسمي؛ صفحة تبرع.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -8940,7 +8940,7 @@
    ],
    "m": [],
    "url": null,
-   "url_down": true,
+   "url_down": false,
    "dwm": null,
    "v": false,
    "chk": "2026-12-27",
@@ -8951,11 +8951,11 @@
    "lic": null,
    "licSrc": "https://network.onppe.dz/ar/association-list",
    "notes": "من قائمة الهيئة الوطنية لحماية وترقية الطفولة (ONPPE)؛ بلا موقع متحقق.",
-   "guard": "unreachable",
+   "guard": null,
    "kw_unverified": false,
    "need": true,
    "me": [],
-   "ns": true
+   "ns": false
   },
   {
    "id": "B:dz-12",
@@ -8978,7 +8978,7 @@
    ],
    "m": [],
    "url": null,
-   "url_down": true,
+   "url_down": false,
    "dwm": null,
    "v": false,
    "chk": "2026-12-27",
@@ -8989,11 +8989,11 @@
    "lic": null,
    "licSrc": "https://network.onppe.dz/ar/association-list",
    "notes": "من قائمة ONPPE؛ بلا موقع متحقق.",
-   "guard": "unreachable",
+   "guard": null,
    "kw_unverified": false,
    "need": true,
    "me": [],
-   "ns": true
+   "ns": false
   },
   {
    "id": "B:dz-13",
@@ -9446,8 +9446,8 @@
    "lic": null,
    "licSrc": null,
    "notes": "موقع رسمي يعمل (matco.ma).",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -9603,8 +9603,8 @@
    "lic": null,
    "licSrc": null,
    "notes": "الموقع أعاد 403 للزائر الآلي؛ منصة تبرع مغربية معروفة.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": true,
    "me": [],
    "ns": false
@@ -10024,8 +10024,8 @@
    "lic": null,
    "licSrc": "https://libaid.org",
    "notes": "موقع رسمي يعمل.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -10250,7 +10250,7 @@
    "lic": null,
    "licSrc": "https://lrc.org.ly/don.html",
    "notes": "الموقع lrc.ly لم يستجب للتحقق الآلي.",
-   "guard": "kw_missing",
+   "guard": "unreachable_soft",
    "kw_unverified": true,
    "need": true,
    "me": [],
@@ -10316,19 +10316,19 @@
     }
    ],
    "m": [],
-   "url": "https://orgs.ly/",
+   "url": null,
    "url_down": false,
    "dwm": null,
    "v": false,
    "chk": "2026-12-27",
-   "ed": "orgs.ly",
-   "exp_dom": "orgs.ly",
-   "exp_kw": "والتكافل",
+   "ed": null,
+   "exp_dom": null,
+   "exp_kw": null,
    "dok": true,
    "lic": null,
    "licSrc": "https://orgs.ly/",
    "notes": "من دليل ngos1 (بنغازي)؛ بلا موقع متحقق.",
-   "guard": "ok",
+   "guard": null,
    "kw_unverified": false,
    "need": true,
    "me": [],
@@ -10706,19 +10706,19 @@
     }
    ],
    "m": [],
-   "url": "https://orgs.ly/",
+   "url": null,
    "url_down": false,
    "dwm": null,
    "v": false,
    "chk": "2026-12-27",
-   "ed": "orgs.ly",
-   "exp_dom": "orgs.ly",
-   "exp_kw": "دروب",
+   "ed": null,
+   "exp_dom": null,
+   "exp_kw": null,
    "dok": true,
    "lic": null,
    "licSrc": "https://orgs.ly/",
    "notes": "الاسم مُدرج في «المنظومة المشتركة لمؤسسات المجتمع المدني» (orgs.ly) بمدينة بنغازي، لكن مفيش موقع رسمي أو قناة تبرع متحققة — محتاجة تأكيد قبل عرضها كجهة تستقبل تبرعات.",
-   "guard": "ok",
+   "guard": null,
    "kw_unverified": false,
    "need": true,
    "me": [],
@@ -10746,19 +10746,19 @@
     }
    ],
    "m": [],
-   "url": "https://orgs.ly/",
+   "url": null,
    "url_down": false,
    "dwm": null,
    "v": false,
    "chk": "2026-12-27",
-   "ed": "orgs.ly",
-   "exp_dom": "orgs.ly",
-   "exp_kw": "غايتي",
+   "ed": null,
+   "exp_dom": null,
+   "exp_kw": null,
    "dok": true,
    "lic": null,
    "licSrc": "https://orgs.ly/",
    "notes": "الاسم مُدرج في «المنظومة المشتركة لمؤسسات المجتمع المدني» (orgs.ly) بمدينة بنغازي، لكن مفيش موقع رسمي أو قناة تبرع متحققة — محتاجة تأكيد قبل عرضها كجهة تستقبل تبرعات.",
-   "guard": "ok",
+   "guard": null,
    "kw_unverified": false,
    "need": true,
    "me": [],
@@ -11599,8 +11599,8 @@
    "lic": null,
    "licSrc": null,
    "notes": "مؤسسة حكومية (تأمين صحي) تتعاقد مع جمعيات الأيتام؛ ليست جمعية تبرعات.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -12310,8 +12310,8 @@
    "lic": null,
    "licSrc": null,
    "notes": "موقع رسمي يعمل.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
@@ -18590,8 +18590,8 @@
    "lic": "Proclamation decision 125/أ of 2022 — قرار شهر من وزارة الشؤون الاجتماعية (نُقل عبر دليل AmanahGive)",
    "licSrc": "https://kuwaitaid.org/charities/910",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -18998,8 +18998,8 @@
    "lic": "Proclamation decision 16/أ of 2017 — قرار شهر من وزارة الشؤون الاجتماعية (نُقل عبر دليل AmanahGive)",
    "licSrc": "https://kuwaitaid.org/charities/877",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -19131,8 +19131,8 @@
    "lic": "Proclamation decision 81 of 1999 — قرار شهر من وزارة الشؤون الاجتماعية (نُقل عبر دليل AmanahGive)",
    "licSrc": "https://kuwaitaid.org/charities/856",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": true,
    "me": [
     "لينك"
@@ -19173,8 +19173,8 @@
    "lic": "Law No. 64/1986 — قرار شهر من وزارة الشؤون الاجتماعية (نُقل عبر دليل AmanahGive)",
    "licSrc": null,
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -19945,8 +19945,8 @@
    "lic": "Proclamation decision 73 of 1981 — قرار شهر من وزارة الشؤون الاجتماعية (نُقل عبر دليل AmanahGive)",
    "licSrc": "https://kuwaitaid.org/charities/852",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -20619,8 +20619,8 @@
    "lic": null,
    "licSrc": "https://kuwaitcharitableunion.org/general-assembly/members",
    "notes": "عضو الجمعية العمومية لاتحاد الجمعيات والمبرات الخيرية الكويتية. الموقع يعمل.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -21577,8 +21577,8 @@
    "lic": "463 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://ncnp.gov.sa/ar/node/791",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -21744,8 +21744,8 @@
    "lic": "1000003400 (legacy registration no. 34) — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/v5/nonprofits/31",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -22124,8 +22124,8 @@
    "lic": "457 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19847",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -22250,8 +22250,8 @@
    "lic": "393 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19528",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -22907,8 +22907,8 @@
    "lic": "389 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19260",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -22949,8 +22949,8 @@
    "lic": "76 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19484",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -23605,8 +23605,8 @@
    "lic": "108 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19844",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -23997,8 +23997,8 @@
    "lic": "154 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19380",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -24039,8 +24039,8 @@
    "lic": "419 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19176",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -24397,8 +24397,8 @@
    "lic": "183 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19750",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -24765,8 +24765,8 @@
    "lic": "1000599400 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19405",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -25769,8 +25769,8 @@
    "lic": "342 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19853",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -26420,8 +26420,8 @@
    "lic": "496 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/18720",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -27025,8 +27025,8 @@
    "lic": "3167 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://ncnp.gov.sa/ar/node/2734",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -27458,8 +27458,8 @@
    "lic": "1000726600 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19194",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": true,
    "me": [
     "لينك"
@@ -27666,8 +27666,8 @@
    "lic": "2214 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19213",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -27708,8 +27708,8 @@
    "lic": "1451 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19104",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -27750,8 +27750,8 @@
    "lic": "518 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19653",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -27851,8 +27851,8 @@
    "lic": "2287 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19546",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -28116,8 +28116,8 @@
    "lic": "3111 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19903",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -29213,8 +29213,8 @@
    "lic": "586 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/v5/nonprofits/575",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -29480,8 +29480,8 @@
    "lic": "1178 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19098",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -29798,8 +29798,8 @@
    "lic": "1287 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/clds/19930",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -29982,8 +29982,8 @@
    "lic": "290 — سجل المركز الوطني لتنمية القطاع غير الربحي (نُقل عبر دليل AmanahGive؛ لم يُفتح السجل مباشرة لكل جهة)",
    "licSrc": "https://es.ncnp.gov.sa/v5/nonprofits/284",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -30314,8 +30314,8 @@
    "lic": "لم يُتحقق رقم الترخيص وقت التجميع",
    "licSrc": "https://www.keswah.org.sa/",
    "notes": "جهة كبرى معروفة — لم يُتحقق رقم ترخيصها من سجل المركز الوطني وقت التجميع، ولم يُعثر على IBAN منشور على الموقع",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -30698,8 +30698,8 @@
    "lic": null,
    "licSrc": null,
    "notes": "11 آيبانًا منقولة نصًا من صفحة «الحسابات البنكية» الرسمية. الصفحة تعرض اسم البنك لكل مجموعة؛ ربط كل آيبان ببنكه هنا مبدئي ويحتاج مراجعة بصرية للتأكيد. في الملف أرقام حسابات محلية بدون IBAN منشور؛ التحويل الدولي عليها غير متاح.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "تحويل بنكي",
@@ -30857,8 +30857,8 @@
    "lic": "جهة حكومية (مركز الملك سلمان للإغاثة)",
    "licSrc": null,
    "notes": "المنصة تعمل وتُظهر مبالغ مجمعة (حملة غزة 747,101,938 ريال). الصفحة تذكر التبرع عبر الرسائل النصية والتحويل البنكي لكنها لم تُظهر أرقام الحسابات/الأكواد نصًا في القراءة.",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -31531,8 +31531,8 @@
    "lic": "Licensed charity association — مرجع دليل/قائمة، مش رقم قيد",
    "licSrc": "https://dubaicharity.ae/",
    "notes": "لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [
     "لينك"
@@ -32238,7 +32238,7 @@
    "lic": null,
    "licSrc": null,
    "notes": "جهة خيرية معروفة في الإمارات — لم يُتحقق رقم ترخيصها من سجل رسمي وقت التجميع — لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "kw_missing",
+   "guard": "flaky",
    "kw_unverified": true,
    "need": true,
    "me": [],
@@ -32269,8 +32269,8 @@
    "lic": null,
    "licSrc": "https://www.almaktouminitiatives.org/ar",
    "notes": "جهة خيرية معروفة في الإمارات — لم يُتحقق رقم ترخيصها من سجل رسمي وقت التجميع — لا يوجد IBAN منشور على الموقع وقت التجميع؛ التبرع عبر الموقع/الاتصال المباشر",
-   "guard": "http_error",
-   "kw_unverified": false,
+   "guard": "blocked_http",
+   "kw_unverified": true,
    "need": false,
    "me": [],
    "ns": false
