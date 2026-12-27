@@ -80,7 +80,8 @@
     if(e.url && _uok(e.url)){ var a=el('a','dngo',T('صفحة الجهة ↗','Organisation page ↗')); a.href=e.url; a.target='_blank'; a.rel='noopener nofollow'; c.appendChild(a); }
     else if(e.url){ c.appendChild(el('div','dndown', T('اللينك مش على نطاق الجهة — متستخدموش','Link is not on the organisation domain — do not use'))); }
     else if(e.url===null){ c.appendChild(el('div','dndown', T('مفيش موقع معلن للجهة','No published website for this organisation'))); }
-    else if(e.url_down){ c.appendChild(el('div','dndown', T('الموقع الرسمي مش شغال — مش بنقبل تبرع من خلاله','Official site is down — no donations through it'))); }
+    else if(e.url_down){ c.appendChild(el('div','dndown', T('الموقع مش متاح','Site not available'))); }
+    if(e.dok===false){ c.appendChild(el('div','dndown', T('الموقع مش متاح','Site not available'))); }
     return c;
   }
   function render(){
@@ -156,7 +157,8 @@
     return fetch('donations/donations.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){ if(!j) throw 0;
         try{ var _dw=(j.meta&&j.meta.dw_domains)||[]; var _hid=0;
-          j.entities=(j.entities||[]).filter(function(e){ if(e.dok===false){_hid++; return false;} return true; });
+          /* dok:false = الموقع وقع — الجهة تفضل معروضة ومعاها «الموقع مش متاح» */
+          j.entities=(j.entities||[]).filter(function(e){ return true; });
           window.__dnHidden=_hid; }catch(_x){}
         DATA=j; LOADED=true; render();
         try{ var t=document.querySelector('.stile[data-skey="donations"] .scnt'); if(t) t.textContent=String(j.entities.length); }catch(e){} })

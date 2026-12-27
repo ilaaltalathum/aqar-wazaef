@@ -1,4 +1,8 @@
 /* لاقيهالي — كل الـCSS في ملف واحد، بنفس ترتيب ظهوره في index.html */
+@media(max-width:767px){
+  #qrLevels{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+  #qrLevels>button{width:auto!important;flex:none!important}
+}
 
 @media(min-width:768px){
   #prayerBar #pbClock,#prayerBar #clockDate,#prayerBar #pbDate{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0!important;min-height:0!important;height:auto!important}
