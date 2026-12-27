@@ -375,20 +375,20 @@
     var h = '<div class="tvfilters">' +
       '<div class="tvrow"><button type="button" class="tvback" id="tvBack">'+__t('‹ كل البلاد','‹ All countries')+'</button>' +
       '<b style="font-size:.92rem">' + esc(cr.f + ' ' + cr.n) + '</b>' +
-      '<button type="button" class="tvtoggle' + (ST.onlyOn ? ' on' : '') + '" id="tvOn">متاح دلوقتي</button>' +
-      '<button type="button" class="tvtoggle tvfbtn" id="tvFBtn">الفلاتر</button></div>' +
+      '<button type="button" class="tvtoggle' + (ST.onlyOn ? ' on' : '') + '" id="tvOn">' + __t('متاح دلوقتي','Live now') + '</button>' +
+      '<button type="button" class="tvtoggle tvfbtn" id="tvFBtn">' + __t('الفلاتر','Filters') + '</button></div>' +
       '<div class="tvchips" id="tvCats"></div>' +
-      '<div class="tvrow desk"><input class="tvin" id="tvQ" type="search" placeholder="دوّر على قناة…" value="' + esc(ST.q) + '" aria-label="بحث قناة">' +
-        '<select id="tvLang" aria-label="اللغة"><option value="all">كل اللغات</option>' +
+      '<div class="tvrow desk"><input class="tvin" id="tvQ" type="search" placeholder="' + __t('دوّر على قناة…','Search a channel…') + '" value="' + esc(ST.q) + '" aria-label="' + __t('بحث قناة','Search channels') + '">' +
+        '<select id="tvLang" aria-label="' + __t('اللغة','Language') + '"><option value="all">' + __t('كل اللغات','All languages') + '</option>' +
         Object.keys(langs).sort(function (a, b) { return langs[b] - langs[a]; }).map(function (l) { return '<option value="' + esc(l) + '"' + (ST.lang === l ? ' selected' : '') + '>' + esc(l) + ' (' + ARNUM(langs[l]) + ')</option>'; }).join('') +
-        '</select><select id="tvQual" aria-label="الجودة"><option value="all">كل الجودات</option>' +
+        '</select><select id="tvQual" aria-label="' + __t('الجودة','Quality') + '"><option value="all">' + __t('كل الجودات','All qualities') + '</option>' +
         qualList.map(function (q) { return '<option value="' + esc(q) + '"' + (ST.qual === q ? ' selected' : '') + '>' + esc(q) + '</option>'; }).join('') +
         '</select></div></div>' +
       '<div id="tvList"></div>';
     b.innerHTML = h;
 
     var cc = $('#tvCats');
-    var all = el('button', 'tvchip' + (ST.cat === 'all' ? ' on' : ''), 'الكل <b>' + (ST.onlyOn ? onCount : ROWS.length) + '</b>');
+    var all = el('button', 'tvchip' + (ST.cat === 'all' ? ' on' : ''), __t('الكل ','All ') + '<b>' + ((window.__isEn&&window.__isEn())?window.__num(ST.onlyOn ? onCount : ROWS.length):(ST.onlyOn ? onCount : ROWS.length)) + '</b>');
     all.type = 'button'; all.onclick = function () { ST.cat = 'all'; ST.page = 1; renderChannels(b); };
     cc.appendChild(all);
     catList.forEach(function (k) {
@@ -416,8 +416,8 @@
     ROWS.forEach(function (r) { if (chanState(r).on) onAll++; });
     var show = rows.slice(0, ST.page * PAGE);
     var h = '<div class="tvrow" style="margin:2px 0 0"><span style="font-size:.76rem;font-weight:800;color:var(--muted)">' +
-      (window.__isEn&&window.__isEn()) ? (ST.onlyOn ? (window.__num(rows.length)+' live of '+window.__num(ROWS.length)+' stations') : (window.__num(rows.length)+' stations · '+window.__num(onAll)+' live')) : (ST.onlyOn ? (rows.length + ' شغالة من ' + ROWS.length + ' قناة') : (rows.length + ' قناة · ' + onAll + ' شغالة'))
-      + (ST.cat !== 'all' ? ' · ' + esc(ST.cat) : '') + '</span></div>';
+      ((window.__isEn&&window.__isEn()) ? (ST.onlyOn ? (window.__num(rows.length)+' live of '+window.__num(ROWS.length)+' stations') : (window.__num(rows.length)+' stations · '+window.__num(onAll)+' live')) : (ST.onlyOn ? (rows.length + ' شغالة من ' + ROWS.length + ' قناة') : (rows.length + ' قناة · ' + onAll + ' شغالة'))
+      ) + (ST.cat !== 'all' ? ' · ' + esc(ST.cat) : '') + '</span></div>';
     if (!rows.length) { box.innerHTML = h + '<div class="tvempty">مفيش قناة بالفلتر ده.</div>'; return; }
     h += '<div class="tvgrid">';
     show.forEach(function (r, i) {
@@ -438,11 +438,11 @@
       if (r.y) acts += '<a href="' + esc(r.y) + '" target="_blank" rel="noopener noreferrer">يوتيوب</a>';
       h += '<div class="tvc" data-nm="' + esc(r.n) + '"><div class="top">' + logo + '<div style="min-width:0"><div class="nm">' + esc(r.n) + '</div>' +
         '<div class="meta">' + esc(r.k.join(' · ')) + (s.best && s.best[0] ? ' · ' + esc(s.best[0]) : '') + '</div></div></div>' +
-        '<div class="meta">' + badge.replace('class="badge ', 'class="badge stbadge ') + (s.best && s.best[3] ? ' <span class="badge on">رسمي</span>' : '') + '</div>' +
+        '<div class="meta">' + badge.replace('class="badge ', 'class="badge stbadge ') + (s.best && s.best[3] ? ' <span class="badge on">' + __t('رسمي','Official') + '</span>' : '') + '</div>' +
         '<div class="act">' + acts + '</div></div>';
     });
     h += '</div>';
-    if (rows.length > show.length) h += '<button type="button" class="tvmore" id="tvMore">+' + ARNUM(Math.min(PAGE, rows.length - show.length)) + ' كمان (' + ARNUM(rows.length - show.length) + ' فاضل)</button>';
+    if (rows.length > show.length) h += '<button type="button" class="tvmore" id="tvMore">+' + ((window.__isEn&&window.__isEn()) ? window.__num(Math.min(PAGE, rows.length - show.length)) + ' more (' + window.__num(rows.length - show.length) + ' left)' : ARNUM(Math.min(PAGE, rows.length - show.length)) + ' كمان (' + ARNUM(rows.length - show.length) + ' فاضل)') + '</button>';
     box.innerHTML = h;
     if ($('#tvMore')) $('#tvMore').onclick = function () { ST.page++; renderList(); };
     VIEW = rows; VIEWCC = ST.cc;
@@ -525,15 +525,15 @@
       var bd = x.p ? '<span class="badge off">بث مدفوع — مش متاح</span>'
         : (x.st === 'on' ? ('<span class="badge on">'+__t('شغالة','Live')+'</span>') : (x.st === 'dead' ? ('<span class="badge off">'+__t('واقف','Down')+'</span>') : ('<span class="badge no">'+__t('مفيش لينك مباشر','No direct link')+'</span>')));
       var acts = '';
-      if (!x.p && x.st === 'on' && x.u) acts = '<a href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer">تاب جديد</a>';
-      else if (x.w) acts = '<a href="' + esc(x.w) + '" target="_blank" rel="noopener noreferrer">موقع القناة</a>';
-      if (x.y) acts += '<a href="' + esc(x.y) + '" target="_blank" rel="noopener noreferrer">يوتيوب</a>';
+      if (!x.p && x.st === 'on' && x.u) acts = '<a href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer">' + __t('تاب جديد','New tab') + '</a>';
+      else if (x.w) acts = '<a href="' + esc(x.w) + '" target="_blank" rel="noopener noreferrer">' + __t('موقع القناة','Channel site') + '</a>';
+      if (x.y) acts += '<a href="' + esc(x.y) + '" target="_blank" rel="noopener noreferrer">' + __t('يوتيوب','YouTube') + '</a>';
       h += '<div class="tvm"><div class="l1"><span class="teams" style="font-size:.86rem">' + esc(x.n) + '</span>' +
         '<span class="cp">' + esc(x.cn) + '</span>' + bd + '</div>' +
         (x.q ? '<div class="ch">' + esc(x.q) + '</div>' : '') +
         (acts ? '<div class="act" style="display:flex;gap:6px">' + acts + '</div>' : '') + '</div>';
     });
-    if (rows.length > show.length) h += '<button type="button" class="tvmore" id="tvSpMore">+' + Math.min(60, rows.length - show.length) + ' كمان</button>';
+    if (rows.length > show.length) h += '<button type="button" class="tvmore" id="tvSpMore">+' + Math.min(60, rows.length - show.length) + __t(' كمان',' more') + '</button>';
     box.innerHTML = h;
     var mb = document.getElementById('tvSpMore');
     if (mb) mb.onclick = function () { SPCHPAGE += 60; renderSportChannels(box); };

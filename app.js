@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2153-5a206b";
+  var BUILD = "2026-12-27-2157-9c9281";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5148,6 +5148,18 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     try{ if(window.__wallRelabel) window.__wallRelabel(); }catch(e){}
   }
   /* تبديل اللغة فورًا من أي مكان (درج الإعدادات مثلًا) — من غير reload */
+  /* مقدمة «نفسي»: عنصر ثابت في HTML — بنعيد تطبيق اللغة عليه بعد أي رسم (كان بيفضل عربي في EN) */
+  function __applyNafsiIntro(){
+    try{
+      var el=document.getElementById("nafsiIntro"); if(!el) return;
+      var t=(LANG==="en")?el.getAttribute("data-en"):el.getAttribute("data-ar");
+      if(t && el.textContent!==t) el.textContent=t;
+    }catch(e){}
+  }
+  window.__applyNafsiIntro=__applyNafsiIntro;
+  try{ document.addEventListener("aq-lang",__applyNafsiIntro); }catch(e){}
+  try{ setTimeout(__applyNafsiIntro,1200); setTimeout(__applyNafsiIntro,3000); }catch(e){}
+
   window.__setLang=function(to){
     LANG=(to==="en"?"en":"ar");
     try{ if(LANG==="en" && window.__arabMO){ window.__arabMO.disconnect(); window.__arabMO=null; } }catch(e){}
