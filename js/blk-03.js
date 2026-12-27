@@ -1292,7 +1292,9 @@ var FXHJ=(function(){
     if(al && !S.air[al.k]){ sug.push({t:al.l,n:countOpt("air",{t:function(x){ return airKey(x)===al.k; }}),on:function(){ S.air[al.k]=true; }}); }
     sug.filter(function(s){ return s.n>0; }).slice(0,3).forEach(function(s){
       var b=el("button","fxc"); b.type="button";
-      b.appendChild(document.createTextNode(s.t)); b.appendChild(el("span","n",num(s.n)));
+      var _st=s.t;
+      try{ if(window.__isEn&&window.__isEn()&&window.__tr){ var _tt=window.__tr(_st); if(_tt&&_tt!==_st) _st=_tt; } }catch(e){}
+      b.appendChild(document.createTextNode(_st)); b.appendChild(el("span","n",num(s.n)));
       b.onclick=function(){ s.on(); paint(); rerender(); };
       host.appendChild(b);
     });
