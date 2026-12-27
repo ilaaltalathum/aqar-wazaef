@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1836-93bfb2";
+  var BUILD = "2026-12-27-1839-299c37";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5797,7 +5797,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var curLabel=(MED_META&&MED_META.currency)||(MED_CC==="SA"?"SAR":"EGP");
     var _pnum=Number(it.price);
     if(it.price!=null && isFinite(_pnum) && _pnum>0){ var _pe=el("span","medprice",medNum(it.price)+" "+curLabel); _pe.setAttribute("data-raw",medNum(it.price)+" "+curLabel); row.appendChild(_pe); }
-    else { var _na=el("span","medprice","السعر مش متاح"); _na.style.cssText="opacity:.7;font-weight:800"; _na.title="السعر في الفهرس صفر أو مش رقم صحيح"; row.appendChild(_na); }
+    else { var _na=el("span","medprice",(window.__isEn()?"Price not available":"السعر مش متاح")); _na.style.cssText="opacity:.7;font-weight:800"; _na.title="السعر في الفهرس صفر أو مش رقم صحيح"; row.appendChild(_na); }
     /* السعر القديم بالرقم مش بالنسبة بس */
     var _ppnum=Number(it.price_prev);
     if(it.price_prev!=null && isFinite(_ppnum) && _ppnum>0 && (!isFinite(_pnum)||Math.abs(_ppnum-_pnum)>0.001)){
@@ -5808,7 +5808,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var _showArrow=!(isSA && String(it.change_precision||"")!=="2");
     if(_showArrow && it.change==="up"&&it.change_pct!=null){ var _c1=el("span","medchg","▲ "+medNum(Math.round(it.change_pct),0)+"٪"); _c1.setAttribute("data-raw","▲ "+medNum(Math.round(it.change_pct),0)+"٪"); row.appendChild(_c1); }
     else if(_showArrow && it.change==="down"&&it.change_pct!=null){ var _c2=el("span","medchg down","▼ "+medNum(Math.round(it.change_pct),0)+"٪"); _c2.setAttribute("data-raw","▼ "+medNum(Math.round(it.change_pct),0)+"٪"); row.appendChild(_c2); }
-    if(it.rx) row.appendChild(el("span","medrx","روشتة"));
+    if(it.rx) row.appendChild(el("span","medrx",(window.__isEn()?"Prescription":"روشتة")));
     info.appendChild(row);
     /* مصدر السعر وتاريخه: «سعر سوق (Chefaa) · ٢٦ ديسمبر ٢٠٢٦» بدل ما نفترض إن كل سعر النهاردة */
     if(it.price_label_ar){
