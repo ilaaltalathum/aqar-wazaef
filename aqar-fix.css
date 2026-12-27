@@ -370,3 +370,13 @@ body.wallmode #swall .stile { min-height: 154px; }
 @media(max-width:430px){
   #adRem{inset-inline-end:8px!important;inset-inline-start:auto!important;width:auto!important;max-width:calc(100vw - 24px)!important;min-width:44px!important;padding-inline:12px!important;overflow:visible!important}
 }
+
+/* ===== 2026-12-28 (٣): التاريخ والساعة زي «الفجر: ٤٠٩ د» بالحرف ===== */
+#prayerBar{align-items:baseline!important;flex-wrap:nowrap!important}
+#pbDate,#pbClock,#clockDate,.pbdate,.pbclock,.clockdate{font-size:inherit!important;font-weight:inherit!important;color:inherit!important;opacity:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;font-family:inherit!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:12px 4px!important;min-height:44px!important;min-width:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;flex:0 0 auto!important}
+#pbClock,.pbclock{font-variant-numeric:tabular-nums!important;direction:ltr!important;unicode-bidi:isolate!important}
+@media(max-width:430px){
+  #prayerBar{column-gap:5px!important;padding-inline:6px!important;font-size:11.5px!important}
+  #pbDate,#pbClock,#clockDate,.pbdate,.pbclock,.clockdate{padding:10px 2px!important;min-width:0!important}
+  #prayerBar .pbnext{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important}
+}
