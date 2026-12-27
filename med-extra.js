@@ -64,7 +64,8 @@
     sel.innerHTML='';
     var o0=document.createElement('option'); o0.value='all'; o0.textContent=label; sel.appendChild(o0);
     Object.keys(map).forEach(function(k){
-      var o=document.createElement('option'); o.value=k; o.textContent=map[k]+' ('+map.__n[k]+')'; sel.appendChild(o);
+      if(k==='__n') return;
+      var o=document.createElement('option'); o.value=k; o.textContent=map[k]+' ('+(map.__n[k]||0)+')'; sel.appendChild(o);
     });
     sel.value=cur||'all';
   }
@@ -88,7 +89,7 @@
   }
 
   function build(){
-    var host=document.getElementById('whFilters'); if(!host) return;
+    var host=document.querySelector('#whSec .whfilters'); if(!host) return;
     var cs={}, gs={}, ts={}, ss={};
     cs.__n={}; gs.__n={}; ts.__n={}; ss.__n={};
     DATA.forEach(function(w){
