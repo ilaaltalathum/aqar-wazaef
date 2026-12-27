@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1143-5717fa";
+  var BUILD = "2026-12-27-1145-7f2ab2";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5476,7 +5476,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       out.push({id:c.id[i],name_ar:c.name_ar[i]||"",name_en:c.name_en[i]||"",
         active:(d.actives||[])[c.active_i[i]]||"",company:(d.companies||[])[c.company_i[i]]||"",
         form:(d.forms||[])[c.form_i[i]]||"",group:(d.groups||[])[c.group_i[i]]||"",
-        price:c.price[i],price_prev:c.price_prev[i],change:c.change[i],
+        price:c.price[i],price_prev:c.price_prev[i],
+        /* change في الداتا رقم؛ الكارت بيقارن نصوص — بنحوّله هنا */
+        change:(function(cur,prev){ if(typeof cur!=="number"||typeof prev!=="number"||!prev) return ""; if(cur>prev) return "up"; if(cur<prev) return "down"; return ""; })(c.price[i],c.price_prev[i]),
+        change_pct:(function(cur,prev){ if(typeof cur!=="number"||typeof prev!=="number"||!prev) return null; return Math.round(((cur-prev)/prev)*1000)/10; })(c.price[i],c.price_prev[i]),
+        /* التاريخ الحقيقي: price_date_i → dict.price_dates */
+        price_date:((d.price_dates||[])[c.price_date_i?c.price_date_i[i]:-1])||"",
+        price_prev_date:c.price_prev_date?c.price_prev_date[i]:undefined,
         img:(c.img[i]>=0)?((ix.image_base||"")+((d.images||[])[c.img[i]]||"")):"",
         popularity:c.popularity[i]||0,in_stock:c.in_stock[i],rx:c.rx[i],
         change_date:c.change_date[i]||""});
