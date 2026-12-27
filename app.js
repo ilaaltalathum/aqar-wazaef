@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2109-de429e";
+  var BUILD = "2026-12-27-2113-a4b92d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6248,6 +6248,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   window.goTab=goTab;
   function hashRoute(tries){
+    try{ if((location.hash||"")!=="#adhkar") window.__adhkarWant=false; }catch(e){}
     /* كتم قصير: منع الباس التاني اللي بيجي من كتابة التاب للهاش */
     if(window.__routeMute && Date.now()<window.__routeMute) return;
     var h=(location.hash||"").replace("#","");
@@ -6259,17 +6260,24 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(ib){
         window.__routeDone=true;
         window.__routeMute=Date.now()+2500;
+        window.__adhkarWant=true;
         ib.click();
         try{ history.replaceState(null,"","#adhkar"); }catch(e){}
-        setTimeout(function(){
+        /* البانل الإسلامي بيتعاد رسمه بعد التاب (وبيحط __islSel=quran وبيخفي الأذكار).
+           فبنعيد الكشف والاختيار لحد ما يثبت — ١٢ محاولة × ٤٠٠ms وبعدها بنسيب. */
+        var _tries=0, _iv=setInterval(function(){
+          _tries++;
           try{
-            if(window.AQ_ADH_OPEN) window.AQ_ADH_OPEN();
+            if(!window.__adhkarWant || _tries>12){ clearInterval(_iv); return; }
             var m=document.getElementById("islSec-adhkar");
+            if(window.AQ_ADH_OPEN) window.AQ_ADH_OPEN();
             if(m){ m.hidden=false; var ms=document.getElementById("islSecMounts");
               if(ms) [].forEach.call(ms.children,function(x){ if(x!==m) x.hidden=true; }); }
+            if(window.__islSel!=="adhkar"){ window.__islSel="adhkar"; try{ if(window.__islMark) window.__islMark("adhkar"); }catch(e){} }
+            if(location.hash!=="#adhkar") history.replaceState(null,"","#adhkar");
           }catch(e){}
-          try{ history.replaceState(null,"","#adhkar"); }catch(e){}
-        },800);
+          if(_tries>=12) clearInterval(_iv);
+        },400);
         return;
       }
     }
