@@ -2,6 +2,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
 
 (function(){
   "use strict";
+  /* عدّاد أمين: ما نعرضش صفر قبل ما الداتا توصل */
+  window.liveNum=function(panelId, n, en){
+    if(n>0) return en?Number(n).toLocaleString("en-US"):fmtN(n);
+    var busy=false;
+    try{ busy=!!document.querySelector("#"+panelId+" .card.skel, #"+panelId+" .clothesSkel, #"+panelId+" .skel"); }catch(e){}
+    if(busy) return "\u2026";
+    return en?"0":fmtN(0);
+  };
   var __toastFmt=null;
   function toastClock(d){
     try{
@@ -11,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1200-a81dcc";
+  var BUILD = "2026-12-27-1203-4b2244";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6839,7 +6847,7 @@ var FXCL=(function(){
       host.insertBefore(r,host.firstChild);
     }
     var note=el("span","fxc ghost"); note.style.pointerEvents="none"; note.style.opacity=".75";
-    note.textContent=(window.__isEn()?"Available now: ":"متاح دلوقتي: ")+liveNum("panel-clothes",loaded().length,window.__isEn())+(window.__isEn()?" · Catalogue: ":" · الكتالوج: ")+fmtN(shopTotal());
+    note.textContent=(window.__isEn()?"Available now: ":"متاح دلوقتي: ")+window.liveNum("panel-clothes",loaded().length,window.__isEn())+(window.__isEn()?" · Catalogue: ":" · الكتالوج: ")+fmtN(shopTotal());
     host.appendChild(note);
   }
   function renderOpen(){ var b=$("clOpen"); if(!b) return; b.innerHTML=""; b.appendChild(document.createTextNode("كل الفلاتر")); var k=chips().length; if(k){ var s=el("span","badge2",fmt(k)); b.appendChild(s); } }
@@ -7117,7 +7125,7 @@ var FXSH=(function(){
       host.insertBefore(r,host.firstChild);
     }
     var note=el("span","fxc ghost"); note.style.pointerEvents="none"; note.style.opacity=".75";
-    note.textContent=(window.__isEn()?"Available now: ":"متاح دلوقتي: ")+liveNum("panel-shoes",loaded().length,window.__isEn())+(window.__isEn()?" · Catalogue: ":" · الكتالوج: ")+fmtN(shopTotal());
+    note.textContent=(window.__isEn()?"Available now: ":"متاح دلوقتي: ")+window.liveNum("panel-shoes",loaded().length,window.__isEn())+(window.__isEn()?" · Catalogue: ":" · الكتالوج: ")+fmtN(shopTotal());
     host.appendChild(note);
   }
   function renderOpen(){ var b=$("shOpen"); if(!b) return; b.innerHTML=""; b.appendChild(document.createTextNode("كل الفلاتر")); var k=chips().length; if(k){ var s=el("span","badge2",fmt(k)); b.appendChild(s); } }
@@ -7369,7 +7377,7 @@ var FXOFF=(function(){
     var n=0;
     var allN=0; try{ stores().forEach(function(st){ allN+=(st._count!=null?st._count:((st.offers||[]).length)); }); }catch(e){}
     var note=el("span","fxc ghost"); note.style.pointerEvents="none"; note.style.opacity=".75";
-    note.textContent=(window.__isEn()?"Available now: ":"متاح دلوقتي: ")+liveNum("panel-offers",rows().length,window.__isEn())+(window.__isEn()?" · Catalogue: ":" · الكتالوج: ")+fmt(allN);
+    note.textContent=(window.__isEn()?"Available now: ":"متاح دلوقتي: ")+window.liveNum("panel-offers",rows().length,window.__isEn())+(window.__isEn()?" · Catalogue: ":" · الكتالوج: ")+fmt(allN);
     host.appendChild(note); n++;
     SMART.forEach(function(s){
       if(smartOn(s.k)) return;
