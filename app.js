@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1253-7a2e32";
+  var BUILD = "2026-12-27-1255-ae3338";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -752,6 +752,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   function aptCard(r){
     var c=el("article","card aptc");
+    try{ c.setAttribute("data-kind", String(r.kind||"apartment")); }catch(e){}
     var gal=gallery(r); if(gal) c.appendChild(gal);
     if(r.title){ var h=el("h3","apttitle",r.title); h.setAttribute("dir","auto"); c.appendChild(h); }
     var _ppm=(typeof r.ppm==="number"&&isFinite(r.ppm))?r.ppm:null;
