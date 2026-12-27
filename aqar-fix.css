@@ -405,3 +405,12 @@ body.wallmode #swall .stile { min-height: 154px; }
 #cartPanel{position:fixed!important;top:auto!important;bottom:calc(var(--bb-h,66px) + env(safe-area-inset-bottom) + 8px)!important;max-height:calc(100dvh - var(--bb-h,66px) - 24px)!important;overflow:auto!important}
 /* الأقسام في الهيدر بتفتح نفس الدرج — زرار ☰ مش لازم على الديسكتوب */
 @media(min-width:1024px){#navfab{display:none!important}}
+
+/* ===== 2026-12-28 (٦): أهداف لمس ٤٤px + وصف الإسكان المقطوع ===== */
+.chip,.tvchip,.fxc,.fxbtn,.btnsearch{min-height:44px!important}
+a.go,.go{min-height:44px!important;display:inline-flex!important;align-items:center!important}
+#aptMoreBtn,.pbtn,.mb2{min-height:44px!important}
+input.fxr1,input.fxr2,.fxrow input,.fxrow select{min-height:44px!important}
+#islBackBtn{min-height:44px!important;min-width:44px!important}
+/* الإسكان: الوصف كان مقصوص (scrollHeight 114 مقابل clientHeight 67) */
+#panel-housing p.desc,#housingBody p.desc,.housingcard p.desc{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;max-height:none!important}
