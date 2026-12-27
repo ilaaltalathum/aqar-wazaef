@@ -41,15 +41,29 @@
     var holders = [];
     if (obj.karat) { Object.keys(obj.karat).forEach(function (k) { holders.push(obj.karat[k]); }); }
     if (obj.rates) { Object.keys(obj.rates).forEach(function (k) { holders.push(obj.rates[k]); }); }
+    var nowMs = Date.now();
+    function hoursSince(t) {
+      if (!t) return null;
+      var d = new Date(t).getTime();
+      if (isNaN(d)) return null;
+      return Math.max(0, (nowMs - d) / 3600000);
+    }
     holders.forEach(function (v) {
       if (!v) return;
-      var h = typeof v.static_hours === 'number' ? v.static_hours : 0;
-      if (h > worst) { worst = h; changed = v.price_changed_at; }
+      /* العمر بيتحسب وقت العرض من price_changed_at — مش من static_hours المكتوبة وقت الحفظ */
+      var h = hoursSince(v.price_changed_at);
+      if (h !== null && h > worst) { worst = h; changed = v.price_changed_at; }
     });
     if (!changed) return;
     line(host, 'قراءة: ' + when(asOf) + ' · آخر تغير في السعر: ' + when(changed), null, '600');
     if (worst >= 6) {
       line(host, '⚠ السعر مش اتغيّر من ' + num(Math.round(worst), 0) + ' ساعة — السوق ممكن يكون اتحرك.',
+        '#b45309', '700');
+    }
+    /* سطر منفصل: قدم القراءة نفسها. السعر ممكن يكون ثابت والسوق شغال، والقراءة ممكن تكون قديمة */
+    var asOfH = hoursSince(asOf);
+    if (asOfH !== null && asOfH >= 6) {
+      line(host, '⚠ آخر قراءة للأسعار بقالها ' + num(Math.round(asOfH), 0) + ' ساعة — الرقم ممكن يكون قديم.',
         '#b45309', '700');
     }
   }
