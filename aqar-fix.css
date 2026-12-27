@@ -329,3 +329,9 @@ h1.brand {
 #swall .stile .scnt { line-height: 1.75; }
 body.wallmode #swall .stile { min-height: 154px; }
 #swall .stile { min-height: 124px; }
+
+/* زرار «اسألني» العايم: أصغر شوية على الموبايل + يختفي وانت نازل (JS في index.html) */
+@media (max-width: 480px) {
+  #lq-fab { transform: scale(.86); transform-origin: left bottom; bottom: 66px; }
+  #lq-fab span { font-size: .82rem; }
+}
