@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0908-8fb6ce";
+  var BUILD = "2026-12-27-0916-4632f1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3526,9 +3526,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       return clothFeed(g);
     }
     var tot={all:poolFor("all").length,men:poolFor("men").length,women:poolFor("women").length,kids:poolFor("kids").length};
+    /* الأعداد متظهرش صفر قبل ما الداتا توصل — «…» مش ٠ */
+    var _clReady = poolFor("all").length>0;
     [{k:"all",l:"الكل"},{k:"men",l:"رجالي"},{k:"women",l:"حريمي"},{k:"kids",l:"أطفالي"}].forEach(function(cc){
       var b=el("button","chip"+(gender===cc.k?" active":""),cc.l);
-      b.type="button"; b.appendChild(el("span","cnt",fmt(tot[cc.k]||0)));
+      b.type="button"; b.appendChild(el("span","cnt",_clReady?fmt(tot[cc.k]||0):"…"));
       b.onclick=function(){ state.gender=cc.k; state.clothesShown=60; renderClothes(cc.k); };
       chips.appendChild(b);
     });
