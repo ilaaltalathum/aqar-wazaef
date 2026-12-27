@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2101-972bde";
+  var BUILD = "2026-12-27-2104-2fe359";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5844,7 +5844,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(it.pack) sub.push(it.pack);
     if(sub.length) info.appendChild(el("div","medsub",sub.join(" · ")));
     var row=el("div","medrow");
-    var curLabel=(MED_META&&MED_META.currency)||(MED_CC==="SA"?"SAR":"EGP");
+    var _enC=(window.__isEn&&window.__isEn())?true:false;
+    var curLabel=_enC ? ((MED_META&&MED_META.currency)||(MED_CC==="SA"?"SAR":"EGP"))
+                      : ((MED_CC==="SA")?"ر.س":"ج.م");
     var _pnum=Number(it.price);
     if(it.price!=null && isFinite(_pnum) && _pnum>0){ var _pe=el("span","medprice",medNum(it.price)+" "+curLabel); _pe.setAttribute("data-raw",medNum(it.price)+" "+curLabel); row.appendChild(_pe); }
     else { var _na=el("span","medprice",(window.__isEn()?"Price not available":"السعر مش متاح")); _na.style.cssText="opacity:.7;font-weight:800"; _na.title="السعر في الفهرس صفر أو مش رقم صحيح"; row.appendChild(_na); }
@@ -5871,7 +5873,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(it.rx) row.appendChild(el("span","medrx",(window.__isEn()?"Prescription":"روشتة")));
     info.appendChild(row);
     /* مصدر السعر وتاريخه: «سعر سوق (Chefaa) · ٢٦ ديسمبر ٢٠٢٦» بدل ما نفترض إن كل سعر النهاردة */
-    if(it.price_label_ar){
+    if(it.price_label_ar && String(it.price_label_ar).indexOf("خفض معلن")===-1){
       var _plTxt=it.price_label_ar;
       if(window.__isEn&&window.__isEn()){
         _plTxt=String(_plTxt)
@@ -6062,7 +6064,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(meta){
       var _srcs=(MED_META&&MED_META.price_sources)||[];
       var _ENSRC={"eg-drugs":"Community catalogue on GitHub (eg-drugs)","chefaa":"Market price (Chefaa)","press":"Announced cut in a press report, not directly verified by EDA"};
-      var _srcTxt=_srcs.map(function(x){ var _lb=((window.__isEn&&window.__isEn())&&_ENSRC[x.key])||x.label; return _lb+(x.pct<100?(" ("+fmt(x.pct)+((window.__isEn&&window.__isEn())?"%":"٪")+")"):""); }).join(" · ");
+      var _seenS={}, _srcTxt=_srcs.map(function(x){ var _lb=((window.__isEn&&window.__isEn())&&_ENSRC[x.key])||x.label; return _lb+(x.pct<100?(" ("+fmt(x.pct)+((window.__isEn&&window.__isEn())?"%":"٪")+")"):""); }).filter(function(t){ if(_seenS[t]) return false; _seenS[t]=1; return true; }).join(" · ");
       /* ٣ سطور قصيرة بدل سطر متكوّم: الدولة · المصادر (+الفهرس) · أقدم سعر + نسبة التحديث */
       var _l1=(window.__isEn&&window.__isEn()?"Country: ":"الدولة: ")+_ccName;
       var _l2="";
@@ -6086,6 +6088,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     try{ medExtraLoad(); }catch(e){}
     var slice=rows.slice(0,MEDF.shown);
     slice.forEach(function(it){ try{ box.appendChild(medCard(it)); }catch(e){} });
+    try{
+      var _cnt2=$("medCount")||cnt;
+      if(_cnt2) _cnt2.textContent=_enMed
+        ? ((q? fmt(rows.length)+" results" : "Showing "+fmt(Math.min(MEDF.shown,rows.length))+" of "+fmt(rows.length))+" · Catalogue "+fmt((MED_META&&MED_META.count)||total)+" items")
+        : ((q? fmt(rows.length)+" نتيجة" : "بتشوف "+fmt(Math.min(MEDF.shown,rows.length))+" من "+fmt(rows.length))+" · الكتالوج "+fmt((MED_META&&MED_META.count)||total)+" صنف");
+    }catch(e){}
     if(rows.length>MEDF.shown){
       var mb=document.createElement("button"); mb.type="button"; mb.className="chip";
       mb.style.cssText="grid-column:1/-1;justify-self:center;margin:8px auto";
