@@ -168,8 +168,11 @@
       body.appendChild(more);
     }
   }
+  var LOADING=false;
   function load(){
     if(LOADED) return Promise.resolve();
+    if(LOADING) return Promise.resolve();
+    LOADING=true;
     var b=encodeURIComponent(document.documentElement.getAttribute('data-build')||'');
     return fetch('donations/donations.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){ if(!j) throw 0;
@@ -178,13 +181,20 @@
           j.entities=(j.entities||[]).filter(function(e){ return true; });
           try{ j.entities.forEach(function(e){ if(e.cc&&e.co&&!CO_CC[e.co]) CO_CC[e.co]=e.cc; }); }catch(e){}
           window.__dnHidden=_hid; }catch(_x){}
-        DATA=j; LOADED=true; render();
+        LOADING=false; DATA=j; LOADED=true; render();
         try{ var t=document.querySelector('.stile[data-skey="donations"] .scnt'); if(t) t.textContent=String(j.entities.length); }catch(e){} })
-      .catch(function(){ var h=document.getElementById('dnBody'); if(h) h.innerHTML='<div class="empty">'+(isEn()?'Donations data is loading…':'بيانات التبرعات بتحمّل…')+'</div>'; });
+      .catch(function(){ LOADING=false; var h=document.getElementById('dnBody'); if(h) h.innerHTML='<div class="empty">'+(isEn()?'Donations data is loading…':'بيانات التبرعات بتحمّل…')+'</div>'; });
   }
   document.querySelectorAll('.tab[data-tab="donations"]').forEach(function(t){ t.addEventListener('click',load); });
   window.addEventListener('aq-lang',function(){ if(LOADED) render(); });
-  if(location.hash==='#donations') load();
+  /* الحارس: السكربت بيتحمّل عند الضغط، فالـhash ممكن يتغيّر بعد تنفيذه — بنحاول لحد ٤ ثواني */
+  (function dnBoot(t){
+    t=t||0;
+    var p=document.getElementById('panel-donations');
+    var open=((location.hash||'').indexOf('donations')>=0) || (p && !p.hidden);
+    if(open && !LOADED){ try{ load(); }catch(e){} if(!LOADED && t<10) setTimeout(function(){ dnBoot(t+1); },400); return; }
+    if(!open && t<10) setTimeout(function(){ dnBoot(t+1); },400);
+  })();
   window.__dnLoad=load;
 
   /* تايل «تبرعات» في شبكة كروت الرئيسية */
