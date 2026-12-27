@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1129-a8feb2";
+  var BUILD = "2026-12-27-1133-3704b0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2646,9 +2646,19 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var FXF={src:"all",sort:"default"};
   var FX_SIDE=(function(){ try{ return localStorage.getItem("aq_fx_side")==="buy"?"buy":"sell"; }catch(e){ return "sell"; } })();
+  /* آخر قراءة ناجحة للعملات بتتحفظ محليًا: لو المصدر وقع، الجدول يفضل معروض بعمره بدل ما يختفي */
+  function loadJsonCached(name){
+    return loadJson(name).then(function(v){
+      try{ localStorage.setItem("aqfx_"+name, JSON.stringify({t:Date.now(), v:v})); }catch(e){}
+      return v;
+    }).catch(function(e){
+      try{ var c=JSON.parse(localStorage.getItem("aqfx_"+name)||"null"); if(c && c.v) return c.v; }catch(_){}
+      throw e;
+    });
+  }
   function renderFx(){
     var box=$("fxBody"), chips=$("fxChips"); if(!box) return;
-    Promise.all([loadJson("currencies.json"), loadJson("fx.json").catch(function(){ return null; })]).then(function(arr){
+    Promise.all([loadJsonCached("currencies.json"), loadJsonCached("fx.json").catch(function(){ return null; })]).then(function(arr){
       var j=arr[0], fj=arr[1]||{};
       CURR=j;
       setTimeout(renderFxHist,0);
