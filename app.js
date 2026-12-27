@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0604-3a2546";
+  var BUILD = "2026-12-27-0607-069d10";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3315,7 +3315,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
             : ("بتشوف "+fmt(Math.min(JWF.shown||60,cur.length))+" من "+plNum(cur.length,"قطعة","قطعتين","قطع","قطعة")+" · اضغط شوف المزيد");
         } else {
           var lbl=(meta2.shops.filter(function(s){return s.key===JWF.shop;})[0]||{}).label||"";
-          meta.textContent = plNum(cur.length,"قطعة","قطعتين","قطع","قطعة")+" معروضة من "+fmt(totalAll)+" · "+lbl;
+          meta.textContent = "بتشوف "+fmt(Math.min(JWF.shown||60,cur.length))+" من "+plNum(cur.length,"قطعة","قطعتين","قطع","قطعة")+" عند "+lbl+" (الكتالوج "+fmt(totalAll)+")";
         }
         if(JWF.loading) meta.textContent="بيحمّل "+JWF.loading+"… "+fmt(cur.length)+" قطعة وصلوا لحد دلوقتي · بتشوف "+fmt(Math.min(JWF.shown||60,cur.length));
       }
@@ -3370,7 +3370,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var shops=(meta2.shops||[]);
         var collapsed=shops.length>10 && !state.jwShopsOpen;
         (collapsed?shops.slice(0,10):shops).forEach(function(s){
-          var _sn=pool.filter(function(x){ return (x.shop||x.shop_key||x.store)===s.key; }).length;
+          var _sn=(s.count||0)||pool.filter(function(x){ return (x.shop||x.shop_key||x.store)===s.key; }).length;
           var b=el("button","chip"+(JWF.shop===s.key?" active":""),(s.label||s.key)+fmt(_sn));
           b.type="button"; b.onclick=function(){ JWF.shop=s.key; JWF.shown=60; JWF.loading=(s.label||s.key); try{ renderJewel(); }catch(e){} ensureJewelShop(s.key).then(function(){ JWF.loading=null; renderJewel(); }); }; g5.appendChild(b);
         });
