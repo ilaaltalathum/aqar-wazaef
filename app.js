@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2302-e6d498";
+  var BUILD = "2026-12-27-2306-169e40";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8268,6 +8268,12 @@ try{window.__APPEND=Math.round(performance.now());}catch(e){}
     try { dismissed = sessionStorage.getItem('aq_adrem_dismissed') === '1'; } catch (e) {}
     if (dismissed || el.dataset.aqdismiss === '1') { el.style.display = 'none'; return; }
     el.style.display = el.classList.contains('on') ? 'inline-flex' : 'none';
+    /* في LTR الشيب بيلزق في x0 — بنحط الهامش inline (قواعد css/app.css مش موثوقة بعد أكتر من <style>) */
+    try{
+      var _ltr=(getComputedStyle(document.documentElement).direction!=="rtl");
+      if(_ltr){ el.style.marginLeft=Math.max(14,Math.round((window.innerWidth-1180)/2))+"px"; el.style.marginRight="0"; }
+      else { el.style.marginLeft="0"; }
+    }catch(e){}
     if (!adhShown) {
       adhShown = true;
       el.addEventListener('click', function () {
