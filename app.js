@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1339-ef404e";
+  var BUILD = "2026-12-27-1349-a8f8d6";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2659,7 +2659,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     e.textContent="";
     e.appendChild(document.createTextNode((window.__isEn()?"Last updated: ":"آخر تحديث: ")+seenLabel(asOf)));
     if(src){
-      e.appendChild(document.createTextNode(" · المصدر: "));
+      e.appendChild(document.createTextNode((window.__isEn&&window.__isEn())?" · Source: ":" · المصدر: "));
       if(url && String(url).indexOf("http")===0){
         var a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener nofollow"; a.textContent=srcAr(src);
         a.style.cssText="color:var(--brand);font-weight:800;text-decoration:underline";
@@ -4949,14 +4949,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     document.documentElement.lang=(LANG==="en"?"en":"ar");
     document.documentElement.dir=(LANG==="en"?"ltr":"rtl");
     try{ if(!AR2EN) buildLit(); translateDom(LANG); }catch(e){ console.error("i18n dom",e); }
-    try{ if(LANG==="en"){ translateUiBits(); toLatinDigits(); } }catch(e){}
+    try{ if(LANG==="en"){ translateUiBits(); toLatinDigits(); enStaticFix(); } }catch(e){}
     /* التحميل البارد: المحتوى بيترسم بعد الترجمة — نعيد التطبيق مرتين بعد الرسم */
     if(LANG==="en"){
-      [1200,3500].forEach(function(ms){ setTimeout(function(){ try{ translateDom("en"); translateUiBits(); toLatinDigits(); }catch(e){} }, ms); });
+      [1200,3500].forEach(function(ms){ setTimeout(function(){ try{ translateDom("en"); translateUiBits(); toLatinDigits(); enStaticFix(); }catch(e){} }, ms); });
       /* الساعة والتواريخ بتتعاد كتابتها كل ثانية — نعيد تحويل الأرقام دوريًا */
       if(!window.__digTimer){
         window.__digTimer=setInterval(function(){
-          try{ if((localStorage.getItem("aq_lang")||"ar")==="en" && !document.hidden) toLatinDigits(); }catch(e){}
+          try{ if((localStorage.getItem("aq_lang")||"ar")==="en" && !document.hidden){ toLatinDigits(); enStaticFix(); } }catch(e){}
         },600);
       }
     }
@@ -5146,6 +5146,25 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       document.addEventListener("click",function(e){ var t=e.target&&e.target.closest?e.target.closest("#icoDua,#dmTasbih,#dmAudio,#dmAdhan,#dmRuqya"):null; if(t) _rel(); },true);
     }
   }catch(e){}
+  /* نصوص عربية ثابتة جوه كروت الذهب وصف القرآن */
+  function enStaticFix(){
+    try{
+      if(!(window.__isEn&&window.__isEn())) return;
+      var map=window.__AR2EN||AR2EN; if(!map) return;
+      ["panel-gold","goldCalc","islQuranRow"].forEach(function(id){
+        var r=document.getElementById(id); if(!r) return;
+        var w=document.createTreeWalker(r,4,null), n;
+        while((n=w.nextNode())){
+          var v=n.nodeValue||""; var k=v.trim(); if(!k) continue;
+          var out=null;
+          if(map[k]) out=map[k];
+          else if(/^عيار\s*[0-9٠-٩]+$/.test(k)) out="Karat "+k.replace(/^عيار\s*/,"").replace(/[٠-٩]/g,function(c){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(c)); });
+          else if(/^مثال:/.test(k)) out="e.g. "+k.replace(/^مثال:\s*/,"").replace(/[٠-٩]/g,function(c){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(c)); }).replace(/\u066B/g,".");
+          if(out!==null && out!==k) n.nodeValue=v.replace(k,out);
+        }
+      });
+    }catch(e){}
+  }
   /* في الإنجليزية: أرقام لاتينية بدل الهندية */
   function toLatinDigits(root){
     try{
