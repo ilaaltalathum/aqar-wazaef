@@ -126,7 +126,7 @@
     }
     var pc=[chip(T('الكل','All'),null,F.pr==='all',function(){F.pr='all';paint();})];
     PR.forEach(function(r){
-      var lab = (r[2]>=1e12) ? (fmt(r[1])+T('+','+')) : (T('حتى ','Up to ')+' '+fmt(r[2])+T(' ج.م',' EGP'));
+      var lab = (r[2]>=1e12) ? (fmt(r[1])+'+') : (T('حتى ','Up to ').trim()+' '+fmt(r[2])+T(' ج.م',' EGP'));
       pc.push(chip(lab,N.pr[r[0]]||0,F.pr===r[0],function(){F.pr=r[0];paint();}));
     });
     group(host,T('السعر','Price'),pc);
@@ -176,6 +176,7 @@
       if(o.cf==='unconfirmed') f.appendChild(el('span','ccu',T('سعر غير مؤكد','Price unconfirmed')));
       c.appendChild(f);
       if(o.u){ var a=el('a','ccgo',T('شوف العرض ↗','See offer ↗')); a.href=o.u; a.target='_blank'; a.rel='noopener nofollow'; c.appendChild(a); }
+      else { var na=el('div','ccno',T('موقع المتجر مش متاح دلوقتي','Store site unavailable right now')); c.appendChild(na); }
       host.appendChild(c);
     });
     if(!list.length) host.appendChild(el('div','empty',T('مفيش عروض بالفلاتر دي','No offers match these filters')));

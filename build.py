@@ -47,6 +47,14 @@ if src2 == src and build_id not in src:
 import re as _re
 try:
     _c = json.load(io.open('counts.json', encoding='utf-8'))
+    # عدد جهات التبرعات من الملف نفسه — مش رقم مكتوب بالإيد
+    try:
+        _d = json.load(io.open('donations/donations.json', encoding='utf-8'))
+        _ents = _d.get('entities') if isinstance(_d, dict) else None
+        if isinstance(_ents, list) and _ents:
+            _c['donations'] = len(_ents)
+    except Exception:
+        pass
     src2 = _re.sub(r'var COUNTS=\{[^}]*\}; /\* COUNT_HINT \*/', 'var COUNTS=%s; /* COUNT_HINT */' % json.dumps(_c, ensure_ascii=False), src2, count=1)
 except Exception:
     pass
