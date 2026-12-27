@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1707-bcae59";
+  var BUILD = "2026-12-27-1710-fb5a8c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6037,8 +6037,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(document.querySelector('.tab[data-tab="'+h+'"]')) setTimeout(function(){ goTab(h); },400);
   }
   window.addEventListener("hashchange",function(){ var h=location.hash.replace("#",""); if(h) goTab(h); });
-  document.querySelectorAll(".tab").forEach(function(t){
-    t.onclick=function(){
+  window.__tabGo=function(t){
+    if(!t) return;
+    {
       state.tab=t.getAttribute("data-tab");
       if(state.tab==="clothes") state.tab="fashion";   /* توحيد بانل الملابس */
       try{ document.body.classList.remove("wallmode"); document.documentElement.removeAttribute("data-home"); var _sw=document.getElementById("swall"); if(_sw){ _sw.hidden=true; _sw.style.display="none"; } }catch(e){}
@@ -6070,7 +6071,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       addRefreshButtons();
       updateTabCounts(); setTimeout(updateTabCounts,1200);
     };
-  });
+  };
+  /* ربط التابات الموجودة، وأي تاب بيتعمل بعد كده (زي التلفزيون) يشتغل بالتفويض */
+  document.querySelectorAll(".tab").forEach(function(t){ t.__wired=1; t.onclick=function(){ window.__tabGo(t); }; });
+  document.addEventListener("click",function(ev){
+    var t=ev.target&&ev.target.closest?ev.target.closest(".tab[data-tab]"):null;
+    if(!t||t.__wired) return;
+    t.__wired=1; window.__tabGo(t);
+  },true);
   if($("goalBtn")) $("goalBtn").onclick=function(){ var g=document.querySelector(".goalbox"); var open=g.classList.toggle("open"); this.textContent=open?"اقفل":"إيه ده؟"; };
   $("sort").onchange=function(){state.sort=this.value; renderApts();};
   $("pf").onchange=function(){state.priceBand=this.value; renderApts();};

@@ -120,7 +120,8 @@
     if(q) q.addEventListener('input',function(){ Q=q.value.trim(); SHOWN=60; render(); });
     var a=document.getElementById('phA1'); if(a) a.addEventListener('change',function(){ A1=a.value; SHOWN=60; render(); });
     var h=document.getElementById('ph24'); if(h) h.addEventListener('change',function(){ H24=h.checked; SHOWN=60; render(); });
-    var nb=document.getElementById('phNear'); if(nb) nb.addEventListener('click',near);
+    var nb=document.getElementById('phNear'); if(nb){ nb.textContent=T('📍 أقرب صيدلية','📍 Nearest pharmacy'); nb.addEventListener('click',near); }
+    try{ window.addEventListener('aq-lang',function(){ var b2=document.getElementById('phNear'); if(b2) b2.textContent=T('📍 أقرب صيدلية','📍 Nearest pharmacy'); }); }catch(e){}
   }
   window.__phShow=show;
   function boot(){
