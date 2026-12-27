@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1214-6abfdb";
+  var BUILD = "2026-12-27-1216-603f10";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3665,7 +3665,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(!items.length){ box.innerHTML='<div class="empty">مفيش قطع في القسم ده.</div>'; arabizeBody(); try{ if(typeof FXCL!=="undefined") FXCL.afterRender(); }catch(e){} return; }
       var noteTxt = (shopSel==="all")
         ? "" : "";
-      var cm=$("clothesMeta"); if(cm) cm.textContent=fmt(items.length)+" قطعة مطابقة"+(shopSel==="all"?" في اللي اتحمّل":"")+(items.length>shown?(" · بتشوف "+fmt(shown)):"");
+      var _flt="";
+      if(shopSel!=="all"){ try{ var _s=(meta.shops||[]).filter(function(x){return String(x.id||x.slug||x.name||"")===String(shopSel);})[0]; _flt=_s?(_s.name||_s.ar||_s.en||shopSel):shopSel; }catch(e){ _flt=shopSel; } }
+      else if(gender && gender!=="all"){ _flt=({men:"رجالي",women:"حريمي",kids:"أطفالي",unisex:"يونيسكس"})[gender]||gender; }
+      var cm=$("clothesMeta"); if(cm) cm.textContent=fmt(items.length)+" قطعة مطابقة"+(shopSel==="all"?" في اللي اتحمّل":"")+(items.length>shown?(" · بتشوف "+fmt(shown)):"")+(_flt?(" · "+_flt):"");
       try{ renderClothesChipsOnly(gender); }catch(e){}
       if(noteTxt) box.appendChild(el("div","resultcount",noteTxt));
       items.slice(0,shown).forEach(function(it){

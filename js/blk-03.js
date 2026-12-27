@@ -396,7 +396,7 @@
       e.textContent=nq?T("مفيش قناة بالاسم ده","No station with that name"):T("مفيش قنوات مطابقة","No matching stations");
       body.appendChild(e); return;
     }
-    setMeta(rows.length+" "+T("قناة","stations")+(rows.length<LIST.length?(" "+T("من","of")+" "+LIST.length):""));
+    setMeta(rows.length+" "+T("قناة","stations")+(rows.length<LIST.length?(" "+T("من","of")+" "+LIST.length):"")+(CURTAG?(" \u00b7 "+labOf(CURTAG)):""));
     /* العدّاد في القايمة = عدد اللي معروض فعلًا، مش رقم من مصدر تاني */
     try{ if(sel && sel.options && sel.options[sel.selectedIndex]){
       var _o=sel.options[sel.selectedIndex];
