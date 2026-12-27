@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1956-e48570";
+  var BUILD = "2026-12-27-1958-16afa6";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5591,6 +5591,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     return false;
   }
   function writeHash(){
+    try{ if(!window.__routeDone && (location.hash||"").length>1) return; }catch(e){}
     var APTONLY=["area","sub","rooms2","finish2","deal2","price","ppm","q","sort","ptype","kind","floor","payment","status","down"];
     var f=filterState(), p=new URLSearchParams();
     if(state.tab!=="apts"){ APTONLY.forEach(function(k){ delete f[k]; }); }
@@ -6184,9 +6185,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function hashRoute(tries){
     var h=(location.hash||"").replace("#",""); if(!h) return;
     tries=tries||0;
-    if(document.querySelector('.tab[data-tab="'+h+'"]')){ goTab(h); return; }
+    if(document.querySelector('.tab[data-tab="'+h+'"]')){ window.__routeDone=true; goTab(h); return; }
     /* تاب بيتبني من سكربت خارجي (tv/quran/adhkar): نستنى لحد ١٢ ثانية قبل ما نستسلم */
     if(tries<24) setTimeout(function(){ hashRoute(tries+1); },500);
+    else window.__routeDone=true;
   }
   if(location.hash) setTimeout(function(){ hashRoute(0); },300);
   window.addEventListener("hashchange",function(){ var h=location.hash.replace("#",""); if(h) goTab(h); });
@@ -6222,7 +6224,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
               var cc=document.getElementById("ccBody");
               if(cc && cc.children.length) return;           /* الفيد رسم خلاص */
               if(window.__lazyLoad) window.__lazyLoad("clothes");
-              if(typeof window.__ccBoot==="function"){ window.__ccBoot(); return; }
+              if(typeof window.__ccLoad==="function"){ window.__ccLoad(); return; }   /* فيد الكتالوج */
               renderClothes(state.gender||"all");
             }catch(e){}
           }, ms);

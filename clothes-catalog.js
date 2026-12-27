@@ -242,7 +242,10 @@
   if(clr) clr.onclick=function(){ ['g','c','b','s','sz','pr','d','dl'].forEach(function(k){ F[k]='all'; }); SHOWN=(FEED.on?FEED.per:60); paint(); };
   var open=document.getElementById('ccFiltersBtn');
   if(open) open.onclick=function(){ var w=document.getElementById('ccFilters'); if(!w) return; var vis=w.style.display!=='none'; w.style.display=vis?'none':'block'; open.setAttribute('aria-expanded',vis?'false':'true'); };
-  document.querySelectorAll('.tab[data-tab="fashion"]').forEach(function(t){ t.addEventListener('click',function(){ load(); }); });
+  /* التاب واحد دلوقتي واسمه clothes — الربط القديم على fashion بقى ميت */
+  document.querySelectorAll('.tab[data-tab="fashion"], .tab[data-tab="clothes"]').forEach(function(t){ t.addEventListener('click',function(){ load(); }); });
+  /* ولو القسم مفتوح أصلًا وقت تحميل السكربت (مسار الحايط/الهاش) نحمّل على طول */
+  try{ if((location.hash||'').indexOf('fashion')>=0 || (location.hash||'').indexOf('clothes')>=0) load(); }catch(e){}
   window.addEventListener('aq-lang',function(){
     if(!LOADED) return;
     render(); activeChips(); cards();
