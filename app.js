@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0917-915b12";
+  var BUILD = "2026-12-27-0917-53c83d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1484,8 +1484,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(o.img){
       var im=document.createElement("img");
       im.className="othumb"; im.src=thumbUrl(o.img,360); im.alt=""; im.loading="lazy"; im.decoding="async"; im.setAttribute("referrerpolicy","no-referrer");
-      try{ if(/cdn\.shopify\.com\//i.test(o.img)){ im.srcset=thumbUrl(o.img,360)+" 360w, "+thumbUrl(o.img,720)+" 720w"; im.sizes="(max-width:520px) 45vw, 160px"; } }catch(e){}
-      im.onerror=function(){ var fb=phBlock(letter); if(this.parentNode) this.parentNode.replaceChild(fb,this); };
+      try{ if(/cdn\.shopify\.com\//i.test(o.img)){ im.setAttribute("data-thumb","1"); im.srcset=thumbUrl(o.img,360)+" 360w, "+thumbUrl(o.img,720)+" 720w"; im.sizes="(max-width:520px) 45vw, 160px"; } }catch(e){}
+      im.onerror=function(){
+        /* لو معامل العرض رجّع صورة فاضية أو فشل: نرجع للأصل مرة واحدة، وبعدها بديل */
+        if(!this._fb && this.getAttribute("data-thumb")==="1"){
+          this._fb=1; this.removeAttribute("srcset"); this.removeAttribute("sizes");
+          this.setAttribute("data-thumb","0"); this.src=o.img; return;
+        }
+        var fb=phBlock(letter); if(this.parentNode) this.parentNode.replaceChild(fb,this);
+      };
       return im;
     }
     var fb=phBlock(letter); fb.style.background="#e5e7eb"; fb.style.color="#6b7280";
