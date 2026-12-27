@@ -418,3 +418,5 @@ input.fxr1,input.fxr2,.fxrow input,.fxrow select{min-height:44px!important}
 /* 2026-12-28: شرايط التمرير الأفقية كانت ظاهرة تحت شرائح الفلاتر (٣ صفوف في التبرعات) */
 .chips,.fxquick,#dnSecs,#dnFilters,#cmpChips,#cmpStoreChips,#pchChips{scrollbar-width:none!important;-ms-overflow-style:none!important}
 .chips::-webkit-scrollbar,.fxquick::-webkit-scrollbar,#dnSecs::-webkit-scrollbar,#dnFilters::-webkit-scrollbar,#cmpChips::-webkit-scrollbar,#cmpStoreChips::-webkit-scrollbar,#pchChips::-webkit-scrollbar{display:none!important;height:0!important;width:0!important}
+/* فاصل ظاهر بين اسم الشريحة وعددها */
+.chip .cnt,.tvchip .cnt{margin-inline-start:6px;opacity:.85;font-variant-numeric:tabular-nums}

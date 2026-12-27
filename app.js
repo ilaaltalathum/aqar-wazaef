@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0158-a3197e";
+  var BUILD = "2026-12-28-0159-96ad4e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1860,7 +1860,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var PCH={}, PCH_READY=false;
   /* مفتاح موحّد: المسافات الغريبة (nbsp) كانت بتخلي ٣ صفوف مش متطابقة */
-  function pchKey(store,item){ return String(store||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim()+"|"+String(item||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim(); }
+  /* المفتاح لازم يطابق صفوف offers/search كمان: نفس norm() بتاعة البحث (تشكيل/همزات/مسافات) */
+  function pchKey(store,item){ return norm(store)+"|"+norm(item); }
   function loadPriceChanges(){
     if(PCH_READY) return Promise.resolve(PCH);
     return fetch("offers/price-changes-10pct.json?v="+encodeURIComponent(BUILD),{cache:"no-store"})
