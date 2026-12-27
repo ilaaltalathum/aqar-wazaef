@@ -7,7 +7,7 @@ F = json.load(io.open('features.json', encoding='utf-8'))
 src = io.open('index.html', encoding='utf-8').read()
 # الكود اللي اتطلّع لملفات خارجية لازم يتفحص برضه (app.js وغيره)
 import glob as _glob
-for _f in sorted(_glob.glob('app*.js')):
+for _f in sorted(_glob.glob('app*.js')+_glob.glob('app*.css')):
     src += '\n' + io.open(_f, encoding='utf-8').read()
 import re
 def check(c):
