@@ -31,6 +31,7 @@
       return true;
     });
   }
+  function isEn(){ return !!(window.__isEn&&window.__isEn()); }
   function card(o){
     var c=el('div','ofc');
     var im=el('div','ofimg');
