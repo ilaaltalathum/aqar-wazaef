@@ -10,7 +10,7 @@
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0224-fa5c92";
+  var BUILD = "2026-12-27-0231-3f7f5b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1007,7 +1007,10 @@
       else if(list.length===0){ emp.textContent=window.__loadingText("مفيش نتايج بالفلتر ده."); }
       emp.hidden = list.length>0;
     }
-    if(typeof FXAPT!=="undefined"){ try{ FXAPT.afterRender(Math.min(list.length,CAP), list.length, have); }catch(e){ console.error("fx",e); } }
+    if(typeof FXAPT!=="undefined"){ try{
+      var _totN=(typeof COUNTS==="object"&&COUNTS&&typeof COUNTS.apts==="number"&&COUNTS.apts>0)?COUNTS.apts:have;
+      var _filtN=(typeof aptFiltersActive==="function"&&aptFiltersActive())?list.length:_totN;
+      FXAPT.afterRender(Math.min(list.length,CAP), _filtN, _totN); }catch(e){ console.error("fx",e); } }
     $("n-apts").textContent = "⁦("+fmt(list.length)+")⁩";
     if(typeof refreshClearButtons==="function") refreshClearButtons();
   }
