@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.26";
+  var V = "1.27";
 
   var CFG = {
     name: "لاقي",
@@ -626,7 +626,8 @@
        ممنوع نستخدمه في «أرخصها»، وبيتوسم على الكارت بدل ما يختفي. */
     list.forEach(function (a) {
       var sq = a.size_m2 || a.area_sqm || a.size || a.area;
-      a.__suspect = !!(a.price && sq && (a.price / sq) < 100 && (a.kind === "land" || a.kind === "shop"));
+      var _ppm = a.ppm || ((a.price && sq) ? a.price / sq : null);
+      a.__suspect = !!(_ppm && _ppm < 100 && (a.kind === "land" || a.kind === "shop"));
     });
     var main2 = main.filter(function (a) { return !a.__suspect; });
     var prices = main2.map(function (a) { return a.price; }).filter(function (p) { return p != null; });
