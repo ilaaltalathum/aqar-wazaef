@@ -45,6 +45,15 @@
   "url": "https://www.andoraeg.com/products/bi-tone_upper_buttoned_cotton_nightgown_-_navy_blue_-_white"
  },
  {
+  "store": "نون مينتس",
+  "item": "دريا دقيق ممتاز للبيتزا والمخبوزات 1 كجم",
+  "before": 30.75,
+  "after": 45.25,
+  "pct": 47.2,
+  "file": "noon_express.json",
+  "url": "https://minutes.noon.com/egypt-ar/now-product/Z13E9FF8B01AB1025A1C4Z-1/"
+ },
+ {
   "store": "CAESAR",
   "item": "women sweatpants Dark gray",
   "before": 460.0,
@@ -2104,14 +2113,5 @@
   "pct": -10.1,
   "file": "2S EGYPT.json",
   "url": "https://www.2segypt.com/products/نايت-شيرت-حريمى-قصير-نص-كم-3"
- },
- {
-  "store": "نون مينتس",
-  "item": "دريا دقيق ممتاز للبيتزا والمخبوزات 1 كجم",
-  "before": 30.75,
-  "after": 45.25,
-  "pct": 47.2,
-  "file": "price-changes-comparisons.json",
-  "url": ""
  }
 ]
