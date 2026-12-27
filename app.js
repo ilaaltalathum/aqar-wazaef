@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1912-2ff9e3";
+  var BUILD = "2026-12-27-1916-2aa6cd";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5108,6 +5108,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       }
     }
     try{ window.dispatchEvent(new Event("aq-lang")); }catch(e){}
+    try{ if(window.__wallRelabel) window.__wallRelabel(); }catch(e){}
   }
   /* تبديل اللغة فورًا من أي مكان (درج الإعدادات مثلًا) — من غير reload */
   window.__setLang=function(to){
