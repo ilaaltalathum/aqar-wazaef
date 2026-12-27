@@ -36,6 +36,7 @@
     return o;
   }
   function card(e){
+    if(e.verified===false) e.v=false;
     var c=el('article','card dnc'+(e.v?'':' unv'));
     var h=el('div','dnh');
     h.appendChild(el('b',null,e.name||''));
@@ -87,6 +88,7 @@
       c.appendChild(bs);
     }
     if(e.url){ var a=el('a','dngo',T('صفحة الجهة ↗','Organisation page ↗')); a.href=e.url; a.target='_blank'; a.rel='noopener nofollow'; c.appendChild(a); }
+    else if(e.url_down){ c.appendChild(el('div','dndown', T('الموقع الرسمي مش شغال — مش بنقبل تبرع من خلاله','Official site is down — no donations through it'))); }
     return c;
   }
   function render(){
