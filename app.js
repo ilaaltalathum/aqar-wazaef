@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1817-f82801";
+  var BUILD = "2026-12-27-1832-312de5";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -145,8 +145,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   function storeAr(s){
     var t=String(s==null?"":s).trim();
-    if(/^نون مينتس — ٢٠ دقيقة$/.test(t)||/^نون مينتس ٢٠ دقيقة$/.test(t)) return "نون مينتس — توصيل ٢٠ دقيقة";
-    if(/^نون مينتس$/.test(t)) return "نون مينتس — توصيل عادي";
+    var _en=(window.__isEn&&window.__isEn())?true:false;   /* الاسم محتوى، ولاحقة التوصيل واجهة */
+    if(/^نون مينتس — ٢٠ دقيقة$/.test(t)||/^نون مينتس ٢٠ دقيقة$/.test(t)) return _en? "نون مينتس — 20 min delivery" : "نون مينتس — توصيل ٢٠ دقيقة";
+    if(/^نون مينتس$/.test(t)) return _en? "نون مينتس — standard delivery" : "نون مينتس — توصيل عادي";
     return t;
   }
   /* صيغة تاريخ واحدة في الموقع كله (قرار D15): «٢٤ ديسمبر ٢٠٢٦، ٧:٤٤ م» */
@@ -1187,6 +1188,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   function jobCard(j){
     var c=el("article","card");
+    var _je=(window.__isEn&&window.__isEn())?true:false;
+    var _MODE_EN={remote:"Remote",onsite:"On-site",hybrid:"Hybrid"};
     if(j.logo_local){
       var lw=el("div","galwrap"); var im=document.createElement("img");
       im.src=absUrl(j.logo_local); im.alt=j.company||""; im.loading="lazy"; im.decoding="async";
@@ -1202,8 +1205,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(j.location) top.appendChild(el("span","badge",j.location));
     c.appendChild(top);
     c.appendChild(el("div","price",j.title));
-    if(j.work_mode) c.appendChild(el("span","badge",MODE_L[j.work_mode]||j.work_mode));
-    var _je=(window.__isEn&&window.__isEn());
+    if(j.work_mode) c.appendChild(el("span","badge",(_je?(_MODE_EN[j.work_mode]||j.work_mode):(MODE_L[j.work_mode]||j.work_mode))));
     if(j.country) c.appendChild(el("div","posted",(_je?"Country: ":"البلد: ")+j.country+(j.city?(" · "+j.city):"")));
     c.appendChild(el("div","posted",(_je?"Accepts Egyptians: ":"بتقبل مصريين: ")+(j.accepts_egypt===true?(_je?"Yes":"أيوه"):(j.accepts_egypt===false?(_je?"No":"لأ"):(_je?"Not stated":"مش معلن")))));
     if(j.experience_years) c.appendChild(el("div","posted",(_je?"Experience: ":"الخبرة: ")+plNum(j.experience_years,"سنة واحدة","سنتين","سنوات","سنة")));
@@ -1211,22 +1213,22 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var cur=j.salary_currency||"";
       c.appendChild(el("div","posted",(_je?"Salary: ":"الراتب: ")+(j.salary_min?fmtN(j.salary_min):"?")+(j.salary_max?(" – "+fmtN(j.salary_max)):"")+" "+curAr(cur)));
     } else c.appendChild(el("div","posted",_je?"Salary: not stated":"الراتب: مش معلن"));
-    if(j.link_dead){ var lbd=el("span","badge","اللينك الأصلي مش شغال · ٤٠٤"); lbd.style.cssText="background:#fee2e2;color:#991b1b;font-weight:800"; c.appendChild(lbd); }
+    if(j.link_dead){ var lbd=el("span","badge",_je?"Original link dead · 404":"اللينك الأصلي مش شغال · ٤٠٤"); lbd.style.cssText="background:#fee2e2;color:#991b1b;font-weight:800"; c.appendChild(lbd); }
     var dlb=jobDeadlineBadge(j); if(dlb) c.appendChild(dlb); else c.appendChild(el("div","posted",_je?"Deadline: not stated":"آخر ميعاد: مش معلن"));
-    c.appendChild(relLine("نُشر", j.posted_at||j.posted, "المصدر مش بينشر تاريخ الإعلان"));
+    c.appendChild(relLine(_je?"Posted":"نُشِر", j.posted_at||j.posted, _je?"Source doesn't publish the posting date":"المصدر مش بينشر تاريخ الإعلان"));
     var comp=el("div","meta"); var s=el("span"); s.appendChild(el("b",null,companyAr(j.company))); comp.appendChild(s); c.appendChild(comp);
     var jt=(j.description||j.note||"").trim();
-    var jd=el("p","desc"+(jt?"":" empty"), jt||"مفيش وصف في الإعلان");
+    var jd=el("p","desc"+(jt?"":" empty"), jt||(_je?"No description in the ad":"مفيش وصف في الإعلان"));
     c.appendChild(jd);
     if(jt.length>110){
-      var jmb=el("button","more","المزيد"); jmb.type="button";
-      jmb.onclick=function(){var o=jd.classList.toggle("open"); jmb.textContent=o?"أقل":"المزيد";};
+      var jmb=el("button","more",_je?"More":"المزيد"); jmb.type="button";
+      jmb.onclick=function(){var o=jd.classList.toggle("open"); jmb.textContent=_je?(o?"Less":"More"):(o?"أقل":"المزيد");};
       c.appendChild(jmb);
     }
     var foot=el("div","foot");
     foot.appendChild(el("span","posted",""));
     var _jl=j.link||j.source_url||j.apply_url||j.url||"";
-    var a=el("a","go alt",_jl?"قدّم على الوظيفة ↗":"الوظيفة الأصلية ↗");
+    var a=el("a","go alt",_jl?(_je?"Apply ↗":"قدّم على الوظيفة ↗"):(_je?"Original job ↗":"الوظيفة الأصلية ↗"));
     a.href=(_jl||"#"); a.target="_blank"; a.rel="noopener nofollow";
     foot.appendChild(a); c.appendChild(foot);
     return c;
@@ -1371,8 +1373,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(_jstate!=="ok"){
       /* لسه بيحمّل أو الفيتش فشل: مفيش رسالة فراغ خالص */
       if(_jstate==="loading"){
-        try{ (window.skelInto||function(){})(box); }catch(e){}
-        if(_je){ _je.hidden=false; _je.textContent=(window.__isEn()? 'Loading…' : 'بيحمّل…'); }
+        /* نص واحد بس: السكلتون بيشيل الكلمة، والرسالة المخفية تتكتب بس لو السكلتون مش متاح */
+        var _lbl=(window.__isEn()? 'Loading…' : 'بيحمّل…');
+        var _sk0=0; try{ (window.skelInto||function(){})(box,_lbl); _sk0=box.querySelectorAll(".skel").length; }catch(e){}
+        if(_je){ _je.hidden=!!_sk0; _je.textContent=_lbl; }
       } else {
         if(_je){
           _je.hidden=false;
@@ -1887,7 +1891,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(_pc){
         var up=_pc.pct>0;
         var pb=el("span","badge", (up?"▲ +":"▼ ")+fmtN(Math.abs(_pc.pct))+"٪");
-        pb.title="كان "+fmtMoney(_pc.before)+" — بقى "+fmtMoney(_pc.after)+" (أكتر من ١٠٪)";
+        pb.title=(window.__isEn()?"was ":"كان ")+fmtMoney(_pc.before)+(window.__isEn()?" — now ":" — بقى ")+fmtMoney(_pc.after)+(window.__isEn()?" (more than 10%)":" (أكتر من ١٠٪)");
         pb.style.cssText="background:"+(up?"#fee2e2;color:#b91c1c":"#dcfce7;color:#166534")+";font-weight:900";
         meta.appendChild(pb);
       }
@@ -3534,7 +3538,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var _p=(x.price===null||x.price===undefined||x.price==="")?null:Number(x.price);
         c.appendChild(el("div","price", _p===null? (x.quoteOnly? "بالطلب" : "السعر غير متاح") : fmtMoney(_p)));
         if(_p===null){ var _w=(x.weight?(fmt(x.weight)+" جم · "):""); c.appendChild(el("div","cmpt", x.quoteOnly? (_w+"المحل بيبيع بالطلب — السعر عند الاستفسار") : (_w+"محتاج نتأكد من السعر قبل ما نعرضه"))); }
-        if(x.before && x.before>x.price){ c.appendChild(el("div","cmpt","كان "+fmtMoney(x.before)+(x.disc?(" · خصم "+ar(Math.round(x.disc))+"٪"):""))); }
+        if(x.before && x.before>x.price){ c.appendChild(el("div","cmpt",(window.__isEn()?"was ":"كان ")+fmtMoney(x.before)+(x.disc?((window.__isEn()?" · off ":" · خصم ")+ar(Math.round(x.disc))+"٪"):""))); }
         c.appendChild(el("div","posted","نُشر "+postedLabel(x.posted||JW_ASOF)+(x.posted?"":" (آخر تحديث سعرنا)")));
         if(descAr(x.desc)){ var d1=el("div","odesc",descAr(x.desc)); d1.setAttribute("dir","auto"); d1.style.cssText="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.5"; c.appendChild(d1); }
         if(x.url){ var a=el("a","go","القطعة ↗"); a.href=x.url; a.target="_blank"; a.rel="noopener noreferrer"; c.appendChild(a); }
@@ -3766,7 +3770,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         }
         c.appendChild(el("div","price",fmtMoney(it.price)));
         c.appendChild(el("div","fxline",fmtFx(it.price)));
-        if(it.was && it.was>it.price){ c.appendChild(el("div","cmpt","كان "+fmtMoney(it.was)+(it.disc?(" · خصم "+ar(Math.round(it.disc))+"٪"):""))); }
+        if(it.was && it.was>it.price){ c.appendChild(el("div","cmpt",(window.__isEn()?"was ":"كان ")+fmtMoney(it.was)+(it.disc?((window.__isEn()?" · off ":" · خصم ")+ar(Math.round(it.disc))+"٪"):""))); }
         c.appendChild(el("div","posted",it.posted?("نازل "+postedLabel(it.posted)):"تاريخ الإعلان مش منشور على المتجر"));
         if(it.offer_ends_at && aqPastDate(it.offer_ends_at)){ c.appendChild(expiredTag()); dimExpired(c); c.appendChild(el("div","posted","العرض كان متاح لحد: "+govDate(it.offer_ends_at))); }
         else c.appendChild(el("div","posted", it.offer_ends_at?((window.__isEn&&window.__isEn())?"Offer valid until: ":"العرض متاح لحد: ")+govDate(it.offer_ends_at):((window.__isEn&&window.__isEn())?"No end date":"العرض مش محدد بمدة")));
@@ -4650,7 +4654,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   function loadCross(){
     if(CROSS) return Promise.resolve(CROSS);
-    return fetch("cross.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    return withTimeout(fetch("cross.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }),12000)
       .then(function(j){
         try{
           var _nd=function(x){ return String(x||"").replace(/[\u0660-\u0669]/g,function(d){ return String(d.charCodeAt(0)-0x0660); }).replace(/غرام/g,"جرام").replace(/كيلو ?جرام/g,"كجم").replace(/\s+/g," ").trim().toLowerCase(); };
@@ -4866,13 +4870,20 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var lr=lsGet(LS_ROLES); if(lr.length){ var ro=(data.job_roles||[]).slice(); lr.forEach(function(a){ if(ro.map(norm).indexOf(norm(a))<0) ro.push(a); }); data.job_roles=ro; }
     return data;
   }
+  function withTimeout(pr, ms){
+    return new Promise(function(res,rej){
+      var t=setTimeout(function(){ rej(new Error("timeout")); }, ms||12000);
+      pr.then(function(v){ clearTimeout(t); res(v); }, function(e){ clearTimeout(t); rej(e); });
+    });
+  }
   function fetchJson(tryN){
     tryN=tryN||0;
     if(tryN===0 && window.__DATA_P) return window.__DATA_P;
-    var _pr=fetch(DATA_URL+"?v="+encodeURIComponent(BUILD),{cache:"default"}).then(function(r){
+    var _pr=withTimeout(fetch(DATA_URL+"?v="+encodeURIComponent(BUILD),{cache:"default"}).then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status);
       return r.json();
-    }).catch(function(e){
+    }),12000).catch(function(e){
+      if(String(e&&e.message)==="timeout") throw e;   /* timeout: مفيش فايدة من fallback — نطلع err على طول */
       /* لو النسخة المقسّمة مش موجودة (كاش قديم) نرجع للملف الكامل */
       if(DATA_URL!=="data.json"){ DATA_URL="data.json"; window.__DATA_P=null; return fetchJson(0); }
       if(tryN<2){ return new Promise(function(res){ setTimeout(res,1200); }).then(function(){ return fetchJson(tryN+1); }); }
@@ -5774,7 +5785,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     /* السعر القديم بالرقم مش بالنسبة بس */
     var _ppnum=Number(it.price_prev);
     if(it.price_prev!=null && isFinite(_ppnum) && _ppnum>0 && (!isFinite(_pnum)||Math.abs(_ppnum-_pnum)>0.001)){
-      var _was=el("span","medwas","كان "+medNum(_ppnum)+" "+curLabel);
+      var _was=el("span","medwas",(window.__isEn()?"was ":"كان ")+medNum(_ppnum)+" "+curLabel);
       _was.style.cssText="font-size:.78rem;font-weight:800;opacity:.65;text-decoration:line-through";
       row.appendChild(_was);
     }
