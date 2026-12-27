@@ -620,7 +620,7 @@
         var badge=el("div","posted","موجود كذلك في «أذكار»");
         badge.style.cssText="color:var(--brand);font-weight:900";
         mcard.appendChild(badge);
-        mcard.appendChild(el("div","ititle",fixName(x.title||"")));
+        mcard.appendChild(el("div","ititle",duaTitle(x)));
         var mt2=el("div","desc",x.text||""); mt2.setAttribute("dir","auto"); mcard.appendChild(mt2);
         if(x.source) mcard.appendChild(el("div","posted","المصدر: "+x.source));
         var gb=el("button","go alt","افتح في الأذكار ↗"); gb.type="button";
@@ -653,6 +653,20 @@
       body.appendChild(mb);
     }
   }
+  /* عنوان الكارت: بعض العناوين جاية من المصدر مقطوعة بـ«…» — نبنيه من نص الدعاء وقت الرسم */
+  function duaTitle(x){
+    var t=String(x.title||"").trim();
+    if(t && t.indexOf("\u2026")<0) return fixName(t);
+    var full=String(x.text||"").trim();
+    if(!full) return fixName(t);
+    var cut=full.slice(0,70);
+    if(full.length>70){
+      var sp=cut.lastIndexOf(" "); if(sp>40) cut=cut.slice(0,sp);
+      cut=cut.replace(/[\u060C,\u061B;:.\s]+$/,"")+"\u2026";
+    }
+    return fixName(cut);
+  }
+  window.__duaTitle=duaTitle;
   function loadDuas(cb){
     if(DUAS){ cb&&cb(); return; }
     Promise.all([

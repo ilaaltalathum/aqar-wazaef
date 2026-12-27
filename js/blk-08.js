@@ -260,7 +260,7 @@
       if(!out.length){ DL.innerHTML='<div class="dst">مفيش دعاء بالكلمة دي.</div>'; return; }
       var shown=out.slice(0,30);
       DL.innerHTML='<div class="dst">'+ar(out.length)+' دعاء'+(q?' لـ«'+esc(DQ.value)+'»':'')+' · بنعرض '+ar(shown.length)+'</div>'+
-        shown.map(function(r,i){ return '<div class="dr" data-i="'+i+'"><div class="nm">'+esc(r.x.title||"دعاء")+
+        shown.map(function(r,i){ return '<div class="dr" data-i="'+i+'"><div class="nm">'+esc((window.__duaTitle?window.__duaTitle(r.x):(r.x.title||"دعاء")))+
           '<span class="sub">'+esc(String(r.x.text||"").slice(0,60))+'…</span></div><div class="pr">'+
           (r.x.audio?'<button class="ddplay" type="button" aria-label="اسمع الدعاء">▶</button>':'<span class="dnoaudio">الصوت مش متاح</span>')+(DUP[r.i]?"↗":"")+'</div></div>'; }).join("");
       try{
