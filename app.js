@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2205-2a4a99";
+  var BUILD = "2026-12-27-2210-61ef11";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1021,12 +1021,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         fil.insertBefore(host,fil.firstChild);
       }
       var all=(state.data&&state.data.apartments)||[];
-      var cnt={all:0}, _known=all.length>0;
-      if(all.length){ all.forEach(function(r){ var k=r.kind||"apartment"; cnt[k]=(cnt[k]||0)+1; }); cnt.all=all.length; _known=true; }
-      else { try{
+      /* الأرقام من counts.json (المولّد من الداتا كلها) من أول لحظة — مش من الصفحات اللي وصلت،
+         عشان العدّاد ما يكبرش قدام الزائر وهو بيحمّل. التحميل بيزوّد الكروت مش الأرقام. */
+      var cnt={all:0}, _known=false;
+      try{
         if(window.COUNTS&&COUNTS.apts_by_kind){ var _bk=COUNTS.apts_by_kind; cnt={all:(COUNTS.apts||0)};
           Object.keys(_bk).forEach(function(k){ cnt[k]=_bk[k]||0; }); _known=true; }
-      }catch(e){} }
+      }catch(e){}
+      if(!_known && all.length){ all.forEach(function(r){ var k=r.kind||"apartment"; cnt[k]=(cnt[k]||0)+1; }); cnt.all=all.length; _known=true; }
       /* الأنواع بقت ٧ في فهرس v8 — الشرائح تتولد من اللي موجود فعلًا */
       var KIND_L={apartment:["شقق","Apartments"],shop:["محلات","Shops"],land:["أراضي","Land"],factory:["مصانع","Factories"],warehouse:["مخازن","Warehouses"],garage:["جراجات","Garages"],cemetery:["مقابر","Cemeteries"],other:["تاني","Other"]};
       var _order=["apartment","shop","land","factory","warehouse","garage","cemetery","other"];
@@ -5531,6 +5533,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(!j||typeof j!=="object") return;
       Object.keys(j).forEach(function(k){ COUNTS[k]=j[k]; });
       try{ if(typeof syncWallCounts==="function") syncWallCounts(); }catch(e){}
+      try{ if(state && state.tab==="apts") renderApts(); }catch(e){}
       try{ if(window.__syncWall) window.__syncWall(); }catch(e){}
     }).catch(function(){});
   }catch(e){}
