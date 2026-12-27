@@ -1,3 +1,5 @@
+  /* فاصل بين ليبل الشيب والعدد (كان ملزوق: «All stores108») */
+  .chip .cnt{margin-inline-start:5px}
 
   /* زر «افتح في الأذكار»: الحجم والرمز — السهم ↗ كان بيطلع مبهم على 12.8px */
   .go.duaGo{font-size:.86rem;letter-spacing:.2px}

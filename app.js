@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1832-312de5";
+  var BUILD = "2026-12-27-1836-93bfb2";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -312,6 +312,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   function relAge(ts){
     if(!ts) return "";
+    var _enA=(window.__isEn&&window.__isEn())?true:false;
     var d=(ts instanceof Date)?ts:new Date(ts);
     if(isNaN(d.getTime())){
       var wm=String(ts).match(/(\d+)\s*\S*سبوع\S*/);
@@ -323,6 +324,20 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var now=new Date(), mins=Math.floor((now-d.getTime())/60000);
     if(mins<0) mins=0;
     var dateOnly=/^\d{4}-\d{2}-\d{2}$/.test(String(ts).trim());
+    if(_enA){
+      /* EN: نفس الحساب، صياغة إنجليزية */
+      if(dateOnly && d.toDateString()===now.toDateString()) return "today";
+      var _pl=function(n,one,many){ return fmt(n)+" "+((n===1)?one:many)+" ago"; };
+      if(mins<60) return _pl(Math.max(1,mins),"minute","minutes");
+      var _h=Math.floor(mins/60);
+      if(mins<1440) return _pl(_h,"hour","hours");
+      var _dd=Math.floor(mins/1440);
+      if(_dd===7) return "1 week ago";
+      if(_dd===14) return "2 weeks ago";
+      if(_dd<30) return _pl(_dd,"day","days");
+      if(_dd<365) return _pl(Math.floor(_dd/30),"month","months");
+      return _pl(Math.floor(_dd/365),"year","years");
+    }
     if(dateOnly && d.toDateString()===now.toDateString()) return "النهاردة";
     if(mins<60) return "من "+arPlural(Math.max(1,mins),"دقيقة","دقيقتين","دقايق","دقيقة");
     var hrs=Math.floor(mins/60);
@@ -4710,6 +4725,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       };
       mk("all","كل المتاجر",rows.filter(modeOk).length);
       names.forEach(function(nm){ mk(nm,storeAr(nm),rows.filter(function(r){return modeOk(r)&&hasStore(r,nm);}).length); });
+      /* فاصل بين اسم المتجر والعدد في شيب المقارنة */
     }
     var chips=$("cmpChips"); chips.innerHTML="";
     var _in=function(r){ return (!stSel||stSel==="all"||hasStore(r,stSel)); };
