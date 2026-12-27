@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.29";
+  var V = "1.30";
 
   var CFG = {
     name: "لاقي",
@@ -627,7 +627,7 @@
     list.forEach(function (a) {
       var sq = a.size_m2 || a.area_sqm || a.size || a.area;
       var _ppm = a.ppm || ((a.price && sq) ? a.price / sq : null);
-      a.__suspect = !!(_ppm && _ppm < 100 && (a.kind === "land" || a.kind === "shop"));
+      a.__suspect = !!(a.price_flag || (_ppm && _ppm < 100 && (a.kind === "land" || a.kind === "shop")));
     });
     var main2 = main.filter(function (a) { return !a.__suspect; });
     var prices = main2.map(function (a) { return a.price; }).filter(function (p) { return p != null; });
@@ -1221,7 +1221,11 @@
     var wantKind = null;
     if (/(^|\s)(شقه|شقة|شقق|اوضه|أوضة|اوضة|غرفه|غرفة|سكن|سكني|apartment|flat)/.test(_q)) wantKind = "apartment";
     else if (/(^|\s)(محل|محلات|تجاري|shop|store)/.test(_q)) wantKind = "shop";
-    else if (/(^|\s)(ارض|أرض|اراضي|أراضي|قطعه|قطعة|فدان|land)/.test(_q)) wantKind = "land";
+    else if (/(^|\s)(ارض|أرض|اراضي|أراضي|قطعه|قطعة|فدان|land|plot)/.test(_q)) wantKind = "land";
+    else if (/(^|\s)(مصنع|مصانع|factory)/.test(_q)) wantKind = "factory";
+    else if (/(^|\s)(مخزن|مخازن|warehouse)/.test(_q)) wantKind = "warehouse";
+    else if (/(^|\s)(جراج|جراج|garage)/.test(_q)) wantKind = "garage";
+    else if (/(^|\s)(مقبره|مقبرة|مدفن|cemetery|grave)/.test(_q)) wantKind = "cemetery";
     var excludeRe = null;
     /* عناوين إنجليزية كتير في نفس الداتا — لازم تستبعد برضه */
     var EX_CEM = /مقبر|مدفن|cemetery|grave|cemeteries/i;
@@ -1229,6 +1233,8 @@
     if (wantKind === "land") excludeRe = new RegExp(EX_CEM.source + "|" + EX_FAC.source + "|شاليه|chalet", "i");
     else if (wantKind === "apartment") excludeRe = new RegExp(EX_CEM.source + "|" + EX_FAC.source + "|محل تجاري", "i");
     else if (wantKind === "shop") excludeRe = new RegExp(EX_CEM.source + "|شقة|شقق|هنجر", "i");
+    /* طالب نوع بعينه (مصنع/مخزن/مقبرة/جراج) — مفيش استبعاد بالعنوان */
+    else if (wantKind === "factory" || wantKind === "warehouse" || wantKind === "garage" || wantKind === "cemetery") excludeRe = null;
     var r = searchApts({ area: area, deal: slots.deal, max: slots.max, rooms: slots.rooms, kind: wantKind, excludeRe: excludeRe });
     var blocks = [];
     if (!r.total) {

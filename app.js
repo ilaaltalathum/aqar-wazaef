@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2157-9c9281";
+  var BUILD = "2026-12-27-2201-ee657c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -807,7 +807,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     p.setAttribute("title",String(r.price)+" ج.م"); p.setAttribute("data-num","1");
     if(_outlier) p.setAttribute("title",String(r.price)+" ج.م · سعر المتر "+fmtN(_ppm)+" ج.م — خارج النطاق المعقول");
     c.appendChild(p);
-    if(_outlier) c.appendChild(el("div","aptwarn",(window.__isEn()?"⚠ Price not verified — outside the normal range":"⚠ سعر غير مؤكد — خارج النطاق المعقول")));
+    if(r.price_flag) c.appendChild(el("div","aptwarn",(window.__isEn()?"⚠ Price flagged by the data: looks like a price per m² or an incomplete number":"⚠ السعر موسوم في الداتا: يبدو سعر متر أو رقم ناقص")));
+    else if(_outlier) c.appendChild(el("div","aptwarn",(window.__isEn()?"⚠ Price not verified — outside the normal range":"⚠ سعر غير مؤكد — خارج النطاق المعقول")));
     if(r.area || r.sub_area){
       var locTxt=[r.area||"", r.sub_area||"", (r.deal?(DEAL_L[r.deal]||r.deal):"")].filter(function(x){ return x; }).join(" · ");
       c.appendChild(el("div","aptmeta",locTxt));
@@ -1020,19 +1021,24 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         fil.insertBefore(host,fil.firstChild);
       }
       var all=(state.data&&state.data.apartments)||[];
-      var cnt={all:all.length,apartment:0,shop:0,land:0}, _known=all.length>0;
-      try{
-        if(window.COUNTS&&COUNTS.apts_by_kind){ var _bk=COUNTS.apts_by_kind;
-          cnt={all:(COUNTS.apts||all.length),apartment:_bk.apartment||0,shop:_bk.shop||0,land:_bk.land||0}; _known=true; }
-      }catch(e){}
-      if(!_known){ all.forEach(function(r){ var k=r.kind||"apartment"; if(cnt[k]===undefined) cnt[k]=0; cnt[k]++; }); }
-      var defs=[{k:"all",l:"الكل"},{k:"apartment",l:"شقق"},{k:"shop",l:"محلات"},{k:"land",l:"أراضي"}];
+      var cnt={all:0}, _known=all.length>0;
+      if(all.length){ all.forEach(function(r){ var k=r.kind||"apartment"; cnt[k]=(cnt[k]||0)+1; }); cnt.all=all.length; _known=true; }
+      else { try{
+        if(window.COUNTS&&COUNTS.apts_by_kind){ var _bk=COUNTS.apts_by_kind; cnt={all:(COUNTS.apts||0)};
+          Object.keys(_bk).forEach(function(k){ cnt[k]=_bk[k]||0; }); _known=true; }
+      }catch(e){} }
+      /* الأنواع بقت ٧ في فهرس v8 — الشرائح تتولد من اللي موجود فعلًا */
+      var KIND_L={apartment:["شقق","Apartments"],shop:["محلات","Shops"],land:["أراضي","Land"],factory:["مصانع","Factories"],warehouse:["مخازن","Warehouses"],garage:["جراجات","Garages"],cemetery:["مقابر","Cemeteries"],other:["تاني","Other"]};
+      var _order=["apartment","shop","land","factory","warehouse","garage","cemetery","other"];
+      var _present=Object.keys(cnt).filter(function(k){ return k!=="all" && cnt[k]>0; });
+      _present.sort(function(a,b){ var ia=_order.indexOf(a),ib=_order.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib); });
+      var defs=[{k:"all",l:"الكل",e:"All"}].concat(_present.map(function(k){ var L2=KIND_L[k]||[k,k]; return {k:k,l:L2[0],e:L2[1]}; }));
       host.innerHTML="";
       defs.forEach(function(d){
         var b=document.createElement("button"); b.type="button";
         b.className="chip"+((state.aptKind||"all")===d.k?" active":"");
         var _cl=(_known? (window.__isEn()?Number(cnt[d.k]||0).toLocaleString("en-US"):fmt(cnt[d.k]||0)) : "\u2026");
-        b.textContent=window.__tr(d.l)+" "+_cl;
+        b.textContent=((window.__isEn&&window.__isEn())?(d.e||d.l):window.__tr(d.l))+" "+_cl;
         b.onclick=function(){ state.aptKind=d.k; state.aptShown=24; renderApts(); };
         host.appendChild(b);
       });
@@ -4416,6 +4422,19 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var _ci=cardImg(x); if(_ci) c.appendChild(_ci);
         c.appendChild(el("div","ititle",fixName(x.title||"")));
         c.appendChild(el("div","ostore",(x.authority||"")+(x.project?(" · "+x.project):"")));
+        /* نوع الطرح ظاهر على الكارت: تمليك ≠ إيجار مدعوم — ده اللي بيغيّر قرار الزائر */
+        try{
+          var _KL={units:["وحدات تمليك","Owner-occupied units"],rent:["إيجار مدعوم","Subsidised rent"],land:["أراضي","Land"],commercial:["تجاري","Commercial"],industrial:["صناعي","Industrial"],cooperative:["تعاوني","Cooperative"],rural:["ريف","Rural"]};
+          var _k2=(x.kind_label||"").trim() || ((_KL[x.kind]||["",""])[(window.__isEn&&window.__isEn())?1:0]||x.kind||"");
+          if(_k2){
+            var _kb=el("div","hkbadge",(window.__isEn&&window.__isEn())?((_KL[x.kind]||["",""])[1]||_k2):_k2);
+            _kb.style.cssText="display:inline-block;font-size:.62rem;font-weight:800;border-radius:6px;padding:1px 7px;margin:2px 0 4px;background:"+(x.kind==="rent"?"#e0f2fe;color:#075985;border:1px solid #7dd3fc":"#f1f5f9;color:#334155;border:1px solid #cbd5e1");
+            c.appendChild(_kb);
+          }
+          if(x.income_limits) c.appendChild(el("p","desc","حدود الدخل: "+x.income_limits));
+          if(x.down_payment!==null && x.down_payment!==undefined) c.appendChild(el("p","desc","مقدم الحجز: "+(Number(x.down_payment)===0?(window.__isEn&&window.__isEn()?"0 (no down payment)":"٠ — بدون مقدم"):fmtMoney(x.down_payment))));
+          if(x.submission_state) c.appendChild(el("p","desc","حالة التقديم: "+(x.submission_state==="closed"?(window.__isEn&&window.__isEn()?"closed":"مقفول"):x.submission_state)));
+        }catch(e){}
         if(x.price_from){ c.appendChild(el("div","price",fmtMoney(x.price_from)+(x.price_to?(" — "+fmtMoney(x.price_to)):""))); }
         if(x.payment){ c.appendChild(el("p","desc",x.payment)); }
         if(x.unit_types) c.appendChild(el("p","desc",x.unit_types));
