@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1431-0393ca";
+  var BUILD = "2026-12-27-1431-8b4670";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -387,6 +387,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   function fmt(n){
     if(n===null||n===undefined||n==="") return "—";
+    /* في en: فواصل آلاف en-US زي باقي الموقع (36,236) مش 36236 */
+    if(window.__isEn&&window.__isEn()){ try{ return Number(n).toLocaleString("en-US",{maximumFractionDigits:2}); }catch(e){ return String(n); } }
     return ar(Number(n).toLocaleString("en-US",{useGrouping:false,maximumFractionDigits:2}));
   }
   function bdi(text, cls){
@@ -4971,6 +4973,23 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(!I18N && window.__loadI18n){ try{ window.__loadI18n(); }catch(e){} }
     try{ applyLangStrings(); }catch(e){}
     try{ document.documentElement.setAttribute("data-lang",LANG); }catch(e){}
+    /* البانل المفتوح بيتعاد رسمه بعد تحويل اللغة — النصوص والأرقام اللي بناها JS */
+    try{
+      setTimeout(function(){
+        try{
+          var map=(typeof RF_TAB!=="undefined"&&RF_TAB)?RF_TAB:{};
+          Object.keys(map).forEach(function(t){
+            var p=document.getElementById("panel-"+t); if(!p) return;
+            if(p.hidden || getComputedStyle(p).display==="none") return;
+            try{ map[t].render(); }catch(e){}
+          });
+          ["renderOffers","renderClothes","renderShoes","renderApts","renderRadio","renderJewel"].forEach(function(fn){
+            try{ if(typeof window[fn]==="function") window[fn](); }catch(e){}
+          });
+          try{ translateDom(LANG==="en"?"en":"ar"); translateUiBits(); if(LANG==="en"){ toLatinDigits(); enStaticFix(); } }catch(e){}
+        }catch(e){}
+      },60);
+    }catch(e){}
   };
   /* نصوص الواجهة جوه الكروت (translateDom بيتخطى .card عشان محتوى البيانات) */
   function translateUiBits(root){
