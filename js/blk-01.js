@@ -30,7 +30,9 @@
     var isVer=/version\.json/.test(u);
     if(!isVer && sameOriginJson(u)) u=withVer(u);   /* كل ملف بيانات محلي بيتجاب بنسخة البناء */
     var key=u;
-    if(memo[key]) return memo[key];
+    /* الرد المخزّن جسمه بيتقرا مرة واحدة — كل مستهلك بياخد نسخة (clone) عشان محدش ياخد جسم مستهلك */
+    function cloneResp(pr){ return pr.then(function(r){ try{ return r.clone(); }catch(e){ return r; } }); }
+    if(memo[key]) return cloneResp(memo[key]);
     var i2=init;
     if(/\.json(\?|$)/.test(u)&&!isVer){
       i2={}; if(init){ for(var k in init) i2[k]=init[k]; }
@@ -38,7 +40,7 @@
     }
     var p=of(u,i2); memo[key]=p;
     p.catch(function(){ delete memo[key]; });
-    return p;
+    return cloneResp(p);
   };
   (function(){
     var OP=XMLHttpRequest.prototype.open;
