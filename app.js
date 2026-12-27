@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1150-994311";
+  var BUILD = "2026-12-27-1151-a8cb0c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -328,8 +328,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(egp===null||egp===undefined||egp==="") return "—";
     var v=Number(egp);
     if(!isFinite(v)) return "—";
-    if(Math.abs(v)<1000) return dec2(v)+" ج.م";
-    return fmtWords(v)+" ج.م";
+    /* أرقام بفاصل آلاف — الحروف مستحيل تتحقق منها ومش مقروءة في المقارنة */
+    var a=Math.abs(v);
+    var str=(Math.round(a*100)%100===0)? String(Math.round(a)) : a.toFixed(2);
+    var bits=str.split(".");
+    bits[0]=bits[0].replace(/\B(?=(\d{3})+(?!\d))/g,"٬");
+    return (v<0?"-":"")+arD(bits.join("\u066B"))+" ج.م";
   }
   function fxAmt(x){
     var v=Math.abs(Number(x));
@@ -5668,12 +5672,17 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(meta){
       var _srcs=(MED_META&&MED_META.price_sources)||[];
       var _srcTxt=_srcs.map(function(x){ return x.label+(x.pct<100?(" ("+fmt(x.pct)+"٪)"):""); }).join(" · ");
-      var _parts=["الدولة: "+_ccName];
-      if(_srcTxt) _parts.push("المصادر: "+_srcTxt);
-      if(MED_META&&MED_META.generated_at) _parts.push("الفهرس: "+seenLabel(MED_META.generated_at));
-      if(MED_META&&MED_META.price_date_min){ _parts.push("أقدم سعر: "+seenLabel(MED_META.price_date_min)); _parts.push(fmt(MED_META.price_date_recent_pct||0)+"٪ محدّثة خلال أسبوع"); }
-      else _parts.push("تاريخ السعر: غير متاح");
-      meta.textContent=_parts.join(" · ");
+      /* ٣ سطور قصيرة بدل سطر متكوّم: الدولة · المصادر (+الفهرس) · أقدم سعر + نسبة التحديث */
+      var _l1="الدولة: "+_ccName;
+      var _l2="";
+      if(_srcTxt) _l2="المصادر: "+_srcTxt;
+      if(MED_META&&MED_META.generated_at) _l2+=(_l2?" · ":"")+"الفهرس: "+seenLabel(MED_META.generated_at);
+      var _l3="";
+      if(MED_META&&MED_META.price_date_min) _l3="أقدم سعر: "+seenLabel(MED_META.price_date_min)+" · "+fmt(MED_META.price_date_recent_pct||0)+"٪ محدّثة خلال أسبوع";
+      else _l3="تاريخ السعر: غير متاح";
+      meta.innerHTML=[_l1,_l2,_l3].filter(Boolean).map(function(x){
+        return '<span style="display:block;line-height:1.55">'+x.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>';
+      }).join("");
     }
     box.innerHTML="";
     if(!rows.length){ box.innerHTML='<div class="empty">مفيش نتايج'+(q?' لـ«'+q+'»':"")+' — جرّب كلمة تانية.</div>'; return; }
