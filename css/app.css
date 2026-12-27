@@ -9,7 +9,8 @@
   #prayerBar #pbClock:hover,#prayerBar #pbDate:hover,#prayerBar #clockDate:hover{background:transparent!important}
   html body #prayerBar #adhanGo,html body #prayerBar #pbPlay,html body #prayerBar .pbplay{display:none!important;visibility:hidden!important;width:0!important;min-width:0!important;max-width:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
 }
-<style id="fx-css">
+
+ id="fx-css">
   /* ===== FX filter experience (mobile-first) ===== */
   #panel-apts .filters{gap:8px}
   #panel-apts #allFiltersBtn{display:none !important}
@@ -70,7 +71,9 @@
   #fxEmpty .fxbtn{min-height:42px}
   .fxnote{font-size:.78rem;color:var(--muted);font-weight:700}
 .dndown{font-size:.76rem;font-weight:800;background:#fee2e2;color:#991b1b;border-radius:10px;padding:7px 10px;margin-top:8px;line-height:1.5}
-</style><style id="fxoff-css">
+
+
+ id="fxoff-css">
   /* ===== FX filters — offers tab ===== */
   #panel-offers #storeChips,#panel-offers #delivChips,
   #panel-offers #discChips,#panel-offers #priceChips,#panel-offers #timeChips,
@@ -98,7 +101,9 @@
   #ofSheet .fxc{min-height:40px}
   #ofSheet .fxsFoot{position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,248,248,0),var(--bg,#f6f8f8) 40%)}
   #ofSheet .fxsFoot .fxbtn{width:100%;justify-content:center;min-height:46px;font-size:.95rem}
-</style><style id="fxcl-css">
+
+
+ id="fxcl-css">
   /* ===== FX filters — offers tab ===== */
   #panel-clothes #clothesChips,#panel-clothes #clothesShops{display:none !important}
   #panel-clothes #clothesSortRow{display:none !important}
@@ -123,7 +128,9 @@
   #clSheet .fxc{min-height:40px}
   #clSheet .fxsFoot{position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,248,248,0),var(--bg,#f6f8f8) 40%)}
   #clSheet .fxsFoot .fxbtn{width:100%;justify-content:center;min-height:46px;font-size:.95rem}
-</style><style id="fxsh-css">
+
+
+ id="fxsh-css">
   /* ===== FX filters — offers tab ===== */
   #panel-shoes #shoesChips{display:none !important}
   #panel-shoes #shoesSortRow{display:none !important}
@@ -147,7 +154,9 @@
   #shSheet .fxc{min-height:40px}
   #shSheet .fxsFoot{position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,248,248,0),var(--bg,#f6f8f8) 40%)}
   #shSheet .fxsFoot .fxbtn{width:100%;justify-content:center;min-height:46px;font-size:.95rem}
-</style><style id="fxhj-css">
+
+
+ id="fxhj-css">
   /* ===== FX filters — hajj tab ===== */
   #panel-hajj .filters{gap:8px}
   #panel-hajj .fxquick{width:100%;flex-wrap:wrap;overflow:visible;row-gap:8px;-webkit-mask-image:none;mask-image:none}
@@ -181,7 +190,9 @@
     #panel-hajj .fxsum .fxc .lbl{max-width:30vw}
     #panel-hajj .fxc{font-size:.75rem;padding:7px 9px}
   }
-</style><style id="hdr-date-radio-css">
+
+
+ id="hdr-date-radio-css">
   .clockdate{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:800;font-size:.78rem;white-space:nowrap;direction:rtl;unicode-bidi:isolate;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;justify-content:center;min-height:30px;flex:0 0 auto;min-width:max-content}
   .clockdate:active{opacity:.85}
   /* خانة التاريخ ما تتقصّش أبدًا — والمساحة تتوزع على اللي حواليها */
@@ -202,7 +213,7 @@ html body #prayerBar #clockDate{font-size:10px !important;padding:0 6px !importa
   html[dir="ltr"] #adRem{margin-left:max(14px, calc((100vw - 1180px) / 2)) !important;margin-right:0 !important}
   html[dir="rtl"] #adRem{margin-left:0 !important}background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:.8rem;box-shadow:0 10px 24px -12px rgba(0,0,0,.55);cursor:pointer}
 
-  @media(max-width:560px){html body #prayerBar{flex-wrap:nowrap !important;white-space:nowrap !important;overflow:hidden !important;row-gap:0 !important;column-gap:6px !important;justify-content:flex-start !important;padding:5px 8px !important}html body #prayerBar .pbwhen{flex:0 0 auto !important;min-width:0 !important}html body #prayerBar .pbnext{flex:1 1 auto !important;min-width:0 !important;overflow:hidden !important;text-overflow:ellipsis !important;font-size:11px !important}html body #prayerBar #pbDate{display:none !important}html body #prayerBar #pbPlay{max-width:34px !important;overflow:hidden !important;font-size:0 !important;padding:0 4px !important;min-height:36px !important}html body #prayerBar #pbPlay::before{content:"▶";font-size:12px}}
+  @media(max-width:560px){html body #prayerBar{flex-wrap:nowrap !important;white-space:nowrap !important;overflow:hidden !important;row-gap:0 !important;column-gap:6px !important;justify-content:flex-start !important;padding:5px 8px !important}html body #prayerBar .pbwhen{flex:0 0 auto !important;min-width:0 !important}html body #prayerBar .pbnext{flex:1 1 auto !important;min-width:0 !important;overflow:hidden !important;text-overflow:ellipsis !important;font-size:11px !important}html body #prayerBar #pbDate{display:none !important}html body #prayerBar #pbPlay{max-width:34px !important;overflow:hidden !important;font-size:0 !important;padding:0 4px !important;min-height:36px !important}html body #prayerBar #pbPlay::before{content:"▶";font-size:12px}
     html body #prayerBar #pbWhen{order:1;flex:0 0 auto !important;display:inline-flex !important;min-width:max-content !important}
     html body #prayerBar .pbclock{flex:0 0 auto !important;min-width:max-content !important;white-space:nowrap !important;overflow:visible !important}
     html body #prayerBar .pbsep{display:none !important}
@@ -291,7 +302,9 @@ html body #prayerBar #clockDate{font-size:10px !important;padding:0 6px !importa
   .ptrow i{font-style:normal;font-size:.8rem;font-variant-numeric:tabular-nums;direction:ltr}
   .ptfoot{margin-top:8px;font-size:.7rem;opacity:.7;text-align:center}
   @media(max-width:360px){ .ptrow b{font-size:.7rem} .ptrow i{font-size:.74rem} }
-</style><style id="hdr-v2-css">
+
+
+ id="hdr-v2-css">
 /* ============ HEADER v2 — علامة + هدف + شريط واحد + لوحة أوامر ============ */
 :root{--hdr-h:135px;--hdr-gold:#e9b949}
 @media(min-width:375px){:root{--hdr-h:136px}}
@@ -568,7 +581,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   #goldCount > span:first-child{white-space:nowrap;}
   #goldMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
   #fxMeta{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;width:100%;}
-</style><style id="ph-css">
+
+
+ id="ph-css">
   .phfilters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
   .phfilters select,.phfilters input{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;padding:0 10px;min-width:0}
   .phfilters input[type=search]{grid-column:1 / -1}
@@ -593,7 +608,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   .phempty{padding:18px;text-align:center;opacity:.7;font-weight:800}
   #bottombar #lq-fab{position:static !important;left:auto !important;bottom:auto !important;transform:none !important;min-height:44px;padding:0 10px;border-radius:12px;box-shadow:none;flex:0 0 auto}
   #bottombar #lq-fab .lq-dot{display:none}
-</style><style id="of-css">
+
+
+ id="of-css">
   .ofhead{font-weight:900;font-size:.9rem;opacity:.85;margin:0 0 10px;line-height:1.6}
   .ofhead.ofstale{color:#92400e}
   .offilters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
@@ -615,7 +632,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   .ofbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:10px;background:#0f766e;color:#fff;font-weight:900;font-size:.82rem;text-decoration:none;margin-top:auto}
   .ofempty{padding:18px;text-align:center;opacity:.7;font-weight:800}
   @media(max-width:380px){.ofgrid{grid-template-columns:1fr}}
-</style><style id="wh-css">
+
+
+ id="wh-css">
   .medsub{display:flex;gap:8px;margin:0 0 10px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
   .medsub::-webkit-scrollbar{display:none}
   .medsub button{flex:0 0 auto;white-space:nowrap}
@@ -649,7 +668,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   .whgaps{font-size:.76rem;opacity:.7;line-height:1.6;margin:12px 0 0;padding:8px 10px;border:1px dashed var(--line);border-radius:10px}
   .whnote{font-size:.78rem;opacity:.7;line-height:1.6;margin:14px 0 4px}
   @media(max-width:380px){.whfilters{grid-template-columns:1fr}.whfilters select:last-child{grid-column:auto}}
-</style><style id="med-css">
+
+
+ id="med-css">
 .medsearch{margin:8px 0 10px}
 .medsearch input{width:100%;font-family:inherit;font-size:.95rem;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
 .medcard{display:flex;flex-direction:row;gap:10px;align-items:flex-start;padding:10px;text-align:start}
@@ -668,7 +689,9 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 .medsrc{color:var(--brand);font-weight:800;text-decoration:underline}
 .medimg.meddraw{background:#e8f1f0;color:#0f766e;font-weight:900;font-size:26px;flex-direction:column}
 .medimg.meddraw::after{content:attr(data-form);font-size:9px;font-weight:800;color:#0f766e;opacity:.75;margin-top:-2px}
-</style><style id="brk-css">
+
+
+ id="brk-css">
 #brkBar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff1f0;border-bottom:1px solid #f3c2bd;font-size:.8rem;line-height:1.4}
 #brkBar[hidden]{display:none}
 #brkBar .brkLbl{flex:0 0 auto;background:#c62828;color:#fff;font-weight:800;font-size:.72rem;padding:2px 8px;border-radius:8px}
@@ -676,14 +699,18 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 #brkBar .brkTime{flex:0 0 auto;color:#9a3412;font-size:.72rem}
 html[data-theme="dark"] #brkBar{background:#3a1d1d;border-bottom-color:#5c2b2b}
 html[data-theme="dark"] #brkBar a{color:#ffd9d6}
-</style><style id="foot-tight">
+
+
+ id="foot-tight">
 footer{padding:8px 0 10px}
 footer p{margin:2px 0;line-height:1.4;font-size:.78rem}
 footer .wrap{padding:0 12px}
 #verRow{margin:3px 0 0;gap:6px;flex-wrap:nowrap;font-size:.75rem}
 #verRefresh{min-height:30px;padding:0 10px;font-size:.74rem;flex:0 0 auto}
 #verBuild{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-</style><style id="world-css">
+
+
+ id="world-css">
 .wdcard{padding:10px}
 .wdtop{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .wdname{font-weight:900;font-size:.95rem}
@@ -696,17 +723,23 @@ footer .wrap{padding:0 12px}
 .wdst.unavailable{background:#f2f2f2;color:#666}
 .wdmore{margin-top:6px;font-size:.76rem;font-weight:900;color:var(--brand);background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
 .wddet{margin-top:8px;font-size:.76rem;line-height:1.7;color:var(--muted)}
-</style><style id="cmp-head-fix">
+
+
+ id="cmp-head-fix">
 @media (max-width:520px){
   .cmprowh{flex-wrap:wrap;align-items:center;row-gap:6px}
   .cmprowh > div:first-child{flex:1 1 100%;min-width:0;overflow-wrap:anywhere;line-height:1.5}
 }
-</style><style id="fab-clear">
+
+
+ id="fab-clear">
 /* مساحة تحت المحتوى عشان زرار «اسألني» العائم ميغطيش آخر سطر */
 #panel-islamic{padding-bottom:104px}
 #panel-quran{padding-bottom:104px}
 #panel-hadith{padding-bottom:104px}
-</style><style>
+
+
+
 .ccg{margin:6px 0 10px}
 .ccl{font-size:.78rem;font-weight:900;opacity:.75;margin:0 2px 4px}
 .ccr{display:flex;flex-wrap:wrap;gap:6px;max-height:132px;overflow:auto}
@@ -724,7 +757,9 @@ footer .wrap{padding:0 12px}
 .ccdl.unk{background:rgba(180,120,0,.14);color:#8a5b00}
 .ccu{background:rgba(180,0,0,.12);color:#a11;border-radius:8px;padding:2px 6px;font-weight:800}
 .ccgo{margin-top:auto;font-size:.8rem;font-weight:900;text-decoration:none;color:#0e7a6a}
-</style><style>
+
+
+
 #dnSecs .chip .cnt,#dnFilters .chip .cnt{display:inline-block;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 #dnSecs .chip,#dnFilters .chip{display:inline-flex;align-items:center;gap:6px}
 #dnSecs .chip .lbl,#dnFilters .chip .lbl{unicode-bidi:isolate}
@@ -751,7 +786,9 @@ footer .wrap{padding:0 12px}
 .dnbr{display:flex;flex-direction:column;gap:3px;font-size:.74rem;opacity:.85}
 .dnbrr{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .dngo{margin-top:auto;font-size:.82rem;font-weight:900;color:#0e7a6a;text-decoration:none}
-</style><style id="islCompact">
+
+
+ id="islCompact">
 #adhanCard{padding:8px 10px;margin:0 0 8px;border-radius:14px;box-shadow:none}
 #adhanCard .ah{margin:0 0 4px;gap:6px}
 #adhanCard .ah b{font-size:.86rem}
@@ -821,7 +858,9 @@ footer .wrap{padding:0 12px}
 #introBtn{min-height:44px}
 #adhanCard .sw input{width:22px;height:22px}
 
-</style><style>
+
+
+
 footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .fnav{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;margin:0 0 8px}
 .fnav-b{min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer}
@@ -836,7 +875,11 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 #fpSheet .fp-b ul{margin:6px 0 10px;padding-inline-start:18px}
 #fpSheet .fp-b li{margin:0 0 4px}
 #fpSheet .fp-go{width:100%;min-height:44px;margin-top:10px;border:0;border-radius:12px;background:var(--brand,#0e7a6a);color:#fff;font-family:inherit;font-weight:900;font-size:.85rem;cursor:pointer}
-</style><style>#panel-hajj #hajjChips{display:none}#panel-hajj.hjopen #hajjChips{display:flex!important;flex-wrap:wrap;gap:8px}</style><style id="aqwx-css">
+
+
+#panel-hajj #hajjChips{display:none}#panel-hajj.hjopen #hajjChips{display:flex!important;flex-wrap:wrap;gap:8px}
+
+ id="aqwx-css">
 .wx-chip{position:relative;display:inline-flex;align-items:center;gap:5px;height:44px;padding:0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-weight:900;font-size:12px;line-height:1;cursor:pointer;flex:0 0 auto;-webkit-tap-highlight-color:transparent}
 .wx-chip:active{background:rgba(255,255,255,.24)}
 .wx-chip[hidden]{display:none}
@@ -888,7 +931,9 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
 .wx-list button:hover{background:rgba(11,107,99,.1)}
 .wx-list button[aria-current="true"]{background:var(--chip);font-weight:900}
 @media(max-width:400px){.wx-chip{padding:0 8px;font-size:12px}.wx-chip .wx-i{font-size:14px}}
-</style><style id="aqAdhCss">
+
+
+ id="aqAdhCss">
 #pbAdhkar{border:0;background:transparent;box-shadow:none;color:inherit;font-family:inherit;font-weight:800;font-size:0;padding:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-inline-end:2px;flex:0 0 auto}
 #prayerBar .pbplay{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
 #pbAdhkar.on{background:var(--brand);color:#fff;border-color:var(--brand)}
@@ -935,7 +980,9 @@ html[data-theme="dark"] .wx-al.sev .wx-t2{color:#ff9a9d}
 #adhSheet .adhLoop{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;margin:0 0 10px}
 #adhSheet .adhLoop input{width:18px;height:18px;accent-color:var(--brand)}
 #adhSheet .adhErr{font-size:12px;font-weight:800;color:#b91c1c;margin:6px 0 0}
-</style><style>
+
+
+
 #fuelSheet{position:fixed;inset:0;z-index:320;background:rgba(6,20,18,.55);display:none;align-items:flex-end;justify-content:center;padding:0}
 #fuelSheet.open{display:flex}
 #fuelSheet .fBox{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:18px 18px 0 0;padding:12px 12px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -18px 40px -22px rgba(0,0,0,.6)}
@@ -957,7 +1004,9 @@ html[data-theme="dark"] #fuelSheet .fNote{background:#2a2113;color:#f4c98a;borde
 #fuelSheet .fFoot{font-size:.76rem;line-height:1.7;border-top:1px dashed var(--line);padding-top:9px;margin-top:4px}
 #fuelSheet .fFoot a{color:var(--brand);font-weight:900}
 #fuelSheet .fFoot .fGo{display:block;width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font-family:inherit;font-weight:900;font-size:.84rem;cursor:pointer}
-</style><style>
+
+
+
 #tafsirSec{margin:0 0 12px}
 #tafsirSec .tf-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 #tafsirSec .tf-head b{font-size:.95rem;font-weight:900}
@@ -976,7 +1025,9 @@ html[data-theme="dark"] #tafsirSec .tf-ayah{background:#1b1a16;color:#e8e4d8}
 #tafsirSec .tf-empty{border:1px dashed var(--line);border-radius:14px;padding:14px;text-align:center;color:var(--muted);font-size:.8rem;font-weight:800}
 #tafsirSec .tf-cmp{display:grid;gap:8px}
 @media(min-width:720px){#tafsirSec .tf-cmp{grid-template-columns:1fr 1fr}}
-</style><style>
+
+
+
 #mushafSec{margin:0 0 12px}
 #mushafSec .mf-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
 #mushafSec .mf-head b{font-size:.95rem;font-weight:900}
@@ -997,7 +1048,9 @@ html[data-theme="dark"] #mushafSec .mf-arrow{background:rgba(20,20,20,.8);color:
 #mushafSec .mf-marks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 #mushafSec .mf-marks button{min-height:40px;min-width:52px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-family:inherit;font-weight:900;font-size:.78rem;cursor:pointer}
 #mushafSec.marked .mf-stage{box-shadow:inset 0 0 0 3px var(--brand)}
-</style><style>
+
+
+
 #panel-hadith select,#panel-hadith input{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:.8rem;padding:0 10px}
 #panel-hadith input{flex:1 1 140px;min-width:0}
 #panel-hadith .hd-list{display:grid;gap:8px}
@@ -1018,7 +1071,9 @@ html[data-theme="dark"] #mushafSec .mf-arrow{background:rgba(20,20,20,.8);color:
 #panel-hadith .hd-btn.on{background:var(--brand);color:#fff}
 #panel-hadith .hd-noaudio{font-size:.72rem;font-weight:800;color:var(--muted)}
 #panel-hadith .hd-sharh{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:.82rem;line-height:1.9;color:var(--ink);white-space:pre-wrap}
-</style><style>
+
+
+
 #tvCo .tvco,.tvgrid .tvc{box-shadow:var(--shadow)}
 #qrRecList .qr-rec{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin:0 0 8px;width:100%;padding:8px 12px;box-sizing:border-box}
 #favBody .empty,#housingBody .cmpwarn{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 12px}
@@ -1087,7 +1142,9 @@ html[data-theme="dark"] #goldSheet .gNote{color:#f4c98a}
 #goldSheet .gFoot{font-size:.76rem;line-height:1.7;border-top:1px dashed var(--line);padding-top:9px;margin-top:4px}
 #goldSheet .gFoot a{color:var(--brand);font-weight:900}
 #goldSheet .gFoot .gGo{display:block;width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font-family:inherit;font-weight:900;font-size:.84rem;cursor:pointer}
-</style><style>
+
+
+
 #dmAudio .sub,#dmTasbih .sub{font-size:.8rem;font-weight:800}
 #dmTasList{max-height:46vh;overflow:auto;border-top:1px solid rgba(0,0,0,.08);margin-top:6px;padding-top:6px}
 .ts-item{border:1px solid rgba(0,0,0,.08);border-radius:12px;margin:0 0 6px;background:rgba(0,0,0,.015)}
@@ -1099,7 +1156,9 @@ html[data-theme="dark"] #goldSheet .gNote{color:#f4c98a}
 .ts-row button{font:inherit;font-size:.72rem;font-weight:800;border-radius:9px;border:1px solid rgba(0,0,0,.12);background:#fff;color:inherit;padding:5px 9px;min-height:32px;cursor:pointer}
 .ts-goal[aria-pressed="true"]{background:var(--brand,#0e7a6a);color:#fff;border-color:var(--brand,#0e7a6a)}
 .ts-item.done{background:rgba(14,122,106,.09);border-color:rgba(14,122,106,.35)}
-</style><style>
+
+
+
 section[id^="panel-"][hidden]{content-visibility:auto;contain-intrinsic-size:800px}
 html.tv-mode{font-size:21px}
 html.tv-mode body{background:#05100f}
@@ -1126,7 +1185,9 @@ html.tv-mode body{padding-top:56px}
 html.tv-mode #hdr{display:none !important}
 html.tv-mode #pbWrap,html.tv-mode #prayerBar{display:none !important}
 html.tv-mode .tabbar{position:sticky;top:52px;z-index:60}
-</style><style id="clk-css">
+
+
+ id="clk-css">
 .pbclock{background:transparent;border:0;font:inherit;color:inherit;cursor:pointer;padding:0 2px;border-radius:8px}
 .pbclock:hover{background:rgba(255,255,255,.14)}
 #clkScrim{position:fixed;inset:0;background:rgba(8,14,20,.55);z-index:9998}
@@ -1161,7 +1222,9 @@ html.tv-mode .tabbar{position:sticky;top:52px;z-index:60}
 .clkpreset button{min-height:38px;border-radius:10px;border:1px solid var(--line,#dbe3ea);background:transparent;color:inherit;font-family:inherit;font-weight:800;font-size:.8rem;padding:0 10px;cursor:pointer}
 html[data-theme="dark"] #clkSheet{background:#1b232c;color:#e6edf3;border-color:#33414e}
 html[data-theme="dark"] .clkbtn,html[data-theme="dark"] .clktab,html[data-theme="dark"] .clkx,html[data-theme="dark"] .clkpreset button{background:#232c36;border-color:#38424f;color:#e6edf3}
-</style><style id="qrl-css">
+
+
+ id="qrl-css">
 #qrLevels{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
 #qrLevels button{min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:900;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 #qrLevels button.on{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -1179,7 +1242,9 @@ html[data-theme="dark"] .clkbtn,html[data-theme="dark"] .clktab,html[data-theme=
 .hf-day .d{font-weight:900;font-size:.85rem;flex:0 0 auto}
 .hf-day .p{font-size:.8rem;color:var(--muted);font-weight:700}
 .hf-prog{margin-top:10px;font-weight:900;font-size:.85rem}
-</style><style id="clkskins-css">
+
+
+ id="clkskins-css">
 /* ===== أشكال الساعة — مفتاح واحد data-clock-skin="1..10" ===== */
 #skArc{display:none}
 #skRings{display:none}
@@ -1259,7 +1324,9 @@ html[data-clock-skin="10"] .skb.m i{background:#22d3ee}
 html[data-clock-skin="10"] .skb.s i{background:#f472b6}
 html[data-clock-skin="10"] .sklab{display:flex;justify-content:space-between;font-size:.72rem;color:#93a2b1;font-weight:800}
 html[data-clock-skin="10"] #clkDig{font-size:3rem;margin-top:6px}
-</style><style id="clk11-css">
+
+
+ id="clk11-css">
 #skNums12,#skSub,#skRing{display:none}
 html[data-clock-skin="11"],html[data-clock-skin="13"] #clkSheet{background:#0d1b1e;border-color:#1d3336}
 html[data-clock-skin="11"],html[data-clock-skin="13"] .clkface{background:radial-gradient(circle at 50% 40%,#12333a,#0b1e22);border-radius:50%;box-shadow:inset 0 0 0 3px #1f4a52,0 10px 28px rgba(0,0,0,.5)}
@@ -1269,10 +1336,13 @@ html[data-clock-skin="11"],html[data-clock-skin="13"] #clkM{stroke:#f4f7f8;strok
 html[data-clock-skin="11"],html[data-clock-skin="13"] #clkS{stroke:#2dd4bf;stroke-width:1.6}
 html[data-clock-skin="11"],html[data-clock-skin="13"] #clkDig{color:#e9f6f7;font-size:1.6rem}
 html[data-clock-skin="11"],html[data-clock-skin="13"] .clkdate{color:#9fb9bd}
-</style><style id="clk11ring-css">
+
+
+ id="clk11ring-css">
 html[data-clock-skin="11"],html[data-clock-skin="13"] .clkface{width:240px;height:240px}
 #skRing{display:none}
 #skRing text{font-family:inherit;font-weight:800}
 
-</style>
+
+
 
