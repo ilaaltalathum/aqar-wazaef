@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1151-a8cb0c";
+  var BUILD = "2026-12-27-1154-2afc31";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3096,7 +3096,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           if(c2.usdBuy!==null&&c2.usdBuy!==undefined) c.appendChild(el("div","cmpt","شراء: "+arD(Number(c2.usdBuy).toFixed(2))+" دولار"));
         } else {
           c.appendChild(el("div","price",fmtMoney(c2.sell)));
-          c.appendChild(el("div","fxline",fmtFx(c2.sell)));
+          /* كارت العيار: بيع · شراء بس. التحويلات للعملات مكانها كارت الأونصة */
           c.appendChild(el("div","cmpt","شراء: "+fmtMoney(c2.buy)));
         }
         box.appendChild(c);
