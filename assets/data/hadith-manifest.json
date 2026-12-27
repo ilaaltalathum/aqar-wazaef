@@ -1,0 +1,299 @@
+{
+ "generated": "2026-12-25",
+ "site": "ilaaltalathum.github.io/aqar-wazaef",
+ "source": {
+  "dataset": "Open Hadith Dataset (Tohed export) v1",
+  "url": "https://github.com/abusufyana/hadith-dataset/releases/tag/v1",
+  "origin": "tohed.com",
+  "note": "ذكر توحيد كمصدر وإبقاء اسم الحاكم مع كل حكم"
+ },
+ "sharh_source": {
+  "name": "المكتبة الشاملة",
+  "via": "https://github.com/msh3ban74/mishkat-data",
+  "note": "نصوص الشروح تراث؛ التحقيق/التشكيل للشاملة"
+ },
+ "fields": [
+  "id",
+  "text_ar",
+  "number",
+  "book",
+  "bab",
+  "grade",
+  "grade_by",
+  "grade_text",
+  "grade_source_url",
+  "reference",
+  "edition"
+ ],
+ "totals": {
+  "count": 69095,
+  "sahih": 54674,
+  "hasan": 3517,
+  "daif": 8417,
+  "unknown": 2487,
+  "sharh_available": 9320,
+  "hadith_bytes": 98883173,
+  "sharh_bytes": 81653401
+ },
+ "books": [
+  {
+   "book": "bukhari",
+   "name_ar": "صحيح البخاري",
+   "count": 7597,
+   "sahih": 7597,
+   "hasan": 0,
+   "daif": 0,
+   "unknown": 0,
+   "grade_by": "البخاري",
+   "edition": null,
+   "grade_source_url_template": null,
+   "files": [
+    {
+     "file": "bukhari-01.json",
+     "bytes": 6303536
+    },
+    {
+     "file": "bukhari-02.json",
+     "bytes": 5808988
+    }
+   ],
+   "sharh": {
+    "name": "فتح الباري شرح صحيح البخاري",
+    "author": "الحافظ ابن حجر العسقلاني",
+    "available": 7008,
+    "coverage": 0.922,
+    "files": [
+     "sharh-bukhari-01.json",
+     "sharh-bukhari-02.json",
+     "sharh-bukhari-03.json",
+     "sharh-bukhari-04.json",
+     "sharh-bukhari-05.json",
+     "sharh-bukhari-06.json",
+     "sharh-bukhari-07.json",
+     "sharh-bukhari-08.json",
+     "sharh-bukhari-09.json",
+     "sharh-bukhari-10.json",
+     "sharh-bukhari-11.json"
+    ],
+    "source": "المكتبة الشاملة"
+   }
+  },
+  {
+   "book": "muslim",
+   "name_ar": "صحيح مسلم",
+   "count": 7564,
+   "sahih": 7562,
+   "hasan": 0,
+   "daif": 0,
+   "unknown": 2,
+   "grade_by": "مسلم",
+   "edition": null,
+   "grade_source_url_template": "https://sunnah.com/muslim:{number}",
+   "files": [
+    {
+     "file": "muslim-01.json",
+     "bytes": 6061693
+    },
+    {
+     "file": "muslim-02.json",
+     "bytes": 5522672
+    }
+   ],
+   "sharh": {
+    "name": "المنهاج شرح صحيح مسلم",
+    "author": "الإمام يحيى بن شرف النووي",
+    "available": 441,
+    "coverage": 0.058,
+    "files": [
+     "sharh-muslim-01.json"
+    ],
+    "source": "المكتبة الشاملة"
+   }
+  },
+  {
+   "book": "abu-dawud",
+   "name_ar": "سنن أبي داود",
+   "count": 5275,
+   "sahih": 3776,
+   "hasan": 447,
+   "daif": 945,
+   "unknown": 107,
+   "grade_by": "الألباني",
+   "edition": null,
+   "grade_source_url_template": "https://sunnah.com/abudawud:{number}",
+   "files": [
+    {
+     "file": "abu-dawud.json",
+     "bytes": 7344201
+    }
+   ],
+   "sharh": {
+    "name": "عون المعبود شرح سنن أبي داود",
+    "author": "شمس الحق العظيم آبادي",
+    "available": 270,
+    "coverage": 0.051,
+    "files": [
+     "sharh-abu-dawud-01.json"
+    ],
+    "source": "المكتبة الشاملة"
+   }
+  },
+  {
+   "book": "tirmidhi",
+   "name_ar": "سنن الترمذي",
+   "count": 4258,
+   "sahih": 2957,
+   "hasan": 320,
+   "daif": 796,
+   "unknown": 185,
+   "grade_by": "الألباني",
+   "edition": null,
+   "grade_source_url_template": "https://sunnah.com/tirmidhi:{number}",
+   "files": [
+    {
+     "file": "tirmidhi.json",
+     "bytes": 7839660
+    }
+   ],
+   "sharh": {
+    "name": "تحفة الأحوذي شرح جامع الترمذي",
+    "author": "محمد عبد الرحمن المباركفوري",
+    "available": 528,
+    "coverage": 0.124,
+    "files": [
+     "sharh-tirmidhi-01.json"
+    ],
+    "source": "المكتبة الشاملة"
+   }
+  },
+  {
+   "book": "nasai",
+   "name_ar": "سنن النسائي",
+   "count": 5769,
+   "sahih": 5140,
+   "hasan": 170,
+   "daif": 379,
+   "unknown": 80,
+   "grade_by": "الألباني",
+   "edition": null,
+   "grade_source_url_template": null,
+   "files": [
+    {
+     "file": "nasai.json",
+     "bytes": 7649157
+    }
+   ],
+   "sharh": null
+  },
+  {
+   "book": "ibn-majah",
+   "name_ar": "سنن ابن ماجه",
+   "count": 4469,
+   "sahih": 3153,
+   "hasan": 368,
+   "daif": 888,
+   "unknown": 60,
+   "grade_by": "الألباني",
+   "edition": null,
+   "grade_source_url_template": null,
+   "files": [
+    {
+     "file": "ibn-majah.json",
+     "bytes": 5505432
+    }
+   ],
+   "sharh": null
+  },
+  {
+   "book": "malik",
+   "name_ar": "موطأ مالك",
+   "count": 2761,
+   "sahih": 1474,
+   "hasan": 48,
+   "daif": 321,
+   "unknown": 918,
+   "grade_by": "سالم بن عيد الهلالي",
+   "edition": null,
+   "grade_source_url_template": null,
+   "files": [
+    {
+     "file": "malik.json",
+     "bytes": 3261904
+    }
+   ],
+   "sharh": {
+    "name": "شرح الزرقاني على الموطأ",
+    "author": "محمد بن عبد الباقي الزرقاني",
+    "available": 1073,
+    "coverage": 0.389,
+    "files": [
+     "sharh-malik-01.json",
+     "sharh-malik-02.json"
+    ],
+    "source": "المكتبة الشاملة"
+   }
+  },
+  {
+   "book": "ahmad",
+   "name_ar": "مسند أحمد",
+   "count": 27867,
+   "sahih": 20842,
+   "hasan": 1756,
+   "daif": 4488,
+   "unknown": 781,
+   "grade_by": "دار السلام",
+   "edition": null,
+   "grade_source_url_template": null,
+   "files": [
+    {
+     "file": "ahmad-04.json",
+     "bytes": 5469534
+    },
+    {
+     "file": "ahmad-03.json",
+     "bytes": 5027428
+    },
+    {
+     "file": "ahmad-02.json",
+     "bytes": 5226660
+    },
+    {
+     "file": "ahmad-05.json",
+     "bytes": 6120150
+    },
+    {
+     "file": "ahmad-07.json",
+     "bytes": 5210235
+    },
+    {
+     "file": "ahmad-06.json",
+     "bytes": 6148243
+    },
+    {
+     "file": "ahmad-01.json",
+     "bytes": 5984887
+    }
+   ],
+   "sharh": null
+  },
+  {
+   "book": "darimi",
+   "name_ar": "سنن الدارمي",
+   "count": 3535,
+   "sahih": 2173,
+   "hasan": 408,
+   "daif": 600,
+   "unknown": 354,
+   "grade_by": "حسين سليم أسد الداراني",
+   "edition": null,
+   "grade_source_url_template": null,
+   "files": [
+    {
+     "file": "darimi.json",
+     "bytes": 4398793
+    }
+   ],
+   "sharh": null
+  }
+ ]
+}

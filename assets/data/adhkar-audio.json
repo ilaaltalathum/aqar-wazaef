@@ -1,0 +1,1609 @@
+{
+ "meta": {
+  "generated_at": "2026-12-25T16:27:49+02:00",
+  "site": "https://ilaaltalathum.github.io/aqar-wazaef",
+  "request_ref": "chatevent-01MAPRVP5W",
+  "links_checked": 127,
+  "links_failed": 0,
+  "play_mode_legend": {
+   "direct": "ملف صوتي مباشر اتأكد إنه بيرجع 200/206 و audio/* — ينفع يشتغل في المشغل بتاعنا",
+   "embed": "يوتيوب بس — مشغل يوتيوب مدمج + لينك الأصل. مفيش تحميل ولا إعادة استضافة."
+  },
+  "license_note": "عناصر أرشيف.أورج مرفوعة من مستخدمين ومن غير ترخيص معلن (licenseurl فاضي) → license = null. الاستضافة عند أرشيف.أورج نفسها (hosted_by) والتحميل منها مباشرة، إحنا مش مستضيفين أي ملف.",
+  "verified_method": "كل لينك اتفتح فعليًا وقت الإنشاء: ملفات أرشيف.أورج بـ HTTP range request (200/206 + content-type audio/*)، وروابط يوتيوب بـ oEmbed (بيرجع العنوان والقناة الحقيقية).",
+  "counts": {
+   "morning": 10,
+   "evening": 9,
+   "sleep": 5,
+   "waking": 7,
+   "after_prayer": 8,
+   "salawat": 5,
+   "ruqyah": 12,
+   "travel": 8,
+   "distress": 8,
+   "food": 11,
+   "home": 4,
+   "mosque": 7,
+   "toilet": 3,
+   "illness": 8,
+   "rain": 11,
+   "friday": 3,
+   "quran_duas": 2,
+   "skinah": 6
+  },
+  "failed": []
+ },
+ "sections": [
+  {
+   "section": "morning",
+   "section_ar": "أذكار الصباح",
+   "clips": [
+    {
+     "title": "أذكار الصباح (من إصدار «أذكار اليوم والليلة»)",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/MsherrY-03_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/MsherrY-03_uP_bY_mUSLEm/008.mp3",
+     "duration_sec": 1407,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الصباح",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar_sabah_masae_safar",
+     "direct_audio_url": "https://archive.org/download/adkar_sabah_masae_safar/adkar_affassi_assaba7.mp3",
+     "duration_sec": 1150,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الصباح",
+     "reciter": "ماهر المعيقلي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar-Morning-Evening",
+     "direct_audio_url": "https://archive.org/download/adkar-Morning-Evening/athkar_25.mp3",
+     "duration_sec": 1336,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الصباح",
+     "reciter": "محمد جبريل",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar-Morning-Evening",
+     "direct_audio_url": "https://archive.org/download/adkar-Morning-Evening/athkar_07.mp3",
+     "duration_sec": 1308,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الصباح",
+     "reciter": "فارس عباد",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar-Morning-Evening",
+     "direct_audio_url": "https://archive.org/download/adkar-Morning-Evening/athkar_05.mp3",
+     "duration_sec": 1233,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الصباح",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20250607_20250607_1005",
+     "direct_audio_url": "https://archive.org/download/20250607_20250607_1005/%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A.mp3",
+     "duration_sec": 1129,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الصباح",
+     "reciter": "إدريس أبكر",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar-Morning-Evening",
+     "direct_audio_url": "https://archive.org/download/adkar-Morning-Evening/athkar_27.mp3",
+     "duration_sec": 1410,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الصباح",
+     "reciter": "ياسر الدوسري",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20250607_20250607_0959",
+     "direct_audio_url": "https://archive.org/download/20250607_20250607_0959/%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD%20%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%8A%D8%A7%D8%B3%D8%B1%20%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D8%B1%D9%8A.mp3",
+     "duration_sec": 458,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الصباح",
+     "reciter": "سلمان العتيبي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar-Morning-Evening",
+     "direct_audio_url": "https://archive.org/download/adkar-Morning-Evening/athkar_21.mp3",
+     "duration_sec": 632,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الصباح والمساء (من حصن المسلم)",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-028.mp3",
+     "duration_sec": 648,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    }
+   ]
+  },
+  {
+   "section": "evening",
+   "section_ar": "أذكار المساء",
+   "clips": [
+    {
+     "title": "أذكار المساء (من إصدار «أذكار اليوم والليلة»)",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/MsherrY-03_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/MsherrY-03_uP_bY_mUSLEm/009.mp3",
+     "duration_sec": 1254,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار المساء",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar_sabah_masae_safar",
+     "direct_audio_url": "https://archive.org/download/adkar_sabah_masae_safar/adkar_affassi_lmasae.mp3",
+     "duration_sec": 1299,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار المساء (نسخة ١٤٣٤هـ)",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/1434_20250607",
+     "direct_audio_url": "https://archive.org/download/1434_20250607/%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A1%20%EF%BD%9C%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%B1%D8%A7%D8%B4%D8%AF%20%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A%201434%D9%87%D9%80.mp3",
+     "duration_sec": 602,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار المساء",
+     "reciter": "محمد جبريل",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar-Morning-Evening",
+     "direct_audio_url": "https://archive.org/download/adkar-Morning-Evening/athkar_08.mp3",
+     "duration_sec": 1347,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار المساء",
+     "reciter": "فارس عباد",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar-Morning-Evening",
+     "direct_audio_url": "https://archive.org/download/adkar-Morning-Evening/athkar_06.mp3",
+     "duration_sec": 1228,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الصباح والمساء",
+     "reciter": "هاني الرفاعي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar-Morning-Evening",
+     "direct_audio_url": "https://archive.org/download/adkar-Morning-Evening/athkar_30.mp3",
+     "duration_sec": 1024,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الصباح والمساء",
+     "reciter": "عبدالرحمن صاهود",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar-Morning-Evening",
+     "direct_audio_url": "https://archive.org/download/adkar-Morning-Evening/athkar_29.mp3",
+     "duration_sec": 1262,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الصباح والمساء",
+     "reciter": "عبدالعزيز العسيري",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar-Morning-Evening",
+     "direct_audio_url": "https://archive.org/download/adkar-Morning-Evening/athkar_31.mp3",
+     "duration_sec": 988,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار المساء",
+     "reciter": "سلمان العتيبي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar-Morning-Evening",
+     "direct_audio_url": "https://archive.org/download/adkar-Morning-Evening/athkar_22.mp3",
+     "duration_sec": 585,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    }
+   ]
+  },
+  {
+   "section": "sleep",
+   "section_ar": "أذكار النوم",
+   "clips": [
+    {
+     "title": "أذكار النوم (من إصدار «أذكار اليوم والليلة»)",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/MsherrY-03_uP_bY_mUSLEm",
+     "direct_audio_url": "https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/audio/adhkar/sleep-20.mp3",
+     "duration_sec": 620,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00",
+     "original_audio_url": "https://archive.org/download/MsherrY-03_uP_bY_mUSLEm/010.mp3",
+     "local": true
+    },
+    {
+     "title": "أذكار النوم",
+     "reciter": "ماهر المعيقلي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Moath_a4_hotmail_20131010_2225",
+     "direct_audio_url": "https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/audio/adhkar/sleep-21.mp3",
+     "duration_sec": 401,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00",
+     "original_audio_url": "https://archive.org/download/Moath_a4_hotmail_20131010_2225/%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%20%D8%A7%D9%84%D9%86%D9%88%D9%85%20-%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D9%82%D9%84%D9%8A.mp3",
+     "local": true
+    },
+    {
+     "title": "أذكار النوم",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/soso_376",
+     "direct_audio_url": "https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/audio/adhkar/sleep-22.mp3",
+     "duration_sec": 531,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00",
+     "original_audio_url": "https://archive.org/download/soso_376/%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%20%D8%A7%D9%84%D9%86%D9%88%D9%85.mp3",
+     "local": true
+    },
+    {
+     "title": "أذكار النوم (من حصن المسلم)",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/audio/adhkar/sleep-23.mp3",
+     "duration_sec": 485,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00",
+     "original_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-029.mp3",
+     "local": true
+    },
+    {
+     "title": "أذكار النوم وخواتيم البقرة والملك والسجدة",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "youtube",
+     "source_url": "https://www.youtube.com/watch?v=4rsWZvvCHzY",
+     "direct_audio_url": null,
+     "duration_sec": null,
+     "play_mode": "embed",
+     "license": null,
+     "hosted_by": "youtube",
+     "verified_at": "2026-12-25T16:27:49+02:00",
+     "channel": "- اللَّهُمَّ إِنِّي أَسْأَلُكَ رِضَاكَ وَالجَنَّةَ"
+    }
+   ]
+  },
+  {
+   "section": "waking",
+   "section_ar": "أذكار الاستيقاظ",
+   "clips": [
+    {
+     "title": "أذكار الاستيقاظ من النوم (من إصدار «أذكار اليوم والليلة»)",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/MsherrY-03_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/MsherrY-03_uP_bY_mUSLEm/002.mp3",
+     "duration_sec": 97,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الاستيقاظ من النوم",
+     "reciter": "مصطفى الوليد",
+     "source": "archive",
+     "source_url": "https://archive.org/details/hd-192-kbps_202207",
+     "direct_audio_url": "https://archive.org/download/hd-192-kbps_202207/Mustafa.Alwalid%20-%20Remembrance.waking.from.sleep.mp3",
+     "duration_sec": 128,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الاستيقاظ من النوم (من حصن المسلم)",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-002.mp3",
+     "duration_sec": 387,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الإستيقاظ من النوم",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr12.mp3",
+     "duration_sec": 25,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "ما يقال إذا تعار الإنسان من الليل",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr33.mp3",
+     "duration_sec": 36,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الاستيقاظ من النوم",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "youtube",
+     "source_url": "https://www.youtube.com/watch?v=PsPtuGemllk",
+     "direct_audio_url": null,
+     "duration_sec": null,
+     "play_mode": "embed",
+     "license": null,
+     "hosted_by": "youtube",
+     "verified_at": "2026-12-25T16:27:49+02:00",
+     "channel": "QuranLand"
+    },
+    {
+     "title": "أذكار الاستيقاظ من النوم",
+     "reciter": "محمد بن سعيد رسلان",
+     "source": "youtube",
+     "source_url": "https://www.youtube.com/watch?v=risKakmSZRY",
+     "direct_audio_url": null,
+     "duration_sec": null,
+     "play_mode": "embed",
+     "license": null,
+     "hosted_by": "youtube",
+     "verified_at": "2026-12-25T16:27:49+02:00",
+     "channel": "موقع فضيلة الشيخ محمد بن سعيد رسلان"
+    }
+   ]
+  },
+  {
+   "section": "after_prayer",
+   "section_ar": "أذكار بعد الصلاة",
+   "clips": [
+    {
+     "title": "أذكار بعد السلام من الصلاة (من إصدار «أذكار اليوم والليلة»)",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/MsherrY-03_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/MsherrY-03_uP_bY_mUSLEm/006.mp3",
+     "duration_sec": 229,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الأذكار بعد السلام من الصلاة (من حصن المسلم)",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-026.mp3",
+     "duration_sec": 302,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار بعد الصلاة (١)",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr82.mp3",
+     "duration_sec": 48,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار بعد الصلاة (٢)",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr81.mp3",
+     "duration_sec": 45,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار بعد الصلاة — آية الكرسي",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr80.mp3",
+     "duration_sec": 60,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار بعد الصلاة — الإخلاص والمعوذتان",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr79.mp3",
+     "duration_sec": 114,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار بعد التسليمتين من الوتر",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr83.mp3",
+     "duration_sec": 16,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار بعد الوضوء",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr78.mp3",
+     "duration_sec": 44,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    }
+   ]
+  },
+  {
+   "section": "salawat",
+   "section_ar": "الصلاة على النبي",
+   "clips": [
+    {
+     "title": "اللهم صل على سيدنا محمد وعلى آله وصحبه وسلم",
+     "reciter": "الشيخ محمد النقشبندي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20251209_20251209_2027",
+     "direct_audio_url": "https://archive.org/download/20251209_20251209_2027/%D8%A7%D9%84%D9%84%D9%87%D9%85%20%D8%B5%D9%84%20%D8%B9%D9%84%D9%89%20%D8%B3%D9%8A%D8%AF%D9%86%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A7%D9%84%D9%86%D9%82%D8%B4%D8%A8%D9%86%D8%AF%D9%8A.mp3",
+     "duration_sec": 36,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الصلاة على النبي ﷺ مكررة",
+     "reciter": "ماهر المعيقلي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/y-2mate.com-150-salavati-serife",
+     "direct_audio_url": "https://archive.org/download/y-2mate.com-150-salavati-serife/y2mate.com%20-%20%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%86%D8%A8%D9%8A%20%D9%85%D9%83%D8%B1%D8%B1%D8%A9%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D9%82%D9%84%D9%8A.mp3",
+     "duration_sec": 3600,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الصلاة على النبي ﷺ مكررة (٣ ساعات)",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/3_2zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz1208",
+     "direct_audio_url": "https://archive.org/download/3_2zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz1208/%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%86%D8%A8%D9%8A%20%D9%85%D9%83%D8%B1%D8%B1%D8%A9%203%20%D8%B3%D8%A7%D8%B9%D8%A7%D8%AA%20%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A.mp3",
+     "duration_sec": 10801,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الصلاة على النبي مكررة ساعتين",
+     "reciter": "بدر النفيس",
+     "source": "youtube",
+     "source_url": "https://www.youtube.com/watch?v=XI43BHm6bxE",
+     "direct_audio_url": null,
+     "duration_sec": null,
+     "play_mode": "embed",
+     "license": null,
+     "hosted_by": "youtube",
+     "verified_at": "2026-12-25T16:27:49+02:00",
+     "channel": "Bader Alnufais"
+    },
+    {
+     "title": "اللهم صل على محمد وعلى آل محمد كما صليت على إبراهيم (الصلاة الإبراهيمية)",
+     "reciter": "د. محمد خير الشعال",
+     "source": "youtube",
+     "source_url": "https://www.youtube.com/watch?v=YUdTXHOImKg",
+     "direct_audio_url": null,
+     "duration_sec": null,
+     "play_mode": "embed",
+     "license": null,
+     "hosted_by": "youtube",
+     "verified_at": "2026-12-25T16:27:49+02:00",
+     "channel": "د.محمد خير الشعال"
+    }
+   ]
+  },
+  {
+   "section": "ruqyah",
+   "section_ar": "الرقية الشرعية",
+   "clips": [
+    {
+     "title": "الرقية الشرعية كاملة",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20240228_20240228_1849",
+     "direct_audio_url": "https://archive.org/download/20240228_20240228_1849/034%20%20%204%20%20%D8%A7%D9%84%D8%B1%D9%82%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9%20%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D8%B9%D9%84%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%20%D9%88%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D9%88%D8%A7%D9%84%D8%AD%D8%B3%D8%AF%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A%20%D8%AC%D9%88%D8%AF%D8%A9%20%D8%B9%D8%A7%D9%84%D9%8A%D8%A9.mp3",
+     "duration_sec": 3605,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الرقية الشرعية",
+     "reciter": "ماهر المعيقلي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20240228_20240228_1849",
+     "direct_audio_url": "https://archive.org/download/20240228_20240228_1849/045%20%2015%20%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D9%82%D9%84%D9%8A%20%D8%A7%D9%84%D8%B1%D9%82%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9%20%D9%84%D8%B9%D9%84%D8%A7%D8%AC%20%D8%A7%D9%84%D8%AD%D8%B3%D8%AF%20%D9%88%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%20%D9%88%D8%A7%D9%84%D9%87%D9%85%20%D9%88%20%D8%A7%D9%84%D8%BA%D9%85%20%D9%88%20%D8%A7%D9%84%D8%B6%D9%8A%D9%82%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9.mp3",
+     "duration_sec": 4365,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الرقية الشرعية",
+     "reciter": "محمد صديق المنشاوي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/khaled_alridwany_256",
+     "direct_audio_url": "https://archive.org/download/khaled_alridwany_256/%D8%A7%D9%84%D8%B1%D9%82%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9%20-%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A7%D9%88%D9%8A.mp3",
+     "duration_sec": 6312,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الرقية الشرعية",
+     "reciter": "عبد الباسط عبد الصمد",
+     "source": "archive",
+     "source_url": "https://archive.org/details/khaled_alridwany_256",
+     "direct_audio_url": "https://archive.org/download/khaled_alridwany_256/%D8%A7%D9%84%D8%B1%D9%82%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%B5%D9%85%D8%AF.mp3",
+     "duration_sec": 5187,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الرقية الشرعية",
+     "reciter": "أحمد العجمي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20240228_20240228_1849",
+     "direct_audio_url": "https://archive.org/download/20240228_20240228_1849/033%20%20%203%20%20%D8%A7%D9%84%D8%B1%D9%82%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9%20%D9%84%D8%B9%D9%84%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%20%D9%88%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D9%88%D8%A7%D9%84%D8%AD%D8%B3%D8%AF%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A3%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D8%B9%D8%AC%D9%85%D9%8A.mp3",
+     "duration_sec": 3751,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الرقية الشرعية",
+     "reciter": "إدريس أبكر",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20240228_20240228_1849",
+     "direct_audio_url": "https://archive.org/download/20240228_20240228_1849/036%20%20%206%20%20%20%D8%A7%D9%84%D8%B1%D9%82%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A7%D8%AF%D8%B1%D9%8A%D8%B3%20%D8%A7%D8%A8%D9%83%D8%B1%20%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D8%B9%D9%84%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D9%88%D8%A7%D9%84%D8%AD%D8%B3%D8%AF%20%D9%88%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%20%D8%A8%D8%A5%D8%B0%D9%86%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+     "duration_sec": 4519,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الرقية الشرعية",
+     "reciter": "ناصر القطامي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20240228_20240228_1849",
+     "direct_audio_url": "https://archive.org/download/20240228_20240228_1849/040%20%2010%20%20%20%D8%A7%D9%84%D8%B1%D9%82%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9%20%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%D8%A8%D8%B5%D9%88%D8%AA%20%D9%81%D9%8A%20%D9%82%D9%85%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B0%D9%88%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%86%D8%A7%D8%B5%D8%B1%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A.mp3",
+     "duration_sec": 3113,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الرقية الشرعية",
+     "reciter": "فارس عباد",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20240228_20240228_1849",
+     "direct_audio_url": "https://archive.org/download/20240228_20240228_1849/035%20%20%205%20%20%20%D8%A7%D9%84%D8%B1%D9%82%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9%20%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%81%D8%A7%D8%B1%D8%B3%20%D8%B9%D8%A8%D8%A7%D8%AF%20%D8%AD%D8%B5%D9%86%20%D9%86%D9%81%D8%B3%D9%83%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%20%D9%88%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D9%88%D8%A7%D9%84%D8%AD%D8%B3%D8%AF.mp3",
+     "duration_sec": 3829,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الرقية الشرعية",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20240228_20240228_1849",
+     "direct_audio_url": "https://archive.org/download/20240228_20240228_1849/032%20%20%202%20%20%20%D8%B1%D9%82%D9%8A%D8%A9%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9%20%D9%82%D9%88%D9%8A%D8%A9%20%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A%D8%A8%D8%AF%D9%88%D9%86%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA.mp3",
+     "duration_sec": 3283,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الرقية الشرعية",
+     "reciter": "خالد بن فهد الجليل",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20240228_20240228_1849",
+     "direct_audio_url": "https://archive.org/download/20240228_20240228_1849/031%20%201%20%20%D8%A7%D9%84%D8%B1%D9%82%D9%8A%D9%87%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D9%87%20%D9%83%D8%A7%D9%85%D9%84%D9%87%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AE%D8%A7%D9%84%D8%AF%20%D8%A8%D9%86%20%D9%81%D9%87%D8%AF%20%D8%A7%D9%84%D8%AC%D9%84%D9%8A%D9%84%20%D9%84%D8%B9%D9%84%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%20%D9%88%D8%A7%D9%84%D8%AD%D8%B3%D8%AF%20%D9%88%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D9%88%D9%83%D9%84%20%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D8%A7%D8%B6.mp3",
+     "duration_sec": 7140,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الرقية الشرعية",
+     "reciter": "سعود الشريم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20240228_20240228_1849",
+     "direct_audio_url": "https://archive.org/download/20240228_20240228_1849/042%20%2012%20%20%D8%A7%D9%84%D8%B1%D9%82%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%85%20%D8%AF%D9%88%D9%86%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA.mp3",
+     "duration_sec": 2905,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الرقية الشرعية",
+     "reciter": "محمود خليل الحصري",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20240228_20240228_1849",
+     "direct_audio_url": "https://archive.org/download/20240228_20240228_1849/041%20%2011%20%20%20%D8%A7%D9%84%D8%B1%D9%82%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9%20%D9%84%D8%B9%D9%84%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%20%D8%A7%D9%84%D8%AD%D8%B3%D8%AF%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D9%88%D8%AF%20%D8%AE%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D8%B5%D8%B1%D9%89%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AC%D9%88%D8%AF%D8%A9%20%D8%B9%D8%A7%D9%84%D9%8A%D8%A9.mp3",
+     "duration_sec": 4479,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    }
+   ]
+  },
+  {
+   "section": "travel",
+   "section_ar": "أذكار السفر",
+   "clips": [
+    {
+     "title": "دعاء السفر",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/adkar_sabah_masae_safar",
+     "direct_audio_url": "https://archive.org/download/adkar_sabah_masae_safar/dou3ae_safar.mp3",
+     "duration_sec": 204,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء السفر (من حصن المسلم)",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-097.mp3",
+     "duration_sec": 71,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "التكبير والتسبيح في سير السفر",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-103.mp3",
+     "duration_sec": 14,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "ذكر الرجوع من السفر",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-106.mp3",
+     "duration_sec": 37,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء ركوب الدابة والسفر",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr44.mp3",
+     "duration_sec": 79,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "ما يقال إذا خرجت للسفر",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr32.mp3",
+     "duration_sec": 9,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء الرجوع من السفر",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr51.mp3",
+     "duration_sec": 11,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء السفر",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "youtube",
+     "source_url": "https://www.youtube.com/watch?v=7nUEoRS-izY",
+     "direct_audio_url": null,
+     "duration_sec": null,
+     "play_mode": "embed",
+     "license": null,
+     "hosted_by": "youtube",
+     "verified_at": "2026-12-25T16:27:49+02:00",
+     "channel": "islamicfromjamal"
+    }
+   ]
+  },
+  {
+   "section": "distress",
+   "section_ar": "أذكار الهم والحزن",
+   "clips": [
+    {
+     "title": "دواء الهم والغم والحزن",
+     "reciter": "عبد الرزاق البدر",
+     "source": "archive",
+     "source_url": "https://archive.org/details/007-021",
+     "direct_audio_url": "https://archive.org/download/007-021/007_021.mp3",
+     "duration_sec": 1274,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء الكرب والحزن",
+     "reciter": "ماهر المعيقلي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Moath_a4_hotmail_20130508_1118",
+     "direct_audio_url": "https://archive.org/download/Moath_a4_hotmail_20130508_1118/%25D8%25AF%25D8%25B9%25D8%25A7%25D8%25A1%20%25D8%25A7%25D9%2584%25D9%2583%25D8%25B1%25D8%25A8%20%25D9%2588%25D8%25A7%25D9%2584%25D8%25AD%25D8%25B2%25D9%2586%20-%20%25D9%2585%25D8%25A7%25D9%2587%25D8%25B1%20%25D8%25A7%25D9%2584%25D9%2585%25D8%25B9%25D9%258A%25D9%2582%25D9%2584%25D9%258A.mp3",
+     "duration_sec": 60,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء الهم والحزن (من حصن المسلم)",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-035.mp3",
+     "duration_sec": 68,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء الكرب (من حصن المسلم)",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-036.mp3",
+     "duration_sec": 62,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء من أصابه هم أو حزن",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr42.mp3",
+     "duration_sec": 64,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء الكرب والأمور المهمة",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr48.mp3",
+     "duration_sec": 36,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أعوذ بك من الهم والحزن — علاج الهم والحزن من دعاء النبي ﷺ",
+     "reciter": "د. أحمد العربي",
+     "source": "youtube",
+     "source_url": "https://www.youtube.com/watch?v=ZyVIctM01lQ",
+     "direct_audio_url": null,
+     "duration_sec": null,
+     "play_mode": "embed",
+     "license": null,
+     "hosted_by": "youtube",
+     "verified_at": "2026-12-25T16:27:49+02:00",
+     "channel": "د. أحمد العربي"
+    },
+    {
+     "title": "أجمل دعاء لكل مهموم ومغموم",
+     "reciter": "حمزة بوديب",
+     "source": "youtube",
+     "source_url": "https://www.youtube.com/watch?v=JR_FqrnvYNs",
+     "direct_audio_url": null,
+     "duration_sec": null,
+     "play_mode": "embed",
+     "license": null,
+     "hosted_by": "youtube",
+     "verified_at": "2026-12-25T16:27:49+02:00",
+     "channel": "القارئ حمزة بوديب"
+    }
+   ]
+  },
+  {
+   "section": "food",
+   "section_ar": "أذكار الطعام",
+   "clips": [
+    {
+     "title": "الدعاء قبل الطعام",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-070.mp3",
+     "duration_sec": 36,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الدعاء عند الفراغ من الطعام",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-071.mp3",
+     "duration_sec": 31,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الطعام",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr85.mp3",
+     "duration_sec": 48,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الدعاء لأهل الطعام بعد الأكل",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr60.mp3",
+     "duration_sec": 25,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الإفطار بعد الصيام",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr-.mp3",
+     "duration_sec": 36,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء الضيف لصاحب الطعام",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-072.mp3",
+     "duration_sec": 14,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الدعاء لمن سقاه",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-073.mp3",
+     "duration_sec": 13,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الدعاء إذا أفطر عند أهل بيت",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-074.mp3",
+     "duration_sec": 16,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء الصائم إذا حضر الطعام ولم يفطر",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-075.mp3",
+     "duration_sec": 20,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "ما يقول الصائم إذا سابه أحد",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-076.mp3",
+     "duration_sec": 10,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الدعاء عند رؤية باكورة الثمر",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-077.mp3",
+     "duration_sec": 21,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    }
+   ]
+  },
+  {
+   "section": "home",
+   "section_ar": "أذكار المنزل",
+   "clips": [
+    {
+     "title": "الذكر عند الخروج من المنزل",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-011.mp3",
+     "duration_sec": 35,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الذكر عند دخول المنزل",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-012.mp3",
+     "duration_sec": 20,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الخروج من المنزل",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr02-.mp3",
+     "duration_sec": 25,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء دخول المنزل",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr45.mp3",
+     "duration_sec": 19,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    }
+   ]
+  },
+  {
+   "section": "mosque",
+   "section_ar": "أذكار المسجد",
+   "clips": [
+    {
+     "title": "دعاء الذهاب إلى المسجد",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-013.mp3",
+     "duration_sec": 95,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء دخول المسجد",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-014.mp3",
+     "duration_sec": 28,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء الخروج من المسجد",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-015.mp3",
+     "duration_sec": 19,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الذهاب ودخول المسجد",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr04.mp3",
+     "duration_sec": 35,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار دخول المسجد",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr75.mp3",
+     "duration_sec": 22,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء الخروج من المسجد",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr52.mp3",
+     "duration_sec": 9,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار سماع الأذان",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr67.mp3",
+     "duration_sec": 71,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    }
+   ]
+  },
+  {
+   "section": "toilet",
+   "section_ar": "أذكار الخلاء",
+   "clips": [
+    {
+     "title": "دعاء دخول الخلاء",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-007.mp3",
+     "duration_sec": 12,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء الخروج من الخلاء",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-008.mp3",
+     "duration_sec": 6,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الدخول والخروج من الخلاء",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr03.mp3",
+     "duration_sec": 16,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    }
+   ]
+  },
+  {
+   "section": "illness",
+   "section_ar": "أذكار المرض والشفاء",
+   "clips": [
+    {
+     "title": "دعاء المريض الذي يئس من حياته",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-052.mp3",
+     "duration_sec": 65,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "رقية المريض",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr40.mp3",
+     "duration_sec": 157,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الدعاء للمريض في عيادته",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-050.mp3",
+     "duration_sec": 20,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "فضل عيادة المريض",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-051.mp3",
+     "duration_sec": 31,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "ما يقال عند زيارة المريض",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr25.mp3",
+     "duration_sec": 34,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "ما يقول من أحس وجعا في جسده",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-125.mp3",
+     "duration_sec": 20,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "من أحس بوجع في جسده",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr17.mp3",
+     "duration_sec": 21,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "ما يقال إذا رأيت مبتلى بمرض وغيره",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr29.mp3",
+     "duration_sec": 17,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    }
+   ]
+  },
+  {
+   "section": "rain",
+   "section_ar": "أذكار المطر والرعد",
+   "clips": [
+    {
+     "title": "دعاء نزول المطر",
+     "reciter": "مشاري راشد العفاسي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/qaheralrfde4203",
+     "direct_audio_url": "https://archive.org/download/qaheralrfde4203/%25D8%25AF%25D8%25B9%25D8%25A7%25D8%25A1%20%25D9%2586%25D8%25B2%25D9%2588%25D9%2584%20%25D8%25A7%25D9%2584%25D9%2585%25D8%25B7%25D8%25B1%20%25D8%25A8%25D8%25B5%25D9%2588%25D8%25AA%20%25D8%25A7%25D9%2584%25D8%25B9%25D9%2581%25D8%25A7%25D8%25B3%25D9%258A%20-%20YouTube.mp3",
+     "duration_sec": 212,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "من أدعية الاستسقاء",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-064.mp3",
+     "duration_sec": 44,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء الريح",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-062.mp3",
+     "duration_sec": 32,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "من أدعية الاستصحاء",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-067.mp3",
+     "duration_sec": 16,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "دعاء الرعد",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-063.mp3",
+     "duration_sec": 14,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الدعاء إذا نزل المطر",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-065.mp3",
+     "duration_sec": 9,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الذكر بعد نزول المطر",
+     "reciter": "حمد الدريهم",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Hesn_Al_Moslem_uP_bY_mUSLEm",
+     "direct_audio_url": "https://archive.org/download/Hesn_Al_Moslem_uP_bY_mUSLEm/Hesn_uP_bY_mUSLEm-066.mp3",
+     "duration_sec": 9,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "ما يقال عند هياج الريح",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr23.mp3",
+     "duration_sec": 24,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "ما يقال عند سماع الرعد",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr24.mp3",
+     "duration_sec": 18,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار نزول المطر",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr65.mp3",
+     "duration_sec": 8,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أذكار الإستسقاء",
+     "reciter": "سعد الغامدي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/ad3ya-ghamedi_up-by-ayoub-islam",
+     "direct_audio_url": "https://archive.org/download/ad3ya-ghamedi_up-by-ayoub-islam/Adkr11.mp3",
+     "duration_sec": 12,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    }
+   ]
+  },
+  {
+   "section": "friday",
+   "section_ar": "أذكار الجمعة",
+   "clips": [
+    {
+     "title": "سورة الكهف كاملة (سنة الجمعة)",
+     "reciter": "ماهر المعيقلي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Switch.app",
+     "direct_audio_url": "https://archive.org/download/Switch.app/018.mp3",
+     "duration_sec": 1393,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الصلاة على النبي ﷺ (يُكثر منها يوم الجمعة)",
+     "reciter": "الشيخ محمد النقشبندي",
+     "source": "archive",
+     "source_url": "https://archive.org/details/20251209_20251209_2027",
+     "direct_audio_url": "https://archive.org/download/20251209_20251209_2027/%D8%A7%D9%84%D9%84%D9%87%D9%85%20%D8%B5%D9%84%20%D8%B9%D9%84%D9%89%20%D8%B3%D9%8A%D8%AF%D9%86%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A7%D9%84%D9%86%D9%82%D8%B4%D8%A8%D9%86%D8%AF%D9%8A.mp3",
+     "duration_sec": 36,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "الصلاة على النبي ﷺ مكررة ساعتين",
+     "reciter": "بدر النفيس",
+     "source": "youtube",
+     "source_url": "https://www.youtube.com/watch?v=XI43BHm6bxE",
+     "direct_audio_url": null,
+     "duration_sec": null,
+     "play_mode": "embed",
+     "license": null,
+     "hosted_by": "youtube",
+     "verified_at": "2026-12-25T16:27:49+02:00",
+     "channel": "Bader Alnufais"
+    }
+   ]
+  },
+  {
+   "section": "quran_duas",
+   "section_ar": "أدعية القرآن",
+   "clips": [
+    {
+     "title": "أدعية القرآن الكريم",
+     "reciter": "عبد الباسط عبد الصمد",
+     "source": "archive",
+     "source_url": "https://archive.org/details/Ad3yt-Elquraan",
+     "direct_audio_url": "https://archive.org/download/Ad3yt-Elquraan/%D8%A3%D8%AF%D8%B9%D9%8A%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85.mp3",
+     "duration_sec": 4182,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    },
+    {
+     "title": "أدعية من القرآن في القنوت",
+     "reciter": "محمد هاشم عبدالعزيز",
+     "source": "archive",
+     "source_url": "https://archive.org/details/0_gm0ail_201000000000000000000000000000",
+     "direct_audio_url": "https://archive.org/download/0_gm0ail_201000000000000000000000000000/%D8%A3%D8%AF%D8%B9%D9%8A%D8%A9%20%D9%85%D9%86%20%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D9%81%D9%89%20%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%AA%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%87%D8%A7%D8%B4%D9%85%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2.mp3",
+     "duration_sec": 819,
+     "play_mode": "direct",
+     "license": null,
+     "hosted_by": "archive.org",
+     "verified_at": "2026-12-25T16:27:49+02:00"
+    }
+   ]
+  }
+ ]
+}
