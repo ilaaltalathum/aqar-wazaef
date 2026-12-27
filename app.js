@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1653-df16cb";
+  var BUILD = "2026-12-27-1657-5029e9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3261,7 +3261,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(meta){
         meta.textContent=(cur.length>NF.shown?(window.__C(NF.shown,cur.length,"{n} خبر من {total}","{n} of {total} news")):((window.__isEn&&window.__isEn())?(window.__num(cur.length)+" news"):plNum(cur.length,"خبر","خبرين","أخبار","خبر")))+(NF.date==="today"?" النهاردة":"");
         var _newest=(all||[]).map(function(x){ return x.published_at||x.checked_at||""; }).filter(Boolean).sort().pop();
-        if(_newest) meta.textContent+=" · آخر تحديث: "+fmtStamp(_newest);
+        if(_newest) meta.textContent+=((window.__isEn&&window.__isEn())?" · Last updated: ":" · آخر تحديث: ")+fmtStamp(_newest);
       }
       box.innerHTML="";
       if(!cur.length){ box.appendChild(el("div","empty","مفيش أخبار مطابقة للفلتر ده.")); arabizeBody(); return; }
@@ -3405,7 +3405,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var catalogN=0; (meta2.shops||[]).forEach(function(s){ catalogN+=s.count||0; });
         var g1=el("div","fgroup"); g1.appendChild(el("span","flabel","النوع"));
         [{k:"all",l:"الكل",e:"All",n:tot},{k:"gold",l:"ذهب",e:"Gold",n:totK.gold},{k:"diamond",l:"ألماس",e:"Diamond",n:totK.diamond},{k:"silver",l:"فضة",e:"Silver",n:totK.silver}].forEach(function(c){
-          var b=el("button","chip"+(JWF.kind===c.k?" active":""),((window.__isEn&&window.__isEn())?(c.e||c.l):c.l)+fmt(c.n));
+          var b=el("button","chip"+(JWF.kind===c.k?" active":""),((window.__isEn&&window.__isEn())?(c.e||c.l):c.l)+" "+fmt(c.n));
           b.type="button"; b.onclick=function(){ JWF.kind=c.k; JWF.shown=60; JWF.loading=c.l; try{ renderJewel(); }catch(e){} ensureJewelKind(c.k).then(function(){ JWF.loading=null; renderJewel(); }); }; g1.appendChild(b);
         });
         chips.appendChild(g1);
