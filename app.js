@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2210-61ef11";
+  var BUILD = "2026-12-27-2212-b19def";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4427,9 +4427,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         /* نوع الطرح ظاهر على الكارت: تمليك ≠ إيجار مدعوم — ده اللي بيغيّر قرار الزائر */
         try{
           var _KL={units:["وحدات تمليك","Owner-occupied units"],rent:["إيجار مدعوم","Subsidised rent"],land:["أراضي","Land"],commercial:["تجاري","Commercial"],industrial:["صناعي","Industrial"],cooperative:["تعاوني","Cooperative"],rural:["ريف","Rural"]};
-          var _k2=(x.kind_label||"").trim() || ((_KL[x.kind]||["",""])[(window.__isEn&&window.__isEn())?1:0]||x.kind||"");
+          var _kl=String(x.kind_label||"").trim();
+          var _raw=/^(units|land|rent|commercial|industrial|cooperative|rural)$/i.test(_kl);
+          var _map=_KL[x.kind]||["",""];
+          var _k2=(!_raw && _kl) ? _kl : (((window.__isEn&&window.__isEn())?_map[1]:_map[0]) || x.kind || "");
           if(_k2){
-            var _kb=el("div","hkbadge",(window.__isEn&&window.__isEn())?((_KL[x.kind]||["",""])[1]||_k2):_k2);
+            var _kb=el("div","hkbadge",_k2);
             _kb.style.cssText="display:inline-block;font-size:.62rem;font-weight:800;border-radius:6px;padding:1px 7px;margin:2px 0 4px;background:"+(x.kind==="rent"?"#e0f2fe;color:#075985;border:1px solid #7dd3fc":"#f1f5f9;color:#334155;border:1px solid #cbd5e1");
             c.appendChild(_kb);
           }
