@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2223-49b62d";
+  var BUILD = "2026-12-27-2226-17972b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2103,14 +2103,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function renderCatChips(){
     var box=$("catChips"); if(!box) return;
     box.innerHTML="";
-    var pool=allOffers().filter(function(o){ return state.store==="all" || o.store===state.store; });
-    var qq=norm(state.qo);
-    if(qq) pool=pool.filter(function(o){ return hit(o.item,qq)||hit(o.store,qq); });
-    var cats={}; pool.forEach(function(o){ if(o.category) cats[o.category]=(cats[o.category]||0)+1; });
+    /* الشرائح من الكتالوج الكامل مش من البول المعروض: الزائر لازم يشوف كل الفئات (٥٤) وأعدادها،
+       والفلتر هو اللي يختار. (كانت بتتبني من الكروت المعروضة فتطلع ١٩ فئة بس.) */
+    var all=allOffers();
+    var cats={}; all.forEach(function(o){ if(o.category) cats[o.category]=(cats[o.category]||0)+1; });
     var keys=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a];});
   var CAT_EN={"ملابس": "Clothing", "clothes": "Clothing", "بقالة": "Groceries", "مكونات طبخ": "Cooking ingredients", "ألبان وأجبان": "Dairy & cheese", "مشروبات": "Drinks", "إلكترونيات": "Electronics", "مراتب وأثاث": "Mattresses & furniture", "منظفات": "Cleaning products", "shoes": "Shoes", "سناكس وحلويات": "Snacks & sweets", "accessories": "Accessories", "عناية شخصية": "Personal care", "مستلزمات منزل": "Household supplies", "خضار وفاكهة": "Fruit & vegetables", "دواجن ولحوم": "Poultry & meat", "شاي": "Tea", "زيوت طعام": "Cooking oil", "معلبات": "Canned goods", "مكرونة ونودلز": "Pasta & noodles", "بيض": "Eggs", "زيوت": "Oils", "أرز": "Rice", "صابون": "Soap", "سكر ومحليات": "Sugar & sweeteners", "منظفات منزلية": "Household cleaners", "أطفال": "Baby", "فرع": "Branch", "مخبوزات": "Bakery", "تونة": "Tuna", "ألبان": "Dairy", "سكر": "Sugar", "أجهزة منزلية": "Home appliances", "مجمدات": "Frozen", "أسماك": "Fish", "مياه": "Water", "فول": "Fava beans", "سناكس ومشروبات": "Snacks & drinks", "بقوليات": "Legumes", "أطعمة طازجة": "Fresh food", "عصائر": "Juices", "عصير": "Juice", "أجبان": "Cheeses", "مكرونة": "Pasta", "شاي ومشروبات ساخنة": "Tea & hot drinks", "جبن": "Cheese", "لحوم وأسماك ومجمدات": "Meat, fish & frozen", "ألبان وأجبان وبيض": "Dairy, cheese & eggs", "مشروبات ساخنة": "Hot drinks", "أدوات مطبخ": "Kitchen tools", "شاشات وتلفزيونات": "TVs & screens", "موبايلات": "Mobile phones", "عروض كازيون": "Kazyon offers", "لابتوبات": "Laptops"};
   function catEn(k){ if(!(window.__isEn&&window.__isEn())) return k; return CAT_EN[String(k||'').trim()]||k; }
-    var items=[{k:"all",label:((window.__isEn&&window.__isEn())?"All categories":"كل الفئات"),n:pool.length}].concat(keys.map(function(k){return {k:k,label:catEn(k),n:cats[k]};}));
+    var items=[{k:"all",label:((window.__isEn&&window.__isEn())?"All categories":"كل الفئات"),n:all.length}].concat(keys.map(function(k){return {k:k,label:catEn(k),n:cats[k]};}));
     items.forEach(function(it){
       var b=el("button","chip"+(state.cat===it.k?" active":""),it.label);
       b.type="button"; b.appendChild(el("span","cnt",String(it.n)));
