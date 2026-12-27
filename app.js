@@ -10,7 +10,7 @@
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0314-d9eefe";
+  var BUILD = "2026-12-27-0321-5ba225";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5137,10 +5137,10 @@
     try{ if(window.__syncWall) window.__syncWall(); }catch(e){}
   }
   function loadOffersMeta(){
-    fetch("offers.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
-      .then(function(j){ if(!j||!j.stores) return; var rows=0; j.stores.forEach(function(s){ rows+=Number(s.count)||0; });
-        window.__OFFERS_VERIFIED={rows:rows, stores:j.stores.length};
-        try{ if(typeof renderOffers==="function") renderOffers(); }catch(e){} }).catch(function(){});
+    /* الأرقام بتيجي من counts.json — ممنوع نحمّل offers.json (٢٧ م.ب) عشان رقمين */
+    try{ if(typeof COUNTS==="object"&&COUNTS&&COUNTS.offers_verified){
+      window.__OFFERS_VERIFIED={rows:COUNTS.offers_verified, stores:COUNTS.offers_stores||0};
+      if(typeof renderOffers==="function") renderOffers(); } }catch(e){}
   }
   function loadAptGal(){
     fetch("apt-gal.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
