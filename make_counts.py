@@ -149,6 +149,12 @@ try:
 except Exception:
     pass
 try:
+    import glob as _g4
+    _mp = sorted(_g4.glob('mushaf/madinah/*.webp'))
+    if _mp: out['mushaf_pages'] = len(_mp)
+except Exception:
+    pass
+try:
     import glob as _g3
     _ap = sorted(_g3.glob('apt/p*.json'))
     if _ap: out['apt_pages'] = len(_ap)

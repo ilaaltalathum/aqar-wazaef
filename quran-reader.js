@@ -112,6 +112,7 @@
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function PAGES(){ try{ return (window.COUNTS&&window.COUNTS.mushaf_pages)||604; }catch(e){ return 604; } }
   function pad3(n) { return ('00' + n).slice(-3); }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -946,7 +947,7 @@
     img.onload = function () {
       U.pageSt.style.display = 'none';
       img.style.visibility = 'visible';
-      if (p < 604 && img.offsetParent) { var nx = new Image(); nx.src = ed.url(p + 1); }
+      if (p < PAGES() && img.offsetParent) { var nx = new Image(); nx.src = ed.url(p + 1); }
     };
     img.onerror = function () {
       if (img.dataset.step === '0') { img.dataset.step = '1'; img.src = ed.alt(p); return; }
@@ -996,7 +997,7 @@
     }
   }
   function gotoPage(p) {
-    p = Math.max(1, Math.min(604, p | 0));
+    p = Math.max(1, Math.min(PAGES(), p | 0));
     S.page = p; paintPage();
   }
   function paintFilterBox() {
@@ -1028,7 +1029,7 @@
         + '<label>الآية<input type="number" id="qrFvA" min="1" inputmode="numeric" value="1"></label>'
         + '</div><button class="qr-btn p" type="button" id="qrFvGo" style="width:100%">روح للآية</button>';
     } else if (f === 'page') {
-      h = '<div class="qr-row"><label>رقم الصفحة (١–٦٠٤)<input type="number" id="qrFvA" min="1" max="604" inputmode="numeric" value="' + S.page + '"></label></div>'
+      h = '<div class="qr-row"><label>رقم الصفحة (١–' + PAGES() + ')<input type="number" id="qrFvA" min="1" max="604" inputmode="numeric" value="' + S.page + '"></label></div>'
         + '<button class="qr-btn p" type="button" id="qrFvGo" style="width:100%">روح للصفحة</button>';
     }
     U.filterBox.innerHTML = h;
