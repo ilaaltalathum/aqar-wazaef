@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1809-6f92d2";
+  var BUILD = "2026-12-27-1811-e7162b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1366,9 +1366,27 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var box=$("jobs"); box.innerHTML="";
     var list=sortJobs(jobsFiltered());
     list.forEach(function(j){box.appendChild(jobCard(j));});
+    var _jstate=state.jobsState||"loading";
     var _je=$("jobsEmpty");
+    if(_jstate!=="ok"){
+      /* لسه بيحمّل أو الفيتش فشل: مفيش رسالة فراغ خالص */
+      if(_jstate==="loading"){
+        try{ (window.skelInto||function(){})(box); }catch(e){}
+        if(_je){ _je.hidden=false; _je.textContent=(window.__isEn()? 'Loading…' : 'بيحمّل…'); }
+      } else {
+        if(_je){
+          _je.hidden=false;
+          _je.textContent=(window.__isEn()? "Couldn't load the jobs — tap to retry" : "مش قادر أجيب الوظايف — اضغط لإعادة المحاولة");
+          _je.style.cursor="pointer";
+          _je.onclick=function(){ state.jobsState="loading"; renderJobs(); load({silent:false}); };
+        }
+      }
+      var _jm0=$("jobsMeta"); if(_jm0) _jm0.textContent="";
+      return;
+    }
     if(_je){
       _je.hidden=list.length>0;
+      _je.onclick=null;
       var _q=(state.qj||"").trim(), _tot=(state.data.jobs||[]).length;
       if(!_je.hidden){
         _je.textContent = (!state.data || !state.data.jobs)
@@ -4951,6 +4969,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var changed = (sig!==lastSig);
         var keepStores = (silent && offersLoaded) ? (state.data.stores||[]) : null;
         lastSig=sig; state.data=applyLocal(d); mergeRemote();
+        state.jobsState="ok";
         if(embedded()) offersLoaded=true;
         if(window.__SPLIT_INDEX && window.__SPLIT_STORES){ state.data.stores = window.__SPLIT_STORES; offersLoaded=true; }
         else if(keepStores && keepStores.length){ state.data.stores = keepStores; }
@@ -4969,6 +4988,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       })
       .catch(function(e){
         setChecked(false, false);
+        if(!(state.data&&state.data.jobs&&state.data.jobs.length)){
+          state.jobsState="err";
+          try{ renderJobs(); }catch(_je2){}
+        }
         if(!silent) toast("فشل التحديث — حاول تاني");
         console.error(e);
       })
@@ -5013,7 +5036,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     }
     set("goSearchG","btn.search"); set("refreshLabel","btn.refresh");
     var _rl=$("refreshLabel"); if(_rl && LANG==="ar") _rl.textContent="تحديث البيانات"; /* keep single-refresh label */
-    set("qg","ph.stores","placeholder"); set("qj","ph.jobs","placeholder"); set("qused","ph.used","placeholder");
+    set("qg","ph.stores","placeholder"); set("qj","ph.jobs","placeholder"); set("qused","ph.used","placeholder"); set("qcmp","ph.cmp","placeholder");
     set("goalBtn","btn.goal");
     var lb=$("langBtn");
     if(lb){ lb.textContent=(LANG==="en")?(d["btn.langToAr"]||"عربي"):(d["btn.langToEn"]||"English"); lb.title=(LANG==="en"?"العربية":"English"); }
@@ -6306,6 +6329,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   try{ document.documentElement.setAttribute("data-build",BUILD); }catch(e){}
   { var _bd=$("build"); if(_bd){ _bd.setAttribute("dir","ltr"); _bd.style.direction="ltr"; _bd.style.unicodeBidi="isolate"; _bd.textContent="build "+BUILD; _bd.title="رقم البناء"; } }
   state.data={apartments:[],jobs:[],stores:[]};
+  state.jobsState="loading";   /* loading | ok | err — عشان نفرّق «لسه بيحمّل» عن «مفيش وظايف» */
   renderChips(); renderAptFieldChips(); renderApts(); renderTypeChips(); renderRoleChips(); renderJobs(); renderStores(); renderCatChips(); renderOffers();
   load({initial:true,silent:true});
   (function(){
