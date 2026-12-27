@@ -243,7 +243,13 @@
   var open=document.getElementById('ccFiltersBtn');
   if(open) open.onclick=function(){ var w=document.getElementById('ccFilters'); if(!w) return; var vis=w.style.display!=='none'; w.style.display=vis?'none':'block'; open.setAttribute('aria-expanded',vis?'false':'true'); };
   document.querySelectorAll('.tab[data-tab="fashion"]').forEach(function(t){ t.addEventListener('click',function(){ load(); }); });
-  window.addEventListener('aq-lang',function(){ if(LOADED){ render(); activeChips(); cards(); } });
+  window.addEventListener('aq-lang',function(){
+    if(!LOADED) return;
+    render(); activeChips(); cards();
+    /* الترجمة العكسية بتمشي على عقد النص بعد الرسم، فبتسيب الأرقام لاتينية —
+       نعيد الرسم بعدها بمهلة قصيرة عشان الأرقام تطلع من fmt بلغة الواجهة */
+    setTimeout(function(){ try{ render(); cards(); if(CAT) catRender(); }catch(e){} }, 400);
+  });
   if(location.hash==='#fashion') load();
   /* براندات وعروض — من clothes/catalog.json، قسم منفصل تحت الفيد */
   var CAT=null, CATB='all', CATSHOW=60;
