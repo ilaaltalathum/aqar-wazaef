@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1729-9ed6cf";
+  var BUILD = "2026-12-27-1732-d2efab";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -251,6 +251,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   /* رقم + اسم بالعربي الصح: ١ وظيفة / وظيفتين / ٥ وظائف / ١٢ وظيفة */
   var PL_EN={"قطعة":"items","وظيفة":"jobs","مبادرة":"initiatives","عملة":"currencies","عرض":"offers","سنة":"years","خدمة":"services","خبر":"news","إعلان":"listings","إعلان صحي":"health listings","برنامج":"programmes","صيدلية":"pharmacies","جهة":"organisations","حذاء":"pairs","مستشفى":"hospitals","طبيب":"doctors"};
+  /* ليبل شريحة فلتر: من خريطة القسم، وبعدها القاموس لو إنجليزي — طبقة واحدة لكل الفلاتر */
+  function _ml(g,v){
+    var out=(g&&g.map&&g.map[v]!=null)?g.map[v]:v;
+    try{ if(window.__isEn&&window.__isEn()&&window.__tr){ var t=window.__tr(out); if(t&&t!==out) return t; } }catch(e){}
+    return out;
+  }
   function plNum(n,one,two,few,many){
     var t=Math.round(Number(n)||0);
     if(window.__isEn&&window.__isEn()){
@@ -1170,7 +1176,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       row.appendChild(ac);
       keys.forEach(function(v){
         var n=vals[v]||0;
-        var b=el("button","chip"+(JOBF[g.k]===v?" active":""),(g.map[v]||v)+fmt(n));
+        var b=el("button","chip"+(JOBF[g.k]===v?" active":""),_ml(g,v)+fmt(n));
         b.type="button";
         if(!n&&JOBF[g.k]!==v){ b.disabled=true; b.style.opacity=".4"; b.style.cursor="default"; }
         else b.onclick=function(){ JOBF[g.k]=v; renderJobFieldChips(); renderJobs(); };
@@ -2748,7 +2754,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           ac.onclick=function(){ FXF[g.k]="all"; renderFx(); }; row.appendChild(ac);
           keys.forEach(function(v){
             var n=vals[v]||0;
-            var b=el("button","chip"+(FXF[g.k]===v?" active":""),(g.map[v]||v)); b.type="button";
+            var b=el("button","chip"+(FXF[g.k]===v?" active":""),_ml(g,v)); b.type="button";
             b.style.cssText="font-size:12px;padding:4px 7px;min-height:44px";
             b.appendChild(el("span","cnt",String(n)));
             if(!n && FXF[g.k]!==v){ b.disabled=true; b.style.opacity=".45"; }
@@ -4011,7 +4017,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           ac.type="button"; ac.onclick=function(){ INITF[g.k]="all"; renderInitiatives(); }; row.appendChild(ac);
           keys.forEach(function(v){
             var n=vals[v]||0;
-            var b=el("button","chip"+(INITF[g.k]===v?" active":""),(g.map[v]||v)+fmt(n));
+            var b=el("button","chip"+(INITF[g.k]===v?" active":""),_ml(g,v)+fmt(n));
             b.type="button";
             if(!n){ b.disabled=true; b.style.opacity=".45"; b.style.cursor="default"; }
             else b.onclick=function(){ INITF[g.k]=v; renderInitiatives(); };
@@ -4113,7 +4119,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           ac.type="button"; ac.onclick=function(){ HLTHF[g.k]="all"; renderHealth(); }; row.appendChild(ac);
           keys.forEach(function(v){
             var n=vals[v]||0;
-            var b=el("button","chip"+(HLTHF[g.k]===v?" active":""),(g.labelFn?g.labelFn(v):(g.map[v]||v))+fmt(n));
+            var b=el("button","chip"+(HLTHF[g.k]===v?" active":""),(g.labelFn?g.labelFn(v):_ml(g,v))+fmt(n));
             b.type="button";
             if(!n){ b.disabled=true; b.style.opacity=".45"; b.style.cursor="default"; }
             else b.onclick=function(){ HLTHF[g.k]=v; renderHealth(); };
@@ -4182,7 +4188,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           ac.type="button"; ac.onclick=function(){ GSVF[g.k]="all"; renderGovSvc(); }; row.appendChild(ac);
           keys.forEach(function(v){
             var n=vals[v]||0;
-            var b=el("button","chip"+(GSVF[g.k]===v?" active":""),(g.map[v]||v)+fmt(n));
+            var b=el("button","chip"+(GSVF[g.k]===v?" active":""),_ml(g,v)+fmt(n));
             b.type="button";
             if(!n){ b.disabled=true; b.style.opacity=".45"; b.style.cursor="default"; }
             else b.onclick=function(){ GSVF[g.k]=v; renderGovSvc(); };
@@ -4428,7 +4434,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         allChip(row,g.k);
         keys.sort(function(a,b){ return vals[b]-vals[a]; }).forEach(function(v){
           var n=vals[v]||0;
-          var b=el("button","chip"+(COURSEF[g.k]===v?" active":""),(g.map[v]||v)+fmt(n));
+          var b=el("button","chip"+(COURSEF[g.k]===v?" active":""),_ml(g,v)+fmt(n));
           b.type="button";
           if(!n && COURSEF[g.k]!==v){ b.disabled=true; b.style.opacity=".45"; }
           else b.onclick=function(){ COURSEF[g.k]=v; renderCourses(mode); };
