@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.28";
+  var V = "1.29";
 
   var CFG = {
     name: "لاقي",
@@ -1223,9 +1223,12 @@
     else if (/(^|\s)(محل|محلات|تجاري|shop|store)/.test(_q)) wantKind = "shop";
     else if (/(^|\s)(ارض|أرض|اراضي|أراضي|قطعه|قطعة|فدان|land)/.test(_q)) wantKind = "land";
     var excludeRe = null;
-    if (wantKind === "land") excludeRe = /مقبر|مدفن|مصنع|هنجر|مخزن|جراج|شاليه/;
-    else if (wantKind === "apartment") excludeRe = /مقبر|مدفن|مصنع|هنجر|محل تجاري|جراج/;
-    else if (wantKind === "shop") excludeRe = /مقبر|مدفن|شقة|شقق|هنجر/;
+    /* عناوين إنجليزية كتير في نفس الداتا — لازم تستبعد برضه */
+    var EX_CEM = /مقبر|مدفن|cemetery|grave|cemeteries/i;
+    var EX_FAC = /مصنع|هنجر|مخزن|جراج|factory|warehouse|hangar/i;
+    if (wantKind === "land") excludeRe = new RegExp(EX_CEM.source + "|" + EX_FAC.source + "|شاليه|chalet", "i");
+    else if (wantKind === "apartment") excludeRe = new RegExp(EX_CEM.source + "|" + EX_FAC.source + "|محل تجاري", "i");
+    else if (wantKind === "shop") excludeRe = new RegExp(EX_CEM.source + "|شقة|شقق|هنجر", "i");
     var r = searchApts({ area: area, deal: slots.deal, max: slots.max, rooms: slots.rooms, kind: wantKind, excludeRe: excludeRe });
     var blocks = [];
     if (!r.total) {
