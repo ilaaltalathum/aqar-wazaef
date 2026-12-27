@@ -392,3 +392,7 @@ body.wallmode #swall .stile { min-height: 154px; }
 #cartPanel button{min-width:44px!important;min-height:44px!important}
 /* datePop كان بيركب على الجزء السفلي من الهيدر */
 #datePop{top:calc(var(--hdr-h,58px) + 6px)!important}
+/* التاريخ والساعة بنفس مقاس «الفجر» بالحرف على الموبايل */
+@media(max-width:430px){
+  #prayerBar #pbDate,#prayerBar #pbClock,#prayerBar #clockDate,#prayerBar .pbdate,#prayerBar .pbclock{font-size:11px!important;font-weight:800!important}
+}
