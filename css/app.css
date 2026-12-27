@@ -781,6 +781,9 @@ footer .wrap{padding:0 12px}
   /* صف التاريخ/الأذان يختفي مع الهيدر المضغوط بدل ما يفضل معلّق فوق المحتوى */
   header.top#hdr.is-min ~ #prayerBar{display:none!important}
   body:has(header.top#hdr.is-min) #prayerBar{display:none!important}
+  /* تابات القرآن: صف أفقي فوق المحتوى على الديسكتوب بدل عمود جانبي */
+  #qrLevels{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;width:100%!important;height:auto!important;min-height:0!important}
+  #qrLevels>button{position:static!important;float:none!important;width:auto!important;min-width:0!important;max-width:none!important;flex:0 0 auto!important;margin:0!important}
   /* التيكر على نفس عمود الهيدر والمحتوى */
   #tickerBar{width:min(100% - 2rem,1180px)!important;margin-inline:auto!important;border-radius:12px!important}
   /* شبكة البلاطات (الأقسام) على نفس حد الهيدر والمحتوى */
