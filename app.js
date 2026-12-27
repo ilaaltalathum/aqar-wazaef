@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2056-517566";
+  var BUILD = "2026-12-27-2100-8dca95";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1694,10 +1694,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(wholeStore){ bestName="تشتري كله من "+pl.single.store; bestTotal=pl.single.total; }
     var bc=el("div","cartbest");
     bc.appendChild(el("div","lbl","الأوفر"));
-    var big=el("div","big",fmt(bestTotal)+" ج.م"); bc.appendChild(big);
-    bc.appendChild(el("div","sub",bestName+(wholeStore&&DELIVERY[pl.single.store]?(" · توصيل "+ar(DELIVERY[pl.single.store])+" ج.م"):"")));
+    var big=el("div","big",fmt(bestTotal)+((window.__isEn&&window.__isEn())?" EGP":" ج.م")); bc.appendChild(big);
+    bc.appendChild(el("div","sub",bestName+(wholeStore&&DELIVERY[pl.single.store]?((window.__isEn&&window.__isEn())?(" · delivery "+ar(DELIVERY[pl.single.store])+" EGP"):(" · توصيل "+ar(DELIVERY[pl.single.store])+" ج.م")):"")));
     if(pl.single && pl.single.total>pl.split && (pl.single.total-pl.split)>=1){
-      bc.appendChild(el("div","saved","وفّرت "+fmt(pl.single.total-pl.split)+" ج.م عن الشراء كله من متجر واحد"));
+      bc.appendChild(el("div","saved",(window.__isEn&&window.__isEn())?("You save "+fmt(pl.single.total-pl.split)+" EGP versus buying everything from one store"):("وفّرت "+fmt(pl.single.total-pl.split)+" ج.م عن الشراء كله من متجر واحد")));
     }
     p.appendChild(bc);
     p.appendChild(el("div","cartsec","الأصناف ("+ar(cartQty())+")"));
@@ -1729,7 +1729,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     Object.keys(pl.byStore).forEach(function(st){
       var ln=el("div","cartline");
       ln.appendChild(el("span",null,st));
-      ln.appendChild(el("b",null,fmt(pl.byStore[st])+" ج.م"));
+      ln.appendChild(el("b",null,fmt(pl.byStore[st])+((window.__isEn&&window.__isEn())?" EGP":" ج.م")));
       p.appendChild(ln);
     });
     if(pl.missing) p.appendChild(el("div","cartline dim","مفيش سعر لـ"+ar(pl.missing)+" صنف — مش داخل في الحساب"));
@@ -1745,7 +1745,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(f){
       var tot=el("div","tot");
       tot.appendChild(el("span",null,"إجمالي الأصناف"));
-      tot.appendChild(el("b",null,fmt(bestTotal)+" ج.م"));
+      tot.appendChild(el("b",null,fmt(bestTotal)+((window.__isEn&&window.__isEn())?" EGP":" ج.م")));
       f.appendChild(tot);
     }
     arabizeBody();
@@ -1951,6 +1951,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     }
     var url=(o.url||"").trim();
     var linkNote=String(o.linkNote||o.urlNote||"").trim();
+    if(linkNote && window.__isEn&&window.__isEn()){
+      if(/مفيش لينك منتج مباشر/.test(linkNote) && /السعر من صفحة القسم/.test(linkNote)) linkNote="No direct product link on the store page — the price is from the section page";
+      else if(/السعر من صفحة القسم/.test(linkNote)) linkNote="Price from the store section page";
+      else if(/مفيش لينك منتج مباشر/.test(linkNote)) linkNote="No direct product link on the store page";
+    }
     if(url){
       var _enL=(window.__isEn&&window.__isEn())?true:false;
       var lbl = o.sec ? (_enL?"Store section ↗":"القسم في المتجر ↗") : (_enL?"Offer ↗":"العرض ↗");
@@ -1961,7 +1966,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     } else {
       var dbtn=el("button","go off",(window.__isEn&&window.__isEn())?"No direct link — see it on the store":"مفيش لينك مباشر — شوفه على المتجر");
       dbtn.type="button"; dbtn.disabled=true; dbtn.setAttribute("aria-disabled","true");
-      dbtn.title=linkNote||"مفيش لينك منتج مباشر على صفحة المتجر";
+      dbtn.title=linkNote||((window.__isEn&&window.__isEn())?"No direct product link on the store page":"مفيش لينك منتج مباشر على صفحة المتجر");
       acts.appendChild(dbtn);
     }
     r.appendChild(acts);
@@ -2079,7 +2084,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(qq) pool=pool.filter(function(o){ return hit(o.item,qq)||hit(o.store,qq); });
     var cats={}; pool.forEach(function(o){ if(o.category) cats[o.category]=(cats[o.category]||0)+1; });
     var keys=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a];});
-    var items=[{k:"all",label:"كل الفئات",n:pool.length}].concat(keys.map(function(k){return {k:k,label:k,n:cats[k]};}));
+  var CAT_EN={"ملابس": "Clothing", "clothes": "Clothing", "بقالة": "Groceries", "مكونات طبخ": "Cooking ingredients", "ألبان وأجبان": "Dairy & cheese", "مشروبات": "Drinks", "إلكترونيات": "Electronics", "مراتب وأثاث": "Mattresses & furniture", "منظفات": "Cleaning products", "shoes": "Shoes", "سناكس وحلويات": "Snacks & sweets", "accessories": "Accessories", "عناية شخصية": "Personal care", "مستلزمات منزل": "Household supplies", "خضار وفاكهة": "Fruit & vegetables", "دواجن ولحوم": "Poultry & meat", "شاي": "Tea", "زيوت طعام": "Cooking oil", "معلبات": "Canned goods", "مكرونة ونودلز": "Pasta & noodles", "بيض": "Eggs", "زيوت": "Oils", "أرز": "Rice", "صابون": "Soap", "سكر ومحليات": "Sugar & sweeteners", "منظفات منزلية": "Household cleaners", "أطفال": "Baby", "فرع": "Branch", "مخبوزات": "Bakery", "تونة": "Tuna", "ألبان": "Dairy", "سكر": "Sugar", "أجهزة منزلية": "Home appliances", "مجمدات": "Frozen", "أسماك": "Fish", "مياه": "Water", "فول": "Fava beans", "سناكس ومشروبات": "Snacks & drinks", "بقوليات": "Legumes", "أطعمة طازجة": "Fresh food", "عصائر": "Juices", "عصير": "Juice", "أجبان": "Cheeses", "مكرونة": "Pasta", "شاي ومشروبات ساخنة": "Tea & hot drinks", "جبن": "Cheese", "لحوم وأسماك ومجمدات": "Meat, fish & frozen", "ألبان وأجبان وبيض": "Dairy, cheese & eggs", "مشروبات ساخنة": "Hot drinks", "أدوات مطبخ": "Kitchen tools", "شاشات وتلفزيونات": "TVs & screens", "موبايلات": "Mobile phones", "عروض كازيون": "Kazyon offers", "لابتوبات": "Laptops"};
+  function catEn(k){ if(!(window.__isEn&&window.__isEn())) return k; return CAT_EN[String(k||'').trim()]||k; }
+    var items=[{k:"all",label:((window.__isEn&&window.__isEn())?"All categories":"كل الفئات"),n:pool.length}].concat(keys.map(function(k){return {k:k,label:catEn(k),n:cats[k]};}));
     items.forEach(function(it){
       var b=el("button","chip"+(state.cat===it.k?" active":""),it.label);
       b.type="button"; b.appendChild(el("span","cnt",String(it.n)));
