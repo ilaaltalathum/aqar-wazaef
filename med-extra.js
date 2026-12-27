@@ -8,7 +8,7 @@
     retail_chain:'سلسلة صيدليات', state_owned_distributor:'موزع مملوك للدولة'
   };
   var PUB_AR={yes:'بيتعامل مع الجمهور', no:'بالفاتورة — للصيدليات'};
-  var CONF_AR={official_regulator:'مصدر رسمي', official_site:'مصدر رسمي', third_party_directory:'دليل تجاري'};
+  var CONF_AR={official_regulator:'مصدر رسمي — هيئة', official_association:'مصدر رسمي — جمعية', official_site:'مصدر رسمي', third_party_directory:'دليل تجاري'};
 
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function has(v){ return v!==null && v!==undefined && String(v).trim()!==''; }
@@ -82,6 +82,11 @@
       if(F.s!=='all' && (w.confidence||'')!==F.s) return false;
       return true;
     });
+    var gaps=document.getElementById('whGaps');
+    if(gaps && !gaps.__set && window.__WH_META && window.__WH_META.coverage_gaps){
+      gaps.textContent='مفيش دليل منشور في: '+window.__WH_META.coverage_gaps.join(' · ');
+      gaps.__set=1;
+    }
     var cnt=document.getElementById('whCount');
     if(cnt) cnt.textContent=rows.length+' مخزن من '+DATA.length;
     if(!rows.length){ box.appendChild(el('div','whempty','مفيش مخازن بالفلاتر دي.')); return; }
@@ -111,6 +116,7 @@
 
   function load(){
     if(DATA) return;
+    fetch('warehouses-meta.json?v='+(window.BUILD||'')).then(function(r){ return r.ok?r.json():null; }).then(function(m){ window.__WH_META=m; }).catch(function(){});
     fetch('warehouses.json?v='+(window.BUILD||'')).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
       .then(function(j){ DATA=Array.isArray(j)?j:(j.items||[]); build(); render(); })
       .catch(function(){ ERR='1'; render(); });
