@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2257-37d319";
+  var BUILD = "2026-12-27-2300-b42984";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5226,9 +5226,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   /* مقدمة «نفسي»: عنصر ثابت في HTML — بنعيد تطبيق اللغة عليه بعد أي رسم (كان بيفضل عربي في EN) */
   function __applyNafsiIntro(){
     try{
-      var el=document.getElementById("nafsiIntro"); if(!el) return;
-      var t=(LANG==="en")?el.getAttribute("data-en"):el.getAttribute("data-ar");
-      if(t && el.textContent!==t) el.textContent=t;
+      /* كل عنصر في تاب «نفسي» عنده data-ar/data-en — المقدمة والكروت والأزرار */
+      var host=document.getElementById("panel-nafsi")||document;
+      var nodes=host.querySelectorAll("[data-ar][data-en]");
+      [].forEach.call(nodes,function(el){
+        var t=(LANG==="en")?el.getAttribute("data-en"):el.getAttribute("data-ar");
+        if(t && el.textContent!==t) el.textContent=t;
+      });
     }catch(e){}
   }
   window.__applyNafsiIntro=__applyNafsiIntro;
