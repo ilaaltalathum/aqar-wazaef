@@ -10,7 +10,7 @@
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0311-3b0e1c";
+  var BUILD = "2026-12-27-0314-d9eefe";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2464,6 +2464,11 @@
           oc2.hidden=false;
           oc2.textContent = window.__isEn()? ("Loading "+fmt(catTotal)+" of "+fmt((typeof COUNTS.offers==="number"?COUNTS.offers:catTotal))+(drawnN<catTotal?(" · showing "+fmt(drawnN)+" — pick a store or filter"):"")) : ("بتحمّل "+fmt(catTotal)+" من "+fmt((typeof COUNTS.offers==="number"?COUNTS.offers:catTotal))+(drawnN<catTotal?(" · بتشوف "+fmt(drawnN)+" — اختار متجر أو فلتر"):""));
         }
+        try{ var _vr=window.__OFFERS_VERIFIED; if(_vr){ var _sp=document.createElement("span");
+          _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px";
+          _sp.textContent=fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر";
+          oc2.appendChild(_sp); } }catch(e){}
+
       }
     }
     if(typeof refreshClearButtons==="function") refreshClearButtons();
