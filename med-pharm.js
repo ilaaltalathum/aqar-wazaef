@@ -31,7 +31,9 @@
     else b.appendChild(el('span','phb2','مواعيد مش معروفة'));
     if(NEAR && has(r.lat)) b.appendChild(el('span','phb2','~'+dist(r).toFixed(1)+' كم'));
     c.appendChild(b);
-    if(has(r.source_url)){ var s=document.createElement('a'); s.className='phsrc'; s.href=r.source_url; s.target='_blank'; s.rel='noopener nofollow'; s.textContent='المصدر'; c.appendChild(s); }
+    if(has(r.source_url)){ var s=document.createElement('a'); s.className='phsrc'; s.href=r.source_url; s.target='_blank'; s.rel='noopener nofollow';
+      var _h=''; try{ _h=new URL(r.source_url).hostname.replace(/^www\./,''); }catch(e){ _h=''; }
+      s.textContent=(window.__isEn&&window.__isEn()?'Source: ':'المصدر: ')+(_h||'OpenStreetMap'); c.appendChild(s); }
     return c;
   }
   function render(){

@@ -46,6 +46,40 @@ if src2 == src and build_id not in src:
     print('FAIL: BUILD غير موجود في index.html'); sys.exit(1)
 import re as _re
 try:
+    # إحصاءات دليل الصيدليات من ملفات السجلات نفسها — index.json ما يفضلش متأخر عن الداتا
+    try:
+        _pi_path = 'pharm/index.json'
+        _pi = json.load(io.open(_pi_path, encoding='utf-8'))
+        _pi_dirty = False
+        for _c0 in (_pi.get('countries') or []):
+            _f = 'pharm/' + (_c0.get('file') or ('pharmacies_' + str(_c0.get('cc', '')).lower() + '.json'))
+            if not os.path.exists(_f):
+                continue
+            try:
+                _d0 = json.load(io.open(_f, encoding='utf-8'))
+            except Exception:
+                continue
+            _recs = _d0.get('records') or []
+            if not _recs:
+                continue
+            _names = sorted({r.get('admin1') for r in _recs if r.get('admin1')})
+            _vals = {
+                'records': len(_recs),
+                'with_phone': sum(1 for r in _recs if r.get('phone') not in (None, '')),
+                'with_address': sum(1 for r in _recs if r.get('address') not in (None, '')),
+                'open_24h': sum(1 for r in _recs if r.get('open_24h') is True),
+                'admin1_count': len(_names),
+                'admin1_names': _names,
+            }
+            for _k, _v in _vals.items():
+                if _c0.get(_k) != _v:
+                    _c0[_k] = _v
+                    _pi_dirty = True
+        if _pi_dirty:
+            json.dump(_pi, io.open(_pi_path, 'w', encoding='utf-8'), ensure_ascii=False)
+            print('BUILD pharm/index.json stats refreshed')
+    except Exception as _e:
+        print('pharm index refresh skipped:', _e)
     _c = json.load(io.open('counts.json', encoding='utf-8'))
     # أعداد مشتقة من الداتا نفسها — مش أرقام مكتوبة بالإيد
     try:
