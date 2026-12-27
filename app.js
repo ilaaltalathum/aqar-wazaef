@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1700-75b5c2";
+  var BUILD = "2026-12-27-1703-1c81f7";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6028,6 +6028,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     });
   }
   function goTab(name){
+    if(name==='clothes') name='fashion';   /* بانل واحد للملابس */
     var btn=document.querySelector('.tab[data-tab="'+name+'"]');
     if(btn) btn.click();
   }
@@ -6039,6 +6040,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   document.querySelectorAll(".tab").forEach(function(t){
     t.onclick=function(){
       state.tab=t.getAttribute("data-tab");
+      if(state.tab==="clothes") state.tab="fashion";   /* توحيد بانل الملابس */
       try{ document.body.classList.remove("wallmode"); document.documentElement.removeAttribute("data-home"); var _sw=document.getElementById("swall"); if(_sw){ _sw.hidden=true; _sw.style.display="none"; } }catch(e){}
       document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x===t);});
       document.querySelectorAll('section[id^="panel-"]').forEach(function(pn){ pn.hidden = (pn.id !== "panel-"+state.tab); });
