@@ -2,6 +2,21 @@
 (function(){
   var root=document.getElementById('panel-fashion'); if(!root) return;
   var DATA=null, LOADED=false, SHOWN=60;
+  var FEED={on:false,index:null,files:[],next:0,per:1000};
+  var CATNORM={'ملابس':'clothes','clothes':'clothes','تيشيرت':'clothes','قميص':'clothes','بنطلون':'clothes','فستان':'clothes','جاكيت':'clothes','أحذية':'shoes','shoes':'shoes','شنط':'bags','bags':'bags','إكسسوارات':'accessories','accessories':'accessories'};
+  function catNorm(c){ return CATNORM[String(c||'').trim()]||'other'; }
+  function norm(o){
+    return {t:o.title||'', p:o.price, pb:o.was, d:(o.disc!=null?Math.round(Number(o.disc)):null),
+      u:o.url, s:o.shop, sn:o.shopLabel||o.shop, b:String(o.brand||''), ba:o.brand_ar||'',
+      g:o.gender||'unisex', c:catNorm(o.cat), z:(o.size?[String(o.size)]:[]), im:(o.images&&o.images[0])||''};
+  }
+  function feedNext(){
+    if(FEED.next>=FEED.files.length) return Promise.resolve(false);
+    var f=FEED.files[FEED.next], b=encodeURIComponent(document.documentElement.getAttribute('data-build')||'');
+    return fetch('clothes/feed/'+f.file+'?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ if(!j||!j.items) return false; j.items.forEach(function(it){ DATA.offers.push(norm(it)); }); FEED.next++; return true; })
+      .catch(function(){ return false; });
+  }
   var F={g:'all',c:'all',b:'all',s:'all',sz:'all',pr:'all',d:'all'};
   var PR=[['0-500',0,500],['500-1000',500,1000],['1000-2000',1000,2000],['2000-5000',2000,5000],['5000-',5000,1e12]];
   var DS=[10,20,30,40,50];
@@ -22,7 +37,7 @@
   function pass(o,skip){
     if(F.g!=='all'&&o.g!==F.g) return false;
     if(F.c!=='all'&&o.c!==F.c) return false;
-    if(F.b!=='all'&&String(o.b||'')!==F.b) return false;
+    if(F.b!=='all'){ if(F.b==='none'){ if(o.b) return false; } else if(String(o.b||'')!==F.b) return false; }
     if(F.s!=='all'&&o.s!==F.s) return false;
     if(skip!=='pr'&&F.pr!=='all'){ var r=PR.filter(function(x){return x[0]===F.pr;})[0]; if(r){ var p=Number(o.p); if(!(p>=r[1]&&p<r[2])) return false; } }
     if(skip!=='d'&&F.d!=='all'){ var dmin=Number(F.d); if(!(Number(o.d||0)>=dmin)) return false; }
@@ -76,10 +91,13 @@
       chip(T('شنط','Bags'),N.c.bags||0,F.c==='bags',function(){F.c='bags';paint();}),
       chip(T('إكسسوارات','Accessories'),N.c.accessories||0,F.c==='accessories',function(){F.c='accessories';paint();})
     ]);
-    var bs=DATA.brands.filter(function(b){ return (N.b[String(b.id)]||0)>0 || String(F.b)===String(b.id); })
-      .sort(function(a,b){ return (N.b[String(b.id)]||0)-(N.b[String(a.id)]||0); }).slice(0,60);
     var bchips=[chip(T('الكل','All'),null,F.b==='all',function(){F.b='all';paint();})];
-    bs.forEach(function(b){ bchips.push(chip(isEn()?(b.en||b.ar):(b.ar||b.en),N.b[String(b.id)]||0,String(F.b)===String(b.id),function(){F.b=String(b.id);paint();})); });
+    if(FEED.on&&DATA.brandTotals&&DATA.brandTotals.without_brand){
+      bchips.push(chip(T('من غير براند','No brand'),DATA.brandTotals.without_brand,F.b==='none',function(){F.b='none';paint();}));
+    }
+    var bs=DATA.brands.filter(function(b){ return FEED.on ? (Number(b.count)||0)>0 : ((N.b[String(b.id)]||0)>0 || String(F.b)===String(b.id)); })
+      .sort(function(a,b){ return (Number(b.count)||0)-(Number(a.count)||0); }).slice(0,45);
+    bs.forEach(function(b){ bchips.push(chip(isEn()?(b.en||b.ar):(b.ar||b.en),FEED.on?(Number(b.count)||0):(N.b[String(b.id)]||0),String(F.b)===String(b.id),function(){F.b=String(b.id);paint();})); });
     group(host,T('البراند','Brand'),bchips);
     var ss=DATA.stores.filter(function(s){ return (N.s[s.k]||0)>0 || F.s===s.k; })
       .sort(function(a,b){ return (N.s[b.k]||0)-(N.s[a.k]||0); }).slice(0,40);
@@ -112,7 +130,7 @@
     Object.keys(F).forEach(function(k){
       if(!F[k]||F[k]==='all') return;
       any=true;
-      var lab=(labels[k]&&labels[k][F[k]])||(k==='b'&&(brandOf(F.b)||{}).ar)||(k==='s'&&(storeOf(F.s)||{}).ar)||F[k];
+      var lab=(labels[k]&&labels[k][F[k]])||(k==='b'&&(F.b==='none'?T('من غير براند','No brand'):(brandOf(F.b)||{}).ar))||(k==='s'&&(storeOf(F.s)||{}).ar)||F[k];
       var b=el('button','chip on',lab+' ✕'); b.type='button';
       b.onclick=function(){ F[k]='all'; paint(); };
       host.appendChild(b);
@@ -125,7 +143,8 @@
     var list=DATA.offers.filter(function(o){ return pass(o); });
     list.sort(function(a,b){ return (b.d||0)-(a.d||0); });
     var meta=document.getElementById('ccMeta');
-    if(meta) meta.textContent=T('بتشوف ','Showing ')+fmt(Math.min(SHOWN,list.length))+T(' من ',' of ')+fmt(list.length)+T(' عرض',' offers');
+    var _tot=(list.length<DATA.offers.length)?list.length:((FEED.on&&DATA.total)?DATA.total:list.length);
+    if(meta) meta.textContent=T('بتشوف ','Showing ')+fmt(Math.min(SHOWN,list.length))+T(' من ',' of ')+fmt(_tot)+T(' عرض',' offers');
     host.innerHTML='';
     list.slice(0,SHOWN).forEach(function(o){
       var c=el('article','card ccc');
@@ -149,20 +168,39 @@
     });
     if(!list.length) host.appendChild(el('div','empty',T('مفيش عروض بالفلاتر دي','No offers match these filters')));
     var more=document.getElementById('ccMore');
-    if(more){ more.hidden=list.length<=SHOWN; }
+    if(more){ more.hidden = (list.length<=SHOWN) && !(FEED.on && FEED.next<FEED.files.length); }
   }
   function paint(){ writeURL(); render(); activeChips(); cards(); }
   function load(){
     if(LOADED) return Promise.resolve();
     var b=encodeURIComponent(document.documentElement.getAttribute('data-build')||'');
-    return fetch('clothes/catalog.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
-      .then(function(j){ if(!j) throw 0; DATA=j; LOADED=true; readURL(); paint(); })
+    return fetch('clothes/feed/index.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
+      .then(function(ix){
+        if(!ix||!ix.files||!ix.files.length) throw 0;
+        FEED.on=true; FEED.index=ix; FEED.files=ix.files; FEED.next=0; FEED.per=ix.per_file||1000;
+        DATA={offers:[],brands:(ix.brands||[]).map(function(x){ return {id:x.id,ar:x.label_ar,en:x.label,count:x.count}; }),
+          stores:(ix.shops||[]).map(function(s){ return {k:s.key,ar:s.key,en:s.key,count:s.count,ok:false}; }),
+          total:ix.total||0, brandTotals:ix.brand_counts_total||{}};
+        return feedNext().then(function(){ if(!DATA.offers.length) throw 0; SHOWN=FEED.per; LOADED=true; readURL(); paint(); });
+      })
+      .catch(function(){
+        return fetch('clothes/catalog.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
+          .then(function(j){ if(!j) throw 0; FEED.on=false; DATA=j; LOADED=true; readURL(); paint(); });
+      })
       .catch(function(){ var h=document.getElementById('ccBody'); if(h) h.innerHTML='<div class="empty">'+(isEn()?'Clothes catalogue is loading…':'كتالوج الملابس بيحمّل…')+'</div>'; });
   }
   var btn=document.getElementById('ccMore');
-  if(btn) btn.onclick=function(){ SHOWN+=60; cards(); };
+  if(btn) btn.onclick=function(){
+    var self=this;
+    if(FEED.on && SHOWN>=DATA.offers.length && FEED.next<FEED.files.length){
+      self.disabled=true;
+      feedNext().then(function(ok){ self.disabled=false; if(ok){ SHOWN=DATA.offers.length; render(); cards(); } });
+      return;
+    }
+    SHOWN+= (FEED.on?FEED.per:60); cards();
+  };
   var clr=document.getElementById('ccClear');
-  if(clr) clr.onclick=function(){ ['g','c','b','s','sz','pr','d'].forEach(function(k){ F[k]='all'; }); SHOWN=60; paint(); };
+  if(clr) clr.onclick=function(){ ['g','c','b','s','sz','pr','d'].forEach(function(k){ F[k]='all'; }); SHOWN=(FEED.on?FEED.per:60); paint(); };
   var open=document.getElementById('ccFiltersBtn');
   if(open) open.onclick=function(){ var w=document.getElementById('ccFilters'); if(!w) return; var vis=w.style.display!=='none'; w.style.display=vis?'none':'block'; open.setAttribute('aria-expanded',vis?'false':'true'); };
   document.querySelectorAll('.tab[data-tab="fashion"]').forEach(function(t){ t.addEventListener('click',function(){ load(); }); });
