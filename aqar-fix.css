@@ -414,3 +414,7 @@ input.fxr1,input.fxr2,.fxrow input,.fxrow select{min-height:44px!important}
 #islBackBtn{min-height:44px!important;min-width:44px!important}
 /* الإسكان: الوصف كان مقصوص (scrollHeight 114 مقابل clientHeight 67) */
 #panel-housing p.desc,#housingBody p.desc,.housingcard p.desc{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;max-height:none!important}
+
+/* 2026-12-28: شرايط التمرير الأفقية كانت ظاهرة تحت شرائح الفلاتر (٣ صفوف في التبرعات) */
+.chips,.fxquick,#dnSecs,#dnFilters,#cmpChips,#cmpStoreChips,#pchChips{scrollbar-width:none!important;-ms-overflow-style:none!important}
+.chips::-webkit-scrollbar,.fxquick::-webkit-scrollbar,#dnSecs::-webkit-scrollbar,#dnFilters::-webkit-scrollbar,#cmpChips::-webkit-scrollbar,#cmpStoreChips::-webkit-scrollbar,#pchChips::-webkit-scrollbar{display:none!important;height:0!important;width:0!important}
