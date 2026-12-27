@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0344-0117e3";
+  var BUILD = "2026-12-27-0346-79b178";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5996,6 +5996,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     btn.onclick=function(){ var n=host.querySelectorAll(".fgroup").length; btn.textContent="كل الفلاتر ("+fmt(n)+")"; document.body.classList.add("fsheet"); };
     if(back) back.onclick=function(){ document.body.classList.remove("fsheet"); };
   })();
+  function wireUsedSort(){
+    var sel=$("usedSort"); if(!sel||sel._wired) return; sel._wired=1;
+    try{ sel.value=localStorage.getItem("aq_sort_used")||"default"; }catch(e){}
+    sel.onchange=function(){
+      try{ localStorage.setItem("aq_sort_used",this.value); }catch(e){}
+      try{ if(typeof loadUsedStatic==="function") loadUsedStatic(); }catch(e){}
+    };
+  }
+  wireUsedSort();
   loadRemote(); loadAptGal(); loadOffersMeta();
   setInterval(function(){load({silent:true});}, 12*60*60*1000);
   setInterval(tickRel, 60*1000); /* تحديث تلقائي مرتين في اليوم */
