@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1531-9e1fa3";
+  var BUILD = "2026-12-27-1538-36e1c1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2890,7 +2890,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       });
       host.innerHTML="";
       var head=el("div","storehead");
-      head.appendChild(el("div","storename","تغيّر السعر — "+(pick==="gold21"?"عيار ٢١":(pick==="gold24"?"عيار ٢٤":"الدولار"))));
+      head.appendChild(el("div","storename",(window.__isEn&&window.__isEn())?("Price change — "+(pick==="gold21"?"21K":(pick==="gold24"?"24K":"USD"))):("تغيّر السعر — "+(pick==="gold21"?"عيار ٢١":(pick==="gold24"?"عيار ٢٤":"الدولار")))));
       var srcTxt = pts.length? (pts[pts.length-1].source||"") : "";
       head.appendChild(el("span","badge",srcTxt.indexOf("isagha")>=0?"آي صاغة":(srcTxt?"goldinegypt":"—")));
       host.appendChild(head);
@@ -3119,7 +3119,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           if(c2.minP!==null&&c2.maxP!==null) rng=(c2.minP===c2.maxP)?fmtMoney(c2.minP):("من "+fmtMoney(c2.minP)+" لـ "+fmtMoney(c2.maxP));
           else rng="السعر مش منشور";
           c.appendChild(el("div","price",rng));
-          c.appendChild(el("div","cmpt",fmt(c2.count)+" عرض في السوق"+(c2.wt!==null?(" · "+arD(String(c2.wt))+" جم"):"")+(c2.karat?(" · عيار "+arD(c2.karat)):"")));
+          var _enM=(window.__isEn&&window.__isEn());
+          c.appendChild(el("div","cmpt",fmt(c2.count)+(_enM?" offers in market":" عرض في السوق")+(c2.wt!==null?((_enM?" · ":" · ")+(_enM?fmt(c2.wt):arD(String(c2.wt)))+(_enM?" EGP":" جم")):"")+(c2.karat?((_enM?" · ":" · عيار ")+(_enM?String(c2.karat)+"K":arD(c2.karat))):"")));
           if(c2.sample){ var sl=el("a","go alt","أمثلة الأسعار ↗"); sl.href=c2.sample; sl.target="_blank"; sl.rel="noopener nofollow"; c.appendChild(sl); }
         } else if(c2.kind==="ounce"){
           c.appendChild(el("div","price",arD(Number(c2.usd).toFixed(2))+" دولار"));
@@ -4952,7 +4953,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     document.documentElement.dir=(LANG==="en"?"ltr":"rtl");
     try{ if(!AR2EN) buildLit(); translateDom(LANG); }catch(e){ console.error("i18n dom",e); }
     try{ if(LANG==="en"){ translateUiBits(); toLatinDigits(); enStaticFix(); } }catch(e){}
-    try{ window.__fxFreshRun&&window.__fxFreshRun(); window.__fxCalcRun&&window.__fxCalcRun(); }catch(e){}
+    try{ window.__fxFreshRun&&window.__fxFreshRun(); window.__fxCalcRun&&window.__fxCalcRun(); window.__fxCalcLabels&&window.__fxCalcLabels(); }catch(e){}
     /* التحميل البارد: المحتوى بيترسم بعد الترجمة — نعيد التطبيق مرتين بعد الرسم */
     if(LANG==="en"){
       [1200,3500].forEach(function(ms){ setTimeout(function(){ try{ translateDom("en"); translateUiBits(); toLatinDigits(); enStaticFix(); }catch(e){} }, ms); });

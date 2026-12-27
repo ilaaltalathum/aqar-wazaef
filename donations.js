@@ -5,6 +5,15 @@
   function isEn(){ return !!(window.__isEn&&window.__isEn()); }
   var TYPE_EN={'جمعية خيرية':'Charity','مؤسسة خيرية':'Charity foundation','دار أيتام':'Orphanage','جمعية تنموية':'Development association','جمعية شرعية':'Sharia association','منصة وطنية':'National platform','مؤسسة':'Foundation','جمعية':'Association','هيئة':'Authority','مبادرة':'Initiative','وقف':'Endowment','الهلال الأحمر':'Red Crescent','الاتحاد':'Union','مؤسسة تنموية':'Development foundation'};
   function T(a,e){ return isEn()?e:a; }
+  /* اسم الدولة من كود ISO، مش من النص العربي: عربي في AR وإنجليزي في EN */
+  var CO_CC={};
+  var COUNTRY_AR={SA:'السعودية',BH:'البحرين',EG:'مصر',KW:'الكويت',OM:'عُمان',AE:'الإمارات',JO:'الأردن',YE:'اليمن',QA:'قطر',LY:'ليبيا',PS:'فلسطين',SY:'سوريا',MA:'المغرب',LB:'لبنان',SD:'السودان',MR:'موريتانيا',IQ:'العراق',TN:'تونس',DZ:'الجزائر',SO:'الصومال',KM:'جزر القمر',DJ:'جيبوتي'};
+  var COUNTRY_EN={SA:'Saudi Arabia',BH:'Bahrain',EG:'Egypt',KW:'Kuwait',OM:'Oman',AE:'UAE',JO:'Jordan',YE:'Yemen',QA:'Qatar',LY:'Libya',PS:'Palestine',SY:'Syria',MA:'Morocco',LB:'Lebanon',SD:'Sudan',MR:'Mauritania',IQ:'Iraq',TN:'Tunisia',DZ:'Algeria',SO:'Somalia',KM:'Comoros',DJ:'Djibouti'};
+  function countryLabel(co){
+    var cc=CO_CC[co]||'';
+    if(!cc) return co;
+    return isEn() ? (COUNTRY_EN[cc]||co) : (COUNTRY_AR[cc]||co);
+  }
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function cnt(n){ var s=el('span','cnt'); s.setAttribute('dir','ltr'); s.textContent=String(n); return s; }
   function copy(v,btn){
@@ -111,7 +120,8 @@
         all.onclick=function(){ F[key]='all'; SHOWN=60; render(); }; row.appendChild(all);
         keys.sort(function(a,b){ return obj[b]-obj[a]; }).forEach(function(k){
           var b=el('button','chip'+(F[key]===k?' active':'')); b.type='button';
-          var lb=el('span','lbl',T(k,TYPE_EN[k]||k)); lb.setAttribute('dir','rtl'); b.appendChild(lb);
+          var _lt=(key==='co')?countryLabel(k):T(k,TYPE_EN[k]||k);
+          var lb=el('span','lbl',_lt); lb.setAttribute('dir',isEn()?'ltr':'rtl'); b.appendChild(lb);
           b.appendChild(cnt(obj[k]));
           if(!obj[k]&&F[key]!==k){ b.disabled=true; b.style.opacity='.45'; }
           else b.onclick=function(){ F[key]=k; SHOWN=60; render(); };
@@ -159,6 +169,7 @@
         try{ var _dw=(j.meta&&j.meta.dw_domains)||[]; var _hid=0;
           /* dok:false = الموقع وقع — الجهة تفضل معروضة ومعاها «الموقع مش متاح» */
           j.entities=(j.entities||[]).filter(function(e){ return true; });
+          try{ j.entities.forEach(function(e){ if(e.cc&&e.co&&!CO_CC[e.co]) CO_CC[e.co]=e.cc; }); }catch(e){}
           window.__dnHidden=_hid; }catch(_x){}
         DATA=j; LOADED=true; render();
         try{ var t=document.querySelector('.stile[data-skey="donations"] .scnt'); if(t) t.textContent=String(j.entities.length); }catch(e){} })
