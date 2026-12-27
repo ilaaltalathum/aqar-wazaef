@@ -2820,7 +2820,7 @@
    "price": 32999.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/oppo-reno16f-5g-8-256-white/p/686361?offer=offer_carrefour_&sid=DEFAULT&sellerId=0000",
    "urlNote": "",
@@ -2828,7 +2828,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T20:16:00+02:00"
   },
   {
    "item": "سماعات أذن إيترين لاسلكية حقيقية جوي 3، مفتوحة من الأمام - رمادي - HPA0F",
@@ -2836,7 +2838,7 @@
    "price": 709.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/wireless-earbuds/etrain-tws-wireless-joy3-gry-hpa0f/p/685268?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2844,7 +2846,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T20:16:00+02:00"
   },
   {
    "item": "مكرونة مرمرية إيطاليانو - 400جم",
@@ -10387,5 +10391,5 @@
    "readAt": "2026-12-27T14:15:00+02:00"
   }
  ],
- "updated": "2026-12-27T17:15:00+02:00"
+ "updated": "2026-12-27T20:16:00+02:00"
 }

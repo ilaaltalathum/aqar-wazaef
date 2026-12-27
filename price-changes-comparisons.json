@@ -1,0 +1,20 @@
+{
+ "readAt": "2026-12-27T20:15:00+02:00",
+ "refreshed": 35,
+ "total": 35,
+ "missing": [],
+ "changes": [
+  {
+   "item": "دريا دقيق ممتاز للبيتزا والمخبوزات 1 كجم",
+   "store": "نون مينتس",
+   "old": 30.75,
+   "new": 45.25,
+   "pct": 47.2,
+   "size": 1000.0,
+   "unitLabel": "ج.م/100 جم",
+   "oldUnit": 3.08,
+   "newUnit": 4.52,
+   "clearedFlag": null
+  }
+ ]
+}

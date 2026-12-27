@@ -2104,5 +2104,14 @@
   "pct": -10.1,
   "file": "2S EGYPT.json",
   "url": "https://www.2segypt.com/products/نايت-شيرت-حريمى-قصير-نص-كم-3"
+ },
+ {
+  "store": "نون مينتس",
+  "item": "دريا دقيق ممتاز للبيتزا والمخبوزات 1 كجم",
+  "before": 30.75,
+  "after": 45.25,
+  "pct": 47.2,
+  "file": "price-changes-comparisons.json",
+  "url": ""
  }
 ]
