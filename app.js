@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1351-241371";
+  var BUILD = "2026-12-27-1354-c996b9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5157,10 +5157,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         while((n=w.nextNode())){
           var v=n.nodeValue||""; var k=v.trim(); if(!k) continue;
           var out=null;
-          if(map[k]) out=map[k];
-          if(!out){ var k2=k.replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); if(map[k2]) out=map[k2]; }
-          else if(/^عيار\s*[0-9٠-٩]+$/.test(k)) out="Karat "+k.replace(/^عيار\s*/,"").replace(/[٠-٩]/g,function(c){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(c)); });
-          else if(/^مثال:/.test(k)) out="e.g. "+k.replace(/^مثال:\s*/,"").replace(/[٠-٩]/g,function(c){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(c)); }).replace(/\u066B/g,".");
+          if(/^عيار\s*[0-9٠-٩]+$/.test(k)){
+            out=k.replace(/^عيار\s*/,"").replace(/[٠-٩]/g,function(c){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(c)); })+"K";
+          }
+          else if(/^مثال:/.test(k)){
+            out="e.g. "+k.replace(/^مثال:\s*/,"").replace(/[٠-٩]/g,function(c){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(c)); }).replace(/\u066B/g,".");
+          }
+          else if(map[k]) out=map[k];
+          else { var k2=k.replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); if(map[k2]) out=map[k2]; }
           if(out!==null && out!==k) n.nodeValue=v.replace(k,out);
         }
       });
