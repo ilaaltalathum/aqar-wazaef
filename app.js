@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1527-c88766";
+  var BUILD = "2026-12-27-1531-9e1fa3";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4952,6 +4952,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     document.documentElement.dir=(LANG==="en"?"ltr":"rtl");
     try{ if(!AR2EN) buildLit(); translateDom(LANG); }catch(e){ console.error("i18n dom",e); }
     try{ if(LANG==="en"){ translateUiBits(); toLatinDigits(); enStaticFix(); } }catch(e){}
+    try{ window.__fxFreshRun&&window.__fxFreshRun(); window.__fxCalcRun&&window.__fxCalcRun(); }catch(e){}
     /* التحميل البارد: المحتوى بيترسم بعد الترجمة — نعيد التطبيق مرتين بعد الرسم */
     if(LANG==="en"){
       [1200,3500].forEach(function(ms){ setTimeout(function(){ try{ translateDom("en"); translateUiBits(); toLatinDigits(); enStaticFix(); }catch(e){} }, ms); });
