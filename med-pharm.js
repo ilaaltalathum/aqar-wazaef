@@ -3,6 +3,8 @@
   var IDX=null, CUR=null, CC='EG', CACHE={}, SHOWN=60, Q='', A1='all', H24=false, NEAR=null;
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function has(v){return v!==null&&v!==undefined&&String(v).trim()!=='';}
+  function isEn(){ return !!(window.__isEn&&window.__isEn()); }
+  function T(a,e){ return isEn()?e:a; }
   function num(n){try{return Number(n).toLocaleString('ar-EG');}catch(e){return String(n);}}
   function recs(){ return (CUR&&CUR.records)||[]; }
   function filtered(){
@@ -25,10 +27,10 @@
     if(has(r.address)) c.appendChild(el('div','phaddr',r.address));
     var b=el('div','phb');
     if(has(r.phone)){ var a=document.createElement('a'); a.className='phbtn'; a.href='tel:'+String(r.phone).replace(/[^\d+]/g,''); a.textContent='☎ '+r.phone; b.appendChild(a); }
-    else b.appendChild(el('span','phno','مفيش رقم متاح'));
-    if(r.open_24h===true) b.appendChild(el('span','phb2 ph24','٢٤ ساعة'));
-    else if(r.open_24h===false) b.appendChild(el('span','phb2','مواعيد معروفة'));
-    else b.appendChild(el('span','phb2','مواعيد مش معروفة'));
+    else b.appendChild(el('span','phno',T('مفيش رقم متاح','No phone available')));
+    if(r.open_24h===true) b.appendChild(el('span','phb2 ph24',T('٢٤ ساعة','24h')));
+    else if(r.open_24h===false) b.appendChild(el('span','phb2',T('مواعيد معروفة','Hours known')));
+    else b.appendChild(el('span','phb2',T('مواعيد مش معروفة','Hours unknown')));
     if(NEAR && has(r.lat)) b.appendChild(el('span','phb2','~'+dist(r).toFixed(1)+' كم'));
     c.appendChild(b);
     if(has(r.source_url)){ var s=document.createElement('a'); s.className='phsrc'; s.href=r.source_url; s.target='_blank'; s.rel='noopener nofollow';
@@ -41,17 +43,17 @@
     box.innerHTML='';
     var note=document.getElementById('phNote');
     if(CUR && CUR.meta && note) note.textContent=CUR.meta.coverage_note||'';
-    if(!CUR){ box.appendChild(el('div','phempty','بيتحمّل…')); return; }
+    if(!CUR){ box.appendChild(el('div','phempty',T('بيتحمّل…','Loading…'))); return; }
     var rows=filtered();
     var cnt=document.getElementById('phCount');
     if(cnt){ var _ph=rows.filter(function(r){ return has(r.phone); }).length;
-      cnt.textContent=num(rows.length)+' صيدلية · تليفون متاح لـ '+num(_ph); }
-    if(!rows.length){ box.appendChild(el('div','phempty','مفيش صيدليات مطابقة للفلاتر.')); return; }
+      cnt.textContent=isEn()?(num(rows.length)+' pharmacies · phone for '+num(_ph)):(num(rows.length)+' صيدلية · تليفون متاح لـ '+num(_ph)); }
+    if(!rows.length){ box.appendChild(el('div','phempty',T('مفيش صيدليات مطابقة للفلاتر.','No pharmacies match these filters.'))); return; }
     var g=el('div','phlist');
     rows.slice(0,SHOWN).forEach(function(r){ g.appendChild(card(r)); });
     box.appendChild(g);
     if(rows.length>SHOWN){
-      var m=el('button','phmore','شوف '+num(Math.min(60,rows.length-SHOWN))+' كمان');
+      var m=el('button','phmore',isEn()?('Show '+num(Math.min(60,rows.length-SHOWN))+' more'):('شوف '+num(Math.min(60,rows.length-SHOWN))+' كمان'));
       m.type='button'; m.onclick=function(){ SHOWN+=60; render(); };
       box.appendChild(m);
     }
@@ -60,7 +62,7 @@
     var sel=document.getElementById('phA1');
     if(sel){
       sel.innerHTML='';
-      var o0=document.createElement('option'); o0.value='all'; o0.textContent='كل المحافظات'; sel.appendChild(o0);
+      var o0=document.createElement('option'); o0.value='all'; o0.textContent=T('كل المحافظات','All governorates'); sel.appendChild(o0);
       var c=(IDX&&IDX.countries||[]).filter(function(x){return x.cc===CC;})[0]||{};
       var names=(c.admin1_names)||(CUR&&CUR.meta&&CUR.meta.admin1_names)||[];
       names.forEach(function(n){ var o=document.createElement('option'); o.value=n; o.textContent=n; sel.appendChild(o); });
@@ -71,12 +73,12 @@
     CC=cc; SHOWN=60; NEAR=null;
     var box=document.getElementById('phBody');
     if(CACHE[cc]){ CUR=CACHE[cc]; buildFilters(); render(); return; }
-    CUR=null; if(box){ box.innerHTML=''; box.appendChild(el('div','phempty','بيتحمّل…')); }
+    CUR=null; if(box){ box.innerHTML=''; box.appendChild(el('div','phempty',T('بيتحمّل…','Loading…'))); }
     var c=(IDX.countries||[]).filter(function(x){return x.cc===cc;})[0];
     var file=(c&&c.file)||('pharmacies_'+cc.toLowerCase()+'.json');
     fetch('pharm/'+file+'?v='+(window.BUILD||'')).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
       .then(function(j){ CACHE[cc]=j; CUR=j; buildFilters(); render(); })
-      .catch(function(){ if(box){ box.innerHTML=''; box.appendChild(el('div','phempty','البيانات مش راضية تنزل. جرّب تاني.')); } });
+      .catch(function(){ if(box){ box.innerHTML=''; box.appendChild(el('div','phempty',T('البيانات مش راضية تنزل. جرّب تاني.','Data did not load. Try again.'))); } });
   }
   function msg(t){ var m=document.getElementById('phNearMsg'); if(m){ m.textContent=t||''; m.hidden=!t; } }
   function near(){
@@ -113,7 +115,7 @@
           sel.addEventListener('change',function(){ loadCountry(sel.value); });
         }
         loadCountry('EG');
-      }).catch(function(){ var b=document.getElementById('phBody'); if(b){ b.innerHTML=''; b.appendChild(el('div','phempty','البيانات مش راضية تنزل. جرّب تاني.')); } });
+      }).catch(function(){ var b=document.getElementById('phBody'); if(b){ b.innerHTML=''; b.appendChild(el('div','phempty',T('البيانات مش راضية تنزل. جرّب تاني.','Data did not load. Try again.'))); } });
     var q=document.getElementById('phQ');
     if(q) q.addEventListener('input',function(){ Q=q.value.trim(); SHOWN=60; render(); });
     var a=document.getElementById('phA1'); if(a) a.addEventListener('change',function(){ A1=a.value; SHOWN=60; render(); });
