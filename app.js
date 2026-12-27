@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1725-7d6a08";
+  var BUILD = "2026-12-27-1729-9ed6cf";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -756,7 +756,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       row.appendChild(allChip);
       keys.forEach(function(v){
         var n=vals[v]||0;
-        var lbl=(v==="__null")?"مش معلن":(g.map[v]||(g.k==="down"?(v==="has"?"فيه مقدم":v):(g.k==="rooms"?v+" غرف":v)));
+        var _enF=(window.__isEn&&window.__isEn());
+        var _enMap={yes:"Yes",no:"No",unknown:"Not stated"};
+        var lbl=(v==="__null")?(_enF?"Not stated":"مش معلن"):((_enF&&_enMap[v])?_enMap[v]:(g.map[v]||(g.k==="down"?(v==="has"?"فيه مقدم":v):(g.k==="rooms"?v+" غرف":v))));
         var b=el("button","chip"+(APTF[g.k]===v?" active":""),window.__tr(lbl)+" "+(window.__isEn()?Number(n).toLocaleString("en-US"):fmt(n)));
         b.type="button";
         if(!n){ b.disabled=true; b.style.opacity=".45"; b.style.cursor="default"; }
@@ -4353,7 +4355,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(x.apply_url){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); attachDeadBadge(c,x.apply_url); }
         box.appendChild(c);
       });
-      var mm=$("housingMeta"); if(mm) mm.textContent=window.__C(items.length,allH.length,"{n} إعلانات معروضة من {total}","{n} of {total} listings shown")+" · المصدر: "+(j.source||"");
+      var mm=$("housingMeta"); if(mm) mm.textContent=window.__C(items.length,allH.length,"{n} إعلانات معروضة من {total}","{n} of {total} listings shown")+((window.__isEn&&window.__isEn())?" · Source: ":" · المصدر: ")+(j.source||"");
       TABTOTAL.housing=allH.length;
       arabize(box);
     }).catch(function(e){ try{ window.__HOUSERR=String((e&&e.stack)||e).slice(0,400); }catch(_){} box.innerHTML='<div class="empty">'+window.__loadingText('مفيش بيانات إسكان متاحة دلوقتي.')+'</div>'; });
@@ -5695,11 +5697,16 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       i.src=(/[^\x00-\x7F]/.test(_src)?encodeURI(_src):_src);
       i.onerror=function(){ this.style.display="none"; if(im && !im.textContent) im.textContent="💊"; };
       im.appendChild(i);
-    } else { im.textContent="💊"; }
+    } else { im.textContent="💊"; im.title="مفيش صورة متاحة من المصدر"; im.setAttribute("aria-label","مفيش صورة متاحة من المصدر"); }
     c.appendChild(im);
     var info=el("div","medinfo");
     var nm=el("div","medname",it.name_ar||it.name_en||"");
     info.appendChild(nm);
+    if(!_src){
+      var _ni=el("div","mednoimg",(window.__isEn&&window.__isEn())?"No image available from the source":"مفيش صورة متاحة من المصدر");
+      _ni.style.cssText="font-size:.58rem;opacity:.55;margin:1px 0 0";
+      info.appendChild(_ni);
+    }
     var sub=[];
     if(it.company) sub.push(it.company);
     if(it.form) sub.push(it.form);

@@ -1,308 +1,329 @@
 {
-  "country": "EG",
-  "currency": "EGP",
-  "generated_at": "2026-12-27",
-  "count": 29534,
-  "with_image": 6768,
-  "with_price": 29533,
-  "with_active": 24686,
-  "changed": 1,
-  "changed_dated": 0,
-  "changed_undated": 1,
-  "groups": [
-    {
-      "key": "أخرى",
-      "count": 9373
-    },
-    {
-      "key": "أدوية الأطفال",
-      "count": 12
-    },
-    {
-      "key": "ألبان وأغذية طبية",
-      "count": 262
-    },
-    {
-      "key": "الأورام",
-      "count": 444
-    },
-    {
-      "key": "الأورام والمناعة",
-      "count": 68
-    },
-    {
-      "key": "التخسيس",
-      "count": 166
-    },
-    {
-      "key": "الحساسية والجهاز التنفسي",
-      "count": 1163
-    },
-    {
-      "key": "الروماتيزم والمفاصل",
-      "count": 179
-    },
-    {
-      "key": "السكري",
-      "count": 562
-    },
-    {
-      "key": "الصحة النفسية والأعصاب",
-      "count": 1353
-    },
-    {
-      "key": "العظام والفيتامينات",
-      "count": 87
-    },
-    {
-      "key": "العناية النسائية",
-      "count": 314
-    },
-    {
-      "key": "العناية بالبشرة",
-      "count": 2599
-    },
-    {
-      "key": "العناية بالشعر",
-      "count": 980
-    },
-    {
-      "key": "العناية بالفم",
-      "count": 231
-    },
-    {
-      "key": "العيون",
-      "count": 205
-    },
-    {
-      "key": "القلب والضغط",
-      "count": 1353
-    },
-    {
-      "key": "الكوليسترول والدهون",
-      "count": 363
-    },
-    {
-      "key": "المسالك",
-      "count": 68
-    },
-    {
-      "key": "المعدة والقولون",
-      "count": 1142
-    },
-    {
-      "key": "تطعيمات",
-      "count": 67
-    },
-    {
-      "key": "فيتامينات ومكملات",
-      "count": 3667
-    },
-    {
-      "key": "كورتيزون",
-      "count": 169
-    },
-    {
-      "key": "محاليل",
-      "count": 194
-    },
-    {
-      "key": "مساج وعلاج طبيعي",
-      "count": 532
-    },
-    {
-      "key": "مستلزمات طبية",
-      "count": 7
-    },
-    {
-      "key": "مسكنات وخوافض حرارة",
-      "count": 1376
-    },
-    {
-      "key": "مضاد حيوي",
-      "count": 1884
-    },
-    {
-      "key": "مضاد فطريات",
-      "count": 324
-    },
-    {
-      "key": "مضاد فيروسات",
-      "count": 250
-    },
-    {
-      "key": "مطهرات",
-      "count": 140
-    }
-  ],
-  "forms": [
-    {
-      "key": "amp",
-      "count": 835
-    },
-    {
-      "key": "cap",
-      "count": 3598
-    },
-    {
-      "key": "cream",
-      "count": 2612
-    },
-    {
-      "key": "drops",
-      "count": 1026
-    },
-    {
-      "key": "eff_tab",
-      "count": 9
-    },
-    {
-      "key": "emulsion",
-      "count": 19
-    },
-    {
-      "key": "gel",
-      "count": 1295
-    },
-    {
-      "key": "inhaler",
-      "count": 54
-    },
-    {
-      "key": "lotion",
-      "count": 563
-    },
-    {
-      "key": "lozenge",
-      "count": 61
-    },
-    {
-      "key": "oint",
-      "count": 280
-    },
-    {
-      "key": "other",
-      "count": 3147
-    },
-    {
-      "key": "patch",
-      "count": 55
-    },
-    {
-      "key": "powder",
-      "count": 115
-    },
-    {
-      "key": "sachet",
-      "count": 1150
-    },
-    {
-      "key": "serum",
-      "count": 269
-    },
-    {
-      "key": "shampoo",
-      "count": 501
-    },
-    {
-      "key": "solution",
-      "count": 706
-    },
-    {
-      "key": "spray",
-      "count": 729
-    },
-    {
-      "key": "supp",
-      "count": 197
-    },
-    {
-      "key": "susp",
-      "count": 679
-    },
-    {
-      "key": "syrup",
-      "count": 1522
-    },
-    {
-      "key": "tab",
-      "count": 8660
-    },
-    {
-      "key": "vial",
-      "count": 1452
-    }
-  ],
-  "sources": [
-    {
-      "field": "الاسم والمادة الفعالة والشركة والباركود والاستخدامات",
-      "name": "eg-drugs (GitHub, CC-BY-4.0)",
-      "url": "https://github.com/mahmoudfalous/eg-drugs",
-      "snapshot": "2026-10-30"
-    },
-    {
-      "field": "السعر الحالي والتوفر والصورة",
-      "name": "Chefaa — كتالوج صيدلية أونلاين (واجهة بحث عامة)",
-      "url": "https://www.chefaa.com/eg-ar",
-      "snapshot": "2026-12-26"
-    },
-    {
-      "field": "سعر معلن في تقرير صحفي (مصدر ثانوي)",
-      "name": "اليوم السابع (تقرير صحفي)",
-      "url": "https://www.youm7.com/story/2026/12/25/%D8%A8%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%82%D8%A7%D8%A6%D9%85%D8%A9-37-%D9%85%D8%B3%D8%AA%D8%AD%D8%B6%D8%B1%D8%A7-%D8%AF%D9%88%D8%A7%D8%A6%D9%8A%D8%A7-%D8%AE%D9%81%D8%B6%D8%AA-%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%A1-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%D9%87%D8%A7/7668177",
-      "snapshot": "2026-12-25",
-      "note": "خبر صحفي غير موثق مباشرة من EDA؛ التاريخ تاريخ النشر لا تاريخ نفاذ السعر."
-    },
-    {
-      "field": "التحقق من التسجيل الرسمي",
-      "name": "Egyptian Drug Database (EDA)",
-      "url": "https://eservices.edaegypt.gov.eg/EDASearch/SearchRegDrugs.aspx",
-      "note": "بحث برمز تحقق يدوي، غير قابل للسحب الآلي"
-    }
-  ],
-  "notes": [
-    "كل سعر معاه مصدره وتاريخه ظاهرين (price_source_ar + price_label_ar). سعر Chefaa تاريخه اليوم، وسعر الكتالوج تاريخه ٣٠ أكتوبر ٢٠٢٦ ومش بيتعرض كسعر النهاردة.",
-    "الصورة بتتشال لو مقاسها أو تركيزها أو شكلها الدوائي مش مطابق لاسم الصنف، أو لو كانت صورة عامة/بديلة.",
-    "تاريخ التغيير الفعلي غير متاح للـ38 مقارنة؛ change_date فارغ وfirst_seen يسجل أول رصد فقط. لا تعرض تاريخ التقرير الصحفي كتاريخ نفاذ.",
-    "تاريخ نشر خبر التخفيض ليس تاريخ نفاذ السعر؛ خبر Youm7 منفصل عن سجل الأسعار ولا يملأ price_prev.",
-    "سجل الأسعار append-only ويقارن المصدر نفسه فقط. حتى 2026-12-27 يوجد صنف واحد فقط له قراءتان مختلفتان من Chefaa."
-  ],
-  "price_sources": [
-    {
-      "key": "eg-drugs",
-      "label": "كتالوج مجتمعي على GitHub (eg-drugs)",
-      "date": "2026-10-30",
-      "count": 22527
-    },
-    {
-      "key": "chefaa",
-      "label": "سعر السوق (Chefaa)",
-      "date": "2026-12-26",
-      "count": 5429
-    },
-    {
-      "key": "chefaa",
-      "label": "سعر السوق (Chefaa)",
-      "date": "2026-12-27",
-      "count": 1540
-    },
-    {
-      "key": "press",
-      "label": "خفض معلن في تقرير صحفي، غير موثق مباشرة من EDA",
-      "date": "2026-12-25",
-      "count": 37
-    }
-  ],
-  "rows_before_merge": 29538,
-  "merged_duplicates": 4,
-  "price_source_provenance_note": "مصدر 22,527 سعرًا هو ملف eg-drugs المجتمعي على GitHub، وليس قائمة أسعار رسمية من EDA. الـ37 الأخرى تخفيضات معلنة في خبر صحفي وغير موثقة مباشرة من EDA، ولا تدخل في سجل المقارنة أو price_prev.",
-  "price_date_min": "2026-10-30",
-  "price_date_common": "2026-10-30",
-  "price_recent_count": 6969,
-  "price_dated_count": 29533,
-  "price_recent_pct": 24,
-  "price_date_recent_pct": 24,
-  "country_ar": "مصر",
-  "with_current_price": 6969,
-  "reported_only_price_count": 37
+ "country": "EG",
+ "currency": "EGP",
+ "generated_at": "2026-12-27",
+ "count": 29534,
+ "with_image": 6769,
+ "with_price": 29533,
+ "with_active": 24686,
+ "changed": 1,
+ "changed_dated": 0,
+ "changed_undated": 1,
+ "groups": [
+  {
+   "key": "أخرى",
+   "count": 9373
+  },
+  {
+   "key": "أدوية الأطفال",
+   "count": 12
+  },
+  {
+   "key": "ألبان وأغذية طبية",
+   "count": 262
+  },
+  {
+   "key": "الأورام",
+   "count": 444
+  },
+  {
+   "key": "الأورام والمناعة",
+   "count": 68
+  },
+  {
+   "key": "التخسيس",
+   "count": 166
+  },
+  {
+   "key": "الحساسية والجهاز التنفسي",
+   "count": 1163
+  },
+  {
+   "key": "الروماتيزم والمفاصل",
+   "count": 179
+  },
+  {
+   "key": "السكري",
+   "count": 562
+  },
+  {
+   "key": "الصحة النفسية والأعصاب",
+   "count": 1353
+  },
+  {
+   "key": "العظام والفيتامينات",
+   "count": 87
+  },
+  {
+   "key": "العناية النسائية",
+   "count": 314
+  },
+  {
+   "key": "العناية بالبشرة",
+   "count": 2599
+  },
+  {
+   "key": "العناية بالشعر",
+   "count": 980
+  },
+  {
+   "key": "العناية بالفم",
+   "count": 231
+  },
+  {
+   "key": "العيون",
+   "count": 205
+  },
+  {
+   "key": "القلب والضغط",
+   "count": 1353
+  },
+  {
+   "key": "الكوليسترول والدهون",
+   "count": 363
+  },
+  {
+   "key": "المسالك",
+   "count": 68
+  },
+  {
+   "key": "المعدة والقولون",
+   "count": 1142
+  },
+  {
+   "key": "تطعيمات",
+   "count": 67
+  },
+  {
+   "key": "فيتامينات ومكملات",
+   "count": 3667
+  },
+  {
+   "key": "كورتيزون",
+   "count": 169
+  },
+  {
+   "key": "محاليل",
+   "count": 194
+  },
+  {
+   "key": "مساج وعلاج طبيعي",
+   "count": 532
+  },
+  {
+   "key": "مستلزمات طبية",
+   "count": 7
+  },
+  {
+   "key": "مسكنات وخوافض حرارة",
+   "count": 1376
+  },
+  {
+   "key": "مضاد حيوي",
+   "count": 1884
+  },
+  {
+   "key": "مضاد فطريات",
+   "count": 324
+  },
+  {
+   "key": "مضاد فيروسات",
+   "count": 250
+  },
+  {
+   "key": "مطهرات",
+   "count": 140
+  }
+ ],
+ "forms": [
+  {
+   "key": "amp",
+   "count": 835
+  },
+  {
+   "key": "cap",
+   "count": 3598
+  },
+  {
+   "key": "cream",
+   "count": 2612
+  },
+  {
+   "key": "drops",
+   "count": 1026
+  },
+  {
+   "key": "eff_tab",
+   "count": 9
+  },
+  {
+   "key": "emulsion",
+   "count": 19
+  },
+  {
+   "key": "gel",
+   "count": 1295
+  },
+  {
+   "key": "inhaler",
+   "count": 54
+  },
+  {
+   "key": "lotion",
+   "count": 563
+  },
+  {
+   "key": "lozenge",
+   "count": 61
+  },
+  {
+   "key": "oint",
+   "count": 280
+  },
+  {
+   "key": "other",
+   "count": 3147
+  },
+  {
+   "key": "patch",
+   "count": 55
+  },
+  {
+   "key": "powder",
+   "count": 115
+  },
+  {
+   "key": "sachet",
+   "count": 1150
+  },
+  {
+   "key": "serum",
+   "count": 269
+  },
+  {
+   "key": "shampoo",
+   "count": 501
+  },
+  {
+   "key": "solution",
+   "count": 706
+  },
+  {
+   "key": "spray",
+   "count": 729
+  },
+  {
+   "key": "supp",
+   "count": 197
+  },
+  {
+   "key": "susp",
+   "count": 679
+  },
+  {
+   "key": "syrup",
+   "count": 1522
+  },
+  {
+   "key": "tab",
+   "count": 8660
+  },
+  {
+   "key": "vial",
+   "count": 1452
+  }
+ ],
+ "sources": [
+  {
+   "field": "الاسم والمادة الفعالة والشركة والباركود والاستخدامات",
+   "name": "eg-drugs (GitHub, CC-BY-4.0)",
+   "url": "https://github.com/mahmoudfalous/eg-drugs",
+   "snapshot": "2026-10-30"
+  },
+  {
+   "field": "السعر الحالي والتوفر والصورة",
+   "name": "Chefaa — كتالوج صيدلية أونلاين (واجهة بحث عامة)",
+   "url": "https://www.chefaa.com/eg-ar",
+   "snapshot": "2026-12-26"
+  },
+  {
+   "field": "سعر معلن في تقرير صحفي (مصدر ثانوي)",
+   "name": "اليوم السابع (تقرير صحفي)",
+   "url": "https://www.youm7.com/story/2026/12/25/%D8%A8%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%82%D8%A7%D8%A6%D9%85%D8%A9-37-%D9%85%D8%B3%D8%AA%D8%AD%D8%B6%D8%B1%D8%A7-%D8%AF%D9%88%D8%A7%D8%A6%D9%8A%D8%A7-%D8%AE%D9%81%D8%B6%D8%AA-%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%A1-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%D9%87%D8%A7/7668177",
+   "snapshot": "2026-12-25",
+   "note": "خبر صحفي غير موثق مباشرة من EDA؛ التاريخ تاريخ النشر لا تاريخ نفاذ السعر."
+  },
+  {
+   "field": "التحقق من التسجيل الرسمي",
+   "name": "Egyptian Drug Database (EDA)",
+   "url": "https://eservices.edaegypt.gov.eg/EDASearch/SearchRegDrugs.aspx",
+   "note": "بحث برمز تحقق يدوي، غير قابل للسحب الآلي"
+  }
+ ],
+ "notes": [
+  "كل سعر معاه مصدره وتاريخه ظاهرين (price_source_ar + price_label_ar). سعر Chefaa تاريخه اليوم، وسعر الكتالوج تاريخه ٣٠ أكتوبر ٢٠٢٦ ومش بيتعرض كسعر النهاردة.",
+  "الصورة بتتشال لو مقاسها أو تركيزها أو شكلها الدوائي مش مطابق لاسم الصنف، أو لو كانت صورة عامة/بديلة.",
+  "تاريخ التغيير الفعلي غير متاح للـ38 مقارنة؛ change_date فارغ وfirst_seen يسجل أول رصد فقط. لا تعرض تاريخ التقرير الصحفي كتاريخ نفاذ.",
+  "تاريخ نشر خبر التخفيض ليس تاريخ نفاذ السعر؛ خبر Youm7 منفصل عن سجل الأسعار ولا يملأ price_prev.",
+  "سجل الأسعار append-only ويقارن المصدر نفسه فقط. حتى 2026-12-27 يوجد صنف واحد فقط له قراءتان مختلفتان من Chefaa."
+ ],
+ "price_sources": [
+  {
+   "key": "eg-drugs",
+   "label": "كتالوج مجتمعي على GitHub (eg-drugs)",
+   "date": "2026-10-30",
+   "count": 22527
+  },
+  {
+   "key": "chefaa",
+   "label": "سعر السوق (Chefaa)",
+   "date": "2026-12-26",
+   "count": 5429
+  },
+  {
+   "key": "chefaa",
+   "label": "سعر السوق (Chefaa)",
+   "date": "2026-12-27",
+   "count": 1540
+  },
+  {
+   "key": "press",
+   "label": "خفض معلن في تقرير صحفي، غير موثق مباشرة من EDA",
+   "date": "2026-12-25",
+   "count": 37
+  }
+ ],
+ "rows_before_merge": 29538,
+ "merged_duplicates": 4,
+ "price_source_provenance_note": "مصدر 22,527 سعرًا هو ملف eg-drugs المجتمعي على GitHub، وليس قائمة أسعار رسمية من EDA. الـ37 الأخرى تخفيضات معلنة في خبر صحفي وغير موثقة مباشرة من EDA، ولا تدخل في سجل المقارنة أو price_prev.",
+ "price_date_min": "2026-10-30",
+ "price_date_common": "2026-10-30",
+ "price_recent_count": 6969,
+ "price_dated_count": 29533,
+ "price_recent_pct": 24,
+ "price_date_recent_pct": 24,
+ "country_ar": "مصر",
+ "with_current_price": 6969,
+ "reported_only_price_count": 37,
+ "image_coverage": {
+  "rows": 29534,
+  "with_image": 6769,
+  "pct": 22.9,
+  "eg_rows": 27613,
+  "eg_with_image": 5019,
+  "eg_pct": 18.2,
+  "sa_rows": 9161,
+  "sa_with_image": 0,
+  "source": "chefaa",
+  "image_base": "https://cdn.chefaa.com/public/uploads/products/"
+ },
+ "image_policy_ar": "الصورة بتتعرض بس لو الاسم والجرعة والشكل وعدد العبوة متطابقين مع المنتج اللي الصورة بتاعته. غير كده الكارت بيقول «مفيش صورة متاحة من المصدر» بدل مربع فاضي.",
+ "image_gap_note_ar": "٢٢٬٥٩٥ صف مصري بلا صورة، وأغلبهم أصناف مش موجودة في كتالوج Chefaa أصلًا (مستورد/موقوف/بديل). يعني الفجوة في المصدر نفسه مش في السكربت: خرّيطة Chefaa العامة ٤٬٧٢٩ منتج، سحبنا منها ٣٦٤ صفحة ولقينا مطابقة واحدة بس، والمنتجات الدوائية اللي طلعت كانت عندها صور أصلًا.",
+ "saudi_images_note_ar": "السعودية: SFDA مش بتنشر صور رسمية — القسم بيعرض أيقونة ومش بيوعد بحاجة مش موجودة.",
+ "name_conflict": {
+  "count": 191,
+  "flag": "name_conflict",
+  "policy_ar": "تعارض جرعة بين الاسم العربي والإنجليزي → الصنف مستبعد من أي مقارنة سعر لحد ما الاسم يتصلح من مصدر التسجيل.",
+  "file": "name-conflicts-2026-12-27.csv"
+ }
 }
