@@ -32,6 +32,14 @@ src = io.open('index.html', encoding='utf-8').read()
 h = hashlib.sha1((src + commit + now.isoformat()).encode('utf-8')).hexdigest()[:6]
 build_id = now.strftime('%Y-%m-%d-%H%M') + '-' + h
 src2 = re.sub(r'var BUILD = "[^"]*";', 'var BUILD = "%s";' % build_id, src, count=1)
+# الملفات الخارجية اللي فيها BUILD لازم تتحدّث برضه (app.js اتطلّع من index.html)
+import glob as _g
+for _f in _g.glob('app*.js'):
+    _t = io.open(_f, encoding='utf-8').read()
+    _n = re.sub(r'var BUILD = "[^"]*";', 'var BUILD = "%s";' % build_id, _t)
+    if _n != _t:
+        io.open(_f, 'w', encoding='utf-8').write(_n)
+        print('BUILD updated in', _f)
 # data-build على وسم <html> — كل الكود اللي بيبستر ملفات البيانات بيقراه من هنا
 src2 = re.sub(r'<html([^>]*?)>', lambda m: '<html' + (m.group(1) if 'data-build' not in m.group(1) else re.sub(r'\s*data-build="[^"]*"', '', m.group(1))) + ' data-build="' + build_id + '">', src2, count=1)
 if src2 == src and build_id not in src:
