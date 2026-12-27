@@ -139,7 +139,7 @@
       if(m.querySelector('.islClear')) return;
       var b=document.createElement('button'); b.type='button'; b.className='qr-btn islClear';
       b.style.cssText='min-height:40px;margin:0 0 8px;font-weight:900';
-      b.textContent=T('مسح الفلاتر','Clear filters');
+      b.textContent=T('امسح الفلاتر','Clear filters');
       b.onclick=function(){
         try{ document.querySelectorAll('#islSec-'+k+' .chip.on, #islSec-'+k+' .chip.active, #islSec-'+k+' .qr-chip[aria-pressed="true"]').forEach(function(c){ c.classList.remove('on'); c.classList.remove('active'); });
           var all=document.querySelector('#islSec-'+k+' [data-cat="all"], #islSec-'+k+' [data-a="all"], #islSec-'+k+' .chip');

@@ -114,7 +114,7 @@
     if(tag==='input'||tag==='textarea'||tag==='select'||t.isContentEditable) return;
     e.preventDefault(); e.stopImmediatePropagation(); goBack();
   },true);
-  /* ---------- «مسح الفلاتر» لأذكار وأدعية ---------- */
+  /* ---------- «امسح الفلاتر» لأذكار وأدعية ---------- */
   function addClear(){
     [['adhkar','adWrap'],['doaa','islSec-doaa']].forEach(function(pair){
       var host=document.getElementById(pair[1]); if(!host) return;
@@ -122,7 +122,7 @@
       if(host.querySelector('.islClear')) return;
       var b=document.createElement('button'); b.type='button'; b.className='chip islClear';
       b.style.cssText='min-height:40px;margin:0 0 8px;font-weight:900';
-      b.textContent=T('مسح الفلاتر','Clear filters');
+      b.textContent=T('امسح الفلاتر','Clear filters');
       b.onclick=function(){
         try{
           var all=chips.querySelector('button');

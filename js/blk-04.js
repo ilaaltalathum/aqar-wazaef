@@ -607,7 +607,7 @@
     var meta=box("duaMeta");
     var ar2=function(v){ return String(v).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); };
     var fixName=window.fixName||function(v){ return String(v==null?"":v).replace(/_+/g," ").replace(/\s+/g," ").trim(); };
-    if(meta) meta.textContent=ar2(list.length)+" دعاء"+(visDup?" · و"+ar2(visDup)+" مكررين في «أذكار»":"");
+    if(meta) meta.textContent=ar2(list.length)+" دعاء"+(visDup?" · و"+ar2(visDup)+" منهم في «أذكار»":"");
     var mergedCount=0, fullCount=0;
     list.forEach(function(x){ var i=DUAS.indexOf(x); if(DUP[i]) mergedCount++; else fullCount++; });
     window.AQ_DUAS_STATS={visible:list.length,total:DUAS.length,merged:mergedCount,full:fullCount};
