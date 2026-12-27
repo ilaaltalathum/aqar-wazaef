@@ -1,6 +1,19 @@
 import json,io,sys,os
 AQ=os.path.dirname(os.path.abspath(__file__))+'/'
-d=json.load(io.open(AQ+'offers.json',encoding='utf-8'))
+# offers.json الجذر اتشال (٢٧ م.ب) — البوابة بتقرا الفهرس + ملفات المتاجر
+_idx=json.load(io.open(AQ+'offers/index.json',encoding='utf-8'))
+_st=_idx if isinstance(_idx,list) else _idx.get('stores',[])
+d={'updated':(None if isinstance(_idx,list) else _idx.get('updated')),'stores':[]}
+for _s in _st:
+    _f=str(_s.get('file') or '')
+    _o=[]
+    try:
+        if _f:
+            _sub=json.load(io.open(AQ+_f,encoding='utf-8'))
+            _o=_sub.get('offers') or []
+    except Exception:
+        _o=[]
+    d['stores'].append({'name':_s.get('name'),'offers':_o})
 KEYWORDS=["أرز","لبن","مرتبة","سرير","زبادي","شاي","سكر","زيت","حفاضات","شامبو"]
 def norm(s):
     s=str(s or '').lower()
