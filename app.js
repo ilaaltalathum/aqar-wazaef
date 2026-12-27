@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1010-f3afc1";
+  var BUILD = "2026-12-27-1012-658b75";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5647,9 +5647,18 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     else if(!q) rows.sort(function(a,b){ return (b.popularity||0)-(a.popularity||0); });
     var cnt=$("medCount"), meta=$("medMeta");
     if(cnt) cnt.textContent=(q? fmt(rows.length)+" نتيجة" : "بتشوف "+fmt(Math.min(MEDF.shown,rows.length))+" من "+fmt(rows.length))+" · الكتالوج "+fmt((MED_META&&MED_META.count)||total)+" صنف";
-    var _ccName=(MED_CC==="SA")?"السعودية":((MED_CC==="EG")?"مصر":((MED_META&&MED_META.country_ar)||"مصر"));
-    if(meta) meta.textContent=(MED_META? ("الدولة: "+_ccName+" · المصادر: كتالوج ٣٠ أكتوبر · Chefaa · الفهرس: "+seenLabel(MED_META.generated_at)
-      +(MED_META.price_date_min?(" · الأسعار: من "+seenLabel(MED_META.price_date_min)+" · "+fmt(MED_META.price_recent_pct||0)+"٪ محدّثة خلال أسبوع"):"")) : "");
+    /* الهيدر كله من داتا الدولة المختارة: الدولة · المصادر بنسبها · تاريخ الفهرس · أقدم سعر */
+    var _ccName=(MED_META&&MED_META.country_ar)||((MED_CC==="SA")?"السعودية":"مصر");
+    if(meta){
+      var _srcs=(MED_META&&MED_META.price_sources)||[];
+      var _srcTxt=_srcs.map(function(x){ return x.label+(x.pct<100?(" ("+fmt(x.pct)+"٪)"):""); }).join(" · ");
+      var _parts=["الدولة: "+_ccName];
+      if(_srcTxt) _parts.push("المصادر: "+_srcTxt);
+      if(MED_META&&MED_META.generated_at) _parts.push("الفهرس: "+seenLabel(MED_META.generated_at));
+      if(MED_META&&MED_META.price_date_min){ _parts.push("أقدم سعر: "+seenLabel(MED_META.price_date_min)); _parts.push(fmt(MED_META.price_date_recent_pct||0)+"٪ محدّثة خلال أسبوع"); }
+      else _parts.push("تاريخ السعر: غير متاح");
+      meta.textContent=_parts.join(" · ");
+    }
     box.innerHTML="";
     if(!rows.length){ box.innerHTML='<div class="empty">مفيش نتايج'+(q?' لـ«'+q+'»':"")+' — جرّب كلمة تانية.</div>'; return; }
     if(q && !MED_LINKS && !MED_LINKS_P){
