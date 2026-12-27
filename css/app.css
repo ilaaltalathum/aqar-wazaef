@@ -1249,7 +1249,7 @@ html[data-clock-skin="11"],html[data-clock-skin="13"] .clkdate{color:#9fb9bd}
 html[data-clock-skin="11"],html[data-clock-skin="13"] .clkface{width:240px;height:240px}
 #skRing{display:none}
 #skRing text{font-family:inherit;font-weight:800}
-</style>
+
 /* ديسكتوب: الوقت والتاريخ نص عادي في شريط الصلاة، من غير مربعات — وزر تشغيل الأذان يتشال (الموبايل زي ما هو) */
 @media(min-width:768px){
   #prayerBar #pbClock,#prayerBar #clockDate,#prayerBar #pbDate{
@@ -1259,3 +1259,4 @@ html[data-clock-skin="11"],html[data-clock-skin="13"] .clkface{width:240px;heigh
   #prayerBar #pbClock:hover,#prayerBar #pbDate:hover,#prayerBar #clockDate:hover{background:transparent!important}
   #prayerBar #pbPlay,#prayerBar #adhanGo{display:none!important}
 }
+</style>
