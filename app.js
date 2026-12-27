@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1736-d0c7bc";
+  var BUILD = "2026-12-27-1737-0b5133";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3739,8 +3739,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(it.desc && it.desc.trim() && it.desc.trim()!==(it.title||"").trim() && it.desc.indexOf("مش متاح")<0){
           var dsc2=el("div","odesc",it.desc.trim());
           dsc2.style.cssText="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.5";
-          var more2=el("button","pbtn","اقرأ المزيد"); more2.type="button";
-          more2.onclick=function(){ var open=dsc2.style.webkitLineClamp==="unset"; dsc2.style.webkitLineClamp=open?"2":"unset"; more2.textContent=open?"اقرأ المزيد":"أقل"; };
+          var _enR=(window.__isEn&&window.__isEn());
+          var more2=el("button","pbtn",_enR?"Read more":"اقرأ المزيد"); more2.type="button";
+          more2.onclick=function(){ var open=dsc2.style.webkitLineClamp==="unset"; dsc2.style.webkitLineClamp=open?"2":"unset"; more2.textContent=open?(_enR?"Read more":"اقرأ المزيد"):(_enR?"Less":"أقل"); };
           c.appendChild(dsc2); c.appendChild(more2);
         }
         c.appendChild(el("div","price",fmtMoney(it.price)));
@@ -3748,7 +3749,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(it.was && it.was>it.price){ c.appendChild(el("div","cmpt","كان "+fmtMoney(it.was)+(it.disc?(" · خصم "+ar(Math.round(it.disc))+"٪"):""))); }
         c.appendChild(el("div","posted",it.posted?("نازل "+postedLabel(it.posted)):"تاريخ الإعلان مش منشور على المتجر"));
         if(it.offer_ends_at && aqPastDate(it.offer_ends_at)){ c.appendChild(expiredTag()); dimExpired(c); c.appendChild(el("div","posted","العرض كان متاح لحد: "+govDate(it.offer_ends_at))); }
-        else c.appendChild(el("div","posted", it.offer_ends_at?("العرض متاح لحد: "+govDate(it.offer_ends_at)):"العرض مش محدد بمدة"));
+        else c.appendChild(el("div","posted", it.offer_ends_at?((window.__isEn&&window.__isEn())?"Offer valid until: ":"العرض متاح لحد: ")+govDate(it.offer_ends_at):((window.__isEn&&window.__isEn())?"No end date":"العرض مش محدد بمدة")));
         if(it.url){ var a=el("a","go","القطعة ↗"); a.href=it.url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); }
         box.appendChild(c);
       });
