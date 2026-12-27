@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0917-53c83d";
+  var BUILD = "2026-12-27-0924-ad7041";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4755,6 +4755,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   window.__ensureApts=function(){
     try{
       if(state.data&&(state.data.apartments||[]).length) return;
+      if(window.__APTS_REQ) return; window.__APTS_REQ=1;
       loadAptIndex().then(function(mapped){ if(mapped&&state.data){ state.data.apartments=mapped; try{ renderApts(); }catch(e){} try{ updateTabCounts(); }catch(e){} } });
     }catch(e){}
   };
@@ -4775,6 +4776,18 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
                 ppm:(x.p&&x.m2)?Math.round(x.p/x.m2):null};
   }
   /* الصفحة الأولى بس في البداية — الباقي في الخلفية (كان ٢.٤ ميجا مرة واحدة) */
+  /* الشقق ٢.٤ ميجا: لو المستخدم فتح تاب العقارات قبل الـ٦ ثواني، نحمّلها فورًا
+     بدل ما يستنى المؤقت. __ensureApts كانت كود ميت — بقت مربوطة. */
+  try{
+    document.addEventListener("click",function(e){
+      var t=e.target&&e.target.closest?e.target.closest('[data-tab="apts"],a.stile,.go'):null;
+      if(!t) return;
+      var dt=t.getAttribute&&t.getAttribute("data-tab");
+      if(dt==="apts" || /عقار|شقق/.test(t.textContent||"")){
+        try{ window.__ensureApts(); }catch(err){}
+      }
+    },true);
+  }catch(e){}
   function loadAptIndex(){
     return loadJson("apt/p0.json").then(function(j){
       var items=(j&&j.items)||[];
