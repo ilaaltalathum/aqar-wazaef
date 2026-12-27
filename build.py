@@ -105,6 +105,14 @@ try:
             _c['clothes_delivery'] = _n
     except Exception:
         pass
+    # counts.json لازم يتكتب كمان — الأرقام المشتقة (تبرعات/ملابس) كانت بتتحسب وبتتنسى
+    try:
+        _old = json.load(io.open('counts.json', encoding='utf-8'))
+    except Exception:
+        _old = None
+    if _old != _c:
+        io.open('counts.json', 'w', encoding='utf-8').write(json.dumps(_c, ensure_ascii=False, indent=1))
+        print('BUILD counts.json updated')
     src2 = _re.sub(r'var COUNTS=\{[^}]*\}; /\* COUNT_HINT \*/', 'var COUNTS=%s; /* COUNT_HINT */' % json.dumps(_c, ensure_ascii=False), src2, count=1)
 except Exception:
     pass
