@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2242-598b45";
+  var BUILD = "2026-12-27-2250-ad65e0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3717,6 +3717,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       .catch(function(){ CLOTHCACHE[key]=[]; });
   }
   function renderClothesChipsOnly(gender){
+    /* بانل الملابس القديم ميت (clothes-catalog.js هو اللي بيرسم) — كان بيكرر
+       شيب «من غير براند» بالعربي جنب «No brand» في نفس صف البراند. */
+    return;
     var chips=$("clothesChips"); if(!chips) return;
     chips.innerHTML="";
     var meta=clothesMeta();
@@ -5601,6 +5604,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var cn=a.querySelector(".scnt"); if(!cn) return;
       /* الرقم المفرد (٥) بيتقري صفر على البلاطة الصغيرة — بنضيف وحدة صغيرة جنبه */
       var UNIT={housing:["إعلان","listings"],govjobs:["وظيفة","jobs"],courses:["كورس","courses"],initiatives:["مبادرة","initiatives"],health:["خدمة","services"],jewel:["قطعة","pieces"],shoes:["موديل","styles"]};
+      var UNIT_PL={housing:"إعلانات",govjobs:"وظايف",courses:"كورسات",initiatives:"مبادرات",health:"خدمات",jewel:"قطع",shoes:"موديلات"};
       var setCnt=function(txt,unit){
         cn.textContent=String(txt);
         if(unit){ var u=document.createElement("span"); u.className="scntu"; u.textContent=" "+unit;
@@ -5617,7 +5621,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         cn.textContent=(k==="fav")?((window.__isEn())?"Empty":"فاضي"):(k==="used")?((window.__isEn())?"Search":"بحث"):"\u2014"; return;
       }
       var _un=UNIT[k]?((window.__isEn&&window.__isEn())?UNIT[k][1]:UNIT[k][0]):null;
-      setCnt((window.__isEn()&&typeof n==="number")?n.toLocaleString("en-US"):fmt(n), (typeof n==="number"&&n<10)?_un:null);
+      var _u2=_un;
+      if(!(window.__isEn&&window.__isEn()) && typeof n==="number" && n>=3 && n<=10 && UNIT_PL[k]) _u2=UNIT_PL[k];
+      setCnt((window.__isEn()&&typeof n==="number")?n.toLocaleString("en-US"):fmt(n), (typeof n==="number"&&n<10)?_u2:null);
     });
   }
   window.__syncWall=syncWallCounts;
