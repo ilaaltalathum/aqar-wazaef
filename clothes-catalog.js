@@ -26,7 +26,18 @@
   var DS=[10,20,30,40,50];
   function isEn(){ return !!(window.__isEn&&window.__isEn()); }
   function T(a,e){ return isEn()?e:a; }
-  function fmt(n){ try{ if(n==null||n==='') return '—'; var x=Number(n); if(!isFinite(x)) return '—'; return isEn()?x.toLocaleString('en-US'):x.toLocaleString('ar-EG'); }catch(e){ return String(n); } }
+  function fmt(n){
+    try{
+      if(n==null||n==='') return '—';
+      var x=Number(n); if(!isFinite(x)) return '—';
+      if(isEn()) return x.toLocaleString('en-US');
+      /* أرقام عربية صريحة: toLocaleString مش مضمونة تطلع هندية على كل المتصفحات */
+      var parts=String(Math.round(x)).split('');
+      var out='', c=0;
+      for(var i=parts.length-1;i>=0;i--){ out=parts[i]+out; c++; if(c%3===0 && i>0) out='\u066C'+out; }
+      return out;
+    }catch(e){ return String(n); }
+  }
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function readURL(){
     var q={}; location.search.replace(/^\?/,'').split('&').forEach(function(p){ if(!p) return; var kv=p.split('='); q[decodeURIComponent(kv[0])]=decodeURIComponent(kv[1]||''); });
