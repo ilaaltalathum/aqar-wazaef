@@ -1,7 +1,9 @@
 /* ===== أهم العروض — قسم جوه تاب الأدوية ===== */
 (function(){
   var D=null, META=null, ERR='', F={cat:'all',chain:'all',band:'all',cur:'all'};
-  var CUR={EGP:'ج.م',SAR:'ر.س',AED:'د.إ'};
+  var CUR_AR={EGP:'ج.م',SAR:'ر.س',AED:'د.إ'};
+  var CUR_EN={EGP:'EGP',SAR:'SAR',AED:'AED'};
+  function CUR_(c){ return (isEn()?CUR_EN:CUR_AR)[c]||c||''; }
   var BANDS=[['b1','٥–١٥٪',5,15],['b2','١٥–٢٥٪',15,25],['b3','٢٥–٤٠٪',25,40],['b4','أكثر من ٤٠٪',40,1000]];
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function has(v){return v!==null&&v!==undefined&&String(v).trim()!=='';}
@@ -50,14 +52,14 @@
 
     var pr=el('div','ofprice');
     if(has(o.price_after)){
-      pr.appendChild(el('b','ofnow',num(o.price_after)+' '+(CUR[o.currency]||o.currency||'')));
+      pr.appendChild(el('b','ofnow',num(o.price_after)+' '+CUR_(o.currency)));
     }
-    if(has(o.price_before)) pr.appendChild(el('s','ofwas',num(o.price_before)+' '+(CUR[o.currency]||'')));
+    if(has(o.price_before)) pr.appendChild(el('s','ofwas',num(o.price_before)+' '+CUR_(o.currency)));
     c.appendChild(pr);
     var _ch=PCHG[o.id];
     if(_ch && has(_ch.old) && has(_ch.now) && Number(_ch.old)!==Number(_ch.now)){
       var up=(Number(_ch.now)>Number(_ch.old));
-      var cur2=(CUR[_ch.cur]||CUR[o.currency]||'');
+      var cur2=CUR_(_ch.cur||o.currency);
       var bd=el('div','ofchg',(isEn()?('was '+num(_ch.old)+' → now '+num(_ch.now)+' '+cur2):('كان '+num(_ch.old)+' → بقى '+num(_ch.now)+' '+cur2)));
       bd.style.cssText='margin:2px 0 0;font-size:.78rem;font-weight:900;padding:2px 8px;border-radius:999px;display:inline-block;'+
         (up?'background:#fee2e2;color:#991b1b':'background:#dcfce7;color:#166534');
@@ -72,7 +74,7 @@
 
     if(has(o.url)){
       var a=document.createElement('a'); a.className='ofbtn'; a.href=o.url; a.target='_blank'; a.rel='noopener nofollow';
-      a.textContent = o.link_type==='offers_page' ? 'شوف في صفحة العروض' : 'شوف العرض';
+      a.textContent = isEn() ? (o.link_type==='offers_page' ? 'See the offers page' : 'See the offer') : (o.link_type==='offers_page' ? 'شوف في صفحة العروض' : 'شوف العرض');
       c.appendChild(a);
     }
     return c;
