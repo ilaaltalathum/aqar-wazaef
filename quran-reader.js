@@ -299,12 +299,22 @@
   }
   function surahText(n) {
     if (S.textCache[n]) return Promise.resolve(S.textCache[n]);
-    return getJson(TEXT_API + n + '/' + TEXT_EDITION).then(function (j) {
-      var d = j && j.data;
-      if (!d || !d.ayahs) throw new Error('bad');
-      var arr = d.ayahs.map(function (a) { return { n: a.numberInSurah, t: a.text }; });
+    /* النص محلي أولًا (assets/quran/sNNN.json) — الـAPI الخارجي احتياطي بس */
+    var pad = ('00' + n).slice(-3);
+    return getJson('assets/quran/s' + pad + '.json').then(function (j) {
+      var list = (j && j.ayahs) || [];
+      if (!list.length) throw new Error('bad');
+      var arr = list.map(function (a, i) { return { n: a.number || (i + 1), t: a.text }; });
       S.textCache[n] = arr;
       return arr;
+    }).catch(function () {
+      return getJson(TEXT_API + n + '/' + TEXT_EDITION).then(function (j) {
+        var d = j && j.data;
+        if (!d || !d.ayahs) throw new Error('bad');
+        var arr = d.ayahs.map(function (a) { return { n: a.numberInSurah, t: a.text }; });
+        S.textCache[n] = arr;
+        return arr;
+      });
     });
   }
 
