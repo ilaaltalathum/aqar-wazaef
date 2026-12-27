@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.24";
+  var V = "1.25";
 
   var CFG = {
     name: "لاقي",
@@ -1206,7 +1206,7 @@
       return { ask: "area", p: "أدور في أي منطقة؟", chips: allAreas().slice(0, 8) };
     }
     var _q = "";
-    try{ _q = norm((S && S.lastQ) || ""); }catch(e){ _q = ""; }
+    try{ _q = norm(slots.q || (S && S.lastQ) || ""); }catch(e){ _q = ""; }
     var wantKind = null;
     if (/(^|\s)(شقه|شقة|شقق|اوضه|أوضة|اوضة|غرفه|غرفة|سكن|سكني|apartment|flat)/.test(_q)) wantKind = "apartment";
     else if (/(^|\s)(محل|محلات|تجاري|shop|store)/.test(_q)) wantKind = "shop";
@@ -1900,6 +1900,8 @@
     });
   }
   function respond(text) {
+    /* السؤال الحالي: بيستخدمه فلتر نوع العقار — كان بيتقرا ومش بيتكتب */
+    try{ S.lastQ = String(text||""); }catch(e){}
     if (qLang(text) !== "en") return respondAr(text);
     return Promise.resolve(enReply(text)).catch(function () { return enIntro(); });
   }
@@ -1993,7 +1995,7 @@
     if (intent === "apts") {
       if (!APT) return loadApts().then(function () { return respond(text); }).catch(function () { return APT_FAIL; });
       S.intent = "apts";
-      S.slots = { area: parseArea(t) || parseAreaNamed(t), deal: parseDeal(t), max: (parseBudget(t) || {}).max || null, rooms: parseRooms(t) };
+      S.slots = { q: t, area: parseArea(t) || parseAreaNamed(t), deal: parseDeal(t), max: (parseBudget(t) || {}).max || null, rooms: parseRooms(t) };
       if (!S.slots.area && prefs.area) S.slots.area = prefs.area;
       return Promise.resolve(aptsAnswer(S.slots));
     }
