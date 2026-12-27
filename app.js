@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2253-e4a966";
+  var BUILD = "2026-12-27-2254-17c0fd";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1992,7 +1992,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(!(window.__isEn&&window.__isEn()) || !/[\u0621-\u064A]/.test(s0)) return s0;
     var out=s0
       .replace(/أسعار صفحة المتجر الرسمية/g,"Official store-page prices")
-      .replace(/([\d\u0660-\u0669]+)\s*صف جديد مقروء من صفحات الأقسام/g,function(m,d){ return arDigits(d)+" new rows read from section pages"; })
+      .replace(/([\d\u0660-\u0669]+)\s*صف جديد مقروء من صفحات الأقسام/g,function(m,d){ return String(d).replace(/[\u0660-\u0669]/g,function(x){ return String(x.charCodeAt(0)-0x0660); })+" new rows read from section pages"; })
       .replace(/صفحات الأقسام/g,"section pages")
       .replace(/أسعار طلبات بتتقرأ من التطبيق/g,"Talabat prices read from the app")
       .replace(/بتتجمع دلوقتي/g,"being collected now")
