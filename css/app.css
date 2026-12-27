@@ -558,7 +558,8 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   .phfilters input[type=search]{grid-column:1 / -1}
   .ph24l{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.86rem;min-height:44px}
   .phnear{min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-weight:900}
-  .phlist{display:flex;flex-direction:column;gap:8px}
+  .phlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+  @media (max-width:640px){ .phlist{grid-template-columns:1fr} }
   .phc{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px}
   .phn{font-weight:900;font-size:.95rem}
   .phloc{font-size:.82rem;opacity:.8;margin-top:3px}

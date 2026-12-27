@@ -110,7 +110,7 @@
         IDX=j;
         var sel=document.getElementById('phCC');
         if(sel){ sel.innerHTML='';
-          (j.countries||[]).forEach(function(c){ var o=document.createElement('option'); o.value=c.cc; o.textContent=(c.country_ar||c.cc)+' ('+num(c.records)+')'; sel.appendChild(o); });
+          (j.countries||[]).forEach(function(c){ var o=document.createElement('option'); o.value=c.cc; o.textContent=((window.__isEn&&window.__isEn())?(c.country_en||c.cc):(c.country_ar||c.cc))+' ('+num(c.records)+')'; sel.appendChild(o); });
           sel.value='EG';
           sel.addEventListener('change',function(){ loadCountry(sel.value); });
         }
