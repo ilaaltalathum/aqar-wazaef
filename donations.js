@@ -79,6 +79,7 @@
       return !_bad.some(function(d){ return h===d || h.slice(-(d.length+1))==='.'+d; }); }catch(x){ return true; } };
     if(e.url && _uok(e.url)){ var a=el('a','dngo',T('صفحة الجهة ↗','Organisation page ↗')); a.href=e.url; a.target='_blank'; a.rel='noopener nofollow'; c.appendChild(a); }
     else if(e.url){ c.appendChild(el('div','dndown', T('اللينك مش على نطاق الجهة — متستخدموش','Link is not on the organisation domain — do not use'))); }
+    else if(e.url===null){ c.appendChild(el('div','dndown', T('مفيش موقع معلن للجهة','No published website for this organisation'))); }
     else if(e.url_down){ c.appendChild(el('div','dndown', T('الموقع الرسمي مش شغال — مش بنقبل تبرع من خلاله','Official site is down — no donations through it'))); }
     return c;
   }
