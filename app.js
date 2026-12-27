@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2300-b42984";
+  var BUILD = "2026-12-27-2302-e6d498";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5627,6 +5627,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var _un=UNIT[k]?((window.__isEn&&window.__isEn())?UNIT[k][1]:UNIT[k][0]):null;
       var _u2=_un;
       if(!(window.__isEn&&window.__isEn()) && typeof n==="number" && n>=3 && n<=10 && UNIT_PL[k]) _u2=UNIT_PL[k];
+      /* الرقم المفرد بيتقري صفر على البلاطة — بنكتبه بالكلمة في العربي */
+      var WORD={1:"واحدة",2:"اتنين",3:"تلاتة",4:"أربعة",5:"خمسة",6:"ستة",7:"سبعة",8:"تمانية",9:"تسعة"};
+      if(!(window.__isEn&&window.__isEn()) && typeof n==="number" && n>=1 && n<=9 && UNIT_PL[k]){
+        var _w=(n===1)?("واحدة "+UNIT_PL[k].replace(/ات$/,"ة")):(WORD[n]+" "+UNIT_PL[k]);
+        setCnt(_w,null); return;
+      }
       setCnt((window.__isEn()&&typeof n==="number")?n.toLocaleString("en-US"):fmt(n), (typeof n==="number"&&n<10)?_u2:null);
     });
   }
