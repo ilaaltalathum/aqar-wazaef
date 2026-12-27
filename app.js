@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-2229-ef6e5f";
+  var BUILD = "2026-12-27-2232-78e45c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2066,7 +2066,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var box=$("storeChips"); box.innerHTML="";
     var st=stores();
     var total=allOffers().filter(function(o){return !o.ref && !o.unv;}).length;
-    var cOk=function(o){ return state.cat==="all" || o.category===state.cat; };
+    var cOk=function(o){ return state.cat==="all" || catHit(o.category,state.cat); };
     var qn=norm(state.qo);
     var cQ=function(o,stName){ return !qn || hit(o.item,qn) || hit(stName||"",qn); };
     var countFor=function(x){
@@ -2100,6 +2100,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       box.appendChild(b);
     });
   }
+  var CAT_KEYS={};
+  function catHit(cat,key){ if(!key||key==="all") return true; var arr=CAT_KEYS[key]; return arr? arr.indexOf(cat)>=0 : cat===key; }
   function renderCatChips(){
     var box=$("catChips"); if(!box) return;
     box.innerHTML="";
@@ -2116,7 +2118,23 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var keys=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a];});
   var CAT_EN={"ملابس": "Clothing", "clothes": "Clothing", "بقالة": "Groceries", "مكونات طبخ": "Cooking ingredients", "ألبان وأجبان": "Dairy & cheese", "مشروبات": "Drinks", "إلكترونيات": "Electronics", "مراتب وأثاث": "Mattresses & furniture", "منظفات": "Cleaning products", "shoes": "Shoes", "سناكس وحلويات": "Snacks & sweets", "accessories": "Accessories", "عناية شخصية": "Personal care", "مستلزمات منزل": "Household supplies", "خضار وفاكهة": "Fruit & vegetables", "دواجن ولحوم": "Poultry & meat", "شاي": "Tea", "زيوت طعام": "Cooking oil", "معلبات": "Canned goods", "مكرونة ونودلز": "Pasta & noodles", "بيض": "Eggs", "زيوت": "Oils", "أرز": "Rice", "صابون": "Soap", "سكر ومحليات": "Sugar & sweeteners", "منظفات منزلية": "Household cleaners", "أطفال": "Baby", "فرع": "Branch", "مخبوزات": "Bakery", "تونة": "Tuna", "ألبان": "Dairy", "سكر": "Sugar", "أجهزة منزلية": "Home appliances", "مجمدات": "Frozen", "أسماك": "Fish", "مياه": "Water", "فول": "Fava beans", "سناكس ومشروبات": "Snacks & drinks", "بقوليات": "Legumes", "أطعمة طازجة": "Fresh food", "عصائر": "Juices", "عصير": "Juice", "أجبان": "Cheeses", "مكرونة": "Pasta", "شاي ومشروبات ساخنة": "Tea & hot drinks", "جبن": "Cheese", "لحوم وأسماك ومجمدات": "Meat, fish & frozen", "ألبان وأجبان وبيض": "Dairy, cheese & eggs", "مشروبات ساخنة": "Hot drinks", "أدوات مطبخ": "Kitchen tools", "شاشات وتلفزيونات": "TVs & screens", "موبايلات": "Mobile phones", "عروض كازيون": "Kazyon offers", "لابتوبات": "Laptops"};
   function catEn(k){ if(!(window.__isEn&&window.__isEn())) return k; return CAT_EN[String(k||'').trim()]||k; }
-    var items=[{k:"all",label:((window.__isEn&&window.__isEn())?"All categories":"كل الفئات"),n:(_catTotal||all.length)}].concat(keys.map(function(k){return {k:k,label:catEn(k),n:cats[k]};}));
+    /* «ملابس» و«clothes» فئة واحدة بمفتاحين في الداتا — نجمعهم في شيب واحد
+       والفلتر يطابق المفتاحين (CAT_KEYS) عشان مايفلترش نص النتايج. */
+    var groups={};
+    keys.forEach(function(k){
+      var canon=CAT_EN[String(k||"").trim()]||String(k||"").trim();
+      var g=groups[canon]||(groups[canon]={label:catEn(k),ar:String(k||"").trim(),keys:[],n:0});
+      g.keys.push(k); g.n+=cats[k];
+      if(String(k||"").trim()===canon) g.ar=canon;
+    });
+    CAT_KEYS={};
+    var gkeys=Object.keys(groups).sort(function(a,b){return groups[b].n-groups[a].n;});
+    var items=[{k:"all",label:((window.__isEn&&window.__isEn())?"All categories":"كل الفئات"),n:(_catTotal||all.length)}].concat(gkeys.map(function(c){
+      var g=groups[c];
+      var primary=g.keys.slice().sort(function(x,y){return cats[y]-cats[x];})[0];
+      if(g.keys.length>1) CAT_KEYS[primary]=g.keys;
+      return {k:primary,label:(window.__isEn&&window.__isEn())?g.label:g.ar,n:g.n};
+    }));
     items.forEach(function(it){
       var b=el("button","chip"+(state.cat===it.k?" active":""),it.label);
       b.type="button"; b.appendChild(el("span","cnt",String(it.n)));
@@ -7911,7 +7929,7 @@ var FXOFF=(function(){
   function renderQuick(){
     var host=$("ofQuick"); if(!host) return;
     host.innerHTML="";
-    var pool=rows().filter(function(o){ return passOne(o) && (state.store==="all"||o.store===state.store) && (state.cat==="all"||o.category===state.cat); });
+    var pool=rows().filter(function(o){ return passOne(o) && (state.store==="all"||o.store===state.store) && (state.cat==="all"||catHit(o.category,state.cat)); });
     var n=0;
     var allN=0; try{ stores().forEach(function(st){ allN+=(st._count!=null?st._count:((st.offers||[]).length)); }); }catch(e){}
     var note=el("span","fxc ghost"); note.style.pointerEvents="none"; note.style.opacity=".75";
@@ -7951,7 +7969,7 @@ var FXOFF=(function(){
     var q=norm(state.qo);
     return rows().filter(function(o){
       if(skip!=="store" && state.store!=="all" && o.store!==state.store) return false;
-      if(skip!=="cat" && state.cat!=="all" && o.category!==state.cat) return false;
+      if(skip!=="cat" && state.cat!=="all" && !catHit(o.category,state.cat)) return false;
       if(skip!=="q" && q && !(hit(o.item,q)||hit(o.store,q))) return false;
       if(skip!=="price"){ var p=(o.price===null||o.price===undefined)?0:Number(o.price); if(nz(state.pmin)!=null&&p<Number(state.pmin)) return false; if(nz(state.pmax)!=null&&p>Number(state.pmax)) return false; }
       if(skip!=="disc" && (state.discMin||0)>0 && (o.disc||0)<state.discMin) return false;
