@@ -11,7 +11,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0601-002846";
+  var BUILD = "2026-12-27-0604-3a2546";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4458,6 +4458,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       }).catch(function(){});
     },10000);
   }
+  /* توحيد الحروف: ة/ه · أإآ/ا · ى/ي · تشكيل — عشان «حاسبة» تلاقي «حاسبه» */
+  function normAr(x){
+    return String(x==null?"":x).toLowerCase()
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,"")
+      .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+      .replace(/\s+/g," ").trim();
+  }
   function searchUsed(){
     var q=($("qused").value||"").trim();
     if(!q){ loadUsedStatic(); return; }
@@ -4466,9 +4473,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(meta) meta.textContent="بندوّر…";
     loadJson("used-results/used.json?v="+encodeURIComponent(BUILD)).then(function(j){
       var all=(j&&j.items)||[];
-      var t=q.toLowerCase();
+      var t=normAr(q);
       var hits=all.filter(function(it){
-        var s=[it.title,it.desc,it.city,it.source,it.shop,it.shopLabel,(it.tags||[]).join(" ")].join(" ").toLowerCase();
+        var s=normAr([it.title,it.desc,it.city,it.source,it.shop,it.shopLabel,(it.tags||[]).join(" ")].join(" "));
         return s.indexOf(t)>-1;
       });
       if(!hits.length){
