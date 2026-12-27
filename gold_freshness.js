@@ -9,7 +9,7 @@
   function q(id) { return document.getElementById(id); }
   function num(n, d) {
     if (n === null || n === undefined || isNaN(n)) return '—';
-    try { return Number(n).toLocaleString('ar-EG', { maximumFractionDigits: d == null ? 2 : d }); }
+    try { return Number(n).toLocaleString((window.__isEn&&window.__isEn())?'en-GB':'ar-EG', { maximumFractionDigits: d == null ? 2 : d }); }
     catch (e) { return String(n); }
   }
   function when(iso) {
@@ -17,7 +17,7 @@
     try {
       var d = new Date(iso);
       if (isNaN(d)) return String(iso);
-      return d.toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' });
+      return d.toLocaleString((window.__isEn&&window.__isEn())?'en-GB':'ar-EG', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' });
     } catch (e) { return String(iso); }
   }
   function get(url) {
