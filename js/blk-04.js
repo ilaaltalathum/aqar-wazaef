@@ -655,16 +655,25 @@
   }
   /* عنوان الكارت: بعض العناوين جاية من المصدر مقطوعة بـ«…» — نبنيه من نص الدعاء وقت الرسم */
   function duaTitle(x){
+    var strip=function(v){ return String(v||"").replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,""); };
     var t=String(x.title||"").trim();
-    if(t && t.indexOf("\u2026")<0) return fixName(t);
     var full=String(x.text||"").trim();
+    if(t && t.indexOf("\u2026")<0) return fixName(t);
     if(!full) return fixName(t);
-    var cut=full.slice(0,70);
-    if(full.length>70){
-      var sp=cut.lastIndexOf(" "); if(sp>40) cut=cut.slice(0,sp);
-      cut=cut.replace(/[\u060C,\u061B;:.\s]+$/,"")+"\u2026";
+    /* نص قصير: العنوان = الباب، والنص نفسه بيتعرض تحته — بدل تكرار النص مرتين */
+    if(strip(full).length<=90){
+      var ch=String(x.chapter||"").trim();
+      return fixName(ch||full);
     }
-    return fixName(cut);
+    var words=full.split(/\s+/), acc="", i;
+    for(i=0;i<words.length;i++){
+      var nxt=(acc?acc+" ":"")+words[i];
+      if(strip(nxt).length>70) break;
+      acc=nxt;
+    }
+    if(!acc) acc=words[0]||full;
+    acc=acc.replace(/[\u060C,\u061B;:.\s]+$/,"");
+    return fixName(acc+"\u2026");
   }
   window.__duaTitle=duaTitle;
   function loadDuas(cb){
