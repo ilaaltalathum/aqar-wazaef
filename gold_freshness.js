@@ -39,8 +39,8 @@
     var asOf = obj.as_of;
     var changed = null, worst = 0;
     var holders = [];
+    /* العيارات بس — الجنيه المصري ليه سطره لوحده، وعمره مختلف تمامًا */
     if (obj.karat) { Object.keys(obj.karat).forEach(function (k) { holders.push(obj.karat[k]); }); }
-    if (obj.rates) { Object.keys(obj.rates).forEach(function (k) { holders.push(obj.rates[k]); }); }
     var nowMs = Date.now();
     function hoursSince(t) {
       if (!t) return null;
@@ -61,6 +61,14 @@
         '#b45309', '700');
     }
     /* سطر منفصل: قدم القراءة نفسها. السعر ممكن يكون ثابت والسوق شغال، والقراءة ممكن تكون قديمة */
+    /* الجنيه المصري: مصدره مختلف وعمره بيتحسب لوحده */
+    try {
+      var pd = obj.pound;
+      var ph = pd ? (typeof pd.static_hours === 'number' ? pd.static_hours : hoursSince(pd.price_changed_at)) : null;
+      if (ph !== null && ph >= 6) {
+        line(host, '⚠ سعر الجنيه من iSagha مش بيتحدّث من ' + num(Math.round(ph), 0) + ' ساعة.', '#b45309', '700');
+      }
+    } catch (e) {}
     var asOfH = hoursSince(asOf);
     if (asOfH !== null && asOfH >= 6) {
       line(host, '⚠ آخر قراءة للأسعار بقالها ' + num(Math.round(asOfH), 0) + ' ساعة — الرقم ممكن يكون قديم.',
