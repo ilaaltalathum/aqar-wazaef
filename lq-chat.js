@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.23";
+  var V = "1.24";
 
   var CFG = {
     name: "لاقي",
@@ -599,6 +599,8 @@
     o = o || {};
     var list = APT.list.filter(function (a) {
       if (o.deal && o.deal !== "all" && a.deal && a.deal !== o.deal) return false;
+      /* نوع العقار: «شقة» ماينفعش ترجّع مقابر/مدافن حتى لو المنطقة اتطابقت */
+      if (o.kind && a.kind && a.kind !== o.kind) return false;
       if (o.area) {
         var hay = norm([a.area_name, a.sub_area, a.title, a.description].join(" "));
         if (hay.indexOf(norm(o.area)) < 0) return false;
@@ -1203,12 +1205,18 @@
     if (!area) {
       return { ask: "area", p: "أدور في أي منطقة؟", chips: allAreas().slice(0, 8) };
     }
-    var r = searchApts({ area: area, deal: slots.deal, max: slots.max, rooms: slots.rooms });
+    var _q = "";
+    try{ _q = norm((S && S.lastQ) || ""); }catch(e){ _q = ""; }
+    var wantKind = null;
+    if (/(^|\s)(شقه|شقة|شقق|اوضه|أوضة|اوضة|غرفه|غرفة|سكن|سكني|apartment|flat)/.test(_q)) wantKind = "apartment";
+    else if (/(^|\s)(محل|محلات|تجاري|shop|store)/.test(_q)) wantKind = "shop";
+    else if (/(^|\s)(ارض|أرض|اراضي|أراضي|قطعه|قطعة|فدان|land)/.test(_q)) wantKind = "land";
+    var r = searchApts({ area: area, deal: slots.deal, max: slots.max, rooms: slots.rooms, kind: wantKind });
     var blocks = [];
     if (!r.total) {
       var why = (slots.deal === "rent" ? "مفيش إيجار" : slots.deal === "sale" ? "مفيش تمليك" : "مفيش إعلان") + " في «" + area + "»" + (slots.max ? " تحت " + fmt(slots.max) : "") + " دلوقتي.";
       blocks.push({ t: "p", v: why });
-      var near = APT.list.filter(function (a) { return norm(a.location || "").indexOf(norm(area)) > -1; }).slice(0, 2);
+      var near = APT.list.filter(function (a) { return (!wantKind || !a.kind || a.kind === wantKind) && norm(a.location || "").indexOf(norm(area)) > -1; }).slice(0, 2);
       if (near.length) {
         blocks.push({ t: "p", v: "بس فيه " + fmt(near.length) + " إعلان في «" + near[0].area + "» نفسها — يمكن يظبطك:" });
         blocks.push({ t: "cards", v: near.map(aptCard) });
@@ -2398,7 +2406,7 @@
     }
     addMsg("b", (function () {
       try {
-        if ((localStorage.getItem("aq_lang") || "ar") === "en") return "Hi — I'm «La2i», the assistant inside La2ehaly.\nSite data (apartments, hadith, medicines, jobs) is in Arabic, so content answers come in Arabic. Ask in Arabic, or tap a chip below.";
+        if ((localStorage.getItem("aq_lang") || "ar") === "en" && (!S || !S.lastQ || qLang(S.lastQ) === "en")) return "Hi — I'm «La2i», the assistant inside La2ehaly.\nSite data (apartments, hadith, medicines, jobs) is in Arabic, so content answers come in Arabic. Ask in Arabic, or tap a chip below.";
       } catch (e) {}
       return "أهلاً، أنا «لاقي»، مساعد جوه لاقيهالي.\nاسألني أي حاجة: صنف في العروض، شقة، وظيفة، خدمة حكومية، أو حتى «إيه الموقع ده؟» — وأنا أضيّق معاك لحد ما نوصل لأحسن اختيار وأوديك عليه.";
     })());
