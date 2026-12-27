@@ -5,9 +5,9 @@
  "version": 1,
  "generated_at": "2026-12-27T07:50:00+02:00",
  "as_of": "2026-12-27",
- "count": 392,
+ "count": 441,
  "counts_by_country": {
-  "EG": 308,
+  "EG": 357,
   "SA": 9,
   "AE": 5,
   "JO": 4,
@@ -18,7 +18,7 @@
    "code": "EG",
    "name_ar": "مصر",
    "name_en": "Egypt",
-   "rows": 308
+   "rows": 357
   },
   {
    "code": "SA",
@@ -142,13 +142,22 @@
    "source": "دليل شوية (shewaya.com) — صفحات الشركات",
    "rows": 238,
    "note": "238 رقم اتعبّى من صفحات الشركات على الدليل، كلهم phone_verified=false وموسمين. الأرقام الوهمية (01100000000) اتشالت."
+  },
+  {
+   "batch": 5,
+   "date": "2026-12-27",
+   "country": "EG",
+   "source": "تأكيد متقاطع من دليل تاني + دليل عنواني (المنيا)",
+   "rows": 7,
+   "note": "195 رقم اتأكد من دليل تاني مستقل (phone_corroborated=true) + 7 صف المنيا من دليل عنواني."
   }
  ],
  "phone_stats": {
-  "EG_total": 308,
+  "EG_total": 357,
   "EG_with_phone": 244,
   "EG_phone_verified": 6,
-  "note": "أرقام الدليل متوسمة phone_source=shewaya وphone_verified=false وphone_label_ar='من دليل — مش متحقق'. أرقام المواقع الرسمية phone_verified=true."
+  "EG_phone_corroborated": 196,
+  "note": "verified = من موقع الشركة نفسها. corroborated = نفس الرقم ظاهر على دليل تاني مستقل. الاتنين موسومين."
  },
  "phone_policy": "رقم من دليل تجاري مسموح وموسم: phone_source + phone_source_url + phone_verified=false + phone_label_ar. رقم من موقع/صفحة الشركة نفسها: phone_verified=true وphone_source='own_site'. الواجهة لازم تفرّق بينهم بعلامة صغيرة «من دليل — مش متحقق»."
 }

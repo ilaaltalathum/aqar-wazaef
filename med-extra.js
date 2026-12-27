@@ -48,7 +48,9 @@
     if(has(w.email)){ var em=document.createElement('a'); em.className='whbtn'; em.href='mailto:'+w.email; em.textContent='إيميل'; row.appendChild(em); }
     if(row.children.length){
       c.appendChild(row);
-      if(w.phone_verified===false) c.appendChild(el('div','whpv','من دليل — مش متحقق'));
+      if(w.phone_verified===true) c.appendChild(el('div','whpv whpv-ok','من موقع الشركة'));
+      else if(w.phone_corroborated===true) c.appendChild(el('div','whpv whpv-ok','متأكد من مصدرين'));
+      else c.appendChild(el('div','whpv','من دليل — مش متحقق'));
     }
 
     if(Array.isArray(w.unverified)&&w.unverified.length){
