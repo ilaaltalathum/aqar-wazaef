@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1642-cb32cb";
+  var BUILD = "2026-12-27-1644-856df9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3245,7 +3245,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         [].slice.call(chips.children).forEach(function(r){ r.style.cssText="width:100%;max-width:100%;box-sizing:border-box;scroll-snap-type:none"; var lb=r.querySelector(".flabel"); if(lb){ lb.style.position="sticky"; lb.style.right="0"; lb.style.background="var(--bg,#f6f8f7)"; lb.style.zIndex="2"; lb.style.paddingInlineEnd="6px"; } r.scrollLeft=0; });
       }
       if(meta){
-        meta.textContent=(cur.length>NF.shown?(fmt(NF.shown)+" خبر من "+fmt(cur.length)):plNum(cur.length,"خبر","خبرين","أخبار","خبر"))+(NF.date==="today"?" النهاردة":"");
+        meta.textContent=(cur.length>NF.shown?(window.__C(NF.shown,cur.length,"{n} خبر من {total}","{n} of {total} news")):((window.__isEn&&window.__isEn())?(window.__num(cur.length)+" news"):plNum(cur.length,"خبر","خبرين","أخبار","خبر")))+(NF.date==="today"?" النهاردة":"");
         var _newest=(all||[]).map(function(x){ return x.published_at||x.checked_at||""; }).filter(Boolean).sort().pop();
         if(_newest) meta.textContent+=" · آخر تحديث: "+fmtStamp(_newest);
       }
@@ -4274,7 +4274,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       });
       var _tot=Math.max((all||[]).length,(items||[]).length,st.open+st.upcoming+st.closed);
       if(meta && !all.length){ meta.textContent=(window.__isEn()?"Loading…":"بيحمّل…"); }
-      else if(meta) meta.textContent=fmt(items.length)+" وظائف معروضة من "+fmt(_tot)+" · "+fmt(st.open)+" مفتوح · "+fmt(st.upcoming)+" قريب"+(st.closed?(" · "+fmt(st.closed)+" مقفول"):"");
+      else if(meta) meta.textContent=window.__C(items.length,_tot,"{n} وظائف معروضة من {total}","{n} of {total} jobs shown")+" · "+window.__C(st.open,0,"{n} مفتوح","{n} open")+" · "+window.__C(st.upcoming,0,"{n} قريب","{n} upcoming")+(st.closed?(" · "+window.__C(st.closed,0,"{n} مقفول","{n} closed")):"");
       TABTOTAL.govjobs=all.length; updateTabCounts();
       arabize(box);
     }
@@ -4332,7 +4332,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(x.apply_url){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); attachDeadBadge(c,x.apply_url); }
         box.appendChild(c);
       });
-      var mm=$("housingMeta"); if(mm) mm.textContent=fmt(items.length)+" إعلانات معروضة من "+fmt(allH.length)+" · المصدر: "+(j.source||"");
+      var mm=$("housingMeta"); if(mm) mm.textContent=window.__C(items.length,allH.length,"{n} إعلانات معروضة من {total}","{n} of {total} listings shown")+" · المصدر: "+(j.source||"");
       TABTOTAL.housing=allH.length;
       arabize(box);
     }).catch(function(e){ try{ window.__HOUSERR=String((e&&e.stack)||e).slice(0,400); }catch(_){} box.innerHTML='<div class="empty">'+window.__loadingText('مفيش بيانات إسكان متاحة دلوقتي.')+'</div>'; });
@@ -4470,7 +4470,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         c.appendChild(el("div","posted","اتأكدنا منه: "+arDate(x.checked_at)));
         box.appendChild(c);
       });
-      var m=$("coursesMeta"); if(m) m.textContent=fmt(items.length)+" برامج"+(items.length<all.length?(" من "+fmt(all.length)):"");
+      var m=$("coursesMeta"); if(m) m.textContent=(items.length<all.length?window.__C(items.length,all.length,"{n} برامج من {total}","{n} of {total} programmes"):window.__C(items.length,0,"{n} برامج","{n} programmes"));
       arabize(box);
     }).catch(function(e){ try{ window.__COURSERR=String((e&&e.stack)||e).slice(0,400); }catch(_){} box.innerHTML='<div class="empty">'+window.__loadingText('مفيش بيانات كورسات متاحة دلوقتي.')+'</div>'; });
   }
@@ -4930,6 +4930,26 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
 
   var I18N=null, LANG="ar";
+  /* طبقة عدّادات واحدة: قالب واحد + أرقام بلغة الواجهة. أي عدّاد جديد يمرّ من هنا. */
+  try{
+    window.__num=function(n){
+      try{
+        var x=Number(n); if(!isFinite(x)) return String(n);
+        if(window.__isEn&&window.__isEn()) return x.toLocaleString('en-US');
+        var s=String(Math.round(x)), out='', c=0;
+        for(var i=s.length-1;i>=0;i--){ out=s[i]+out; c++; if(c%3===0&&i>0) out='\u066C'+out; }
+        return out;
+      }catch(e){ return String(n); }
+    };
+    window.__C=function(n,total,arTpl,enTpl){
+      var t=(window.__isEn&&window.__isEn())?(enTpl||arTpl):arTpl;
+      var out=String(t||'');
+      if(out.indexOf('{n}')>=0) out=out.replace('{n}',window.__num(n));
+      if(out.indexOf('{total}')>=0) out=out.replace('{total}',window.__num(total));
+      return out;
+    };
+    window.__L=function(ar,en){ return (window.__isEn&&window.__isEn())?(en||ar):ar; };
+  }catch(e){}
   function applyLangStrings(){
     if(!I18N) return;
     var d=I18N[LANG]||I18N.ar;
