@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1251-c788de";
+  var BUILD = "2026-12-27-1253-7a2e32";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -815,6 +815,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     return c;
   }
 
+  function aptOtherFilters(){
+    var any=APT_FKEYS.some(function(k){ return APTF[k]!=="all"; });
+    return !!(state.selectedAreas.length || state.subAreas.length || (state.priceBand&&state.priceBand!=="all") || (state.ppmBand&&state.ppmBand!=="all") ||
+      state.prMin!=null || state.prMax!=null || state.szMin!=null || state.szMax!=null ||
+      (typeof FXAPT!=="undefined" && FXAPT.anySmart()) || any || (state.q&&state.q.trim()));
+  }
   function aptFiltersActive(){
     var any=APT_FKEYS.some(function(k){ return APTF[k]!=="all"; });
     return !!(state.selectedAreas.length || state.subAreas.length || (state.priceBand&&state.priceBand!=="all") || (state.ppmBand&&state.ppmBand!=="all") ||
@@ -967,14 +973,18 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         fil.insertBefore(host,fil.firstChild);
       }
       var all=(state.data&&state.data.apartments)||[];
-      var cnt={all:all.length,apartment:0,shop:0,land:0};
-      all.forEach(function(r){ var k=r.kind||"apartment"; if(cnt[k]===undefined) cnt[k]=0; cnt[k]++; });
+      var cnt={all:all.length,apartment:0,shop:0,land:0}, _known=all.length>0;
+      try{
+        if(window.COUNTS&&COUNTS.apts_by_kind){ var _bk=COUNTS.apts_by_kind;
+          cnt={all:(COUNTS.apts||all.length),apartment:_bk.apartment||0,shop:_bk.shop||0,land:_bk.land||0}; _known=true; }
+      }catch(e){}
+      if(!_known){ all.forEach(function(r){ var k=r.kind||"apartment"; if(cnt[k]===undefined) cnt[k]=0; cnt[k]++; }); }
       var defs=[{k:"all",l:"الكل"},{k:"apartment",l:"شقق"},{k:"shop",l:"محلات"},{k:"land",l:"أراضي"}];
       host.innerHTML="";
       defs.forEach(function(d){
         var b=document.createElement("button"); b.type="button";
         b.className="chip"+((state.aptKind||"all")===d.k?" active":"");
-        var _cl=(all.length? (window.__isEn()?Number(cnt[d.k]||0).toLocaleString("en-US"):fmt(cnt[d.k]||0)) : "\u2026");
+        var _cl=(_known? (window.__isEn()?Number(cnt[d.k]||0).toLocaleString("en-US"):fmt(cnt[d.k]||0)) : "\u2026");
         b.textContent=window.__tr(d.l)+" "+_cl;
         b.onclick=function(){ state.aptKind=d.k; state.aptShown=24; renderApts(); };
         host.appendChild(b);
@@ -1025,8 +1035,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       emp.hidden = list.length>0;
     }
     if(typeof FXAPT!=="undefined"){ try{
-      var _totN=have;   /* نفس مصدر الشرايح: الصفوف اللي وصلت فعلًا، مش رقم الكتالوج */
-      var _filtN=(typeof aptFiltersActive==="function"&&aptFiltersActive())?list.length:_totN;
+      var _totN=(window.COUNTS&&typeof COUNTS.apts==="number"&&COUNTS.apts>0)?COUNTS.apts:have;
+      var _filtN;
+      if(state.aptKind&&state.aptKind!=="all"&&!aptOtherFilters()&&window.COUNTS&&COUNTS.apts_by_kind){
+        _filtN=(COUNTS.apts_by_kind[state.aptKind]||list.length);   /* فلتر النوع لوحده: رقم ثابت من الكتالوج */
+      } else {
+        _filtN=(typeof aptFiltersActive==="function"&&aptFiltersActive())?list.length:_totN;
+      }
       FXAPT.afterRender(Math.min(list.length,CAP), _filtN, _totN); }catch(e){ console.error("fx",e); } }
     $("n-apts").textContent = "⁦("+fmt(list.length)+")⁩";
     if(typeof refreshClearButtons==="function") refreshClearButtons();

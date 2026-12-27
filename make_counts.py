@@ -70,6 +70,19 @@ if isinstance(ap, dict) and isinstance(ap.get('count'), int) and ap['count'] > 0
     out['apts'] = ap['count']
 elif isinstance(ap, dict) and isinstance(ap.get('items'), list):
     out['apts'] = len(ap['items'])
+# تفصيل الشقق بالنوع — من نفس الصفحات اللي الصفحة بتحمّلها (apt/p*.json)
+_ai = []
+for _pf in sorted(glob.glob('apt/p*.json')):
+    _j = L(_pf) or {}
+    _it = _j.get('items') if isinstance(_j, dict) else None
+    if isinstance(_it, list): _ai += _it
+if _ai:
+    _bk = {}
+    for _r in _ai:
+        _k = (_r.get('kind') if isinstance(_r, dict) else None) or 'apartment'
+        _bk[_k] = _bk.get(_k, 0) + 1
+    out['apts_by_kind'] = _bk
+    out['apts'] = len(_ai)
 
 # وظايف خاصة: عدد اللي التاب بيرسمهم فعلًا (بيستبعد المسحوبة/المنتهية)
 dj = L('data.json') or {}

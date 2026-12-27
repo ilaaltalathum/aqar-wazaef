@@ -4,6 +4,11 @@
  "cmp": 108,
  "clothes": 31742,
  "apts": 1905,
+ "apts_by_kind": {
+  "apartment": 1275,
+  "land": 182,
+  "shop": 448
+ },
  "jobs": 12,
  "stores": 55,
  "govjobs": 5,
