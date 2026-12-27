@@ -10,7 +10,7 @@
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-0251-b324c0";
+  var BUILD = "2026-12-27-0255-a752bb";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5853,11 +5853,11 @@
     ssort.onchange=function(){ try{ localStorage.setItem("aq_sort_shoes",this.value); }catch(e){} renderShoes(state.gender||"all"); };
   }
   var ifb=$("initFiltersBtn"), ichipsEl=$("initChips");
-  if(ifb && ichipsEl){ ifb.onclick=function(){ var open=getComputedStyle(ichipsEl).display!=="none"; ichipsEl.style.display=open?"none":"flex"; ifb.setAttribute("aria-expanded",open?"false":"true"); ifb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
+  if(ifb && ichipsEl && !ifb.onclick){ ifb.onclick=function(){ var open=getComputedStyle(ichipsEl).display!=="none"; ichipsEl.style.display=open?"none":"flex"; ifb.setAttribute("aria-expanded",open?"false":"true"); ifb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
   var hfb=$("healthFiltersBtn"), hchipsEl=$("healthChips");
-  if(hfb && hchipsEl){ hfb.onclick=function(){ var open=getComputedStyle(hchipsEl).display!=="none"; hchipsEl.style.display=open?"none":"flex"; hfb.setAttribute("aria-expanded",open?"false":"true"); hfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
+  if(hfb && hchipsEl && !hfb.onclick){ hfb.onclick=function(){ var open=getComputedStyle(hchipsEl).display!=="none"; hchipsEl.style.display=open?"none":"flex"; hfb.setAttribute("aria-expanded",open?"false":"true"); hfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
   var nfb=$("newsFiltersBtn"), nchipsEl=$("newsChips");
-  if(nfb && nchipsEl){ nfb.onclick=function(){ var open=getComputedStyle(nchipsEl).display!=="none"; nchipsEl.style.display=open?"none":"flex"; nfb.setAttribute("aria-expanded",open?"false":"true"); nfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
+  if(nfb && nchipsEl && !nfb.onclick){ nfb.onclick=function(){ var open=getComputedStyle(nchipsEl).display!=="none"; nchipsEl.style.display=open?"none":"flex"; nfb.setAttribute("aria-expanded",open?"false":"true"); nfb.textContent=open?"الفلاتر ▾":"الفلاتر ▴"; }; }
   var nq=$("newsQ");
   if(nq){ var nqt=null; nq.addEventListener("input",function(){ var v=this.value; clearTimeout(nqt); nqt=setTimeout(function(){ NF.q=v; NF.shown=30; renderNews(); },180); }); }
   var nsort=$("newsSort");
