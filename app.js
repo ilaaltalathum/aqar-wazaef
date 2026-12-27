@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1517-d28d46";
+  var BUILD = "2026-12-27-1521-4bddcf";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2791,8 +2791,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           gc.appendChild(b); });
         var sel=document.createElement("select"); sel.id="fxSort"; sel.setAttribute("aria-label","ترتيب العملات");
         sel.style.cssText="font-family:inherit;font-size:.78rem;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:34px;margin-inline-start:auto";
-        [{k:"default",l:"الترتيب: الافتراضي"},{k:"price-desc",l:"الأغلى (جنيه/وحدة)"},{k:"price-asc",l:"الأرخص (جنيه/وحدة)"},{k:"name",l:"أبجدي"}].forEach(function(o){
-          var op=document.createElement("option"); op.value=o.k; op.textContent=window.__optLabel(o.l); if(FXF.sort===o.k) op.selected=true; sel.appendChild(op);
+        [{k:"default",l:"الترتيب: الافتراضي",e:"Sort: Default"},{k:"price-desc",l:"الأغلى (جنيه/وحدة)",e:"Highest (EGP/unit)"},{k:"price-asc",l:"الأرخص (جنيه/وحدة)",e:"Lowest (EGP/unit)"},{k:"name",l:"أبجدي",e:"Alphabetical"}].forEach(function(o){
+          var op=document.createElement("option"); op.value=o.k; op.textContent=(window.__isEn&&window.__isEn())?o.e:o.l; if(FXF.sort===o.k) op.selected=true; sel.appendChild(op);
         });
         sel.onchange=function(){ FXF.sort=this.value; renderFx(); };
         gc.appendChild(sel);
