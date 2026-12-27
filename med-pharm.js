@@ -82,15 +82,15 @@
   }
   function msg(t){ var m=document.getElementById('phNearMsg'); if(m){ m.textContent=t||''; m.hidden=!t; } }
   function near(){
-    if(!navigator.geolocation){ msg('المتصفح مش بيدعم تحديد الموقع — اختار المحافظة من الفلتر.'); return; }
-    msg('بنجيب موقعك…');
+    if(!navigator.geolocation){ msg(T('المتصفح مش بيدعم تحديد الموقع — اختار المحافظة من الفلتر.','This browser has no location support — pick a governorate from the filter.')); return; }
+    msg(T('بنجيب موقعك…','Getting your location…'));
     navigator.geolocation.getCurrentPosition(function(p){
       NEAR={lat:p.coords.latitude,lng:p.coords.longitude}; SHOWN=60;
-      msg('مرتب بالأقرب لموقعك — '+num(recs().filter(function(r){return has(r.lat)&&has(r.lng);}).length)+' صيدلية عندها إحداثيات في الدولة دي.');
+      msg(T('مرتب بالأقرب لموقعك — '+num(recs().filter(function(r){return has(r.lat)&&has(r.lng);}).length)+' صيدلية عندها إحداثيات في الدولة دي.','Sorted by distance from you — '+num(recs().filter(function(r){return has(r.lat)&&has(r.lng);}).length)+' pharmacies with coordinates in this country.'));
       render();
     },function(err){
       NEAR=null;
-      msg(err&&err.code===1 ? 'مرفوض الوصول لموقعك — اختار المحافظة من الفلتر بدل كده.' : 'مش قادر أحدد موقعك دلوقتي — اختار المحافظة من الفلتر.');
+      msg(err&&err.code===1 ? T('مرفوض الوصول لموقعك — اختار المحافظة من الفلتر بدل كده.','Location access denied — pick a governorate from the filter instead.') : T('مش قادر أحدد موقعك دلوقتي — اختار المحافظة من الفلتر.','Could not get your location right now — pick a governorate from the filter.'));
     },{maximumAge:60000,timeout:8000});
   }
   function show(on){

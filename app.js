@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1750-9248f6";
+  var BUILD = "2026-12-27-1754-9e0cd6";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3804,7 +3804,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var cnt={all:all.length,men:0,women:0,kids:0};
       all.forEach(function(x){ if(cnt[x.gender]!=null) cnt[x.gender]++; });
       if(chips){ chips.innerHTML="";
-        [{k:"all",l:"الكل"},{k:"men",l:"رجالي"},{k:"women",l:"حريمي"},{k:"kids",l:"أطفالي"}].forEach(function(c){
+        var _en=(window.__isEn&&window.__isEn())?true:false;
+        [{k:"all",l:_en?"All":"الكل"},{k:"men",l:_en?"Men":"رجالي"},{k:"women",l:_en?"Women":"حريمي"},{k:"kids",l:_en?"Kids":"أطفالي"}].forEach(function(c){
           var b=el("button","chip"+(gender===c.k?" active":""),c.l+fmt(cnt[c.k]||0));
           b.type="button"; b.onclick=function(){ SHOES_SHOWN=60; state.gender=c.k; renderShoes(c.k); };
           chips.appendChild(b);
@@ -3813,7 +3814,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var items=sortShoes(all.filter(function(x){ return gender==="all"||x.gender===gender; }));
       if(typeof FXSH!=="undefined"){ items=items.filter(function(x){ try{ return FXSH.passOne(x); }catch(e){ return true; } }); }
       box.innerHTML="";
-      if(!items.length){ box.innerHTML='<div class="empty">مفيش أحذية في القسم ده دلوقتي.</div>'; }
+      if(!items.length){ box.innerHTML='<div class="empty">'+((window.__isEn&&window.__isEn())?'No shoes in this section yet.':'مفيش أحذية في القسم ده دلوقتي.')+'</div>'; }
       items.slice(0,SHOES_SHOWN).forEach(function(x){
         var c=el("article","card");
         if(x.img){
@@ -3841,9 +3842,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         box.appendChild(c);
       });
       TABTOTAL.shoes=all.length;
-      if(meta) meta.textContent=fmt(Math.min(SHOES_SHOWN,items.length))+" من "+fmt(items.length)+" قطعة · المصدر: "+(SHOES&&SHOES.source||"نون");
+      var _en2=(window.__isEn&&window.__isEn())?true:false;
+      if(meta) meta.textContent=_en2
+        ? ("Showing "+fmt(Math.min(SHOES_SHOWN,items.length))+" of "+fmt(items.length)+" items · Source: "+((SHOES&&SHOES.source)||"Noon"))
+        : (fmt(Math.min(SHOES_SHOWN,items.length))+" من "+fmt(items.length)+" قطعة · المصدر: "+(SHOES&&SHOES.source||"نون"));
       var _sm=document.getElementById("shMore");
       if(_sm){ _sm.hidden=items.length<=SHOES_SHOWN;
+        _sm.textContent=(_en2?"Show more (+":"شوف المزيد (+")+fmt(Math.min(60,Math.max(0,items.length-SHOES_SHOWN)))+")";
         _sm.onclick=function(){ SHOES_SHOWN+=60; paint(); }; }
       arabize(box);
     }
