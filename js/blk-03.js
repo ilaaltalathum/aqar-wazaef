@@ -394,7 +394,8 @@
     try{ if(sel && sel.options && sel.options[sel.selectedIndex]){
       var _o=sel.options[sel.selectedIndex];
       var _n=String(_o.textContent||"").replace(/\s*\([^)]*\)\s*$/,"").trim();
-      _o.textContent=_n+" ("+String(rows.length).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];})+")";
+      /* رقم الدولة = كل محطات الدولة، مش عدد الصفوف بعد فلتر النوع */
+      _o.textContent=_n+" ("+String(LIST.length).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];})+")";
     } }catch(e){}
     /* عدّاد التاب يقول اللي هو معروض فعلًا، والرقم الكبير يفضل جنبه مش بدله */
     try{

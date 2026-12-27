@@ -52,10 +52,15 @@ for r in cr:
 if cr: out['cmp'] = len(best)
 
 # ملابس: أسماء فريدة
-cf = L('clothes_full.json')
-rows = cf if isinstance(cf, list) else ((cf or {}).get('items') or (cf or {}).get('offers') or [])
-if rows:
-    out['clothes'] = uniq([(r[0] if isinstance(r, (list, tuple)) else (r.get('name') or r.get('title'))) for r in rows])
+# ملابس: من نفس الملف اللي التاب بيعرضه (clothes/catalog.json) — العدّاد = الصفوف الفعلية
+_cat = L('clothes/catalog.json')
+if _cat and isinstance(_cat.get('offers'), list):
+    out['clothes'] = len(_cat['offers'])
+else:
+    cf = L('clothes_full.json')
+    rows = cf if isinstance(cf, list) else ((cf or {}).get('items') or (cf or {}).get('offers') or [])
+    if rows:
+        out['clothes'] = uniq([(r[0] if isinstance(r, (list, tuple)) else (r.get('name') or r.get('title'))) for r in rows])
 
 # عقارات
 ap = L('apt/index.json') or {}
@@ -112,6 +117,16 @@ if gd.get('pound'): _g += 1
 if _g: out['gold'] = _g
 
 # تلفزيون: إجمالي القنوات من فهرس التلفزيون
+# راديو: مجموع المحطات اللي في ملفات radio/<CC>.json فعلًا (اللي الواجهة بتقراها)
+_rn = 0
+for _rf in glob.glob('radio/*.json'):
+    try:
+        _rl = json.load(io.open(_rf, encoding='utf-8'))
+        if isinstance(_rl, list): _rn += len(_rl)
+    except Exception:
+        pass
+if _rn: out['radio'] = _rn
+
 tvi = L('tv/data/index.json') or {}
 if isinstance(tvi.get('total'), int): out['tv'] = tvi['total']
 if isinstance(tvi.get('countries'), int): out['tv_countries'] = tvi['countries']
