@@ -141,10 +141,11 @@
   }
   function load(){
     if(D) return;
-    Promise.all([
-      fetch('offers-pharma.json?v='+(window.BUILD||'')).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }),
-      loadChanges()
-    ]).then(function(a){ D=a[0]; build(); render(); }).catch(function(){ ERR='1'; render(); });
+    fetch('offers-pharma.json?v='+(window.BUILD||'')).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(j){ D=j; build(); render();
+        /* تغييرات الأسعار بتتجاب بعد الرسم — ممنوع تأخّر العرض نفسه */
+        loadChanges().then(function(){ try{ render(); }catch(e){} });
+      }).catch(function(){ ERR='1'; render(); });
   }
   function show(on){
     var sec=document.getElementById('ofSec'); if(!sec) return;
