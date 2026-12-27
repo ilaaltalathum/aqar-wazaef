@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1457-eebea1";
+  var BUILD = "2026-12-27-1457-5dd29b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2784,8 +2784,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         gc.innerHTML="";
         gc.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:4px 0 0";
         var _withSide=all.filter(function(x){ return x.buy!=null&&x.sell!=null; }).length;
-        gc.appendChild(el("span",null,fmt(cur.length)+" من "+plNum(all.length,"عملة","عملتين","عملات","عملة")+(cur.length<all.length?" · مطابق للفلتر":"")+" · بيع/شراء منشور لـ"+fmt(_withSide)));
-        [["sell","بيع"],["buy","شراء"]].forEach(function(sd){ var b=document.createElement("button"); b.type="button";
+        gc.appendChild(el("span",null,(window.__isEn&&window.__isEn())?(fmt(cur.length)+" of "+fmt(all.length)+" currencies"+(cur.length<all.length?" · matches filter":"")+" · buy/sell published for "+fmt(_withSide)):(fmt(cur.length)+" من "+plNum(all.length,"عملة","عملتين","عملات","عملة")+(cur.length<all.length?" · مطابق للفلتر":"")+" · بيع/شراء منشور لـ"+fmt(_withSide))));
+        [["sell",(window.__isEn&&window.__isEn())?"Sell":"بيع"],["buy",(window.__isEn&&window.__isEn())?"Buy":"شراء"]].forEach(function(sd){ var b=document.createElement("button"); b.type="button";
           b.className="chip"+(FX_SIDE===sd[0]?" active":""); b.textContent=sd[1];
           b.onclick=function(){ FX_SIDE=sd[0]; try{ localStorage.setItem("aq_fx_side",sd[0]); }catch(e){} renderFx(); };
           gc.appendChild(b); });
