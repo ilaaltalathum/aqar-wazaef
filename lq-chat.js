@@ -2288,6 +2288,7 @@
   }
   function open() {
     if (!UI.sheet) buildUI();
+    try { loadOffers().catch(function () {}); } catch (e) {}
     UI.sheet.classList.add("lq-on");
     UI.fab.classList.add("lq-hide");
     lockY = window.scrollY || 0;
@@ -2414,7 +2415,7 @@
     wire();
     loadCivic().catch(function () {});
     getBuild().then(function () {
-      setTimeout(function () { loadOffers().catch(function () {}); }, 2200);
+      /* التحميل بقى عند الطلب: أول فتح للشات أو أول استخدام للبحث — كان بيحمّل ٥٦ جزء (٦.٥ ميجا) بعد ٢.٢ ثانية من التحميل */
     });
     deepLink();
     watchAreas();
