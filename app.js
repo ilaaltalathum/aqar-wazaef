@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1737-0b5133";
+  var BUILD = "2026-12-27-1737-3a5ce4";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3404,7 +3404,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           var _allFilters=(JWF.kind==="all"&&JWF.karat==="all"&&JWF.wt==="all"&&JWF.disc==="all");
           meta.textContent = _allFilters
             ? ("عيّنة "+fmt(cur.length)+" من الكتالوج ("+fmt(totalAll)+") — بتشوف "+fmt(Math.min(JWF.shown||60,cur.length))+" منها · اختار نوع أو محل تشوفه كله")
-            : ("بتشوف "+fmt(Math.min(JWF.shown||60,cur.length))+" من "+plNum(cur.length,"قطعة","قطعتين","قطع","قطعة")+" · اضغط شوف المزيد");
+            : ((window.__isEn&&window.__isEn())?("Showing "+fmt(Math.min(JWF.shown||60,cur.length))+" of "+plNum(cur.length,"قطعة","قطعتين","قطع","قطعة")+" · tap Show more"):("بتشوف "+fmt(Math.min(JWF.shown||60,cur.length))+" من "+plNum(cur.length,"قطعة","قطعتين","قطع","قطعة")+" · اضغط شوف المزيد"));
         } else {
           var lbl=(meta2.shops.filter(function(s){return s.key===JWF.shop;})[0]||{}).label||"";
           meta.textContent = "بتشوف "+fmt(Math.min(JWF.shown||60,cur.length))+" من "+plNum(cur.length,"قطعة","قطعتين","قطع","قطعة")+" عند "+lbl+" (الكتالوج "+fmt(totalAll)+")";
@@ -3457,7 +3457,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         });
         chips.appendChild(gs);
         var g5=el("div","fgroup"); g5.appendChild(el("span","flabel","المحل"));
-        var sa=el("button","chip"+(JWF.shop==="all"?" active":""),"كل المحلات"+fmt(tot));
+        var sa=el("button","chip"+(JWF.shop==="all"?" active":""),((window.__isEn&&window.__isEn())?"All shops ":"كل المحلات ")+fmt(tot));
         sa.type="button"; sa.onclick=function(){ JWF.shop="all"; JWF.shown=60; renderJewel(); }; g5.appendChild(sa);
         var shops=(meta2.shops||[]);
         var collapsed=shops.length>10 && !state.jwShopsOpen;
