@@ -625,7 +625,8 @@
         if(!duaSameTitle(_dt1,x)){ var mt2=el("div","desc",x.text||""); mt2.setAttribute("dir","auto"); mcard.appendChild(mt2); }
         if(x.chapter && String(x.chapter).trim() && !duaSameTitle(_dt1,{text:x.chapter})) mcard.appendChild(el("div","posted","الباب: "+x.chapter));
         if(x.source) mcard.appendChild(el("div","posted","المصدر: "+x.source));
-        var gb=el("button","go alt","افتح في الأذكار ↗"); gb.type="button";
+        var gb=el("button","go alt duaGo","افتح في الأذكار"); gb.type="button";
+        var _aw=el("span","arw","\u2197"); _aw.setAttribute("aria-hidden","true"); gb.appendChild(_aw);
         gb.onclick=function(){
           try{
             if(window.AQ_ADH_FIND && window.AQ_ADH_FIND(x.text)) return;

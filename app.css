@@ -1,4 +1,8 @@
 
+  /* زر «افتح في الأذكار»: الحجم والرمز — السهم ↗ كان بيطلع مبهم على 12.8px */
+  .go.duaGo{font-size:.86rem;letter-spacing:.2px}
+  .go .arw{font-family:"DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols2",sans-serif;font-size:1.15em;line-height:1;margin-inline-start:2px}
+
   :root{
     --bg:#f1f6f5; --card:#ffffff; --ink:#0c2523; --muted:#5b7378; --line:#e1ecea;
     --brand:#0b6b63; --brand-2:#074540; --accent:#e08a00; --chip:#ecf5f3;
