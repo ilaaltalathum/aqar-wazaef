@@ -303,7 +303,7 @@ header.top#hdr{
   box-shadow:0 10px 26px -22px rgba(4,26,24,.85);
   transition:box-shadow .18s ease;
 }
-body{padding-top:var(--hdr-h)!important}
+body{padding-top:var(--hdr-h)!important;padding-bottom:calc(var(--bb-h, 66px) + env(safe-area-inset-bottom) + 12px)!important}
 header.top#hdr .wrap{
   display:flex!important;flex-direction:column!important;align-items:stretch!important;
   gap:0!important;min-height:0!important;width:min(100% - 1.5rem,1560px)!important;padding:0!important;
