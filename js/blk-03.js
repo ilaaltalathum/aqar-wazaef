@@ -313,9 +313,9 @@
   }
   function fetchStations(tryN){
     tryN=tryN||0;
-    var base="https://de1.api.radio-browser.info/json/stations/";
-    var url = CURTAG ? (base+"bytag/"+encodeURIComponent(CURTAG)+"?limit=120&hidebroken=true&order=clickcount&reverse=true")
-                     : (base+"bycountrycodeexact/"+encodeURIComponent(CUR)+"?limit=120&hidebroken=true&order=clickcount&reverse=true");
+    /* المحطات من ملف محلي لكل دولة — الواجهة مبتندهش radio-browser.info خالص */
+    var _b=document.documentElement.getAttribute("data-build")||"";
+    var url="radio/"+encodeURIComponent(CUR)+".json"+(_b?("?v="+encodeURIComponent(_b)):"");
     setMeta(tryN?T("بنعيد المحاولة…","Retrying…"):T("بيحمّل…","Loading…"));
     LOADING=true; LOADT=Date.now(); EMPTYT0=0;
     setTimeout(function(){ if(LOADING && Date.now()-LOADT>=6000){ LOADING=false; setMeta(T("تعذر التحميل — جرّب تحديث","Couldn't load — try refreshing")); try{ if(body){
@@ -327,7 +327,8 @@
     } }catch(e){} } }, 6200);
     fetch(url,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
       .then(function(arr){
-        var got=(arr||[]).filter(function(x){ return x && (x.url_resolved||x.url); });
+        var got=(arr||[]).map(function(x){ return x&&({name:x.n||x.name, url_resolved:x.u||x.url_resolved||x.url, tags:(x.t!=null?x.t:x.tags), homepage:x.h||x.homepage}); })
+                        .filter(function(x){ return x && x.name && (x.url_resolved||x.url); });
         if(!got.length && tryN<2){ return fetchStations(tryN+1); }     /* self-heal: نتيجة فاضية = نعيد */
         /* إذاعة القرآن الكريم أول القايمة (الافتراضي) */
         try{
