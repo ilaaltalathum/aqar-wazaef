@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1953-70a0c8";
+  var BUILD = "2026-12-27-1956-e48570";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5119,6 +5119,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         },600);
       }
     }
+    try{ var _ni=document.getElementById("nafsiIntro"); if(_ni){ var _t2=(LANG==="en")?_ni.getAttribute("data-en"):_ni.getAttribute("data-ar"); if(_t2) _ni.textContent=_t2; } }catch(e){}
     try{ window.dispatchEvent(new Event("aq-lang")); }catch(e){}
     try{ if(window.__wallRelabel) window.__wallRelabel(); }catch(e){}
   }
@@ -5468,6 +5469,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   var PAY_L={cash:"كاش",installment:"تقسيط"};
   var COUNTS={"offers": 30653, "offers_rows": 38876, "cmp": 108, "clothes": 23650, "apts": 1905, "jobs": 12, "stores": 54, "govjobs": 5, "housing": 5, "courses": 10, "shoes": 88, "news": 60, "initiatives": 99, "health": 40, "govsvc": 40, "jewel": 384, "fx": 10, "gold": 24, "tv": 30703, "tv_countries": 231, "tv_live": 6046, "med": 29534, "med_sa": 8844, "world": 22, "used": 27, "islamic": 3, "radio": 69290, "hajj": 170, "fav": 0, "quran": 114, "hadith": 69095, "adhan": 5}; /* COUNT_HINT */
   window.COUNTS=COUNTS;
+  /* الأرقام المشتقة بتيجي من counts.json وقت التشغيل — الباندل ممكن يكون أقدم */
+  try{
+    fetch("counts.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+      if(!j||typeof j!=="object") return;
+      Object.keys(j).forEach(function(k){ COUNTS[k]=j[k]; });
+      try{ if(typeof syncWallCounts==="function") syncWallCounts(); }catch(e){}
+      try{ if(window.__syncWall) window.__syncWall(); }catch(e){}
+    }).catch(function(){});
+  }catch(e){}
   try{ window.COUNTS=COUNTS; }catch(e){}
 
   function syncWallCounts(){
