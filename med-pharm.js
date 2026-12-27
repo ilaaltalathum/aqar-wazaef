@@ -13,6 +13,7 @@
       return true;
     });
     if(NEAR){ out=out.filter(function(r){return has(r.lat)&&has(r.lng);}); out.sort(function(a,b){return dist(a)-dist(b);}); }
+    else { out.sort(function(a,b){ return String(a.name||a.name_en||'').localeCompare(String(b.name||b.name_en||''),'ar'); }); }
     return out;
   }
   function dist(r){ if(!NEAR) return 0; var dLat=(r.lat-NEAR.lat)*111, dLng=(r.lng-NEAR.lng)*111*Math.cos(NEAR.lat*Math.PI/180); return Math.sqrt(dLat*dLat+dLng*dLng); }
@@ -24,7 +25,7 @@
     if(has(r.address)) c.appendChild(el('div','phaddr',r.address));
     var b=el('div','phb');
     if(has(r.phone)){ var a=document.createElement('a'); a.className='phbtn'; a.href='tel:'+String(r.phone).replace(/[^\d+]/g,''); a.textContent='☎ '+r.phone; b.appendChild(a); }
-    else b.appendChild(el('span','phno','الرقم مش متاح'));
+    else b.appendChild(el('span','phno','مفيش رقم متاح'));
     if(r.open_24h===true) b.appendChild(el('span','phb2 ph24','٢٤ ساعة'));
     else if(r.open_24h===false) b.appendChild(el('span','phb2','مواعيد معروفة'));
     else b.appendChild(el('span','phb2','مواعيد مش معروفة'));
@@ -40,7 +41,9 @@
     if(CUR && CUR.meta && note) note.textContent=CUR.meta.coverage_note||'';
     if(!CUR){ box.appendChild(el('div','phempty','بيتحمّل…')); return; }
     var rows=filtered();
-    var cnt=document.getElementById('phCount'); if(cnt) cnt.textContent=num(rows.length)+' صيدلية';
+    var cnt=document.getElementById('phCount');
+    if(cnt){ var _ph=rows.filter(function(r){ return has(r.phone); }).length;
+      cnt.textContent=num(rows.length)+' صيدلية · تليفون متاح لـ '+num(_ph); }
     if(!rows.length){ box.appendChild(el('div','phempty','مفيش صيدليات مطابقة للفلاتر.')); return; }
     var g=el('div','phlist');
     rows.slice(0,SHOWN).forEach(function(r){ g.appendChild(card(r)); });
