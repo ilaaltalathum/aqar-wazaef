@@ -347,7 +347,7 @@ header.top#hdr h1.brand{
 .hdr-field:active{background:#fff}
 .hdr-field-ico{width:17px;height:17px;flex:0 0 auto;opacity:.55}
 .hdr-field-ph{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#4a6b67}
-.hdr-field-kbd{flex:0 0 auto;font-size:12px;font-weight:900;color:#8aa5a1;border:1px solid #d5e3e0;border-radius:6px;padding:1px 5px;line-height:1.5}
+.hdr-field-kbd{display:none!important}
 .hdr-chip{
   display:inline-flex;align-items:center;gap:5px;height:46px;padding:0 10px;border-radius:13px;
   border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.13);color:#fff;
@@ -474,7 +474,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
 }
 @media(min-width:1100px){
   /* الديسكتوب: نفس ترتيب الموبايل (لوجو · بحث · أقسام) جوه عرض ثابت في النص */
-  header.top#hdr .wrap{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:min(100% - 2rem,1200px)!important;margin-inline:auto!important}
+  header.top#hdr .wrap{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:min(100% - 2rem,1180px)!important;margin-inline:auto!important}
   .hdr-top{grid-column:auto;grid-row:auto}
   .hdr-goal{margin-top:4px}
   .hdr-bar{grid-column:auto;grid-row:auto;padding:7px 0 9px}
@@ -769,6 +769,14 @@ footer .wrap{padding:0 12px}
   footer > p{max-width:1180px;margin-inline:auto}
   #prayerBar{padding-inline:max(12px, calc((100% - 1180px) / 2))}
   #bottombar{inset-inline:auto;left:0;right:0;max-width:1180px;margin-inline:auto;border-radius:16px 16px 0 0}
+  /* على الديسكتوب: الشريط السفلي يبقى فوتر عادي في آخر المحتوى، مش شريط عايم */
+  #bottombar.bbar-foot{position:static!important;inset:auto!important;left:auto!important;right:auto!important;
+    display:flex!important;justify-content:center!important;gap:10px!important;
+    width:min(100% - 2rem,1180px)!important;max-width:1180px!important;margin:22px auto 6px!important;
+    padding:10px 12px!important;border-radius:14px!important;background:var(--card,#fff)!important;
+    border:1px solid var(--line,#cfd8d3)!important;box-shadow:none!important;z-index:auto!important}
+  #bottombar.bbar-foot .bbtn{flex:0 1 220px;min-height:42px}
+  body:has(#bottombar.bbar-foot) main.wrap{padding-bottom:16px!important}
 }
 #panel-islamic .go{min-height:44px}
 #panel-islamic summary{min-height:44px}
