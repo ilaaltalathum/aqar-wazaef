@@ -6,6 +6,9 @@ def load(p, d=None):
         return d
 items=[]
 news=load('news.json',[]) or []
+# حماية: لو الشكل اتغيّر لكائن بدل مصفوفة، البناء مايقعش والشريط مايقفش
+if isinstance(news, dict): news = news.get('items') or news.get('news') or []
+if not isinstance(news, list): news = []
 news=[n for n in news if n.get('source_url')]
 news.sort(key=lambda n:str(n.get('published_at') or ''), reverse=True)
 for n in news[:3]:
