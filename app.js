@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1908-8830ae";
+  var BUILD = "2026-12-27-1912-2ff9e3";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5791,8 +5791,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       info.appendChild(_ni);
     }
     var sub=[];
+    var _enF=(window.__isEn&&window.__isEn())?true:false;
+    var _FORM_EN={"قطرة":"drops","نقط فم":"oral drops","كبسولة":"capsule","كبسولات":"capsules","قرص":"tablet","اقراص":"tablets","أقراص":"tablets","امبول":"ampoule","امبولات":"ampoules","أمبول":"ampoule","شراب":"syrup","لبوس":"suppository","لبوس اطفال":"pediatric suppository","مرهم":"ointment","كريم":"cream","بخاخ":"spray","فوار":"effervescent","اكياس":"sachets","أكياس":"sachets","محلول":"solution","حقن":"injection","نقط":"drops"};
+    var _formTxt=function(v){ var t=String(v||"").trim(); if(!_enF) return t; return _FORM_EN[t]||_FORM_EN[t.replace(/^ال/,"")]||t; };
     if(it.company) sub.push(it.company);
-    if(it.form) sub.push(it.form);
+    if(it.form) sub.push(_formTxt(it.form));
     if(it.strength) sub.push(it.strength);
     if(it.pack) sub.push(it.pack);
     if(sub.length) info.appendChild(el("div","medsub",sub.join(" · ")));
@@ -5817,7 +5820,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(it.price_label_ar){
       var _plTxt=it.price_label_ar;
       if(window.__isEn&&window.__isEn()){
-        _plTxt=String(_plTxt).replace(/^\s*سعر\s*(ال)?سوق/,"Market price").replace(/^\s*السعر\s*الرسمي/,"Official price").replace(/^\s*سعر\s*السوق/,"Market price");
+        _plTxt=String(_plTxt)
+          .replace(/^\s*سعر\s*(ال)?سوق/,"Market price")
+          .replace(/^\s*السعر\s*الرسمي/,"Official price")
+          .replace(/\b(\u0660|\u0661|\u0662|\u0663|\u0664|\u0665|\u0666|\u0667|\u0668|\u0669)/g,function(d){ return String(d.charCodeAt(0)-0x0660); })
+          .replace(/يناير/g,"Jan").replace(/فبراير/g,"Feb").replace(/مارس/g,"Mar").replace(/أبريل/g,"Apr").replace(/مايو/g,"May").replace(/يونيو/g,"Jun").replace(/يوليو/g,"Jul").replace(/أغسطس/g,"Aug").replace(/سبتمبر/g,"Sep").replace(/أكتوبر/g,"Oct").replace(/نوفمبر/g,"Nov").replace(/ديسمبر/g,"Dec");
       }
       var _pl=el("div","medplabel",_plTxt);
       _pl.style.cssText="font-size:.62rem;opacity:.72;margin:3px 0 0;line-height:1.5"+(it.price_is_current===false?";color:#b45309":"");
@@ -5957,6 +5964,18 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     else if(MEDF.sort==="price-desc") rows.sort(function(a,b){ return (b.price||0)-(a.price||0); });
     else if(MEDF.sort==="change") rows.sort(function(a,b){ return (b.change_pct||0)-(a.change_pct||0); });
     else if(!q) rows.sort(function(a,b){ return (b.popularity||0)-(a.popularity||0); });
+    /* تلميح بحث فوق القايمة (القسم مش فاضي — بيعرض الأكثر شيوعًا) */
+    try{
+      var _hint=$("medHint");
+      if(!_hint && box && box.parentNode){
+        _hint=document.createElement("div"); _hint.id="medHint";
+        _hint.style.cssText="font-size:.8rem;opacity:.8;margin:2px 0 8px;font-weight:700";
+        box.parentNode.insertBefore(_hint, box);
+      }
+      if(_hint) _hint.textContent=(window.__isEn&&window.__isEn())
+        ? "Type a medicine name or part of it — or pick one of the most common below."
+        : "اكتب اسم الدواء أو جزء منه — أو اختار من الأكثر شيوعًا تحت.";
+    }catch(e){}
     var cnt=$("medCount"), meta=$("medMeta");
     if(cnt) cnt.textContent=(q? fmt(rows.length)+" نتيجة" : "بتشوف "+fmt(Math.min(MEDF.shown,rows.length))+" من "+fmt(rows.length))+" · الكتالوج "+fmt((MED_META&&MED_META.count)||total)+" صنف";
     /* الهيدر كله من داتا الدولة المختارة: الدولة · المصادر بنسبها · تاريخ الفهرس · أقدم سعر */
