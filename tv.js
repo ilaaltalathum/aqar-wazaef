@@ -45,7 +45,7 @@
     sec.hidden = true;
     main.appendChild(sec);
 
-    btn.onclick = function (ev) { if (ev) ev.preventDefault(); activate(); };
+    btn.onclick = function (ev) { if (ev) ev.preventDefault(); try{ if(window.__tabGo) window.__tabGo(btn); }catch(e){} activate(); };
     return true;
   }
 
