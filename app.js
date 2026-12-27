@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1515-152cf5";
+  var BUILD = "2026-12-27-1517-d28d46";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -7685,11 +7685,12 @@ var FXOFF=(function(){
     var filtered=poolSkip(null).length;
     oc.hidden=false;
     oc.textContent="";
-    if(!total){ oc.textContent=offersLoaded?"مفيش عروض في الفلتر ده":"العروض لسه بتحمّل…"; return; }
-    if(!filtered){ oc.textContent="مفيش نتايج — ٠ من "+fmt(total)+" عرض محمّل"; return; }
+    var _oen=(window.__isEn&&window.__isEn());
+    if(!total){ oc.textContent=_oen?(offersLoaded?"No offers in this filter":"Offers are still loading…"):(offersLoaded?"مفيش عروض في الفلتر ده":"العروض لسه بتحمّل…"); return; }
+    if(!filtered){ oc.textContent=_oen?("No results — 0 of "+fmt(total)+" loaded offers"):("مفيش نتايج — ٠ من "+fmt(total)+" عرض محمّل"); return; }
     /* رقم واحد للحقيقة (الكتالوج من counts.json)، والباقي مسمّى: بتشوف / محمّل */
     var _cat=(typeof COUNTS.offers==="number")?COUNTS.offers:total;
-    var line="بتشوف "+fmt(drawn)+(filtered?(" من "+fmt(filtered)):"")+" · محمّل "+fmt(total)+" · "+fmt(_cat)+" صنف في الكتالوج";
+    var line=(window.__isEn&&window.__isEn())?("Showing "+fmt(drawn)+(filtered?(" of "+fmt(filtered)):"")+" · loaded "+fmt(total)+" · "+fmt(_cat)+" items in catalogue"):("بتشوف "+fmt(drawn)+(filtered?(" من "+fmt(filtered)):"")+" · محمّل "+fmt(total)+" · "+fmt(_cat)+" صنف في الكتالوج");
     oc.appendChild(document.createTextNode(line));
     try{ var _vr=window.__OFFERS_VERIFIED; if(_vr){ var _sp=document.createElement("span");
       _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px";

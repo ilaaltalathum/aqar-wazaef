@@ -68,7 +68,9 @@
       if (basis && host.lastElementChild) host.lastElementChild.title = basis;
     } catch (e) {}
     if (worst >= 6) {
-      line(host, '⚠ السعر مش اتغيّر من ' + num(Math.round(worst), 0) + ' ساعة — السوق ممكن يكون اتحرك.',
+      var _enF=(window.__isEn&&window.__isEn());
+      line(host, _enF ? ('⚠ Price unchanged for ' + num(Math.round(worst), 0) + ' hours — the market may have moved.')
+                      : ('⚠ السعر مش اتغيّر من ' + num(Math.round(worst), 0) + ' ساعة — السوق ممكن يكون اتحرك.'),
         '#b45309', '700');
     }
     /* سطر منفصل: قدم القراءة نفسها. السعر ممكن يكون ثابت والسوق شغال، والقراءة ممكن تكون قديمة */
