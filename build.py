@@ -16,10 +16,14 @@ try:
         _jrows = json.load(io.open(_jf, encoding='utf-8'))
         if isinstance(_jrows, list) and _jrows:
             _dd = json.load(io.open('data.json', encoding='utf-8'))
-            if (_dd.get('jobs') or []) != _jrows:
+            _active = [x for x in _jrows if (x.get('status') or 'active') == 'active']
+            _need = ((_dd.get('jobs') or []) != _jrows) or (_dd.get('jobs_count') != len(_active))
+            if _need:
                 _dd['jobs'] = _jrows
+                _dd['jobs_count'] = len(_active)          # الهيدر لازم يمشي مع المصفوفة
+                _dd['jobs_updated'] = now.isoformat(timespec='seconds')
                 json.dump(_dd, io.open('data.json','w',encoding='utf-8'), ensure_ascii=False)
-                print('BUILD data.json jobs merged from jobs.json (%d rows)' % len(_jrows))
+                print('BUILD data.json jobs merged (%d rows, %d active)' % (len(_jrows), len(_active)))
 except Exception as _je:
     print('WARN: jobs merge failed:', _je)
 try:
