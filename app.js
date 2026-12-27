@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1747-3efbff";
+  var BUILD = "2026-12-27-1750-9248f6";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4642,7 +4642,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         return j;
       })
       .then(function(j){ CROSS=j; renderCmpCount(); return j; })
-      .catch(function(){ CROSS={rows:[]}; return CROSS; });
+      .catch(function(){ CROSS={rows:[],_err:true}; return CROSS; });
   }
   function seenLabel(iso){
     /* D15 + بند ٦: صيغة واحدة وفاصل واحد بدل الفاصلين */
@@ -4714,7 +4714,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var _nOk0=list.filter(_isOk0).length, _nRest0=list.length-_nOk0;
     var _fn=el("div","posted","كل أسعار "+fmt(_nOk0)+" صنف من النهاردة — و"+fmt(_nRest0)+" صنف فيه سعر أقدم من النهاردة، معروض بتاريخه، اتأكد قبل ما تمشي."); _fn.style.fontWeight="800"; box.appendChild(_fn);
     if(!list.length){
-      var msg=(state.cmpQ? ("مفيش نتايج لـ«"+String(state.cmpQ).trim()+"»") : "مفيش أصناف")+(stSel!=="all"?(" في "+stSel):"")+" في القسم ده — جرّب كلمة تانية أو «كل المتاجر».";
+      if(CROSS&&CROSS._err && !((CROSS.rows||[]).length)){
+      var rb=el("div","empty",(window.__isEn&&window.__isEn())?"Couldn't load the comparison file — tap to retry":"مش قادر أجيب ملف المقارنة — اضغط لإعادة المحاولة");
+      rb.style.cursor="pointer"; rb.onclick=function(){ CROSS=null; loadCross().then(function(){ renderCmp(); }); };
+      box.appendChild(rb); arabizeBody(); return;
+    }
+    var msg=(state.cmpQ? ("مفيش نتايج لـ«"+String(state.cmpQ).trim()+"»") : "مفيش أصناف")+(stSel!=="all"?(" في "+stSel):"")+" في القسم ده — جرّب كلمة تانية أو «كل المتاجر».";
       box.appendChild(el("div","empty",msg)); arabizeBody(); return;
     }
     var _isOk=function(r){ return !!(r.verifiedPair && r.allFresh!==false); };
