@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1941-59be28";
+  var BUILD = "2026-12-27-1944-32c8a9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6199,6 +6199,19 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(state.tab==="clothes"||state.tab==="fashion"){
         try{ if(window.__lazyLoad) window.__lazyLoad("clothes"); }catch(e){}   /* clothes-catalog.js (فيد الـ32 ملف) */
         renderClothes(state.gender||"all");
+        /* السكربت بيتحمّل defer: الفيد مش جاهز في أول لحظة — نعيد المحاولة لحد ما يرسم */
+        [400,1200,2600,4500].forEach(function(ms){
+          setTimeout(function(){
+            try{
+              if(state.tab!=="fashion"&&state.tab!=="clothes") return;
+              var cc=document.getElementById("ccBody");
+              if(cc && cc.children.length) return;           /* الفيد رسم خلاص */
+              if(window.__lazyLoad) window.__lazyLoad("clothes");
+              if(typeof window.__ccBoot==="function"){ window.__ccBoot(); return; }
+              renderClothes(state.gender||"all");
+            }catch(e){}
+          }, ms);
+        });
       }
       if(state.tab==="shoes"){ try{ (window.skelInto||function(){})(document.getElementById("shoesBody")); }catch(e){} renderShoes(state.gender||"all"); }
       if(state.tab==="housing"){ renderHousing(state.housingMode||"auto"); }
