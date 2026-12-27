@@ -318,8 +318,15 @@
     ST.cc = cc; ST.cat = 'all'; ST.lang = 'all'; ST.q = ''; ST.qual = 'all'; ST.page = 1;
     var b = $('#tvBody');
     b.innerHTML = '<div class="tvempty">بيحمّل قنوات ' + esc((countryRow(cc) || {}).n || '') + '…</div>';
-    getJSON(BASE + 'data/' + cc + '.json').then(function (rows) { ROWS = rows; renderChannels($('#tvBody')); })
-      .catch(function () { ROWS = null; var b2 = $('#tvBody'); if (b2) b2.innerHTML = '<div class="tvempty">قنوات البلد مش متاحة دلوقتي.</div>'; });
+    getJSON(BASE + 'data/' + cc + '.json').then(function (rows) {
+      ROWS = rows;
+      render();   /* render بيحدّث سطر الحالة كمان — عشان «بيحمّل…» تختفي أول ما القنوات توصل */
+    })
+      .catch(function () {
+        ROWS = null;
+        var b2 = $('#tvBody'); if (b2) b2.innerHTML = '<div class="tvempty">قنوات البلد مش متاحة دلوقتي.</div>';
+        var st2 = $('#tvStat'); if (st2) st2.textContent = 'تعذر التحميل — جرّب تحديث';
+      });
   }
 
   /* ---------- القنوات ---------- */
