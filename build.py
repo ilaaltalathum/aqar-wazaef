@@ -9,6 +9,19 @@ elif os.path.isdir('.git'):
     try: commit = subprocess.check_output(['git','rev-parse','--short','HEAD']).decode().strip()
     except Exception: pass
 now = datetime.datetime.now().astimezone()
+# (٠-أ) jobs.json هو مصدر الوظايف — لازم يتدمج في data.json قبل split_data (وإلا الموقع بيفضل على القديم)
+try:
+    _jf = 'jobs.json'
+    if os.path.exists(_jf):
+        _jrows = json.load(io.open(_jf, encoding='utf-8'))
+        if isinstance(_jrows, list) and _jrows:
+            _dd = json.load(io.open('data.json', encoding='utf-8'))
+            if (_dd.get('jobs') or []) != _jrows:
+                _dd['jobs'] = _jrows
+                json.dump(_dd, io.open('data.json','w',encoding='utf-8'), ensure_ascii=False)
+                print('BUILD data.json jobs merged from jobs.json (%d rows)' % len(_jrows))
+except Exception as _je:
+    print('WARN: jobs merge failed:', _je)
 try:
     import subprocess as _sp
     _sp.check_call([sys.executable, 'make_counts.py'], stdout=_sp.DEVNULL)
