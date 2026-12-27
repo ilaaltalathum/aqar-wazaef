@@ -262,7 +262,7 @@
       DL.innerHTML='<div class="dst">'+ar(out.length)+' دعاء'+(q?' لـ«'+esc(DQ.value)+'»':'')+' · بنعرض '+ar(shown.length)+'</div>'+
         shown.map(function(r,i){ return '<div class="dr" data-i="'+i+'"><div class="nm">'+esc(r.x.title||"دعاء")+
           '<span class="sub">'+esc(String(r.x.text||"").slice(0,60))+'…</span></div><div class="pr">'+
-          (r.x.audio?'<button class="ddplay" type="button" aria-label="اسمع الدعاء">▶</button>':"")+(DUP[r.i]?"↗":"")+'</div></div>'; }).join("");
+          (r.x.audio?'<button class="ddplay" type="button" aria-label="اسمع الدعاء">▶</button>':'<span class="dnoaudio">الصوت مش متاح</span>')+(DUP[r.i]?"↗":"")+'</div></div>'; }).join("");
       try{
         shown.slice(0,3).forEach(function(r){ if(r.x&&r.x.audio){ fetch(r.x.audio,{cache:"force-cache",mode:"cors"}).catch(function(){}); } });
       }catch(_pf){}
