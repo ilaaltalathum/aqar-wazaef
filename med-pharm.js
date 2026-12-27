@@ -1,0 +1,120 @@
+/* ===== دليل الصيدليات — قسم جوه تاب الأدوية ===== */
+(function(){
+  var IDX=null, CUR=null, CC='EG', CACHE={}, SHOWN=60, Q='', A1='all', H24=false, NEAR=null;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function has(v){return v!==null&&v!==undefined&&String(v).trim()!=='';}
+  function num(n){try{return Number(n).toLocaleString('ar-EG');}catch(e){return String(n);}}
+  function recs(){ return (CUR&&CUR.records)||[]; }
+  function filtered(){
+    var out=recs().filter(function(r){
+      if(A1!=='all' && (r.admin1||'')!==A1) return false;
+      if(H24 && r.open_24h!==true) return false;
+      if(Q){ var q=Q.toLowerCase(); var n=((r.name||'')+' '+(r.name_en||'')).toLowerCase(); if(n.indexOf(q)<0) return false; }
+      return true;
+    });
+    if(NEAR){ out=out.filter(function(r){return has(r.lat)&&has(r.lng);}); out.sort(function(a,b){return dist(a)-dist(b);}); }
+    return out;
+  }
+  function dist(r){ if(!NEAR) return 0; var dLat=(r.lat-NEAR.lat)*111, dLng=(r.lng-NEAR.lng)*111*Math.cos(NEAR.lat*Math.PI/180); return Math.sqrt(dLat*dLat+dLng*dLng); }
+  function card(r){
+    var c=el('div','phc');
+    c.appendChild(el('div','phn',r.name||'—'));
+    var loc=[r.admin1,r.city].filter(has).join(' · ');
+    if(loc) c.appendChild(el('div','phloc',loc));
+    if(has(r.address)) c.appendChild(el('div','phaddr',r.address));
+    var b=el('div','phb');
+    if(has(r.phone)){ var a=document.createElement('a'); a.className='phbtn'; a.href='tel:'+String(r.phone).replace(/[^\d+]/g,''); a.textContent='☎ '+r.phone; b.appendChild(a); }
+    else b.appendChild(el('span','phno','الرقم مش متاح'));
+    if(r.open_24h===true) b.appendChild(el('span','phb2 ph24','٢٤ ساعة'));
+    else if(r.open_24h===false) b.appendChild(el('span','phb2','مواعيد معروفة'));
+    else b.appendChild(el('span','phb2','مواعيد مش معروفة'));
+    if(NEAR && has(r.lat)) b.appendChild(el('span','phb2','~'+dist(r).toFixed(1)+' كم'));
+    c.appendChild(b);
+    if(has(r.source_url)){ var s=document.createElement('a'); s.className='phsrc'; s.href=r.source_url; s.target='_blank'; s.rel='noopener nofollow'; s.textContent='المصدر'; c.appendChild(s); }
+    return c;
+  }
+  function render(){
+    var box=document.getElementById('phBody'); if(!box) return;
+    box.innerHTML='';
+    var note=document.getElementById('phNote');
+    if(CUR && CUR.meta && note) note.textContent=CUR.meta.coverage_note||'';
+    if(!CUR){ box.appendChild(el('div','phempty','بيتحمّل…')); return; }
+    var rows=filtered();
+    var cnt=document.getElementById('phCount'); if(cnt) cnt.textContent=num(rows.length)+' صيدلية';
+    if(!rows.length){ box.appendChild(el('div','phempty','مفيش صيدليات مطابقة للفلاتر.')); return; }
+    var g=el('div','phlist');
+    rows.slice(0,SHOWN).forEach(function(r){ g.appendChild(card(r)); });
+    box.appendChild(g);
+    if(rows.length>SHOWN){
+      var m=el('button','phmore','شوف '+num(Math.min(60,rows.length-SHOWN))+' كمان');
+      m.type='button'; m.onclick=function(){ SHOWN+=60; render(); };
+      box.appendChild(m);
+    }
+  }
+  function buildFilters(){
+    var sel=document.getElementById('phA1');
+    if(sel){
+      sel.innerHTML='';
+      var o0=document.createElement('option'); o0.value='all'; o0.textContent='كل المحافظات'; sel.appendChild(o0);
+      ((CUR&&CUR.meta&&CUR.meta.admin1_names)||[]).forEach(function(n){ var o=document.createElement('option'); o.value=n; o.textContent=n; sel.appendChild(o); });
+      sel.value='all'; A1='all';
+    }
+  }
+  function loadCountry(cc){
+    CC=cc; SHOWN=60; NEAR=null;
+    var box=document.getElementById('phBody');
+    if(CACHE[cc]){ CUR=CACHE[cc]; buildFilters(); render(); return; }
+    CUR=null; if(box){ box.innerHTML=''; box.appendChild(el('div','phempty','بيتحمّل…')); }
+    var c=(IDX.countries||[]).filter(function(x){return x.cc===cc;})[0];
+    var file=(c&&c.file)||('pharmacies_'+cc.toLowerCase()+'.json');
+    fetch('pharm/'+file+'?v='+(window.BUILD||'')).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(j){ CACHE[cc]=j; CUR=j; buildFilters(); render(); })
+      .catch(function(){ if(box){ box.innerHTML=''; box.appendChild(el('div','phempty','البيانات مش راضية تنزل. جرّب تاني.')); } });
+  }
+  function near(){
+    if(!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(function(p){
+      NEAR={lat:p.coords.latitude,lng:p.coords.longitude}; SHOWN=60; render();
+    },function(){ NEAR=null; },{maximumAge:60000,timeout:8000});
+  }
+  function show(on){
+    var sec=document.getElementById('phSec'); if(!sec) return;
+    sec.hidden=!on;
+    ['medBody','whSec','ofSec'].forEach(function(id){ var e=document.getElementById(id); if(e) e.hidden=on; });
+    var fil=document.querySelector('#panel-med .filters'); if(fil) fil.hidden=on;
+    var btns=document.querySelectorAll('#medSubnav button');
+    Array.prototype.forEach.call(btns,function(b){ b.classList.toggle('on',(b.getAttribute('data-med')==='ph')===on); });
+    if(on) init();
+  }
+  var started=false;
+  function init(){
+    if(started) return; started=true;
+    fetch('pharm/index.json?v='+(window.BUILD||'')).then(function(r){ if(!r.ok) throw new Error('x'); return r.json(); })
+      .then(function(j){
+        IDX=j;
+        var sel=document.getElementById('phCC');
+        if(sel){ sel.innerHTML='';
+          (j.countries||[]).forEach(function(c){ var o=document.createElement('option'); o.value=c.cc; o.textContent=(c.country_ar||c.cc)+' ('+num(c.records)+')'; sel.appendChild(o); });
+          sel.value='EG';
+          sel.addEventListener('change',function(){ loadCountry(sel.value); });
+        }
+        loadCountry('EG');
+      }).catch(function(){ var b=document.getElementById('phBody'); if(b){ b.innerHTML=''; b.appendChild(el('div','phempty','البيانات مش راضية تنزل. جرّب تاني.')); } });
+    var q=document.getElementById('phQ');
+    if(q) q.addEventListener('input',function(){ Q=q.value.trim(); SHOWN=60; render(); });
+    var a=document.getElementById('phA1'); if(a) a.addEventListener('change',function(){ A1=a.value; SHOWN=60; render(); });
+    var h=document.getElementById('ph24'); if(h) h.addEventListener('change',function(){ H24=h.checked; SHOWN=60; render(); });
+    var nb=document.getElementById('phNear'); if(nb) nb.addEventListener('click',near);
+  }
+  window.__phShow=show;
+  function boot(){
+    var nav=document.getElementById('medSubnav'); if(!nav||nav.__pb) return; nav.__pb=1;
+    nav.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('button'):null; if(!b) return;
+      var k=b.getAttribute('data-med');
+      if(k==='ph') show(true);
+      else { var s=document.getElementById('phSec'); if(s) s.hidden=true; }
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
