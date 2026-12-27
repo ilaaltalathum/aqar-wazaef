@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-27-1420-da6f72";
+  var BUILD = "2026-12-27-1423-1e3046";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5547,8 +5547,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         price_prev_date:c.price_prev_date?c.price_prev_date[i]:undefined,
         img:(c.img[i]>=0)?((ix.image_base||"")+((d.images||[])[c.img[i]]||"")):"",
         popularity:c.popularity[i]||0,in_stock:c.in_stock[i],rx:c.rx[i],
-        change_date:c.change_date[i]||""});
+        change_date:c.change_date[i]||"",dup_of:(c.dup_of?c.dup_of[i]:null)});
     }
+    /* صفوف dup_of غير الفاضية مكررة بالاسم والشركة والعبوة — منعرضهاش مرتين في الجريد */
+    out=out.filter(function(r){ var d=r.dup_of; return !(d && d.length); });
     ix._rows=out; return out;
   }
   function medCard(it){
