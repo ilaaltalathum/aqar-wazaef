@@ -1,0 +1,6440 @@
+[
+ {
+  "id": "eg-ibnsina-pharma",
+  "name_ar": "ابن سينا فارما",
+  "name_en": "Ibnsina Pharma",
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "القاهرة",
+  "city": "القاهرة الجديدة – التجمع الخامس",
+  "city_ar": null,
+  "address": "مبنى رقم 234، الحي الثاني، التجمع الخامس، القاهرة الجديدة، القاهرة",
+  "phone": [
+   "16017"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": "https://ibnsina-pharma.com",
+  "facebook": null,
+  "type": "national_distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "الموقع بيوجّه الصيدليات كعملاء (صفحة Pharmacies) والخط الساخن 16017 لخدمة الصيدليات؛ الشركة بتوزّع منتجات أكتر من 360 شركة أدوية.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "أكبر موزع أدوية خاص في مصر ومدرج في البورصة المصرية؛ الشركة بتقول إنها أكبر موزع أدوية في مصر.",
+  "source": "https://ibnsina-pharma.com/ar/contact/",
+  "sources": [
+   {
+    "url": "https://ibnsina-pharma.com/ar/contact/",
+    "supports": "هاتف + عنوان"
+   },
+   {
+    "url": "https://ibnsina-pharma.com/ar/pharmacies/",
+    "supports": "قناة البيع للصيدليات"
+   },
+   {
+    "url": "https://www.bionixus.com/pharmaceutical-distributors-egypt",
+    "supports": "تصنيف: أكبر موزع خاص ومدرج في البورصة"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "email",
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "eg-ucp",
+  "name_ar": "الشركة المتحدة للصيادلة (UCP)",
+  "name_en": "United Company of Pharmacists (UCP)",
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "القاهرة",
+  "city": "المنيل، القاهرة",
+  "city_ar": null,
+  "address": "5 شارع سمير سيد أحمد، المنيل، القاهرة",
+  "phone": [
+   "+202 2529 5600"
+  ],
+  "whatsapp": null,
+  "email": "customer.service@unitedgroup-ho.com",
+  "website": "https://unitedgroup-ho.com/united-company-of-pharmacists/",
+  "facebook": null,
+  "type": "national_distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "نظام طلبات B2B للصيدليات والمستشفيات؛ الشركة بتعلن تغطية 47,860 صيدلية و1,687 مستشفى و73 مركز توزيع.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "تأسست 1996؛ حصة سوقية معلنة 32.6% (2021)؛ تابعة لمجموعة HO Group.",
+  "source": "https://unitedgroup-ho.com/united-company-of-pharmacists/",
+  "sources": [
+   {
+    "url": "https://unitedgroup-ho.com/united-company-of-pharmacists/",
+    "supports": "هاتف + إيميل + عنوان + نموذج العمل"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "eg-pharmaoverseas",
+  "name_ar": "فارما أوفرسيز",
+  "name_en": "PharmaOverseas",
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": null,
+  "phone": [
+   "15550"
+  ],
+  "whatsapp": null,
+  "email": "info@pharmaoverseas.com",
+  "website": "https://pharmaoverseas.com",
+  "facebook": null,
+  "type": "national_distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "الموقع بيقول «سجّل صيدليتك الآن» للطلب أونلاين؛ 68 مخزن ومركز توزيع في مصر.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "من الأربعة الكبار في توزيع الأدوية في مصر؛ خبرة 30 سنة؛ خط ساخن واحد 15550.",
+  "source": "https://pharmaoverseas.com/contact-us",
+  "sources": [
+   {
+    "url": "https://pharmaoverseas.com/contact-us",
+    "supports": "هاتف + إيميل + ساعات العمل"
+   },
+   {
+    "url": "https://pharmaoverseas.com/",
+    "supports": "عدد المخازن ونموذج البيع للصيدليات"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "governorate",
+   "city",
+   "address",
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "eg-multipharma",
+  "name_ar": "مالتي فارما",
+  "name_en": "Multipharma",
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": null,
+  "phone": [
+   "16300"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": "https://multipharma-eg.com",
+  "facebook": null,
+  "type": "national_distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "وكيل حصري وموزع معتمد لـ45+ شركة؛ الموقع بيقول إن فريقها مسؤول عن البيع والتسويق والمخزن — قناة توزيع للصيدليات مش بيع للجمهور.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "تأسست 1992؛ حوالي 1,000 موظف و13 فرع و14 منفذ تغطية؛ إيميلات الموقع للشكاوى والأعراض الجانبية فقط (complaint@ / pharmacovigilance@).",
+  "source": "https://multipharma-eg.com/",
+  "sources": [
+   {
+    "url": "https://multipharma-eg.com/",
+    "supports": "هاتف + وصف النشاط + عدد الفروع"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "governorate",
+   "city",
+   "address",
+   "email",
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "eg-eptc-egydrug",
+  "name_ar": "الشركة المصرية لتجارة الأدوية (إيجدراج)",
+  "name_en": "Egyptian Pharmaceutical Trading Company (EPTC / EgyDrug)",
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "القاهرة",
+  "city": "السواح، القاهرة",
+  "city_ar": null,
+  "address": "23 شارع السواح، داخل مبنى شركة الجمهورية للكيماويات والمستلزمات الطبية، القاهرة",
+  "phone": [],
+  "whatsapp": null,
+  "email": "info@eptc-egydrug.com",
+  "website": "https://www.eptc-egydrug.com",
+  "facebook": null,
+  "type": "state_owned_distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "شركة تجارة وتوزيع أدوية للمنشآت الصيدلية والمستشفيات (قطاع عام)، مش منفذ بيع للجمهور.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "شركة قطاع عام لتجارة وتوزيع الأدوية (تصنيف BioNixus ضمن الموزعين الحكوميين).",
+  "source": "https://www.eptc-egydrug.com/ar/contact",
+  "sources": [
+   {
+    "url": "https://www.eptc-egydrug.com/ar/contact",
+    "supports": "إيميل + عنوان"
+   },
+   {
+    "url": "https://www.bionixus.com/pharmaceutical-distributors-egypt",
+    "supports": "تصنيف الشركة كموزع حكومي"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "phone",
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "eg-elsafa-medical",
+  "name_ar": "الصفا ميديكال",
+  "name_en": "El Safa Medical",
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "القاهرة",
+  "city": "مدينة نصر، القاهرة",
+  "city_ar": null,
+  "address": "26 شارع السد العالي، المنطقة التاسعة، مدينة نصر، القاهرة",
+  "phone": [
+   "0224708475",
+   "01159200622"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": "https://elsafapharma.com",
+  "facebook": null,
+  "type": "regional_distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "الموقع بيخاطب الصيدلية مباشرة («اختيارك الأمثل لتحقيق أهداف صيدليتك») وبيتكلم عن التوصيل للصيدلية وخصومات الصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "حاصلة على شهادة GSDP؛ خبرة 20+ سنة في توزيع الأدوية والمستحضرات. | ترخيص هيئة الدواء (serial 19/2026، 10 يونيو 2026) بيقول المخزن في الهرم، الجيزة — العنوان المذكور في الموقع هو مدينة نصر.",
+  "source": "https://elsafapharma.com/",
+  "sources": [
+   {
+    "url": "https://elsafapharma.com/",
+    "supports": "هاتف + موبايل + عنوان + نموذج العمل"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "email",
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "eg-epda",
+  "name_ar": "شركة ابدا لتجارة وتوزيع الأدوية",
+  "name_en": "EPDA (Ebda for Pharmaceutical Trading & Distribution)",
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "القاهرة",
+  "city": "المقطم، القاهرة",
+  "city_ar": null,
+  "address": "مبنى 151، شارع 8، ميدان النافورة (الأباجية)، المقطم، القاهرة",
+  "phone": [
+   "01010000382"
+  ],
+  "whatsapp": "+201010000382",
+  "email": "info@epda-eg.com",
+  "website": "https://epda-eg.com",
+  "facebook": null,
+  "type": "national_distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "نطاق العمل المعلن: توزيع لصيدليات فئات A وB وC (4,500+ صيدلية) وأكتر من 500 مستشفى خاص — مفيش بيع للأفراد.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "تأسست 2012؛ الموقع بيقول الرقم ده واتساب واتصال.",
+  "source": "https://epda-eg.com/contact",
+  "sources": [
+   {
+    "url": "https://epda-eg.com/contact",
+    "supports": "هاتف/واتساب + إيميل + عنوان"
+   },
+   {
+    "url": "https://epda-eg.com/scope-of-business",
+    "supports": "قنوات التوزيع (صيدليات ومستشفيات)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "sa-salehiya",
+  "name_ar": "شركة الصالحية",
+  "name_en": "Salehiya",
+  "country": "SA",
+  "country_ar": "السعودية",
+  "governorate": "منطقة الرياض",
+  "city": "الرياض",
+  "city_ar": null,
+  "address": "ص.ب 911، الرياض 11421 (فروع: جدة، الدمام، خميس مشيط)",
+  "phone": [
+   "920020053"
+  ],
+  "whatsapp": null,
+  "email": "customerservice@salehiya.com",
+  "website": "https://salehiya.com",
+  "facebook": null,
+  "type": "distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "خدمة عملاء للمنشآت الصحية وموزع أدوية بالجملة؛ صفحة التواصل كلها أرقام خدمة عملاء ومسؤولين عن الشكاوى الدوائية، مفيش بيع للأفراد.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "من أكبر موزعي الأدوية في السعودية؛ فروع في الرياض وجدة والدمام وخميس مشيط.",
+  "source": "https://salehiya.com/connect/",
+  "sources": [
+   {
+    "url": "https://salehiya.com/connect/",
+    "supports": "هاتف + إيميل + عناوين"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "sa-algosaibi-gtc",
+  "name_ar": "عبدالرحمن القصيبي جي تي سي",
+  "name_en": "Abdulrehman Algosaibi G.T.C.",
+  "country": "SA",
+  "country_ar": "السعودية",
+  "governorate": "منطقة الرياض",
+  "city": "الرياض",
+  "city_ar": null,
+  "address": "مبنى القصيبي، طريق الملك عبدالعزيز، الرياض",
+  "phone": [
+   "+966114793000",
+   "920011229"
+  ],
+  "whatsapp": null,
+  "email": "info@aralgosaibico.com",
+  "website": "https://aralgosaibico.com",
+  "facebook": null,
+  "type": "importer_agent",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "وكيل استيراد وتوزيع أدوية ومستلزمات للمستشفيات والصيدليات؛ خدمة العملاء 920011229؛ فروع الرياض وجدة والدمام.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "نشاط توزيع الأدوية من 1945 حسب الموقع.",
+  "source": "https://aralgosaibico.com/contact-en/?lang=en",
+  "sources": [
+   {
+    "url": "https://aralgosaibico.com/contact-en/?lang=en",
+    "supports": "هاتف + إيميل + عناوين"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "sa-cigalah",
+  "name_ar": "مجموعة سيجالا (سيجالا هيلث كير)",
+  "name_en": "Cigalah Group / Cigalah HealthCare",
+  "country": "SA",
+  "country_ar": "السعودية",
+  "governorate": "منطقة مكة المكرمة",
+  "city": "جدة",
+  "city_ar": null,
+  "address": "مبنى سيجالا اليوسفية، شارع علي بن أبي طالب، حي الشرفية، ص.ب 17229، جدة 21484",
+  "phone": [
+   "+966126148001"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": "https://order.cigalah.com.sa",
+  "facebook": null,
+  "type": "importer_agent",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "الموقع المخصص للطلبات (Ordering) موجه للعملاء التجاريين والصيدليات؛ المجموعة وكيل استيراد أدوية ومنتجات صحية.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "من أكبر الوكلاء العائليين في السعودية؛ فاكس +966-12-6578861.",
+  "source": "https://order.cigalah.com.sa/contactus",
+  "sources": [
+   {
+    "url": "https://order.cigalah.com.sa/contactus",
+    "supports": "هاتف + عنوان"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "email",
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "sa-tamer",
+  "name_ar": "مجموعة تامر (تامر هيلث كير)",
+  "name_en": "Tamer Group / Tamer Healthcare",
+  "country": "SA",
+  "country_ar": "السعودية",
+  "governorate": "منطقة مكة المكرمة",
+  "city": "جدة",
+  "city_ar": null,
+  "address": "8659، حي النخيل، جدة 23242-3625",
+  "phone": [
+   "8002440122"
+  ],
+  "whatsapp": null,
+  "email": "hc.customercare@tamergroup.com",
+  "website": "https://tamergroup.com",
+  "facebook": null,
+  "type": "importer_agent",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "وكيل أدوية ومنتجات صحية وخدمات لوجستية؛ صفحة التواصل للعملاء والشركات، ومفيش بيع للأفراد.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "فروع: جدة، الرياض، أبها، الخبر؛ كلها على نفس رقم خدمة العملاء.",
+  "source": "https://hc.tamergroup.com/contactus",
+  "sources": [
+   {
+    "url": "https://hc.tamergroup.com/contactus",
+    "supports": "هاتف + إيميل + عناوين"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "sa-gulf-medical",
+  "name_ar": "شركة الخليج الطبية",
+  "name_en": "Gulf Medical Company",
+  "country": "SA",
+  "country_ar": "السعودية",
+  "governorate": "منطقة مكة المكرمة",
+  "city": "جدة",
+  "city_ar": null,
+  "address": "شارع علي بن أبي طالب، الشرفية، ص.ب 20345، جدة 21455",
+  "phone": [
+   "+966122852828"
+  ],
+  "whatsapp": null,
+  "email": "gulfmed@gulfmedical.com",
+  "website": "https://www.gulfmedical.com",
+  "facebook": null,
+  "type": "importer_agent",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "وكيل استيراد أدوية ومستلزمات في الخليج؛ فروع الرياض والخبر والأحساء والمدينة لخدمة المنشآت الصحية.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "رقم خدمة العملاء الموحد 920003328.",
+  "source": "https://www.gulfmedical.com/contact-us",
+  "sources": [
+   {
+    "url": "https://www.gulfmedical.com/contact-us",
+    "supports": "هاتف + إيميل + عناوين"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "sa-abdulla-fouad",
+  "name_ar": "مجموعة عبدالله فؤاد",
+  "name_en": "Abdulla Fouad Group",
+  "country": "SA",
+  "country_ar": "السعودية",
+  "governorate": "المنطقة الشرقية",
+  "city": "الدمام",
+  "city_ar": null,
+  "address": "ص.ب 257، الدمام 31411 (فروع: الرياض، جدة، أبها، المدينة)",
+  "phone": [
+   "920012100",
+   "+966114767777"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": "https://www.abdulla-fouad.com",
+  "facebook": null,
+  "type": "importer_agent",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "موزع أدوية ومستلزمات وتشخيص للمستشفيات (علاقات مع مستشفيات منطقة أرامكو)؛ صفحة التواصل للشركات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": null,
+  "source": "https://www.abdulla-fouad.com/contact-us/",
+  "sources": [
+   {
+    "url": "https://www.abdulla-fouad.com/contact-us/",
+    "supports": "هاتف + عناوين"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "email",
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "sa-mediserv",
+  "name_ar": "مدي سيرف",
+  "name_en": "MEDISERV (Medical Supplies & Services Co.)",
+  "country": "SA",
+  "country_ar": "السعودية",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": null,
+  "phone": [
+   "8003030039"
+  ],
+  "whatsapp": null,
+  "email": "info@mediserv.com.sa",
+  "website": "https://mediserv.com.sa",
+  "facebook": null,
+  "type": "hospital_supplier",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مورد أدوية ومستلزمات للمستشفيات الحكومية والجامعية والعسكرية (مناقصات) حسب تصنيف BioNixus.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": null,
+  "source": "https://mediserv.com.sa/ar/اتصل-بنا/",
+  "sources": [
+   {
+    "url": "https://mediserv.com.sa/ar/%d8%a7%d8%aa%d8%b5%d9%84-%d8%a8%d9%86%d8%a7/",
+    "supports": "هاتف + إيميل"
+   },
+   {
+    "url": "https://www.bionixus.com/pharmaceutical-distributors-saudi-arabia",
+    "supports": "تصنيف الشركة"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "governorate",
+   "city",
+   "address",
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "sa-dar-al-zahrawi",
+  "name_ar": "دار الزهراوي الطبية",
+  "name_en": "Dar Al Zahrawi Medical LLC",
+  "country": "SA",
+  "country_ar": "السعودية",
+  "governorate": "منطقة الرياض",
+  "city": "الرياض",
+  "city_ar": null,
+  "address": "الطابق الأول، بلوك 3، مركز برستيج، شارع التخصصي، العليا، الرياض 12331، ص.ب 26669",
+  "phone": [
+   "+966112305533"
+  ],
+  "whatsapp": null,
+  "email": "info.ksa@zahrawigroup.com",
+  "website": "https://www.zahrawigroup.com",
+  "facebook": null,
+  "type": "distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "فرع سعودي لمجموعة الزهراوي (أدوية تخصصية ومستلزمات مستشفيات ومختبرات)؛ فرع جدة كمان.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "فرع جدة: 4991 طريق المدينة المنورة، حي الروضة.",
+  "source": "https://www.zahrawigroup.com/contact-us/",
+  "sources": [
+   {
+    "url": "https://www.zahrawigroup.com/contact-us/",
+    "supports": "هاتف + إيميل + عنوان"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "sa-nahdi",
+  "name_ar": "شركة النهدي الطبية",
+  "name_en": "Nahdi Medical Company",
+  "country": "SA",
+  "country_ar": "السعودية",
+  "governorate": "منطقة مكة المكرمة",
+  "city": "جدة",
+  "city_ar": null,
+  "address": "7296 طريق الملك عبدالعزيز، المرجان، جدة 23715-3985",
+  "phone": [
+   "920024673",
+   "+966126535353"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": "https://www.nahdi.sa",
+  "facebook": null,
+  "type": "retail_chain",
+  "deals_with_public": "yes",
+  "deals_with_public_basis": "سلسلة صيدليات بتبيع للجمهور مباشرة وفيه متجر أونلاين (nahdionline.com)؛ رقم خدمة العملاء 920024673.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "أكبر سلسلة صيدليات في السعودية — بتبيع للجمهور، ومش مخزن جملة. رقم +966126535353 من صفحة علاقات المستثمرين، والإيميل المعلن هناك IR@nahdi.sa لعلاقات المستثمرين فقط.",
+  "source": "https://investors.nahdi.sa/en/contact-us/",
+  "sources": [
+   {
+    "url": "https://investors.nahdi.sa/en/contact-us/",
+    "supports": "عنوان + هاتف الشركة"
+   },
+   {
+    "url": "https://www.nahdionline.com/en-sa/contact-us",
+    "supports": "رقم خدمة العملاء"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "email",
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ae-gulfdrug",
+  "name_ar": "جلف دروج",
+  "name_en": "Gulf Drug LLC",
+  "country": "AE",
+  "country_ar": "الإمارات",
+  "governorate": "دبي",
+  "city": "دبي",
+  "city_ar": null,
+  "address": "برج جلف دروج، الشارع الثاني، بجوار مبنى صالح بن لاحج، البرشاء 1، دبي",
+  "phone": [
+   "+97145014000"
+  ],
+  "whatsapp": null,
+  "email": "info@gulfdrug.com",
+  "website": "https://www.gulfdrug.com",
+  "facebook": null,
+  "type": "importer_agent",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "من أقدم المستودعات الطبية المرخصة في الدولة (من 1969)؛ وكيل استيراد أدوية ومستلزمات للمستشفيات والصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "رقم بلاغات الأعراض الجانبية 24/7: +971569968766.",
+  "source": "https://www.gulfdrug.com/contact-us/en",
+  "sources": [
+   {
+    "url": "https://www.gulfdrug.com/contact-us/en",
+    "supports": "هاتف + إيميل + عنوان"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ae-pharmatrade",
+  "name_ar": "فارماتريد",
+  "name_en": "Pharmatrade LLC",
+  "country": "AE",
+  "country_ar": "الإمارات",
+  "governorate": "دبي",
+  "city": "دبي",
+  "city_ar": null,
+  "address": "قطعة 598-1177، مجمع دبي للاستثمار 1، جبل علي، دبي، ص.ب 11397",
+  "phone": [
+   "+97148991100",
+   "+97126333822"
+  ],
+  "whatsapp": null,
+  "email": "pharma@pharmatradeuae.com",
+  "website": "https://pharmatradeuae.com",
+  "facebook": null,
+  "type": "importer_agent",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "وكيل توزيع أدوية ومستلزمات ومختبرات؛ أقسام Pharma/Medical/Lab بتخدم المنشآت الصحية.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "مكتب أبوظبي +971 2 6333822؛ قسم الأدوية +971 4 8991210.",
+  "source": "https://pharmatradeuae.com/en/contactus.html",
+  "sources": [
+   {
+    "url": "https://pharmatradeuae.com/en/contactus.html",
+    "supports": "هاتف + إيميل + عنوان"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ae-ids",
+  "name_ar": "الاتحاد درج ستور",
+  "name_en": "Al Ittihad Drug Store (IDS)",
+  "country": "AE",
+  "country_ar": "الإمارات",
+  "governorate": "دبي",
+  "city": "دبي",
+  "city_ar": null,
+  "address": "مجمع دبي للاستثمار 2، ص.ب 5374، دبي",
+  "phone": [
+   "+97148992222"
+  ],
+  "whatsapp": null,
+  "email": "info@ids.ae",
+  "website": "https://ids.ae",
+  "facebook": null,
+  "type": "importer_agent",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "موزع أدوية ومستلزمات لمستشفيات وصيدليات أبوظبي (تعامل مع مناقصات رافد/صحة)؛ إيميل منفصل لتطوير الأعمال.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ساعات العمل 8ص–5م.",
+  "source": "https://ids.ae/contact-us/",
+  "sources": [
+   {
+    "url": "https://ids.ae/contact-us/",
+    "supports": "هاتف + إيميل + عنوان"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ae-mpc",
+  "name_ar": "الشركة الدوائية الحديثة",
+  "name_en": "Modern Pharmaceutical LLC (MPC Healthcare)",
+  "country": "AE",
+  "country_ar": "الإمارات",
+  "governorate": "دبي",
+  "city": "دبي",
+  "city_ar": null,
+  "address": "مدينة دبي الطبية، مبنى 71، المنطقة 1، ص.ب 1586، دبي",
+  "phone": [
+   "+97143834444"
+  ],
+  "whatsapp": null,
+  "email": "connect@mpchealthcare.com",
+  "website": "https://mpchealthcare.com",
+  "facebook": null,
+  "type": "distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "موزع أدوية ومنتجات صحة؛ بيخدم 146+ مستشفى و2,000+ صيدلية و40+ شريك جملة — نموذج B2B.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "مخزن الشارقة المركزي: +971 6 544 04 14؛ مخزن أبوظبي (كيزاد): +971 2 513 79 99.",
+  "source": "https://mpchealthcare.com/contact-us/",
+  "sources": [
+   {
+    "url": "https://mpchealthcare.com/contact-us/",
+    "supports": "هاتف + إيميل + عنوان + مخازن"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ae-zahrawi",
+  "name_ar": "الزهراوي للوازم الطبية",
+  "name_en": "Al Zahrawi Medical Supplies LLC",
+  "country": "AE",
+  "country_ar": "الإمارات",
+  "governorate": "دبي",
+  "city": "دبي",
+  "city_ar": null,
+  "address": "الطابق الأول، مبنى فورد الشرق الأوسط وأفريقيا، مجمع الوصل المكتبي، شارع الشيخ زايد، دبي، ص.ب 5973",
+  "phone": [
+   "+97142622728"
+  ],
+  "whatsapp": null,
+  "email": "info@zahrawigroup.com",
+  "website": "https://www.zahrawigroup.com",
+  "facebook": null,
+  "type": "distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "أدوية تخصصية ومستلزمات مستشفيات وتشخيص؛ مراكز توزيع في دبي (القرهود وأم رمول) ومكتب أبوظبي.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "مكتب أبوظبي +971 2 627 5772.",
+  "source": "https://www.zahrawigroup.com/contact-us/",
+  "sources": [
+   {
+    "url": "https://www.zahrawigroup.com/contact-us/",
+    "supports": "هاتف + إيميل + عناوين"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "jo-arab-drug-store",
+  "name_ar": "مستودع الأدوية العربية (شقرت)",
+  "name_en": "Arab Drug Store Co. (ADS / Shocair Group)",
+  "country": "JO",
+  "country_ar": "الأردن",
+  "governorate": "محافظة عمّان",
+  "city": "عمّان",
+  "city_ar": null,
+  "address": "78 شارع خليل سالم، تلاع العلي، عمّان",
+  "phone": [
+   "+96265502995"
+  ],
+  "whatsapp": null,
+  "email": "ads@ads.com.jo",
+  "website": "https://arabdrugstore.com",
+  "facebook": null,
+  "type": "distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مستودع أدوية موزع للصيدليات والمستشفيات والقطاع الحكومي؛ دوام الأحد–الخميس 8ص–5م.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": null,
+  "source": "https://arabdrugstore.com/arab-drug-store-contact-us/",
+  "sources": [
+   {
+    "url": "https://arabdrugstore.com/arab-drug-store-contact-us/",
+    "supports": "هاتف + إيميل + عنوان"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "jo-adatco",
+  "name_ar": "مستودع أدوية أتادكو (عمان للأدوية والتجارة)",
+  "name_en": "ADATCO (Amman Drug & Trading Co.)",
+  "country": "JO",
+  "country_ar": "الأردن",
+  "governorate": "محافظة عمّان",
+  "city": "عمّان",
+  "city_ar": null,
+  "address": "جبل عمّان، الدوار الأول، شارع نصيف معلوف",
+  "phone": [
+   "+96264624621"
+  ],
+  "whatsapp": "+962796521666",
+  "email": null,
+  "website": "https://adatco.net",
+  "facebook": null,
+  "type": "distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مستودع أدوية موزع للمنشآت الصحية؛ الموقع بيذكر بلاغات الأعراض الجانبية وأرقام طوارئ للعملاء التجاريين.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "فاكس +962 6 4650873؛ فاكس مناقصات +962 6 4653930.",
+  "source": "https://adatco.net/contact-us-%2F-inquiries",
+  "sources": [
+   {
+    "url": "https://adatco.net/contact-us-%2F-inquiries",
+    "supports": "هاتف + واتساب + عنوان"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "email",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "jo-rjds",
+  "name_ar": "مستودع أدوية رضا جردانة",
+  "name_en": "Rida Jardaneh Drug Store (RJDS)",
+  "country": "JO",
+  "country_ar": "الأردن",
+  "governorate": "محافظة عمّان",
+  "city": "عمّان",
+  "city_ar": null,
+  "address": "الشميساني – شارع سليمان القانوني، قرب فندق عمان شام بالاس، مبنى 16، ص.ب 803، عمّان 11118",
+  "phone": [
+   "+96265692351",
+   "+962795717435"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": "https://ridajardaneh.com",
+  "facebook": null,
+  "type": "distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "شركة مساهمة مرخصة لتوزيع الأدوية والأجهزة والمستلزمات الطبية في الأردن من 1979؛ بتخدم 32 ألف صيدلية ومنشأة صحية.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "إيميل الجودة والشكاوى: Quality.manager@rjds-jo.com (مش إيميل عام).",
+  "source": "https://ridajardaneh.com/",
+  "sources": [
+   {
+    "url": "https://ridajardaneh.com/",
+    "supports": "هاتف + عنوان + وصف النشاط"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "email",
+   "whatsapp",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "jo-khoury-drug-store",
+  "name_ar": "مستودع أدوية خوري",
+  "name_en": "Khoury Drug Store (KDS)",
+  "country": "JO",
+  "country_ar": "الأردن",
+  "governorate": "محافظة عمّان",
+  "city": "سحاب، عمّان",
+  "city_ar": null,
+  "address": "المنطقة الصناعية سحاب — المخزن المركزي (11,870 م² مكيف)",
+  "phone": [],
+  "whatsapp": null,
+  "email": null,
+  "website": "https://www.khourydrugstore.com",
+  "facebook": null,
+  "type": "distributor",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "توزيع أدوية بالجملة لـ2,700+ صيدلية و62 مستشفى و6 مؤسسات حكومية؛ من أكبر 3 مستودعات أدوية في الأردن (تأسس 1952).",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "أرقام التليفون مش منشورة على الموقع اللي فحصته — مسجّل في قائمة JFDA للمستودعات الحاصلة على شهادة GDP.",
+  "source": "https://www.khourydrugstore.com/all-services",
+  "sources": [
+   {
+    "url": "https://www.khourydrugstore.com/all-services",
+    "supports": "المخزن والتغطية"
+   },
+   {
+    "url": "https://www.jfda.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%D8%A7%D8%AA_%D8%A7%D9%84%D8%AD%D8%A7%D8%B5%D9%84%D8%A9_%D8%B9%D9%84%D9%89_%D8%B4%D9%87%D8%A7%D8%AF%D8%A9_gsdp.pdf",
+    "supports": "ترخيص GDP"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_site",
+  "unverified": [
+   "phone",
+   "whatsapp",
+   "email",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": null,
+  "fax": null,
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-afric-med-distribution-rabat",
+  "name_ar": null,
+  "name_en": "AFRIC MED DISTRIBUTION",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Rabat",
+  "city_ar": "الرباط",
+  "address": "AVENUE ALLAL AL FASSI,MADINAT AL IRFANE,HAY RIAD 10000",
+  "phone": [
+   "05.37.27.25.00"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME MARIA FARAJ",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212537272500"
+  ],
+  "fax": "05.37.77.94.90",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-bumageco-tanger",
+  "name_ar": null,
+  "name_en": "BUMAGECO",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Tanger",
+  "city_ar": "طنجة",
+  "address": "LOT 6 RUE D' IFNI Imm Adil",
+  "phone": [
+   "05.39.94.66.87",
+   "05.39.94.66.88"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. AMINE AYOUB",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212539946687",
+   "+212539946688"
+  ],
+  "fax": "05.39.39.55.66",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-c-p-m-casablanca",
+  "name_ar": null,
+  "name_en": "C.P.M.",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Casablanca",
+  "city_ar": "الدار البيضاء",
+  "address": "108, BD ABDELLAH BEN YASSINE",
+  "phone": [
+   "05.22.30.92.91"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. MOHAMMED JANAH",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212522309291"
+  ],
+  "fax": "05.22.30.99.42",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-c-p-r-e-fes",
+  "name_ar": null,
+  "name_en": "C.P.R.E",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Fes",
+  "city_ar": "فاس",
+  "address": "QUARTIER SIDI BRAHIM RUE DE FABRICATION N°808",
+  "phone": [
+   "05.35.73.55.55"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. CHARIF MOURAHI",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212535735555"
+  ],
+  "fax": "05.35.64.17.18",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-cooper-benisnassen-berkane",
+  "name_ar": null,
+  "name_en": "COOPER BENISNASSEN",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Berkane",
+  "city_ar": "بركان",
+  "address": "12 RUE DE CAIRE HAY EL WAHDA",
+  "phone": [
+   "05.36.23.10.40"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. ISSAM RAHMOUNI",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212536231040"
+  ],
+  "fax": "05.36.23.10.12",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-cooper-chaouia-khouribga",
+  "name_ar": null,
+  "name_en": "COOPER CHAOUIA",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Khouribga",
+  "city_ar": "خريبكة",
+  "address": "ZONE INDUSTRIELLE AMAL LOT 35",
+  "phone": [
+   "05.23.58.06.93"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. EL MEHDI BELFAKIR",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212523580693"
+  ],
+  "fax": "05.23.58.06.98",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-cooper-pharma-repartition-casablanca",
+  "name_ar": null,
+  "name_en": "COOPER PHARMA REPARTITION",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Casablanca",
+  "city_ar": "الدار البيضاء",
+  "address": "LOT 5, LOTISSEMENT ALAMIA SIDI MOUMEN",
+  "phone": [
+   "05.22.45.32.01"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME BOUJANAH NABILA",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212522453201"
+  ],
+  "fax": "05.22.45.33.60",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-cooper-tensift-marrakech",
+  "name_ar": null,
+  "name_en": "COOPER TENSIFT",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Marrakech",
+  "city_ar": "مراكش",
+  "address": "LOT N°382 QUARTIER INDUSTRIELSIDI GHANEM",
+  "phone": [
+   "05.24.33.87.20"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME MOUNIA BOUKILI MKHOUKHI",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212524338720"
+  ],
+  "fax": "0524.33.53.67",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-cophadis-laayoune",
+  "name_ar": null,
+  "name_en": "COPHADIS",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Laayoune",
+  "city_ar": "العيون",
+  "address": "Lot Al Wahda,Avenue habbouha ,ould Laabid,Immeuble Laayoune",
+  "phone": [
+   "05.28.89.12.22"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME SANAA AMINE BILLAH",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212528891222"
+  ],
+  "fax": "05.28.99.22.49",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-cophag-agadir",
+  "name_ar": null,
+  "name_en": "COPHAG",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Agadir",
+  "city_ar": "أكادير",
+  "address": "RTE DE TIZNITIMM SEDIK B.P. 125 AIT MELLOUL",
+  "phone": [
+   "05.28.24.00.60",
+   "05.28.24.08.24"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. OMAR ZNIBER",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212528240060",
+   "+212528240824"
+  ],
+  "fax": "05.28.24.10.40",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-dipharm-casablanca",
+  "name_ar": null,
+  "name_en": "DIPHARM",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Casablanca",
+  "city_ar": "الدار البيضاء",
+  "address": "6 RUE SOCRATE IMM SOCRATE",
+  "phone": [
+   "05.22.99.95.00"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. RACHID AZOUAZ",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212522999500"
+  ],
+  "fax": "05.22.23.63.47",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-dismedic-casablanca",
+  "name_ar": null,
+  "name_en": "DISMEDIC",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Casablanca",
+  "city_ar": "الدار البيضاء",
+  "address": "LOT BACHKOU RUE N°7 LOT 10",
+  "phone": [
+   "05.22.81.90.20"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME ZINEB BENJELLOUN TOUIMI",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212522819020"
+  ],
+  "fax": "05.22.81.50.52",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-disphanad-selouane",
+  "name_ar": null,
+  "name_en": "DISPHANAD",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Selouane",
+  "city_ar": "سلوان",
+  "address": "ZONE INDUSTRIELLE DE SELOUANE",
+  "phone": [
+   "05.36.60.90.05"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. DENDANE MOHAMED",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212536609005"
+  ],
+  "fax": "05.36.60.97.06",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-disphat-taza",
+  "name_ar": null,
+  "name_en": "DISPHAT",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Taza",
+  "city_ar": "تازة",
+  "address": "LOT 112-113-114 B.P. 1235",
+  "phone": [
+   "05.35.21.25.49"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. MOMAMED BENSOUDA",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212535212549"
+  ],
+  "fax": "05.35.21.25.51",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-distriphak-saknia-kenitra",
+  "name_ar": null,
+  "name_en": "DISTRIPHAK saknia",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Kenitra",
+  "city_ar": "القنيطرة",
+  "address": "LA ZONE D’ACTIVITE SAKNIA, LOT N°104(siège social )",
+  "phone": [
+   "05.37.38.37"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME EL JADIDI BOUTAINA",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+2125373837"
+  ],
+  "fax": "05.37.32.77.66",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-distriphak-2-me-d-p-t-kenitra",
+  "name_ar": null,
+  "name_en": "DISTRIPHAK 2ème dépôt",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Kenitra",
+  "city_ar": "القنيطرة",
+  "address": "LOTISSEMENT DCC EL HAOUZIA",
+  "phone": [
+   "05.37.32.77.66"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME NATALIA GORBOUNOVA",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212537327766"
+  ],
+  "fax": "05.37.35.63.83",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-g-p-f-fes",
+  "name_ar": null,
+  "name_en": "G.P.F",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Fes",
+  "city_ar": "فاس",
+  "address": "26, RUE DE D’ARABIE SAOUDITE",
+  "phone": [
+   "05.35.94.48.36",
+   "05.35.94.48.37"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M AKRAM ASBAGHI",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212535944836",
+   "+212535944837"
+  ],
+  "fax": "05.35.94.48.31",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-g-p-m-casablanca",
+  "name_ar": null,
+  "name_en": "G.P.M",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Casablanca",
+  "city_ar": "الدار البيضاء",
+  "address": "RUE IBNOU KATIR N°5 MAARIF",
+  "phone": [
+   "05.22.77.88.00"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME LAMIA EL GHASSAL",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212522778800"
+  ],
+  "fax": "05.22.98.25.30",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-gdis-agadir",
+  "name_ar": null,
+  "name_en": "Gdis",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Agadir",
+  "city_ar": "أكادير",
+  "address": "ZONE INDUSTRIELLE TASSILA n°176 DCHIRA",
+  "phone": [
+   "05.28.32.96.96",
+   "05.28.32.66.96"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME NISRINE FOUAD",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212528329696",
+   "+212528326696"
+  ],
+  "fax": "05.28.33.18.92",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-giphar-casablanca",
+  "name_ar": null,
+  "name_en": "GIPHAR",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Casablanca",
+  "city_ar": "الدار البيضاء",
+  "address": "5 RTE DE LA CONTINENENTALE",
+  "phone": [
+   "05.22.67.97.30",
+   "05.22.67.97.31"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME FADWA JEGOURA",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212522679730",
+   "+212522679731"
+  ],
+  "fax": "05.22.66.21.20",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-globaldis-marrakech",
+  "name_ar": null,
+  "name_en": "GLOBALDIS",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Marrakech",
+  "city_ar": "مراكش",
+  "address": "BD ABDELKRIM EL KHATTABI RTE DE SAFI ET RTE DE CASABLANCA",
+  "phone": [
+   "05.24.42.18.70"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. BAYOUMI KHALIL",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212524421870"
+  ],
+  "fax": "05.24.42.10.80",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-kenipharma-kenitra",
+  "name_ar": null,
+  "name_en": "KENIPHARMA",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Kenitra",
+  "city_ar": "القنيطرة",
+  "address": "N°8, RUE SAAD ZAGHLOUL, RESIDENCE MOULAY SLIMANE, LA VILLE HAUTE",
+  "phone": [
+   "05.37.36.36.56",
+   "05.37.37.61.47"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME EL JADIDI BOUTAINA MERIEM",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212537363656",
+   "+212537376147"
+  ],
+  "fax": "05.37.37.41.54",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-lodimed-marrakech",
+  "name_ar": null,
+  "name_en": "LODIMED",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Marrakech",
+  "city_ar": "مراكش",
+  "address": "422-423 ZONE INDUSRIELLE SIDI GHANEM",
+  "phone": [
+   "05.24.33.83.00"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME SAYAGH SANAE",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212524338300"
+  ],
+  "fax": "05.24.33.83.05",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-marepha-mohammedia",
+  "name_ar": null,
+  "name_en": "MAREPHA",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Mohammedia",
+  "city_ar": "المحمدية",
+  "address": "82 ZONE IND SUD OUEST",
+  "phone": [
+   "05.23.32.90.60"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. Rachid EL IDRISSI BENHIBA",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212523329060"
+  ],
+  "fax": "05.23.32.90.84",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-md5-casablanca",
+  "name_ar": null,
+  "name_en": "MD5",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Casablanca",
+  "city_ar": "الدار البيضاء",
+  "address": "21 RUE DES ASPHODELES MAARIF",
+  "phone": [
+   "05.20.15.03.00"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME SANAE SAGHIR",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212520150300"
+  ],
+  "fax": "05.20.15.03.07",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-medexpert-agadir",
+  "name_ar": null,
+  "name_en": "MEDEXPERT",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Agadir",
+  "city_ar": "أكادير",
+  "address": "131 BD IBN AL HAYTAM ZI TASSILA DCHIRA AGADIR",
+  "phone": [
+   "05.28.32.97.97"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. ASSELLAOUI JAOUAD",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212528329797"
+  ],
+  "fax": "05.28.38.43.43",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-medicol-tetouan",
+  "name_ar": null,
+  "name_en": "MEDICOL",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Tetouan",
+  "city_ar": "تطوان",
+  "address": "PLACE AL HAMAMA AV HASSAN II",
+  "phone": [
+   "05.39.96.00.96"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME LAILA MOULAT",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212539960096"
+  ],
+  "fax": "05.39.70.18.73",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-medirep",
+  "name_ar": null,
+  "name_en": "MEDIREP",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "LOT E 43Z.I. TASSILLA DCHEIRA EL JIHADIA",
+  "phone": [
+   "05.28.33.34.44"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. MOUNIR ETISSIR | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212528333444"
+  ],
+  "fax": "05.28.83.83.21",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-o-r-p",
+  "name_ar": null,
+  "name_en": "O.R.P",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "HAY RAHMA RUE LAAYHOUNE LOT 1374 ZONE D ACTVITE TABRIQUET",
+  "phone": [
+   "05.37.86.99.00"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME SELMA LAHKIM BENNANI | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212537869900"
+  ],
+  "fax": "05.37.78.64.36",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-oriental-medica-oujda",
+  "name_ar": null,
+  "name_en": "ORIENTAL MEDICA",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Oujda",
+  "city_ar": "وجدة",
+  "address": "299 BD DERFOUFI",
+  "phone": [
+   "05.36.68.78.94"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. AHANDOUR TAOUFIK",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212536687894"
+  ],
+  "fax": "05.36.68.69.81",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-pharma-est-oujda",
+  "name_ar": null,
+  "name_en": "PHARMA EST",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Oujda",
+  "city_ar": "وجدة",
+  "address": "N°112 BIS, ZONE INDUSTRIELLE",
+  "phone": [
+   "05.36.68.68.67"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. JAMAL TEKNI",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212536686867"
+  ],
+  "fax": "NA",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-pharmacoop",
+  "name_ar": null,
+  "name_en": "PHARMACOOP",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "N°12 QL QUARTIER INDUSTRIL TAKADOUM",
+  "phone": [
+   "05.37.63.32.81"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME ALAOUI LALLA AMINA | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212537633281"
+  ],
+  "fax": "05.37.65.78.75",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-pharmamec",
+  "name_ar": null,
+  "name_en": "PHARMAMEC",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "ZONE INDUSTRIELLE BASSATINE",
+  "phone": [
+   "05.35.50.45.55",
+   "05.35.50.05.77",
+   "05.35.50.50.40"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME BADDOU RIM | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212535504555",
+   "+212535500577",
+   "+212535505040"
+  ],
+  "fax": "NA",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-pharmanord",
+  "name_ar": null,
+  "name_en": "PHARMANORD",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "43, BIS RUE AHMED CHAOUKI",
+  "phone": [
+   "05.39.33.38.38"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME ZAKARIA ZAHHAR | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212539333838"
+  ],
+  "fax": "05.39.93.61.92",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-pharmasmir",
+  "name_ar": null,
+  "name_en": "PHARMASMIR",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "AIN KHABAZ RUE SEBOU B.P.769",
+  "phone": [
+   "05.39.71.14.55"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME MOUNIA MEDOUAR | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212539711455"
+  ],
+  "fax": "05.39.71.14.61",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-recamed",
+  "name_ar": null,
+  "name_en": "RECAMED",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "LOT N°1 LOT ALAMIA COMMUNE SIDI MOUMENE",
+  "phone": [
+   "05.22.76.87.87"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME YOUSRA MAAFI | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212522768787"
+  ],
+  "fax": "05.22.76.75.74",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-rephak-kenitra",
+  "name_ar": null,
+  "name_en": "REPHAK",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Kenitra",
+  "city_ar": "القنيطرة",
+  "address": "ZONE INDUSTRIELLE BIR RAMI EST 14000",
+  "phone": [
+   "05.37.33.70.80"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. ATMANI REDDOUAN",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212537337080"
+  ],
+  "fax": "05.37.33.70.94",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-rephal-larache",
+  "name_ar": null,
+  "name_en": "REPHAL",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Larache",
+  "city_ar": "العرائش",
+  "address": "ZONE D’ACTIVITE HOSTALE LOT 34 B.P. 616",
+  "phone": [
+   "05.39.52.04.01"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. SALEK SAAD",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212539520401"
+  ],
+  "fax": "05.39.52.10.96",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-rephar-fes",
+  "name_ar": null,
+  "name_en": "REPHAR",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Fes",
+  "city_ar": "فاس",
+  "address": "1 BIS RUE RIBAT EL KHEIR VILLE NOUVELLE",
+  "phone": [
+   "05.35.94.45.01"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. BENZAKOUR MOHAMED",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212535944501"
+  ],
+  "fax": "05.35.94.45.08",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-s-a-r-p-tanger",
+  "name_ar": null,
+  "name_en": "S.A.R.P",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Tanger",
+  "city_ar": "طنجة",
+  "address": "RESIDENCE CHARF N°80 AV AL MANSOUR",
+  "phone": [
+   "05.39.94.40.90"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME NADIA DARRAZ",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212539944090"
+  ],
+  "fax": "05.39.94.40.92",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-s-e-r-p-marrakech",
+  "name_ar": null,
+  "name_en": "S.E.R.P",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Marrakech",
+  "city_ar": "مراكش",
+  "address": "16 IMM 53 ALKIRAME 2 BOKAR CIE MOHAMMADIA",
+  "phone": [
+   "05.24.33.88.10"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. Nabil EL KHAOUDY",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212524338810"
+  ],
+  "fax": "5.24.33.88.20",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-s-p-r-casablanca",
+  "name_ar": null,
+  "name_en": "S.P.R",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Casablanca",
+  "city_ar": "الدار البيضاء",
+  "address": "LOT 89 ZONE IND MOULAY RACHID",
+  "phone": [
+   "05.22.71.33.33"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. HAKIM BENRRAISS",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212522713333"
+  ],
+  "fax": "05.22.71.33.46",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sahar-repartition-laayoune",
+  "name_ar": null,
+  "name_en": "SAHAR REPARTITION",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Laayoune",
+  "city_ar": "العيون",
+  "address": "AVENUE DE LA MEQUE N°237 BUREAU 10",
+  "phone": [
+   "05.28.99.41.40"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME MOUNIA EL FAR",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212528994140"
+  ],
+  "fax": "05.28.99.02.56",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sdm-pharma",
+  "name_ar": null,
+  "name_en": "SDM PHARMA",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "AVENUE ABDERAHIM BOUABID",
+  "phone": [
+   "05.37.53.97.00"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. EL BACHIR BICHRI | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212537539700"
+  ],
+  "fax": "05.37.53.09.04",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-so-re-med-agadir",
+  "name_ar": null,
+  "name_en": "SO.RE.MED",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Agadir",
+  "city_ar": "أكادير",
+  "address": "INEZGANE, N°34, QUARTIER INDUSTRIEL, TASSILA 94, DCHEIRA",
+  "phone": [
+   "05.28.33.22.66"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. BENHOUD SARAH",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212528332266"
+  ],
+  "fax": "05.28.33.21.98",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sofasais",
+  "name_ar": null,
+  "name_en": "SOFASAIS",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "N°36, RUE JABIR IBN HAYANE Q.I SIDI BRAHIM",
+  "phone": [
+   "05.35.73.77.77"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: Mme Maha MEZIATI | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212535737777"
+  ],
+  "fax": "05.35.73.49.67",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sophaca-casa",
+  "name_ar": null,
+  "name_en": "SOPHACA CASA",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "LOT SIVIM LOT N°14 SIDI MAAROUF",
+  "phone": [
+   "05.22.97.30.20"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME BEYAHOUN SOFIA | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212522973020"
+  ],
+  "fax": "05.22.97.30.15",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sophaca-marrackech",
+  "name_ar": null,
+  "name_en": "SOPHACA MARRACKECH",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "N° 521 QUARTIER INDUSTRIEL AKYOUD SIDI GHANEM",
+  "phone": [
+   "05.24.33.63.53"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. ETISSIR MOUNIR | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212524336353"
+  ],
+  "fax": "05.24.33.63.09",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sophacentre-rabat",
+  "name_ar": null,
+  "name_en": "SOPHACENTRE",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Rabat",
+  "city_ar": "الرباط",
+  "address": "RUE EL MAJD QUARTIER IND YACOUB EL MANSOUR",
+  "phone": [
+   "05.37.79.59.14"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. MOHAMMED AMINE CHERKI",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212537795914"
+  ],
+  "fax": "05.37.79.51.05",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sophacentre-benimellal-beni-mellal",
+  "name_ar": null,
+  "name_en": "SOPHACENTRE BENIMELLAL",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Beni Mellal",
+  "city_ar": "بني ملال",
+  "address": "Lot 5.6 ZONE INDUSTRIELLE",
+  "phone": [
+   "05.28.99.12.22"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. BENBILA RACHID",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212528991222"
+  ],
+  "fax": "05.28.99.22.49",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sophacentre-d-p-t-annexe-temara",
+  "name_ar": null,
+  "name_en": "SOPHACENTRE dépôt annexe",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Temara",
+  "city_ar": "تمارة",
+  "address": "ZONE INDUSTRIELLE OULED OUGBA",
+  "phone": [
+   "05.37.64.76.76"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME SIHAM CHIBOUB",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212537647676"
+  ],
+  "fax": "05.37.79.51.05",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sophachark-oujda",
+  "name_ar": null,
+  "name_en": "SOPHACHARK",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Oujda",
+  "city_ar": "وجدة",
+  "address": "RTE DE MAGHNIA QUART IND B.P. N°374",
+  "phone": [
+   "05.36.68.77.13"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME SOUHAILA ALMOU",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212536687713"
+  ],
+  "fax": "05.36.68.77.17",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sophadet-tanger",
+  "name_ar": null,
+  "name_en": "SOPHADET",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Tanger",
+  "city_ar": "طنجة",
+  "address": "KM4 ANCIENNE RTE DE L’AVIATION",
+  "phone": [
+   "05.39.31.12.80"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME LAMIA ZAARI",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212539311280"
+  ],
+  "fax": "05.39.31.19.12",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sophadim-casablanca",
+  "name_ar": null,
+  "name_en": "SOPHADIM",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Casablanca",
+  "city_ar": "الدار البيضاء",
+  "address": "14 RUE IMOUZZAIR AL DANDAR",
+  "phone": [
+   "05.22.44.66.88"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME IDRISSI KAITOUNI AMAL",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212522446688"
+  ],
+  "fax": "05.22.44.66.44",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sophafas",
+  "name_ar": null,
+  "name_en": "SOPHAFAS",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "2 RUE KHOURIBGUA QUARTIER DOKARAT",
+  "phone": [
+   "05.35.62.61.55"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. Ahmed TLEMCANI | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212535626155"
+  ],
+  "fax": "05.35.62.62.16",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sophagharb",
+  "name_ar": null,
+  "name_en": "SOPHAGHARB",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "30 LOT SIDI ZOUZEKRI",
+  "phone": [
+   "05.35.45.20.80"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME NAWAL LAHBIL | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212535452080"
+  ],
+  "fax": "05.35.45.20.82",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sophanord",
+  "name_ar": null,
+  "name_en": "SOPHANORD",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "KM7 RTE D EL HAJEB B.P. N° 212",
+  "phone": [
+   "05.35.53.77.11"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME Natalia GORBOUNOVA | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212535537711"
+  ],
+  "fax": "05.35.53.75.03",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sophasale",
+  "name_ar": null,
+  "name_en": "SOPHASALE",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "SEHB EL CAID IMM MAANINOU",
+  "phone": [
+   "05.37.81.92.00"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. JALAL KOUHEN | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212537819200"
+  ],
+  "fax": "05.37.80.62.37",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sophatlantic",
+  "name_ar": null,
+  "name_en": "SOPHATLANTIC",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "DAR SI AISSA",
+  "phone": [
+   "05.24.62.75.40"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME.ILHAM GHASNI | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212524627540"
+  ],
+  "fax": "05.24.62.83.62",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-sorepha",
+  "name_ar": null,
+  "name_en": "SOREPHA",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": null,
+  "city_ar": null,
+  "address": "N°37 BLOC CA LOT DAKHLA B.P. 5251 Q.I",
+  "phone": [
+   "05.28.22.77.77"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME NASSIMA AARAB | المدينة مش مذكورة صريحة في السجل، والعنوان هو اللي بيحددها.",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212528227777"
+  ],
+  "fax": "05.28.23.20.37",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-tadla-pharm-beni-mellal",
+  "name_ar": null,
+  "name_en": "TADLA PHARM",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Beni Mellal",
+  "city_ar": "بني ملال",
+  "address": "130 BD MOHAMED V",
+  "phone": [
+   "05.23.42.91.00"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MLLE FATIMA ZOHRA MAHRADY",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212523429100"
+  ],
+  "fax": "05.23.48.13.80",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-tadla-pharm-fkih-ben-salah",
+  "name_ar": null,
+  "name_en": "TADLA PHARM",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Fkih Ben Salah",
+  "city_ar": "الفقيه بن صالح",
+  "address": "QUARTIER ZOHOUR BLOC 9 FKIH BEN SALEH",
+  "phone": [
+   "05.23.53.62.00"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME.FATIMA ZEHRA MAHRADY",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212523536200"
+  ],
+  "fax": "NA",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-u-g-p-casablanca",
+  "name_ar": null,
+  "name_en": "U.G.P",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Casablanca",
+  "city_ar": "الدار البيضاء",
+  "address": "100 RUE BACHI AL IBRAHIM",
+  "phone": [
+   "05.22.30.68.35",
+   "05.22.54.69.00"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. OTHMANE DRISSI KAITONI",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212522306835",
+   "+212522546900"
+  ],
+  "fax": "05.22.30.86.53",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-u-p-m-rabat",
+  "name_ar": null,
+  "name_en": "U.P.M",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Rabat",
+  "city_ar": "الرباط",
+  "address": "RUE AGUELMANE SIDI ALI",
+  "phone": [
+   "05.37.77.21.01"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME ATBIB GHIZLANE",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212537772101"
+  ],
+  "fax": "05.37.77.27.07",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-unipharma-tetouan",
+  "name_ar": null,
+  "name_en": "UNIPHARMA",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Tetouan",
+  "city_ar": "تطوان",
+  "address": "15 RUE EL OUAHDA",
+  "phone": [
+   "05.39.96.13.31"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: MME SALIMA",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212539961331"
+  ],
+  "fax": "05.39.96.10.95",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "ma-uphar-nador",
+  "name_ar": null,
+  "name_en": "UPHAR",
+  "country": "MA",
+  "country_ar": "المغرب",
+  "governorate": null,
+  "city": "Nador",
+  "city_ar": "الناظور",
+  "address": "B.P. 154 RP 39 SELOUANE",
+  "phone": [
+   "05.36.35.84.15"
+  ],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "type": "wholesaler_repartiteur",
+  "deals_with_public": "no",
+  "deals_with_public_basis": "مخزن توزيع مرخّص (grossiste répartiteur) مسجّل في سجل الوكالة المغربية للأدوية والمنتجات الصحية؛ التوزيع للصيدليات.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "المسؤول الصيدلي: M. AHMED SIDALI",
+  "source": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+  "sources": [
+   {
+    "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-pharmaceutiques-grossistes-repartiteurs",
+    "supports": "الاسم + المدينة + العنوان + التليفون + الفاكس (سجل رسمي)"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_ar",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list"
+  ],
+  "phone_intl": [
+   "+212536358415"
+  ],
+  "fax": "05.36.35.83.68",
+  "area": null,
+  "license_serial": null,
+  "license_issued": null
+ },
+ {
+  "id": "eg-eda-8-2025",
+  "name_ar": "أجا فارما للأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الدقهلية",
+  "city": "مركز أجا",
+  "city_ar": null,
+  "area": "مركز أجا",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 8/2025، تاريخ الإصدار 2025-10-05.",
+  "license_serial": "8/2025",
+  "license_issued": "2025-10-05",
+  "source": "https://www.edaegypt.gov.eg/media/4ywb4am2/%D8%A7%D8%AC%D8%A7-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_license-techedaegyp_co.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/4ywb4am2/%D8%A7%D8%AC%D8%A7-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_license-techedaegyp_co.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-3-2025",
+  "name_ar": "مخزن الأطباء",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "مطروح",
+  "city": "مدينة مرسى مطروح",
+  "city_ar": null,
+  "area": "مدينة مرسى مطروح",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 3/2025، تاريخ الإصدار 2025-07-21.",
+  "license_serial": "3/2025",
+  "license_issued": "2025-07-21",
+  "source": "https://www.edaegypt.gov.eg/media/pjqfnatp/%D8%A7%D9%84%D8%A7%D8%B7%D8%A8%D8%A7%D8%A1_co.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/pjqfnatp/%D8%A7%D9%84%D8%A7%D8%B7%D8%A8%D8%A7%D8%A1_co.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-13-2025",
+  "name_ar": "الرحمة فارم لتجارة وتوزيع الأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "دمياط",
+  "city": "مدينة دمياط",
+  "city_ar": null,
+  "area": "مدينة دمياط",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 13/2025، تاريخ الإصدار 2025-12-15.",
+  "license_serial": "13/2025",
+  "license_issued": "2025-12-15",
+  "source": "https://www.edaegypt.gov.eg/media/3czfxxq1/%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9-%D9%81%D8%A7%D8%B1%D9%85-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9co.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/3czfxxq1/%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9-%D9%81%D8%A7%D8%B1%D9%85-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9co.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-33-2026",
+  "name_ar": "ايهاب ابراهيم محمد",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "جنوب سيناء",
+  "city": "طور سيناء",
+  "city_ar": null,
+  "area": "طور سيناء",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 33/2026، تاريخ الإصدار 2026-09-27.",
+  "license_serial": "33/2026",
+  "license_issued": "2026-09-27",
+  "source": "https://www.edaegypt.gov.eg/media/x2bmdyg2/%D8%A7%D9%8A%D9%87%D8%A7%D8%A8-%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85-%D9%85%D8%AD%D9%85%D8%AF_licen-2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/x2bmdyg2/%D8%A7%D9%8A%D9%87%D8%A7%D8%A8-%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85-%D9%85%D8%AD%D9%85%D8%AF_licen-2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-35-2026",
+  "name_ar": "شركة روبينا ميديكال إيجيبت – Robania Medical Egypt",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "أسيوط",
+  "city": "أسيوط الجديدة",
+  "city_ar": null,
+  "area": "أسيوط الجديدة",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 35/2026، تاريخ الإصدار 2026-10-04.",
+  "license_serial": "35/2026",
+  "license_issued": "2026-10-04",
+  "source": "https://www.edaegypt.gov.eg/media/o3epe3wh/%D8%B1%D9%88%D8%A8%D9%8A%D9%86%D8%A7-%D9%85%D9%8A%D8%AF%D9%8A%D9%83%D8%A7%D9%84_licen-2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/o3epe3wh/%D8%B1%D9%88%D8%A8%D9%8A%D9%86%D8%A7-%D9%85%D9%8A%D8%AF%D9%8A%D9%83%D8%A7%D9%84_licen-2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-37-2026",
+  "name_ar": "زين فارما لتجارة وتوزيع الأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الإسكندرية",
+  "city": "المنتزه أول",
+  "city_ar": null,
+  "area": "المنتزه أول",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 37/2026، تاريخ الإصدار 2026-10-07.",
+  "license_serial": "37/2026",
+  "license_issued": "2026-10-07",
+  "source": "https://www.edaegypt.gov.eg/media/egfdmmdq/%D8%B2%D9%8A%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_licen-2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/egfdmmdq/%D8%B2%D9%8A%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_licen-2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-6-2025",
+  "name_ar": "شركة ابن سينا فارما – مخزن العبور",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "القليوبية",
+  "city": "العبور",
+  "city_ar": null,
+  "area": "العبور",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 6/2025، تاريخ الإصدار 2025-09-01.",
+  "license_serial": "6/2025",
+  "license_issued": "2025-09-01",
+  "source": "https://www.edaegypt.gov.eg/media/w3mndws1/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D8%A8%D9%86-%D8%B3%D9%8A%D9%86%D8%A7-%D9%81%D8%A7%D8%B1%D9%85%D8%A7co.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/w3mndws1/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D8%A8%D9%86-%D8%B3%D9%8A%D9%86%D8%A7-%D9%81%D8%A7%D8%B1%D9%85%D8%A7co.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-2-2025",
+  "name_ar": "شركة اكتيف ميد فارما – Active Med Pharma",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الشرقية",
+  "city": "مدينة الزقازيق",
+  "city_ar": null,
+  "area": "مدينة الزقازيق",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 2/2025، تاريخ الإصدار 2025-07-01.",
+  "license_serial": "2/2025",
+  "license_issued": "2025-07-01",
+  "source": "https://www.edaegypt.gov.eg/media/ukgpqzgy/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%83%D8%AA%D9%8A%D9%81-%D9%85%D9%8A%D8%AF-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-active-med-pharma_co.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/ukgpqzgy/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%83%D8%AA%D9%8A%D9%81-%D9%85%D9%8A%D8%AF-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-active-med-pharma_co.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-36-2026",
+  "name_ar": "شركة الدقهلية للتجارة والتوزيع",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الدقهلية",
+  "city": "المنصورة",
+  "city_ar": null,
+  "area": "المنصورة",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 36/2026، تاريخ الإصدار 2026-10-06.",
+  "license_serial": "36/2026",
+  "license_issued": "2026-10-06",
+  "source": "https://www.edaegypt.gov.eg/media/0atffnsh/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%AF%D9%82%D9%87%D9%84%D9%8A%D8%A9-%D9%84%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%A7%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9licen-2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/0atffnsh/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%AF%D9%82%D9%87%D9%84%D9%8A%D8%A9-%D9%84%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%A7%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9licen-2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-5-2025",
+  "name_ar": "شركة الزهراء الأقصر لتجارة وتوزيع الأدوية والمستلزمات الطبية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الأقصر",
+  "city": "الأقصر",
+  "city_ar": null,
+  "area": "الأقصر",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 5/2025، تاريخ الإصدار 2025-08-24.",
+  "license_serial": "5/2025",
+  "license_issued": "2025-08-24",
+  "source": "https://www.edaegypt.gov.eg/media/sr4fmffx/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D8%B1-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D9%8A%D8%A9-%D9%88%D8%A7%D9%84co.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/sr4fmffx/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D8%B1-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D9%8A%D8%A9-%D9%88%D8%A7%D9%84co.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-21-2026",
+  "name_ar": "شركة العمودي فارما جروب لتجارة وتوزيع الأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الدقهلية",
+  "city": "السنبلاوين",
+  "city_ar": null,
+  "area": "السنبلاوين",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 21/2026، تاريخ الإصدار 2026-06-24.",
+  "license_serial": "21/2026",
+  "license_issued": "2026-06-24",
+  "source": "https://www.edaegypt.gov.eg/media/jfkc32pb/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B9%D9%85%D9%88%D8%AF%D9%8A-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D8%AC%D8%B1%D9%88%D8%A8-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/jfkc32pb/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B9%D9%85%D9%88%D8%AF%D9%8A-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D8%AC%D8%B1%D9%88%D8%A8-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-14-2025",
+  "name_ar": "شركة ثري اي فارما للاستثمار والتنمية (2)",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "سوهاج",
+  "city": "سوهاج أول",
+  "city_ar": null,
+  "area": "سوهاج أول",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 14/2025، تاريخ الإصدار 2025-12-15.",
+  "license_serial": "14/2025",
+  "license_issued": "2025-12-15",
+  "source": "https://www.edaegypt.gov.eg/media/kvilsau1/%D8%B4%D8%B1%D9%83%D8%A9-%D8%AB%D8%B1%D9%8A-%D8%A7%D9%8A-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-%D9%88-%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D9%87-co.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/kvilsau1/%D8%B4%D8%B1%D9%83%D8%A9-%D8%AB%D8%B1%D9%8A-%D8%A7%D9%8A-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-%D9%88-%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D9%87-co.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-22-2026",
+  "name_ar": "شركة رامب للخدمات اللوجيستية – RAMP Logistics",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الشرقية",
+  "city": "العاشر من رمضان",
+  "city_ar": null,
+  "area": "العاشر من رمضان",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 22/2026، تاريخ الإصدار 2026-06-25.",
+  "license_serial": "22/2026",
+  "license_issued": "2026-06-25",
+  "source": "https://www.edaegypt.gov.eg/media/q3eb2yub/%D8%B4%D8%B1%D9%83%D8%A9-%D8%B1%D8%A7%D9%85%D8%A8-%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D9%88%D8%AC%D9%8A%D8%B3%D8%AA%D9%8A%D8%A9-ramp-logistics_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/q3eb2yub/%D8%B4%D8%B1%D9%83%D8%A9-%D8%B1%D8%A7%D9%85%D8%A8-%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D9%88%D8%AC%D9%8A%D8%B3%D8%AA%D9%8A%D8%A9-ramp-logistics_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-29-2026",
+  "name_ar": "شركة صيادلة البحيرة للأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "البحيرة",
+  "city": "دمنهور",
+  "city_ar": null,
+  "area": "دمنهور",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 29/2026، تاريخ الإصدار 2025-12-25.",
+  "license_serial": "29/2026",
+  "license_issued": "2025-12-25",
+  "source": "https://www.edaegypt.gov.eg/media/ogejwsro/%D8%B4%D8%B1%D9%83%D8%A9-%D8%B5%D9%8A%D8%A7%D8%AF%D9%84%D8%A9-%D8%A7%D9%84%D8%A8%D8%AD%D9%8A%D8%B1%D8%A9-%D9%84%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9up2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/ogejwsro/%D8%B4%D8%B1%D9%83%D8%A9-%D8%B5%D9%8A%D8%A7%D8%AF%D9%84%D8%A9-%D8%A7%D9%84%D8%A8%D8%AD%D9%8A%D8%B1%D8%A9-%D9%84%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9up2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-11-2025",
+  "name_ar": "شركة لوجيستك فارما ليمتد – Logistic Pharma Limited",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الجيزة",
+  "city": "مدينة أبو رواش",
+  "city_ar": null,
+  "area": "مدينة أبو رواش",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 11/2025، تاريخ الإصدار 2025-11-26.",
+  "license_serial": "11/2025",
+  "license_issued": "2025-11-26",
+  "source": "https://www.edaegypt.gov.eg/media/4qbje5oj/%D8%B4%D8%B1%D9%83%D8%A9-%D9%84%D9%88%D8%AC%D9%8A%D8%B3%D8%AA%D9%83-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D9%8A%D9%85%D8%AA%D8%AF-logistic-pharma-lico.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/4qbje5oj/%D8%B4%D8%B1%D9%83%D8%A9-%D9%84%D9%88%D8%AC%D9%8A%D8%B3%D8%AA%D9%83-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D9%8A%D9%85%D8%AA%D8%AF-logistic-pharma-lico.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-34-2026",
+  "name_ar": "ليد كير فارما",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "سوهاج",
+  "city": "مركز دار السلام",
+  "city_ar": null,
+  "area": "مركز دار السلام",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 34/2026، تاريخ الإصدار 2026-09-21.",
+  "license_serial": "34/2026",
+  "license_issued": "2026-09-21",
+  "source": "https://www.edaegypt.gov.eg/media/jexnognp/%D9%84%D9%8A%D8%AF-%D9%83%D9%8A%D8%B1-%D9%81%D8%A7%D8%B1%D9%85%D8%A7_licen-2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/jexnognp/%D9%84%D9%8A%D8%AF-%D9%83%D9%8A%D8%B1-%D9%81%D8%A7%D8%B1%D9%85%D8%A7_licen-2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-38-2026",
+  "name_ar": "شركة نوفا وان لتجارة وتوزيع الأدوية – Nova One",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الجيزة",
+  "city": "الهرم",
+  "city_ar": null,
+  "area": "الهرم",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 38/2026، تاريخ الإصدار 2026-10-15.",
+  "license_serial": "38/2026",
+  "license_issued": "2026-10-15",
+  "source": "https://www.edaegypt.gov.eg/media/hx0ic40u/%D9%86%D9%88%D9%81%D8%A7-%D9%88%D8%A7%D9%86-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_11-2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/hx0ic40u/%D9%86%D9%88%D9%81%D8%A7-%D9%88%D8%A7%D9%86-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_11-2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-12-2025",
+  "name_ar": "نيدكس للأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "دمياط",
+  "city": "مدينة دمياط",
+  "city_ar": null,
+  "area": "مدينة دمياط",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 12/2025، تاريخ الإصدار 2025-12-07.",
+  "license_serial": "12/2025",
+  "license_issued": "2025-12-07",
+  "source": "https://www.edaegypt.gov.eg/media/3x3h4fy5/%D9%86%D9%8A%D8%AF%D9%83%D8%B3-%D9%84%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_co.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/3x3h4fy5/%D9%86%D9%8A%D8%AF%D9%83%D8%B3-%D9%84%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_co.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-1-2026",
+  "name_ar": "كيميفارم ليمتد للتجارة والتوزيع – Chemipharm",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "سوهاج",
+  "city": "أخميم",
+  "city_ar": null,
+  "area": "أخميم",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 1/2026، تاريخ الإصدار 2026-01-18.",
+  "license_serial": "1/2026",
+  "license_issued": "2026-01-18",
+  "source": "https://www.edaegypt.gov.eg/media/qzlfkn54/1-%D9%83%D9%8A%D9%85%D9%8A%D9%81%D8%A7%D8%B1%D9%85-%D9%84%D9%8A%D9%85%D8%AA%D8%AF%D9%84%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%A7%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-chemipharm-limited-for-trading-distribution_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/qzlfkn54/1-%D9%83%D9%8A%D9%85%D9%8A%D9%81%D8%A7%D8%B1%D9%85-%D9%84%D9%8A%D9%85%D8%AA%D8%AF%D9%84%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%A7%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-chemipharm-limited-for-trading-distribution_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-10-2026",
+  "name_ar": "شركة شينكر ايجيبت",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الشرقية",
+  "city": "العاشر من رمضان",
+  "city_ar": null,
+  "area": "العاشر من رمضان",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 10/2026، تاريخ الإصدار 2026-05-04.",
+  "license_serial": "10/2026",
+  "license_issued": "2026-05-04",
+  "source": "https://www.edaegypt.gov.eg/media/5ykkb04l/10%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%8A%D9%86%D9%83%D8%B1-%D8%A7%D9%8A%D8%AC%D9%8A%D8%A8%D8%AA_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/5ykkb04l/10%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%8A%D9%86%D9%83%D8%B1-%D8%A7%D9%8A%D8%AC%D9%8A%D8%A8%D8%AA_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-11-2026",
+  "name_ar": "شركة طيبة لتجارة وتوزيع الأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الدقهلية",
+  "city": "المنزلة",
+  "city_ar": null,
+  "area": "المنزلة",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 11/2026، تاريخ الإصدار 2026-05-17.",
+  "license_serial": "11/2026",
+  "license_issued": "2026-05-17",
+  "source": "https://www.edaegypt.gov.eg/media/ww2hitcm/11%D8%B4%D8%B1%D9%83%D8%A9-%D8%B7%D9%8A%D8%A8%D8%A9-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/ww2hitcm/11%D8%B4%D8%B1%D9%83%D8%A9-%D8%B7%D9%8A%D8%A8%D8%A9-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-12-2026",
+  "name_ar": "شركة ريونيون للتجارة والاستثمار – Reunion",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الشرقية",
+  "city": "العاشر من رمضان",
+  "city_ar": null,
+  "area": "العاشر من رمضان",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 12/2026، تاريخ الإصدار 2026-05-20.",
+  "license_serial": "12/2026",
+  "license_issued": "2026-05-20",
+  "source": "https://www.edaegypt.gov.eg/media/vptkxqre/12%D8%B4%D8%B1%D9%83%D8%A9-%D8%B1%D9%8A%D9%88%D9%86%D9%8A%D9%88%D9%86-%D9%84%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9%D9%88-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-reunion_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/vptkxqre/12%D8%B4%D8%B1%D9%83%D8%A9-%D8%B1%D9%8A%D9%88%D9%86%D9%8A%D9%88%D9%86-%D9%84%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9%D9%88-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-reunion_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-13-2026",
+  "name_ar": "شركة ابن سينا فارما – مخزن السادات",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "المنوفية",
+  "city": "السادات",
+  "city_ar": null,
+  "area": "السادات",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 13/2026، تاريخ الإصدار 2026-06-03.",
+  "license_serial": "13/2026",
+  "license_issued": "2026-06-03",
+  "source": "https://www.edaegypt.gov.eg/media/4cqjatkd/13%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D8%A8%D9%86-%D8%B3%D9%8A%D9%86%D8%A7-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%A7%D8%AA_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/4cqjatkd/13%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D8%A8%D9%86-%D8%B3%D9%8A%D9%86%D8%A7-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%A7%D8%AA_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-15-2026",
+  "name_ar": "شركة القمة للأدوية – The Top Pharma",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "القاهرة",
+  "city": "شرق مدينة نصر",
+  "city_ar": null,
+  "area": "شرق مدينة نصر",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 15/2026، تاريخ الإصدار 2025-11-11.",
+  "license_serial": "15/2026",
+  "license_issued": "2025-11-11",
+  "source": "https://www.edaegypt.gov.eg/media/ynkfnsdk/15the-top-pharma-%D9%85%D8%AE%D8%B2%D9%86-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%85%D8%A9-%D9%84%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9up-2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/ynkfnsdk/15the-top-pharma-%D9%85%D8%AE%D8%B2%D9%86-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%85%D8%A9-%D9%84%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9up-2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-18-2026",
+  "name_ar": "المحلاوي نيو فارم",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الغربية",
+  "city": "المحلة ثان",
+  "city_ar": null,
+  "area": "المحلة ثان",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 18/2026، تاريخ الإصدار 2026-06-10.",
+  "license_serial": "18/2026",
+  "license_issued": "2026-06-10",
+  "source": "https://www.edaegypt.gov.eg/media/0c5j2kvg/18%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A7%D9%88%D9%8A-%D9%86%D9%8A%D9%88-%D9%81%D8%A7%D8%B1%D9%85_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/0c5j2kvg/18%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A7%D9%88%D9%8A-%D9%86%D9%8A%D9%88-%D9%81%D8%A7%D8%B1%D9%85_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-39-2026",
+  "name_ar": "ايه.كيه فارما – A.K Pharma",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الإسكندرية",
+  "city": "المنتزه ثان",
+  "city_ar": null,
+  "area": "المنتزه ثان",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 39/2026، تاريخ الإصدار 2026-11-04.",
+  "license_serial": "39/2026",
+  "license_issued": "2026-11-04",
+  "source": "https://www.edaegypt.gov.eg/media/bl5e14ju/2-%D8%A7%D9%8A%D9%87-%D9%83%D9%8A%D9%87-%D9%81%D8%A7%D8%B1%D9%85%D8%A7_license-technical-of_11-26.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/bl5e14ju/2-%D8%A7%D9%8A%D9%87-%D9%83%D9%8A%D9%87-%D9%81%D8%A7%D8%B1%D9%85%D8%A7_license-technical-of_11-26.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-20-2026",
+  "name_ar": "شركة الصحبة للأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الدقهلية",
+  "city": "السنبلاوين",
+  "city_ar": null,
+  "area": "السنبلاوين",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 20/2026، تاريخ الإصدار 2026-06-15.",
+  "license_serial": "20/2026",
+  "license_issued": "2026-06-15",
+  "source": "https://www.edaegypt.gov.eg/media/23ubfehr/20%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A8%D8%A9-%D9%84%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/23ubfehr/20%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A8%D8%A9-%D9%84%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-24-2026",
+  "name_ar": "شركة فارما أوفرسيز لتجارة وتوزيع الأدوية – ميت غمر",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الدقهلية",
+  "city": "ميت غمر",
+  "city_ar": null,
+  "area": "ميت غمر",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 24/2026، تاريخ الإصدار 2026-06-29.",
+  "license_serial": "24/2026",
+  "license_issued": "2026-06-29",
+  "source": "https://www.edaegypt.gov.eg/media/ozegipia/24%D8%B4%D8%B1%D9%83%D8%A9-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D8%A7%D9%88%D9%81%D8%B1-%D8%B3%D9%8A%D8%B2-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/ozegipia/24%D8%B4%D8%B1%D9%83%D8%A9-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D8%A7%D9%88%D9%81%D8%B1-%D8%B3%D9%8A%D8%B2-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-25-2026",
+  "name_ar": "عامر فارما لتجارة وتوزيع الأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "القاهرة",
+  "city": "مصر القديمة",
+  "city_ar": null,
+  "area": "مصر القديمة",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 25/2026، تاريخ الإصدار 2026-07-09.",
+  "license_serial": "25/2026",
+  "license_issued": "2026-07-09",
+  "source": "https://www.edaegypt.gov.eg/media/vjrhpvw3/25%D8%B9%D8%A7%D9%85%D8%B1-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/vjrhpvw3/25%D8%B9%D8%A7%D9%85%D8%B1-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-26-2026",
+  "name_ar": "تارجت فارما لتجارة الأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "القاهرة",
+  "city": "التجمع الأول",
+  "city_ar": null,
+  "area": "التجمع الأول",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 26/2026، تاريخ الإصدار 2026-07-09.",
+  "license_serial": "26/2026",
+  "license_issued": "2026-07-09",
+  "source": "https://www.edaegypt.gov.eg/media/0admdhbe/26%D8%AA%D8%A7%D8%B1%D8%AC%D8%AA-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/0admdhbe/26%D8%AA%D8%A7%D8%B1%D8%AC%D8%AA-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-27-2026",
+  "name_ar": "شركة الرحمة لتجارة وتوزيع الأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الجيزة",
+  "city": "الهرم",
+  "city_ar": null,
+  "area": "الهرم",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 27/2026، تاريخ الإصدار 2026-07-09.",
+  "license_serial": "27/2026",
+  "license_issued": "2026-07-09",
+  "source": "https://www.edaegypt.gov.eg/media/4pdh0x1l/27%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/4pdh0x1l/27%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-28-2026",
+  "name_ar": "شركة الرحمة الحديثة لتوزيع الأدوية – أحمد عبد الحميد محمد رحومه",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الجيزة",
+  "city": "الهرم",
+  "city_ar": null,
+  "area": "الهرم",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 28/2026، تاريخ الإصدار 2026-07-09.",
+  "license_serial": "28/2026",
+  "license_issued": "2026-07-09",
+  "source": "https://www.edaegypt.gov.eg/media/o22d2jey/28%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/o22d2jey/28%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-30-2026",
+  "name_ar": "شركة اليمان فارما جروب لتجارة وتوزيع الأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الغربية",
+  "city": "طنطا أول",
+  "city_ar": null,
+  "area": "طنطا أول",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 30/2026، تاريخ الإصدار 2026-07-19.",
+  "license_serial": "30/2026",
+  "license_issued": "2026-07-19",
+  "source": "https://www.edaegypt.gov.eg/media/043odbmq/30%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%8A%D9%85%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D8%AC%D8%B1%D9%88%D8%A8_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/043odbmq/30%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%8A%D9%85%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D8%AC%D8%B1%D9%88%D8%A8_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-31-2026",
+  "name_ar": "شركة دراج هاوس للتوكيلات التجارية – DRUG HOUSE",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "القاهرة",
+  "city": "حلوان",
+  "city_ar": null,
+  "area": "حلوان",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 31/2026، تاريخ الإصدار 2026-08-26.",
+  "license_serial": "31/2026",
+  "license_issued": "2026-08-26",
+  "source": "https://www.edaegypt.gov.eg/media/s12kkxym/31-%D8%B4%D8%B1%D9%83%D8%A9%D8%AF%D8%B1%D8%A7%D8%AC-%D9%87%D8%A7%D9%88%D8%B3-%D9%84%D9%84%D8%AA%D9%88%D9%83%D9%8A%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9_lic-2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/s12kkxym/31-%D8%B4%D8%B1%D9%83%D8%A9%D8%AF%D8%B1%D8%A7%D8%AC-%D9%87%D8%A7%D9%88%D8%B3-%D9%84%D9%84%D8%AA%D9%88%D9%83%D9%8A%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9_lic-2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-32-2026",
+  "name_ar": "شركة فارما أوفرسيز لتجارة وتوزيع الأدوية – مدينة نصر",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "القاهرة",
+  "city": "مدينة نصر",
+  "city_ar": null,
+  "area": "مدينة نصر",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 32/2026، تاريخ الإصدار 2026-08-26.",
+  "license_serial": "32/2026",
+  "license_issued": "2026-08-26",
+  "source": "https://www.edaegypt.gov.eg/media/sk5anfij/32-%D8%B4%D8%B1%D9%83%D8%A9-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D8%A7%D9%88%D9%81%D8%B1-%D8%B3%D9%8A%D8%B2-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_lic-2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/sk5anfij/32-%D8%B4%D8%B1%D9%83%D8%A9-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D8%A7%D9%88%D9%81%D8%B1-%D8%B3%D9%8A%D8%B2-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_lic-2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-5-2026",
+  "name_ar": "طيبة كير",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الشرقية",
+  "city": "الزقازيق",
+  "city_ar": null,
+  "area": "الزقازيق",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 5/2026، تاريخ الإصدار 2026-03-29.",
+  "license_serial": "5/2026",
+  "license_issued": "2026-03-29",
+  "source": "https://www.edaegypt.gov.eg/media/jy0aeuh1/5%D8%B7%D9%8A%D8%A8%D8%A9-%D9%83%D9%8A%D8%B1_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/jy0aeuh1/5%D8%B7%D9%8A%D8%A8%D8%A9-%D9%83%D9%8A%D8%B1_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-6-2026",
+  "name_ar": "الأندلس 3 فارم لتجارة وتوزيع الأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الفيوم",
+  "city": "حي غرب",
+  "city_ar": null,
+  "area": "حي غرب",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 6/2026، تاريخ الإصدار 2026-04-16.",
+  "license_serial": "6/2026",
+  "license_issued": "2026-04-16",
+  "source": "https://www.edaegypt.gov.eg/media/5tkpqoc3/6%D8%A7%D9%84%D8%A7%D9%86%D8%AF%D9%84%D8%B3-3-%D9%81%D8%A7%D8%B1%D9%85-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/5tkpqoc3/6%D8%A7%D9%84%D8%A7%D9%86%D8%AF%D9%84%D8%B3-3-%D9%81%D8%A7%D8%B1%D9%85-%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-7-2026",
+  "name_ar": "شركة ابن سينا فارما – مخزن أسيوط 2",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "أسيوط",
+  "city": "مدينة أسيوط الجديدة",
+  "city_ar": null,
+  "area": "مدينة أسيوط الجديدة",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 7/2026، تاريخ الإصدار 2026-04-23.",
+  "license_serial": "7/2026",
+  "license_issued": "2026-04-23",
+  "source": "https://www.edaegypt.gov.eg/media/e2og5o3p/7%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D8%A8%D9%86-%D8%B3%D9%8A%D9%86%D8%A7-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%85%D8%AE%D8%B2%D9%86-%D8%A7%D8%B3%D9%8A%D9%88%D8%B7_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/e2og5o3p/7%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D8%A8%D9%86-%D8%B3%D9%8A%D9%86%D8%A7-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%85%D8%AE%D8%B2%D9%86-%D8%A7%D8%B3%D9%8A%D9%88%D8%B7_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-8-2026",
+  "name_ar": "شركة عناية فارما لتوريد الأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الجيزة",
+  "city": "الهرم",
+  "city_ar": null,
+  "area": "الهرم",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 8/2026، تاريخ الإصدار 2026-04-23.",
+  "license_serial": "8/2026",
+  "license_issued": "2026-04-23",
+  "source": "https://www.edaegypt.gov.eg/media/il0bfd0f/8%D8%B4%D8%B1%D9%83%D8%A9-%D8%B9%D9%86%D8%A7%D9%8A%D8%A9-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D8%AA%D9%88%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/il0bfd0f/8%D8%B4%D8%B1%D9%83%D8%A9-%D8%B9%D9%86%D8%A7%D9%8A%D8%A9-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%D9%84%D8%AA%D9%88%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-9-2026",
+  "name_ar": "ابشر AZ لتوريد الأدوية",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الجيزة",
+  "city": "الهرم",
+  "city_ar": null,
+  "area": "الهرم",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 9/2026، تاريخ الإصدار 2026-04-23.",
+  "license_serial": "9/2026",
+  "license_issued": "2026-04-23",
+  "source": "https://www.edaegypt.gov.eg/media/fxahfetc/9%D8%A7%D8%A8%D8%B4%D8%B1-az-%D9%84%D8%AA%D9%88%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/fxahfetc/9%D8%A7%D8%A8%D8%B4%D8%B1-az-%D9%84%D8%AA%D9%88%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%A7%D8%AF%D9%88%D9%8A%D8%A9_2026.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ },
+ {
+  "id": "eg-eda-9-2025",
+  "name_ar": "شركة إي بي إكس للخدمات اللوجيستية – EPX Logistics",
+  "name_en": null,
+  "country": "EG",
+  "country_ar": "مصر",
+  "governorate": "الشرقية",
+  "city": "العاشر من رمضان",
+  "city_ar": null,
+  "area": "العاشر من رمضان",
+  "address": null,
+  "phone": [],
+  "phone_intl": [],
+  "whatsapp": null,
+  "email": null,
+  "website": null,
+  "facebook": null,
+  "fax": null,
+  "type": "licensed_warehouse",
+  "deals_with_public": "unknown",
+  "deals_with_public_basis": "مفيش دليل منشور على التعامل مع الجمهور — تقرير الترخيص بيتكلم عن التخزين والتوزيع الجيد بس.",
+  "min_order": null,
+  "publishes_price_list": null,
+  "price_list_url": null,
+  "notes": "ترخيص مخزن أدوية من هيئة الدواء المصرية — serial 9/2025، تاريخ الإصدار 2025-10-06.",
+  "license_serial": "9/2025",
+  "license_issued": "2025-10-06",
+  "source": "https://www.edaegypt.gov.eg/media/swmpqxqh/epx-logistics-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A5%D9%8A-%D8%A8%D9%8A-%D8%A5%D9%83%D8%B3-%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D9%88%D8%AC%D9%8A%D8%B3%D8%AA_co.pdf",
+  "sources": [
+   {
+    "url": "https://www.edaegypt.gov.eg/media/swmpqxqh/epx-logistics-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A5%D9%8A-%D8%A8%D9%8A-%D8%A5%D9%83%D8%B3-%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D9%88%D8%AC%D9%8A%D8%B3%D8%AA_co.pdf",
+    "supports": "الاسم + المحافظة + المنطقة + تاريخ إصدار الترخيص"
+   }
+  ],
+  "as_of": "2026-12-27",
+  "confidence": "official_regulator",
+  "unverified": [
+   "name_en",
+   "address",
+   "phone",
+   "whatsapp",
+   "email",
+   "website",
+   "facebook",
+   "min_order",
+   "publishes_price_list",
+   "deals_with_public"
+  ]
+ }
+]

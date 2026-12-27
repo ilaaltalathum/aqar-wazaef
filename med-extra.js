@@ -1,0 +1,129 @@
+/* ===== مخازن الأدوية — قسم جوه تاب الأدوية ===== */
+(function(){
+  var DATA=null, ERR='', F={c:'all',t:'all',p:'all'};
+  var TYPE_AR={
+    national_distributor:'موزع وطني', distributor:'موزع', regional_distributor:'موزع إقليمي',
+    wholesaler_repartiteur:'موزع جملة', licensed_warehouse:'مخزن مرخّص',
+    importer_agent:'مستورد / وكيل', hospital_supplier:'مورد مستشفيات',
+    retail_chain:'سلسلة صيدليات', state_owned_distributor:'موزع مملوك للدولة'
+  };
+  var PUB_AR={yes:'بيتعامل مع الجمهور', no:'بالفاتورة — للصيدليات', unknown:'مش متأكد'};
+
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function has(v){ return v!==null && v!==undefined && String(v).trim()!==''; }
+
+  function card(w){
+    var c=el('div','whcard');
+    var head=el('div','whhead');
+    head.appendChild(el('div','whname',w.name_ar||w.name_en||'—'));
+    if(has(w.name_en)) head.appendChild(el('div','when',w.name_en));
+    c.appendChild(head);
+
+    var loc=[w.country_ar, w.governorate, w.area, w.city_ar||w.city].filter(has).join(' · ');
+    if(loc) c.appendChild(el('div','whloc',loc));
+
+    var badges=el('div','whbadges');
+    var p=w.deals_with_public||'unknown';
+    badges.appendChild(el('span','whb whb-'+p, PUB_AR[p]||PUB_AR.unknown));
+    if(has(w.type)) badges.appendChild(el('span','whb whb-t', TYPE_AR[w.type]||w.type));
+    if(has(w.license_serial)) badges.appendChild(el('span','whb whb-l','ترخيص '+w.license_serial));
+    c.appendChild(badges);
+
+    if(has(w.address)) c.appendChild(el('div','whaddr',w.address));
+
+    var row=el('div','whrow');
+    if(Array.isArray(w.phone)&&w.phone.length){
+      w.phone.slice(0,2).forEach(function(pn){
+        var a=document.createElement('a'); a.className='whbtn'; a.href='tel:'+String(pn).replace(/[^\d+]/g,'');
+        a.textContent='☎ '+pn; row.appendChild(a);
+      });
+    } else if(has(w.phone)){
+      var a2=document.createElement('a'); a2.className='whbtn'; a2.href='tel:'+String(w.phone).replace(/[^\d+]/g,'');
+      a2.textContent='☎ '+w.phone; row.appendChild(a2);
+    }
+    if(has(w.whatsapp)){ var wa=document.createElement('a'); wa.className='whbtn'; wa.href='https://wa.me/'+String(w.whatsapp).replace(/[^\d]/g,''); wa.target='_blank'; wa.rel='noopener'; wa.textContent='واتساب'; row.appendChild(wa); }
+    if(has(w.website)){ var ws=document.createElement('a'); ws.className='whbtn'; ws.href=w.website; ws.target='_blank'; ws.rel='noopener nofollow'; ws.textContent='الموقع'; row.appendChild(ws); }
+    if(has(w.email)){ var em=document.createElement('a'); em.className='whbtn'; em.href='mailto:'+w.email; em.textContent='إيميل'; row.appendChild(em); }
+    if(row.children.length) c.appendChild(row);
+
+    if(Array.isArray(w.unverified)&&w.unverified.length){
+      c.appendChild(el('div','whwarn','⚠ مش متحقق: '+w.unverified.slice(0,3).join(' · ')));
+    }
+    if(has(w.as_of)) c.appendChild(el('div','whdate','آخر مراجعة: '+w.as_of));
+    return c;
+  }
+
+  function fillSel(sel,label,map,cur){
+    sel.innerHTML='';
+    var o0=document.createElement('option'); o0.value='all'; o0.textContent=label; sel.appendChild(o0);
+    Object.keys(map).forEach(function(k){
+      var o=document.createElement('option'); o.value=k; o.textContent=map[k]+' ('+map.__n[k]+')'; sel.appendChild(o);
+    });
+    sel.value=cur||'all';
+  }
+
+  function render(){
+    var box=document.getElementById('whBody'); if(!box) return;
+    box.innerHTML='';
+    if(ERR){ box.appendChild(el('div','whempty','مش قادر أحمّل بيانات المخازن دلوقتي.')); return; }
+    if(!DATA){ box.appendChild(el('div','whempty','بيتحمّل…')); return; }
+    var rows=DATA.filter(function(w){
+      if(F.c!=='all' && w.country!==F.c) return false;
+      if(F.t!=='all' && w.type!==F.t) return false;
+      if(F.p!=='all' && (w.deals_with_public||'unknown')!==F.p) return false;
+      return true;
+    });
+    var cnt=document.getElementById('whCount');
+    if(cnt) cnt.textContent=rows.length+' مخزن من '+DATA.length;
+    if(!rows.length){ box.appendChild(el('div','whempty','مفيش مخازن بالفلاتر دي.')); return; }
+    rows.forEach(function(w){ box.appendChild(card(w)); });
+  }
+
+  function build(){
+    var host=document.getElementById('whFilters'); if(!host) return;
+    var cs={}, ts={}, ps={};
+    cs.__n={}; ts.__n={}; ps.__n={};
+    DATA.forEach(function(w){
+      if(has(w.country)){ var k=w.country; cs[k]=w.country_ar||k; cs.__n[k]=(cs.__n[k]||0)+1; }
+      if(has(w.type)){ ts[w.type]=TYPE_AR[w.type]||w.type; ts.__n[w.type]=(ts.__n[w.type]||0)+1; }
+      var p=w.deals_with_public||'unknown'; ps[p]=PUB_AR[p]; ps.__n[p]=(ps.__n[p]||0)+1;
+    });
+    var sc=document.getElementById('whCountry'), st=document.getElementById('whType'), sp=document.getElementById('whPub');
+    if(sc) fillSel(sc,'كل الدول',cs,F.c);
+    if(st) fillSel(st,'كل الأنواع',ts,F.t);
+    if(sp) fillSel(sp,'الكل',ps,F.p);
+    [['whCountry','c'],['whType','t'],['whPub','p']].forEach(function(pair){
+      var s=document.getElementById(pair[0]); if(!s||s.__bound) return; s.__bound=1;
+      s.addEventListener('change',function(){ F[pair[1]]=s.value; render(); });
+    });
+  }
+
+  function load(){
+    if(DATA) return;
+    fetch('warehouses.json?v='+(window.BUILD||'')).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(j){ DATA=Array.isArray(j)?j:(j.items||[]); build(); render(); })
+      .catch(function(){ ERR='1'; render(); });
+  }
+
+  function show(on){
+    var sec=document.getElementById('whSec'); if(!sec) return;
+    sec.hidden=!on;
+    var med=document.getElementById('medBody'), fil=document.querySelector('#panel-med .filters');
+    if(med) med.hidden=on;
+    if(fil) fil.hidden=on;
+    var btns=document.querySelectorAll('#medSubnav button');
+    Array.prototype.forEach.call(btns,function(b){ b.classList.toggle('on',(b.getAttribute('data-med')==='wh')===on); });
+    if(on) load();
+  }
+
+  function init(){
+    var nav=document.getElementById('medSubnav'); if(!nav||nav.__bound) return; nav.__bound=1;
+    nav.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('button'):null; if(!b) return;
+      show(b.getAttribute('data-med')==='wh');
+    });
+    render();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+  window.__whInit=init;
+})();
