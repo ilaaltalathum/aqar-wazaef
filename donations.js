@@ -219,7 +219,8 @@
         if(!j || !j.entities || !j.entities.length){ LOADING=false; return loadFull(); }
         DATA=j; LOADED=true; LOADING=false; render();
         try{ var tot=(j.meta&&j.meta.counts&&j.meta.counts.entities)||j.entities.length;
-             var t=document.querySelector('.stile[data-skey="donations"] .scnt'); if(t) t.textContent=String(tot); }catch(e){}
+             var t=document.querySelector('.stile[data-skey="donations"] .scnt'); if(t) t.textContent=String(tot);
+             try{ var nt=document.getElementById('n-donations'); if(nt && !(nt.textContent||'').trim()) nt.textContent=String(tot).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x];}); }catch(e){} }catch(e){}
         fetch('donations/donations.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
           .then(function(fj){ if(fj && fj.entities && fj.entities.length){ DATA=fj; render(); } }).catch(function(){});
       })
@@ -251,7 +252,8 @@
         var grad=document.createElement('div'); grad.className='sgrad'; a.appendChild(grad);
         var inn=document.createElement('div'); inn.className='sin';
         var nm=document.createElement('div'); nm.className='snm'; nm.textContent=T('تبرعات','Donations');
-        var cn=document.createElement('div'); cn.className='scnt'; cn.textContent='15';
+        /* 2026-12-28: كان رقم ثابت (15) على البلاطة — بيتكتب من الداتا بعدين (سطور 207/222) */
+        var cn=document.createElement('div'); cn.className='scnt';
         inn.appendChild(nm); inn.appendChild(cn); a.appendChild(inn);
         a.onclick=function(ev){ ev.preventDefault(); var t=document.querySelector('.tab[data-tab="donations"]'); if(t){ t.click(); try{ t.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} } };
         host.appendChild(a);
