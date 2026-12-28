@@ -492,7 +492,7 @@ performance.mark("iblk1_s");
       if(a){ ev.preventDefault(); window.__showWall(); }
     },true); }
     function home(){ if(!location.hash && !document.body.classList.contains("wallmode")) window.__showWall(); }
-    home(); setTimeout(home,400); window.addEventListener("load",home);
+    home();   /* 2026-12-28: نداء واحد بس — كان ٣ نداءات = ٣ إزاحات */
   })();
 
   // right drawer nav

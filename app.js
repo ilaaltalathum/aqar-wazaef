@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0408-be2edf";
+  var BUILD = "2026-12-28-0413-49f296";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -116,7 +116,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function lsAdd(k,val){ var a=lsGet(k); if(a.map(norm).indexOf(norm(val))<0){ a.push(val); lsSet(k,a);} return a; }
   function lsDel(k,val){ var a=lsGet(k).filter(function(z){return norm(z)!==norm(val);}); lsSet(k,a); return a; }
   var AREAS = ["المطرية","الزيتون","العبور","الفسطاط"];
-  var state = {tab:"apts", ppmBand:"all", priceBand:"all", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", refPage:0, qj:"", cmpMode:"all", cmpQ:"", cmpStore:"all", cmpShown:12, subAreas:[], fRooms:[], fFinish:[], fDeal:[], pmin:null, pmax:null, sinceDays:0, cmpSort:"diff", data:null};
+  var state = {tab:"",   /* 2026-12-28: الحيط هو الصفحة الرئيسية — مفيش تاب يفتح لوحده */ ppmBand:"all", priceBand:"all", selectedAreas:[], sort:"price-asc", q:"", type:"all", roles:[], qo:"", store:"all", cat:"all", osort:"disc", refPage:0, qj:"", cmpMode:"all", cmpQ:"", cmpStore:"all", cmpShown:12, subAreas:[], fRooms:[], fFinish:[], fDeal:[], pmin:null, pmax:null, sinceDays:0, cmpSort:"diff", data:null};
 
   function $(id){return document.getElementById(id);}
   var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
