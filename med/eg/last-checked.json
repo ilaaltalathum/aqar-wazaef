@@ -1,0 +1,47 @@
+{
+ "last_checked_at": "2026-12-28T18:07",
+ "cycles_today": 7,
+ "cycles": [
+  {
+   "at": "2026-12-28T00:07",
+   "rows_checked": 22527,
+   "changes": 0
+  },
+  {
+   "at": "2026-12-28T03:07",
+   "rows_checked": 22527,
+   "changes": 0
+  },
+  {
+   "at": "2026-12-28T06:07",
+   "rows_checked": 22527,
+   "changes": 0
+  },
+  {
+   "at": "2026-12-28T09:07",
+   "rows_checked": 22527,
+   "changes": 0
+  },
+  {
+   "at": "2026-12-28T12:07",
+   "rows_checked": 22527,
+   "changes": 0
+  },
+  {
+   "at": "2026-12-28T15:07",
+   "rows_checked": 22527,
+   "changes": 0
+  },
+  {
+   "at": "2026-12-28T18:07",
+   "rows_checked": 22527,
+   "changes": 0
+  }
+ ],
+ "source": "github/mahmoudfalous/eg-drugs",
+ "rows_checked": 22527,
+ "changes_today": 0,
+ "chefaa_note_ar": "أسعار Chefaa آخر قراءة ٢٦/٢٧ ديسمبر — السحب متوقف بقرار، فمش بتتحدث.",
+ "label_ar": "آخر فحص: ٢٨ ديسمبر ٢٠٢٦ · ٦:٠٧ م",
+ "label_en": "Last checked: 28 Dec 2026, 18:07"
+}

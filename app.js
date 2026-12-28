@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-1850-302805";
+  var BUILD = "2026-12-28-1858-66779d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6076,7 +6076,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   /* ================= أدوية ================= */
   var MED_META=null, MED_TOP=null, MED_IDX=null, MED_IDX_P=null, MED_ERR="", MED_LINKS=null, MED_LINKS_P=null;
-  var MED_IDX_BY={}, MED_TOP_BY={}, MED_META_BY={}, MED_CC=null, MED_COUNTRIES=null;
+  var MED_IDX_BY={}, MED_TOP_BY={}, MED_META_BY={}, MED_CC=null, MED_COUNTRIES=null; var MED_LASTCHK_BY={};
   function medNum(v,d){ var n=Number(v); if(!isFinite(n)) return "—"; return n.toFixed(d==null?2:d); }
   function medCur(){ return (MED_META&&MED_META.currency)||(MED_CC==="SA"?"SAR":"EGP"); }
   var MEDF={q:"",group:"all",sort:"default",shown:60};
@@ -6312,7 +6312,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         return fetch(medU("med/"+ccKey+"/medicines-meta.json"),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
           .then(function(m){ MED_META_BY[ccKey]=m; return fetch(medU("med/"+ccKey+"/medicines-top.json"),{cache:"no-store"}); })
           .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
-          .then(function(j){ MED_ERR=""; MED_TOP_BY[ccKey]=(j&&j.items)||[]; MED_META=MED_META_BY[ccKey]; MED_TOP=MED_TOP_BY[ccKey]; renderMedChips(); renderMed(); })
+          .then(function(j){ MED_ERR=""; MED_TOP_BY[ccKey]=(j&&j.items)||[]; MED_META=MED_META_BY[ccKey]; MED_TOP=MED_TOP_BY[ccKey]; renderMedChips(); renderMed();
+            /* آخر فحص: ملف مستقل بيتحدّث كل دورة، ولو مش موجود بنرجع لتاريخ الفهرس */
+            fetch(medU("med/"+ccKey+"/last-checked.json"),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
+              .then(function(lc){ if(!lc) return; MED_LASTCHK_BY[ccKey]=lc; if((MED_CC||"EG").toLowerCase()===ccKey) renderMed(); })
+              .catch(function(){});
+          })
           .catch(function(){
             if(n<2){ return new Promise(function(res){ setTimeout(res,700); }).then(function(){ return _attempt(n+1); }); }
             MED_ERR="مش قادرين نحمّل الأدوية دلوقتي — جرّب تحديث."; renderMed();
@@ -6378,7 +6383,17 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var _l1=(window.__isEn&&window.__isEn()?"Country: ":"الدولة: ")+_ccName;
       var _l2="";
       if(_srcTxt) _l2=(window.__isEn&&window.__isEn()?"Sources: ":"المصادر: ")+_srcTxt;
-      if(MED_META&&MED_META.generated_at) _l2+=(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Index: ":"الفهرس: ")+seenLabel(MED_META.generated_at);
+      var _lck=(MED_CC||"EG").toLowerCase();
+      if(MED_LASTCHK_BY[_lck]===undefined){
+        MED_LASTCHK_BY[_lck]=null;
+        fetch(medU("med/"+_lck+"/last-checked.json"),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
+          .then(function(lc){ MED_LASTCHK_BY[_lck]=lc||false; if(lc&&(MED_CC||"EG").toLowerCase()===_lck) renderMed(); })
+          .catch(function(){ MED_LASTCHK_BY[_lck]=false; });
+      }
+      var _lc=MED_LASTCHK_BY[(MED_CC||"EG").toLowerCase()];
+      var _lcLbl=_lc?(((window.__isEn&&window.__isEn())&&_lc.label_en)||_lc.label_ar):"";
+      if(_lcLbl) _l2+=(_l2?" · ":"")+_lcLbl;
+      else if(MED_META&&MED_META.generated_at) _l2+=(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Index: ":"الفهرس: ")+seenLabel(MED_META.generated_at);
       var _l3="";
       if(MED_META&&MED_META.price_date_min) _l3=(window.__isEn&&window.__isEn())
         ? ("Oldest price: "+seenLabel(MED_META.price_date_min)+" · "+fmt(MED_META.price_date_recent_pct||0)+"% updated within a week")
