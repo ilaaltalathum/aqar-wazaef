@@ -750,6 +750,15 @@
   }
   function selectIsl(k){
     window.__islSel=k;
+    /* الإخفاء بتاع قايمة السور القديمة للقرآن بس — أي اختيار تاني بترجّع الفلاتر والشيبس والجسم */
+    try{
+      if(k!=="quran"){
+        ["islChips","islMeta","islBody"].forEach(function(id){ var n=document.getElementById(id); if(n) n.style.display=""; });
+        var _p=document.getElementById("panel-islamic");
+        var _f=_p&&_p.querySelector(".filters");
+        if(_f) _f.style.display="";
+      }
+    }catch(e){}
     var row=document.getElementById("islSectionsRow");
     if(row) Array.prototype.forEach.call(row.querySelectorAll("button"),function(e){ e.classList.toggle("on", e.getAttribute("data-isl")===k); });
     if(window.AQ_ISL_SHOW) window.AQ_ISL_SHOW(k);
@@ -783,7 +792,7 @@
     /* قارئ القرآن مش بيتنقل جوه «إسلامي» — مكانه تاب «القرآن» */
     [filters,chips,meta,body,mounts,adwrap].forEach(function(n){ if(n && n.parentElement!==content) content.appendChild(n); });
     /* القرآن في القسم = القارئ بـ٤ تبويبات (مسموع/مقروء/تحفيظ/خطط) — قايمة السور القديمة بتتشال من الشوف */
-    if(qr && !document.getElementById("panel-quran")){
+    if(qr && !document.getElementById("panel-quran") && (window.__islSel||"quran")==="quran"){
       if(content.firstChild!==qr) content.insertBefore(qr, content.firstChild);
       var oldF=filters||content.querySelector(":scope > .filters");
       [oldF,chips,meta,body].forEach(function(n){ if(n) n.style.display="none"; });
@@ -796,15 +805,30 @@
     [sec,content].forEach(function(n){ if(n) p.appendChild(n); });
   }
   /* الترتيب الجديد مقفول لحد ما محتوى القرآن (٤ تبويبات) يوصل — يتفتح بـ window.AQ_ISL_ORDER_ON */
+  /* الترتيب بيتشغّل عند فتح البانل وعند تغيير الاختيار بس — مش كل ٥٠٠ms لـ٢٠ ثانية */
+  function islOrderOnce(){ try{ orderPanel(); }catch(e){} }
+  window.AQ_ISL_ORDER_ONCE=islOrderOnce;
   (function(){
-    var tries=0;
-    var t=setInterval(function(){
-      tries++;
-      try{ orderPanel(); }catch(e){}
-      var p=document.getElementById("panel-islamic");
-      var ok=p && document.getElementById("islContent") && p.children[2] && p.children[2].id==="islContent" && p.children[3] && p.children[3].id==="adhanCard";
-      if(ok || tries>40) clearInterval(t);
-    },500);
+    var p=document.getElementById("panel-islamic");
+    if(p && window.MutationObserver){
+      try{
+        var _lastVis=false;
+        new MutationObserver(function(){
+          var vis=getComputedStyle(p).display!=="none" && p.getBoundingClientRect().height>0;
+          if(vis && !_lastVis) islOrderOnce();
+          _lastVis=vis;
+        }).observe(p,{attributes:true,attributeFilter:["style","class"]});
+      }catch(e){}
+    }
+    document.addEventListener("click",function(e){
+      var t=e.target;
+      while(t && t!==document){
+        if(t.id==="islSectionsRow" || t.id==="islChips"){ setTimeout(islOrderOnce,80); break; }
+        t=t.parentElement;
+      }
+    },true);
+    setTimeout(islOrderOnce,400);
+    setTimeout(islOrderOnce,1600);
   })();
   window.AQ_ISL_ORDER=orderPanel;
   function safeWire(){ try{ wire(); }catch(e){ try{ console.warn("isl wire",e&&e.message); }catch(_){} } }
