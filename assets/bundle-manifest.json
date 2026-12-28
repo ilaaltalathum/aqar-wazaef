@@ -1,0 +1,26 @@
+{
+ "sync": [
+  "js/blk-01.js",
+  "js/blk-02.js",
+  "js/blk-03.js",
+  "js/blk-04.js",
+  "ruqyah-section.js",
+  "js/blk-05.js",
+  "js/blk-06.js",
+  "js/blk-07.js",
+  "js/blk-08.js",
+  "js/blk-09.js",
+  "js/blk-10.js",
+  "js/blk-11.js"
+ ],
+ "defer": [
+  "js/inline-bundle.js",
+  "theme-studio.js",
+  "app.js",
+  "adhan/adhan.js",
+  "med-pharm.js",
+  "med-offers.js",
+  "med-extra.js",
+  "med-press.js"
+ ]
+}

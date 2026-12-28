@@ -215,6 +215,94 @@ if _items:
     src2 = src2.replace('<div class="tickertrack" id="tickerTrack"></div>',
                         '<div class="tickertrack" id="tickerTrack">' + ''.join(_h) + '</div>', 1)
 
+
+# ---- دمج الأصول: JS في ملفين (sync + defer) وCSS في ملف واحد ----
+def _bundle_all(html):
+    import posixpath
+    # (١) JS
+    tags = list(re.finditer(r'<script\b([^>]*?)src="([^"]+)"([^>]*?)>\s*</script>', html, re.S))
+    sync_f, def_f, spans = [], [], []
+    for m in tags:
+        url = m.group(2).split('?')[0]
+        if url.startswith(('http://','https://','//')) or '/bundle-' in url or url.startswith('bundle-'):
+            continue
+        if not os.path.exists(url):
+            continue
+        (def_f if 'defer' in (m.group(1) + m.group(3)) else sync_f).append(url)
+        spans.append((m.start(), m.end(), 'defer' in (m.group(1) + m.group(3))))
+    def _write(files, name):
+        if not files: return None
+        out = []
+        for f in files:
+            out.append('/* ==== %s ==== */\n' % f)
+            out.append(io.open(f, encoding='utf-8').read())
+            out.append('\n;\n')
+        io.open(name, 'w', encoding='utf-8').write(''.join(out))
+        return name
+    # manifest: لو index.html بقى فيه باندل بالفعل، نعيد بناء الباندل من نفس القايمة كل بيلد
+    man = 'assets/bundle-manifest.json'
+    if not sync_f and not def_f:
+        try:
+            m = json.load(io.open(man, encoding='utf-8'))
+            sync_f = [f for f in m.get('sync', []) if os.path.exists(f)]
+            def_f = [f for f in m.get('defer', []) if os.path.exists(f)]
+        except Exception:
+            pass
+    else:
+        try:
+            os.makedirs('assets', exist_ok=True)
+            io.open(man, 'w', encoding='utf-8').write(json.dumps({'sync': sync_f, 'defer': def_f}, ensure_ascii=False, indent=1))
+        except Exception:
+            pass
+    bs = _write(sync_f, 'js/bundle-s.js')
+    bd = _write(def_f, 'js/bundle-d.js')
+    # استبدال: أول وسم في كل مجموعة يبقى الباندل، والباقي يتشال
+    repl = []
+    # الباندل المتزامن لازم يقعد في مكان آخر سكربت متزامن (آخر الصفحة) — بلوكات كتير بتدور على
+    # عناصر DOM وقت التنفيذ، فلو اتنقل للهيد مش هتلاقيها وترجع من غير ما تشتغل
+    last_sync = max([i for i, (a, b, d) in enumerate(spans) if not d], default=-1)
+    first_defer = min([i for i, (a, b, d) in enumerate(spans) if d], default=-1)
+    for i, (a, b, is_def) in enumerate(spans):
+        nm = bd if is_def else bs
+        if not nm:
+            repl.append((a, b, '')); continue
+        put = (is_def and i == first_defer) or ((not is_def) and i == last_sync)
+        if put:
+            attr = ' defer' if is_def else ''
+            repl.append((a, b, '<script src="%s"%s></script>' % (nm, attr)))
+        else:
+            repl.append((a, b, ''))
+    for (a, b, new) in reversed(repl):
+        html = html[:a] + new + html[b:]
+    # (٢) CSS
+    links = list(re.finditer(r'<link\b[^>]*?rel="stylesheet"[^>]*?>', html))
+    css_files, lspans = [], []
+    for m in links:
+        hm = re.search(r'href="([^"]+)"', m.group(0))
+        if not hm: continue
+        url = hm.group(1).split('?')[0]
+        if url.startswith(('http://','https://','//')) or 'bundle' in url or not os.path.exists(url):
+            continue
+        css_files.append(url); lspans.append((m.start(), m.end()))
+    if css_files:
+        chunks = []
+        for f in css_files:
+            d = posixpath.dirname(f)
+            t = io.open(f, encoding='utf-8').read()
+            def _u(mm, d=d):
+                u = mm.group(1).strip('\'"')
+                if u.startswith(('data:','http://','https://','//','#')): return mm.group(0)
+                return 'url("%s")' % posixpath.normpath(posixpath.join(d, u.split('?')[0]))
+            t = re.sub(r'url\(([^)]+)\)', _u, t)
+            chunks.append('/* ==== %s ==== */\n%s\n' % (f, t))
+        io.open('bundle.css', 'w', encoding='utf-8').write('\n'.join(chunks))
+        first = True
+        for (a, b) in reversed(lspans):
+            html = html[:a] + ('<link rel="stylesheet" href="bundle.css">' if first else '') + html[b:]
+            first = False
+    return html
+
+src2 = _bundle_all(src2)
 _parts = re.split(r'(<script\b[^>]*>.*?</script>)', src2, flags=re.S)
 for _i in range(0, len(_parts), 2):
     _parts[_i] = _tag_ver(_parts[_i])
