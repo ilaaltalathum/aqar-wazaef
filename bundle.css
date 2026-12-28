@@ -3269,3 +3269,7 @@ nav.tabs .tab .cnt{line-height:1.55;padding-block:1px}
 /* 2026-12-28: عدّاد بلاطة «إسلامي» مقصوص رأسيًا — scrollHeight 29 مقابل clientHeight 27 (line-height 26.6px @17.16px) */
 #swall .stile .scnt{line-height:1.7}
 
+/* 2026-12-28: القاعدة اللي قبلها (body.wallmode #swall .stile .scnt{line-height:1.55}) أقوى في التحديد
+   وبتتغلب على قاعدة الـ1.7 — والخط بقى 17.16px فالـ1.55 = 26.6px < 29 المطلوبة. لازم نفس التحديد. */
+body.wallmode #swall .stile .scnt{line-height:1.75}
+
