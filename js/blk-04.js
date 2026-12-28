@@ -729,16 +729,39 @@
 
   /* ربط الأزرار اللي في ISL_SECTIONS */
   /* قسم واحد ظاهر بس: أي ضغطة تقفل باقي الحاويات (كانت بتفضل مفتوحة فبيبان القسم القديم) */
+  /* زر رجوع ثابت في أول كل قسم فرعي — لازم يرجّع للأقسام مهما كان القسم اللي فتحته */
+  function ensureBack(m){
+    if(!m || m.querySelector(":scope > .islback")) return;
+    var b=document.createElement("button");
+    b.className="go islback"; b.type="button"; b.textContent="↩ رجوع للأقسام";
+    b.style.cssText="min-height:44px;width:100%;margin:0 0 10px;border:0;border-radius:14px;background:#0f766e;color:#fff;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer";
+    b.onclick=function(){ backToTree(); };
+    m.insertBefore(b, m.firstChild);
+  }
+  function backToTree(){
+    var ms=document.getElementById("islSecMounts");
+    if(ms) Array.prototype.forEach.call(ms.children,function(m){ m.hidden=true; });
+    var sec=document.getElementById("islSections"); if(sec) sec.hidden=false;
+    window.__islSel=null;
+    try{ var row=document.getElementById("islSectionsRow");
+      if(row) Array.prototype.forEach.call(row.querySelectorAll("button"),function(b){ b.classList.remove("on"); }); }catch(e){}
+    try{ var p=document.getElementById("panel-islamic");
+      if(p && p.getBoundingClientRect().height>0) p.scrollIntoView({block:"start"}); }catch(e){}
+  }
+  window.AQ_ISL_BACK=backToTree;
   function showOnly(k){
     var ms=document.getElementById("islSecMounts"); if(!ms) return;
-    Array.prototype.forEach.call(ms.children,function(m){ m.hidden = (m.id !== "islSec-"+k); });
+    Array.prototype.forEach.call(ms.children,function(m){
+      m.hidden = (m.id !== "islSec-"+k);
+      if(!m.hidden) ensureBack(m);
+    });
   }
   window.AQ_ISL_SHOW_ONLY=showOnly;
   function wire(){
     var S=window.ISL_SECTIONS||[];
     S.forEach(function(x){
-      if(x.k==="ruqya"){ x.ready=true; x.go=function(){ var m=box("islSec-ruqya"); if(m){ m.hidden=false; loadRuqyah(); m.scrollIntoView({block:"start"}); } }; }
-      if(x.k==="doaa"){ x.ready=true; x.go=function(){ var m=box("islSec-doaa"); if(m){ m.hidden=false; loadDuas(); m.scrollIntoView({block:"start"}); } }; }
+      if(x.k==="ruqya"){ x.ready=true; x.go=function(){ var m=box("islSec-ruqya"); if(m){ m.hidden=false; ensureBack(m); loadRuqyah(); m.scrollIntoView({block:"start"}); } }; }
+      if(x.k==="doaa"){ x.ready=true; x.go=function(){ var m=box("islSec-doaa"); if(m){ m.hidden=false; ensureBack(m); loadDuas(); m.scrollIntoView({block:"start"}); } }; }
     });
     var row=box("islSectionsRow");
     if(row){ row.innerHTML=""; S.forEach(function(x){
@@ -772,6 +795,9 @@
     var p=document.getElementById("panel-islamic"); if(!p) return;
     try{
       var vis = getComputedStyle(p).display!=="none" && p.getBoundingClientRect().height>0;
+      /* إعادة الدخول للقسم = نرجع لشجرة الأقسام، مش نلاقي القسم اللي كان مفتوح */
+      if(vis && !window.__islWasVis){ backToTree(); }
+      window.__islWasVis = vis;
       document.body.classList.toggle("aq-isl-open", vis);
       var qp=document.getElementById("panel-quran");
       var qvis = !!qp && getComputedStyle(qp).display!=="none" && qp.getBoundingClientRect().height>0;
