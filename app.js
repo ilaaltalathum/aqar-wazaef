@@ -5812,7 +5812,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       .then(function(j){ if(!j) return; APT_GAL=j; if(state.data&&(state.data.apartments||[]).length) renderApts(); }).catch(function(){});
   }
   function primeCounts(){
-    fetch("counts.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
+    (window.__countsP=window.__countsP||fetch("counts.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }))
       .then(function(j){ if(j){ Object.keys(j).forEach(function(k){ COUNTS[k]=j[k]; });
         if(typeof COUNTS.apts==="number" && COUNTS.apts>0){ TOTAL.apts=TABTOTAL.apts=COUNTS.apts; }
         if(typeof COUNTS.jewel==="number" && COUNTS.jewel>0){ TOTAL.jewel=COUNTS.jewel; }

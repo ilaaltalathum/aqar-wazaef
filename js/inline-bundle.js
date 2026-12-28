@@ -334,7 +334,7 @@ performance.mark("iblk1_s");
     setInterval(pullGold, 300000);   /* كل ٥ دقايق — من غير ريفريش ولا سكرول */
     try{
       var prev=parseInt(localStorage.getItem("aq_visit_count")||"0",10)||0;
-      fetch("counts.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+      (window.__countsP=window.__countsP||fetch("counts.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;})).then(function(c){
         if(!c) return;
         var tot=(c.apts||0)+(c.offers||0)+(c.news||0)+(c.jewel||0)+(c.clothes||0);
         L.diff = prev? Math.max(0,tot-prev) : 0;
