@@ -5189,7 +5189,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var p=(initial&&emb)?Promise.resolve(emb):(emb?fetchEmbedded():fetchJson());
     if(!emb){ p=p.then(function(d){
       /* الشقق ٢.٤ ميجا — تتجاب بس لو التاب مفتوح، وإلا بعد ما الصفحة تبقى جاهزة */
-      var idle=function(f){ setTimeout(f, 6000); };
+      var idle=function(f){ setTimeout(f, 300); };   /* كان ٦٠٠٠ms: تأخير ثابت على كل الداتا عشان data.json القديم (٢.٤ ميجا). الشقق اتشالت منه وبقى ٣٢ كيلو، فالتأخير بقى ٣٠٠ms */
       var needNow=((location.hash||"").indexOf("apts")>=0);
       var run=function(res){ loadAptIndex().then(function(mapped){ if(mapped){ d.apartments=mapped; } res(d); }); };
       return new Promise(function(res){ if(needNow){ run(res); } else { idle(function(){ run(res); }); } });
