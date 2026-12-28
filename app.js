@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-1030-a5301a";
+  var BUILD = "2026-12-28-1045-f3e99f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2240,7 +2240,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       head.textContent="خلص — "+fmt(hits.length)+(hits.length>=400?"+":"")+" نتيجة من "+fmt(rows.length)+" صنف · آخر قراءة "+clockNow();
       wrap.innerHTML="";
       hits.forEach(function(r){
-        try{ wrap.appendChild(offerRow({store:r[1], item:r[0], category:r[2], price:r[3], old:r[4], url:r[5]||"", size:r[6]||""}, true)); }catch(e){}
+        try{ wrap.appendChild(offerRow({store:r[1], item:r[0], category:r[2], price:r[3], old:r[4], url:r[5]||"", size:r[6]||"", unv:r[7]===1, priceUnconfirmedSince:r[8]||null, priceNote:r[9]||null}, true)); }catch(e){}
       });
       var oc2=$("offersCount"); if(oc2){ oc2.hidden=false; oc2.textContent=fmt(hits.length)+" نتيجة"; }
       var oe=$("offersEmpty"); if(oe){ oe.hidden=hits.length>0; if(!hits.length){ oe.textContent="مفيش نتايج لـ«"+q+"» — جرّب كلمة تانية."; } }
@@ -2533,7 +2533,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         }catch(e){}
       }
       list.innerHTML="";
-      rows.slice(0,ALLP.shown).forEach(function(r){ try{ list.appendChild(offerRow({store:r[1],item:r[0],category:r[2],price:r[3],old:r[4],url:r[5]||"",size:r[6]||""},true)); }catch(e){} });
+      rows.slice(0,ALLP.shown).forEach(function(r){ try{ list.appendChild(offerRow({store:r[1],item:r[0],category:r[2],price:r[3],old:r[4],url:r[5]||"",size:r[6]||"",unv:r[7]===1,priceUnconfirmedSince:r[8]||null,priceNote:r[9]||null},true)); }catch(e){} });
       var oc=$("offersCount"); if(oc){ oc.hidden=false; var _oN=(typeof COUNTS.offers==="number"?COUNTS.offers:rows.length); oc.textContent=(window.__isEn()?("Showing "+fmt(Math.min(ALLP.shown,rows.length))+" of "+fmt(rows.length)+" results"):("بتشوف "+fmt(Math.min(ALLP.shown,rows.length))+" من "+fmt(rows.length)+" نتيجة"));try{ var _vr=(window.__OFFERS_VERIFIED||null); if(_vr){ var _sp=document.createElement("span"); _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px"; _sp.textContent=(window.__isEn()?(_vr.rows+" price offers from "+_vr.stores+" stores"):(fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر")); oc.appendChild(_sp); } }catch(e){} }
       if(ALLP.shown<rows.length){
         var mb=el("button","go",(window.__isEn()?"Show 500 more (":"شوف ٥٠٠ زيادة (")+fmt(rows.length-ALLP.shown)+(window.__isEn()?")":" فاضل)")); mb.type="button"; mb.style.gridColumn="1/-1";
