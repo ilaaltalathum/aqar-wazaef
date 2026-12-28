@@ -723,3 +723,8 @@ main.wrap{min-height:calc(100vh - 58px);min-height:calc(100svh - 58px);display:b
 
 /* 2026-12-28: ارتفاع البلاطة الساكنة = 154px زي اللي wallBuild بيطلعها (كانت 124 = فرق 390px في ارتفاع الحيط) */
 @media(max-width:520px){#swall .stile{min-height:154px}}
+
+/* مخازن الأدوية: تدريجي + حقول ناقصة + تنويه فوق القايمة */
+.whnote-top{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.6;margin:8px 0}
+.whmiss{font-size:.82rem;color:#64748b;font-weight:700;margin:4px 0 2px}
+.whmore{grid-column:1/-1;margin:10px auto;display:block;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:900}

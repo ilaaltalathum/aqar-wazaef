@@ -46,6 +46,13 @@
     if(has(w.whatsapp)){ var wa=document.createElement('a'); wa.className='whbtn'; wa.href='https://wa.me/'+String(w.whatsapp).replace(/[^\d]/g,''); wa.target='_blank'; wa.rel='noopener'; wa.textContent='واتساب'; row.appendChild(wa); }
     if(has(w.website)){ var ws=document.createElement('a'); ws.className='whbtn'; ws.href=w.website; ws.target='_blank'; ws.rel='noopener nofollow'; ws.textContent='الموقع'; row.appendChild(ws); }
     if(has(w.email)){ var em=document.createElement('a'); em.className='whbtn'; em.href='mailto:'+w.email; em.textContent='إيميل'; row.appendChild(em); }
+    /* الحقول الناقصة تتكتب «غير متاح» — مش تختفي، ومش تتلبس على «مش متحقق» */
+    var missing=[];
+    if(!has(w.whatsapp)) missing.push('واتساب');
+    if(!has(w.email)) missing.push('إيميل');
+    if(!has(w.website)) missing.push('موقع');
+    if(has(w.phone)||(Array.isArray(w.phone)&&w.phone.length)){ } else missing.push('تليفون');
+    if(missing.length) c.appendChild(el('div','whmiss','غير متاح: '+missing.join(' · ')));
     if(row.children.length){
       c.appendChild(row);
       if(w.phone_verified===true) c.appendChild(el('div','whpv whpv-ok','من موقع الشركة'));
@@ -70,6 +77,7 @@
     sel.value=cur||'all';
   }
 
+  var SHOWN=20, STEP=20;
   function render(){
     var box=document.getElementById('whBody'); if(!box) return;
     box.innerHTML='';
@@ -88,9 +96,30 @@
       gaps.__set=1;
     }
     var cnt=document.getElementById('whCount');
-    if(cnt) cnt.textContent=rows.length+' مخزن من '+DATA.length;
-    if(!rows.length){ box.appendChild(el('div','whempty','مفيش مخازن بالفلاتر دي.')); return; }
-    rows.forEach(function(w){ box.appendChild(card(w)); });
+    if(!rows.length){ box.appendChild(el('div','whempty','مفيش مخازن بالفلاتر دي.')); if(cnt) cnt.textContent='٠ مخزن'; return; }
+    /* تدريجي زي باقي الأقسام: ٢٠ الأول والباقي مع السكرول — مش ٧٧٤ كارت مرة واحدة */
+    var show=Math.min(SHOWN,rows.length);
+    if(cnt) cnt.textContent=(show<rows.length)
+      ? ('بتشوف '+show+' من '+rows.length+' مخزن')
+      : (rows.length+' مخزن من '+DATA.length);
+    for(var i=0;i<show;i++){ box.appendChild(card(rows[i])); }
+    if(show<rows.length){
+      var mb=el('button','go whmore','شوف '+Math.min(STEP,rows.length-show)+' زيادة ('+(rows.length-show)+' فاضل)');
+      mb.type='button';
+      mb.onclick=function(){ SHOWN+=STEP; render(); };
+      box.appendChild(mb);
+    }
+    attachScroll(box,rows.length);
+  }
+  var __whScrollBound=false;
+  function attachScroll(box,total){
+    if(__whScrollBound) return; __whScrollBound=true;
+    window.addEventListener('scroll',function(){
+      if(SHOWN>=total) return;
+      var b=document.getElementById('whBody'); if(!b) return;
+      var r=b.getBoundingClientRect();
+      if(r.bottom-window.innerHeight<400){ SHOWN+=STEP; render(); }
+    },{passive:true});
   }
 
   function build(){
@@ -113,7 +142,7 @@
     if(sp) fillSel(sp,_EN?'All sources':'كل المصادر',ss,F.s);
     [['whCountry','c'],['whGov','g'],['whType','t'],['whPub','s']].forEach(function(pair){
       var s=document.getElementById(pair[0]); if(!s||s.__bound) return; s.__bound=1;
-      s.addEventListener('change',function(){ F[pair[1]]=s.value; render(); });
+      s.addEventListener('change',function(){ F[pair[1]]=s.value; SHOWN=20; render(); });
     });
   }
 
