@@ -106,19 +106,42 @@
     if(show<rows.length){
       var mb=el('button','go whmore','شوف '+Math.min(STEP,rows.length-show)+' زيادة ('+(rows.length-show)+' فاضل)');
       mb.type='button';
-      mb.onclick=function(){ SHOWN+=STEP; render(); };
+      mb.onclick=function(){ more(); };
       box.appendChild(mb);
     }
-    attachScroll(box,rows.length);
+    ROWS=rows;
+    attachScroll(rows.length);
   }
-  var __whScrollBound=false;
-  function attachScroll(box,total){
+  /* إضافة بس — ممنوع إعادة بناء القايمة كلها مع كل سكرول (كان O(n²) وبيوقّع التاب) */
+  var ROWS=null, __whScrollBound=false, __whBusy=false, __whLast=0;
+  function more(){
+    if(!ROWS || __whBusy) return;
+    if(SHOWN>=ROWS.length) return;
+    __whBusy=true;
+    var box=document.getElementById('whBody'); if(!box) return void(__whBusy=false);
+    var old=box.querySelector('.whmore'); if(old) old.remove();
+    var next=Math.min(SHOWN+STEP, ROWS.length);
+    var frag=document.createDocumentFragment();
+    for(var i=SHOWN;i<next;i++){ frag.appendChild(card(ROWS[i])); }
+    box.appendChild(frag);
+    SHOWN=next;
+    var cnt=document.getElementById('whCount');
+    if(cnt) cnt.textContent=(SHOWN<ROWS.length)?('بتشوف '+SHOWN+' من '+ROWS.length+' مخزن'):(ROWS.length+' مخزن من '+DATA.length);
+    if(SHOWN<ROWS.length){
+      var mb=el('button','go whmore','شوف '+Math.min(STEP,ROWS.length-SHOWN)+' زيادة ('+(ROWS.length-SHOWN)+' فاضل)');
+      mb.type='button'; mb.onclick=function(){ more(); };
+      box.appendChild(mb);
+    }
+    __whBusy=false;
+  }
+  function attachScroll(total){
     if(__whScrollBound) return; __whScrollBound=true;
     window.addEventListener('scroll',function(){
-      if(SHOWN>=total) return;
+      if(!ROWS || __whBusy || SHOWN>=ROWS.length) return;
+      var now=Date.now(); if(now-__whLast<400) return;
       var b=document.getElementById('whBody'); if(!b) return;
       var r=b.getBoundingClientRect();
-      if(r.bottom-window.innerHeight<400){ SHOWN+=STEP; render(); }
+      if(r.bottom-window.innerHeight<400){ __whLast=now; more(); }
     },{passive:true});
   }
 
