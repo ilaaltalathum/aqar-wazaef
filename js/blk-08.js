@@ -35,19 +35,32 @@
     var MQ=document.getElementById("mdQ"), MCS=document.getElementById("mdCountry"), MGR=document.getElementById("mdGroup"),
         MFM=document.getElementById("mdForm"), MSR=document.getElementById("mdSort"), MRX=document.getElementById("mdRx"),
         ML=document.getElementById("mdList");
-    var MROWS={}, MMETA={}, mcur="EG";
+    var MROWS={}, MMETA={}, MDICT={}, mcur="EG";
+    function mpush(cc, ix, into){
+      var c=ix.columns||{}, d=ix.dict||MDICT[cc]||{}, n=(c.id||[]).length;
+      for(var i=0;i<n;i++){ into.push({name_ar:c.name_ar[i]||"",name_en:c.name_en[i]||"",
+        active:(d.actives||[])[c.active_i[i]]||"",company:(d.companies||[])[c.company_i[i]]||"",
+        form:(d.forms||[])[c.form_i[i]]||"",group:(d.groups||[])[c.group_i[i]]||"",
+        price:c.price[i],rx:c.rx[i]}); }
+    }
     function mload(cc){
       if(MROWS[cc]){ mfill(cc); mrender(); return; }
       ML.innerHTML='<div class="dst">بنجهّب كتالوج '+cc+'…</div>';
       fetch(ver("med/"+cc.toLowerCase()+"/medicines-meta.json"),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(m){
-        MMETA[cc]=m;
-        return fetch(ver("med/"+cc.toLowerCase()+"/medicines-index.json"),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(ix){
-          var c=ix.columns||{}, d=ix.dict||{}, n=(c.id||[]).length, out=[];
-          for(var i=0;i<n;i++){ out.push({name_ar:c.name_ar[i]||"",name_en:c.name_en[i]||"",
-            active:(d.actives||[])[c.active_i[i]]||"",company:(d.companies||[])[c.company_i[i]]||"",
-            form:(d.forms||[])[c.form_i[i]]||"",group:(d.groups||[])[c.group_i[i]]||"",
-            price:c.price[i],rx:c.rx[i]}); }
+        MMETA[cc]=m; mfill(cc);
+        /* أول صفحة ١٠٠٠ دواء (~١٫٢ ميجا بدل ٦٫١) — الباقي في الخلفية */
+        return fetch(ver("med/"+cc.toLowerCase()+"/medicines-index-first.json"),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(ix){
+          MDICT[cc]=ix.dict||{};
+          var out=[]; mpush(cc, ix, out);
           MROWS[cc]=out; mfill(cc); mrender();
+          var total=ix.pages||1, p=2;
+          (function nextPage(){
+            if(p>total) return;
+            fetch(ver("med/"+cc.toLowerCase()+"/pages/page-"+p+".json"),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(pg){
+              if(!MROWS[cc]) return;
+              mpush(cc, {columns:pg.columns}, MROWS[cc]); p++; mrender(); nextPage();
+            }).catch(function(){});
+          })();
         });
       }).catch(function(){ ML.innerHTML='<div class="dst">مش قادرين نحمّل كتالوج '+cc+' دلوقتي.</div>'; });
     }
