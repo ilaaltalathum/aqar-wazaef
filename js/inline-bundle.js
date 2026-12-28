@@ -233,6 +233,8 @@ performance.mark("iblk1_s");
     if(!src) return;
     var im=document.createElement("img");
     im.alt=""; im.loading="lazy"; im.referrerPolicy="no-referrer";
+    /* أبعاد صريحة: بدونها الصور كانت بتغيّر مقاس البلاطة بعد الرسم (إزاحات #swall) */
+    im.width=175; im.height=154; im.decoding="async";
     im.onerror=function(){ try{ a.classList.add("nop"); if(im.parentNode) im.parentNode.removeChild(im); }catch(e){} };
     im.onload=function(){ a.classList.remove("nop"); };
     /* absUrl may live in the other <script> block — local fallback keeps the wall photos loading */
@@ -242,11 +244,13 @@ performance.mark("iblk1_s");
   }
   function wallBuild(){
     var host=document.getElementById("swall"); if(!host) return;
-    host.innerHTML="";
+    /* 2026-12-28: لو البلاطات الساكنة موجودة نكمّلها بدل ما نمسحها — المسح كان بيشيل صورة الـLCP المحمّلة مسبقًا ويعيد بناء الحيط */
+    var reuse = host.children.length === WALL_KEYS.length && host.querySelector('[data-skey]') !== null;
+    if(!reuse) host.innerHTML="";
     WALL_KEYS.forEach(function(key){
-      var a=document.createElement("a");
-      a.className="stile nop"; a.href="#"+key; a.setAttribute("data-skey",key);
-      wallPhoto(a,WALL_PHOTO[key]);
+      var a = reuse ? (host.querySelector('[data-skey="'+key+'"]') || document.createElement("a")) : document.createElement("a");
+      if(!reuse){ a.className="stile nop"; a.href="#"+key; a.setAttribute("data-skey",key); }
+      if(WALL_PHOTO[key] && !a.querySelector("img")) wallPhoto(a,WALL_PHOTO[key]);
       if(!WALL_PHOTO[key]){ try{ a.style.background=WALL_GRAD[WALL_KEYS.indexOf(key)%WALL_GRAD.length]; }catch(e){} }
       if(!WALL_PHOTO[key] && WALL_ICONS[key]){ var ic=document.createElement("span"); ic.className="sicow"; ic.innerHTML=WALL_ICONS[key]; a.appendChild(ic); }
       var g=document.createElement("div"); g.className="sgrad"; a.appendChild(g);
