@@ -8181,7 +8181,9 @@ var FXOFF=(function(){
     host.innerHTML="";
     /* زرار «الكل» صريح أول الشريط لما يكون فيه أي فلتر شغال */
     try{ if(act()){ var ra=el("button","fxc","الكل"); ra.type="button"; ra.setAttribute("aria-label","مسح كل الفلاتر وإظهار الكل"); ra.onclick=clearAll; host.appendChild(ra); } }catch(e){}
-    var pool=rows().filter(function(o){ return passOne(o) && (state.store==="all"||o.store===state.store) && (state.cat==="all"||catHit(o.category,state.cat)); });
+    /* العدّاد لازم يتولد من نفس مصدر الفلتر بالظبط (filterOffers بيقرا allOffers(true)
+       ويستبعد ref لما المتجر "all"). قبل كده كان من rows()، فالشيب كان بيعلن ٥٠ والنتيجة صفر. */
+    var pool=allOffers(true).filter(function(o){ return (state.store==="all"?!o.ref:o.store===state.store) && (state.cat==="all"||catHit(o.category,state.cat)) && passOne(o); });
     var n=0;
     var allN=0; try{ stores().forEach(function(st){ allN+=(st._count!=null?st._count:((st.offers||[]).length)); }); }catch(e){}
     var note=el("span","fxc ghost"); note.style.pointerEvents="none"; note.style.opacity=".75";
