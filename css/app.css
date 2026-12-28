@@ -1388,3 +1388,7 @@ main.wrap{min-height:calc(100vh - 60px)}
 @media(max-width:520px){#swall .stile{height:154px;min-height:154px}}
 #swall .stile .snm{font-size:13px;line-height:1.25}
 #swall .stile .scnt{font-size:11px}
+
+/* 2026-12-28: النص كان بيتقطع من تحت. القياس: .snm خط 16.8px بـline-height 21px وscrollHeight 26 (٥px مقصوصة) · .scnt خط 27.2px بـline-height 47.6px (1.75×). ارتفاع البلاطة 177 مش بيتغيّر. */
+#swall .stile .snm{line-height:1.5}
+#swall .stile .scnt{line-height:1.15}
