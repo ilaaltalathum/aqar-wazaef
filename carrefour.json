@@ -80,13 +80,13 @@
   {
    "item": "الضحى أرز 1 كجم",
    "key": "الضحى أرز 1 كجم",
-   "price": 39.99,
+   "price": 35.99,
    "size": "1 كجم",
    "category": "مكونات طبخ",
-   "seen": "2026-12-22",
-   "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "seen": "2026-12-27",
+   "source": "صفحة المنتج",
+   "url": "https://www.carrefouregypt.com/mafegy/ar/egyptian-rice/eldoha-rice-1k/p/17997",
+   "urlNote": "",
    "img": "",
    "desc": "الضحى · 1 كجم · أرز وحبوب",
    "dmode": "express/scheduled",
@@ -94,7 +94,9 @@
    "old": 43.99,
    "disc": 9.0,
    "sname": "كارفور",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم"
+   "linkNote": "",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:20:00+02:00"
   },
   {
    "item": "بيض 1 كجم",
@@ -175,13 +177,13 @@
   {
    "item": "ظاظا زيت 700 مل",
    "key": "ظاظا زيت 700 مل",
-   "price": 53.99,
+   "price": 57.5,
    "size": "700 مل",
    "category": "مكونات طبخ",
-   "seen": "2026-12-22",
-   "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "seen": "2026-12-27",
+   "source": "صفحة المنتج",
+   "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/zaza-mixed-oil-700ml/p/604570",
+   "urlNote": "",
    "img": "",
    "desc": "ظاظا · 700 مل · زيوت وسمن",
    "dmode": "express/scheduled",
@@ -189,7 +191,9 @@
    "old": 62.99,
    "disc": 14.0,
    "sname": "كارفور",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم"
+   "linkNote": "",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:20:00+02:00"
   },
   {
    "item": "الملكة مكرونة 1 كجم",
@@ -264,13 +268,13 @@
   {
    "item": "المراعي زبادي 12 × 105 جم",
    "key": "المراعي زبادي 12 × 105 جم",
-   "price": 81.99,
+   "price": 91.99,
    "size": "1.26 كجم",
    "category": "ألبان وأجبان",
-   "seen": "2026-12-22",
-   "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "seen": "2026-12-27",
+   "source": "صفحة المنتج",
+   "url": "https://www.carrefouregypt.com/mafegy/ar/full-fat-yogurt/almarai-natural-yoghurt-105g-9-3/p/468738",
+   "urlNote": "",
    "img": "",
    "desc": "المراعي · 1.26 كجم · ألبان وأجبان",
    "dmode": "express/scheduled",
@@ -278,24 +282,28 @@
    "old": 103.99,
    "disc": 21.0,
    "sname": "كارفور",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم"
+   "linkNote": "",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:20:00+02:00"
   },
   {
    "item": "جهينة زبادي 12 × 105 جم",
    "key": "جهينة زبادي 12 × 105 جم",
-   "price": 101.99,
+   "price": 84.99,
    "size": "1.26 كجم",
    "category": "ألبان وأجبان",
-   "seen": "2026-12-22",
-   "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "seen": "2026-12-27",
+   "source": "صفحة المنتج",
+   "url": "https://www.carrefouregypt.com/mafegy/ar/full-fat-yogurt/juhayna-natural-yoghurt-105g-9-3/p/442823",
+   "urlNote": "",
    "img": "",
    "desc": "جهينة · 1.26 كجم · ألبان وأجبان",
    "dmode": "express/scheduled",
    "dfee": "غير معروف — يتقاس بعد ٨ ص",
    "sname": "كارفور",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم"
+   "linkNote": "",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:20:00+02:00"
   },
   {
    "item": "بخيره حليب 1 لتر",
@@ -303,16 +311,18 @@
    "price": 43.99,
    "size": "1 لتر",
    "category": "ألبان وأجبان",
-   "seen": "2026-12-22",
-   "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "seen": "2026-12-27",
+   "source": "صفحة المنتج",
+   "url": "https://www.carrefouregypt.com/mafegy/ar/full-cream-milk/bekhero-full-cream-milk-pouch-1l/p/181144",
+   "urlNote": "",
    "img": "",
    "desc": "بخيره · 1 لتر · ألبان وأجبان",
    "dmode": "express/scheduled",
    "dfee": "غير معروف — يتقاس بعد ٨ ص",
    "sname": "كارفور",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم"
+   "linkNote": "",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:20:00+02:00"
   },
   {
    "item": "دجاج بانيه 1 كجم",
@@ -1802,16 +1812,18 @@
    "price": 53.5,
    "size": "1000مل",
    "category": "ألبان وأجبان",
-   "seen": "2026-12-22",
-   "source": "صفحة المتجر",
-   "url": "",
-   "urlNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم",
+   "seen": "2026-12-27",
+   "source": "صفحة المنتج",
+   "url": "https://www.carrefouregypt.com/mafegy/ar/full-cream-milk/juhayna-full-cream-milk-1l/p/12721",
+   "urlNote": "",
    "img": "",
    "desc": "جهينة · ألبان وأجبان",
    "dmode": "express/scheduled",
    "dfee": "غير معروف — يتقاس بعد ٨ ص",
    "sname": "كارفور",
-   "linkNote": "مفيش لينك منتج مباشر على صفحة المتجر — السعر من صفحة القسم"
+   "linkNote": "",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:20:00+02:00"
   },
   {
    "item": "بودنج دانيت بالكراميل 85 جم",
@@ -2218,7 +2230,7 @@
    "price": 24999.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/samsung-a37-5g-8gb-256gb-charcoal/p/677897?offer=offer_1008418094&sid=DEFAULT&sellerId=18094",
    "urlNote": "",
@@ -2228,7 +2240,9 @@
    "dfee": "",
    "old": 31360.0,
    "disc": 20.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل سامسونج جالاكسى A08 - شاشة 6.7 بوصة 128 جيجابايت/4 جيجابايت ثنائي الشريحة بشبكة الجيل الرابع - فضي",
@@ -2236,7 +2250,7 @@
    "price": 12620.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/samsung-a08-4g-128gb-silver/p/689892?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2244,7 +2258,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل ابل ايفون 17 برو ماكس - شاشة 6.9 بوصة 512 جيجابايت/12 جيجابايت شريحة واحدة بشبكة الجيل الخامس - فضي",
@@ -2252,7 +2268,7 @@
    "price": 124999.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/iphone-17-pro-max-512gb-silver/p/688907?offer=offer_carrefour_&sid=DEFAULT&sellerId=0000",
    "urlNote": "",
@@ -2260,7 +2276,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل سامسونج جالاكسى S26 الترا - شاشة 6.9 بوصة 256 جيجابايت/12 جيجابايت ثنائي الشريحة بشبكة الجيل الخامس - بنفسجي",
@@ -2268,7 +2286,7 @@
    "price": 79300.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/samsung-s26-ultra5g12gb-256gb-viole/p/677911?offer=offer_carrefour_&sid=DEFAULT&sellerId=0000",
    "urlNote": "",
@@ -2276,7 +2294,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "سماعة أذن لاسلكية أي ترين جوي 3 - بنفسجي - HPA0E",
@@ -2284,7 +2304,7 @@
    "price": 709.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/wireless-earbuds/etrain-tws-wireless-joy3-purpl-a0e/p/685270?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2292,7 +2312,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "أوبو جوال A6X بشريحتين، 4 جيجابايت ذاكرة عشوائية، 64 جيجابايت، 4G، بنفسجي برقوقي، نسخة الشرق الأوسط",
@@ -2300,7 +2322,7 @@
    "price": 9999.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/oppo-a6x-4-64-plum-purple/p/671158?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2308,7 +2330,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "هاتف مايكروماكس X412، شاشة TFT مقاس 1.77 بوصة، شريحتان، 22 لغة محلية، بطارية 800 مللي أمبير، معالج MT6261M، مضاد للسرقة، مصباح يدوي ساطع - مع وضع توفير الطاقة",
@@ -2316,7 +2340,7 @@
    "price": 699.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/mobile-phones/micromax-x412-feature-phone-1-77-tft-display-dual-sim-22-regional-languages-800mah-battery-mt6261m-processor-anti-theft-bright-torch-with-power-saving-mode/p/1840247000291?offer=offer_1007818402&sid=DEFAULT&sellerId=18402",
    "urlNote": "",
@@ -2324,7 +2348,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل ابل ايفون 18 برو ماكس - شاشة 6.9 بوصة 256 جيجابايت/12 جيجابايت شريحة واحدة بشبكة الجيل الخامس - عنابي",
@@ -2332,7 +2358,7 @@
    "price": 119999.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/iphone-18-pro-max-256gb-burgundy/p/693455?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2340,7 +2366,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل سامسونج جالاكسى S26 FE- شاشة 6.7 بوصة 256 جيجابايت/8 جيجابايت ثنائي الشريحة بشبكة الجيل الخامس - جرافيت",
@@ -2348,7 +2376,7 @@
    "price": 45950.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/samsung-s26-fe-5g-8gb-256g-graphite/p/689671?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2356,7 +2384,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل انفينكس سمارت 20 - شاشة 6.78 بوصة 128 جيجابايت/4 جيجابايت ثنائي الشريحة بشبكة الجيل الرابع - أزرق",
@@ -2364,7 +2394,7 @@
    "price": 9425.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/infinix-smart-20-128-4-gb/p/679218?offer=offer_1203816985&sid=DEFAULT&sellerId=16985",
    "urlNote": "",
@@ -2374,7 +2404,9 @@
    "dfee": "",
    "old": 10749.0,
    "disc": 12.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل هونر بلاي 20A - شاشة 6.9 بوصة 128 جيجابايت/4 جيجابايت ثنائي الشريحة بشبكة الجيل الرابع - أسود",
@@ -2382,7 +2414,7 @@
    "price": 9919.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/honor-play-20a-4-128g-midnight-blac/p/692039?offer=offer_carrefour_&sid=DEFAULT&sellerId=0000",
    "urlNote": "",
@@ -2390,7 +2422,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل اوبو رينو 16F - شاشة 6.57 بوصة 256 جيجابايت/12 جيجابايت ثنائي الشريحة بشبكة الجيل الخامس - بنفسجي داكن",
@@ -2398,7 +2432,7 @@
    "price": 37999.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/oppo-reno16f-5g-12-256-violet/p/686358?offer=offer_carrefour_&sid=DEFAULT&sellerId=0000",
    "urlNote": "",
@@ -2406,7 +2440,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل ابل ايفون 15 - شاشة 6.1 بوصة 128 جيجابايت/6 جيجابايت بشبكة الجيل الخامس - أسود",
@@ -2414,7 +2450,7 @@
    "price": 60399.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/apple-iphone-15-128gb-black/p/657543?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2422,7 +2458,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "ساعة كاردو X ابيكس الذكية - شاشة اموليد 2.01 بوصة -ذهبي وردي",
@@ -2430,7 +2468,7 @@
    "price": 2929.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smart-watches-wearables/cardoo-watch-2-apex-rose-gold/p/690391?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2438,7 +2476,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل فيفو Y05E - شاشة 6.74 بوصة 64 جيجابايت/4 جيجابايت ثنائي الشريحة بشبكة الجيل الرابع - تركواز",
@@ -2446,7 +2486,7 @@
    "price": 8599.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/vivo-y05e-teal-4g-64g/p/690247?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2454,7 +2494,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل سامسونج جالاكسى A07S - شاشة 6.7 بوصة 64 جيجابايت/4 جيجابايت ثنائي الشريحة بشبكة الجيل الرابع - أسود",
@@ -2462,7 +2504,7 @@
    "price": 9270.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/samsung-galaxy-a07s-4-64gb-black/p/691117?offer=offer_carrefour_&sid=DEFAULT&sellerId=0000",
    "urlNote": "",
@@ -2470,7 +2512,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل اوبو رينو 16F - شاشة 6.57 بوصة 256 جيجابايت/8 جيجابايت ثنائي الشريحة بشبكة الجيل الخامس - بنفسجي داكن",
@@ -2478,7 +2522,7 @@
    "price": 32999.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/oppo-reno16f-5g-8-256-violet/p/686360?offer=offer_carrefour_&sid=DEFAULT&sellerId=0000",
    "urlNote": "",
@@ -2486,7 +2530,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل سامسونج جالاكسى A08 - شاشة 6.7 بوصة 128 جيجابايت/4 جيجابايت ثنائي الشريحة بشبكة الجيل الرابع - اخضر",
@@ -2494,7 +2540,7 @@
    "price": 12620.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/samsung-a08-4g-128gb-green/p/689891?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2502,7 +2548,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "سماعات أذن لاسلكية R50i NC من أنكر، مزودة بتقنية إلغاء الضوضاء، وعزل ضوضاء قوي وذكي، وصوت جهير قوي، ووقت تشغيل يصل إلى 45 ساعة، وحافظة 2 في 1 مع حامل للهاتف، ومقاومة للماء والغبار بمعيار IP54",
@@ -2510,7 +2558,7 @@
    "price": 1266.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/wireless-earbuds/r50i-nc-by-anker-noise-cancelling-earbuds-strong-and-smart-noise-cancelling-powerful-bass-45h-playtime-2-in-1-case-and-phone-stand-ip54-wireless-earbuds-bluetooth-5-4-app-control-black/p/2251257000112?offer=offer_1011722512&sid=DEFAULT&sellerId=22512",
    "urlNote": "",
@@ -2518,7 +2566,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل هونر X9d - شاشة 6.79 بوصة 256 جيجابايت/12 جيجابايت ثنائي الشريحة بشبكة الجيل الخامس - اسود",
@@ -2526,7 +2576,7 @@
    "price": 24840.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/honor-x9d-12-256-g-5g-midnight-blac/p/692046?offer=offer_1007518094&sid=DEFAULT&sellerId=18094",
    "urlNote": "",
@@ -2536,7 +2586,9 @@
    "dfee": "",
    "old": 26560.86,
    "disc": 6.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "خاتم كاردو الذكي - أسود - مقاس 7",
@@ -2544,7 +2596,7 @@
    "price": 5849.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/mobile-car-holder/cardoo-ring-black-size-7-black/p/683855?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2552,7 +2604,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "أوبو جوال A6X بشريحتين، 4 جيجابايت ذاكرة عشوائية، 64 جيجابايت، 4G، أزرق ثلجي، نسخة الشرق الأوسط",
@@ -2560,7 +2614,7 @@
    "price": 9999.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/oppo-a6x-4-64-ice-blue/p/671159?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2568,7 +2622,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "شاحن حائط أنكر زولو من النوع سى - 30 واط - أسود - A2698L11",
@@ -2576,7 +2632,7 @@
    "price": 879.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/chargers-cables-convertors/anker-charger-30w-black-mp661/p/685262?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2584,7 +2640,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "ساعة كاردو X اوربيت الذكية - شاشة اموليد 1.6 بوصة - ذهبي وردي",
@@ -2592,7 +2650,7 @@
    "price": 2929.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smart-watches-wearables/cardoo-watch-2-orbit-rose-gold/p/690394?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2600,7 +2658,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "سماعة أذن لاسلكية أي ترين جوي 3 - ابيض - HPA0C",
@@ -2608,7 +2668,7 @@
    "price": 709.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/wireless-earbuds/etrain-tws-wireless-joy3-whit-hpa0c/p/685269?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2616,7 +2676,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "ساوند كور سماعات أذن R50i True اللاسلكية مقاس 10 مم مع صوت جهير كبير، وبلوتوث 5.3، ووقت تشغيل 30 ساعة، ومقاومة للماء IPX5، ومكالمات واضحة بتقنية الذكاء الاصطناعي مع 2 ميكروفون، أسود",
@@ -2624,7 +2686,7 @@
    "price": 966.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/wireless-earbuds/soundcore-r50i-true-wireless-earbuds-10mm-drivers-with-big-bass-bluetooth-5-3-30h-playtime-ipx5-water-resistant-ai-clear-calls-with-2-mics-22-preset-eqs-via-app-black/p/1827747000199?offer=offer_1021822512&sid=DEFAULT&sellerId=22512",
    "urlNote": "",
@@ -2634,7 +2696,9 @@
    "dfee": "",
    "old": 1288.0,
    "disc": 25.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "باور بانك كاردو لاسلكي سريع - 10000 مللي أمبير 20 واط - اسود",
@@ -2642,7 +2706,7 @@
    "price": 1499.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/power-banks/cardoo-power-bank-10k-black/p/655689?offer=offer_1010622464&sid=DEFAULT&sellerId=22464",
    "urlNote": "",
@@ -2652,7 +2716,9 @@
    "dfee": "",
    "old": 1759.0,
    "disc": 15.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل نوكيا 110 باور - شاشة 2 بوصة ثنائي الشريحة - أزرق",
@@ -2660,7 +2726,7 @@
    "price": 1388.52,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/mobile-phones/nokia-110-power-ta-1751-ds-blue/p/692030?offer=offer_carrefour_&sid=DEFAULT&sellerId=0000",
    "urlNote": "",
@@ -2668,7 +2734,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "نظارة واقع افتراضي كاردو بوكس جو خفيفة الوزن - أسود",
@@ -2676,7 +2744,7 @@
    "price": 999.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/mobile-car-holder/cardoo-vr-go-black/p/655789?offer=offer_1011122464&sid=DEFAULT&sellerId=22464",
    "urlNote": "",
@@ -2686,7 +2754,9 @@
    "dfee": "",
    "old": 1139.0,
    "disc": 12.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "ساعة كاردو X ابيكس الذكية - شاشة اموليد 2.01 بوصة - أسود",
@@ -2694,7 +2764,7 @@
    "price": 2929.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smart-watches-wearables/cardoo-watch-2-apex-black/p/690389?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2702,7 +2772,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "سماعات AirPods Pro عامة متوافقة مع أجهزة Android - iPhone أبيض",
@@ -2710,7 +2782,7 @@
    "price": 300.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/wireless-earbuds/generic-pro-air-pods-compatible-with-android-iphone-white/p/2251257000097?offer=offer_1010322512&sid=DEFAULT&sellerId=22512",
    "urlNote": "",
@@ -2720,7 +2792,9 @@
    "dfee": "",
    "old": 500.0,
    "disc": 40.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل هواوي نوفا Y74 - شاشة 6.67 بوصة 256 جيجابايت/8 جيجابايت ثنائي الشريحة بشبكة الجيل الرابع - أسود",
@@ -2728,7 +2802,7 @@
    "price": 14499.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/huawei-nova-y74-lte-8-256-black/p/693503?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2736,7 +2810,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T17:15:00+02:00"
   },
   {
    "item": "موبايل اوبو رينو 16F - شاشة 6.57 بوصة 256 جيجابايت/8 جيجابايت ثنائي الشريحة بشبكة الجيل الخامس - أبيض",
@@ -2744,7 +2820,7 @@
    "price": 32999.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/smartphones/oppo-reno16f-5g-8-256-white/p/686361?offer=offer_carrefour_&sid=DEFAULT&sellerId=0000",
    "urlNote": "",
@@ -2752,7 +2828,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T20:16:00+02:00"
   },
   {
    "item": "سماعات أذن إيترين لاسلكية حقيقية جوي 3، مفتوحة من الأمام - رمادي - HPA0F",
@@ -2760,7 +2838,7 @@
    "price": 709.0,
    "size": "",
    "category": "إلكترونيات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/wireless-earbuds/etrain-tws-wireless-joy3-gry-hpa0f/p/685268?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2768,7 +2846,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T20:16:00+02:00"
   },
   {
    "item": "مكرونة مرمرية إيطاليانو - 400جم",
@@ -2816,7 +2896,7 @@
    "price": 4.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/baking-soda-rising-agents-shortenings/dreem-dry-yeast-11g/p/467184?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -2826,7 +2906,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "صن شاين إكسبريس تونة قطعة واحدة - 160جم",
@@ -3000,7 +3082,7 @@
    "price": 39.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/white-sugar/eldoha-sugar-1kg/p/17964?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -3012,7 +3094,9 @@
    "disc": 7.0,
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "المطبخ المصري مكرونة مرمرية - 400 جرام",
@@ -3109,8 +3193,8 @@
    "dmode": "غدا 12:00 م",
    "dfee": "",
    "sname": "كارفور",
-   "priceUnavailable": "2026-12-26",
-   "priceNote": "سعر غير مؤكد من ٢٦ ديسمبر — صفحة المنتج من غير سعر"
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "ارز مصري الضحى - 5 كجم",
@@ -3118,7 +3202,7 @@
    "price": 209.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/egyptian-rice/eldoha-rice-5k/p/17998?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -3130,7 +3214,9 @@
    "disc": 5.0,
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "زمزم أرز مصري - 1 كجم",
@@ -3266,7 +3352,7 @@
    "price": 9.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/beyti-apple-juice-235m/p/469574?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -3276,7 +3362,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "مشروب غازي فانتا برتقال ، 300 مل",
@@ -3284,7 +3372,7 @@
    "price": 11.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/lemonade-mixers/fanta-orange-can-300m/p/565663?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -3296,7 +3384,9 @@
    "disc": 17.0,
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "عصير كوكتيل بيتي تروبيكانا - 235مل",
@@ -3322,7 +3412,7 @@
    "price": 10.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/beyti-mango-juice-235m/p/469575?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -3332,7 +3422,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "مشروب الطاقة فيوري جولد سترايك - 400 مل",
@@ -3378,7 +3470,7 @@
    "price": 9.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/beyti-orange-juice-235m/p/469579?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -3388,7 +3480,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "مسحوق مشروب نسكويك بالشوكولاتة - 13.5 جم",
@@ -3425,8 +3519,8 @@
    "old": 125.5,
    "disc": 16.0,
    "sname": "كارفور",
-   "priceUnavailable": "2026-12-26",
-   "priceNote": "سعر غير مؤكد من ٢٦ ديسمبر — صفحة المنتج من غير سعر"
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "كوكاكولا زيرو - 500 مل",
@@ -3611,8 +3705,8 @@
    "dmode": "غدا 12:00 م",
    "dfee": "",
    "sname": "كارفور",
-   "priceUnavailable": "2026-12-26",
-   "priceNote": "سعر غير مؤكد من ٢٦ ديسمبر — صفحة المنتج من غير سعر"
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "المطبخ مكرونة سباجيتي - 400 جم",
@@ -3909,8 +4003,8 @@
    "dmode": "غدا 12:00 م",
    "dfee": "",
    "sname": "كارفور",
-   "priceUnavailable": "2026-12-26",
-   "priceNote": "سعر غير مؤكد من ٢٦ ديسمبر — صفحة المنتج من غير سعر"
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "بسكويت لايت بيسك بدقيق القمح الكامل والشوفان بدون سكر - 4 قطع",
@@ -4138,7 +4232,7 @@
    "price": 73.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/tuna/sunshine-chunks-tuna-easy-open-185g/p/18916?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -4148,7 +4242,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "بسكويت اوريو دوم المحشو بكريمة الليمون - 6 كوكيز - 52.5 جرام",
@@ -4165,8 +4261,8 @@
    "dmode": "غدا 12:00 م",
    "dfee": "",
    "sname": "كارفور",
-   "priceUnavailable": "2026-12-26",
-   "priceNote": "سعر غير مؤكد من ٢٦ ديسمبر — صفحة المنتج من غير سعر"
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "حلاوة ساده",
@@ -4340,7 +4436,7 @@
    "price": 98.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/helwa-mixed-oil-1l/p/117023?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -4350,7 +4446,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "قطع تونة لايت بلو ماري - 140 جرام",
@@ -5472,7 +5570,7 @@
    "price": 216.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/helwa-mixed-oil-2-25l/p/480692?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -5482,7 +5580,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "دريم جيلى فراولة - 70جم - عبوة من 3 قطع",
@@ -5935,8 +6035,8 @@
    "dmode": "غدا 12:00 م",
    "dfee": "",
    "sname": "كارفور",
-   "priceUnavailable": "2026-12-26",
-   "priceNote": "سعر غير مؤكد من ٢٦ ديسمبر — صفحة المنتج من غير سعر"
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "شوكولاتة كادبوري ديري ميلك بالبندق - 30 جرام - 5 قطع",
@@ -6150,7 +6250,7 @@
    "price": 5.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/still-water/aquafina-water-600m/p/130666?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -6160,7 +6260,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "ريد بُل مشروب الطاقة - 250 مل - 4 عبوات",
@@ -6242,7 +6344,7 @@
    "price": 5.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/still-water/elano-water-600m/p/533153?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -6252,7 +6354,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "شويبس مشروب غازي باليوسفي - 0.950 لتر",
@@ -6269,8 +6373,8 @@
    "dmode": "غدا 12:00 م",
    "dfee": "",
    "sname": "كارفور",
-   "priceUnavailable": "2026-12-26",
-   "priceNote": "سعر غير مؤكد من ٢٦ ديسمبر — صفحة المنتج من غير سعر"
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "مشروب الطاقة فيوري جولد - 250 مل",
@@ -6334,7 +6438,7 @@
    "price": 32.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/concentrate-fruit-juice/beyti-juice-guava-1l/p/469585?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -6344,7 +6448,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "نسكافيه الأصلي 3 في 1 - 24 كيس",
@@ -6495,10 +6601,10 @@
   {
    "item": "مشروم - 200 جم",
    "key": "مشروم - 200 جم|",
-   "price": 59.99,
+   "price": 58.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/mushrooms/mushroom-200gm/p/447669?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -6507,8 +6613,10 @@
    "dmode": "غدا 12:00 م",
    "dfee": "",
    "sname": "كارفور",
-   "priceUnavailable": "2026-12-26",
-   "priceNote": "سعر غير مؤكد من ٢٦ ديسمبر — صفحة المنتج من غير سعر"
+   "priceUnavailable": null,
+   "priceNote": null,
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "بروكلي",
@@ -6797,8 +6905,8 @@
    "dmode": "غدا 12:00 م",
    "dfee": "",
    "sname": "كارفور",
-   "priceUnavailable": "2026-12-26",
-   "priceNote": "سعر غير مؤكد من ٢٦ ديسمبر — صفحة المنتج من غير سعر"
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "زادنا بلح الوادي - 700 جرام",
@@ -6988,7 +7096,7 @@
    "price": 8.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/lamar-orange-drink200m/p/540016?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -6996,7 +7104,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "عصير أناناس لمار - 200 مل",
@@ -7004,7 +7114,7 @@
    "price": 8.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/lamar-pineapple-drink200m/p/540014?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7012,7 +7122,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "ياس عصير تفاح - 200 مل",
@@ -7020,7 +7132,7 @@
    "price": 12.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/yes-apple-juice-200ml/p/3730?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7028,7 +7140,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "كرتونة مياه طبيعية دساني - 600مل - عبوة من 20",
@@ -7036,7 +7150,7 @@
    "price": 129.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/still-water/dasani-natural-water-600m-20/p/206918?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7044,15 +7158,17 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "اكوا دلتا زجاجات كرتونة مياه طبيعية للشرب - 1.5 لتر - 12 زجاجة",
    "key": "اكوا دلتا زجاجات كرتونة مياه طبيعية للشرب - 1.5 لتر - 12 زجاجة|",
-   "price": 119.5,
+   "price": 119.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/still-water/aqua-delta-1-5-ltr-1-5-ltr-12/p/561421?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7060,15 +7176,17 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "اكوا دلتا زجاجات كرتونة مياه طبيعية للشرب - 600 مل - 20 زجاجة",
    "key": "اكوا دلتا زجاجات كرتونة مياه طبيعية للشرب - 600 مل - 20 زجاجة|",
-   "price": 118.99,
+   "price": 119.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/still-water/aqua-delta-600-ml-600-ml-20/p/561422?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7076,7 +7194,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "شاي العروسة أسود - 40 جرام",
@@ -7084,7 +7204,7 @@
    "price": 8.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/loose-tea/elarosa-tea-40g/p/429454?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7092,7 +7212,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "مشروب شعير شويبس جولد بالفراولة - 240 مل",
@@ -7100,7 +7222,7 @@
    "price": 14.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/flavours-soft-drink/schweppes-strawberry-240m-can/p/684988?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7108,15 +7230,17 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "كيس قهوة نسكافيه كلاسيك سريعة التحضير - 200 جرام",
    "key": "كيس قهوة نسكافيه كلاسيك سريعة التحضير - 200 جرام|",
-   "price": 261.99,
+   "price": 239.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/regular-instant-coffee/nescafe-classic-pouch-200g/p/481789?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7124,7 +7248,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "كرتونة مياه بركة طبيعية - 1.5 لتر - 12 زجاجة",
@@ -7140,7 +7266,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "بيبسي دايت - 1.5 لتر",
@@ -7148,7 +7276,7 @@
    "price": 39.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cola/pepsi-diet-1-5-liter/p/3817?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7156,7 +7284,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "شاي العروسة اسود - 250 جم",
@@ -7164,7 +7294,7 @@
    "price": 51.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/loose-tea/elarosa-tea-carton-250-g/p/18809?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7174,7 +7304,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "مياه طبيعية أكوا ديلتا - 600مل",
@@ -7182,7 +7314,7 @@
    "price": 5.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/still-water/aqua-delta-water-600m/p/510163?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7190,7 +7322,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "سفن أب - 1.5 لتر",
@@ -7198,7 +7332,7 @@
    "price": 39.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/lemonade-mixers/7up-1-5-liter/p/3792?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7206,7 +7340,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "ريد بُل مشروب الطاقة - جوز الهند والتوت - 250 مل - 4 عبوات",
@@ -7214,7 +7350,7 @@
    "price": 204.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/energy-drinks/red-bull-white-cocon-berry-4-250m/p/605842?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7224,7 +7360,9 @@
    "dfee": "",
    "old": 219.99,
    "disc": 7.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "طقم أواني طهي نوفال - 7 قطع",
@@ -7232,7 +7370,7 @@
    "price": 2199.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/nouval-cooking-set7pc-p16-20-26fp18/p/691260?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7240,7 +7378,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "طقم أواني طهي نوفال - 14، 16 سم",
@@ -7248,7 +7388,7 @@
    "price": 555.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/casserole/nouval-casserole-14-16/p/531828?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7256,7 +7396,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "طقم حلل جرانيت وان هاندرد أوكتاجون - 12 قطعة",
@@ -7264,7 +7406,7 @@
    "price": 3299.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/one-hundred-granite-set-12p-octagon/p/668478?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7272,7 +7414,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "طقم حلل إم هوم جرانيت - 15 قطعة",
@@ -7280,7 +7424,7 @@
    "price": 6299.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/mhome-cooking-granite-set-15pcs/p/668798?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7288,7 +7432,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "فيرست وان طقم طواجن فخار - 3 قطع",
@@ -7296,7 +7442,7 @@
    "price": 159.95,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/oven-tray/f1-oven-tray-set-3pcs/p/578918?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7304,7 +7450,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "تيفال كووك ناتشورال طقم مقلاة - مقاس 20-22-24 سم",
@@ -7312,7 +7460,7 @@
    "price": 1675.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frypan/tefal-cn-fry-pan-set-20-22-24/p/573324?offer=offer_carrefour_&sid=DEFAULT&sellerId=0000",
    "urlNote": "",
@@ -7320,7 +7468,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "18 فرست 1 حلة مقاس",
@@ -7328,7 +7478,7 @@
    "price": 499.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/casserole/my-choice-stew-pot-18/p/353537?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7336,7 +7486,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "طقم أواني طهي تروفال - أسود - قطعتان - 14-16 سم",
@@ -7344,7 +7496,7 @@
    "price": 359.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/saucepan/pl-sucepan-2pcs-set-14-16-black/p/671423?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7352,7 +7504,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "طقم طاسات للقلي تيفال تيمبو - 3 قطع - مقاسات 16-20-24سم",
@@ -7360,7 +7514,7 @@
    "price": 2700.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frypan/tefal-tempo-frypan-set-3pcs16-20-24/p/577308?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7368,7 +7522,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "فرست 1 صينية بيتزا 28 غير لا صق",
@@ -7376,7 +7532,7 @@
    "price": 239.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/oven-tray/my-choice-pizza-pan-28/p/324094?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7384,7 +7540,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "زينوكس طقم حلل برايم ستانلس ستيل - 6 قطع",
@@ -7392,7 +7550,7 @@
    "price": 4750.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/zinox-prime-ss-cooking-set-6pcs/p/665119?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7400,7 +7558,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "طقم نيوفلام أطباق فرن زجاجية مستطيلة - 3 قطع - 2 لتر + 2.7 لتر + 3.8 لتر",
@@ -7408,7 +7568,7 @@
    "price": 1899.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/oven-glass-dishes/neoflam-oven-glass-rec-2-2-7-3-8l/p/689235?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7416,7 +7576,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "توب شيف طقم حلل جرانيت - 25 قطعة",
@@ -7424,7 +7586,7 @@
    "price": 22000.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/top-chef-granite-set-25pcs-16-30/p/665123?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7432,7 +7594,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "طقم حلل ستانلس ستيل زهران، 16-20-22-26-32 - 10 قطع",
@@ -7440,7 +7604,7 @@
    "price": 8999.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/zahran-ss-10pcs-p16-20-22-26-32/p/542954?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7448,7 +7612,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "طقم حلل ماستر جرانيت - 10 قطع",
@@ -7456,7 +7622,7 @@
    "price": 7799.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/master-cooking-10pcs-p18-20-24-32/p/668391?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7464,7 +7630,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "شواية جرانيت - 28 سم - رمادي",
@@ -7472,7 +7640,7 @@
    "price": 379.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-26",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/grill-pan/pl-grill-28cm-gray/p/666942?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7480,7 +7648,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-26",
+   "readAt": "2026-12-26T23:20:00+02:00"
   },
   {
    "item": "طقم حلل نيوفلام تيتانيوم جرانيت - 9 قطع",
@@ -7488,7 +7658,7 @@
    "price": 8999.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/neoflam-granite-titanium-carat-9pc/p/666644?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7496,7 +7666,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "طقم حلل تيفال تيمبو بغطاء زجاج، 18-20-24-26 - 8 قطع",
@@ -7504,7 +7676,7 @@
    "price": 6790.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/tefal-tempo-8pcsp18-20-24-26glass-l/p/542957?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7512,7 +7684,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "مقلاة ان وان - 3 قطع",
@@ -7520,7 +7694,7 @@
    "price": 899.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frypan/pl-fry-pan-3pcs-18-24-30/p/665168?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7528,7 +7702,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "طقم أطباق فرن بايركس مستطيلة - قطعتان - 30-39 سم",
@@ -7536,7 +7712,7 @@
    "price": 999.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/oven-glass-dishes/pyrexovendishrectset2pcs30-39/p/674337?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7544,7 +7720,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "زهران طقم حلل طهي ستانلس ستيل بغطاء زجاج - مقاسات: 16-18-24-28 - 8 قطع",
@@ -7552,7 +7730,7 @@
    "price": 4699.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/zahran-ss-8pcs-p16-18-24-28glass-l/p/542955?offer=offer_carrefour_&sid=DEFAULT&sellerId=0000",
    "urlNote": "",
@@ -7560,7 +7738,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "ارابيان كيس سيليكون للكريمة والمعجنات",
@@ -7568,7 +7748,7 @@
    "price": 119.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/baking-pastry-accessories/arabian-silicone-cream-bag/p/552224?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7576,7 +7756,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "طقم صواني فرن تيفال مينيت دائري، 26-30 - 2 قطعة",
@@ -7592,7 +7774,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "طقم كاسرولة فرست1، 2 قطعة - مقاس 14،16",
@@ -7600,7 +7784,7 @@
    "price": 359.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/saucepan/my-choice-sucepan-set-14-16-/p/472407?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7608,7 +7792,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "تيفال تيمبو طقم أواني للطهي - 15 قطع - أحمر",
@@ -7616,7 +7802,7 @@
    "price": 5599.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/tempo-p18-20-22-26-fp18-22-wp28gl/p/573314?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7624,7 +7810,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "مقلاة فيرست وان - مقاس 28",
@@ -7632,7 +7820,7 @@
    "price": 479.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/wok/my-choice-wok-fry-pan-28/p/353533?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7640,7 +7828,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "باف كورن جاجوار بطعم الجبنة الكريمي - 57 جرام",
@@ -7656,7 +7846,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "رقائق بطاطس بيج شيبس كتيل جولد بالسيراتشا والعسل - 85 جرام",
@@ -7664,7 +7856,7 @@
    "price": 16.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/chips/bigchipskettlegoldhoney-sriracha85g/p/684715?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7674,7 +7866,9 @@
    "dfee": "",
    "old": 19.99,
    "disc": 15.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "أبو عوف بريتزلز بطعم الجبنة - 250 جرام",
@@ -7682,7 +7876,7 @@
    "price": 47.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/chips/abu-auf-pretzels-cheese-200g/p/635550?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7690,7 +7884,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "مصرية مكرونة إسباجيتى - 350جم",
@@ -7698,7 +7894,7 @@
    "price": 21.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/spaghetti/masreya-pasta-spaghetti-350g/p/17584?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7706,7 +7902,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "كادبوري بسكويت دبل شوكولاتة - 25.5 جرام",
@@ -7714,7 +7912,7 @@
    "price": 14.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/chocolate-biscuits/cadbury-bisc-delight-25-5g/p/620022?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7722,7 +7920,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "رقائق بطاطس بيج تشيبس بريميوم بنكهة الملح والخل - 15 جنيه",
@@ -7730,7 +7930,7 @@
    "price": 14.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/tortilla/big-kettle-hima-ving/p/680483?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7738,7 +7938,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "كرانشي حار نار بطعم الميكس جريل - 72 جرام",
@@ -7754,7 +7956,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "شيبسي رقائق بطاطس بالطماطم - 140 جرام",
@@ -7770,7 +7974,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "مقرمشات بريك صن شيبس الهندي - 60 جرام",
@@ -7786,7 +7992,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "بسكويت اوريو بالشوكولاتة والبندق - 6 بسكوتات - 48 جرام",
@@ -7794,7 +8002,7 @@
    "price": 9.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/chocolate-cream-biscuits/oreo5-1ph-n/p/660797?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7802,7 +8010,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "أبو عوف بافس بروتين بالجبنة والتوابل - 60 جم",
@@ -7810,7 +8020,7 @@
    "price": 19.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/corn-puffs/abu-auf-puffs-chees-spices-60g/p/613573?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7818,7 +8028,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "رقائق تورتيلا الأرز جاغوار - بنكهة جبنة الترافل والعسل - 35 جم",
@@ -7826,7 +8038,7 @@
    "price": 9.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/tortilla/jaguar-rice-tortilla-truff-honey35g/p/687129?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7834,7 +8046,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "رقائق دوريتوس تورتيلا تشيبس فلامين هوت ليمون - 95 جرام",
@@ -7842,7 +8056,7 @@
    "price": 14.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/tortilla/doritos-flaming-hot-lemon-95g/p/653127?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7850,7 +8064,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "سناكس جاكوار برايم بطعم الشطة الحلوة - 100 جرام",
@@ -7858,7 +8074,7 @@
    "price": 9.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/corn-puffs/jaguar-prime-sweet-heat-100g/p/646468?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7866,7 +8082,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "بافس تشيكا بطعم الكاتشب الحار - 64جم",
@@ -7882,7 +8100,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "مكرونة قواقع ريجينا - 400جم",
@@ -7890,7 +8110,7 @@
    "price": 29.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/special-shape-pasta/regina-pasta-snails-400g/p/17611?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7898,7 +8118,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "دراهم أرز مصري - 5 كجم",
@@ -7906,7 +8128,7 @@
    "price": 144.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/egyptian-rice/darahem-egyptian-rice-5k/p/588443?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7914,7 +8136,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "دوريتوس رقائق التورتيلا بنكهة الناتشو الحارة - 95 جرام",
@@ -7922,7 +8146,7 @@
    "price": 14.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/tortilla/doritos-flaming-hot-95g/p/653126?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7930,7 +8154,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "كومبو أرز دراهم - 1 كجم + ملح الخير - 350 جرام",
@@ -7946,7 +8172,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "حاج عرفة بروتين رينجز سناكس بطعم الفلفل الحلو - 60 جرام",
@@ -7954,7 +8182,7 @@
    "price": 33.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/chips/hajarafa-protein-rings-sw-chili60g/p/626689?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7962,7 +8190,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T02:20:00+02:00"
   },
   {
    "item": "بليلة قمح من حاج عرفة",
@@ -7970,7 +8200,7 @@
    "price": 11.75,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/pulses-grains/ha-wheat-blela/p/497481?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7978,7 +8208,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "لايت بايت بافس العدس بطعم المستردة والعسل - 40 جم",
@@ -7986,7 +8218,7 @@
    "price": 14.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/corn-puffs/lite-bite-puffs-honey-mustard-40-g/p/637780?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -7994,7 +8226,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "رقائق البطاطس رو بملح البحرو الخل - 40 جرام",
@@ -8002,7 +8236,7 @@
    "price": 12.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/baked-nachos/potrouxseasalt-balsamicvinegar40g/p/659619?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8010,7 +8244,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "رقائق بطاطس تايجر مقلية بنكهة أضلاع اللحم المتبلة برايم",
@@ -8018,7 +8254,7 @@
    "price": 16.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/chips/tiger-kettlecoked-prime-glazed-ribs/p/681943?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8028,7 +8264,9 @@
    "dfee": "",
    "old": 19.99,
    "disc": 15.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "مسحوق حليب نيدو المدعم الغني بالألياف - 500 جرام",
@@ -8046,7 +8284,9 @@
    "dfee": "",
    "old": 221.99,
    "disc": 10.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "طقم أواني طهي بايركس - 11 قطعة",
@@ -8054,7 +8294,7 @@
    "price": 7973.55,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/pyrexgranitecookingset11pcs/p/674338?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8062,7 +8302,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "مقلاة جرانيت - 32 سم",
@@ -8070,7 +8312,7 @@
    "price": 459.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frypan/pl-frying-pan-size-32/p/665164?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8078,7 +8320,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "طقم بايركس جرانيت - 22 قطعة + خلاط مينتا كويك ميكس",
@@ -8086,7 +8330,7 @@
    "price": 18999.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/pyrex-granite-set-22-mt-blender/p/682247?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8094,7 +8338,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "حلة غير لاصقة اف وان - 30 سم",
@@ -8102,7 +8348,7 @@
    "price": 1099.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/casserole/my-choice-stew-pot-30/p/590712?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8110,7 +8356,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "بايركس مجموعة اطباق فرن زجاجية - 14 قطعة",
@@ -8126,7 +8374,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "طاسة ووك للقلي - 28 سم",
@@ -8134,7 +8384,7 @@
    "price": 449.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/wok/pl-wok-fry-pan-28/p/665167?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8142,7 +8392,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "طقم أواني طهي زينوكس برايم ستانلس ستيل - 13 قطعة",
@@ -8150,7 +8402,7 @@
    "price": 7999.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/zinox-stainless-steel-prime-13pcs/p/691283?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8158,7 +8410,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "حلة ضغط تيفال كليبسو - 10 لتر",
@@ -8166,7 +8420,7 @@
    "price": 10999.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/pressure-cooker/tefal-pressure-cooker-clips-plus10l/p/453650?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8174,7 +8428,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "بريوش غير لاصق ماي تشويس - 12 سم",
@@ -8182,7 +8438,7 @@
    "price": 109.95,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/bakeware-molds-tins/my-choice-brioche-12/p/590721?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8190,7 +8446,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "بايركس صينية تحمير بيضاوية - 21 سم",
@@ -8198,7 +8456,7 @@
    "price": 370.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/oven-glass-dishes/pyrex-oval-roaster-easy-grip-21-cm/p/365548?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8206,7 +8464,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "ايديال هوم صينية فرن جرانيت - 28 سم",
@@ -8214,7 +8474,7 @@
    "price": 999.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/oven-tray/ideal-home-granite-oven-tray-28cm/p/585776?offer=offer_carrefour_&sid=DEFAULT&sellerId=0000",
    "urlNote": "",
@@ -8222,7 +8482,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "وعاء كيك ان وان - 3 قطع",
@@ -8230,7 +8492,7 @@
    "price": 369.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/bakeware-molds-tins/pl-brioche-3pcs-12-14-18/p/665375?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8238,7 +8500,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "طقم حلل زهران ستانلس ستيل - 8 قطع",
@@ -8246,7 +8510,7 @@
    "price": 6899.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/zahran-ss-cooking-set-8p-18-28/p/646278?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8254,7 +8518,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "بولة بيركس - 3 لتر - شفاف",
@@ -8262,7 +8528,7 @@
    "price": 699.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/oven-glass-dishes/pyrex-bowl-3-00-l-24-cm/p/414840?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8270,7 +8536,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "فيرست 1 صينية مستطيلة - 25 سم",
@@ -8278,7 +8546,7 @@
    "price": 419.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/oven-tray/my-choice-rectangular-oven-tray-25/p/353546?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8286,7 +8554,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "صواني زجاجية مستطيلة الشكل من بيركس، 230مل، 3 قطع",
@@ -8294,7 +8564,7 @@
    "price": 1999.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/oven-glass-dishes/pyrex-rectangular-roaster-set-230/p/2693?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8302,7 +8572,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "طقم حلل طهي الصوصات - قطعتين - مقاس 14-16",
@@ -8318,7 +8590,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "فرست 1 طقم صواني - 3 قطع",
@@ -8326,7 +8600,7 @@
    "price": 159.95,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/oven-tray/f1-islamic-tray-3pcs/p/578934?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8334,7 +8608,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T05:20:00+02:00"
   },
   {
    "item": "عبود طقم حلل ستانلس ستيل - 8 قطع - فضي",
@@ -8342,7 +8618,7 @@
    "price": 6999.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-set/aboud-ss-cooking-set-8p-16-26/p/628152?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8350,7 +8626,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "صينية فرن مستطيلة ماي تشويس - مقاس 30",
@@ -8358,7 +8636,7 @@
    "price": 489.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/oven-tray/my-choice-rectangular-oven-tray-30/p/353547?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8366,7 +8644,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "إم ديزاين وعاء خلط مع مقبض - 2.5 لتر - أحمر",
@@ -8374,7 +8654,7 @@
    "price": 179.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/baking-utensils/mdesign-mixing-jug/p/453005?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8382,7 +8662,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "صينية مستطيلة بيتي كروكر غير لاصقة - 3 قطع",
@@ -8390,7 +8672,7 @@
    "price": 499.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/baking-pastry-accessories/betty-crocker-cookie-sheets-3pcs/p/691328?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8398,7 +8680,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "تيفال اكس ال انتينس مقلاة - قطعتين - مقاس 20-26 سم",
@@ -8406,7 +8690,7 @@
    "price": 2099.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frypan/tefal-xl-int-fry-pan-2pcs-20-26/p/596569?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8414,7 +8698,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "ماي تشويس حلة - مقاس 28",
@@ -8422,7 +8708,7 @@
    "price": 999.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/casserole/my-choice-stew-pot-28/p/621392?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8430,7 +8716,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "فيرست طاسة غير لاصقة - مقاس 20",
@@ -8438,7 +8726,7 @@
    "price": 249.0,
    "size": "",
    "category": "مستلزمات منزل",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frypan/my-choice-fry-pan-20/p/353529?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8446,7 +8734,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "رقائق البطاطس المطبوخة تايجر بطعم الدجاج الكوري",
@@ -8454,7 +8744,7 @@
    "price": 16.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/chips/tiger-kettle-korean-chicken/p/659690?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8464,7 +8754,9 @@
    "dfee": "",
    "old": 19.99,
    "disc": 15.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "باف كورن شيكا بطعم الليمون - 60 جرام",
@@ -8472,7 +8764,7 @@
    "price": 9.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/corn-puffs/chicka-puffcorn-twisted-lemon-60g/p/649100?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8480,7 +8772,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "بونكي فينجرز سناكس بطعم كريمة البصل - 60 جم",
@@ -8488,7 +8782,7 @@
    "price": 17.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/corn-puffs/ponky-fingers-onion-cream-60g/p/628857?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8496,7 +8790,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "الضحى لسان عصفور - 400 جرام",
@@ -8504,7 +8800,7 @@
    "price": 26.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/short-cut-pasta/el-doha-pasta-rice-400g/p/458686?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8514,7 +8810,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "تايجر اكسيلنس بطعم تروفل بارميزان - 85جم",
@@ -8522,7 +8820,7 @@
    "price": 16.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/chips/tiger-excellence-parm-truffle85g/p/643263?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8532,7 +8830,9 @@
    "dfee": "",
    "old": 19.99,
    "disc": 15.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "ظاظا زيت خليط - 700 مل - 12 قطعة",
@@ -8540,7 +8840,7 @@
    "price": 690.0,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/zaza-mixed-oil-700ml-12/p/604571?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8548,7 +8848,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "كريستال زيت عباد الشمس - 1.6 لتر",
@@ -8556,7 +8858,7 @@
    "price": 195.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/sunflower-oil/crystal-sunflower-oil-1-6l/p/488095?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8564,7 +8866,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "زيت عباد الشمس كريستال - 5 لتر",
@@ -8572,7 +8876,7 @@
    "price": 596.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/sunflower-oil/crystal-sunflower-oil-5l/p/447683?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8580,7 +8884,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "صلصة طماطم هارفست - 800 جم",
@@ -8588,7 +8894,7 @@
    "price": 78.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/tomato-paste/harvest-tomato-paste-800g/p/373805?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8596,7 +8902,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "زيت عباد الشمس عافية - 2.2 لتر",
@@ -8604,7 +8912,7 @@
    "price": 266.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/sunflower-oil/afia-sunflower-oil-2-2l/p/544731?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8614,7 +8922,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "علبة تونة قطعة واحدة سهلة الفتح دولفين - 200 جم",
@@ -8622,7 +8932,7 @@
    "price": 76.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/tuna/dolphin-tuna-solid-easy-open-200g/p/206198?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8632,7 +8942,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "قليه زيت للطبخ والقلي - 4.5 لتر",
@@ -8640,7 +8952,7 @@
    "price": 429.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/qaleya-mixed-oil-4-5l/p/157991?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8648,7 +8960,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "زيت الذرة كريستال - 2.2 لتر",
@@ -8656,7 +8970,7 @@
    "price": 314.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/corn-oil/crystal-corn-oil-2-2-l/p/543987?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8668,7 +8982,9 @@
    "disc": 5.0,
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "طحينة البوادي - 480 جم",
@@ -8676,7 +8992,7 @@
    "price": 120.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/tahini/el-bawady-tehina-480g/p/107929?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8686,7 +9002,9 @@
    "dfee": "",
    "old": 127.99,
    "disc": 6.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "البوادى حلاوة سادة - 970 جم",
@@ -8694,7 +9012,7 @@
    "price": 163.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/halawa/el-bawadi-halawa-plain-970g/p/286702?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8702,7 +9020,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "حلاوة سادة الميزان - 900 جرام",
@@ -8710,7 +9030,7 @@
    "price": 129.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/halawa/el-mizan-halawa-plain-900g/p/534858?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8720,7 +9040,9 @@
    "dfee": "",
    "old": 164.99,
    "disc": 21.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "حلوة زيت خليط - 4.5 لتر",
@@ -8728,7 +9050,7 @@
    "price": 428.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/helwa-mixed-oil-4-5l/p/480693?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8736,7 +9058,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T08:20:00+02:00"
   },
   {
    "item": "صلصة طماطم من هارفست - 375 جرام",
@@ -8744,7 +9068,7 @@
    "price": 41.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/tomato-paste/harvest-tomato-paste-375g/p/375049?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8752,7 +9076,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "قليه زيت خليط - 1 لتر",
@@ -8760,7 +9086,7 @@
    "price": 98.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/qalia-mixed-oil-1l/p/489630?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8768,7 +9094,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "هديه زيت خليط - 4.5 لتر",
@@ -8776,7 +9104,7 @@
    "price": 429.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/hedeya-mixed-oil-4-5l/p/431627?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8784,7 +9112,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "الرشيدي الميزان طحينة  - 700 جم",
@@ -8802,7 +9132,9 @@
    "dfee": "",
    "old": 196.99,
    "disc": 21.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "سمن طبيعي شيراتون - 2كجم",
@@ -8820,7 +9152,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "كريستال زيت عباد الشمس - 700 مل",
@@ -8828,7 +9162,7 @@
    "price": 90.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/sunflower-oil/crystal-sunflower-oil-700m/p/639241?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8836,7 +9170,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "البوادى طحينة - 250 جم",
@@ -8844,7 +9180,7 @@
    "price": 62.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/tahini/el-bawady-tehina-240g/p/107928?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8852,7 +9188,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "بيوريه طماطم دراهم - 300 جرام",
@@ -8860,7 +9198,7 @@
    "price": 19.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/tomato-paste/darahem-tomato-paste-300g/p/662799?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8868,7 +9206,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "فيتراك مربى فراولة - 850 جم",
@@ -8876,7 +9216,7 @@
    "price": 79.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/strawberry-jam/vitrac-jam-strawberry-princes-850g/p/20984?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8884,7 +9224,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "لوز خام جامبو حاج عرفة",
@@ -8892,7 +9234,7 @@
    "price": 330.0,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/dates-dried-fruits/ha-almonds-raw-jumbo/p/497650?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8900,7 +9242,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "نودلز بالدو كاربونارا بنكهة الدجاج الحار 130 جرام",
@@ -8908,7 +9252,7 @@
    "price": 133.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/korean-food/paldo-carbonara-chicken-noodle-130g/p/652002?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8916,7 +9260,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "كنور مرقة دجاج - 216 جرام - 24 مكعب",
@@ -8924,7 +9270,7 @@
    "price": 29.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/vegetable-cubes/knorr-chicken-24c-216g/p/575311?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8932,7 +9278,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "سمن بقري نقي فيرن - 700 جرام",
@@ -8948,7 +9296,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "لبان ترايدنت بالفراوله - 13.5 جرام - 12 قطعه",
@@ -8956,7 +9306,7 @@
    "price": 160.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/chewing-gum/trident-13-5g-strawberry-12p/p/663913?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8964,7 +9314,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "زيت خليط من هدية - 2.1 لتر",
@@ -8972,7 +9324,7 @@
    "price": 201.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/hedeya-mixed-oil-2-1l/p/201507?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8980,7 +9332,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "شعرية اندومي بنكهة اللحم سريعة التحضير - 100 جم",
@@ -8988,7 +9342,7 @@
    "price": 9.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/packet-noodles/indomie-noodles-meat-jumbo-100g/p/517662?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -8996,7 +9350,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "طحينة الرشيدي الميزان - 450 جم",
@@ -9004,7 +9360,7 @@
    "price": 119.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/tahini/el-mizan-tahina-450g/p/17570?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9014,7 +9370,9 @@
    "dfee": "",
    "old": 128.99,
    "disc": 7.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "ويفر رولز كادبوري ديري ميلك 2 رول - 22 جرام - 12 قطعة",
@@ -9022,7 +9380,7 @@
    "price": 109.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/snacking-chocolates/cadburywaferoll22g-12/p/667547?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9030,7 +9388,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "سمن نقي فيرن - 1.4 كجم",
@@ -9038,7 +9398,7 @@
    "price": 833.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/ghee/fern-natural-ghee-1-4k/p/222424?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9046,7 +9406,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "شيكولاتة جالكسي فلوتس - 22.5 جم",
@@ -9054,7 +9416,7 @@
    "price": 9.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/snacking-chocolates/galaxy-flutes-chocolate-22-5g/p/139295?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9062,7 +9424,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "صحي سانتي جرانولا بالفواكه - 350 جرام",
@@ -9070,7 +9434,7 @@
    "price": 179.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/granola/sante-granola-strawberry-cereal350g/p/339144?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9078,7 +9442,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "شوكولاتة غامقة خام للطبخ دريم - 200 جم",
@@ -9086,7 +9452,7 @@
    "price": 55.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cooking-chocolate-cacao/dreem-cooking-chocolate-dark-200g/p/475662?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9094,7 +9460,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "خل هاينز - 1 لتر",
@@ -9102,7 +9470,7 @@
    "price": 22.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/white-vinegars/heinz-vinegar-1l/p/18318?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9110,7 +9478,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "هاينز كاتشب طماطم - 125 جرام",
@@ -9118,7 +9488,7 @@
    "price": 22.5,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/ketchup/heinz-ketchup-doy-pack125g/p/639824?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9126,7 +9496,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "عين جمل حجم كبير من حاج عرفة",
@@ -9142,7 +9514,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "صن شاين سردين - 125جم",
@@ -9150,7 +9524,7 @@
    "price": 58.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/sardine/sunshine-sardine-125g/p/258934?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9158,7 +9532,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "حليب بونو المكثف المحلى - 390 جم",
@@ -9166,7 +9542,7 @@
    "price": 89.99,
    "size": "",
    "category": "بقالة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/condensed-milk/buno-sweet-condensed-milk-390g/p/675681?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9174,7 +9550,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "زادنا تمر مصري - 1.6 كجم",
@@ -9182,7 +9560,7 @@
    "price": 230.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/dates/zadna-dates-egyptian-1600gm/p/507745?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9190,7 +9568,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "بلح عجوي المدينة من زادنا، 400 جرام",
@@ -9198,7 +9578,7 @@
    "price": 387.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/dates/zadna-agwa-madina-dates-400gr/p/507741?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9206,7 +9586,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "زادنا تمر بعين الجمل - 400 جرام",
@@ -9214,7 +9596,7 @@
    "price": 187.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/dates/zdna-special-dates-walnuts-400gm/p/507758?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9222,15 +9604,17 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "ينتهي خلال 15 ساعة لينا تمر مجدول - 1 كيلو",
    "key": "ينتهي خلال 15 ساعة لينا تمر مجدول - 1 كيلو|",
-   "price": 409.99,
+   "price": 445.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/dates/a-linah-medjool-dates-gazelle-1kg/p/575205?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9240,7 +9624,9 @@
    "dfee": "",
    "old": 445.99,
    "disc": 8.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:20:00+02:00"
   },
   {
    "item": "تمر مجدول وسط - 1كجم",
@@ -9248,7 +9634,7 @@
    "price": 799.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/dates/linah-medjool-date-medium-1-kg/p/518750?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9256,7 +9642,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "عالية تمر مجدول - 1 كيلو",
@@ -9264,7 +9652,7 @@
    "price": 373.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/dates/alia-medjool-dates-1kg/p/605961?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9272,7 +9660,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "زادنا بلح مجدول جامبو - 400 جرام",
@@ -9280,7 +9670,7 @@
    "price": 243.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/dates/zadna-medjool-jumbo-dates-400gm/p/507744?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9288,7 +9678,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "مزارع لينه تمر مجدول ممتاز حجم كبير - 1 كجم",
@@ -9296,7 +9688,7 @@
    "price": 866.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/dates/a-linah-medjool-dates-pre-larg1k/p/575199?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9304,7 +9696,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "زادنا تمر محشو بالمكسرات ومغطى بالشوكولاتة - 200 جرام",
@@ -9312,7 +9706,7 @@
    "price": 174.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/dates/zadna-stuffed-dates-nuts-w-choc200g/p/638657?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9320,7 +9714,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "زادنا تمر مغطى بالشوكولاتة البيضاء - 200 جم",
@@ -9328,7 +9724,7 @@
    "price": 149.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/dates/zadna-bag-of-dates-w-chocolate200g/p/638658?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9336,7 +9732,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "لينا تمر مجدول - فاخر - اكسترا لارج - 1 كيلو",
@@ -9344,7 +9742,7 @@
    "price": 987.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/dates/linah-farm-date-jumbo-1-kg/p/575197?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9352,7 +9750,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "مافا بطاطس - 5 كجم",
@@ -9360,7 +9760,7 @@
    "price": 240.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/potato/mafa-potato-net-5kg/p/562283?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9368,7 +9768,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "مافا كرنب أبيض",
@@ -9384,7 +9786,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "مافا ليمون - 1 كجم",
@@ -9400,7 +9804,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "مافا فلفل أحمر - 500 جم",
@@ -9416,7 +9822,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "فاكهة الموسم جريب فروت أبيض",
@@ -9424,7 +9832,7 @@
    "price": 16.0,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/grapefruit/a-grapefruit-white/p/32493?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9432,7 +9840,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "بيلكو بصل ذهبي - 3 كجم",
@@ -9440,7 +9850,7 @@
    "price": 139.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/eggplant/belco-golden-onions-3-k/p/641589?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9448,7 +9858,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "مافا شبت - 100 جم",
@@ -9456,7 +9868,7 @@
    "price": 19.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/fresh-herbs/mafa-dill-100gr/p/33229?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9464,7 +9876,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "بيلكو بصل أحمر - 3 كجم",
@@ -9472,7 +9886,7 @@
    "price": 139.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/eggplant/belco-red-onion-3-k/p/641588?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9480,7 +9894,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "مافا بصل ذهبي - 750 جرام",
@@ -9488,7 +9904,7 @@
    "price": 54.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/onions/mafa-golden-onion-punnet-750gm/p/562271?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9496,7 +9912,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "مافا بصل ذهبي - 3 كجم",
@@ -9504,7 +9922,7 @@
    "price": 173.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/onions/mafa-golden-onion-bag-3kg/p/565945?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9512,7 +9930,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "بطاطس للطبخ - 1 كجم",
@@ -9520,7 +9940,7 @@
    "price": 49.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/potato/potato-cooking-1kg/p/662686?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9528,7 +9948,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "بيلكو بصل ذهبي - 500 جرام",
@@ -9536,7 +9958,7 @@
    "price": 32.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/onions/belco-pre-onion-golden-500gm/p/444971?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9544,15 +9966,17 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "فلفل أصفر - قطعتين",
    "key": "فلفل أصفر - قطعتين|",
-   "price": 53.99,
+   "price": 55.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/capsicum-chilli/mafa-capsicum-yellow-grade-a-2pcs/p/444792?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9560,7 +9984,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "تمر مصري بريميوم - 550 جرام",
@@ -9576,7 +10002,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "مافا شبكة بصل أحمر - 5 كيلو",
@@ -9584,7 +10012,7 @@
    "price": 248.99,
    "size": "",
    "category": "خضار وفاكهة",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/onions/mafa-red-onion-net-5kg/p/579884?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9592,7 +10020,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "عصير تفاح من بيتي - 1 لتر",
@@ -9600,7 +10030,7 @@
    "price": 32.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-24",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/concentrate-fruit-juice/beyti-juice-apple-1l/p/469581?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9610,7 +10040,9 @@
    "dfee": "",
    "sname": "كارفور",
    "priceReadAt": "2026-12-24T09:09+02:00",
-   "priceSource": "صفحة المنتج على كارفور"
+   "priceSource": "صفحة المنتج على كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "مشروب بيج ليمون ونعناع - 200 مل",
@@ -9618,7 +10050,7 @@
    "price": 7.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/lemonade-mixers/big-lemon-mint-200m/p/679956?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9626,7 +10058,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "مشروب الشعير في 7 بنكهة التفاح - 300 مل",
@@ -9634,7 +10068,7 @@
    "price": 13.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/malt-beverages/v7-malt-drink-apple-300m/p/661699?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9644,7 +10078,9 @@
    "dfee": "",
    "old": 14.99,
    "disc": 7.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "عصير جوافة لمار - 200 مل",
@@ -9652,7 +10088,7 @@
    "price": 8.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/lamar-guava-drink200m/p/540011?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9660,7 +10096,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "بودرة مشروب فروتي بالتفاح - 10 جم",
@@ -9668,7 +10106,7 @@
    "price": 3.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/other-flavour/fruty-apple-powder-drink-10g/p/382819?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9676,7 +10114,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "شرب مياه طبيعية نستله - 600 مل",
@@ -9684,7 +10124,7 @@
    "price": 6.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/still-water/nestle-natural-water-600m/p/34574?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9692,7 +10132,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "سن توب عصير تفاح - 250 مل",
@@ -9700,7 +10142,7 @@
    "price": 14.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/sun-top-apple-250-m/p/587688?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9708,7 +10150,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "نسكافيه كلاسيك - قهوة فورية - عبوة 1.8 جرام - 25 كيس",
@@ -9716,7 +10160,7 @@
    "price": 112.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/regular-instant-coffee/nescafe-classic-1-8g-25/p/17214?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9724,7 +10168,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "عصير برتقال صن توب - 250 مل",
@@ -9732,7 +10178,7 @@
    "price": 14.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/suntop-orange-250ml/p/309398?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9740,7 +10186,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T11:28:00+02:00"
   },
   {
    "item": "عصير مانجو صن توب - 250 مل",
@@ -9748,7 +10196,7 @@
    "price": 14.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/suntop-mango-250ml/p/309399?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9756,7 +10204,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "كوكاكولا - 950 مل",
@@ -9764,7 +10214,7 @@
    "price": 24.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/cola/coca-cola-950-ml/p/557033?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9772,7 +10222,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "عصير خوخ لمار - 200 مل",
@@ -9780,7 +10232,7 @@
    "price": 8.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/lamar-peach-juice-200m/p/547598?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9788,7 +10240,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "نسكافيه كلاسيك قهوة سريعة الذوبان - 95 جم",
@@ -9806,7 +10260,9 @@
    "dfee": "",
    "old": 167.99,
    "disc": 11.0,
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceUnavailable": "2026-12-27",
+   "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
   },
   {
    "item": "مشروب شويبس رمان - 320 مل",
@@ -9814,7 +10270,7 @@
    "price": 16.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/flavours-soft-drink/schweppes-pomegranate320m/p/681658?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9822,7 +10278,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "مشروب غازي ماكسي بالليمون - 400 مل",
@@ -9830,7 +10288,7 @@
    "price": 11.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/lemonade-mixers/maxi-soft-drink-lemon-400m/p/649584?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9838,7 +10296,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "زجاجة مياه نستله - 0.33 لتر",
@@ -9846,7 +10306,7 @@
    "price": 4.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/still-water/nestle-water-0-33l/p/559806?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9854,7 +10314,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "نسكافيه كلاسيك قهوة سريعة الذوبان - 47.5 جم",
@@ -9862,7 +10324,7 @@
    "price": 86.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/regular-instant-coffee/nescafe-classic-47-5g/p/602982?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9870,7 +10332,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "عصيرأسلان مانجو وخوخ - 235 مل",
@@ -9878,7 +10342,7 @@
    "price": 8.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/kids-juice/aslan-mango-peach-juic-235ml/p/658569?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9886,7 +10350,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "شاي كرك مصر كافيه - 25 جم - 8 فتلة",
@@ -9894,7 +10360,7 @@
    "price": 109.99,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/karak-tea/misr-cafe-karak-tea-25g-8tb/p/463006?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9902,7 +10368,9 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   },
   {
    "item": "مشروب شويبس ليمون نعناع - 320 مل",
@@ -9910,7 +10378,7 @@
    "price": 16.5,
    "size": "",
    "category": "مشروبات",
-   "seen": "2026-12-23",
+   "seen": "2026-12-27",
    "source": "صفحة القسم",
    "url": "https://www.carrefouregypt.com/mafegy/ar/flavours-soft-drink/schweppes-lemon-mint320m/p/681657?offer=offer_carrefour_&sid=SLOTTED&sellerId=0000",
    "urlNote": "",
@@ -9918,8 +10386,10 @@
    "desc": "الوصف مش متاح على المتجر",
    "dmode": "غدا 12:00 م",
    "dfee": "",
-   "sname": "كارفور"
+   "sname": "كارفور",
+   "priceDate": "2026-12-27",
+   "readAt": "2026-12-27T14:15:00+02:00"
   }
  ],
- "updated": "2026-12-26T20:20:00+02:00"
+ "updated": "2026-12-27T20:16:00+02:00"
 }
