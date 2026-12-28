@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-2243-283605";
+  var BUILD = "2026-12-28-2258-5a740f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5791,10 +5791,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         /* البلاطة overflow:hidden بارتفاع ثابت — السطر لازم يتحط جوه الإطار مش تحته */
         var _sb=a.querySelector(".ssub");
         if(!_sb){ _sb=document.createElement("span"); _sb.className="ssub";
-          _sb.style.cssText="position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:.5em;font-weight:700;opacity:.85;line-height:1.1;white-space:nowrap";
-          a.appendChild(_sb); }
+          _sb.style.cssText="font-size:.5em;font-weight:700;opacity:.85;margin-inline-start:3px;white-space:nowrap";
+          cn.appendChild(_sb); }
         _sb.textContent=(window.__isEn&&window.__isEn())?(COUNTS.radio_eg+" in Egypt · "+COUNTS.radio_countries+" countries"):(ar(COUNTS.radio_eg)+" في مصر · "+ar(COUNTS.radio_countries)+" دولة");
-        cn.style.fontSize=".62em";
       }
       if(typeof n==="number"&&n===0){ cn.textContent=(window.__isEn())?"Empty":"فاضي"; return; }
       if(typeof n!=="number"||(n<=0&&k!=="fav")){
