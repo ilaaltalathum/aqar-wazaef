@@ -430,12 +430,13 @@
  "quran": 114,
  "hadith": 69095,
  "adhan": 5,
- "offers_verified": 38907,
+ "offers_verified": 6517,
  "offers_stores": 54,
  "apt_pages": 8,
  "mushaf_pages": 604,
  "donations": 746,
  "donations_countries": 22,
  "clothes_stores": 45,
- "clothes_delivery": 11
+ "clothes_delivery": 11,
+ "offers_stores_verified": 7
 }

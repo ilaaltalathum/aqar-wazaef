@@ -204,7 +204,9 @@ try:
     _o = L('offers/index.json') or {}
     _st = _o.get('stores') or []
     if _st:
-        out['offers_verified'] = sum(int(x.get('count') or 0) for x in _st)
+        # الرقم اللي الزائر بيشوفه = صفوف المتاجر المتحققة بس (verified:true)، مش كل الصفوف
+        out['offers_verified'] = sum(int(x.get('count') or 0) for x in _st if x.get('verified'))
+        out['offers_stores_verified'] = sum(1 for x in _st if x.get('verified'))
         out['offers_stores'] = len(_st)
         out['stores'] = len(_st)
 except Exception:
