@@ -3733,9 +3733,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       try{ refreshClearButtons(); }catch(e){}
     }
     if(state.jewelMeta){ paint(); return; }
-    fetch("jewelry.json?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
+    /* الملف الكامل ٤١٨ كيلو — بنرسم أول ٦٠ من صفحة ١٣٥ كيلو، والباقي بيوصل في الخلفية */
+    fetch("jewelry-pages/first.json?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(j){ state.jewelMeta={shops:(j.shops||[]),items:(j.items||[])}; var nn=$("n-jewel"); if(nn) nn.textContent="("+fmt((j.shops||[]).reduce(function(a,s){return a+(s.count||0);},0))+")"; paint(); })
+      .then(function(j){ state.jewelMeta={shops:(j.shops||[]),items:(j.items||[])}; var nn=$("n-jewel"); if(nn) nn.textContent="("+fmt((j.shops||[]).reduce(function(a,s){return a+(s.count||0);},0))+")"; paint();
+        fetch("jewelry.json?v="+encodeURIComponent(BUILD)+"&t="+Date.now(),{cache:"no-store"})
+          .then(function(r){ return r.ok?r.json():null; })
+          .then(function(fj){ if(fj && fj.items && fj.items.length){ state.jewelMeta={shops:(fj.shops||[]),items:fj.items}; try{ paint(); }catch(e){} } })
+          .catch(function(){});
+      })
       .catch(function(){ box.innerHTML='<div class="empty">مش قادرين نقرأ المشغولات دلوقتي.</div>'; });
   }
 

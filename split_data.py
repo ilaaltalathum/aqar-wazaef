@@ -32,7 +32,14 @@ def _split(src, key, outdir):
     else:
         arr = d.get(key) if isinstance(d, dict) else None
         if isinstance(d, dict):
-            meta = {k: v for k, v in d.items() if k != key and not isinstance(v, list)}
+            # بنشيل المصفوفة الكبيرة بس. أي حاجة تانية (زي shops في المشغولات) لازم تفضل،
+            # وإلا الفلاتر بتكسر. بنقصّها بس لو حجمها كبر أوي.
+            meta = {k: v for k, v in d.items() if k != key}
+            try:
+                if len(json.dumps(meta, ensure_ascii=False)) > 150000:
+                    meta = {k: v for k, v in meta.items() if not isinstance(v, list)}
+            except Exception:
+                pass
     if not isinstance(arr, list) or not arr:
         raise SystemExit("split: %s has no usable array (%s)" % (src, key))
     n = len(arr)
