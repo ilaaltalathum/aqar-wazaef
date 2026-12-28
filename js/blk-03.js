@@ -1032,8 +1032,13 @@
       var c=document.createElement("article"); c.className="card";
       if(x.img){ var _im=document.createElement("img"); _im.alt=""; _im.loading="lazy"; _im.decoding="async";
         _im.src=(window.absUrl?window.absUrl(x.img):x.img);
-        _im.style.cssText=(x.imgKind==="graphic")?"width:100%;height:120px;object-fit:contain;background:#f1f5f9;border-radius:12px;display:block;padding:8px;box-sizing:border-box":"width:100%;height:160px;object-fit:cover;border-radius:12px;display:block;background:#eef2f7";
-        _im.onerror=function(){ this.style.display="none"; }; c.appendChild(_im); }
+        var _h=(x.imgKind==="graphic")?120:160;
+        _im.style.cssText=(x.imgKind==="graphic")?"width:100%;height:120px;object-fit:contain;background:#e2e8f0;border-radius:12px;display:block;padding:8px;box-sizing:border-box":"width:100%;height:160px;object-fit:cover;border-radius:12px;display:block;background:#e2e8f0";
+        /* صورة مش موجودة أو بتفشل = مستطيل رمادي بنفس المقاس، مش مربع أبيض ومش اختفاء */
+        _im.onerror=function(){ var _d=document.createElement("div"); _d.className="noph";
+          _d.style.cssText="width:100%;height:"+_h+"px;border-radius:12px;background:#e2e8f0;display:block";
+          if(this.parentNode) this.parentNode.replaceChild(_d,this); };
+        c.appendChild(_im); }
       else { var _phb=null;
         try{ if(window.phBlock) _phb=window.phBlock({name:x.company_name||"", tab:"hajj", h:160}); }catch(e){ _phb=null; }
         if(!_phb){ _phb=document.createElement("div"); _phb.className="noph"; _phb.textContent="مفيش صورة";
