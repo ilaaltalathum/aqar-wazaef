@@ -1365,3 +1365,14 @@ header.top#hdr #hdrCompact .hc-now,
 header.top#hdr #hdrCompact svg{color:#fff}
 header.top#hdr #hdrCompact .hc-apps svg,
 header.top#hdr #hdrCompact .hc-search svg{stroke:currentColor}
+
+/* 2026-12-28: نصوص بتطلع بره مكانها (scrollWidth > clientWidth) — ellipsis مرتب بدل التجاوز */
+#panel-offers .nm,#panel-offers .ostore,#panel-offers .ititle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100%}
+#panel-offers .card,#panel-offers .offerrow,#panel-offers .row2{min-width:0}
+#panel-cmp .cmprowh,#panel-cmp .badge{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100%}
+#panel-cmp .cmprowh{display:flex;gap:6px;align-items:center}
+#panel-cmp .cmprowh > *{min-width:0}
+#panel-tv .meta,#panel-tv .act{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100%}
+#panel-tv .card{min-width:0}
+/* 2026-12-28: الفوتر كان بيتحرك ٣ مرات (٩٨٪ من CLS) — نحجز ارتفاع المحتوى الرئيسي فوقه */
+main.wrap{min-height:calc(100vh - 60px)}
