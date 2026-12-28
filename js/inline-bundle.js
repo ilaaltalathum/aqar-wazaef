@@ -57,7 +57,7 @@ try{
   var MAP={fashion:'clothes-catalog.js',clothes:'clothes-catalog.js',donations:'donations.js'}, done={};
   var MULTI={};
   /* ملفات بتبني بنية أقسام كاملة (tv/quran-reader/adhkar) — تتحمّل بعد load، مش على تفاعل */
-  var AFTERLOAD=['tv.js','quran-reader.js','adhkar.js'];
+  var AFTERLOAD=['tv.js','quran-reader.js','adhkar.js','donations.js'];
   function one(f){
     if(done[f]) return; done[f]=1;
     var s=document.createElement('script'); s.defer=true;

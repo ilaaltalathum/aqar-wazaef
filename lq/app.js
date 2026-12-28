@@ -1,0 +1,156 @@
+/* لاقيهالي — الواجهة الثابتة السريعة
+   تقرأ JSON ثابتاً بنفس شكل عقد ORDS v20: sections.json + <sec>-first.json + <sec>-pN.json
+   عربي أولاً في الترتيب (الترتيب جاهز في الملفات). */
+(function () {
+  var DATA = "data/";
+  var PAGE = 500;
+  var state = { sec: null, rows: [], page: 0, total: 0, hasMore: false, q: "" };
+
+  var grid = document.getElementById("grid");
+  var panel = document.getElementById("panel");
+  var rowsEl = document.getElementById("rows");
+  var metaEl = document.getElementById("meta");
+  var moreEl = document.getElementById("more");
+  var emptyEl = document.getElementById("empty");
+  var qBox = document.getElementById("q");
+  var headTitle = document.getElementById("sec-title");
+
+  function getJSON(url) {
+    return fetch(url, { headers: { Accept: "application/json" } }).then(function (r) {
+      if (!r.ok) throw new Error(url + " " + r.status);
+      return r.json();
+    });
+  }
+
+  function money(p) {
+    if (!p) return "";
+    if (p.text) return p.text;
+    if (p.amount == null) return "";
+    try { return new Intl.NumberFormat("ar-EG").format(p.amount) + " ج.م"; }
+    catch (e) { return p.amount + " ج.م"; }
+  }
+
+  function rowEl(it) {
+    var d = document.createElement("div");
+    d.className = "row";
+    var a = document.createElement("a");
+    a.href = it.source_url || "#";
+    a.target = "_blank";
+    a.rel = "noopener";
+    var img = document.createElement("img");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.src = it.image_url || "";
+    img.alt = "";
+    var box = document.createElement("div");
+    var t = document.createElement("div");
+    t.className = "t";
+    t.textContent = it.title || "";
+    var s = document.createElement("div");
+    s.className = "s";
+    s.textContent = [it.area_name, it.category, it.source_name].filter(Boolean).join(" · ");
+    box.appendChild(t); box.appendChild(s);
+    var p = document.createElement("div");
+    p.className = "p";
+    p.textContent = money(it.price);
+    a.appendChild(img); a.appendChild(box); a.appendChild(p);
+    d.appendChild(a);
+    return d;
+  }
+
+  function render() {
+    var list = state.rows;
+    if (state.q) {
+      var q = state.q.toLowerCase();
+      list = list.filter(function (it) {
+        return (it.title || "").toLowerCase().indexOf(q) >= 0 ||
+               (it.subtitle || "").toLowerCase().indexOf(q) >= 0;
+      });
+    }
+    rowsEl.textContent = "";
+    var frag = document.createDocumentFragment();
+    list.slice(0, 60).forEach(function (it) { frag.appendChild(rowEl(it)); });
+    rowsEl.appendChild(frag);
+    emptyEl.classList.toggle("hide", list.length > 0);
+    metaEl.textContent = state.q
+      ? list.length + " نتيجة داخل " + state.rows.length + " محمّلة"
+      : state.rows.length + " من " + state.total;
+    moreEl.classList.toggle("hide", !(state.hasMore || (!state.q && state.rows.length < state.total && state.page > 0)));
+  }
+
+  function loadPage(n, replace) {
+    var url = DATA + state.sec + (n === 0 ? "-first.json" : "-p" + n + ".json");
+    return getJSON(url).then(function (j) {
+      state.total = j.meta.total;
+      state.hasMore = !!j.meta.has_more;
+      state.page = n === 0 ? 1 : n;
+      state.rows = replace ? j.data : state.rows.concat(j.data);
+      render();
+      if (state.hasMore) {
+        var nx = DATA + state.sec + "-p" + (state.page + 1) + ".json";
+        setTimeout(function () { fetch(nx, { headers: { Accept: "application/json" } }); }, 1200);
+      }
+    }).catch(function () {
+      emptyEl.classList.remove("hide");
+      emptyEl.textContent = "تعذّر تحميل هذا القسم.";
+    });
+  }
+
+  function openSection(sec, name) {
+    state.sec = sec; state.rows = []; state.page = 0; state.q = ""; state.total = 0;
+    if (qBox) qBox.value = "";
+    if (headTitle) headTitle.textContent = name || "";
+    panel.classList.remove("hide");
+    Array.prototype.forEach.call(grid.children, function (c) {
+      c.setAttribute("aria-current", c.dataset.sec === sec ? "true" : "false");
+    });
+    loadPage(0, true);
+  }
+
+  function boot() {
+    getJSON(DATA + "sections.json").then(function (j) {
+      j.data.forEach(function (s) {
+        var d = document.createElement("div");
+        d.className = "sec";
+        d.dataset.sec = s.section_code;
+        d.setAttribute("role", "button");
+        d.tabIndex = 0;
+        d.innerHTML = '<div class="n"></div><div class="c"></div>';
+        d.querySelector(".n").textContent = s.name_ar || s.section_code;
+        d.querySelector(".c").textContent = s.item_count.toLocaleString("ar-EG") + " عنصر";
+        d.addEventListener("click", function () { openSection(s.section_code, s.name_ar); });
+        d.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") openSection(s.section_code, s.name_ar); });
+        grid.appendChild(d);
+      });
+      var first = j.data[0];
+      if (first) openSection(first.section_code, first.name_ar);
+    });
+  }
+
+  if (qBox) {
+    qBox.addEventListener("input", function () {
+      state.q = qBox.value.trim();
+      render();
+    });
+  }
+  if (moreEl) {
+    moreEl.addEventListener("click", function () {
+      if (state.hasMore) loadPage(state.page + 1, false);
+    });
+  }
+  window.addEventListener("scroll", function () {
+    if (!state.hasMore) return;
+    if (window.innerHeight + window.scrollY > document.body.offsetHeight - 600) {
+      loadPage(state.page + 1, false);
+      state.hasMore = false;
+      setTimeout(function () { state.hasMore = true; }, 800);
+    }
+  }, { passive: true });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+  boot();
+})();
