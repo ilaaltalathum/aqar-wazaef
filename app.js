@@ -2475,8 +2475,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var st=(typeof stores==="function"?stores():[])||[];
       var n=0; for(var i=0;i<st.length;i++){ n+=((st[i].offers||[]).length); }
       var parts=OFF_FILTER_KEYS.map(function(k){ var v=state[k]; return (v===undefined||v===null)?"~":String(v); });
+      /* فلاتر FXOFF الذكية: بنسجّل المفاتيح الشغالة نفسها، مش «فيه فلتر ولا لأ» — عشان التبديل
+         بين فلترين ذكيين ما يبقاش نفس البصمة */
+      var sm=""; try{ if(state.offSmart) sm=Object.keys(state.offSmart).filter(function(k){return state.offSmart[k];}).sort().join(","); }catch(e){}
+      parts.push("sm:"+sm);
       parts.push(st.length,n);
-      try{ if(typeof FXOFF!=="undefined" && FXOFF.anySmart) parts.push(FXOFF.anySmart()?1:0); }catch(e){}
       return parts.join("|");
     }catch(e){ return "x"+Date.now(); }
   }
@@ -5921,6 +5924,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     GOVF={auth:"all"};
     state.discMin=0; state.cat="all"; state.store="all"; state.qo=""; state.qj=""; state.q="";
     state.pmin=null; state.pmax=null; state.sinceDays=0; state.priceBand="all"; state.ppmBand="all";
+    /* «مسح الفلاتر» كان بيسيب شيبس FXOFF وpchOnly شغالين → العروض تفضل مفلترة بعد المسح */
+    state.offSmart={}; state.pchOnly=false;
     state.selectedAreas=[]; state.roles=[]; state.offShow=24; state.refPage=0;
     try{ var qe=$("qo"); if(qe) qe.value=""; }catch(e){}
     try{ var qj=$("qj"); if(qj) qj.value=""; }catch(e){}
@@ -8074,6 +8079,7 @@ var FXOFF=(function(){
   function clearAll(){
     state.store="all"; state.cat="all"; state.pmin=null; state.pmax=null; state.discMin=0; state.sinceDays=0;
     state.offSmart={}; state.qo=""; var q=$("qo"); if(q) q.value="";
+    state.pchOnly=false; state.offShow=24;
     paint(); renderOffers();
   }
   function save(){
@@ -8164,6 +8170,8 @@ var FXOFF=(function(){
   function renderQuick(){
     var host=$("ofQuick"); if(!host) return;
     host.innerHTML="";
+    /* زرار «الكل» صريح أول الشريط لما يكون فيه أي فلتر شغال */
+    try{ if(act()){ var ra=el("button","fxc","الكل"); ra.type="button"; ra.setAttribute("aria-label","مسح كل الفلاتر وإظهار الكل"); ra.onclick=clearAll; host.appendChild(ra); } }catch(e){}
     var pool=rows().filter(function(o){ return passOne(o) && (state.store==="all"||o.store===state.store) && (state.cat==="all"||catHit(o.category,state.cat)); });
     var n=0;
     var allN=0; try{ stores().forEach(function(st){ allN+=(st._count!=null?st._count:((st.offers||[]).length)); }); }catch(e){}
