@@ -16,6 +16,9 @@
     window.__islShowing=k;
     try{
     var qr=document.getElementById("quranReader"); if(qr) qr.style.display=(k==="quran")?"":"none";
+    /* 2026-12-28: #quranReader جوه #panel-quran — كان بيظهر وهو جوه بانل مخفي، فالنتيجة قسم فاضي.
+       اختيار «القرآن» من شبكة الإسلامي لازم يفتح تاب القرآن نفسه. */
+    if(k==="quran"){ try{ var _qt=document.querySelector('.tab[data-tab="quran"]'); if(_qt) _qt.click(); }catch(e){} }
     ["quran","adhkar","doaa","ruqya","zad"].forEach(function(x){ var m=document.getElementById("islSec-"+x); if(m) m.hidden=(x!==k); });
     var aw=document.getElementById("adWrap"); if(aw) aw.style.display=(k==="adhkar")?"block":"none";
     if(k==="adhkar"){ if(window.AQ_ADH_OPEN) window.AQ_ADH_OPEN(); }
