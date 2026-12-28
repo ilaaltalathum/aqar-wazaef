@@ -129,10 +129,15 @@
       .sort(function(a,b){ return (Number(b.count)||0)-(Number(a.count)||0); }).slice(0,45);
     bs.forEach(function(b){ bchips.push(chip(isEn()?(b.en||b.ar):(b.ar||b.en),FEED.on?(Number(b.count)||0):(N.b[String(b.id)]||0),String(F.b)===String(b.id),function(){F.b=String(b.id);paint();})); });
     group(host,T('البراند','Brand'),bchips,true);
-    var ss=DATA.stores.filter(function(s){ return (N.s[s.k]||0)>0 || F.s===s.k; })
-      .sort(function(a,b){ return (N.s[b.k]||0)-(N.s[a.k]||0); }).slice(0,40);
+    var _allSt=DATA.stores.filter(function(s){ return (N.s[s.k]||0)>0 || F.s===s.k; })
+      .sort(function(a,b){ return (N.s[b.k]||0)-(N.s[a.k]||0); });
+    /* 2026-12-28: ١٠ متاجر بس + «كل المتاجر» — المجموعة كانت ٣٩ شيب بتدفع أول منتج لتحت */
+    var ss=window.__ccStoresAll?_allSt:_allSt.slice(0,10);
     var schips=[chip(T('الكل','All'),null,F.s==='all',function(){F.s='all';paint();})];
     ss.forEach(function(s){ schips.push(chip(isEn()?(s.en||s.ar):(s.ar||s.en),N.s[s.k]||0,F.s===s.k,function(){F.s=s.k;paint();})); });
+    if(_allSt.length>ss.length){
+      schips.push(chip(T('كل المتاجر','All stores')+' ('+_allSt.length+') ▾',null,false,function(){ window.__ccStoresAll=true; paint(); }));
+    }
     group(host,T('المتجر','Store'),schips);
     if(FEED.on){
       var dchips=[chip(T('الكل','All'),null,!F.dl||F.dl==='all',function(){F.dl='all';paint();})];
