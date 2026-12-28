@@ -124,7 +124,7 @@
       var dchips=[chip(T('الكل','All'),null,!F.dl||F.dl==='all',function(){F.dl='all';paint();})];
       dchips.push(chip(T('بيوصّل مصر','Delivers Egypt'),null,F.dl==='all_eg',function(){F.dl='all_eg';paint();}));
       dchips.push(chip(T('القاهرة والجيزة','Cairo & Giza'),null,F.dl==='cairo',function(){F.dl='cairo';paint();}));
-      dchips.push(chip(T('غير متحقق','Unverified'),null,F.dl==='unv',function(){F.dl='unv';paint();}));
+      dchips.push(chip(T('مش متحقق','Unverified'),null,F.dl==='unv',function(){F.dl='unv';paint();}));
       group(host,T('التوصيل','Delivery'),dchips);
     }
     var LET=['XXS','XS','S','M','L','XL','2XL','3XL','4XL','5XL'];

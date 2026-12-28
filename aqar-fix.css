@@ -420,3 +420,5 @@ input.fxr1,input.fxr2,.fxrow input,.fxrow select{min-height:44px!important}
 .chips::-webkit-scrollbar,.fxquick::-webkit-scrollbar,#dnSecs::-webkit-scrollbar,#dnFilters::-webkit-scrollbar,#cmpChips::-webkit-scrollbar,#cmpStoreChips::-webkit-scrollbar,#pchChips::-webkit-scrollbar{display:none!important;height:0!important;width:0!important}
 /* فاصل ظاهر بين اسم الشريحة وعددها */
 .chip .cnt,.tvchip .cnt{margin-inline-start:6px;opacity:.85;font-variant-numeric:tabular-nums}
+/* شرائح الفلاتر: ما تتقصش نصها (كانت «غير متحقق» بتطلع «بتتحق...») */
+.chip,.tvchip{max-width:none!important;overflow:visible!important;text-overflow:clip!important}
