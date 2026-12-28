@@ -3286,4 +3286,13 @@ body.wallmode main.wrap{min-height:0 !important}
 
 
 
+/* 2026-12-28 (D12): تابات الأدوية الفرعية كانت بتلف ٣+١ على الموبايل (٤٠٧px في ٣٥٨) — صف واحد بسكرول */
+@media (max-width:1023px){
+  #panel-med > .medsub{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;overflow-y:hidden;-webkit-overflow-scrolling:touch;height:44px;min-height:44px;align-items:center;scrollbar-width:none}
+  #panel-med > .medsub::-webkit-scrollbar{display:none}
+  #panel-med > .medsub > *{flex:0 0 auto}
+}
+/* 2026-12-28 (D2): ليبيل شريط الأذكار كان عرضه صفر تحت ٣٩٠px فالمربع يبان فاضي */
+#adRem .adlb{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block}
+#adRem .adic{flex:0 0 auto}
 
