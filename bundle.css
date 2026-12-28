@@ -3242,3 +3242,14 @@ nav.tabs .tab .cnt{flex:0 0 auto;min-width:max-content;white-space:nowrap;overfl
 /* 2026-12-28: الرقم في عدّاد التاب كان بيتقص رأسيًا (scrollHeight 18 مقابل 14) — line-height 13.98px */
 nav.tabs .tab .cnt{line-height:1.55;padding-block:1px}
 
+/* 2026-12-28 (ديسكتوب): شريط الأقسام كان بلا سكرول وبيتقص عند الحرف الشمال */
+@media (min-width:1024px){
+  .tabsfade{overflow-x:auto !important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  nav.tabs{min-width:max-content}
+  nav.tabs .tab{flex:0 0 auto}
+  /* علامة القسم الحالي تحت الهيدر على الديسكتوب (على الموبايل بتفضل مخفية) */
+  #secbar.show{display:flex !important}
+  /* «اسألني» العائم كان بيركب على أول شريط في نفس الصف */
+  #lq-fab-stub{display:none !important}
+}
+
