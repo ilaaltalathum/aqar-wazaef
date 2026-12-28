@@ -767,7 +767,7 @@
     if(row){ row.innerHTML=""; S.forEach(function(x){
       var b=el("button","go"+(x.ready?"":" alt"),x.label+(x.ready?"":" — قريبًا")); b.type="button";
       b.setAttribute("data-isl",x.k);
-      if(!x.ready){ b.disabled=true; b.style.opacity=".55"; } else b.onclick=function(){ showOnly(x.k); selectIsl(x.k); if(x.go) x.go(); var _qp=document.getElementById("panel-quran"); var _v=_qp&&getComputedStyle(_qp).display!=="none"&&_qp.getBoundingClientRect().height>0; if(x.k==="quran"&&!_v){ var _t=document.querySelector('[data-tab="quran"]'); if(_t) _t.click(); } };
+      if(!x.ready){ b.disabled=true; b.style.opacity=".55"; } else b.onclick=function(){ showOnly(x.k); selectIsl(x.k); if(x.go) x.go(); var _qp=document.getElementById("panel-quran"); var _v=_qp&&getComputedStyle(_qp).display!=="none"&&_qp.getBoundingClientRect().height>0; if(x.k==="quran"){ try{ var _r=document.getElementById("islQuranRow"); if(_r){ _r.hidden=false; var _ms=document.getElementById("islSecMounts"); if(_ms) Array.prototype.forEach.call(_ms.children,function(n){ n.hidden=true; }); } }catch(e){} } };
       row.appendChild(b);
     }); selectIsl(window.__islSel||"quran"); }
   }
