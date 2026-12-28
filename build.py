@@ -287,6 +287,7 @@ def _bundle_all(html):
     # (٢) CSS
     links = list(re.finditer(r'<link\b[^>]*?rel="stylesheet"[^>]*?>', html))
     css_files, lspans = [], []
+    _cm = man if 'man' in dir() else 'assets/bundle-manifest.json'
     for m in links:
         hm = re.search(r'href="([^"]+)"', m.group(0))
         if not hm: continue
@@ -294,6 +295,21 @@ def _bundle_all(html):
         if url.startswith(('http://','https://','//')) or 'bundle' in url or not os.path.exists(url):
             continue
         css_files.append(url); lspans.append((m.start(), m.end()))
+    if not css_files:
+        try:
+            _mj = json.load(io.open('assets/bundle-manifest.json', encoding='utf-8'))
+            css_files = [f for f in _mj.get('css', []) if os.path.exists(f)]
+        except Exception:
+            pass
+    else:
+        try:
+            _mj = {}
+            try: _mj = json.load(io.open('assets/bundle-manifest.json', encoding='utf-8'))
+            except Exception: pass
+            _mj['css'] = css_files
+            io.open('assets/bundle-manifest.json', 'w', encoding='utf-8').write(json.dumps(_mj, ensure_ascii=False, indent=1))
+        except Exception:
+            pass
     if css_files:
         chunks = []
         for f in css_files:

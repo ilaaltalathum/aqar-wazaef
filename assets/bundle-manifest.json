@@ -22,5 +22,14 @@
   "med-offers.js",
   "med-extra.js",
   "med-press.js"
+ ],
+ "css": [
+  "fonts.css",
+  "css/all.css",
+  "theme-studio.css",
+  "tv/tv.css",
+  "ruqyah-section.css",
+  "placeholder.css",
+  "aqar-fix.css"
  ]
 }

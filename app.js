@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-1345-cdf965";
+  var BUILD = "2026-12-28-1358-ae654a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8513,7 +8513,8 @@ try{window.__APPEND=Math.round(performance.now());}catch(e){}
     if (dismissed || el.dataset.aqdismiss === '1') { el.style.display = 'none'; return; }
     /* مستطيل فاضي بعلامة × = عنصر ميت. مايتعرضش غير لما يبقى فيه نص فعلًا */
     var _hasText = (el.textContent||'').replace(/[×✕xX]/g,'').trim().length > 0;  /* علامة القفل لوحدها مش محتوى */
-    el.style.display = (el.classList.contains('on') && _hasText) ? 'inline-flex' : 'none';
+    if(el.classList.contains('on') && _hasText){ el.style.display='inline-flex'; }
+    else { try{ el.style.setProperty('display','none','important'); }catch(e){ el.style.display='none'; } }
     /* في LTR الشيب بيلزق في x0 — بنحط الهامش inline (قواعد css/app.css مش موثوقة بعد أكتر من <style>) */
     try{
       var _ltr=(getComputedStyle(document.documentElement).direction!=="rtl");

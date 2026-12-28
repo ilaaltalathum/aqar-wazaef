@@ -3233,3 +3233,9 @@ input.fxr1,input.fxr2,.fxrow input,.fxrow select{min-height:44px!important}
 #cmpBody table,#cmpBody .cmprow,#cmpBody .cmp{max-width:100%!important}
 @media(max-width:899px){#panel-cmp,#panel-cmp *{min-width:0!important}}
 
+/* 2026-12-28: عدّاد التاب كان بيتقص (٨px عرض والرقم ٣ برّه) — عنصر flex بينضغط */
+nav.tabs .tab .cnt{flex:0 0 auto;min-width:max-content;white-space:nowrap;overflow:visible;display:inline-block}
+
+/* 2026-12-28: الشريط الماركي كان بيقطع الكلام عند الحرف الشمال بحدة — تلاشي عند الطرفين */
+#tickerBar .tview{-webkit-mask-image:linear-gradient(to left,#000 0,#000 82%,transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 82%,transparent 100%)}
+
