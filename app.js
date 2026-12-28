@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0305-4a8b4c";
+  var BUILD = "2026-12-28-0307-1a8b76";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1497,7 +1497,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         updateTabCounts();
         state.data.stores=slist.map(function(x){ return {name:x.name,offers:[],verified:x.verified,note:x.note,url:x.url,_file:(x._file||x.file),_count:x.count}; });
         window.__SPLIT_STORES=state.data.stores; window.__SPLIT_INDEX=true;
-        renderStores(); renderCatChips(); renderOffers();
+        renderStores(); renderCatChips();
+        /* مش بنرسم العروض هنا — الرسم الأول بعد ما top.json يوصل (كان بيرسم مرتين) */
         try{ if(window.__syncWall) window.__syncWall(); }catch(e){}
         /* load a small top-offers sample for the "all stores" view, and fetch each store's file only when opened */
         function grabTop(n){
@@ -1516,11 +1517,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
               if(target){ target.offers.push(o); }
             });
             state.data.stores.forEach(function(st){ st._partial=true; });
+            window.__topDone=true;
             renderStores(); renderCatChips(); renderOffers();
           })
           .catch(function(){ /* sample failing must not break the page */ });
       })
-      .then(function(){ offersLoaded=true; renderStores(); renderCatChips(); renderOffers(); })
+      .then(function(){ offersLoaded=true; if(!window.__topDone) window.__topDone=true; renderStores(); renderCatChips(); renderOffers(); })
+      .then(function(){ /* أمان: لو top.json علّق، منسيبش العروض مرسومة أبدًا */
+        setTimeout(function(){ try{ if(!window.__topDone){ window.__topDone=true; renderStores(); renderCatChips(); renderOffers(); } }catch(e){} }, 4000);
+      })
       .catch(function(e){ offersPromise=null; splitStarted=false; throw e; });
     return offersPromise;
   }
@@ -2456,7 +2461,20 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       host.appendChild(b);
     });
   }
+  var __lastOffSig=null;
+  function offersSig(){
+    try{
+      var st=(typeof stores==="function"?stores():[])||[];
+      var n=0; for(var i=0;i<st.length;i++){ n+=((st[i].offers||[]).length); }
+      return [state.tab,state.store,state.cat,state.qo,state.sort,state.offAll?1:0,state.pchOnly?1:0,st.length,n].join("|");
+    }catch(e){ return "x"+Date.now(); }
+  }
   function renderOffers(){
+    /* 2026-12-28: الرسم المتكرر كان بيعيد بناء الكروت وصورها ٣ مرات (١٥٢→١٨٨ صورة و٢٫٥→٣ ميجا) */
+    try{ if(!window.__topDone && !state.offAll) return; }catch(e){}
+    var _sig=offersSig();
+    if(_sig===__lastOffSig && document.querySelector("#panel-offers .card")) return;
+    __lastOffSig=_sig;
     renderOffersCore();
     /* 2026-12-28: صور العروض lazy — كانت ٢.٤ ميجا بتنزل وإحنا على تاب الشقق */
     try{ var _im=document.querySelectorAll('#panel-offers img'); for(var _i=0;_i<_im.length;_i++){ var _x=_im[_i]; if(_x.loading!=='lazy') _x.loading='lazy'; if(!_x.getAttribute('decoding')) _x.decoding='async'; } }catch(e){}
