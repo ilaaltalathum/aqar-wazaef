@@ -31,20 +31,14 @@
   };
   var SECTIONS=[
     {k:"quran", label:"القرآن", ready:true, go:function(){
-        /* goTab هو المبدّل الحقيقي في التطبيق — الكليك على التاب لوحده مش كفاية */
-        var t=document.querySelector('.tab[data-tab="quran"]');
-        if(t){ try{ t.click(); }catch(e){} }
-        /* لو الكليك مش فتح اللوحة (زي حالة الـhub) بنعمل نفس اللي التطبيق بيعمله */
-        setTimeout(function(){
-          var q=document.getElementById('panel-quran');
-          if(q && (q.hidden || q.offsetParent===null)){
-            document.querySelectorAll('section[id^="panel-"]').forEach(function(pn){ pn.hidden=(pn.id!=='panel-quran'); });
-            document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('active', x.getAttribute('data-tab')==='quran'); });
-            try{ document.body.classList.remove('wallmode'); document.documentElement.removeAttribute('data-home'); }catch(e){}
-            var sw=document.getElementById('swall'); if(sw){ sw.hidden=true; sw.style.display='none'; }
-            try{ window.scrollTo(0,0); }catch(e){}
-          }
-        },80);
+        /* 2026-12-28: البلاطة تفتح الصف الداخلي #islQuranRow — مش البانل الطويل (كل المسارات) */
+        try{
+          var _pi=document.getElementById('panel-islamic'); if(_pi){ _pi.hidden=false; }
+          var _r=document.getElementById('islQuranRow'); if(_r) _r.hidden=false;
+          var _ms=document.getElementById('islSecMounts'); if(_ms) Array.prototype.forEach.call(_ms.children,function(n){ n.hidden=true; });
+          var _q=document.getElementById('panel-quran'); if(_q) _q.hidden=true;
+          var _qm=document.getElementById('islSec-quran'); if(_qm) _qm.hidden=true;
+        }catch(e){}
       }},
     {k:"adhkar", label:"الأذكار", ready:true, go:function(){ _islClick("الأذكار"); }},
     {k:"doaa", label:"الأدعية", ready:true, go:function(){ onlyIsl("doaa"); var m=document.getElementById("islSec-doaa"); if(m){ m.hidden=false; m.scrollIntoView({block:"start"}); } }},
