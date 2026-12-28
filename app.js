@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-1514-bdb9b5";
+  var BUILD = "2026-12-28-1514-41344c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2040,7 +2040,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           [["all","الكل",all.length],["yes","بيوصل",all.filter(function(x){return x.delivers===true;}).length],
            ["no","مش بيوصل",all.filter(function(x){return x.delivers===false;}).length],
            ["unk","مش معلن",all.filter(function(x){return x.delivers===null||x.delivers===undefined;}).length]].forEach(function(c){
-            var b=el("button","chip"+(DELIVF===c[0]?" active":""),c[1]+fmt(c[2]));
+            /* اسم + فاصل + عدد — «الكل١٧٥» كانت بتتقرا كلمة واحدة (نفس عيب شيبس الذهب) */
+            var b=el("button","chip"+(DELIVF===c[0]?" active":""),"");
+            b.appendChild(document.createTextNode(c[1]+" · "));
+            b.appendChild(el("span","cnt",fmt(c[2])));
             b.type="button"; b.onclick=function(){ DELIVF=c[0]; renderStoresPage(); }; g.appendChild(b);
           });
           chips.appendChild(g);
