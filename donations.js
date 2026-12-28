@@ -89,6 +89,31 @@
       });
       c.appendChild(bs);
     }
+    if((e.cs||[]).length){
+      /* حالات جهة واحدة (مثلاً islah): عنوان · مبلغ · لينك — من غير أي «جديد» ومن غير تاريخ نشر.
+         التاريخ الوحيد اللي عندنا هو chk = يوم الفحص، فبيتكتب «اتفحص في». */
+      var csb=el('div','dncs');
+      csb.appendChild(el('div','dncsh',T('حالات ('+e.cs.length+')','Cases ('+e.cs.length+')')));
+      var _tot=0;
+      e.cs.forEach(function(cc){
+        _tot += (+cc.a||0);
+        var r=el('div','dncsr');
+        r.style.display='grid'; r.style.gridTemplateColumns='minmax(0,1fr) auto'; r.style.gap='6px';
+        r.style.alignItems='start'; r.style.padding='6px 0'; r.style.borderTop='1px solid rgba(255,255,255,.08)';
+        var t=el('div','dncst',cc.t||''); t.style.minWidth='0'; t.style.overflowWrap='anywhere';
+        r.appendChild(t);
+        r.appendChild(el('div','dncsa',cc.at||(cc.a?String(cc.a):'')));
+        if(cc.u){ var ca=el('a','dncsu',T('التفاصيل ↗','Details ↗')); ca.href=cc.u; ca.target='_blank'; ca.rel='noopener nofollow';
+          ca.style.gridColumn='1 / -1'; ca.style.fontSize='12px'; r.appendChild(ca); }
+        if(cc.chk){ var cd=el('div','dncsd',T('اتفحص في ','Checked ')+cc.chk);
+          cd.style.gridColumn='1 / -1'; cd.style.fontSize='11px'; cd.style.opacity='.7'; r.appendChild(cd); }
+        csb.appendChild(r);
+      });
+      var tt=el('div','dncstot',T('الإجمالي ','Total ')+_tot.toLocaleString('en-US'));
+      tt.style.paddingTop='8px'; tt.style.fontWeight='700';
+      csb.appendChild(tt);
+      c.appendChild(csb);
+    }
     var _bad=(DATA&&DATA.meta&&DATA.meta.dw_domains)||[];
     var _uok=function(u){ try{ var h=String(u||'').toLowerCase().replace(/^https?:\/\//,'').split('/')[0].split(':')[0];
       return !_bad.some(function(d){ return h===d || h.slice(-(d.length+1))==='.'+d; }); }catch(x){ return true; } };
