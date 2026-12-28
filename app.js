@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0206-0587ef";
+  var BUILD = "2026-12-28-0206-cdee20";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1858,10 +1858,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     wrap.appendChild(btn); wrap.appendChild(tbl);
     return wrap;
   }
-  var PCH={}, PCH_READY=false;
+  var PCH={}, PCH_ITEM={}, PCH_READY=false;
   /* مفتاح موحّد: المسافات الغريبة (nbsp) كانت بتخلي ٣ صفوف مش متطابقة */
   /* المفتاح لازم يطابق صفوف offers/search كمان: نفس norm() بتاعة البحث (تشكيل/همزات/مسافات) */
+  /* فهرس مزدوج: store|item + item لوحده — لأن صفوف offers/search مش دايمًا بنفس اسم المتجر */
   function pchKey(store,item){ return norm(store)+"|"+norm(item); }
+  function pchItem(item){ return norm(item); }
+  function pchLookup(store,item){ try{ return PCH[pchKey(store,item)] || PCH_ITEM[pchItem(item)] || null; }catch(e){ return null; } }
   function loadPriceChanges(){
     if(PCH_READY) return Promise.resolve(PCH);
     return fetch("offers/price-changes-10pct.json?v="+encodeURIComponent(BUILD),{cache:"no-store"})
@@ -1878,6 +1881,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
               if(skip[k]) return;
               if(typeof x.pct!=="number" || Math.abs(x.pct)<10) return;   /* الملف ١٠٪ — العتبة ٣٠ كانت بتسقط كل الصفوف */
               PCH[k]={pct:x.pct, before:x.before, after:x.after};
+              PCH_ITEM[pchItem(x.item)]={pct:x.pct, before:x.before, after:x.after};
             });
             PCH_READY=true;
             try{ if(state.tab==="offers") renderOffers(); }catch(e){}
@@ -1921,7 +1925,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     }
     try{
       var _pk=pchKey(o.store,o.item);
-      var _pc=PCH[_pk];
+      var _pc=pchLookup(o.store,o.item);
       if(_pc){
         var up=_pc.pct>0;
         var pb=el("span","badge", (up?"▲ +":"▼ ")+fmtN(Math.abs(_pc.pct))+"٪");
@@ -2537,7 +2541,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         host.appendChild(b);
       })();
       var offPred=function(o){
-        if(state.pchOnly){ try{ if(!PCH[pchKey(o.store,o.item)]) return false; }catch(e){} }
+        if(state.pchOnly){ try{ if(!pchLookup(o.store,o.item)) return false; }catch(e){} }
         if(!catOk(o)) return false;
         if((state.discMin||0)>0 && (o.disc||0)<state.discMin) return false;
         if(state.pmin!==null&&state.pmin!==undefined&&state.pmin!==""&&(o.price||0)<Number(state.pmin)) return false;
