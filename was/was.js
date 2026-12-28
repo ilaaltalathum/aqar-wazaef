@@ -53,7 +53,12 @@
     var txt = n.toLocaleString(AR, { maximumFractionDigits: 2 });
     return txt + ' ' + (cur || 'ج.م');
   }
-  function pct(v) { return (v > 0 ? '+' : '') + v.toLocaleString(AR, { maximumFractionDigits: 1 }) + '٪'; }
+  /* النسبة بتتكتب بأرقام عربية وبفاصلة عشرية واضحة (نقطة) وبإشارة صريحة — عشان «-٣٫٢٪» ما تتقريش «-٣٢٪» */
+  function pct(v) {
+    var sign = v < 0 ? '-' : '+';
+    var txt = Math.abs(v).toFixed(1).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+    return sign + txt + '٪';
+  }
   function dayLabel(t) {
     if (!t) return 'تاريخ غير مسجل';
     var d = new Date(t.length === 10 ? t + 'T12:00:00' : t);
@@ -425,7 +430,9 @@
       b.appendChild(el('span', 'v' + (cls ? ' ' + cls : ''), v));
       return b;
     }
-    g.appendChild(cell('التغيير في آخر ٣٠ يوم', c30 == null ? 'مفيش قراءة قبل كده' : pct(c30), c30 == null ? '' : c30 > 0 ? 'up' : 'down'));
+    var _c30 = cell('التغيير في آخر ٣٠ يوم', c30 == null ? 'مفيش قراءة قبل كده' : pct(c30), c30 == null ? '' : c30 > 0 ? 'up' : 'down');
+    var _v30 = _c30.querySelector('.v'); if (_v30) { _v30.setAttribute('dir', 'ltr'); _v30.style.unicodeBidi = 'isolate'; }
+    g.appendChild(_c30);
     g.appendChild(cell('أقل سعر اتسجل', money(min, curOf(it))));
     g.appendChild(cell('أعلى سعر', money(max, curOf(it))));
     g.appendChild(cell('المتوسط (' + d.length + ' قراءة)', money(Math.round(avg * 100) / 100, curOf(it))));
