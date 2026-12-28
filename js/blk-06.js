@@ -37,12 +37,14 @@
   }; }
   function renderListen(){
     var host=document.getElementById("hdListen"); if(!host) return;
-    var nums=Object.keys(AUD).map(Number).sort(function(a,b){ return a-b; });
+    /* مفاتيح فيها حروف (زي ٣٢٠٧a) بتتحوّل NaN وتخلي AUD[n] undefined — نفلترها قبل التحويل */
+    var nums=Object.keys(AUD).filter(function(k){ return /^[0-9]+$/.test(String(k)); }).map(Number).sort(function(a,b){ return a-b; });
     if(!nums.length){ host.innerHTML='<div class="hd-card"><div class="hd-t">مفيش صوت للكتاب ده لحد دلوقتي.</div></div>'; return; }
     var byNum={};
     ROWS.forEach(function(x){ var n=Number(x.number); if(!isNaN(n)) byNum[n]=x; });
     host.innerHTML=nums.map(function(n){
-      var a=AUD[n], t=byNum[n]?String(byNum[n].text_ar||""):"";
+      var a=AUD[n]; if(!a) return "";
+      var t=byNum[n]?String(byNum[n].text_ar||""):"";
       return '<article class="hd-card"><div class="hd-t">'+(t?esc(t.slice(0,300))+(t.length>300?"…":""):("<span class=\"hd-noaudio\">حديث "+ar(n)+" — نصه في جزء لسه مش محمّل</span>"))+'</div>'
         +'<div class="hd-r"><span>حديث '+ar(n)+'</span><span>· '+ar(Math.round(a.dur||0))+' ث</span>'
         +'<button type="button" class="hd-btn" data-play="'+esc(n)+'">اسمع</button></div></article>';
