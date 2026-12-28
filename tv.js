@@ -660,29 +660,4 @@
       }).observe(nav, { childList: true });
     }
   }
-  /* حراسة ضد الشاشة الفاضية: لو التاب فتح وبان ومفيش محتوى بعد ~٦ ثواني،
-     لازم تبان رسالة + زرار إعادة محاولة — مش صفحة سودا من غير تفسير */
-  function watchdog(){
-    var tries = 0;
-    var t = setInterval(function () {
-      tries++;
-      var p = document.getElementById('panel-tv');
-      if (!p) { if (tries > 40) clearInterval(t); return; }
-      var vis = getComputedStyle(p).display !== 'none' && p.getBoundingClientRect().height > 0;
-      if (!vis) { if (tries > 40) clearInterval(t); return; }
-      if ((p.innerText || '').trim().length > 120) { clearInterval(t); return; }
-      if (tries < 12) return;
-      clearInterval(t);
-      var body = document.getElementById('tvBody');
-      if (body && (body.innerText || '').trim().length < 60) {
-        body.innerHTML = '<div class="tvempty">محتوى القنوات مش راضي يتحمّل دلوقتي.' +
-          ' <button type="button" id="tvRetry" class="go">جرّب تاني</button></div>';
-        var r = document.getElementById('tvRetry');
-        if (r) r.onclick = function () { location.reload(); };
-      }
-    }, 500);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
-  try { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchdog); else watchdog(); } catch (e) {}
 })();

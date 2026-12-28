@@ -1170,5 +1170,55 @@ window.__isEn=window.__isEn||function(){try{return (localStorage.getItem("aq_lan
 <script src="med-extra.js?v=2026-12-28-0642-039357" defer></script>
 <script src="med-press.js?v=2026-12-28-0642-039357" defer></script>
 <script src="js/blk-11.js?v=2026-12-28-0642-039357"></script>
+<script>
+/* حارس الأقسام — مكان واحد لكل التابات:
+   1) أي <script> بيفشل تحميله بيتعاد تحميله مرة واحدة بعد ٦٠٠ms (نافذة النشر غير الذري).
+   2) أي بانل بان وفاضي بعد ~٦ ثواني بياخد رسالة + «جرّب تاني» بدل بلانك،
+      والحارس بيتشال لوحده أول ما المحتوى يوصل — فمابيقعدش فوق قسم شغال. */
+(function(){
+  if (window.__aqPanelGuard) return; window.__aqPanelGuard = 1;
+  document.addEventListener('error', function(e){
+    var t = e.target;
+    if (!t || t.tagName !== 'SCRIPT' || !t.src) return;
+    if (t.getAttribute('data-aq-retried')) return;
+    t.setAttribute('data-aq-retried', '1');
+    setTimeout(function(){
+      var s = document.createElement('script');
+      s.src = t.src + (t.src.indexOf('?') > -1 ? '&' : '?') + 'aqr=' + Date.now();
+      s.async = false;
+      document.head.appendChild(s);
+    }, 600);
+  }, true);
+  var MIN = 80;
+  function guard(){
+    var panels = document.querySelectorAll('[id^="panel-"]');
+    for (var i = 0; i < panels.length; i++) {
+      var p = panels[i];
+      if (p.hidden) continue;
+      var cs = getComputedStyle(p);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var r = p.getBoundingClientRect();
+      if (r.height < 80) continue;
+      var box = p.querySelector(':scope > .aq-guard');
+      var txt = (p.innerText || '').trim();
+      if (txt.length > MIN) { if (box) box.parentNode.removeChild(box); continue; }
+      if (box) continue;
+      var d = document.createElement('div');
+      d.className = 'aq-guard';
+      d.style.cssText = 'margin:12px;padding:14px;border-radius:14px;background:#fff7ed;border:2px solid #f59e0b;color:#7c2d12;font-weight:800;text-align:center;font-size:.92rem';
+      d.appendChild(document.createTextNode('المحتوى مش راضي يتحمّل دلوقتي. '));
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'جرّب تاني';
+      b.style.cssText = 'margin-inline-start:8px;padding:8px 14px;border-radius:10px;border:0;background:#0f766e;color:#fff;font-weight:800;font-size:.9rem';
+      b.onclick = function(){ location.reload(); };
+      d.appendChild(b);
+      p.appendChild(d);
+    }
+  }
+  var n = 0;
+  var t = setInterval(function(){ n++; try { guard(); } catch (e) {} if (n > 60) clearInterval(t); }, 500);
+})();
+</script>
 </body>
 </html>
