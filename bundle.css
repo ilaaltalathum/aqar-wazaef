@@ -3285,3 +3285,6 @@ body.wallmode main.wrap:not(:has(> section:not([hidden]))){display:none !importa
 /* 2026-12-28 (D10): وصف الوظايف مقصوص (clientHeight 67 · scrollHeight 114 عند clamp:3) */
 #panel-jobs .desc{-webkit-line-clamp:6 !important}
 
+/* 2026-12-28 (D6): main.wrap عليه min-height:784px فبيفضل بلوك أبيض على الرئيسية (المحتوى الظاهر 21px بس) */
+body.wallmode main.wrap{min-height:0 !important}
+
