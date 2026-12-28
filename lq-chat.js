@@ -914,7 +914,7 @@
   var PSY = {
     on: false, step: 0, hist: [], off: false, started: false, exDone: false, recDone: false, closed: false,
     content: [
-      { label: "رحلة الاتزان — الرحلة الأصلية", href: "https://ilaaltalathum.codeberg.page/rehlet-alettezan/" },
+      { label: "رحلة الاتزان — الرحلة الأصلية", href: "https://oracleapex.com/ords/r/rehlet_alettezan/rehlet-alettezan/home" },
       { label: "خلاصة الاتزان — ملخصات مركّزة", href: "https://ilaaltalathum.github.io/ittizan/" }
     ],
     maxSteps: 6, contentShown: false
