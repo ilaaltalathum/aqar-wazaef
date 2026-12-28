@@ -493,8 +493,8 @@ main.wrap{min-height:calc(100vh - 58px);min-height:calc(100svh - 58px);display:b
   .btn-cart.has{background:var(--accent);box-shadow:0 12px 28px -8px rgba(224,138,0,.55)}
   .cartscrim{position:fixed;inset:0;background:rgba(7,26,25,.44);z-index:94;opacity:0;pointer-events:none;transition:opacity .22s}
   .cartscrim.show{opacity:1;pointer-events:auto}
-  .cartpanel{position:fixed;top:0;bottom:0;right:0;z-index:95;width:min(420px,100vw);max-height:none;background:#fff;border:0;border-radius:0;padding:0;box-shadow:-24px 0 48px rgba(7,26,25,.24);display:flex;flex-direction:column;overflow:hidden;transform:translateX(104%);transition:transform .26s cubic-bezier(.2,.75,.2,1)}
-  .cartpanel.open{transform:none}
+  .cartpanel{position:fixed;top:0;bottom:0;right:0;z-index:95;width:min(420px,100vw);max-height:none;background:#fff;border:0;border-radius:0;padding:0;box-shadow:-24px 0 48px rgba(7,26,25,.24);display:flex;flex-direction:column;overflow:hidden;visibility:hidden;pointer-events:none;transform:translateX(104%);transition:transform .26s cubic-bezier(.2,.75,.2,1),visibility .26s}
+  .cartpanel.open{transform:none;visibility:visible;pointer-events:auto}
   .carthead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px;background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;flex:0 0 auto}
   .carthead .ct{font-weight:800;font-size:1rem}
   .cartclose{border:0;background:rgba(255,255,255,.18);color:#fff;width:32px;height:32px;border-radius:50%;font-size:.95rem;line-height:1;cursor:pointer;font-family:inherit}

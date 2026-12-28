@@ -1655,7 +1655,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function inCart(n){ return CART.some(function(c){ return c.n===n; }); }
   function cartQty(){ var t=0; CART.forEach(function(c){ t+=(c.qty||1); }); return t; }
   function isCartOpen(){ var p=$("cartPanel"); return !!(p && p.classList.contains("open")); }
-  function openCart(){ var p=$("cartPanel"), sc=$("cartScrim"); if(!p) return; renderCartPanel(); p.classList.add("open"); p.setAttribute("aria-hidden","false"); if(sc) sc.classList.add("show"); document.body.style.overflow="hidden"; }
+  function openCart(){ var p=$("cartPanel"), sc=$("cartScrim"); if(!p) return; if(!CART.length) return; renderCartPanel(); p.classList.add("open"); p.setAttribute("aria-hidden","false"); if(sc) sc.classList.add("show"); document.body.style.overflow="hidden"; }
   function closeCart(){ var p=$("cartPanel"), sc=$("cartScrim"); if(!p) return; p.classList.remove("open"); p.setAttribute("aria-hidden","true"); if(sc) sc.classList.remove("show"); document.body.style.overflow=""; }
   function addToCart(o){
     var n=baseName(o.item); if(!n) return;
