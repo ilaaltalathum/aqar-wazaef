@@ -172,6 +172,13 @@ for _rf in glob.glob('radio/*.json'):
     except Exception:
         pass
 if _rn: out['radio'] = _rn
+# الراديو: رقم البلاطة إجمالي الكتالوج — وبنحط معاه عدد محطات مصر وعدد الدول
+try:
+    out['radio_countries'] = len(glob.glob('radio/*.json'))
+    _eg = json.load(io.open('radio/EG.json', encoding='utf-8'))
+    out['radio_eg'] = len(_eg) if isinstance(_eg, list) else 0
+except Exception:
+    pass
 
 tvi = L('tv/data/index.json') or {}
 if isinstance(tvi.get('total'), int): out['tv'] = tvi['total']

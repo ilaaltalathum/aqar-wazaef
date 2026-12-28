@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-2213-ca914a";
+  var BUILD = "2026-12-28-2228-ea4859";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -437,6 +437,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(window.__isEn&&window.__isEn()){ try{ return Number(n).toLocaleString("en-US",{maximumFractionDigits:2}); }catch(e){ return String(n); } }
     return ar(Number(n).toLocaleString("en-US",{useGrouping:false,maximumFractionDigits:2}));
   }
+  /* فواصل آلاف للسطر ده بس (مش تغيير fmt العام) */
+  function gfmt(n){ try{ return ar(Number(n).toLocaleString("en-US")).replace(/,/g,"٬"); }catch(e){ return String(n); } }
   function bdi(text, cls){
     var b=document.createElement("bdi");
     b.setAttribute("dir","ltr");
@@ -2754,7 +2756,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         }
         try{ var _vr=window.__OFFERS_VERIFIED; if(_vr){ var _sp=document.createElement("span");
           _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px";
-          _sp.textContent=fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر"+(_vr.verified?(" — "+fmt(_vr.verified)+" منها متحقق"):"");
+          _sp.textContent=gfmt(_vr.rows)+" عرض سعر من "+gfmt(_vr.stores)+" متجر"+(_vr.verified?(" — "+gfmt(_vr.verified)+" منها متحقق"):"");
           oc2.appendChild(_sp); } }catch(e){}
 
       }
@@ -5784,6 +5786,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         /* نص بالكلمة أطول من رقم — بنصغّره شوية عشان البلاطة تفضل سطرين زي جيرانها */
         if(String(txt).length>5){ cn.style.fontSize=".72em"; }
       };
+      /* الراديو: الرقم الكبير إجمالي الكتالوج، وتحته سطر صغير بيقول اللي في مصر وعدد الدول */
+      if(k==="radio"&&typeof COUNTS.radio_eg==="number"){
+        var _sb=a.querySelector(".ssub");
+        if(!_sb){ _sb=document.createElement("span"); _sb.className="ssub";
+          _sb.style.cssText="display:block;font-size:.56em;font-weight:700;opacity:.82;line-height:1.25;margin-top:1px"; a.appendChild(_sb); }
+        _sb.textContent=(window.__isEn&&window.__isEn())?(COUNTS.radio_eg+" in Egypt · "+COUNTS.radio_countries+" countries"):(ar(COUNTS.radio_eg)+" محطة في مصر · "+ar(COUNTS.radio_countries)+" دولة");
+      }
       if(typeof n==="number"&&n===0){ cn.textContent=(window.__isEn())?"Empty":"فاضي"; return; }
       if(typeof n!=="number"||(n<=0&&k!=="fav")){
         /* آخر حل: رقم عدّاد التاب نفسه لو موجود */
@@ -8408,7 +8417,7 @@ var FXOFF=(function(){
     oc.appendChild(document.createTextNode(line));
     try{ var _vr=window.__OFFERS_VERIFIED; if(_vr){ var _sp=document.createElement("span");
       _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px";
-      _sp.textContent=fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر"+(_vr.verified?(" — "+fmt(_vr.verified)+" منها متحقق"):"");
+      _sp.textContent=gfmt(_vr.rows)+" عرض سعر من "+gfmt(_vr.stores)+" متجر"+(_vr.verified?(" — "+gfmt(_vr.verified)+" منها متحقق"):"");
       oc.appendChild(_sp); } }catch(e){}
   }
   var sheetT=null;
