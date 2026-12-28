@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0416-611d83";
+  var BUILD = "2026-12-28-0420-8682e5";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5868,7 +5868,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(k==="disc"){ if(v) p.set(k,String(v)); return; }
       if(v!=="all") p.set(k,v);
     });
-    var t=(state.tab||"apts"), q=p.toString();
+    var t=(state.tab||"");
+    /* 2026-12-28: مفيش تاب = إحنا على الحيط — ممنوع نكتب #apts في العنوان (كان بيفتح الشقق ويلغي الحيط) */
+    if(!t){ try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){} return; }
+    var q=p.toString();
     var h=t+(q?("?"+q):"");
     /* فتح تاب = خطوة في الهيستوري (pushState) · تغيير فلتر جوه نفس التاب = replaceState
        قبل كده كان كله replaceState فالرجوع بيقفز برّه الموقع */
