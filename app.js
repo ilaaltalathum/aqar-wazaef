@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-1656-efface";
+  var BUILD = "2026-12-28-1714-cac85b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5805,7 +5805,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   window.__syncWall=syncWallCounts;
   function updateTabCounts(){
-    ["apts","jobs","govjobs","offers","cmp","fx","world","gold","jewel","clothes","shoes","housing","courses","news","used","islamic","quran","hadith","adhan"].forEach(function(t){
+    ["apts","jobs","govjobs","offers","cmp","fx","world","gold","jewel","clothes","shoes","housing","courses","news","used","islamic","quran","hadith","adhan","donations"].forEach(function(t){
       var e=document.getElementById("n-"+t); if(!e) return;
       var n=(typeof TOTAL[t]==="number")?TOTAL[t]:((TABTOTAL[t]!==undefined&&TABTOTAL[t]!==null&&TABTOTAL[t]>0)?TABTOTAL[t]:COUNTS[t]);
       if(n===undefined||n===null){ var p=document.getElementById("panel-"+t); n=p?p.querySelectorAll("article.card").length:0; }

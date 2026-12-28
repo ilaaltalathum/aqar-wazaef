@@ -336,6 +336,16 @@ for _i in range(0, len(_parts), 2):
 for _i in range(1, len(_parts), 2):
     _parts[_i] = _tag_ver(_parts[_i])
 src2 = ''.join(_parts)
+# lq/index.html: app.js من غير ?v= كان بيتكاش ٦٠٠ ثانية فالتحديثات متوصلش
+try:
+    _lp='lq/index.html'
+    _lh=io.open(_lp,encoding='utf-8').read()
+    _new=_re.sub(r'src="app\.js(\?v=[^"]*)?"', 'src="app.js?v=%s"' % build_id, _lh)
+    if _new!=_lh:
+        io.open(_lp,'w',encoding='utf-8').write(_new)
+        print('BUILD lq/index.html versioned')
+except Exception as _e:
+    print('lq version stamp failed', _e)
 io.open('index.html','w',encoding='utf-8').write(src2)
 io.open('version.json','w',encoding='utf-8').write(json.dumps({
     'build_id': build_id, 'built_at': now.isoformat(timespec='seconds'), 'git_commit': commit or 'unknown'
