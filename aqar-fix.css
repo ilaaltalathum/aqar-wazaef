@@ -422,3 +422,7 @@ input.fxr1,input.fxr2,.fxrow input,.fxrow select{min-height:44px!important}
 .chip .cnt,.tvchip .cnt{margin-inline-start:6px;opacity:.85;font-variant-numeric:tabular-nums}
 /* شرائح الفلاتر: ما تتقصش نصها (كانت «غير متحقق» بتطلع «بتتحق...») */
 .chip,.tvchip{max-width:none!important;overflow:visible!important;text-overflow:clip!important}
+/* المقارنة على الموبايل: #cmpBody كان ٤٤٠ مقابل ٣٥٨ = ٨٢px فايض */
+#cmpBody{max-width:100%!important;overflow-x:auto!important;overscroll-behavior-x:contain}
+#cmpBody table,#cmpBody .cmprow,#cmpBody .cmp{max-width:100%!important}
+@media(max-width:899px){#panel-cmp,#panel-cmp *{min-width:0!important}}
