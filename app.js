@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0344-5ae8bd";
+  var BUILD = "2026-12-28-0345-1487ef";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6513,6 +6513,26 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     /* كتم قصير: منع الباس التاني اللي بيجي من كتابة التاب للهاش */
     if(window.__routeMute && Date.now()<window.__routeMute) return;
     var h=(location.hash||"").replace("#","");
+    /* #islamic المباشر: كارت «القرآن — اختار اللي عايزه» (#islQuranRow) لازم يظهر —
+       كان بيفضل مخفي في المسار المباشر (الكليك بس هو اللي كان بيظهره) */
+    if(h==="islamic"){
+      try{
+        var _ib=document.querySelector('.tab[data-tab="islamic"]');
+        if(_ib){ _ib.click(); }
+        window.__islSel="quran";
+        var _tries=0,_iv=setInterval(function(){
+          _tries++;
+          try{
+            var row=document.getElementById("islQuranRow");
+            if(row){ row.hidden=false; }
+            var sec=document.getElementById("islSec-quran"); if(sec) sec.hidden=true;
+            var sr=document.getElementById("islSectionsRow"); if(sr) sr.style.removeProperty("display");
+          }catch(e){}
+          if(_tries>=12) clearInterval(_iv);
+        },400);
+        return;
+      }catch(e){}
+    }
     if(h==="adhkar"){
       /* مفيش تاب adhkar: القسم جوه panel-islamic — بنفتحه بـopenAdhkar() من adhkar.js
          (هي اللي بتعمل ad-on + __islSel + __islMark) والهاش يفضل #adhkar بـreplaceState
