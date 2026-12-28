@@ -660,4 +660,8 @@
       }).observe(nav, { childList: true });
     }
   }
+  /* نقطة التشغيل — اتشالت بالغلط مع حراسة الشاشة الفاضية في بيلد ٠٦٥٢،
+     فـstart() مكانتش بتتنادى أصلًا وpanel-tv ماكانش بيتولد */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
