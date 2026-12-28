@@ -469,11 +469,29 @@
   function renderSport(b) {
     if (!SPORT) {
       b.innerHTML = '<div class="tvempty">بيحمّل جدول المباريات…</div>';
-      getJSON(BASE + 'sports.json' + BUST()).then(function (d) { SPORT = d; renderSport(b); })
-        .catch(function () { var b2 = $('#tvBody'); if (b2) b2.innerHTML = '<div class="tvempty">جدول المباريات مش متاح دلوقتي.</div>'; });
+      getJSON(BASE + 'sports.json' + BUST()).then(function (d) {
+        SPORT = d;
+        try { renderSport(b); }
+        catch (e) {
+          var b3 = $('#tvBody');
+          if (b3) b3.innerHTML = '<div class="tvempty">الجدول وصل بس فيه مشكلة في العرض. جرّب تحديث الصفحة.</div>';
+          if (window.console && console.error) console.error('renderSport:', e);
+        }
+      }, function (e) {
+        var b2 = $('#tvBody');
+        if (b2) b2.innerHTML = '<div class="tvempty">جدول المباريات مش متاح دلوقتي.</div>';
+        if (window.console && console.error) console.error('sports.json:', e);
+      });
       return;
     }
-    var ms = SPORT.matches;
+    var ms = (SPORT && SPORT.matches) || [];
+    if (!ms.length) {
+      b.innerHTML = '<div class="tvday">جدول المباريات <span>مفيش ماتشات في الجدول دلوقتي</span></div>' +
+        '<div class="tvm"><div class="ch">الجدول بيتحدّث كل يوم. مفيش ماتشات مسجّلة دلوقتي.</div></div>' +
+        '<div class="tvday">'+__t('قنوات الرياضة','Sports channels')+'</div><div id="tvSportCh" class="tvsport"></div>';
+      renderSportChannels(document.getElementById('tvSportCh'));
+      return;
+    }
     /* «النهاردة» بتوقيت القاهرة دايمًا — مش بتوقيت جهاز الزائر */
     var td;
     try { td = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
@@ -508,7 +526,7 @@
       arr.forEach(function (m) { h += matchHTML(m); });
     });
     h += '</div>';
-    h += '<div class="tvday">'+__t('قنوات الرياضة','Sports channels')+' <span>'+__t('كل القنوات الرياضية بكل بلد وحالتها','Every sports station by country and status')+'</span></div><div id="'+tvSportCh+'" class="tvsport"></div>';
+    h += '<div class="tvday">'+__t('قنوات الرياضة','Sports channels')+' <span>'+__t('كل القنوات الرياضية بكل بلد وحالتها','Every sports station by country and status')+'</span></div><div id="tvSportCh" class="tvsport"></div>';
     h += '<p class="tvnote">كل مباراة في الجدول ده جاية من ' + esc(SPORT.srcName) + ' بلينكها. مفيش مباراة مكتوبة من غير مصدر. الجدول بيغطي ' + esc(SPORT.window) + ' بس — اللي بعده مش موجود في المصدر.</p>';
     b.innerHTML = h;
     renderSportChannels(document.getElementById('tvSportCh'));
