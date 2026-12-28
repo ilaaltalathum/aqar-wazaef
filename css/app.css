@@ -1367,7 +1367,14 @@ header.top#hdr #hdrCompact .hc-apps svg,
 header.top#hdr #hdrCompact .hc-search svg{stroke:currentColor}
 
 /* 2026-12-28: نصوص بتطلع بره مكانها (scrollWidth > clientWidth) — ellipsis مرتب بدل التجاوز */
-#panel-offers .nm,#panel-offers .ostore,#panel-offers .ititle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100%}
+/* 2026-12-28: سطر واحد مقطوع كان بيدّي ٣٧٦ عنصر مقصوص — سطرين مع line-clamp بدل القص */
+#panel-offers .nm,#panel-offers .ostore,#panel-offers .odesc,#panel-offers .ititle{
+  overflow:hidden;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  min-width:0;max-width:100%;line-height:1.35;max-height:2.7em}
+#panel-offers .ititle{-webkit-line-clamp:2}
+/* ارتفاع ثابت لسطور النص عشان الكارت مايتغيّرش بعد الرسم (CLS) */
+#panel-offers .nm{min-height:2.7em}
+#panel-offers .ostore{min-height:1.35em}
 #panel-offers .card,#panel-offers .offerrow,#panel-offers .row2{min-width:0}
 #panel-cmp .cmprowh,#panel-cmp .badge{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100%}
 #panel-cmp .cmprowh{display:flex;gap:6px;align-items:center}
