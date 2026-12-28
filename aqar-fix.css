@@ -446,3 +446,7 @@ nav.tabs .tab .cnt{line-height:1.55;padding-block:1px}
   /* «اسألني» العائم كان بيركب على أول شريط في نفس الصف */
   #lq-fab-stub{display:none !important}
 }
+
+/* 2026-12-28: زرار سرعة الشريط كان جوّه الشريط وبيقطع أول كلمة من كل خبر — اتنقل للبار السفلي */
+#bottombar #tSpeed{flex:0 0 auto;min-height:38px;padding:0 10px;border-radius:12px;font-size:.78rem;font-weight:900;border:0;background:var(--chip,#eef2f2);color:var(--ink);font-family:inherit;cursor:pointer}
+#tickerBar #tSpeed{display:none !important}
