@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0314-2f1e42";
+  var BUILD = "2026-12-28-0319-8a6414";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2516,7 +2516,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       }
       list.innerHTML="";
       rows.slice(0,ALLP.shown).forEach(function(r){ try{ list.appendChild(offerRow({store:r[1],item:r[0],category:r[2],price:r[3],old:r[4],url:r[5]||"",size:r[6]||""},true)); }catch(e){} });
-      var oc=$("offersCount"); if(oc){ oc.hidden=false; var _oN=(typeof COUNTS.offers==="number"?COUNTS.offers:rows.length); oc.textContent=(window.__isEn()?("Showing "+fmt(Math.min(ALLP.shown,rows.length))+" of "+fmt(rows.length)+" loaded offers · "+fmt(_oN)+" items in catalogue"):("بتشوف "+fmt(Math.min(ALLP.shown,rows.length))+" من "+fmt(rows.length)+" عرض محمّل · "+fmt(_oN)+" صنف في الكتالوج"));try{ var _vr=(window.__OFFERS_VERIFIED||null); if(_vr){ var _sp=document.createElement("span"); _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px"; _sp.textContent=(window.__isEn()?(_vr.rows+" price offers from "+_vr.stores+" stores"):(fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر")); oc.appendChild(_sp); } }catch(e){} }
+      var oc=$("offersCount"); if(oc){ oc.hidden=false; var _oN=(typeof COUNTS.offers==="number"?COUNTS.offers:rows.length); oc.textContent=(window.__isEn()?("Showing "+fmt(Math.min(ALLP.shown,rows.length))+" of "+fmt(rows.length)+" results"):("بتشوف "+fmt(Math.min(ALLP.shown,rows.length))+" من "+fmt(rows.length)+" نتيجة"));try{ var _vr=(window.__OFFERS_VERIFIED||null); if(_vr){ var _sp=document.createElement("span"); _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px"; _sp.textContent=(window.__isEn()?(_vr.rows+" price offers from "+_vr.stores+" stores"):(fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر")); oc.appendChild(_sp); } }catch(e){} }
       if(ALLP.shown<rows.length){
         var mb=el("button","go","زوّد ٦٠ ("+fmt(rows.length-ALLP.shown)+" فاضل)"); mb.type="button"; mb.style.gridColumn="1/-1";
         mb.onclick=function(){ ALLP.shown+=60; paintAll(); };
@@ -8298,10 +8298,11 @@ var FXOFF=(function(){
     oc.textContent="";
     var _oen=(window.__isEn&&window.__isEn());
     if(!total){ oc.textContent=_oen?(offersLoaded?"No offers in this filter":"Offers are still loading…"):(offersLoaded?"مفيش عروض في الفلتر ده":"العروض لسه بتحمّل…"); return; }
-    if(!filtered){ oc.textContent=_oen?("No results — 0 of "+fmt(total)+" loaded offers"):("مفيش نتايج — ٠ من "+fmt(total)+" عرض محمّل"); return; }
+    if(!filtered){ oc.textContent=_oen?("No results — 0 of "+fmt(total)+" results"):("مفيش نتايج — ٠ من "+fmt(total)+" نتيجة"); return; }
     /* رقم واحد للحقيقة (الكتالوج من counts.json)، والباقي مسمّى: بتشوف / محمّل */
     var _cat=(typeof COUNTS.offers==="number")?COUNTS.offers:total;
-    var line=(window.__isEn&&window.__isEn())?("Showing "+fmt(drawn)+(filtered?(" of "+fmt(filtered)):"")+" · loaded "+fmt(total)+" · "+fmt(_cat)+" items in catalogue"):("بتشوف "+fmt(drawn)+(filtered?(" من "+fmt(filtered)):"")+" · محمّل "+fmt(total)+" · "+fmt(_cat)+" صنف في الكتالوج");
+    var _den=(filtered||total);
+    var line=(window.__isEn&&window.__isEn())?("Showing "+fmt(drawn)+" of "+fmt(_den)+" results"):("بتشوف "+fmt(drawn)+" من "+fmt(_den)+" نتيجة");
     oc.appendChild(document.createTextNode(line));
     try{ var _vr=window.__OFFERS_VERIFIED; if(_vr){ var _sp=document.createElement("span");
       _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px";
