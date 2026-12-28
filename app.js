@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0220-3c1379";
+  var BUILD = "2026-12-28-0224-9fcdf3";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2566,14 +2566,16 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         return true;
       };
       var catTotal=0;
+      var _pchN=0;
       $("offersEmpty").hidden=true;
       var oc0=$("offersCount"); if(oc0) oc0.hidden=true;
+      var _pchDone=false;
       stores().forEach(function(st){
         if(state.store!=="all" && st.name!==state.store) return;
         var allMine=(st.offers||[]);
         var mine=allMine.filter(function(o){return !o.ref;}).filter(offPred);
         var refsOnly=allMine.length>0 && allMine.every(function(o){return o.ref;});
-        catTotal+=mine.length;
+        catTotal+=mine.length; if(state.pchOnly) _pchN+=mine.length;
         if(anyOffFilter && !mine.length && !st.placeholder) return;
         var c=el("article","card scard");
         var head=el("div","storehead");
@@ -2613,6 +2615,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var oc=$("offersCount");
         if(oc && qn){ oc.hidden=false; oc.textContent=fmt(mine.length)+" نتيجة لـ«"+String(state.qo).trim()+"»"+(state.store!=="all"?(" في "+state.store):""); }
         else if(oc){ oc.hidden=true; }
+        if(state.pchOnly && !_pchDone){
+          _pchDone=true;
+          var _pcEl=$("pchChips")&&$("pchChips").querySelector(".chip");
+          if(_pcEl){ var _txt=(_pcEl.textContent||"").replace(/[（(][^）)]*[）)]/,"("+fmt(_pchN)+")"); _pcEl.textContent=_txt; }
+          var _ocEl=$("offersCount");
+          if(_ocEl){ _ocEl.hidden=false; _ocEl.textContent=(window.__isEn()?("Showing "+fmt(_pchN)+" items whose price changed"):("بتشوف "+fmt(_pchN)+" صنف اتغيّر سعره")); }
+        }
         var shownCount=(state.store!=="all") ? Math.max(24, state.offShow||24) : (anyOffFilter?12:6);
         var offs=mine.slice().sort(byCompleteness).sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount);
         var moreN=Math.max(0, mine.length-shownCount);
