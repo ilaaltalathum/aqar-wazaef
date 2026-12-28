@@ -149,7 +149,9 @@
     if(!b){ body.innerHTML='<div class="hd-card"><div class="hd-t">الكتاب مش موجود في الفهرس.</div></div>'; return; }
     BOOK=b; PARTS=(b.files||[]).map(function(f){ return f.file||f; });
     AUD={};
-    getJson(AUDIOBASE+key+"/index.json").then(function(j){
+    /* الفهرس المحلي الأول (٩٤٤ من aqar-assets + ملفاتنا المحلية)، والريموت احتياطي */
+    var LOCALIDX=(window.ASSETS_BASE||"")+"audio/hadith/"+key+"/index.json";
+    getJson(LOCALIDX).catch(function(){ return getJson(AUDIOBASE+key+"/index.json"); }).then(function(j){
       (j.items||[]).forEach(function(x){ if(x&&x.number!=null&&x.file) AUD[x.number]=x; });
       /* منعملش render لو لسه مفيش أحاديث — وإلا بنكتب «مفيش أحاديث» فوق رسالة فشل التحميل */
       if(CURBOOK===key && (ROWS.length || LP)) render();
