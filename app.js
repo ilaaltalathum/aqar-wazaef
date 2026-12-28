@@ -3512,7 +3512,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       try{ refreshClearButtons(); }catch(e){}
     }
     if(NEWS){ paint(); return; }
-    loadJson("news.json").then(function(j){ NEWS=Array.isArray(j)?j:(j.items||[]); paint(); })
+    /* الأخبار ٣٢٣ كيلو — أول ٦٠ من ٥٠ كيلو، والباقي بيوصل في الخلفية */
+    loadJson("news-pages/first.json").then(function(j){ NEWS=Array.isArray(j)?j:(j.items||[]); paint();
+        loadJson("news.json").then(function(fj){ var arr=Array.isArray(fj)?fj:(fj.items||[]); if(arr && arr.length){ NEWS=arr; try{ paint(); }catch(e){} } }).catch(function(){});
+      })
       .catch(function(){ box.innerHTML='<div class="empty">مفيش أخبار دلوقتي.</div>'; });
   }
 
