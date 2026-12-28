@@ -481,3 +481,8 @@ body.wallmode main.wrap:not(:has(> section:not([hidden]))){display:none !importa
 
 /* 2026-12-28 (D6): main.wrap عليه min-height:784px فبيفضل بلوك أبيض على الرئيسية (المحتوى الظاهر 21px بس) */
 body.wallmode main.wrap{min-height:0 !important}
+
+/* 2026-12-28 (D8): أسماء/ميتا القنوات بتتقص رأسيًا (nm sh21/ch17 · meta sh19/ch18) — القص من overflow مع ارتفاع مقفول */
+#panel-tv .nm,#panel-tv .meta{height:auto !important;min-height:0 !important;overflow:visible !important;line-height:1.45}
+/* 2026-12-28 (D7): .ostore مقصوص (sh22/ch18 عند min-height:1.35em) */
+#panel-offers .ostore{min-height:auto !important;overflow:visible !important}
