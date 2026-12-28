@@ -1481,7 +1481,9 @@ var FXHJ=(function(){
   function init(){
     try{ baseSnap=loadSaved(); savedSnap=baseSnap; if(baseSnap) applySnap(baseSnap); }catch(e){ baseSnap=null; savedSnap=null; }
     try{ build(); }catch(e){}
-    try{ loadData(); }catch(e){}
+    /* 2026-12-28: hajj.json (41 كيلو) ميتحمّلش غير لما القسم يتفتح */
+    try{ if(!document.getElementById('panel-hajj').hidden) loadData(); }catch(e){}
+    document.querySelectorAll('.tab[data-tab="hajj"]').forEach(function(t){ t.addEventListener('click', function(){ try{ loadData(); }catch(e){} }); });
     var mark=function(e){ try{ if(e.target&&e.target.closest&&e.target.closest("#panel-hajj .filters,#hjSheet")) userTouched=true; }catch(err){} };
     document.addEventListener("click",mark,true);
     document.addEventListener("input",mark,true);

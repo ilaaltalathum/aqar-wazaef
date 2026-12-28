@@ -181,7 +181,7 @@
         }
       }
       /* مفيش تنبيه: أخبار news.json العامة */
-      return loc('news.json').catch(function(){ return []; }).then(function(j){
+      return loc('news-latest.json').catch(function(){ return loc('news.json'); }).catch(function(){ return []; }).then(function(j){
         var arr=Array.isArray(j)?j:((j&&j.items)||[]);
         var seen={}, out=[];
         arr.forEach(function(x){
