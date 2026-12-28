@@ -19,6 +19,8 @@
     /* 2026-12-28: كارت «القرآن — اختار اللي عايزه» (#islQuranRow) لازم يظهر مع اختيار قسم القرآن
        في أي مسار — مش بس من كليك الشبكة (blk-07). كان بيفضل مخفي في بعض المسارات فيطلع القسم فاضي. */
     try{ var _iq=document.getElementById('islQuranRow'); if(_iq) _iq.hidden = (k!=="quran"); }catch(e){}
+    /* قسم القرآن مش ماونت: كارت الأربع اختيارات بيظهر والشبكة السبعة تفضل فوقه (زي ٠٣٣٢) */
+    if(k==="quran"){ var _qm=document.getElementById("islSec-quran"); if(_qm) _qm.hidden=true; }
     ["quran","adhkar","doaa","ruqya","zad"].forEach(function(x){ var m=document.getElementById("islSec-"+x); if(m) m.hidden=(x!==k); });
     var aw=document.getElementById("adWrap"); if(aw) aw.style.display=(k==="adhkar")?"block":"none";
     if(k==="adhkar"){ if(window.AQ_ADH_OPEN) window.AQ_ADH_OPEN(); }
