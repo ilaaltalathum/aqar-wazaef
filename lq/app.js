@@ -99,7 +99,30 @@
     moreEl.textContent = state.hasMore ? "حمّل المزيد" : "";
   }
 
+  /* 2026-12-28: أقسام ملفها واحد كامل (gov/news/job) — مفيش لها -p2، فالصفحات بتتقص على العميل
+     بدل ما الزرار يطلب ٤٠٤ ويطلع «تعذّر تحميل هذا القسم». */
+  var SINGLE = { gov: 1, news: 1, job: 1 }, FULL = {}, PER = 25;
+  function loadLocalPage(n, replace) {
+    var all = FULL[state.sec] || [];
+    var slice = all.slice(n * PER, n * PER + PER);
+    state.total = all.length;
+    state.page = n;
+    state.rows = replace ? slice : state.rows.concat(slice);
+    state.hasMore = (n + 1) * PER < all.length;
+    render(replace);
+    return Promise.resolve();
+  }
   function loadPage(n, replace) {
+    if (SINGLE[state.sec]) {
+      if (FULL[state.sec]) return loadLocalPage(n, replace);
+      return getJSON(DATA + state.sec + ".json").then(function (j) {
+        FULL[state.sec] = j.data || [];
+        return loadLocalPage(n, replace);
+      }).catch(function () {
+        emptyEl.classList.remove("hide");
+        emptyEl.textContent = "تعذّر تحميل هذا القسم.";
+      });
+    }
     var url = DATA + state.sec + (n === 0 ? "-first.json" : "-p" + n + ".json");
     return getJSON(url).then(function (j) {
       state.total = j.meta.total;
