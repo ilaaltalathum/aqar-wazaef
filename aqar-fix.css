@@ -450,3 +450,9 @@ nav.tabs .tab .cnt{line-height:1.55;padding-block:1px}
 /* 2026-12-28: زرار سرعة الشريط كان جوّه الشريط وبيقطع أول كلمة من كل خبر — اتنقل للبار السفلي */
 #bottombar #tSpeed{flex:0 0 auto;min-height:38px;padding:0 10px;border-radius:12px;font-size:.78rem;font-weight:900;border:0;background:var(--chip,#eef2f2);color:var(--ink);font-family:inherit;cursor:pointer}
 #tickerBar #tSpeed{display:none !important}
+
+/* 2026-12-28 (D3): «اسألني» العائم على الموبايل كان بيغطي خانة البحث وزراير الأذكار — بقى دايرة أيقونة ٤٤px */
+@media (max-width:1023px){
+  #lq-fab-stub{padding:0 !important;width:44px !important;height:44px !important;justify-content:center !important;border-radius:50% !important;bottom:70px !important;left:10px !important;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
+  #lq-fab-stub>span{display:none !important}
+}
