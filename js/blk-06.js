@@ -7,7 +7,7 @@
       meta=document.getElementById("hdMeta"), more=document.getElementById("hdMore");
   var MAN=null, BOOK=null, ROWS=[], SHOWN=20, CURBOOK=null, PARTS=[], LP=0, LOADING=false;
   var AUDIOBASE="https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/audio/hadith/";
-  /* الصوت: محلي في ريبو الموقع الأول، ولو 404 نرجع لـaqar-assets — والنتيجة تتكاش لكل ملف */
+  /* الصوت: aqar-assets الأول (الملفات الجديدة هناك)، ولو ٤٠٤ نرجع للمسار المحلي — والنتيجة تتكاش لكل ملف */
   var __AUDCACHE={};
   function pickAudio(file, cb){
     var key=String(CURBOOK||"")+"/"+String(file||"");
@@ -15,10 +15,10 @@
     var local="audio/hadith/bukhari/"+file;
     var remote=AUDIOBASE+key;
     try{
-      fetch(local,{method:"HEAD",cache:"force-cache"}).then(function(r){
-        var u=r&&r.ok?local:remote; __AUDCACHE[key]=u; cb(u);
-      }).catch(function(){ __AUDCACHE[key]=remote; cb(remote); });
-    }catch(e){ cb(remote); }
+      fetch(remote,{method:"HEAD",cache:"force-cache"}).then(function(r){
+        var u=r&&r.ok?remote:local; __AUDCACHE[key]=u; cb(u);
+      }).catch(function(){ __AUDCACHE[key]=local; cb(local); });
+    }catch(e){ cb(local); }
   }
   var HDV="read";
   var AUD={}, AUDIOEL=null, PLAYING=null;
@@ -150,7 +150,7 @@
     BOOK=b; PARTS=(b.files||[]).map(function(f){ return f.file||f; });
     AUD={};
     /* الفهرس المحلي الأول (٩٤٤ من aqar-assets + ملفاتنا المحلية)، والريموت احتياطي */
-    var LOCALIDX=(window.ASSETS_BASE||"")+"audio/hadith/"+key+"/index.json";
+    var LOCALIDX="audio/hadith/"+key+"/index.json";
     getJson(LOCALIDX).catch(function(){ return getJson(AUDIOBASE+key+"/index.json"); }).then(function(j){
       (j.items||[]).forEach(function(x){ if(x&&x.number!=null&&x.file) AUD[x.number]=x; });
       /* منعملش render لو لسه مفيش أحاديث — وإلا بنكتب «مفيش أحاديث» فوق رسالة فشل التحميل */
