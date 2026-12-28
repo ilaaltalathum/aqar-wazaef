@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0249-9917ce";
+  var BUILD = "2026-12-28-0254-18a489";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6543,7 +6543,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var h=location.hash.replace("#","").split("?")[0];
     if(!h) return;
     /* #adhkar مفيش له تاب — لازم يعدي على hashRoute وإلا بيفضل على البانل القديم */
-    if(h==="adhkar"){ try{ window.__routeMute=0; hashRoute(0); }catch(e){} return; }
+    /* المفاتيح اللي مالهاش تاب مباشر أو ليها اسم بديل: كلها تعدي على hashRoute */
+    if(h==="adhkar"||h==="clothes"||h==="fashion"){ try{ window.__routeMute=0; hashRoute(0); }catch(e){} return; }
     goTab(h);
   });
   window.__tabGo=function(t){
