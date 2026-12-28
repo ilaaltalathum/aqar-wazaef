@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0413-49f296";
+  var BUILD = "2026-12-28-0416-2ddce1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5694,7 +5694,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(window.__translateOptions) window.__translateOptions(document);
     updateTabCounts();
     /* إعادة رسم التاب الحالي باللغة الجديدة — العدادات والنصوص المبنية بالجافاسكريبت */
-    try{ var _at=document.querySelector(".tab.active"); if(_at) _at.click(); }catch(e){}
+    /* 2026-12-28: الحيط هو الرئيسية — متفتحش تاب لوحده وقت تغيير اللغة/التحميل */
+    if(!document.body.classList.contains("wallmode")){ try{ var _at=document.querySelector(".tab.active"); if(_at) _at.click(); }catch(e){} }
   }
   var TABTOTAL={};
   var TOTAL={}; /* dataset totals read from the data files themselves */
