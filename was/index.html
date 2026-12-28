@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كان بكام؟ — تاريخ سعر أي حاجة</title>
+<meta name="description" content="اكتب اسم أي حاجة — دواء، عرض، ذهب، عملة، بنزين — وشوف سعرها النهاردة وتاريخه من أول قراءة سجّلناها.">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b53'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%83%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="was.css">
+</head>
+<body>
+<header class="hdr">
+  <div class="brand">
+    <h1>كان بكام؟</h1>
+    <p>سعر أي حاجة وتاريخه — من قراءاتنا نفسها</p>
+  </div>
+  <a class="back" href="../" aria-label="رجوع لموقع لاقيهالي">لاقيهالي</a>
+</header>
+
+<main>
+  <div class="searchwrap">
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false"
+           placeholder="اكتب اسم حاجة… دواء، عرض، ذهب" aria-label="ابحث عن صنف">
+    <button id="clr" class="clr" type="button" aria-label="مسح" hidden>×</button>
+  </div>
+
+  <div id="chips" class="chips" aria-label="أصناف سريعة"></div>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <ul id="results" class="results"></ul>
+  <article id="item" class="item" hidden></article>
+  <section id="feed" class="feed" hidden></section>
+</main>
+
+<footer class="ftr">
+  <p><b>الأرقام من عندنا؟</b> كل سعر هنا مقروء من مصدره ومكتوب جنبه تاريخه. مفيش رقم من غير تاريخ، ومفيش خط بيوصل نقطتين مش موجودتين.</p>
+  <p class="muted">المصادر: ذهب وعملات (goldinegypt · iSagha) · وقود (قرارات التسعير الرسمية) · أدوية (موسوعة الدواء المصرية · هيئة الدواء · Chefaa) · عروض (صفحات المتاجر).</p>
+  <p class="muted">التاريخ الحقيقي للأسعار بيبدأ من أول يوم نسجّل فيه — كل يوم بيعدّي بيخلّي الخط أطول.</p>
+  <p><a href="../">رجوع لموقع لاقيهالي</a></p>
+</footer>
+<script src="was.js" defer></script>
+</body>
+</html>
