@@ -30,7 +30,7 @@
     window.__qrMode=null;
   }
   function showMode(m){
-    ch.hidden=false; bar.hidden=true; qrJumpVis(true);
+    ch.hidden=true; bar.hidden=false; qrJumpVis(true);
     var lbl=''; MODES.forEach(function(x){ if(x[0]===m) lbl=T(x[1],x[2]); });
     var nm=document.getElementById('qrLevelName'); if(nm) nm.textContent=lbl;
     Array.prototype.slice.call(ch.children).forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-qm')===m); });
@@ -58,7 +58,7 @@
   /* تايل «القرآن» في الأقسام الإسلامية → اختيار المستوى */
   document.addEventListener('click',function(ev){
     var t=ev.target.closest?ev.target.closest('#islSectionsRow [data-isl="quran"]'):null;
-    if(t) setTimeout(function(){ showMode('listen'); },60);
+    if(t) setTimeout(showChooser,60);
   },true);
   document.addEventListener('keydown',function(e){
     if(e.key!=='Escape') return;
@@ -69,7 +69,7 @@
   window.addEventListener('aq-lang',function(){ Array.prototype.slice.call(ch.children).forEach(function(b,i){ var m=MODES[i]; if(m) b.textContent=T(m[1],m[2]); }); });
   window.__qrChooser=showChooser; window.__qrShowMode=showMode;
   document.addEventListener('click',function(ev){ var t=ev.target.closest?ev.target.closest('#islSectionsRow [data-isl="plans"]'):null; if(t) setTimeout(function(){ showMode('plans'); },120); },true);
-  try{ showMode('listen'); }catch(e){ showChooser(); }
+  showChooser();
 
   /* ---------- خطط الحفظ: شاشة حقيقية ---------- */
   var host2=document.getElementById('qrPlans'); if(!host2) return;
