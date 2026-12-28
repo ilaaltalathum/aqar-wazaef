@@ -475,3 +475,6 @@ body.wallmode main.wrap:not(:has(> section:not([hidden]))){display:none !importa
 
 /* 2026-12-28 (D11): .odesc مقصوص عند سطرين (clientHeight 44 · scrollHeight 67) — الحد بقى ٤ سطور */
 .odesc{-webkit-line-clamp:4 !important}
+
+/* 2026-12-28 (D10): وصف الوظايف مقصوص (clientHeight 67 · scrollHeight 114 عند clamp:3) */
+#panel-jobs .desc{-webkit-line-clamp:6 !important}
