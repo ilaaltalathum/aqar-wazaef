@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-2142-a1364f";
+  var BUILD = "2026-12-28-2157-298577";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2754,7 +2754,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         }
         try{ var _vr=window.__OFFERS_VERIFIED; if(_vr){ var _sp=document.createElement("span");
           _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px";
-          _sp.textContent=fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر";
+          _sp.textContent=fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر"+(_vr.verified?(" — "+fmt(_vr.verified)+" منها متحقق"):"");
           oc2.appendChild(_sp); } }catch(e){}
 
       }
@@ -5758,6 +5758,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       try{ if(typeof syncWallCounts==="function") syncWallCounts(); }catch(e){}
       try{ if(state && state.tab==="apts") renderApts(); }catch(e){}
       try{ if(window.__syncWall) window.__syncWall(); }catch(e){}
+      try{ if(typeof loadOffersMeta==="function") loadOffersMeta(); }catch(e){}
     }).catch(function(){});
   }catch(e){}
   try{ window.COUNTS=COUNTS; }catch(e){}
@@ -5820,7 +5821,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function loadOffersMeta(){
     /* الأرقام بتيجي من counts.json — ممنوع نحمّل offers.json (٢٧ م.ب) عشان رقمين */
     try{ if(typeof COUNTS==="object"&&COUNTS&&COUNTS.offers_verified){
-      window.__OFFERS_VERIFIED={rows:COUNTS.offers_verified, stores:COUNTS.offers_stores||0};
+      window.__OFFERS_VERIFIED={rows:(typeof COUNTS.offers_rows==="number"?COUNTS.offers_rows:COUNTS.offers_verified), stores:COUNTS.offers_stores||0, verified:COUNTS.offers_verified};
       if(typeof renderOffers==="function") renderOffers(); } }catch(e){}
   }
   function loadAptGal(){
@@ -8407,7 +8408,7 @@ var FXOFF=(function(){
     oc.appendChild(document.createTextNode(line));
     try{ var _vr=window.__OFFERS_VERIFIED; if(_vr){ var _sp=document.createElement("span");
       _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px";
-      _sp.textContent=fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر";
+      _sp.textContent=fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر"+(_vr.verified?(" — "+fmt(_vr.verified)+" منها متحقق"):"");
       oc.appendChild(_sp); } }catch(e){}
   }
   var sheetT=null;
