@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0307-1a8b76";
+  var BUILD = "2026-12-28-0309-6f1692";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2461,6 +2461,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       host.appendChild(b);
     });
   }
+  /* 2026-12-28: الإخفاء بـdisplay:none مش بيمنع تحميل الصور — البانل المخفي مايترسمش خالص */
+  function panelIsVisible(id){
+    try{ var p=document.getElementById(id); if(!p||p.hidden) return false;
+      var r=p.getBoundingClientRect(); return r.height>0; }catch(e){ return false; }
+  }
   var __lastOffSig=null;
   function offersSig(){
     try{
@@ -2472,6 +2477,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function renderOffers(){
     /* 2026-12-28: الرسم المتكرر كان بيعيد بناء الكروت وصورها ٣ مرات (١٥٢→١٨٨ صورة و٢٫٥→٣ ميجا) */
     try{ if(!window.__topDone && !state.offAll) return; }catch(e){}
+    try{ if(!panelIsVisible("panel-offers") && !state.offAll){ window.__offersDirty=true; return; } }catch(e){}
     var _sig=offersSig();
     if(_sig===__lastOffSig && document.querySelector("#panel-offers .card")) return;
     __lastOffSig=_sig;
@@ -3974,6 +3980,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var n=0; ["title","price","img","url","shop","size_range","posted_at"].forEach(function(k){ var v=x[k]; if(v!==undefined&&v!==null&&v!=="") n++; }); return n;
   }
   function renderShoes(gender){
+    try{ if(!panelIsVisible("panel-shoes")){ window.__shoesDirty=true; return; } }catch(e){}
     renderShoesCore(gender);
     try{ if(typeof FXSH!=="undefined") FXSH.afterRender(); }catch(e){ console.error("fxsh",e); }
   }
@@ -5284,6 +5291,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     }
     try{
       if(state.tab==="shoes"){ renderShoes(state.gender||"all"); }
+      if(state.tab==="offers"){ try{ renderStores(); renderCatChips(); renderOffers(); }catch(e){} }
       if(state.tab==="fashion"||state.tab==="clothes"){
         /* نداء صريح + حارس: التاب ممكن يفتح قبل ما السكربت يجهز، والمستمع مش مضمون */
         try{ if(window.__ccEnsure) window.__ccEnsure(); else if(window.__ccLoad) window.__ccLoad(); }catch(e){}
