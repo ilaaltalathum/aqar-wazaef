@@ -1,5 +1,6 @@
 {
  "sync": [
+  "js/fetch-gate.js",
   "js/blk-01.js",
   "js/blk-02.js",
   "js/blk-03.js",
