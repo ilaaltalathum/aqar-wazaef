@@ -510,3 +510,10 @@ body.wallmode main.wrap{min-height:0 !important}
    تصغير الحشوة والخط للمجموعة دي بس (٥ شيب = ٣٥٠px، فيه ٨px فايض). «المتجر» سايبها بسكرول. */
 #ccFilters>.ccg:first-child .ccr{gap:4px}
 #ccFilters>.ccg:first-child .chip{padding:3px 6px !important;font-size:.66rem !important}
+
+/* على ٣٦٠px (٣٢٨px متاح) الـ٥ شيب لسه بتطلع ٣٥٠px — «يونيسكس» بيتقص ٢٢px.
+   حشوة وخط أصغر شوية على الشاشات الضيقة بس: ٣٠٩px ≤ ٣٢٨px. */
+@media (max-width:365px){
+  #ccFilters>.ccg:first-child>.ccr{gap:3px !important}
+  #ccFilters>.ccg:first-child>.ccr>.chip{padding:3px 4px !important;font-size:9.9px !important}
+}
