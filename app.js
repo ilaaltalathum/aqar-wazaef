@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0244-147975";
+  var BUILD = "2026-12-28-0246-816bbe";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6495,8 +6495,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
               if(ms) [].forEach.call(ms.children,function(x){ if(x!==m) x.hidden=true; }); }
             if(window.__islSel!=="adhkar"){ window.__islSel="adhkar"; try{ if(window.__islMark) window.__islMark("adhkar"); }catch(e){} }
             /* #adhkar المباشر لازم يفتح panel-islamic — مش panel-quran (كان بيوصل بارتفاع صفر) */
-            try{ var _pi=document.getElementById("panel-islamic"), _pq=document.getElementById("panel-quran");
-              if(_pi){ _pi.hidden=false; } if(_pq){ _pq.hidden=true; } }catch(e){}
+            /* #adhkar = مسار أول-class: panel-islamic بس ظاهر، وأي بانل تاني يتخفي */
+            try{
+              var _all=document.querySelectorAll('section[id^="panel-"]');
+              for(var _i=0;_i<_all.length;_i++){ if(_all[_i].id!=="panel-islamic") _all[_i].hidden=true; }
+              var _pi=document.getElementById("panel-islamic"); if(_pi){ _pi.hidden=false; }
+              var _lib=document.getElementById("adhkarLib");
+              if(_lib && _lib.getBoundingClientRect().height===0 && window.AQ_ADH_OPEN) window.AQ_ADH_OPEN();
+              if(window.__islSel!=="adhkar"){ window.__islSel="adhkar"; if(window.__islMark) window.__islMark("adhkar"); }
+            }catch(e){}
             if(location.hash!=="#adhkar") history.replaceState(null,"","#adhkar");
           }catch(e){}
           if(_tries>=12) clearInterval(_iv);
