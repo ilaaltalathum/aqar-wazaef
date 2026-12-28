@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-1500-470841";
+  var BUILD = "2026-12-28-1514-bdb9b5";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3315,7 +3315,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;flex-wrap:wrap;overflow:visible;gap:5px;margin:0";
           row.appendChild(el("span","flabel",window.__tr(g.label)));
           var _sum=0; keys.forEach(function(v){ _sum+=(g.weight?keys.filter(function(x){return x===v;}).reduce(function(acc,x){ var cc=all.filter(function(c2){ return g.get(c2)===x; }); return acc+(g.weight?cc.reduce(function(a2,c3){return a2+(g.weight(c3)||0);},0):(vals[x]||0)); },0):(vals[v]||0)); });
-          var ac=el("button","chip"+(GOLDF[g.k]==="all"?" active":""),"الكل"); ac.type="button";
+          var ac=el("button","chip"+(GOLDF[g.k]==="all"?" active":""),""); ac.type="button";
+          ac.appendChild(document.createTextNode("الكل · "));
           /* الاسم والعدد منفصلين صريحين — وإلا fixChips بيقرا «عيار ٢٤»+«١٢» كنص واحد ويطلّع «عيار · ٢٤١٢» */
           try{ ac.setAttribute("data-label","الكل"); ac.setAttribute("data-count",String(_sum)); }catch(e){}
           ac.style.cssText="font-size:12px;padding:4px 7px;min-height:44px";
@@ -3325,7 +3326,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
             var n=vals[v]||0;
             if(g.weight){ n=all.filter(function(c2){ return g.get(c2)===v; }).reduce(function(a2,c3){ return a2+(g.weight(c3)||0); },0); }
             var lab=(g.k==="coin")?(COINL[v]||v):(g.k==="karat"?("عيار "+arD(v)):(g.map[v]||arD(v)));
-            var b=el("button","chip"+(GOLDF[g.k]===v?" active":""),lab); b.type="button";
+            var b=el("button","chip"+(GOLDF[g.k]===v?" active":""),""); b.type="button";
+            b.appendChild(document.createTextNode(lab+" · "));
             try{ b.setAttribute("data-label",lab); b.setAttribute("data-count",String(n)); }catch(e){}
             b.style.cssText="font-size:12px;padding:4px 7px;min-height:44px";
             b.appendChild(el("span","cnt",String(n)));
