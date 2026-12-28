@@ -1383,3 +1383,8 @@ header.top#hdr #hdrCompact .hc-search svg{stroke:currentColor}
 #panel-tv .card{min-width:0}
 /* 2026-12-28: الفوتر كان بيتحرك ٣ مرات (٩٨٪ من CLS) — نحجز ارتفاع المحتوى الرئيسي فوقه */
 main.wrap{min-height:calc(100vh - 60px)}
+
+/* 2026-12-28: ارتفاع البلاطة ثابت (height مش min-height) — الحيط الساكن 1708 والباني 2098، والفرق 390px كان بيعمل إزاحة. القاعدة هنا لأن css/app.css بيتحمّل بعد app.css فبيكسب */
+@media(max-width:520px){#swall .stile{height:154px;min-height:154px}}
+#swall .stile .snm{font-size:13px;line-height:1.25}
+#swall .stile .scnt{font-size:11px}
