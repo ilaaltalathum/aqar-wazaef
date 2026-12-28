@@ -1,5 +1,5 @@
 {
- "readAt": "2026-12-27T23:15:00+02:00",
+ "readAt": "2026-12-28T17:15:00+02:00",
  "refreshed": 33,
  "total": 35,
  "missing": [
@@ -12,42 +12,5 @@
    "store": "نون"
   }
  ],
- "changes": [
-  {
-   "item": "ليبتون شاي أسود 100 جم",
-   "store": "نون مينتس",
-   "old": 49.75,
-   "new": 42.5,
-   "pct": -14.6,
-   "size": 100.0,
-   "unitLabel": "ج.م/100 جم",
-   "oldUnit": 49.75,
-   "newUnit": 42.5,
-   "clearedFlag": null
-  },
-  {
-   "item": "المراعي حليب كامل الدسم 1 لتر",
-   "store": "نون مينتس",
-   "old": 61.75,
-   "new": 62.25,
-   "pct": 0.8,
-   "size": 1000.0,
-   "unitLabel": "ج.م/100 مل",
-   "oldUnit": 6.17,
-   "newUnit": 6.22,
-   "clearedFlag": null
-  },
-  {
-   "item": "عافية زيت دوار الشمس 2.2 لتر",
-   "store": "نون مينتس",
-   "old": 299.25,
-   "new": 280.75,
-   "pct": -6.2,
-   "size": 2200.0,
-   "unitLabel": "ج.م/100 مل",
-   "oldUnit": 13.6,
-   "newUnit": 12.76,
-   "clearedFlag": null
-  }
- ]
+ "changes": []
 }
