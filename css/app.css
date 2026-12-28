@@ -1356,3 +1356,12 @@ html[data-clock-skin="11"],html[data-clock-skin="13"] .clkface{width:240px;heigh
 
 /* 2026-12-28: كروت العروض ما تترسمش/تحمّل صورها غير لما تقرب من الشاشة */
 #panel-offers .card,#panel-offers .offerrow,#panel-offers article{content-visibility:auto;contain-intrinsic-size:auto 320px}
+
+/* 2026-12-28: كل أيقونات الهيدر الكومباكت أبيض — كانت --brand/#0a5b45 على خلفية خضرا (تباين صفر) */
+header.top#hdr #hdrCompact .hc-apps,
+header.top#hdr #hdrCompact .hc-search,
+header.top#hdr #hdrCompact .hc-back2,
+header.top#hdr #hdrCompact .hc-now,
+header.top#hdr #hdrCompact svg{color:#fff}
+header.top#hdr #hdrCompact .hc-apps svg,
+header.top#hdr #hdrCompact .hc-search svg{stroke:currentColor}

@@ -391,7 +391,7 @@
   #hdrApps svg{width:26px;height:26px}
   #hdrApps{color:#0a5b45 !important;opacity:1}
   html[data-theme="dark"] #hdrApps{color:#7FE3C9 !important}
-  .hc-apps{flex:0 0 auto;min-height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:#0a5b45;cursor:pointer}
+  .hc-apps{flex:0 0 auto;min-height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:#fff;cursor:pointer}
   .hc-apps svg{width:24px;height:24px}
   html[data-theme="dark"] .hc-apps{color:#7FE3C9}
   #pbAdhkar{display:none !important}   /* اللمبة اتشالت: السبحة بقت البديل */
