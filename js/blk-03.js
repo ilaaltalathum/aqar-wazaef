@@ -1016,6 +1016,7 @@
       return (String(x.company_name||"")+" "+String(x.makkah_hotel||"")).toLowerCase().indexOf(nq)>=0;
     });
     var srt=(sortSel&&sortSel.value)||"price-asc";
+    try{ if(window.__FXHJ&&window.__FXHJ.setSort) window.__FXHJ.setSort(srt); }catch(e){}
     rows.sort(function(a,b){
       if(srt==="price-desc") return (b.price_egp||0)-(a.price_egp||0);
       if(srt==="nights-desc") return ((b.makkah_nights||0)+(b.madinah_nights||0))-((a.makkah_nights||0)+(a.madinah_nights||0));
@@ -1499,7 +1500,7 @@ var FXHJ=(function(){
   var API={
     afterRender:afterRender,
     apply:function(rows){ try{ return (rows||[]).filter(match).sort(sorter); }catch(e){ return rows; } },
-    clearAll:clearAll, openSheet:openSheet,
+    clearAll:clearAll, openSheet:openSheet, setSort:function(v){ S.sort=v||"price-asc"; },
     count:function(){ return matched(); }, state:function(){ return snap(); },
     reset:function(){ clearAll(); }, domain:function(){ return {min:PMIN,max:PMAX}; }
   };
