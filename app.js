@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0347-9b46db";
+  var BUILD = "2026-12-28-0349-630a52";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6520,16 +6520,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var _ib=document.querySelector('.tab[data-tab="islamic"]');
         if(_ib){ _ib.click(); }
         window.__islSel="quran";
-        var _tries=0,_iv=setInterval(function(){
-          _tries++;
-          try{
-            var row=document.getElementById("islQuranRow");
-            if(row){ row.hidden=false; }
-            var _ms=document.querySelectorAll('#islSecMounts > div'); for(var _i=0;_i<_ms.length;_i++){ _ms[_i].hidden=true; }
-            var sr=document.getElementById("islSectionsRow"); if(sr) sr.style.removeProperty("display");
-          }catch(e){}
-          if(_tries>=12) clearInterval(_iv);
-        },400);
+        /* كله متزامن — مفيش حلقة مؤقتات (TBT) */
+        try{
+          var _ms=document.querySelectorAll('#islSecMounts > div');
+          for(var _i=0;_i<_ms.length;_i++){ _ms[_i].hidden=true; }
+          var row=document.getElementById("islQuranRow"); if(row) row.hidden=false;
+          var sr=document.getElementById("islSectionsRow"); if(sr) sr.style.removeProperty("display");
+        }catch(e){}
         return;
       }catch(e){}
     }
