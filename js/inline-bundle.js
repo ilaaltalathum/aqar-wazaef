@@ -252,12 +252,17 @@ performance.mark("iblk1_s");
       if(!reuse){ a.className="stile nop"; a.href="#"+key; a.setAttribute("data-skey",key); }
       if(WALL_PHOTO[key] && !a.querySelector("img")) wallPhoto(a,WALL_PHOTO[key]);
       if(!WALL_PHOTO[key]){ try{ a.style.background=WALL_GRAD[WALL_KEYS.indexOf(key)%WALL_GRAD.length]; }catch(e){} }
-      if(!WALL_PHOTO[key] && WALL_ICONS[key]){ var ic=document.createElement("span"); ic.className="sicow"; ic.innerHTML=WALL_ICONS[key]; a.appendChild(ic); }
-      var g=document.createElement("div"); g.className="sgrad"; a.appendChild(g);
-      var inn=document.createElement("div"); inn.className="sin";
-      var nm=document.createElement("div"); nm.className="snm"; nm.textContent=wallTabName(key); inn.appendChild(nm);
-      var cn=document.createElement("div"); cn.className="scnt"; cn.textContent=(key==="used"?"بحث":"\u2014"); inn.appendChild(cn);
-      a.appendChild(inn);
+      /* 2026-12-28: تعديل مش إضافة — كان بيضيف .sin/.snm/.scnt جديدة فوق الساكنة (٢ اسم و٢ عدّاد لكل بلاطة) */
+      if(!WALL_PHOTO[key] && WALL_ICONS[key] && !a.querySelector(".sicow")){ var ic=document.createElement("span"); ic.className="sicow"; ic.innerHTML=WALL_ICONS[key]; a.appendChild(ic); }
+      if(!a.querySelector(".sgrad")){ var g=document.createElement("div"); g.className="sgrad"; a.appendChild(g); }
+      var inn=a.querySelector(".sin");
+      if(!inn){ inn=document.createElement("div"); inn.className="sin"; a.appendChild(inn); }
+      var nm=inn.querySelector(".snm");
+      if(!nm){ nm=document.createElement("div"); nm.className="snm"; inn.appendChild(nm); }
+      nm.textContent=wallTabName(key);
+      var cn=inn.querySelector(".scnt");
+      if(!cn){ cn=document.createElement("div"); cn.className="scnt"; inn.appendChild(cn); }
+      cn.textContent=(key==="used"?"بحث":"\u2014");
       a.addEventListener("click",function(ev){ wallGo(ev,key); });
       host.appendChild(a);
     });
