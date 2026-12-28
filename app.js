@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-1246-8e892d";
+  var BUILD = "2026-12-28-1312-095281";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -202,6 +202,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       __arabMOInstalled=true;
       var mo=new MutationObserver(function(muts){
         if(window.__isEn && window.__isEn()) return;   /* وضع en: مفيش تحويل لأرقام هندية إطلاقًا */
+        if(window.__moBusy) return; window.__moBusy=true;   /* منع إعادة الدخول — اللوب كان بيولّد سجلات بلا نهاية */
+        try{
         for(var i=0;i<muts.length;i++){
           var added=muts[i].addedNodes;
           for(var j=0;j<added.length;j++){
@@ -210,6 +212,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
             else if(n.nodeType===1){ arabize(n); }
           }
         }
+        }finally{ window.__moBusy=false; }
       });
       mo.observe(document.body,{childList:true,subtree:true});
       window.__arabMO=mo;
@@ -229,7 +232,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(pn && pn.closest && pn.closest('[dir="ltr"],[data-num="1"]')) return;
         /* فاصلة لاتينية وسط نص عربي = فاصلة عربية */
         v=v.replace(/([\u0600-\u06FF]),[ \u00a0]*([\u0600-\u06FF])/g,"$1،$2");
-        t.nodeValue=ar(v);
+        /* ممنوع الكتابة لو النص نفسه — كل كتابة بتولّد سجل mutation حتى لو القيمة متطابقة */
+        var _nv=ar(v); if(_nv!==t.nodeValue) t.nodeValue=_nv;
       });
     }catch(e){}
   }
