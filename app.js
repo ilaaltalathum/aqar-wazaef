@@ -33,6 +33,17 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     for(var i=0;i<q.length;i++){ try{ q[i](); }catch(e){} }
   }
   window.__aqRelease = release;
+  /* نفس البوابة لـXMLHttpRequest — كتير من ملفات JSON بتتجاب بـXHR مش fetch (getJson في blk-*) */
+  try{
+    var XO = XMLHttpRequest.prototype.open, XS = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function(m, u){ this.__aqDefer = (!released && shouldDefer(u)); this.__aqU = u; return XO.apply(this, arguments); };
+    XMLHttpRequest.prototype.send = function(){
+      var x = this;
+      if(x.__aqDefer && !released){ queue.push(function(){ try{ XS.apply(x, arguments); }catch(e){} }); return; }
+      return XS.apply(this, arguments);
+    };
+  }catch(e){}
+
   /* أول دوسة أو لمسة = تفاعل حقيقي */
   ['pointerdown','click','touchstart','keydown'].forEach(function(ev){
     document.addEventListener(ev, release, { capture: true, once: true, passive: true });
@@ -60,7 +71,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-1405-b0c383";
+  var BUILD = "2026-12-28-1412-e65b13";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }

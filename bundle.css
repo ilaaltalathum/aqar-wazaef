@@ -3239,3 +3239,6 @@ nav.tabs .tab .cnt{flex:0 0 auto;min-width:max-content;white-space:nowrap;overfl
 /* 2026-12-28: الشريط الماركي كان بيقطع الكلام عند الحرف الشمال بحدة — تلاشي عند الطرفين */
 #tickerBar .tview{-webkit-mask-image:linear-gradient(to left,#000 0,#000 82%,transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 82%,transparent 100%)}
 
+/* 2026-12-28: الرقم في عدّاد التاب كان بيتقص رأسيًا (scrollHeight 18 مقابل 14) — line-height 13.98px */
+nav.tabs .tab .cnt{line-height:1.55;padding-block:1px}
+
