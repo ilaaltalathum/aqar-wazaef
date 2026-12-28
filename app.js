@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0254-18a489";
+  var BUILD = "2026-12-28-0256-896eea";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3823,6 +3823,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   (function(){ try{ if(!document.getElementById("aqskelKf")){ var st=document.createElement("style"); st.id="aqskelKf";
     st.textContent="@keyframes aqskel{0%{background-position:100% 50%}100%{background-position:0 50%}}"; document.head.appendChild(st); } }catch(e){} })();
   function renderClothes(gender){
+    /* 2026-12-28: تأجيل — شبكة الملابس وصورها (٢.٦ ميجا) كانت بتتحمّل وإحنا على تاب الشقق */
+    try{ if(state.tab!=="fashion" && state.tab!=="clothes"){ window.__clothesPending=gender||"all"; return; } }catch(e){}
     renderClothesCore(gender);
     try{ if(typeof FXCL!=="undefined") FXCL.afterRender(); }catch(e){ console.error("fxcl",e); }
   }

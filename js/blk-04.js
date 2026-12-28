@@ -293,7 +293,13 @@
       }
       if(isrc&&ii){
         var h=(isrc.textContent||"").trim();
-        if(h!==lastI){ ii.textContent=h; lastI=h; }
+        if(h!==lastI){
+          /* الإيموجي مش مضمون على كل الأجهزة (طلع مربع/نجمة) — شمس SVG inline */
+          if(h.indexOf('\u2600')>=0){
+            ii.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>';
+          } else { ii.textContent=h; }
+          lastI=h;
+        }
       }
     };
     t.onclick=function(ev){ ev.stopPropagation(); var c=document.getElementById("wxChip"); if(c) c.click(); };

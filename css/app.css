@@ -345,10 +345,10 @@ header.top#hdr h1.brand{
 .hdrtemp{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-weight:800;font-size:12px;line-height:1;white-space:nowrap}
 .hdrtemp:empty{display:none}
 .hdrtemp:not([data-on]){display:none}
-.hdrtemp{gap:2px;padding:0 3px;max-width:50px;min-height:32px;overflow:hidden}
-.hdrtemp-i{display:inline-flex;align-items:center;justify-content:center;width:10px;height:10px;font-size:9px;line-height:1;flex:0 0 auto;overflow:hidden}
-.hdrtemp-i svg{width:10px;height:10px}
-.hdrtemp-t{font-size:.62rem;font-weight:900;white-space:nowrap;letter-spacing:-.3px}
+.hdrtemp{gap:4px;padding:0 8px;max-width:74px;min-height:32px;overflow:visible}
+.hdrtemp-i{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;font-size:13px;line-height:1;flex:0 0 auto;overflow:visible}
+.hdrtemp-i svg{width:15px;height:15px}
+.hdrtemp-t{font-size:.82rem;font-weight:900;white-space:nowrap;letter-spacing:-.2px}
 /* شاشة تفاصيل الصنف */
 .medsheet{position:fixed;inset:0;z-index:9800;background:rgba(4,10,9,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
 .medsheet[hidden]{display:none}
@@ -1346,3 +1346,10 @@ html[data-clock-skin="11"],html[data-clock-skin="13"] .clkface{width:240px;heigh
 
 
 
+
+/* 2026-12-28: هيدر كومباكت افتراضي على الموبايل (١٣٦px → ٥٨px) */
+@media(max-width:640px){
+  header.top#hdr .hdr-compact{display:flex;align-items:center;gap:6px;height:48px;min-width:0}
+  header.top#hdr .hdr-top,header.top#hdr .hdr-goal,header.top#hdr .hdr-bar,header.top#hdr .status{display:none!important}
+  #prayerBar{display:none!important}
+}
