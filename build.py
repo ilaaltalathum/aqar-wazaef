@@ -256,6 +256,16 @@ def _bundle_all(html):
             pass
     bs = _write(sync_f, 'js/bundle-s.js')
     bd = _write(def_f, 'js/bundle-d.js')
+    # تصغير: الدمج لوحده بيكبّر الحجم المنقول (gzip بيلاقي تكرار أقل) — terser بيرجّعه تحت
+    _terser = 'node_modules/.bin/terser'
+    if os.path.exists(_terser):
+        for _b in (bs, bd):
+            if not _b: continue
+            try:
+                subprocess.run([_terser, _b, '-c', '-m', '--comments', 'false', '-o', _b],
+                               check=True, capture_output=True, timeout=180)
+            except Exception as _e:
+                print('TERSER FAIL', _b, _e)
     # استبدال: أول وسم في كل مجموعة يبقى الباندل، والباقي يتشال
     repl = []
     # الباندل المتزامن لازم يقعد في مكان آخر سكربت متزامن (آخر الصفحة) — بلوكات كتير بتدور على
