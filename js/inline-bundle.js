@@ -478,7 +478,7 @@ performance.mark("iblk1_s");
       panels().forEach(function(p){ p.hidden=true; });
       document.body.classList.add("wallmode");
       var w=document.getElementById("swall");
-      if(w){ [].slice.call(w.children).forEach(function(el){ if(el.classList&&el.classList.contains("stile")) el.style.display=""; }); w.scrollIntoView({behavior:"smooth",block:"start"}); }
+      if(w){ w.hidden=false; w.style.display=""; [].slice.call(w.children).forEach(function(el){ if(el.classList&&el.classList.contains("stile")) el.style.display=""; }); try{ w.scrollIntoView({behavior:"auto",block:"start"}); }catch(e){} }
       if(location.hash) history.replaceState(null,"",location.pathname+location.search);
     };
     function leaveWall(){ document.body.classList.remove("wallmode"); }
