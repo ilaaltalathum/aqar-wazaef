@@ -36,10 +36,13 @@
     Array.prototype.slice.call(ch.children).forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-qm')===m); });
     window.__qrMode=m;
     if(m==='tafsir'){
+      /* __qMode لازم يبقى tafsir — وإلا مؤقتات burst('reader') من index.html بترجّع تخفي التفسير بـ!important */
+      window.__qMode='tafsir';
       panes().forEach(function(p){ p.hidden=true; });
       if(taf){ taf.hidden=false; try{ taf.style.setProperty('display','block','important'); }catch(e){} try{ taf.scrollIntoView({block:'start'}); }catch(e){} }
       return;
     }
+    if(m!=='tafsir') window.__qMode='reader';
     if(taf) taf.hidden=true;
     var tb=tabs? tabs.querySelector('[data-m="'+m+'"]'):null;
     if(tb){ tb.click(); }
