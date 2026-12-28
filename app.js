@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0217-65f088";
+  var BUILD = "2026-12-28-0218-6577d2";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2476,7 +2476,18 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var rows=ALLP.rows||[];
       /* الشيب بيفلتر على الكتالوج الكامل (٨٨٦ ٣٨) مش على الـ٦٠٧ المحمّلين */
       /* رجعنا لنطاق 0206: الفلتر على المحمّل مش على الكتالوج (الكتالوج كان بيزوّد ٢٧ مكرر) */
-      if(state.pchOnly){ try{ rows=rows.filter(function(r){ return !!pchLookup(r[1], r[0]); }); }catch(e){} }
+      if(state.pchOnly){
+        try{
+          var _seen={}, _out=[];
+          rows.forEach(function(r){
+            if(!pchLookup(r[1], r[0])) return;
+            var k=norm(r[0]);
+            if(_seen[k]) return;              /* نفس المنتج بمفتاحين = صف مكرر */
+            _seen[k]=1; _out.push(r);
+          });
+          rows=_out;
+        }catch(e){}
+      }
       list.innerHTML="";
       rows.slice(0,ALLP.shown).forEach(function(r){ try{ list.appendChild(offerRow({store:r[1],item:r[0],category:r[2],price:r[3],old:r[4],url:r[5]||"",size:r[6]||""},true)); }catch(e){} });
       var oc=$("offersCount"); if(oc){ oc.hidden=false; var _oN=(typeof COUNTS.offers==="number"?COUNTS.offers:rows.length); oc.textContent=(window.__isEn()?("Showing "+fmt(Math.min(ALLP.shown,rows.length))+" of "+fmt(rows.length)+" loaded offers · "+fmt(_oN)+" items in catalogue"):("بتشوف "+fmt(Math.min(ALLP.shown,rows.length))+" من "+fmt(rows.length)+" عرض محمّل · "+fmt(_oN)+" صنف في الكتالوج"));try{ var _vr=(window.__OFFERS_VERIFIED||null); if(_vr){ var _sp=document.createElement("span"); _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px"; _sp.textContent=(window.__isEn()?(_vr.rows+" price offers from "+_vr.stores+" stores"):(fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر")); oc.appendChild(_sp); } }catch(e){} }
