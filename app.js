@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0246-816bbe";
+  var BUILD = "2026-12-28-0247-bb9983";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6539,7 +6539,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     else window.__routeDone=true;
   }
   if(location.hash) setTimeout(function(){ hashRoute(0); },300);
-  window.addEventListener("hashchange",function(){ var h=location.hash.replace("#",""); if(h) goTab(h); });
+  window.addEventListener("hashchange",function(){
+    var h=location.hash.replace("#","").split("?")[0];
+    if(!h) return;
+    /* #adhkar مفيش له تاب — لازم يعدي على hashRoute وإلا بيفضل على البانل القديم */
+    if(h==="adhkar"){ try{ window.__routeMute=0; hashRoute(0); }catch(e){} return; }
+    goTab(h);
+  });
   window.__tabGo=function(t){
     if(!t) return;
     {
