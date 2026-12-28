@@ -2467,11 +2467,17 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var r=p.getBoundingClientRect(); return r.height>0; }catch(e){ return false; }
   }
   var __lastOffSig=null;
+  /* الفلاتر اللي filterOffers() بتقراها فعليًا — مصدر واحد للبصمة وللفلترة.
+     أي فلتر جديد يتضاف هنا، مش لازم حد يفتكر يحدّث البصمة بإيده. */
+  var OFF_FILTER_KEYS=["tab","store","cat","qo","sort","osort","pmin","pmax","sinceDays","discMin","pchOnly","offAll"];
   function offersSig(){
     try{
       var st=(typeof stores==="function"?stores():[])||[];
       var n=0; for(var i=0;i<st.length;i++){ n+=((st[i].offers||[]).length); }
-      return [state.tab,state.store,state.cat,state.qo,state.sort,state.offAll?1:0,state.pchOnly?1:0,st.length,n].join("|");
+      var parts=OFF_FILTER_KEYS.map(function(k){ var v=state[k]; return (v===undefined||v===null)?"~":String(v); });
+      parts.push(st.length,n);
+      try{ if(typeof FXOFF!=="undefined" && FXOFF.anySmart) parts.push(FXOFF.anySmart()?1:0); }catch(e){}
+      return parts.join("|");
     }catch(e){ return "x"+Date.now(); }
   }
   function renderOffers(){
