@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0259-722192";
+  var BUILD = "2026-12-28-0300-82a568";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2458,6 +2458,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   function renderOffers(){
     renderOffersCore();
+    /* 2026-12-28: صور العروض lazy — كانت ٢.٤ ميجا بتنزل وإحنا على تاب الشقق */
+    try{ var _im=document.querySelectorAll('#panel-offers img'); for(var _i=0;_i<_im.length;_i++){ var _x=_im[_i]; if(_x.loading!=='lazy') _x.loading='lazy'; if(!_x.getAttribute('decoding')) _x.decoding='async'; } }catch(e){}
     try{ if(typeof FXOFF!=="undefined" && state.tab==="offers") FXOFF.afterRender(); }catch(e){ console.error("fxoff",e); }
   }
   var ALLP={rows:null,shown:120};

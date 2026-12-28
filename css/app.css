@@ -1353,3 +1353,6 @@ html[data-clock-skin="11"],html[data-clock-skin="13"] .clkface{width:240px;heigh
   header.top#hdr .hdr-top,header.top#hdr .hdr-goal,header.top#hdr .hdr-bar,header.top#hdr .status{display:none!important}
   #prayerBar{display:none!important}
 }
+
+/* 2026-12-28: كروت العروض ما تترسمش/تحمّل صورها غير لما تقرب من الشاشة */
+#panel-offers .card,#panel-offers .offerrow,#panel-offers article{content-visibility:auto;contain-intrinsic-size:auto 320px}
