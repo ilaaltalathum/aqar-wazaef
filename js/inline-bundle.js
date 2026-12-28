@@ -1087,7 +1087,9 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
     if(!h) return;
     var p=document.getElementById('panel-'+h);
     if(p && !p.hidden) return;
-    var b=document.querySelector('.tab[data-tab="'+h+'"]');
+    var ALIAS={isl:'islamic',islam:'islamic',quran:'islamic',adhkar:'islamic',dua:'islamic'};
+    var key=ALIAS[h]||h;
+    var b=document.querySelector('.tab[data-tab="'+key+'"]');
     if(b) try{ b.click(); }catch(e){}
   }
   document.addEventListener('DOMContentLoaded',function(){ setTimeout(openFromHash,700); });
