@@ -720,3 +720,6 @@ main.wrap{min-height:calc(100vh - 58px);min-height:calc(100svh - 58px);display:b
   html[data-theme="dark"] .qna{background:#232c36;color:#dfe5ea}
   html[data-theme="dark"] .qseek::-webkit-slider-runnable-track{background:linear-gradient(to right,#2fb3a4 var(--p,0%),#38424f var(--p,0%))}
   html[data-theme="dark"] .qseek::-moz-range-track{background:#38424f}
+
+/* 2026-12-28: ارتفاع البلاطة الساكنة = 154px زي اللي wallBuild بيطلعها (كانت 124 = فرق 390px في ارتفاع الحيط) */
+@media(max-width:520px){#swall .stile{min-height:154px}}
