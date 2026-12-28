@@ -64,7 +64,10 @@
     box.appendChild(t); box.appendChild(s2);
     var p = document.createElement("div");
     p.className = "p";
-    p.textContent = money(it.price);
+    var pv = document.createElement("span");
+    pv.className = (it.price && it.price.text) ? "ptext" : "price";
+    pv.textContent = money(it.price);
+    p.appendChild(pv);
     var im = thumb(it);
     if (im) a.appendChild(im); else { var ph = document.createElement("div"); ph.className = "ph"; ph.setAttribute("aria-hidden", "true"); a.appendChild(ph); }
     a.appendChild(box); a.appendChild(p);
@@ -106,8 +109,11 @@
       render(replace);
       state.hasMore = !!j.meta.has_more;
       if (state.hasMore) {
-        var nx = DATA + state.sec + "-p" + (state.page + 1) + ".json";
-        setTimeout(function () { fetch(nx, { headers: { Accept: "application/json" } }); }, 1200);
+        var secAt = state.sec, nextPage = state.page + 1;
+        setTimeout(function () {
+          if (state.sec !== secAt) return;
+          fetch(DATA + secAt + "-p" + nextPage + ".json", { headers: { Accept: "application/json" }, priority: "low" }).catch(function () {});
+        }, 2500);
       }
     }).catch(function () {
       emptyEl.classList.remove("hide");

@@ -1,5 +1,5 @@
 /* كاش أول زيارة: stale-while-revalidate لملفات JSON، cache-first للأصول */
-var V = "lq-v2";
+var V = "lq-v4";
 var SHELL = ["./", "index.html", "app.js", "data/sections.json",
              "data/offer-first.json", "data/apt-first.json", "data/wh-first.json",
              "data/news-first.json", "data/gov-first.json", "data/job-first.json"];
