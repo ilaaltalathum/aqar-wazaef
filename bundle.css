@@ -3295,4 +3295,15 @@ body.wallmode main.wrap{min-height:0 !important}
 /* 2026-12-28 (D2): ليبيل شريط الأذكار كان عرضه صفر تحت ٣٩٠px فالمربع يبان فاضي */
 #adRem .adlb{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block}
 #adRem .adic{flex:0 0 auto}
+/* 2026-12-28 (ديسكتوب): الأب رفض السكرول الأفقي على الكمبيوتر — كل التابات والشيبس تبان كاملة في الصف */
+@media (min-width:1024px){
+  /* .tabsfade هو الـscroller (3059 مقابل 1351) — على الديسكتوب بيلف بدل ما يسكرول */
+  .tabsfade{overflow:visible !important;height:auto !important;display:block !important}
+  nav.tabs{min-width:0 !important;flex-wrap:wrap !important;overflow:visible !important;justify-content:center;row-gap:6px;height:auto}
+  nav.tabs .tab{flex:0 1 auto !important;font-size:.72rem;padding:6px 10px;line-height:1.2}
+  nav.tabs .tab .cnt{font-size:11px}
+  /* صفوف الشيبس: لف بدل القص + الزرار الدائري في نفس الصف مش صف لوحده */
+  .filters .chips,.filters .fxquick{flex-wrap:wrap !important;overflow:visible !important;white-space:normal !important;align-items:center;gap:6px}
+  .filters .chips .chip,.filters .chips .rftab{flex:0 0 auto;max-width:100%;min-height:32px;height:auto;padding:5px 10px}
+}
 

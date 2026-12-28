@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-28T17:40:00+02:00",
+ "as_of": "2026-12-28T18:40:00+02:00",
  "source": "مصادر متعددة — كل عملة بمصدرها",
  "source_url": "https://market.isagha.com/prices/currencies",
  "base": "EGP",
@@ -16,22 +16,22 @@
    "bank": false,
    "rate_type": "buy_sell",
    "source_url": "https://market.isagha.com/prices/currencies",
-   "read_at": "2026-12-28T17:41:20+02:00",
+   "read_at": "2026-12-28T18:42:14+02:00",
    "price_changed_at": "2026-12-28T17:40:00+02:00",
-   "static_hours": 0.0
+   "static_hours": 1.0
   },
   "SAR": {
    "name": "الريال السعودي",
    "source_name": "آي صاغة",
-   "buy": 14.34,
-   "sell": 14.37,
-   "egp_per": 14.37,
-   "per_egp": 0.069589,
+   "buy": 14.35,
+   "sell": 14.38,
+   "egp_per": 14.38,
+   "per_egp": 0.069541,
    "bank": false,
    "rate_type": "buy_sell",
    "source_url": "https://market.isagha.com/prices/currencies",
-   "read_at": "2026-12-28T17:41:20+02:00",
-   "price_changed_at": "2026-12-28T17:40:00+02:00",
+   "read_at": "2026-12-28T18:42:14+02:00",
+   "price_changed_at": "2026-12-28T18:40:00+02:00",
    "static_hours": 0.0
   },
   "AED": {
@@ -44,9 +44,9 @@
    "bank": false,
    "rate_type": "buy_sell",
    "source_url": "https://market.isagha.com/prices/currencies",
-   "read_at": "2026-12-28T17:41:20+02:00",
+   "read_at": "2026-12-28T18:42:14+02:00",
    "price_changed_at": "2026-12-28T17:40:00+02:00",
-   "static_hours": 0.0
+   "static_hours": 1.0
   },
   "EUR": {
    "name": "اليورو",
@@ -58,9 +58,9 @@
    "bank": true,
    "rate_type": "buy_sell",
    "source_url": "https://sarflive.com/currencies/eur",
-   "read_at": "2026-12-28T17:41:20+02:00",
+   "read_at": "2026-12-28T18:42:14+02:00",
    "price_changed_at": "2026-12-28T15:30:00+02:00",
-   "static_hours": 2.2
+   "static_hours": 3.2
   },
   "GBP": {
    "name": "الجنيه الإسترليني",
@@ -72,7 +72,7 @@
    "bank": false,
    "rate_type": "mid",
    "source_url": "https://open.er-api.com/v6/latest/EGP",
-   "read_at": "2026-12-28T17:41:58+02:00",
+   "read_at": "2026-12-28T18:42:15+02:00",
    "price_changed_at": null,
    "tracked_since": "2026-12-24T12:04+02:00",
    "note": "سعر سوق (منتصف) — المصدر مش بينشر شراء/بيع منفصلين، فمفيش spread مزعوم.",
@@ -88,9 +88,9 @@
    "bank": false,
    "rate_type": "buy_sell",
    "source_url": "https://market.isagha.com/prices/currencies",
-   "read_at": "2026-12-28T17:41:20+02:00",
+   "read_at": "2026-12-28T18:42:14+02:00",
    "price_changed_at": "2026-12-28T17:40:00+02:00",
-   "static_hours": 0.0
+   "static_hours": 1.0
   },
   "QAR": {
    "name": "الريال القطري",
@@ -102,7 +102,7 @@
    "bank": false,
    "rate_type": "mid",
    "source_url": "https://open.er-api.com/v6/latest/EGP",
-   "read_at": "2026-12-28T17:41:58+02:00",
+   "read_at": "2026-12-28T18:42:15+02:00",
    "price_changed_at": null,
    "tracked_since": "2026-12-24T12:04+02:00",
    "note": "سعر سوق (منتصف) — المصدر مش بينشر شراء/بيع منفصلين، فمفيش spread مزعوم.",
@@ -118,7 +118,7 @@
    "bank": false,
    "rate_type": "mid",
    "source_url": "https://open.er-api.com/v6/latest/EGP",
-   "read_at": "2026-12-28T17:41:58+02:00",
+   "read_at": "2026-12-28T18:42:15+02:00",
    "price_changed_at": null,
    "tracked_since": "2026-12-24T12:04+02:00",
    "note": "سعر سوق (منتصف) — المصدر مش بينشر شراء/بيع منفصلين، فمفيش spread مزعوم.",
@@ -134,7 +134,7 @@
    "bank": false,
    "rate_type": "mid",
    "source_url": "https://open.er-api.com/v6/latest/EGP",
-   "read_at": "2026-12-28T17:41:58+02:00",
+   "read_at": "2026-12-28T18:42:15+02:00",
    "price_changed_at": null,
    "tracked_since": "2026-12-24T12:04+02:00",
    "note": "سعر سوق (منتصف) — المصدر مش بينشر شراء/بيع منفصلين، فمفيش spread مزعوم.",
@@ -150,14 +150,14 @@
    "bank": false,
    "rate_type": "mid",
    "source_url": "https://open.er-api.com/v6/latest/EGP",
-   "read_at": "2026-12-28T17:41:58+02:00",
+   "read_at": "2026-12-28T18:42:15+02:00",
    "price_changed_at": null,
    "tracked_since": "2026-12-24T12:04+02:00",
    "note": "سعر سوق (منتصف) — المصدر مش بينشر شراء/بيع منفصلين، فمفيش spread مزعوم.",
    "source_time": "Mon, 28 Dec 2026 00:02:31 +0000"
   }
  },
- "read_at": "2026-12-28T17:41:58+02:00",
+ "read_at": "2026-12-28T18:42:15+02:00",
  "rates_note_ar": "دولار/سعودي/درهم/كويتي/يورو من آي صاغة والبنك المركزي وبيتحدّثوا مع كل نبضة. إسترليني/قطري/أردني/عماني/بحريني من er-api بسعر منتصف (بدون spread) وبيتحدّثوا مع كل نبضة كمان.",
  "er_api_updated": "Mon, 28 Dec 2026 00:02:31 +0000"
 }

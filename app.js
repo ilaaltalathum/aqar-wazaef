@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-1824-466214";
+  var BUILD = "2026-12-28-1850-302805";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -518,7 +518,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var all=el("button","chip"+(state.selectedAreas.length===0?" active":""),"الكل");
     all.type="button";
     var _hasRows=!!(state.data&&state.data.apartments&&state.data.apartments.length);
-    all.appendChild(el("span","cnt",_hasRows?fmt(total):"\u2026"));
+    /* 2026-12-28: كان بيفضل «…» للأبد لأن داتا الشقق بقت مؤجلة (1246) — بنعرض عدد counts.json لحد ما توصل */
+    var _cntTxt=_hasRows?fmt(total):((window.COUNTS&&typeof COUNTS.apts==="number")?fmt(COUNTS.apts):"\u2026");
+    all.appendChild(el("span","cnt",_cntTxt));
     all.onclick=function(){state.selectedAreas=[]; renderChips(); renderApts();};
     box.appendChild(all);
     areaList().forEach(function(a){
