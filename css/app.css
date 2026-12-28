@@ -1395,4 +1395,4 @@ main.wrap{min-height:calc(100vh - 60px)}
 
 /* 2026-12-28 (٢): القاعدة السابقة ما كسبتش — محتاجة نفس تخصيص body.wallmode. .snm محتاج 1.75 (scrollHeight 28 مقابل 25 = ٣px مقصوصة) و.scnt كان 47.6px لسطر واحد */
 body.wallmode #swall .stile .snm{line-height:1.75}
-body.wallmode #swall .stile .scnt{line-height:1.15}
+body.wallmode #swall .stile .scnt{line-height:1.55}   /* 41px مطلوبة للعدّاد: 27.2 × 1.55 = 42.2 */
