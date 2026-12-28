@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0327-dbbfe4";
+  var BUILD = "2026-12-28-0329-87bf16";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2475,6 +2475,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     }catch(e){ return "x"+Date.now(); }
   }
   function renderOffers(){
+    /* 2026-12-28: البحث كان بيدوّر في الـ٦٠٧ المحمّلين بس (٣ نتايج لـ«قهوة» من ١٠٠ في الفهرس).
+       أي بحث = العرض الكامل (٣٨٨٧٦ صف)، والباقي يفضل جوه «شوف كل العروض» */
+    try{ if(norm(state.qo||"").length) state.offAll=true; }catch(e){}
     /* 2026-12-28: الرسم المتكرر كان بيعيد بناء الكروت وصورها ٣ مرات (١٥٢→١٨٨ صورة و٢٫٥→٣ ميجا) */
     try{ if(!window.__topDone && !state.offAll) return; }catch(e){}
     try{ if(!panelIsVisible("panel-offers") && !state.offAll){ window.__offersDirty=true; return; } }catch(e){}
@@ -2502,7 +2505,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var rows=ALLP.rows||[];
       /* 2026-12-28: البحث كان مالوش أي تأثير في «شوف كل العروض» — بنفلتر بنفس منطق العرض العادي */
       var _qn=norm(state.qo);
-      if(_qn){ rows=rows.filter(function(r){ try{ return hit(r[0],_qn) || hit(String(r[1]||""),_qn); }catch(e){ return true; } }); }
+      if(_qn){ rows=rows.filter(function(r){ try{
+        return hit(r[0],_qn) || hit(String(r[1]||""),_qn) || hit(String(r[2]||""),_qn) || hit(String(r[6]||""),_qn);
+      }catch(e){ return true; } }); }
       /* الشيب بيفلتر على الكتالوج الكامل (٨٨٦ ٣٨) مش على الـ٦٠٧ المحمّلين */
       /* رجعنا لنطاق 0206: الفلتر على المحمّل مش على الكتالوج (الكتالوج كان بيزوّد ٢٧ مكرر) */
       if(state.pchOnly){
