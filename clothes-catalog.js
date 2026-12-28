@@ -121,7 +121,8 @@
     if(FEED.on&&DATA.brandTotals&&DATA.brandTotals.without_brand){
       bchips.push(chip(T('من غير براند','No brand'),DATA.brandTotals.without_brand,F.b==='none',function(){F.b='none';paint();}));
     }
-    var bs=DATA.brands.filter(function(b){ return FEED.on ? (Number(b.count)||0)>0 : ((N.b[String(b.id)]||0)>0 || String(F.b)===String(b.id)); })
+    /* براند بـid فاضي = دلو «من غير براند» — الشيب المخصص بيمثله، فمنعرضوش مرتين */
+    var bs=DATA.brands.filter(function(b){ if(b.id==null||String(b.id).trim()==='') return false; return FEED.on ? (Number(b.count)||0)>0 : ((N.b[String(b.id)]||0)>0 || String(F.b)===String(b.id)); })
       .sort(function(a,b){ return (Number(b.count)||0)-(Number(a.count)||0); }).slice(0,45);
     bs.forEach(function(b){ bchips.push(chip(isEn()?(b.en||b.ar):(b.ar||b.en),FEED.on?(Number(b.count)||0):(N.b[String(b.id)]||0),String(F.b)===String(b.id),function(){F.b=String(b.id);paint();})); });
     group(host,T('البراند','Brand'),bchips);
