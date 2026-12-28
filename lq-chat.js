@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.31";
+  var V = "1.32";
 
   var CFG = {
     name: "لاقي",
@@ -1187,45 +1187,40 @@
     return { blocks: blocks };
   }
 
-  /* دمج التصنيفات المكررة (عربي + إنجليزي) — نفس اللي بيتعرض في شيب واحد على الموقع */
-  var CAT_ALIAS = [
-    ["ملابس", "clothes"],
-    ["احذيه", "shoes"],
-    ["اكسسوارات", "accessories"],
-    ["شنط", "bags"]
-  ];
-  function catNorm(x) { return norm(String(x || "")); }
+  /* التصنيفات المدموجة: من offers_categories_merged في counts.json (rows + products) — مفيش قاعدة أسماء في الكود */
   function catMerged() {
+    var mm = (COUNTS && COUNTS.offers_categories_merged) || null;
+    var out = [];
+    if (mm) {
+      Object.keys(mm).forEach(function (k) {
+        var v = mm[k] || {};
+        out.push({ name: k,
+                   rows: (v.rows != null && !isNaN(v.rows)) ? +v.rows : null,
+                   products: (v.products != null && !isNaN(v.products)) ? +v.products : null,
+                   keys: (v.keys && v.keys.length) ? v.keys : [k] });
+      });
+      out.sort(function (a, b) { return (b.rows || 0) - (a.rows || 0); });
+      return out.length ? out : null;
+    }
     var c = (COUNTS && COUNTS.offers_categories) || null;
     if (!c) return null;
-    var out = [], used = {};
-    Object.keys(c).forEach(function (k) {
-      if (used[k]) return;
-      var pair = CAT_ALIAS.filter(function (p) { return catNorm(p[0]) === catNorm(k) || catNorm(p[1]) === catNorm(k); })[0];
-      if (pair) {
-        var a = catNorm(pair[0]), b = catNorm(pair[1]);
-        var sum = 0, label = null;
-        Object.keys(c).forEach(function (k2) {
-          if (catNorm(k2) === a || catNorm(k2) === b) { sum += (+c[k2] || 0); used[k2] = 1; if (catNorm(k2) === a) label = k2; }
-        });
-        out.push({ name: label || pair[0], n: sum });
-      } else {
-        used[k] = 1;
-        out.push({ name: k, n: +c[k] || 0 });
-      }
-    });
-    out.sort(function (x, y) { return y.n - x.n; });
+    Object.keys(c).forEach(function (k) { out.push({ name: k, rows: +c[k] || 0, products: null, keys: [k] }); });
+    out.sort(function (a, b) { return b.rows - a.rows; });
     return out;
+  }
+  function catLabel(x) {
+    var t = x.name + " " + fmt(x.rows) + " صف";
+    if (x.products != null) t += " (" + fmt(x.products) + " منتج)";
+    return t;
   }
   function offersCatsAnswer() {
     return loadCivic().catch(function () { return null; }).then(function () {
       var m = catMerged();
       if (!m || !m.length) return { blocks: [{ t: "p", v: "مش عندي الرقم ده دلوقتي." }], chips: ["العروض", "أرخص لبن", "إيه الموقع ده؟"] };
       var top = m.slice(0, 8);
-      var txt = top.map(function (x) { return x.name + " " + fmt(x.n); }).join(" · ");
+      var txt = top.map(catLabel).join(" · ");
       var rows = (COUNTS && COUNTS.offers_rows != null) ? fmt(+COUNTS.offers_rows) : null;
-      var prods = (COUNTS && COUNTS.offers != null) ? fmt(+COUNTS.offers) : null;
-      var line = (rows && prods) ? ("الأعداد دي صفوف في فهرس العروض (" + rows + " صف)، والمنتجات المختلفة " + prods + " صنف.") : "";
+      var line = rows ? ("الأرقام دي صفوف في فهرس العروض (المنتج في كل متجر) — إجمالي " + rows + " صف، والمنتج المختلف في القسم مكتوب بعده.") : "";
       return { blocks: [{ t: "p", v: "أكبر الأقسام: " + txt + "." }, { t: "p", v: line }], chips: ["أرخص لبن", "الملابس", "شقة إيجار"] };
     });
   }
@@ -1234,12 +1229,13 @@
       var m = catMerged();
       if (!m || !m.length) return { blocks: [{ t: "p", v: "مش عندي الرقم ده دلوقتي." }], chips: ["أقسام العروض"] };
       var n = norm(t), hit = null;
-      m.forEach(function (x) { var xn = catNorm(x.name); if (xn && n.indexOf(xn) > -1) hit = x; });
-      if (!hit) {
-        CAT_ALIAS.forEach(function (p) { if (!hit && (n.indexOf(catNorm(p[0])) > -1 || n.indexOf(catNorm(p[1])) > -1)) { var xn = catNorm(p[0]); m.forEach(function (x) { if (catNorm(x.name) === xn) hit = x; }); } });
-      }
+      m.forEach(function (x) {
+        if (hit) return;
+        [x.name].concat(x.keys || []).forEach(function (k) { var kn = norm(String(k)); if (!hit && kn && kn.length > 1 && n.indexOf(kn) > -1) hit = x; });
+      });
       if (!hit) return { blocks: [{ t: "p", v: "مش عندي الرقم ده." }], chips: ["أقسام العروض"] };
-      return { blocks: [{ t: "p", v: "قسم «" + hit.name + "» فيه " + fmt(hit.n) + " صف في فهرس العروض." }], chips: ["أرخص لبن", "أقسام العروض"] };
+      var line2 = "قسم «" + hit.name + "» فيه " + fmt(hit.rows) + " صف في فهرس العروض" + (hit.products != null ? " · " + fmt(hit.products) + " منتج مختلف" : "") + ".";
+      return { blocks: [{ t: "p", v: line2 }], chips: ["أرخص لبن", "أقسام العروض"] };
     });
   }
 
