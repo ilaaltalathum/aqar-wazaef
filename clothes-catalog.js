@@ -136,7 +136,8 @@
     var schips=[chip(T('الكل','All'),null,F.s==='all',function(){F.s='all';paint();})];
     ss.forEach(function(s){ schips.push(chip(isEn()?(s.en||s.ar):(s.ar||s.en),N.s[s.k]||0,F.s===s.k,function(){F.s=s.k;paint();})); });
     if(_allSt.length>ss.length){
-      schips.push(chip(T('كل المتاجر','All stores')+' ('+_allSt.length+') ▾',null,false,function(){ window.__ccStoresAll=true; paint(); }));
+      /* الشيب ده لازم يبقى في أول الصف — الصف `.ccr` ارتفاعه ثابت ١٣٢px وبيسكرول، فلو حطّيناه في الآخر بيقع تحت الشاشة */
+      schips.splice(1,0,chip(T('كل المتاجر','All stores')+' ('+_allSt.length+') ▾',null,false,function(){ window.__ccStoresAll=true; paint(); }));
     }
     group(host,T('المتجر','Store'),schips);
     if(FEED.on){
