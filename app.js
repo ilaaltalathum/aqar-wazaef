@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0332-a575e5";
+  var BUILD = "2026-12-28-0335-9cc9cf";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8303,6 +8303,9 @@ var FXOFF=(function(){
   }
   function renderCounter(){
     var oc=$("offersCount"); if(!oc) return;
+    /* 2026-12-28: في «شوف كل العروض» العدّاد بيتكتب من paintAll بالفهرس الكامل —
+       renderCounter كان بيعدّي بعده ويكتب أرقام الـ٦٠٧ المحمّلين («١٢٠ من ١٥» بدل «١٢٠ من ١٥٦٠») */
+    try{ if(state.offAll) return; }catch(e){}
     /* 2026-12-28: كان بيعدّ الصفوف اللي جوه .scard بس — في العرض الكامل الصفوف مش جوه .scard فكان يطلع ٠ */
     var drawn=document.querySelectorAll("#offers .offerrow, #offers .orow").length;
     var total=rows().length;
