@@ -925,7 +925,8 @@
   function val(v){ return (v===null||v===undefined||v==="")?T("غير متاح رسميًا","Not officially available"):v; }
   var _hajjP=null;
   function load(){
-    if(_hajjP) return _hajjP;   /* طلب واحد بس مهما اتنادى أكتر من مرة */
+    if(D) return Promise.resolve();      /* الداتا موجودة — مفيش داعي لطلب تاني */
+    if(_hajjP) return _hajjP;            /* طلب شغال — نستناه بدل ما نعمل واحد جديد */
     var base="hajj.json?v="+encodeURIComponent(document.documentElement.getAttribute("data-build")||"");
     function grab(n){
       return fetch(base+"&r="+Math.random().toString(36).slice(2),{cache:"no-store"})
