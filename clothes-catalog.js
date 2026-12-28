@@ -93,10 +93,13 @@
     if(__cc && __ccKey===key) return __cc; __cc=counts(); __ccKey=key; return __cc; }
   /* المنتجات = (brand + عنوان) مميزين — نفس تعريف إجماليات الفيد */
   function prodKey(o){ return String(o.b||'')+'|'+String(o.t||'').replace(/\s+/g,' ').trim().toLowerCase(); }
-  function group(host,title,items){
+  /* 2026-12-28: أول منتج كان بيبدأ بعد ١٬٢٤٥px فلاتر — بنطوي كل المجموعات ما عدا النوع/الفئة/المتجر */
+  function group(host,title,items,extra){
     if(!items.length) return;
     var g=el('div','ccg'); g.appendChild(el('div','ccl',title));
-    var row=el('div','ccr'); items.forEach(function(b){ row.appendChild(b); }); g.appendChild(row); host.appendChild(g);
+    var row=el('div','ccr'); items.forEach(function(b){ row.appendChild(b); }); g.appendChild(row);
+    if(extra && !window.__ccAll){ g.hidden=true; g.setAttribute('data-ccx','1'); }
+    host.appendChild(g);
   }
   function render(){
     if(!DATA) return;
@@ -125,7 +128,7 @@
     var bs=DATA.brands.filter(function(b){ if(b.id==null||String(b.id).trim()==='') return false; return FEED.on ? (Number(b.count)||0)>0 : ((N.b[String(b.id)]||0)>0 || String(F.b)===String(b.id)); })
       .sort(function(a,b){ return (Number(b.count)||0)-(Number(a.count)||0); }).slice(0,45);
     bs.forEach(function(b){ bchips.push(chip(isEn()?(b.en||b.ar):(b.ar||b.en),FEED.on?(Number(b.count)||0):(N.b[String(b.id)]||0),String(F.b)===String(b.id),function(){F.b=String(b.id);paint();})); });
-    group(host,T('البراند','Brand'),bchips);
+    group(host,T('البراند','Brand'),bchips,true);
     var ss=DATA.stores.filter(function(s){ return (N.s[s.k]||0)>0 || F.s===s.k; })
       .sort(function(a,b){ return (N.s[b.k]||0)-(N.s[a.k]||0); }).slice(0,40);
     var schips=[chip(T('الكل','All'),null,F.s==='all',function(){F.s='all';paint();})];
@@ -136,7 +139,7 @@
       dchips.push(chip(T('بيوصّل مصر','Delivers Egypt'),null,F.dl==='all_eg',function(){F.dl='all_eg';paint();}));
       dchips.push(chip(T('القاهرة والجيزة','Cairo & Giza'),null,F.dl==='cairo',function(){F.dl='cairo';paint();}));
       dchips.push(chip(T('مش متحقق','Unverified'),null,F.dl==='unv',function(){F.dl='unv';paint();}));
-      group(host,T('التوصيل','Delivery'),dchips);
+      group(host,T('التوصيل','Delivery'),dchips,true);
     }
     var LET=['XXS','XS','S','M','L','XL','2XL','3XL','4XL','5XL'];
     var sizes=Object.keys(N.sz).filter(function(z){ return N.sz[z]>0; }).sort(function(a,b){
@@ -148,21 +151,28 @@
       var zc0=[chip(T('الكل','All'),null,F.sz==='all',function(){F.sz='all';paint();})];
       if(DATA.sizeNo>0) zc0.push(chip(T('من غير مقاس','No size'),DATA.sizeNo,F.sz==='none',function(){F.sz='none';paint();}));
       DATA.sizeTotals.slice(0,16).forEach(function(sz){ zc0.push(chip(sz.label,Number(sz.count)||0,F.sz===sz.label,function(){F.sz=sz.label;paint();})); });
-      group(host,T('المقاس','Size'),zc0);
+      group(host,T('المقاس','Size'),zc0,true);
     } else if(sizes.length){
       var zc=[chip(T('الكل','All'),null,F.sz==='all',function(){F.sz='all';paint();})];
       sizes.slice(0,16).forEach(function(z){ zc.push(chip(z,N.sz[z],F.sz===z,function(){F.sz=z;paint();})); });
-      group(host,T('المقاس','Size'),zc);
+      group(host,T('المقاس','Size'),zc,true);
     }
     var pc=[chip(T('الكل','All'),null,F.pr==='all',function(){F.pr='all';paint();})];
     PR.forEach(function(r){
       var lab = (r[2]>=1e12) ? (fmt(r[1])+'+') : (T('حتى ','Up to ').trim()+' '+fmt(r[2])+T(' ج.م',' EGP'));
       pc.push(chip(lab,N.pr[r[0]]||0,F.pr===r[0],function(){F.pr=r[0];paint();}));
     });
-    group(host,T('السعر','Price'),pc);
+    group(host,T('السعر','Price'),pc,true);
     var dc=[chip(T('الكل','All'),null,F.d==='all',function(){F.d='all';paint();})];
     DS.forEach(function(d){ dc.push(chip(fmt(d)+'%+',N.d[d]||0,String(F.d)===String(d),function(){F.d=String(d);paint();})); });
-    group(host,T('الخصم','Discount'),dc);
+    group(host,T('الخصم','Discount'),dc,true);
+    /* زرار طيّ باقي الفلاتر — المجموعات الإضافية مخفية لحد ما يتدوس */
+    if(host.querySelector('[data-ccx]')){
+      var tg=el('button','chip'); tg.type='button'; tg.id='ccMore';
+      tg.textContent=window.__ccAll?T('أقل فلاتر ▴','Fewer filters ▴'):T('باقي الفلاتر ▾','More filters ▾');
+      tg.onclick=function(){ window.__ccAll=!window.__ccAll; render(); };
+      host.appendChild(tg);
+    }
   }
   function activeChips(){
     var host=document.getElementById('ccActive'); if(!host) return;
