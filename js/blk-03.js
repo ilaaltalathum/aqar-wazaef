@@ -923,21 +923,24 @@
   function fmtN(n){ var s=String(n==null?"":n); return window.__isEn()?s:s.replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   function money(n){ if(n===null||n===undefined) return T("غير متاح رسميًا","Not officially available"); return fmtN(Number(n).toLocaleString("en-US"))+" "+T("ج.م","EGP"); }
   function val(v){ return (v===null||v===undefined||v==="")?T("غير متاح رسميًا","Not officially available"):v; }
+  var _hajjP=null;
   function load(){
+    if(_hajjP) return _hajjP;   /* طلب واحد بس مهما اتنادى أكتر من مرة */
     var base="hajj.json?v="+encodeURIComponent(document.documentElement.getAttribute("data-build")||"");
     function grab(n){
       return fetch(base+"&r="+Math.random().toString(36).slice(2),{cache:"no-store"})
         .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
         .catch(function(){ if(n>1){ return new Promise(function(res){ setTimeout(res,450); }).then(function(){ return grab(n-1); }); } return null; });
     }
-    return grab(3).then(function(j){
+    return (_hajjP=grab(3).then(function(j){
+      _hajjP=null;
       if(j){ D=j; render(); return; }
       if(meta){
         meta.textContent="الباقات مش راضية تتحمّل — اضغط هنا للمحاولة تاني";
         meta.style.cursor="pointer";
         meta.onclick=function(){ meta.textContent="بيتحمّل الباقات…"; meta.onclick=null; load(); };
       }
-    });
+    }));
   }
   var HSTARS_L={"5":"٥ نجوم","4":"٤ نجوم","3":"٣ نجوم","2":"٢ نجوم","none":"غير مذكور"};
   var HNIGHTS_L={short:"٧ ليالي أو أقل",mid:"٨–١٠ ليالي",long:"١١+ ليلة",none:"غير مذكور"};
