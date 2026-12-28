@@ -644,7 +644,7 @@
       fetchJSON("gov-services.json").catch(function () { return []; }),
       fetchJSON("gov-jobs.json").catch(function () { return []; }),
       fetchJSON("gov-housing.json").catch(function () { return []; }),
-      (window.__countsP||fetchJSON("counts.json")).catch(function () { return {}; }),
+      (window.__countsP = window.__countsP || fetchJSON("counts.json")).catch(function () { return {}; }),
       fetchJSON("gold.json").catch(function () { return {}; }),
       fetchJSON("fx.json").catch(function () { return {}; })
     ]).then(function (r) {
