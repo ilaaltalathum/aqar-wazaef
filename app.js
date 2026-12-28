@@ -5982,7 +5982,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     govjobs:{url:"gov-jobs.json", clear:function(){ try{ GOVJOBS=null; }catch(e){} }, render:function(){ renderGovJobs(state.govMode||"all"); }},
     govsvc:{url:"gov-services.json", clear:function(){ state.govsvc=null; }, render:function(){ renderGovSvc(); }},
     housing:{url:"gov-housing.json", clear:function(){}, render:function(){ renderHousing(state.housingMode||"auto"); }},
-    med:{url:"med/eg/medicines-top.json", clear:function(){ MED_TOP=null; MED_IDX=null; MED_ERR=""; MEDF={q:"",group:"all",sort:"default",shown:60}; }, render:function(){ renderMed(); }},
+    med:{url:"med/eg/medicines-top.json", clear:function(){ MED_TOP=null; MED_IDX=null; MED_ERR=""; MEDF={q:"",group:"all",sort:"default",shown:60}; }, render:function(){ if(MED_ERR && !(MED_TOP_BY&&MED_TOP_BY[(MED_CC||"EG").toLowerCase()])){ MED_ERR=""; } renderMed(); }},
     world:{url:"countries/index.json", clear:function(){ WD=null; WD_ERR=""; WD_DET={}; }, render:function(){ renderWorld(); }},
     courses:{url:"courses.json", clear:function(){}, render:function(){ renderCourses("all"); }},
     gold:{url:"gold.json", clear:function(){}, render:function(){ renderGold(); }},
@@ -6291,11 +6291,18 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var ccKey=(MED_CC||"EG").toLowerCase();
     if(!MED_TOP_BY[ccKey] && !MEDF.q){
       box.innerHTML='<div class="empty">بنجهّب كتالوج الأدوية…</div>';
-      fetch(medU("med/"+ccKey+"/medicines-meta.json"),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
-        .then(function(m){ MED_META_BY[ccKey]=m; return fetch(medU("med/"+ccKey+"/medicines-top.json"),{cache:"no-store"}); })
-        .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
-        .then(function(j){ MED_TOP_BY[ccKey]=(j&&j.items)||[]; MED_META=MED_META_BY[ccKey]; MED_TOP=MED_TOP_BY[ccKey]; renderMedChips(); renderMed(); })
-        .catch(function(){ MED_ERR="مش قادرين نحمّل الأدوية دلوقتي — جرّب تحديث."; renderMed(); });
+      /* محاولتين قبل ما نعلن الفشل — ونجاح بيمسح أي خطأ قديم (كان بيفضل لازق للأبد) */
+      var _attempt=function(n){
+        return fetch(medU("med/"+ccKey+"/medicines-meta.json"),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
+          .then(function(m){ MED_META_BY[ccKey]=m; return fetch(medU("med/"+ccKey+"/medicines-top.json"),{cache:"no-store"}); })
+          .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+          .then(function(j){ MED_ERR=""; MED_TOP_BY[ccKey]=(j&&j.items)||[]; MED_META=MED_META_BY[ccKey]; MED_TOP=MED_TOP_BY[ccKey]; renderMedChips(); renderMed(); })
+          .catch(function(){
+            if(n<2){ return new Promise(function(res){ setTimeout(res,700); }).then(function(){ return _attempt(n+1); }); }
+            MED_ERR="مش قادرين نحمّل الأدوية دلوقتي — جرّب تحديث."; renderMed();
+          });
+      };
+      _attempt(1);
       return;
     }
     MED_META=MED_META_BY[ccKey]||MED_META; MED_TOP=MED_TOP_BY[ccKey]||MED_TOP;
