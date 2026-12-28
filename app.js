@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0509-1c48e4";
+  var BUILD = "2026-12-28-0511-64be63";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5174,8 +5174,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var idle=function(f){ setTimeout(f, 6000); };
       var needNow=((location.hash||"").indexOf("apts")>=0);
       var run=function(res){ loadAptIndex().then(function(mapped){ if(mapped){ d.apartments=mapped; } res(d); }); };
-      /* 2026-12-28: apt/p0.json (64 كيلو) ميتحمّلش على الرئيسية — بيتحمّل لما تاب الشقق يتفتح عبر __ensureApts */
-      return new Promise(function(res){ if(needNow){ run(res); } else { res(d); } });
+      return new Promise(function(res){ if(needNow){ run(res); } else { idle(function(){ run(res); }); } });
     }); }
     return p
       .then(function(d){
