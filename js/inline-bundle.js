@@ -1030,12 +1030,27 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
   function fixChips(){
     [].slice.call(document.querySelectorAll('.chip,.tvchip')).forEach(function(c){
       var t=(c.textContent||'').trim(); if(!t) return;
-      var m=t.match(/^(.*?)\s*([٠-٩0-9][٠-٩0-9٬]*)$/); if(!m) return;
-      var name=m[1].replace(/\s*·\s*$/,'').trim(), num=m[2];
+      var dL=c.getAttribute&&c.getAttribute('data-label'), dC=c.getAttribute&&c.getAttribute('data-count');
+      var name, num;
+      if(dL!=null && String(dL).trim()!==''){ name=String(dL).trim(); num=(dC==null?'':String(dC).trim()); if(num==='') return; }
+      else {
+        var m=t.match(/^(.*?)\s*([٠-٩0-9][٠-٩0-9٬,]*)$/); if(!m) return;
+        name=m[1].replace(/\s*·\s*$/,'').trim(); num=m[2];
+      }
       if(!name) return;
       var L2A={'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
-      if(/[A-Za-z]/.test(name)) num=num.replace(/[٠-٩٬]/g,function(d){return AR2L[d];});
-      else num=num.replace(/[0-9]/g,function(d){return L2A[d];});
+      var lat=/[A-Za-z]/.test(name);
+      if(lat){ num=num.replace(/[٠-٩٬]/g,function(d){return AR2L[d];});
+        /* فواصل آلاف لاتينية زي باقي الموقع (5,999) — الرقم الخام في data-count من غير فواصل */
+        if(/^\d{4,}$/.test(num)) num=Number(num).toLocaleString('en-US');
+      } else {
+        if(/^\d{4,}$/.test(num)) num=Number(num).toLocaleString('en-US',{useGrouping:false});
+        num=num.replace(/[0-9]/g,function(d){return L2A[d];});
+        /* فواصل آلاف عربية كل ٣ أرقام */
+        var _d=String(num).split(''), _o='', _c=0;
+        for(var _i=_d.length-1;_i>=0;_i--){ _o=_d[_i]+_o; _c++; if(_c%3===0&&_i>0) _o='\u066C'+_o; }
+        num=_o;
+      }
       var want=name+' · '+num;
       if(t!==want) c.textContent=want;
       try{ c.setAttribute('dir','auto'); }catch(e){}

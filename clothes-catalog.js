@@ -78,6 +78,8 @@
   function chip(label,n,on,cb){
     var b=el('button','chip'+(on?' active':''),label);
     b.type='button';
+    /* الاسم والرقم في data-* — عشان أي معالجة لاحقة (تقسيم النص) متلمسهمش */
+    try{ b.setAttribute('data-label',String(label)); if(n!=null) b.setAttribute('data-count',String(n)); }catch(e){}
     if(n!=null){ var sp=el('span','cnt',fmt(n)); b.appendChild(sp); }
     if(n===0&&!on){ b.disabled=true; b.style.opacity='.45'; }
     else b.onclick=cb;
