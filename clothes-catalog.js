@@ -85,6 +85,14 @@
     else b.onclick=cb;
     return b;
   }
+  /* أعداد الشيبس: من إجماليات الفيد كله لو متاحة، وإلا من المحمّل */
+  function TG(k){ if(FEED.on&&FEED.totals&&FEED.totals.g) return Number(FEED.totals.g[k]||0); return (countsCache().g[k]||0); }
+  function TC(k){ if(FEED.on&&FEED.totals&&FEED.totals.c) return Number(FEED.totals.c[k]||0); return (countsCache().c[k]||0); }
+  var __cc=null, __ccKey='';
+  function countsCache(){ var key=String(F.g)+'|'+String(F.c)+'|'+String(F.b)+'|'+String(F.s)+'|'+String(F.sz)+'|'+String(F.pr)+'|'+String(F.d)+'|'+(DATA?DATA.offers.length:0);
+    if(__cc && __ccKey===key) return __cc; __cc=counts(); __ccKey=key; return __cc; }
+  /* المنتجات = (brand + عنوان) مميزين — نفس تعريف إجماليات الفيد */
+  function prodKey(o){ return String(o.b||'')+'|'+String(o.t||'').replace(/\s+/g,' ').trim().toLowerCase(); }
   function group(host,title,items){
     if(!items.length) return;
     var g=el('div','ccg'); g.appendChild(el('div','ccl',title));
@@ -94,20 +102,20 @@
     if(!DATA) return;
     var host=document.getElementById('ccFilters'); if(!host) return;
     host.innerHTML='';
-    var N=counts();
+    var N=countsCache();
     group(host,T('النوع','Type'),[
       chip(T('الكل','All'),null,F.g==='all',function(){F.g='all';paint();}),
-      chip(T('رجالي','Men'),N.g.men||0,F.g==='men',function(){F.g='men';paint();}),
-      chip(T('نسائي','Women'),N.g.women||0,F.g==='women',function(){F.g='women';paint();}),
-      chip(T('ولادي','Kids'),N.g.kids||0,F.g==='kids',function(){F.g='kids';paint();}),
-      chip(T('يونيسكس','Unisex'),N.g.unisex||0,F.g==='unisex',function(){F.g='unisex';paint();})
+      chip(T('رجالي','Men'),TG('men'),F.g==='men',function(){F.g='men';paint();}),
+      chip(T('نسائي','Women'),TG('women'),F.g==='women',function(){F.g='women';paint();}),
+      chip(T('ولادي','Kids'),TG('kids'),F.g==='kids',function(){F.g='kids';paint();}),
+      chip(T('يونيسكس','Unisex'),TG('unisex'),F.g==='unisex',function(){F.g='unisex';paint();})
     ]);
     group(host,T('الفئة','Category'),[
       chip(T('الكل','All'),null,F.c==='all',function(){F.c='all';paint();}),
-      chip(T('ملابس','Clothes'),N.c.clothes||0,F.c==='clothes',function(){F.c='clothes';paint();}),
-      chip(T('أحذية','Shoes'),N.c.shoes||0,F.c==='shoes',function(){F.c='shoes';paint();}),
-      chip(T('شنط','Bags'),N.c.bags||0,F.c==='bags',function(){F.c='bags';paint();}),
-      chip(T('إكسسوارات','Accessories'),N.c.accessories||0,F.c==='accessories',function(){F.c='accessories';paint();})
+      chip(T('ملابس','Clothes'),TC('clothes'),F.c==='clothes',function(){F.c='clothes';paint();}),
+      chip(T('أحذية','Shoes'),TC('shoes'),F.c==='shoes',function(){F.c='shoes';paint();}),
+      chip(T('شنط','Bags'),TC('bags'),F.c==='bags',function(){F.c='bags';paint();}),
+      chip(T('إكسسوارات','Accessories'),TC('accessories'),F.c==='accessories',function(){F.c='accessories';paint();})
     ]);
     var bchips=[chip(T('الكل','All'),null,F.b==='all',function(){F.b='all';paint();})];
     if(FEED.on&&DATA.brandTotals&&DATA.brandTotals.without_brand){
@@ -185,7 +193,11 @@
     var _tot=(list.length<DATA.offers.length)?list.length:((FEED.on&&DATA.total)?DATA.total:list.length);
     /* الرقم الكبير صفوف (نفس المنتج في أكتر من متجر) — بنقولها صريحة بدل ما تضلّل */
     /* المنتجات الأول (اللي تهم الزائر) والصفوف جنبها — الرقم الكبير يبقى مفهوم مش مضلّل */
-    var _prods=(FEED.on && FEED.index && FEED.index.products) || (DATA && DATA.meta && DATA.meta.products) || 0;
+    /* مع فلتر: نعدّ المنتجات من نفس الليستة المفلترة. من غير فلتر: إجمالي الفيد من نفس الـ٣٢ ملف */
+    var _filtered=(list.length<DATA.offers.length);
+    var _prods;
+    if(_filtered){ var _seen={}, _n=0; list.forEach(function(o){ var k=prodKey(o); if(!_seen[k]){ _seen[k]=1; _n++; } }); _prods=_n; }
+    else { _prods=(FEED.on && FEED.totals && FEED.totals.products) || (FEED.on && FEED.index && FEED.index.products) || (DATA && DATA.meta && DATA.meta.products) || 0; }
     if(meta){
       var _shownTxt=T('بتشوف ','Showing ')+fmt(Math.min(SHOWN,list.length))+T(' من ',' of ');
       meta.textContent = _prods
@@ -255,6 +267,9 @@
       .then(function(ix){
         if(!ix||!ix.files||!ix.files.length) throw 0;
         FEED.on=true; FEED.index=ix; FEED.files=ix.files; FEED.next=0; FEED.per=ix.per_file||1000;
+        /* إجماليات الفيد كله (من نفس الـ٣٢ ملف) — الشيبس والعدّاد بياخدوا منها مش من المحمّل */
+        fetch('clothes/feed/totals.json?v='+encodeURIComponent(document.documentElement.getAttribute('data-build')||''),{cache:'no-store'})
+          .then(function(r){ return r.ok?r.json():null; }).then(function(t){ if(t){ FEED.totals=t; try{ render(); }catch(e){} } }).catch(function(){});
         fetch('clothes/shops-delivery.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(dj){
           if(dj&&dj.shops){ FEED.deliv=dj.shops; DATA.stores.forEach(function(st){ var d=FEED.deliv[st.k]; if(d){ st.deliv=d.delivery; st.ok=(d.delivery==='كل مصر'); } }); if(LOADED){ render(); cards(); } }
         }).catch(function(){});
