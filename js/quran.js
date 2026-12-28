@@ -6,7 +6,7 @@
   var taf=document.getElementById('tafsirSec');
   var isEn=function(){ try{ return (localStorage.getItem('aq_lang')||'ar')==='en'; }catch(e){ return false; } };
   var T=function(a,e){ return isEn()?e:a; };
-  var MODES=[['listen','مسموع','Listen'],['read','قراءة','Read'],['tafsir','تفسير','Tafsir'],['memorize','تحفيظ','Memorize']];
+  var MODES=[['listen','مسموع','Listen'],['read','المصحف','Mushaf'],['tafsir','تفسير','Tafsir'],['memorize','تحفيظ','Memorize']];
 
   var bar=document.createElement('div'); bar.id='qrLevelBar'; bar.hidden=true;
   bar.innerHTML='<button type="button" id="qrLevelBack">\u2039 '+T('رجوع','Back')+'</button><span id="qrLevelName"></span>';
@@ -16,7 +16,7 @@
   var host=panel.querySelector('.qr-tabs') && panel.querySelector('.qr-tabs').parentNode ? panel.querySelector('.qr-tabs').parentNode : panel;
   if(tabs && tabs.parentNode){ tabs.parentNode.insertBefore(bar,tabs); tabs.parentNode.insertBefore(ch,tabs); }
   else { panel.insertBefore(bar,panel.firstChild); panel.insertBefore(ch,panel.firstChild); }
-  if(tabs) tabs.style.display='none';
+  if(tabs){ tabs.hidden=true; try{ tabs.style.setProperty('display','none','important'); }catch(e){ tabs.style.display='none'; } }
 
   function panes(){ return Array.prototype.slice.call(panel.querySelectorAll('.qr-pane')); }
   function qrJumpVis(v){
@@ -30,14 +30,14 @@
     window.__qrMode=null;
   }
   function showMode(m){
-    ch.hidden=true; bar.hidden=false; qrJumpVis(true);
+    ch.hidden=false; bar.hidden=true; qrJumpVis(true);
     var lbl=''; MODES.forEach(function(x){ if(x[0]===m) lbl=T(x[1],x[2]); });
     var nm=document.getElementById('qrLevelName'); if(nm) nm.textContent=lbl;
     Array.prototype.slice.call(ch.children).forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-qm')===m); });
     window.__qrMode=m;
     if(m==='tafsir'){
       panes().forEach(function(p){ p.hidden=true; });
-      if(taf){ taf.hidden=false; try{ taf.scrollIntoView({block:'start'}); }catch(e){} }
+      if(taf){ taf.hidden=false; try{ taf.style.setProperty('display','block','important'); }catch(e){} try{ taf.scrollIntoView({block:'start'}); }catch(e){} }
       return;
     }
     if(taf) taf.hidden=true;
@@ -58,7 +58,7 @@
   /* تايل «القرآن» في الأقسام الإسلامية → اختيار المستوى */
   document.addEventListener('click',function(ev){
     var t=ev.target.closest?ev.target.closest('#islSectionsRow [data-isl="quran"]'):null;
-    if(t) setTimeout(showChooser,60);
+    if(t) setTimeout(function(){ showMode('listen'); },60);
   },true);
   document.addEventListener('keydown',function(e){
     if(e.key!=='Escape') return;
@@ -69,7 +69,7 @@
   window.addEventListener('aq-lang',function(){ Array.prototype.slice.call(ch.children).forEach(function(b,i){ var m=MODES[i]; if(m) b.textContent=T(m[1],m[2]); }); });
   window.__qrChooser=showChooser; window.__qrShowMode=showMode;
   document.addEventListener('click',function(ev){ var t=ev.target.closest?ev.target.closest('#islSectionsRow [data-isl="plans"]'):null; if(t) setTimeout(function(){ showMode('plans'); },120); },true);
-  showChooser();
+  try{ showMode('listen'); }catch(e){ showChooser(); }
 
   /* ---------- خطط الحفظ: شاشة حقيقية ---------- */
   var host2=document.getElementById('qrPlans'); if(!host2) return;

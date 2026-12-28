@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-0232-dd9141";
+  var BUILD = "2026-12-28-0236-395106";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6494,6 +6494,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
             if(m){ m.hidden=false; var ms=document.getElementById("islSecMounts");
               if(ms) [].forEach.call(ms.children,function(x){ if(x!==m) x.hidden=true; }); }
             if(window.__islSel!=="adhkar"){ window.__islSel="adhkar"; try{ if(window.__islMark) window.__islMark("adhkar"); }catch(e){} }
+            /* #adhkar المباشر لازم يفتح panel-islamic — مش panel-quran (كان بيوصل بارتفاع صفر) */
+            try{ var _pi=document.getElementById("panel-islamic"), _pq=document.getElementById("panel-quran");
+              if(_pi){ _pi.hidden=false; } if(_pq){ _pq.hidden=true; } }catch(e){}
             if(location.hash!=="#adhkar") history.replaceState(null,"","#adhkar");
           }catch(e){}
           if(_tries>=12) clearInterval(_iv);
