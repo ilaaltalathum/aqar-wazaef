@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-28-2258-5a740f";
+  var BUILD = "2026-12-28-2313-2d677a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5778,6 +5778,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       /* الرقم المفرد (٥) بيتقري صفر على البلاطة الصغيرة — بنضيف وحدة صغيرة جنبه */
       var UNIT={housing:["إعلان","listings"],govjobs:["وظيفة","jobs"],courses:["كورس","courses"],initiatives:["مبادرة","initiatives"],health:["خدمة","services"],jewel:["قطعة","pieces"],shoes:["موديل","styles"]};
       var UNIT_PL={housing:"إعلانات",govjobs:"وظايف",courses:"كورسات",initiatives:"مبادرات",health:"خدمات",jewel:"قطع",shoes:"موديلات"};
+      /* الراديو: الرقم الكبير إجمالي الكتالوج، وجنبه «٧٤ في مصر · ١٨٥ دولة» — لازم بعد setCnt لأنه بيمسح أولاد cn */
+      var addRadioSub=function(){
+        if(k!=="radio"||typeof COUNTS.radio_eg!=="number") return;
+        var _sb=cn.querySelector(".ssub");
+        if(!_sb){ _sb=document.createElement("span"); _sb.className="ssub";
+          _sb.style.cssText="font-size:.5em;font-weight:700;opacity:.85;margin-inline-start:3px;white-space:nowrap"; }
+        _sb.textContent=(window.__isEn&&window.__isEn())?(COUNTS.radio_eg+" in Egypt · "+COUNTS.radio_countries+" countries"):(ar(COUNTS.radio_eg)+" في مصر · "+ar(COUNTS.radio_countries)+" دولة");
+        cn.appendChild(_sb);
+      };
       var setCnt=function(txt,unit){
         cn.textContent=String(txt);
         cn.style.whiteSpace="nowrap";
@@ -5785,16 +5794,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           u.style.cssText="font-size:.62em;font-weight:700;opacity:.85"; cn.appendChild(u); }
         /* نص بالكلمة أطول من رقم — بنصغّره شوية عشان البلاطة تفضل سطرين زي جيرانها */
         if(String(txt).length>5){ cn.style.fontSize=".72em"; }
+        try{ addRadioSub(); }catch(e){}
       };
-      /* الراديو: الرقم الكبير إجمالي الكتالوج، وتحته سطر صغير بيقول اللي في مصر وعدد الدول */
-      if(k==="radio"&&typeof COUNTS.radio_eg==="number"){
-        /* البلاطة overflow:hidden بارتفاع ثابت — السطر لازم يتحط جوه الإطار مش تحته */
-        var _sb=a.querySelector(".ssub");
-        if(!_sb){ _sb=document.createElement("span"); _sb.className="ssub";
-          _sb.style.cssText="font-size:.5em;font-weight:700;opacity:.85;margin-inline-start:3px;white-space:nowrap";
-          cn.appendChild(_sb); }
-        _sb.textContent=(window.__isEn&&window.__isEn())?(COUNTS.radio_eg+" in Egypt · "+COUNTS.radio_countries+" countries"):(ar(COUNTS.radio_eg)+" في مصر · "+ar(COUNTS.radio_countries)+" دولة");
-      }
       if(typeof n==="number"&&n===0){ cn.textContent=(window.__isEn())?"Empty":"فاضي"; return; }
       if(typeof n!=="number"||(n<=0&&k!=="fav")){
         /* آخر حل: رقم عدّاد التاب نفسه لو موجود */
