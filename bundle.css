@@ -3307,3 +3307,8 @@ body.wallmode main.wrap{min-height:0 !important}
   .filters .chips .chip,.filters .chips .rftab{flex:0 0 auto;max-width:100%;min-height:32px;height:auto;padding:5px 10px}
 }
 
+/* 2026-12-29: صف شيب الملابس سطر واحد أفقي بسكرول بدل wrap بارتفاع 132px
+   — الفلتر كانت ٤٦٨px وأول كارت ٨٤٧px. نفس نمط #dnFilters الموجود. */
+#ccFilters .ccr{max-height:none;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+#ccFilters .ccr>*{flex:0 0 auto}
+
