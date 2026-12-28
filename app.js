@@ -692,7 +692,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var im=document.createElement("img");
       im.width=400; im.height=300; im.decoding="async";
       im.loading="lazy"; im.fetchPriority=(i===0?"auto":"low");
-      var _small=String(src).replace("img/apt/","img/apt/s/");
+      var _nm=String(src).split("/").pop();
+      var _small=(window.SMALL_IMGS&&window.SMALL_IMGS[_nm])?String(src).replace("img/apt/","img/apt/s/"):src;
       if(_small!==src){ im.srcset=_small+" 400w, "+src+" 900w"; im.sizes="(max-width:420px) 92vw, 320px"; im.src=_small; }
       else { im.src=src; }
       if(i>0) im.className="lazyimg";
