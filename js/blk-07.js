@@ -925,12 +925,12 @@
         if(cb){ nm=String(cb.textContent||"").split("—")[0].replace(/\s*\([^)]*\)\s*$/,"").trim() || key.replace(/_/g," "); }
         else nm=key.replace(/_/g," ");
       }
-      if(m) m.textContent=nm+" · "+ar(n)+" ذكر";
+      if(m) m.textContent=nm+" · "+String(n).replace(/[0-9]/g,function(x){return "٠١٢٣٤٥٦٧٨٩"[+x];})+" ذكر";
     }
     function mk(key,label,n){
       var b=document.createElement("button"); b.type="button"; b.className="chip"; b.setAttribute("role","tab");
       b.setAttribute("data-sec",key); b.style.whiteSpace="nowrap";
-      b.textContent=label+(n!=null?(" ("+ar(n)+")"):"");   /* عربي من أول frame */
+      b.textContent=label+(n!=null?(" ("+String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];})+")"):"");   /* عربي من أول frame — بدون ar() */
       b.onclick=function(){ show(key); };
       bar.appendChild(b); return b;
     }
