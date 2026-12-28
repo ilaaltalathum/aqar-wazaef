@@ -15,7 +15,9 @@
       var s = String(u && u.url ? u.url : u);
       if(!/\.json/i.test(s)) return false;
       if(/counts\.json|version\.json|ticker\.json|sections\.json|meta\.json|gold|fx\.json|currencies|fuel\.json|i18n\.json|top\.json|breaking\.json/i.test(s)) return false;
-      for(var i=0;i<DEFER.length;i++){ if(DEFER[i].test(s)) return true; }
+      /* المسارات النسبية زي "history.json" مفيهاش سلاش — بنطابق على آخر مقطع كمان */
+      var tail = '/' + String(s).split('?')[0].split('/').pop();
+      for(var i=0;i<DEFER.length;i++){ if(DEFER[i].test(s) || DEFER[i].test(tail)) return true; }
       return false;
     }catch(e){ return false; }
   }
