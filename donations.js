@@ -169,21 +169,36 @@
     }
   }
   var LOADING=false;
-  function load(){
-    if(LOADED) return Promise.resolve();
-    if(LOADING) return Promise.resolve();
-    LOADING=true;
+  /* الملف الكامل ٨٨٠ كيلو — بنرسم أول صفحة من ملف صغير، والباقي بيوصل في الخلفية */
+  function loadFull(){
     var b=encodeURIComponent(document.documentElement.getAttribute('data-build')||'');
     return fetch('donations/donations.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){ if(!j) throw 0;
         try{ var _dw=(j.meta&&j.meta.dw_domains)||[]; var _hid=0;
-          /* dok:false = الموقع وقع — الجهة تفضل معروضة ومعاها «الموقع مش متاح» */
           j.entities=(j.entities||[]).filter(function(e){ return true; });
           try{ j.entities.forEach(function(e){ if(e.cc&&e.co&&!CO_CC[e.co]) CO_CC[e.co]=e.cc; }); }catch(e){}
           window.__dnHidden=_hid; }catch(_x){}
         LOADING=false; DATA=j; LOADED=true; render();
         try{ var t=document.querySelector('.stile[data-skey="donations"] .scnt'); if(t) t.textContent=String(j.entities.length); }catch(e){} })
-      .catch(function(){ LOADING=false; var h=document.getElementById('dnBody'); if(h) h.innerHTML='<div class="empty">'+(isEn()?'Donations data is loading…':'بيانات التبرعات بتحمّل…')+'</div>'; });
+      .catch(function(){ LOADING=false; var h=document.getElementById('dnBody'); if(h) h.innerHTML='<div class="empty">'+(isEn()?'Donations data is loading…':'بيان\u0627\u062a التبرعات مش راضية تتحمّل — جرّب تحديث')+'</div>'; });
+  }
+  function load(){
+    if(LOADED) return Promise.resolve();
+    if(LOADING) return Promise.resolve();
+    LOADING=true;
+    var h0=document.getElementById('dnBody');
+    if(h0 && !(h0.innerText||'').trim()) h0.innerHTML='<div class="empty">'+(isEn()?'Loading donations…':'بيتحمّل التبرعات…')+'</div>';
+    var b=encodeURIComponent(document.documentElement.getAttribute('data-build')||'');
+    return fetch('donations/first.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){
+        if(!j || !j.entities || !j.entities.length){ LOADING=false; return loadFull(); }
+        DATA=j; LOADED=true; LOADING=false; render();
+        try{ var tot=(j.meta&&j.meta.counts&&j.meta.counts.entities)||j.entities.length;
+             var t=document.querySelector('.stile[data-skey="donations"] .scnt'); if(t) t.textContent=String(tot); }catch(e){}
+        fetch('donations/donations.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
+          .then(function(fj){ if(fj && fj.entities && fj.entities.length){ DATA=fj; render(); } }).catch(function(){});
+      })
+      .catch(function(){ LOADING=false; return loadFull(); });
   }
   document.querySelectorAll('.tab[data-tab="donations"]').forEach(function(t){ t.addEventListener('click',load); });
   window.addEventListener('aq-lang',function(){ if(LOADED) render(); });

@@ -107,6 +107,13 @@ try:
             _cc = {e.get('cc') for e in _ents if e.get('cc')}
             if _cc:
                 _c['donations_countries'] = len(_cc)
+            # صفحة أولى صغيرة (٦٠ جهة) عشان قسم التبرعات يفتح بسرعة بدل ما يستنى ٨٨٠ كيلو
+            try:
+                _first = {'meta': _d.get('meta') or {}, 'entities': _ents[:60]}
+                io.open('donations/first.json', 'w', encoding='utf-8').write(
+                    json.dumps(_first, ensure_ascii=False, separators=(',', ':')))
+            except Exception as _fe:
+                print('donations first page skipped:', _fe)
     except Exception:
         pass
     try:
