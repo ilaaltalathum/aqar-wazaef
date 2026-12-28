@@ -1017,11 +1017,12 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
     var map={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','٬':'','،':''};
     [].slice.call(document.querySelectorAll('.chip,.tvchip,.fxchip,.qr-chip')).forEach(function(c){
       if(c.style.display==='none') return;
+      if(c.dataset&&c.dataset.hz==='1') return;
       var t=(c.textContent||'').trim();
       var m=t.match(/([٠-٩0-9][٠-٩0-9٬]*)\s*$/);
       if(!m) return;
       var n=parseInt(m[1].replace(/[٠-٩٬]/g,function(d){return map[d];}),10);
-      if(n===0) c.style.setProperty('display','none','important');
+      if(n===0){ c.style.setProperty('display','none','important'); try{ c.dataset.hz='1'; }catch(e){} }
     });
   }
   window.__hideZeroChips=hideZeroChips;
@@ -1029,6 +1030,7 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
   var AR2L={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','٬':''};
   function fixChips(){
     [].slice.call(document.querySelectorAll('.chip,.tvchip')).forEach(function(c){
+      if(c.dataset&&c.dataset.fx===c.textContent) return;   /* اتظبطت خلاص — متتلمسش تاني */
       var t=(c.textContent||'').trim(); if(!t) return;
       var dL=c.getAttribute&&c.getAttribute('data-label'), dC=c.getAttribute&&c.getAttribute('data-count');
       var name, num;
@@ -1053,7 +1055,8 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
       }
       var want=name+' · '+num;
       if(t!==want) c.textContent=want;
-      try{ c.setAttribute('dir','auto'); }catch(e){}
+      if(!c.getAttribute||c.getAttribute('dir')!=='auto'){ try{ c.setAttribute('dir','auto'); }catch(e){} }
+      try{ c.dataset.fx=want; }catch(e){}
     });
   }
   window.__fixChips=fixChips;
@@ -1069,14 +1072,8 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
     }
     if(document.readyState!=='loading') attach(); else document.addEventListener('DOMContentLoaded',attach);
   })();
-  /* الشرائح بتترسم بعد التحميل (داتا العروض بتوصل متأخر) — بنعيد التطبيق فترة مش مرة واحدة */
+  /* الشرائح بتترسم بعد التحميل (داتا العروض بتوصل متأخر) — ٣ محاولات بس، مش ٤٥ لفة setInterval */
   (function(){
-    var ticks=0;
-    var iv=setInterval(function(){
-      ticks++;
-      try{ hideBuild(); hideZeroChips(); fixChips(); }catch(e){}
-      if(ticks>45) clearInterval(iv);
-    },900);
     [300,1200,2600].forEach(function(ms){ setTimeout(function(){ try{ hideBuild(); hideZeroChips(); fixChips(); }catch(e){} },ms); });
   })();
   [1200,2600,4500].forEach(function(ms){ setTimeout(sweep,ms); });
