@@ -12,14 +12,19 @@
   var AUDIOBASE="https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/audio/hadith/";
   /* الصوت: aqar-assets الأول (الملفات الجديدة هناك)، ولو ٤٠٤ نرجع للمسار المحلي — والنتيجة تتكاش لكل ملف */
   var __AUDCACHE={};
+  /* 2026-12-29: الصوت بقى على Hugging Face (الريبو قرب من حده). الترتيب: HF ← aqar-assets ← المحلي.
+     HF مسطّح (اسم الملف بس)، والاتنين التانيين بمسار bukhari/. */
+  var HFBASE="https://huggingface.co/datasets/ilaaltalathum/aqar-wazaef-hadith-audio/resolve/main/";
   function pickAudio(file, cb){
     var key=String(CURBOOK||"")+"/"+String(file||"");
     if(__AUDCACHE[key]){ cb(__AUDCACHE[key]); return; }
     var local="audio/hadith/bukhari/"+file;
+    var hf=HFBASE+encodeURIComponent(String(file||""));
     var remote=AUDIOBASE+key;
+    var head=function(u){ return fetch(u,{method:"HEAD",cache:"force-cache"}).then(function(r){ return (r&&r.ok)?u:null; }).catch(function(){ return null; }); };
     try{
-      fetch(remote,{method:"HEAD",cache:"force-cache"}).then(function(r){
-        var u=r&&r.ok?remote:local; __AUDCACHE[key]=u; cb(u);
+      head(hf).then(function(u){ return u||head(remote); }).then(function(u){
+        var pick=u||local; __AUDCACHE[key]=pick; cb(pick);
       }).catch(function(){ __AUDCACHE[key]=local; cb(local); });
     }catch(e){ cb(local); }
   }
