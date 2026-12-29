@@ -248,6 +248,15 @@
   window.AQ_ADH_QURAN=function(){ try{ openQuran(); }catch(e){} };
   function build(){
     panel=$("panel-islamic"); if(!panel) return;
+    /* ٢٠٢٦-١٢-٢٩: المستمع كان بيتـربط في آخر build()، وbuild() بتخرج بدري لو المحتوى مبني
+       → زرار «الأذكار» في #islSectionsRow كان ميت (onclick=null). الربط بقى قبل أي return. */
+    if(!panel.__admBound){
+      panel.__admBound=1;
+      panel.addEventListener("click",function(e){
+        var b=e.target.closest?e.target.closest("[data-adm]"):null; if(!b) return;
+        if(b.getAttribute("data-adm")==="a") openAdhkar(); else openQuran();
+      });
+    }
     var pre=$("adWrap");
     if(pre && pre.childElementCount) return; /* مبني بالفعل */
     if(!pre && $("adSwitch")) return;
