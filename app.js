@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2022-147524";
+  var BUILD = "2026-12-29-2027-a26612";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1085,10 +1085,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(list.length>CAP){
       var more=el("button","pbtn",(window.__isEn()?"Show more (+":"شوف المزيد (+")+fmt(Math.min(24,list.length-CAP))+")");
       more.type="button"; more.id="aptMoreBtn"; more.style.cssText="display:block;margin:10px auto 16px";
-      more.onclick=function(){ state.aptShown=Math.min((state.aptShown||24)+24,120); renderApts(); };
+      more.onclick=function(){ state.aptShown=(state.aptShown||24)+24; /* 2026-12-29: كان سقف ١٢٠ على ١١٥٨ شقة — «المزيد» مكانش بيوصل للكل */ renderApts(); };
       box.appendChild(more);
       if(window.IntersectionObserver && !state.aptIO){
-        state.aptIO=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ state.aptShown=Math.min((state.aptShown||24)+24,120); renderApts(); } }); },{rootMargin:"300px"});
+        state.aptIO=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ state.aptShown=(state.aptShown||24)+24; /* 2026-12-29: كان سقف ١٢٠ على ١١٥٨ شقة — «المزيد» مكانش بيوصل للكل */ renderApts(); } }); },{rootMargin:"300px"});
       }
       if(state.aptIO) state.aptIO.observe(more);
     }
