@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1503-91303b";
+  var BUILD = "2026-12-29-1520-831fb2";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3055,11 +3055,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           return hs.map(function(h){ return NM[h]||h; }).join(" + ");
         }catch(e){ return null; }
       })();
-      metaLine("fxMeta", (fj&&fj.as_of)?fj.as_of:j.as_of, _fxLabel, null);
+      /* ٢٠٢٦-١٢-٢٩: التحذير والتاريخ كانوا من fx.json حتى لو currencies.json أحدث (١٤:٥٠ مقابل ٠٨:٥٠)
+         → رقم صح وتحذير قديم جنبه. الأحدث هو اللي يحكم، وfx.json احتياطي بس. */
+      var _primary=(j&&j.as_of)?j:(fj||null);
+      metaLine("fxMeta", (_primary&&_primary.as_of)?_primary.as_of:j.as_of, _fxLabel, null);
       try{
         var _st=$("fxStale");
         if(_st){
-          if(fj && fj.stale_warning && fj.as_of){
+          if(_primary && _primary.stale_warning && _primary.as_of){
             _st.hidden=false;
             _st.textContent=((window.__isEn&&window.__isEn())?("\u26a0 These figures are not current — last update from source: "):("\u26a0 الأرقام دي مش محدّثة دلوقتي — آخر تحديث من المصدر: "))+seenLabel(fj.as_of);
           } else { _st.hidden=true; _st.textContent=""; }
