@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1957-85e15e";
+  var BUILD = "2026-12-29-2005-a1a96b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2502,6 +2502,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
          بين فلترين ذكيين ما يبقاش نفس البصمة */
       var sm=""; try{ if(state.offSmart) sm=Object.keys(state.offSmart).filter(function(k){return state.offSmart[k];}).sort().join(","); }catch(e){}
       parts.push("sm:"+sm);
+      /* 2026-12-29: «المزيد» كانت بتزوّد السقف والبصمة ما بتتغيّرش → renderOffers كانت بترجع
+         من أول سطر (نفس البصمة + فيه كارت) فالزيادة ما كانتش بتوصل للشاشة أبدًا. */
+      parts.push("show:"+(window.__offShowExtra||0)+":"+(state.offShow||24));
       parts.push(st.length,n);
       return parts.join("|");
     }catch(e){ return "x"+Date.now(); }
