@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1727-c400ba";
+  var BUILD = "2026-12-29-1730-7953cd";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2680,7 +2680,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           /* 2026-12-29 (parent's rule): «N من M» is only honest when «المزيد» can reach M. It cannot — it pages
              the loaded list — so the badge describes what is drawn: «N صف», no promise. */
           var _drawn=offsAll.slice().sort(byCompleteness).sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount).length;
-          _bdgEl.textContent=String(_drawn)+(window.__isEn()?" rows":" صف"); }
+          if(_drawn>0) _bdgEl.textContent=String(_drawn)+(window.__isEn()?" rows":" صف"); else _bdgEl.hidden=true; }
+        else { _bdgEl.hidden=true; /* 2026-12-29: refs-only store cards draw no rows; the refcard below carries «N صف» */ }
         var stats=el("div","meta");
         var nums=offsAll.map(function(o){return o.price;}).filter(function(p){return typeof p==="number" && isFinite(p) && p>0;});
         var cheapest = nums.length ? Math.min.apply(null,nums) : null;
