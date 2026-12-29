@@ -253,5 +253,28 @@ try:
     if _ap: out['apt_pages'] = len(_ap)
 except Exception:
     pass
+# 2026-12-29: أرقام قسم الشقق (بيع/إيجار × نوع) من الفهرس نفسه — مش من الصفحات المحمّلة.
+#   كانت الشيبـس والعدّاد بيتحسبوا من اللي وصل، فكل تحميل كان بيطلع رقم مختلف.
+try:
+    _ai = L('apt/index.json') or {}
+    _arows = _ai.get('items') or []
+    if _arows:
+        from collections import Counter as _C
+        _d = _C(); _dk = _C()
+        for _r in _arows:
+            _dd = str(_r.get('deal') or ''); _kk = str(_r.get('kind') or 'apartment')
+            # نفس قاعدة الاستبعاد اللي في الواجهة: سعر مستحيل مايتعدّش
+            try:
+                _pp = float(_r.get('price') or 0)
+            except Exception:
+                _pp = 0
+            if _pp and ((_dd == 'sale' and _pp >= 1000000000) or (_dd == 'rent' and _pp >= 5000000)):
+                continue
+            _d[_dd] += 1; _dk[_dd + '|' + _kk] += 1
+        out['apts_total'] = len(_arows)
+        out['apts_by_deal'] = dict(_d)
+        out['apts_by_deal_kind'] = dict(_dk)
+except Exception as _ae:
+    print('apt counts skipped:', _ae)
 io.open('counts.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
 print(json.dumps(out, ensure_ascii=False))

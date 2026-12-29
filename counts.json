@@ -450,5 +450,24 @@
  "clothes_stores": 45,
  "clothes_delivery": 11,
  "offers_products": 30876,
- "offers_cat_clothes": 31388
+ "offers_cat_clothes": 31388,
+ "apts_total": 2229,
+ "apts_by_deal": {
+  "sale": 1603,
+  "rent": 626
+ },
+ "apts_by_deal_kind": {
+  "sale|apartment": 1151,
+  "rent|apartment": 377,
+  "rent|land": 4,
+  "rent|shop": 187,
+  "sale|land": 138,
+  "sale|shop": 296,
+  "rent|factory": 29,
+  "rent|warehouse": 29,
+  "sale|factory": 9,
+  "sale|warehouse": 3,
+  "sale|cemetery": 5,
+  "sale|garage": 1
+ }
 }

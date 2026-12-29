@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2221-15381f";
+  var BUILD = "2026-12-29-2226-194bda";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1050,8 +1050,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           fil2.insertBefore(dhost, host);
         }
         var _cur=(state.aptDeal||"sale");
+        /* 2026-12-29: من COUNTS (الفهرس) مش من الصفحات المحمّلة — كانت بتطلع أرقام مختلفة كل تحميل */
         var _cSale=0,_cRent=0;
-        all.forEach(function(r){ var d=String(r.deal||""); if(d==="sale") _cSale++; else if(d==="rent") _cRent++; });
+        try{ if(window.COUNTS&&COUNTS.apts_by_deal){ _cSale=COUNTS.apts_by_deal.sale||0; _cRent=COUNTS.apts_by_deal.rent||0; } }catch(e){}
+        if(!_cSale&&!_cRent){ all.forEach(function(r){ var d=String(r.deal||""); if(d==="sale") _cSale++; else if(d==="rent") _cRent++; }); }
         var _defs=[{k:"sale",l:"للبيع",e:"For sale",n:_cSale},{k:"rent",l:"للإيجار",e:"For rent",n:_cRent},{k:"all",l:"الكل",e:"All",n:_cSale+_cRent}];
         dhost.innerHTML="";
         _defs.forEach(function(d){
@@ -1136,6 +1138,17 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         try{
           var _dl=(state.aptDeal||"sale"), _ak=(state.aptKind||"apartment");
           if(_dl==="all"&&_ak==="all") return 0;
+          try{
+            if(window.COUNTS&&COUNTS.apts_by_deal_kind){
+              if(_dl==="all"||_ak==="all"){
+                if(_ak==="all"&&COUNTS.apts_by_deal&&COUNTS.apts_by_deal[_dl]!=null) return COUNTS.apts_by_deal[_dl];
+                if(_dl==="all"&&window.COUNTS.apts_by_kind&&COUNTS.apts_by_kind[_ak]!=null) return COUNTS.apts_by_kind[_ak];
+              } else {
+                var _v=COUNTS.apts_by_deal_kind[_dl+"|"+_ak];
+                if(_v!=null) return _v;
+              }
+            }
+          }catch(e){}
           return (state.data.apartments||[]).filter(function(r){
             if(_dl!=="all" && String(r.deal||"")!==_dl) return false;
             if(_ak!=="all" && String(r.kind||"apartment")!==_ak) return false;
