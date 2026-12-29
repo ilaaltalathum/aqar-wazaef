@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2128-6e21eb";
+  var BUILD = "2026-12-29-2133-811dae";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1085,7 +1085,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     try{
       var _PRIM={"دوبيزل":1,"dubizzle":1};
       var _isPrim=function(r){ return !!_PRIM[String(r&&r.source||"").trim()]; };
-      if((!state.sort||state.sort==="new") && list.some(function(r){ return !_isPrim(r); })){
+      /* مش مربوطة بترتيب معيّن: القاعدة إنهم يبانوا في أول شاشة دايمًا (كانت متقيّدة بـ"new" والترتيب الافتراضي price-asc فما كانتش بتشتغل) */
+      if(list.some(function(r){ return !_isPrim(r); })){
         var _oth=list.filter(function(r){ return !_isPrim(r); });
         var _rst=list.filter(function(r){ return _isPrim(r); });
         _oth.sort(function(x,y){ var px=Number(x.price||0)||1e18, py=Number(y.price||0)||1e18; return px-py; });
