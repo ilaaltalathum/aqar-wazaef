@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1520-831fb2";
+  var BUILD = "2026-12-29-1536-a16bbc";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2769,14 +2769,17 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     return d.toLocaleTimeString("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit"});
   }
   var lastSig=null;
+  /* ٢٠٢٦-١٢-٢٩: الفوتر كان بيعرض apartments_updated (٢٨ ديسمبر ١٠:٤٠ م) كأنه «آخر تحديث للبيانات»
+     بينما البيلد النهاردة ٣:٣٥ م — رقمين لنفس الحاجة على نفس الشاشة. المصدر الوحيد بقى وقت البيلد. */
+  function buildStampISO(){
+    var b=window.BUILD||document.documentElement.getAttribute("data-build")||"";
+    var m=/^(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})/.exec(String(b));
+    return m? (m[1]+"-"+m[2]+"-"+m[3]+"T"+m[4]+":"+m[5]+":00+02:00") : null;
+  }
   function setStamp(){
-    var d=state.data||{};
-    var parts=[];
-    if(d.apartments_updated) parts.push("الشقق: "+dateLabel(d.apartments_updated));
-    if(d.jobs_updated) parts.push("الوظايف: "+dateLabel(d.jobs_updated));
-    var txt="آخر تحديث للبيانات — "+(parts.join(" · ")||"—");
-    var shortTxt=(window.__isEn()?"Data last updated: ":"آخر تحديث للبيانات: ")+(d.apartments_updated?dateLabel(d.apartments_updated):"—");
-    var st=$("stamp"); st.textContent=shortTxt; st.title=txt;
+    var iso=buildStampISO();
+    var txt=(window.__isEn()?"Data last updated: ":"آخر تحديث للبيانات: ")+(iso?dateLabel(iso):"—");
+    var st=$("stamp"); if(st){ st.textContent=txt; st.title=txt; }
     var fs=$("footStamp"); if(fs){ fs.textContent=txt; }
   }
   function setChecked(ok, changed){
