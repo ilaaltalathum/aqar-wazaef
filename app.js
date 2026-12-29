@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-0527-cc7383";
+  var BUILD = "2026-12-29-0542-8995a0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6350,7 +6350,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         box.innerHTML='<div class="empty">بندوّر في '+fmt((MED_META&&MED_META.count)||0)+' صنف… (أول مرة بس)</div>';
         if(!MED_IDX_P){
           var _cck=(MED_CC||"EG").toLowerCase();
-          MED_IDX_P=fetch(medU("med/"+_cck+"/medicines-index.json"),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+          /* 2026-12-29: فهرس البحث بقى النسخة الخفيفة (بدون ٧ أعمدة الكود مش بيقراها) — ٦٫٣٨ → ٥٫٠٠ ميجا في الميموري.
+             لو النسخة الخفيفة مش موجودة (دولة تانية) بنرجع للفهرس الكامل زي الأول. */
+          MED_IDX_P=fetch(medU("med/"+_cck+"/medicines-index-lite.json"),{cache:"no-store"}).then(function(r){
+            if(r.ok) return r.json();
+            return fetch(medU("med/"+_cck+"/medicines-index.json"),{cache:"no-store"}).then(function(r2){ if(!r2.ok) throw new Error("HTTP "+r2.status); return r2.json(); });
+          })
             .then(function(j){ MED_IDX=j; MED_IDX_BY[_cck]=j; MED_IDX_P=null; return j; }).catch(function(e){ MED_IDX_P=null; throw e; });
         }
         MED_IDX_P.then(function(){ renderMed(); }).catch(function(){ MED_ERR="مش قادرين نحمّل فهرس الأدوية."; renderMed(); });
