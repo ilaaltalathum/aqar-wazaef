@@ -183,6 +183,11 @@ try:
             _c['offers_categories'] = _cats
             _c['offers_categories_merged'] = dict(sorted(_merged.items(), key=lambda kv: -kv[1]['rows']))
             _c['offers_rows'] = _rows
+            # ٢٠٢٦-١٢-٢٩: offers كان رقم تالت مالوش أصل (٣٠٦٧٤). بقى = مجموع المنتجات المدمجة.
+            _prod_sum = sum(v.get('products', 0) for v in _c.get('offers_categories_merged', {}).values())
+            if _prod_sum:
+                _c['offers_products'] = _prod_sum
+                _c['offers'] = _prod_sum
             _c['offers_stores'] = len([x for x in (_oi.get('stores') or []) if x.get('file')])
             if _oi.get('total') != _rows:
                 _oi['total'] = _rows
@@ -211,6 +216,9 @@ try:
                 (lambda: (json.load(io.open('offers/search/index.json', encoding='utf-8')).get('total')))()))
             if _cat_sum != _c['offers_rows']:
                 print('BUILD WARNING offers counts mismatch: categories %d != rows %d' % (_cat_sum, _c['offers_rows']))
+            if _c.get('offers') != _c.get('offers_products'):
+                print('BUILD WARNING offers != offers_products (%s vs %s)' % (_c.get('offers'), _c.get('offers_products')))
+            print('BUILD offers: products=%s rows=%s stores=%s' % (_c.get('offers'), _c.get('offers_rows'), _c.get('offers_stores')))
     except Exception as _oe:
         print('offers counts derive skipped:', _oe)
     # counts.json لازم يتكتب كمان — الأرقام المشتقة (تبرعات/ملابس) كانت بتتحسب وبتتنسى

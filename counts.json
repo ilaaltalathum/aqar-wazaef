@@ -1,5 +1,5 @@
 {
- "offers": 30674,
+ "offers": 30876,
  "offers_rows": 38840,
  "offers_categories": {
   "ألبان وأجبان": 622,
@@ -448,5 +448,6 @@
  "donations_site_down": 11,
  "donations_with_cases": 1,
  "donations_cases": 24,
- "donations_cases_total_egp": 595665
+ "donations_cases_total_egp": 595665,
+ "offers_products": 30876
 }
