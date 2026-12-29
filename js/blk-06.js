@@ -25,7 +25,7 @@
   var AUD={}, AUDIOEL=null, PLAYING=null;
   function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-  function getJson(u){ return new Promise(function(res,rej){ var x=new XMLHttpRequest(); x.open("GET",u,true); x.responseType="json";
+  function getJson(u){ u=u+(u.indexOf("?")>-1?"&":"?")+"v="+((window.BUILD||document.documentElement.getAttribute("data-build")||"")||Date.now()); return new Promise(function(res,rej){ var x=new XMLHttpRequest(); x.open("GET",u,true); x.responseType="json";
     x.onload=function(){ if(x.status>=200&&x.status<300&&x.response) res(x.response); else rej(new Error("http "+x.status)); };
     x.onerror=function(){ rej(new Error("network")); }; x.send(); }); }
   var GAR={sahih:"صحيح",hasan:"حسن",daif:"ضعيف",unknown:"غير محدَّد"};
