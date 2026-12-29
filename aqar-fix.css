@@ -566,3 +566,6 @@ html[data-theme="dark"] .dncopy{background:#1a2029;color:#7fe3d2;border-color:#2
   #prayerBar{min-height:55px}
   .tabsfade{min-height:50px}
 }
+
+/* 2026-12-29: لینک مباشر لتاب — الحيط يتشال من أول frame بدل ما يظهر ويتشال (كان إزاحة 654px) */
+html[data-boot-tab] #swall{display:none !important}
