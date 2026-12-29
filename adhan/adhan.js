@@ -402,7 +402,9 @@
   + "#adhanSet .swwrap{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.84rem;font-weight:900;color:var(--ink);cursor:pointer}";
   function buildSettings(){
     if(document.getElementById("adhanSet")) return;
-    var panel=document.getElementById("panel-islamic");
+    /* 2026-12-29: كان بيتبني جوه «إسلامي» وبعدين blk-06 بتنقله لتاب «الأذان» بعد 500ms —
+       النقل ده كان بيطيّر ٦٥٤px من الصفحة (CLS ٠٫٦٦). بنبنيه في بيته النهائي من الأول. */
+    var panel=document.getElementById("panel-adhan")||document.getElementById("panel-islamic");
     if(!panel) return;
     if(!document.getElementById("adhanSetCss")){
       var st=document.createElement("style"); st.id="adhanSetCss"; st.textContent=SETCSS;
