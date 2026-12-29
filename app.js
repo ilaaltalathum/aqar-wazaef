@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1621-84cdd5";
+  var BUILD = "2026-12-29-1622-fe84ae";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6455,9 +6455,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var nq=norm(q).replace(/[\u0660-\u0669]/g,function(d){ return String(d.charCodeAt(0)-0x0660); }).replace(/[\u06F0-\u06F9]/g,function(d){ return String(d.charCodeAt(0)-0x06F0); });
       /* ٢٠٢٦-١٢-٢٩: البحث العربي كان بيقارن حرفيًا — «بنادول» مش بتلاقي «بانادول» و«نوروفين» مش «نيوروفين».
          arSkeleton بيشيل حروف العلة الطويلة والتشكيل ويوحّد الهمزات، ويتطبّق على الاستعلام والاسم. */
-      var _sk=arSkeleton(q);
-      /* حارس التضخّم: «اوكي» → مفتاح «ك» (حرف واحد) كان بيطابق ٣٬٥٣٦ صنف. المفتاح لازم ≥٣ حروف. */
-      if(_sk.length<3) _sk="";
+      /* ٢٠٢٦-١٢-٢٩: اتقفل — القياس أثبت إن شيل حروف العلة بيخلط أدوية مختلفة
+         (انتينال→فنتانيل · اوميبرازول→إيسوميبرازول · اسبرين→ميسبورين · لوسك→نيسكول · كتافاست→أكتيفاست · اموكسيل→ماكسيل).
+         البحث رجع حرفي بحت لحد ما توصل خريطة aliases من وكيل الأدوية. */
+      var _sk="";
       rows=medRows(MED_IDX).filter(function(it){
         if(norm(it.name_ar).indexOf(nq)>=0 || norm(it.name_en).indexOf(nq)>=0 || norm(it.active).indexOf(nq)>=0 || norm(it.company).indexOf(nq)>=0) return true;
         if(!_sk) return false;
