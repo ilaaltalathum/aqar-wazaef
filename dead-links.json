@@ -1,1 +1,84 @@
-{"v":1,"note":"روابط اتفحصت وطلعت ميتة — الزرار بيتشال والكارت بيفضل","dead":[{"url":"https://www.dubizzle.com.eg/ad/%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%83-%D8%A8%D8%AF%D9%88%D9%86-%D8%B9%D9%85%D9%88%D9%84%D9%87-%D8%B4%D9%82%D9%87-%D9%85%D9%81%D8%B1%D9%88%D8%B4%D9%87-%D9%84%D9%84%D8%A7%D9%8A%D8%AC%D8%A7%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85%D9%8A-%D9%84%D9%84%D8%B9%D9%84%D8%a7%D8%aa-ID199269387.html","why":"404 - دوبيزل /notfound","tab":"apts","checked":"2026-12-25"},{"url":"https://www.digilians.gov.eg/","why":"بيفتح ٢٠٠ بس الصفحة فاضية","tab":"initiatives","checked":"2026-12-25"},{"url":"https://www.aleqaria.com.eg/post/details/362795/","why":"404 — أليك ريا","tab":"housing","checked":"2026-12-26"}]}
+{
+ "v": 1,
+ "note": "روابط اتفحصت وطلعت ميتة — الزرار بيتشال والكارت بيفضل",
+ "dead": [
+  {
+   "url": "https://www.dubizzle.com.eg/ad/%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%83-%D8%A8%D8%AF%D9%88%D9%86-%D8%B9%D9%85%D9%88%D9%84%D9%87-%D8%B4%D9%82%D9%87-%D9%85%D9%81%D8%B1%D9%88%D8%B4%D9%87-%D9%84%D9%84%D8%A7%D9%8A%D8%AC%D8%A7%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85%D9%8A-%D9%84%D9%84%D8%B9%D9%84%D8%a7%D8%aa-ID199269387.html",
+   "why": "404 - دوبيزل /notfound",
+   "tab": "apts",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://www.digilians.gov.eg/",
+   "why": "بيفتح ٢٠٠ بس الصفحة فاضية",
+   "tab": "initiatives",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://www.aleqaria.com.eg/post/details/362795/",
+   "why": "404 — أليك ريا",
+   "tab": "housing",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://remotive.com/remote/jobs/all-others/oracle-erp-cloud-consultant-6627791",
+   "why": "404 - remotive",
+   "tab": "jobs",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://remotive.com/remote/jobs/software-development/oracle-ebs-technical-lead-6392682",
+   "why": "404 - remotive",
+   "tab": "jobs",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://youtube.com/user/alrahmahTvChannel",
+   "why": "404 - youtube channel",
+   "tab": "tv",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8",
+   "why": "404 - myco stream",
+   "tab": "tv",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://qurango.net/radio",
+   "why": "404 - qurango radio",
+   "tab": "radio",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://www.3yoontv.com/",
+   "why": "DNS - 3yoontv",
+   "tab": "tv",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://etc-tv.com/",
+   "why": "DNS - etc-tv",
+   "tab": "tv",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://old.57357.org/ar/category/%d8%a7%d9%84%d8%a3%d8%b3%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d8%b4%d8%a7%d8%a6%d8%b9%d8%a9/%d8%a8%d9%86%d9%83-%d8%a7%d9%84%d8%af%d9%85/",
+   "why": "DNS - old.57357",
+   "tab": "health",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "http://www.liveradiu.com/2018/04/amr-diab-fm-live-radio.html",
+   "why": "DNS - liveradiu",
+   "tab": "radio",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "http://www.liveradiu.com/2018/04/amr-diab-fm-live-radio.htmle",
+   "why": "DNS - liveradiu (path b)",
+   "tab": "radio",
+   "checked": "2026-12-29"
+  }
+ ]
+}
