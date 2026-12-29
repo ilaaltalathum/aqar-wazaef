@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "stores": [
   {
    "name": "نون",
@@ -11,7 +11,10 @@
    "url": "https://www.noon.com/egypt-ar/",
    "verifiedCount": 2447,
    "missingLinks": 485,
-   "lastRefresh": "2026-12-24"
+   "lastRefresh": "2026-12-24",
+   "delivers": true,
+   "dfee": "مش منشور — بيتحدد وقت الطلب",
+   "deliveryEvidence": "https://www.noon.com/egypt-en/ — «We deliver to Cairo, Giza, and all other cities across Egypt» (اتقري ٢٩ ديسمبر ٢٠٢٦)"
   },
   {
    "name": "نون مينتس — ٢٠ دقيقة",
@@ -23,7 +26,10 @@
    "url": "https://www.noon.com/egypt-ar/",
    "verifiedCount": 1538,
    "missingLinks": 542,
-   "lastRefresh": "2026-12-24"
+   "lastRefresh": "2026-12-24",
+   "delivers": null,
+   "dfee": "مش منشور",
+   "deliveryEvidence": "التغطية على مستوى دارك ستور لكل حي؛ الموقع مش بينشر قائمة أحياء — محتاج عنوان"
   },
   {
    "name": "كارفور",
@@ -35,7 +41,10 @@
    "url": "https://www.carrefour.com.eg/",
    "verifiedCount": 566,
    "missingLinks": 117,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-23",
+   "delivers": null,
+   "dfee": "مش منشور",
+   "deliveryEvidence": "مركز المساعدة (topics/236, articleId=4606) فيه أسئلة الشحن والرسوم بس مفيش قائمة مناطق؛ التغطية بتتحدد بعد إدخال العنوان — محتاج عنوان/حساب وده ممنوع"
   },
   {
    "name": "كازيون",
@@ -73,7 +82,10 @@
    "url": "https://2b.com.eg/ar/",
    "verifiedCount": 296,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-23",
+   "delivers": true,
+   "dfee": "مجاني فوق ٥٠٠ ج.م — غير كده بيتحسب وقت الطلب",
+   "deliveryEvidence": "https://2b.com.eg/ar/delivery — «القاهرة والجيزة» تسليم ١–٣ أيام عمل (اتقري ٢٩ ديسمبر ٢٠٢٦)"
   },
   {
    "name": "بريدفاست",
@@ -115,7 +127,10 @@
    "url": "https://www.jumia.com.eg/",
    "verifiedCount": 474,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-23",
+   "delivers": null,
+   "dfee": "مش منشور",
+   "deliveryEvidence": "صفحة الشحن الرسمية /ar/sp-shipping/ بترجع 404؛ صفحة التوصيل في نفس اليوم بتقول التغطية بتتأكد من صفحة المنتج — مفيش قائمة مناطق"
   },
   {
    "name": "أمازون مصر",
@@ -127,7 +142,10 @@
    "url": "https://www.amazon.eg/",
    "verifiedCount": 457,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-23",
+   "delivers": true,
+   "dfee": "شحن مجاني على الأصناف المؤهلة — غير كده بيتحسب وقت الطلب",
+   "deliveryEvidence": "https://www.amazon.eg/-/en/gp/help/customer/display.html?nodeId=GZXW7X6AKTHNUP6H — «delivery within Egypt» (اتقري ٢٩ ديسمبر ٢٠٢٦)"
   },
   {
    "name": "طلبات مارت",
@@ -677,36 +695,12 @@
   }
  ],
  "total": 38886,
- "round": {
-  "date": "2026-12-24",
-  "pricesRefreshed": 0,
-  "storesRefreshed": [
-   "KHOTWH.json",
-   "ANDORA.json",
-   "2S EGYPT.json",
-   "FUNKIFY.json",
-   "SNUGGS EGYPT.json",
-   "TOWN TEAM.json",
-   "DALY DRESS.json",
-   "CAESAR.json",
-   "OKHTEIN.json",
-   "GONATIVE.json",
-   "noon.json"
-  ],
-  "coverage": 96.3,
-  "noUrl": 1550,
-  "noonRebuild": {
-   "newRows": 200,
-   "superseded": 99,
-   "readAt": "2026-12-24T09:30:00+02:00",
-   "roundK": {
-    "newRows": 190,
-    "readAt": "2026-12-24T09:35:00+02:00"
-   },
-   "roundL": {
-    "newRows": 188,
-    "readAt": "2026-12-24T09:38:00+02:00"
-   }
-  }
+ "round": "bd",
+ "lastRefresh": "2026-12-29T05:19:00+02:00",
+ "missingLinks": 1451,
+ "deliversSummary": {
+  "yes": 6,
+  "no": 1,
+  "unknown": 47
  }
 }
