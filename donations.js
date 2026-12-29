@@ -82,7 +82,8 @@
       var bs=el('div','dnbr');
       if(e.br_label) bs.appendChild(el('div','dnbrh',T(e.br_label,e.br_label_en||e.br_label)));
       e.br.slice(0,6).forEach(function(b){
-        var line=[b.g,b.c,b.a].filter(Boolean).join(' · ');
+        var _c=(b.c && b.g && String(b.c)===String(b.g))?null:b.c;
+        var line=[b.g,_c,b.a].filter(Boolean).join(' · ');
         var r=el('div','dnbrr');
         r.appendChild(el('span',null,line));
         if(b.p){ var pb=el('button','dncopy','📞 '+b.p); pb.type='button'; pb.onclick=function(){ copy(b.p,pb); }; r.appendChild(pb); }

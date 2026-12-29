@@ -216,7 +216,10 @@
     if(_filtered){ var _seen={}, _n=0; list.forEach(function(o){ var k=prodKey(o); if(!_seen[k]){ _seen[k]=1; _n++; } }); _prods=_n; }
     else { _prods=(FEED.on && FEED.totals && FEED.totals.products) || (FEED.on && FEED.index && FEED.index.products) || (DATA && DATA.meta && DATA.meta.products) || 0; }
     if(meta){
-      var _shownTxt=T('بتشوف ','Showing ')+fmt(Math.min(SHOWN,list.length))+T(' من ',' of ');
+      var _seenS={}, _shownProds=0;
+      list.slice(0,SHOWN).forEach(function(o){ var _k=prodKey(o); if(!_seenS[_k]){ _seenS[_k]=1; _shownProds++; } });
+      var _shownNum=_prods?Math.min(_shownProds,_prods):Math.min(SHOWN,list.length);
+      var _shownTxt=T('بتشوف ','Showing ')+fmt(_shownNum)+T(' من ',' of ');
       meta.textContent = _prods
         ? (_shownTxt+fmt(_prods)+T(' منتج',' products')+T(' · ',' · ')+fmt(_tot)+T(' صف',' rows'))
         : (_shownTxt+fmt(_tot)+T(' صف',' rows'));
