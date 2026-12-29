@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1611-1168a1";
+  var BUILD = "2026-12-29-1615-031e2a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5317,6 +5317,23 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
 
   var I18N=null, LANG="ar";
+  /* ٢٠٢٦-١٢-٢٩: سطر الفوتر لازم يبان من وقت البيلد — setStamp مش مضمون يشتغل بعد ما BUILD يتحدد */
+  try{
+    (function(){
+      var set=function(){
+        try{
+          var b=document.documentElement.getAttribute("data-build")||window.BUILD||"";
+          var m=/^(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})/.exec(String(b));
+          var iso=m? (m[1]+"-"+m[2]+"-"+m[3]+"T"+m[4]+":"+m[5]+":00+02:00") : null;
+          var en=(window.__isEn&&window.__isEn());
+          var txt=(en?"Data last updated: ":"آخر تحديث للبيانات: ")+(iso?((typeof dateLabel==="function")?dateLabel(iso):iso):"—");
+          var fs=document.getElementById("footStamp"); if(fs && fs.textContent!==txt) fs.textContent=txt;
+        }catch(e){}
+      };
+      set(); setTimeout(set,1200); setTimeout(set,4000);
+      try{ document.addEventListener("aq-lang",function(){ setTimeout(set,200); }); }catch(e){}
+    })();
+  }catch(e){}
   /* طبقة عدّادات واحدة: قالب واحد + أرقام بلغة الواجهة. أي عدّاد جديد يمرّ من هنا. */
   try{
     window.__num=function(n){
@@ -6156,7 +6173,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   /* ================= أدوية ================= */
   var MED_META=null, MED_TOP=null, MED_IDX=null, MED_IDX_P=null, MED_ERR="", MED_LINKS=null, MED_LINKS_P=null;
-  var MED_IDX_BY={}, MED_TOP_BY={}, MED_META_BY={}, MED_CC=null, MED_COUNTRIES=null; var MED_LASTCHK_BY={};
+  var MED_IDX_BY={}, MED_TOP_BY={}, MED_META_BY={}, MED_CC=null, MED_COUNTRIES=null; var MED_LASTCHK_BY={}, MED_INDEX_SD=null;
   function medNum(v,d){ var n=Number(v); if(!isFinite(n)) return "—"; return n.toFixed(d==null?2:d); }
   function medCur(){ return (MED_META&&MED_META.currency)||(MED_CC==="SA"?"SAR":"EGP"); }
   var MEDF={q:"",group:"all",sort:"default",shown:60};
@@ -6381,7 +6398,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(MED_ERR){ box.innerHTML='<div class="empty">'+MED_ERR+'</div>'; return; }
     if(!MED_COUNTRIES){
       fetch(medU("med/index.json"),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
-        .then(function(j){ MED_COUNTRIES=(j&&j.countries)||[]; renderMedCountry(); })
+        .then(function(j){ MED_COUNTRIES=(j&&j.countries)||[]; try{ if(j&&j.source_data_date) MED_INDEX_SD=j.source_data_date; }catch(e){} renderMedCountry(); })
         .catch(function(){ MED_COUNTRIES=[]; });
     }
     var ccKey=(MED_CC||"EG").toLowerCase();
@@ -6486,7 +6503,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       else _l3=(window.__isEn()?"Price date: not available":"تاريخ السعر: غير متاح");
       /* ٢٠٢٦-١٢-٢٩: «آخر فحص» بيوحي إن الأسعار طازة، بينما بيانات المصدر متجمّدة من أكتوبر.
          سطر منفصل لتاريخ بيانات المصدر — «—» لو الحقل مش موجود (مش تاريخ البناء). */
-      var _sd=(_lc&&_lc.source_data_date)||(MED_META&&MED_META.source_data_date)||null;
+      var _sd=(_lc&&_lc.source_data_date)||(MED_META&&MED_META.source_data_date)||MED_INDEX_SD||null;
       var _l4=(window.__isEn&&window.__isEn()?"Source data: ":"بيانات المصدر: ")+(_sd?seenLabel(_sd):"—");
       meta.innerHTML=[_l1,_l2,_l3,_l4].filter(Boolean).map(function(x){
         return '<span style="display:block;line-height:1.55">'+x.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>';
