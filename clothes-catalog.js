@@ -250,7 +250,15 @@
     var more=document.getElementById('ccMore');
     if(more){ more.hidden = (list.length<=SHOWN) && !(FEED.on && FEED.next<FEED.files.length); }
   }
-  function paint(){ writeURL(); render(); activeChips(); cards(); }
+  /* 2026-12-29: شريط السكرول مش ظاهر (CSS) والتدرّج على الحافة الشمال للصفوف اللي فيها فايض بس.
+     على ١٢٨٠ صف المتجر كان ١٣٢٨px في ١١٨٠px، و«النوع»/«الفئة» مش بيسكرولوا فمينفعش يتدرّجوا. */
+  function markScroll(){
+    var host=document.getElementById('ccFilters'); if(!host) return;
+    [].slice.call(host.querySelectorAll('.ccr')).forEach(function(r){
+      r.classList.toggle('is-scroll', r.scrollWidth > r.clientWidth + 1);
+    });
+  }
+  function paint(){ writeURL(); render(); activeChips(); cards(); markScroll(); }
   var LOADING=null, LASTERR=null;
   function load(){
     /* تحميل واحد في المرة، والفشل بيتسجل بدل ما يختفي */
@@ -386,4 +394,6 @@
   if(_det){ _det.addEventListener('toggle',function(){ if(_det.open) catLoad(); }); }
   window.__ccLoad=load;
   window.__ccEnsure=ensure;
+  window.__ccMarkScroll=markScroll;
+  window.addEventListener('resize', function(){ try{ markScroll(); }catch(e){} });
 })();

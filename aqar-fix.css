@@ -517,3 +517,9 @@ body.wallmode main.wrap{min-height:0 !important}
   #ccFilters>.ccg:first-child>.ccr{gap:3px !important}
   #ccFilters>.ccg:first-child>.ccr>.chip{padding:3px 4px !important;font-size:9.9px !important}
 }
+
+/* 2026-12-29: شريط السكرول الأفقي مش ظاهر (كان ١٠px على الديسكتوب: offsetHeight ٥٨ مقابل clientHeight ٤٨)،
+   والتدرّج على الحافة الشمال للصفوف اللي فيها فايض بس (كلاس is-scroll من JS) — مش لكل صف عشان «النوع» و«الفئة» مش بيسكرولوا. */
+#ccFilters .ccr{scrollbar-width:none;-ms-overflow-style:none}
+#ccFilters .ccr::-webkit-scrollbar{display:none;width:0;height:0}
+#ccFilters .ccr.is-scroll{-webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 28px),transparent 100%)}
