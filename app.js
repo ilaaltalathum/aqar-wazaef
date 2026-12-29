@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1619-e04851";
+  var BUILD = "2026-12-29-1621-84cdd5";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6393,6 +6393,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       host.appendChild(b);
     });
   }
+  function arSkeleton(v){
+    return String(v==null?"":v)
+      .replace(/[\u064B-\u0652\u0640\u200f\u200e]/g,"")
+      .replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627")
+      .replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647")
+      .replace(/\u0624/g,"\u0648").replace(/\u0626/g,"\u064A")
+      .replace(/[\u0627\u0648\u064A]/g,"")
+      .replace(/(.)\1+/g,"$1");
+  }
   function renderMed(){
     var box=$("medBody"); if(!box) return;
     if(MED_ERR){ box.innerHTML='<div class="empty">'+MED_ERR+'</div>'; return; }
@@ -6444,8 +6453,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         return;
       }
       var nq=norm(q).replace(/[\u0660-\u0669]/g,function(d){ return String(d.charCodeAt(0)-0x0660); }).replace(/[\u06F0-\u06F9]/g,function(d){ return String(d.charCodeAt(0)-0x06F0); });
+      /* ٢٠٢٦-١٢-٢٩: البحث العربي كان بيقارن حرفيًا — «بنادول» مش بتلاقي «بانادول» و«نوروفين» مش «نيوروفين».
+         arSkeleton بيشيل حروف العلة الطويلة والتشكيل ويوحّد الهمزات، ويتطبّق على الاستعلام والاسم. */
+      var _sk=arSkeleton(q);
+      /* حارس التضخّم: «اوكي» → مفتاح «ك» (حرف واحد) كان بيطابق ٣٬٥٣٦ صنف. المفتاح لازم ≥٣ حروف. */
+      if(_sk.length<3) _sk="";
       rows=medRows(MED_IDX).filter(function(it){
-        return norm(it.name_ar).indexOf(nq)>=0 || norm(it.name_en).indexOf(nq)>=0 || norm(it.active).indexOf(nq)>=0 || norm(it.company).indexOf(nq)>=0;
+        if(norm(it.name_ar).indexOf(nq)>=0 || norm(it.name_en).indexOf(nq)>=0 || norm(it.active).indexOf(nq)>=0 || norm(it.company).indexOf(nq)>=0) return true;
+        if(!_sk) return false;
+        return arSkeleton(it.name_ar).indexOf(_sk)>=0 || arSkeleton(it.name_en).indexOf(_sk)>=0 || arSkeleton(it.active).indexOf(_sk)>=0;
       });
       total=MED_IDX.count||rows.length;
     } else {
