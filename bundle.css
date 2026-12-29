@@ -3376,3 +3376,6 @@ html[data-theme="dark"] .dncopy{background:#1a2029;color:#7fe3d2;border-color:#2
 /* 2026-12-29: لینک مباشر لتاب — الحيط يتشال من أول frame بدل ما يظهر ويتشال (كان إزاحة 654px) */
 html[data-boot-tab] #swall{display:none !important}
 
+/* 2026-12-29: في وضع EN المحتوى العربي بيفضل عربي (صح) — لازم اتجاهه يتحدد من أول حرف مش من الصفحة */
+.ititle,.aptmeta,.odesc,.ostore,.medname,.storename,.ctitle,.nm,.ad-txt{unicode-bidi:plaintext}
+

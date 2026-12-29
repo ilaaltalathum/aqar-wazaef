@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1829-d4de4f";
+  var BUILD = "2026-12-29-1835-ed4bbc";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5651,9 +5651,32 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     try{
       if(!window.__isEn()) return t;
       var v=String(t); if(!v || v.length>70) return t;
-      if(!/[\u0660-\u0669]|\d/.test(v)) return t;
+      /* 2026-12-29: العبارات النسبية من غير أرقام («من أسبوع») كانت بتخرج قبل ما تتترجم */
+      var _rel=/من\s*(أسبوع|شهر|يوم|ساعة|دقيقة)/.test(v);
+      if(!/[\u0660-\u0669]|\d/.test(v) && !_rel) return t;
       if(!/[\u0600-\u06FF]/.test(v)) return t;
       var s=v;
+      /* 2026-12-29: تواريخ وأوقات وعملات وزمن نسبي — كانت بتفضل عربي في وضع EN */
+      var MON={يناير:"Jan",فبراير:"Feb",مارس:"Mar",أبريل:"Apr",ابريل:"Apr",مايو:"May",يونيو:"Jun",يوليو:"Jul",أغسطس:"Aug",اغسطس:"Aug",سبتمبر:"Sep",أكتوبر:"Oct",اكتوبر:"Oct",نوفمبر:"Nov",ديسمبر:"Dec"};
+      s=s.replace(/([\d\u0660-\u0669]{1,2})\s+(يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s+([\d\u0660-\u0669]{4})/g,function(m,d,mo,y){ return MON[mo]+" "+d+", "+y; });
+      s=s.replace(/(يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)/g,function(mo){ return MON[mo]; });
+      s=s.replace(/([\d\u0660-\u0669]{1,2}:[\d\u0660-\u0669]{2})\s*م(?!ن)/g,"$1 PM");
+      s=s.replace(/([\d\u0660-\u0669]{1,2}:[\d\u0660-\u0669]{2})\s*ص(?!ن)/g,"$1 AM");
+      s=s.replace(/ج\.م/g,"EGP"); s=s.replace(/جنيهًا|جنيه/g,"EGP");
+      s=s.replace(/ر\.س/g,"SAR"); s=s.replace(/ريال/g,"SAR");
+      s=s.replace(/دولار/g,"USD"); s=s.replace(/يورو/g,"EUR"); s=s.replace(/درهم/g,"AED");
+      s=s.replace(/من أسبوعين/g,"2 weeks ago"); s=s.replace(/من أسبوع/g,"1 week ago");
+      s=s.replace(/من شهرين/g,"2 months ago"); s=s.replace(/من شهر/g,"1 month ago");
+      s=s.replace(/من يومين/g,"2 days ago"); s=s.replace(/من يوم/g,"1 day ago");
+      s=s.replace(/من\s*([\d\u0660-\u0669]+)\s*(أيام|يوم)/g,"$1 days ago");
+      s=s.replace(/من\s*([\d\u0660-\u0669]+)\s*(ساعة|ساعات)/g,"$1 hours ago");
+      s=s.replace(/من\s*([\d\u0660-\u0669]+)\s*(دقيقة|دقايق)/g,"$1 minutes ago");
+      s=s.replace(/كجم/g,"kg"); s=s.replace(/مل\b/g,"ml"); s=s.replace(/لتر/g,"L");
+      s=s.replace(/متر/g,"m"); s=s.replace(/سم\b/g,"cm"); s=s.replace(/بوصة/g,"in");
+      s=s.replace(/٪/g,"%");
+      s=s.replace(/خصم/g,"off"); s=s.replace(/عرض/g,"offers"); s=s.replace(/صف/g,"rows");
+      s=s.replace(/منتج/g,"products"); s=s.replace(/صنف/g,"items");
+      s=s.replace(/نتيجة/g,"results"); s=s.replace(/جهة/g,"organisations");
       s=s.replace(/([\d\u0660-\u0669][\d.,\u0660-\u0669]*)\s*ثانية/g,"$1 s");
       s=s.replace(/([\d\u0660-\u0669][\d.,\u0660-\u0669]*)\s*ث\b/g,"$1 s");
       s=s.replace(/([\d\u0660-\u0669][\d.,\u0660-\u0669]*)\s*حديث/g,"$1 hadiths");
