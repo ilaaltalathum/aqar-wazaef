@@ -251,6 +251,8 @@
     if(more){ more.hidden = (list.length<=SHOWN) && !(FEED.on && FEED.next<FEED.files.length); }
     /* كل rebuild للصفوف بيمسح الكلاس — لازم يتحدد تاني في آخر render نفسه */
     try{ markScroll(); }catch(e){}
+    /* وبعد أول layout: على ١٤٤٠ القراءة بدري بتطلع scrollWidth==clientWidth فالكلاس مبيتحطش */
+    try{ if(window.requestAnimationFrame) requestAnimationFrame(function(){ requestAnimationFrame(function(){ try{ markScroll(); }catch(e){} }); }); }catch(e){}
   }
   /* 2026-12-29: شريط السكرول مش ظاهر (CSS) والتدرّج على الحافة الشمال للصفوف اللي فيها فايض بس.
      على ١٢٨٠ صف المتجر كان ١٣٢٨px في ١١٨٠px، و«النوع»/«الفئة» مش بيسكرولوا فمينفعش يتدرّجوا. */
@@ -398,4 +400,7 @@
   window.__ccEnsure=ensure;
   window.__ccMarkScroll=markScroll;
   window.addEventListener('resize', function(){ try{ markScroll(); }catch(e){} });
+  window.addEventListener('load', function(){ try{ markScroll(); }catch(e){} });
+  /* الخطوط بتغيّر عرض الشيب بعد التحميل */
+  try{ if(document.fonts && document.fonts.ready && document.fonts.ready.then){ document.fonts.ready.then(function(){ try{ markScroll(); }catch(e){} }); } }catch(e){}
 })();
