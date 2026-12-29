@@ -1471,6 +1471,10 @@ footer .wrap{padding:0 12px}
 .ccl{font-size:.78rem;font-weight:900;opacity:.75;margin:0 2px 4px}
 .ccr{display:flex;flex-wrap:wrap;gap:6px;max-height:132px;overflow:auto}
 .ccc{display:flex;flex-direction:column;gap:6px;padding:10px}
+/* 2026-12-29: صورة كارت الملابس */
+.ccimg{width:100%;height:110px;object-fit:cover;border-radius:12px;display:block;background:#eef2f0}
+.ccph{width:100%;height:110px;border-radius:12px;display:block;background:#eef2f0}
+
 .cch{font-size:.82rem;font-weight:900;color:var(--brand,#0e7a6a)}
 .cct{font-size:.85rem;font-weight:700;line-height:1.4;min-height:2.4em}
 .ccp{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}

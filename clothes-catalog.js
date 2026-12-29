@@ -5,6 +5,16 @@
   var FEED={on:false,index:null,files:[],next:0,per:1000,labels:{},deliv:{}};
   var CATNORM={'ملابس':'clothes','clothes':'clothes','تيشيرت':'clothes','قميص':'clothes','بنطلون':'clothes','فستان':'clothes','جاكيت':'clothes','أحذية':'shoes','shoes':'shoes','شنط':'bags','bags':'bags','إكسسوارات':'accessories','accessories':'accessories'};
   function catNorm(c){ return CATNORM[String(c||'').trim()]||'other'; }
+  /* 2026-12-29: كارت الملابس كان نص بس — صفر <img> في ٦٠ كارت. الصورة موجودة في الفيد (995 من ١٠٠٠).
+     لو المتجر مالوش صورة: مستطيل رمادي، مش src فاضي. */
+  function ccThumb(card, src){
+    if(src){
+      var im=el('img','ccimg'); im.alt=''; im.loading='lazy'; im.decoding='async';
+      im.width=160; im.height=110; im.referrerPolicy='no-referrer';
+      im.onerror=function(){ try{ var ph=el('div','ccph',''); if(this.parentNode) this.parentNode.replaceChild(ph,this); }catch(e){} };
+      im.src=src; card.appendChild(im);
+    } else { card.appendChild(el('div','ccph','')); }
+  }
   function norm(o){
     return {t:o.title||'', p:o.price, pb:o.was, d:(o.disc!=null?Math.round(Number(o.disc)):null),
       u:o.url, s:o.shop, sn:o.shopLabel||o.shop, b:String(o.brand||''), ba:o.brand_ar||'',
@@ -254,6 +264,7 @@
     host.innerHTML='';
     list.slice(OFF,OFF+SHOWN).forEach(function(o){
       var c=el('article','card ccc');
+      ccThumb(c, o.im);
       var b=brandOf(o.b), s=storeOf(o.s);
       var h=el('div','cch',(b&&(isEn()?(b.en||b.ar):(b.ar||b.en)))||o.sn||'');
       c.appendChild(h);
@@ -412,6 +423,7 @@
     body.innerHTML='';
     list.slice(0,CATSHOW).forEach(function(o){
       var c=el('article','card ccc');
+      ccThumb(c, o.image||o.img||(o.images&&o.images[0])||'');
       var st=catStore(o.store)||{};
       c.appendChild(el('div','cch',isEn()?(st.name_en||o.store):(st.name_ar||o.store)));
       c.appendChild(el('div','cct',o.title||''));

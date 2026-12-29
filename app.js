@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2009-e48eeb";
+  var BUILD = "2026-12-29-2022-147524";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1501,7 +1501,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     offersPromise=grabIdx(3)
       .then(function(j){
         idx=j;
-        try{ window.__idxLR=(j&&j.lastRefresh)||null; }catch(e){}
+        try{ window.__idxLR=(j&&j.lastRefresh)||null; window.__idxLRAt=(j&&j.lastRefreshAt)||null; }catch(e){}
         var slist=(Array.isArray(j)?j:((j&&j.stores)||[]));
         /* ٢٠٢٦-١٢-٢٩: كان بيكتب مجموع المتاجر (٣٨٨٤٠) في نفس خانة التاب اللي counts.json بيكتب فيها ٣٠٨٧٦
            → سباق: ٦ تحميلات طلع واحد منهم ٣٨٨٤٠. الخانة بقت لـcounts.json بس. */
@@ -2621,6 +2621,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var lr=$("lastRound");
     /* 2026-12-29: بدل ما «آخر فحص» يقع على تاريخ ثابت في data-core (كان ٢٢ ديسمبر = «من ٧ أيام» دايمًا)،
        يقع على lastRefresh المنشور في offers/index.json — وهو متولّد من max(seen) في ملفات المتاجر. */
+    /* 2026-12-29: lastRefreshAt وقت حقيقي من الداتا (max readAt) — بياخد الأولوية على max(seen)
+       لأن seen تاريخ مجرد (منتصف ليل) وكان بيطلع «من ١٨ ساعة» بدل «دلوقتي». */
+    try{ if(window.__idxLRAt && (!newest || Date.parse(window.__idxLRAt)>Date.parse(newest))) newest=window.__idxLRAt; }catch(e){}
     if(!newest) newest=window.__idxLR||state.data.offers_updated||null;
     if(lr){ var agl=ageText(newest); lr.textContent = agl ? ((window.__isEn()?"Last check: ":"آخر فحص: ")+agl.text) : (window.__isEn()?"Last check: —":"آخر فحص: —"); }
     var q=norm(state.qo);
