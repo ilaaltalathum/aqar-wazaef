@@ -2131,5 +2131,25 @@
   "pct": -10.1,
   "file": "2S EGYPT.json",
   "url": "https://www.2segypt.com/products/نايت-شيرت-حريمى-قصير-نص-كم-3"
+ },
+ {
+  "store": "نون مينتس",
+  "item": "ليبتون شاي أسود 100 جم",
+  "before": 40.95,
+  "after": 49.75,
+  "pct": 21.5,
+  "file": "noon_express.json",
+  "url": "https://minutes.noon.com/egypt-ar/now-product/Z11C124BA1590897B0E75Z-1/",
+  "date": "2026-12-29"
+ },
+ {
+  "store": "نون مينتس",
+  "item": "دريا دقيق ممتاز للبيتزا والمخبوزات 1 كجم",
+  "before": 44.75,
+  "after": 30.75,
+  "pct": -31.3,
+  "file": "noon_express.json",
+  "url": "https://minutes.noon.com/egypt-ar/now-product/Z13E9FF8B01AB1025A1C4Z-1/",
+  "date": "2026-12-29"
  }
 ]
