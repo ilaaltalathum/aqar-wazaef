@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2226-194bda";
+  var BUILD = "2026-12-29-2232-178c1b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1165,6 +1165,24 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       }
       try{ if(FXAPT.calcDomain) FXAPT.calcDomain(); }catch(e){}
       FXAPT.afterRender(Math.min(list.length,CAP), _filtN, _totN); }catch(e){ console.error("fx",e); } }
+    /* 2026-12-29: مصدر واحد للحقيقة — نفس الأرقام اللي الشيب والعدّاد بيقروا منها، مطبوعة في سطر واحد
+       مخفي وقت ?dbg=1 عشان أي قياس يقدر يطابق الشاشة بالداتا. */
+    try{
+      if(/[?&]dbg=1/.test(location.search)){
+        var _dl=(state.aptDeal||"sale"), _ak=(state.aptKind||"apartment");
+        var _C=(window.COUNTS||{});
+        var _scope=null;
+        try{
+          if(_dl==="all"&&_ak==="all") _scope=_C.apts_total||null;
+          else if(_dl!=="all"&&_ak!=="all") _scope=(_C.apts_by_deal_kind||{})[_dl+"|"+_ak];
+          else if(_dl!=="all") _scope=(_C.apts_by_deal||{})[_dl];
+          else _scope=(_C.apts_by_kind||{})[_ak];
+        }catch(e){}
+        var _d=$("aptDbg");
+        if(!_d){ _d=document.createElement("div"); _d.id="aptDbg"; _d.style.cssText="display:none"; document.body.appendChild(_d); }
+        _d.textContent="total="+(_C.apts_total||"?")+" sale="+((_C.apts_by_deal||{}).sale||"?")+" rent="+((_C.apts_by_deal||{}).rent||"?")+" apt="+((_C.apts_by_kind||{}).apartment||"?")+" deal="+_dl+" kind="+_ak+" scope="+(_scope==null?"?":_scope)+" drawn="+document.querySelectorAll("#panel-apts .card.aptc").length+" list="+list.length;
+      }
+    }catch(e){}
     $("n-apts").textContent = "⁦("+fmt(list.length)+")⁩";
     if(typeof refreshClearButtons==="function") refreshClearButtons();
   }
