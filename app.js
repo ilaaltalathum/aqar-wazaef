@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1622-fe84ae";
+  var BUILD = "2026-12-29-1622-6a2893";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3338,11 +3338,46 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       });
     }catch(e){}
   }
+  /* ٢٠٢٦-١٢-٢٩: مفاتيح gold.json (sources_conflict / sources_diff_21 / is_stale / stale_note_ar)
+     كانت في الداتا ومش بتتقري في الواجهة. + fixture ?debug=conflict / ?debug=stale للاختبار. */
+  function aqDebugFlag(){
+    try{ var m=/[?&]debug=(conflict|stale)/.exec(location.search||""); return m?m[1]:""; }catch(e){ return ""; }
+  }
+  function goldConflictLine(j){
+    try{
+      if(!j) return;
+      var dbg=aqDebugFlag();
+      var conflict=(j.sources_conflict===true)||dbg==="conflict";
+      var stale=(j.is_stale===true)||dbg==="stale";
+      var host=document.getElementById("goldConflict");
+      if(!host){
+        var b=$("goldBody"); if(!b||!b.parentNode) return;
+        host=document.createElement("div"); host.id="goldConflict";
+        host.style.cssText="margin:8px 0;font-size:12px;color:var(--muted);line-height:1.6";
+        b.parentNode.insertBefore(host, b);
+      }
+      host.innerHTML="";
+      if(conflict){
+        var diff=Math.abs(Number(j.sources_diff_21)||0);
+        var d=document.createElement("div");
+        d.textContent=(window.__isEn&&window.__isEn())
+          ? ("Sources disagree — gap on 21k: "+arD(String(diff))+" EGP")
+          : ("المصادر مختلفة — الفرق على عيار ٢١: "+arD(String(diff))+" ج.م");
+        d.style.cssText="font-weight:800;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:6px 8px;margin-bottom:4px";
+        host.appendChild(d);
+      }
+      if(stale && j.stale_note_ar){
+        var s2=document.createElement("div"); s2.textContent=String(j.stale_note_ar);
+        s2.style.cssText="font-weight:700"; host.appendChild(s2);
+      }
+    }catch(e){}
+  }
   function renderGold(){
     var box=$("goldBody"), chips=$("goldChips"); if(!box) return;
     try{ loadJson("metals.json").then(function(mm){ renderSilverBlock(mm); }).catch(function(){}); }catch(e){}
     loadJson("gold.json").then(function(j){
       GOLD=j;
+      try{ goldConflictLine(j); }catch(e){}
       try{ renderGoldCalc(j); }catch(e){}
       var all=goldCards(j);
       function gWt(c){ if(c.kind!=="bar"||c.wt===null) return null; return c.wt<=0.5?"w1":(c.wt<=5?"w2":"w3"); }
