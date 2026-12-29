@@ -249,6 +249,8 @@
     if(!list.length) host.appendChild(el('div','empty',T('مفيش عروض بالفلاتر دي','No offers match these filters')));
     var more=document.getElementById('ccMore');
     if(more){ more.hidden = (list.length<=SHOWN) && !(FEED.on && FEED.next<FEED.files.length); }
+    /* كل rebuild للصفوف بيمسح الكلاس — لازم يتحدد تاني في آخر render نفسه */
+    try{ markScroll(); }catch(e){}
   }
   /* 2026-12-29: شريط السكرول مش ظاهر (CSS) والتدرّج على الحافة الشمال للصفوف اللي فيها فايض بس.
      على ١٢٨٠ صف المتجر كان ١٣٢٨px في ١١٨٠px، و«النوع»/«الفئة» مش بيسكرولوا فمينفعش يتدرّجوا. */
