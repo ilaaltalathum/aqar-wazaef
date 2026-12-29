@@ -527,3 +527,18 @@ body.wallmode main.wrap{min-height:0 !important}
 /* كارت الجمعية الشرعية: عنوان «المقر الرئيسي» فوق سطر العنوان */
 .dnbrh{font-size:12px;font-weight:800;color:var(--muted);margin:6px 0 2px;letter-spacing:.2px}
 .dnbrnote{font-size:12px;color:var(--muted);margin:4px 0 0;font-weight:400}
+
+/* ===== ٢٠٢٦-١٢-٢٩ (المرحلة ١٣): زر الاستوديو العائم والشريط السفلي كانوا فوق عناصر تفاعلية في ٨-٩ تابات ===== */
+@media (max-width:1023px){
+  /* مساحة أسفل المحتوى = الشريط (٦١) + أمان (١٦) + safe-area — مرة واحدة على الكونتينر العام */
+  body{padding-bottom:calc(61px + 16px + env(safe-area-inset-bottom,0px)) !important}
+  /* الزر العائم يختفي مع التمرير لتحت ويرجع مع التمرير لفوق (مكانه زي ما هو) */
+  #lq-fab-stub{transition:opacity .18s ease,transform .18s ease}
+  body.fab-scrolled #lq-fab-stub{opacity:0 !important;pointer-events:none !important;transform:translateY(10px)}
+  /* أهداف لمس ٤٤px بنفس الشكل البصري */
+  #hdr button,#hdr a,#hdrIcons>*,#hdrCompact button,#hdrCompact a{min-height:44px;min-width:44px}
+  #bottombar button,#bottombar a{min-height:44px}
+  nav.tabs .tab{min-height:44px}
+  #hdSeg .hd-seg-b{min-height:44px}
+  #adhanBody input[type=checkbox],#adhanBody input[type=radio]{width:22px;height:22px;min-height:22px}
+}

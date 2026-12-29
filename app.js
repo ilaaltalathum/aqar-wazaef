@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1536-a16bbc";
+  var BUILD = "2026-12-29-1606-d9efb6";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2764,6 +2764,22 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(typeof refreshClearButtons==="function") refreshClearButtons();
   }
 
+  /* ٢٠٢٦-١٢-٢٩: الزر العائم «اسألني» كان فوق عناصر تفاعلية — بيختفي مع التمرير لتحت */
+  try{
+    (function(){
+      var last=0, fab=null;
+      window.addEventListener("scroll",function(){
+        try{
+          var y=window.pageYOffset||document.documentElement.scrollTop||0;
+          if(!fab) fab=document.getElementById("lq-fab-stub");
+          if(!fab) return;
+          var d=y-last; if(Math.abs(d)<6) return;
+          document.body.classList.toggle("fab-scrolled", d>0 && y>120);
+          last=y;
+        }catch(e){}
+      },{passive:true});
+    })();
+  }catch(e){}
   function clockNow(){
     var d=new Date();
     return d.toLocaleTimeString("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit"});
@@ -6460,7 +6476,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         ? ("Oldest price: "+seenLabel(MED_META.price_date_min)+" · "+fmt(MED_META.price_date_recent_pct||0)+"% updated within a week")
         : ("أقدم سعر: "+seenLabel(MED_META.price_date_min)+" · "+fmt(MED_META.price_date_recent_pct||0)+"٪ محدّثة خلال أسبوع");
       else _l3=(window.__isEn()?"Price date: not available":"تاريخ السعر: غير متاح");
-      meta.innerHTML=[_l1,_l2,_l3].filter(Boolean).map(function(x){
+      /* ٢٠٢٦-١٢-٢٩: «آخر فحص» بيوحي إن الأسعار طازة، بينما بيانات المصدر متجمّدة من أكتوبر.
+         سطر منفصل لتاريخ بيانات المصدر — «—» لو الحقل مش موجود (مش تاريخ البناء). */
+      var _sd=(_lc&&_lc.source_data_date)||(MED_META&&MED_META.source_data_date)||null;
+      var _l4=(window.__isEn&&window.__isEn()?"Source data: ":"بيانات المصدر: ")+(_sd?seenLabel(_sd):"—");
+      meta.innerHTML=[_l1,_l2,_l3,_l4].filter(Boolean).map(function(x){
         return '<span style="display:block;line-height:1.55">'+x.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>';
       }).join("");
     }

@@ -278,6 +278,9 @@
   function labOf(t){ t=String(t||"").trim().toLowerCase(); if(!t) return "";
     if(window.__isEn&&window.__isEn()) return TAG_EN[t]||(t.charAt(0).toUpperCase()+t.slice(1));
     return TAG_AR[t]||t; }
+  function rawTags(x){ var out=[], seen={};
+    String(x.tags||"").split(",").forEach(function(t){ t=String(t||"").trim().toLowerCase(); if(t && !seen[t]){ seen[t]=1; out.push(t); } });
+    return out; }
   function labelsOf(x){
     var seen={}, out=[];
     String(x.tags||"").split(",").forEach(function(t){ var l=labOf(t); if(l && !seen[l]){ seen[l]=1; out.push(l); } });
@@ -286,7 +289,9 @@
   function fillTags(){
     if(!tagsBox) return; tagsBox.innerHTML="";
     var groups={}, order=[];
-    LIST.forEach(function(x){ labelsOf(x).forEach(function(l){ if(!groups[l]){ groups[l]=0; order.push(l); } groups[l]++; }); });
+    /* ٢٠٢٦-١٢-٢٩: كان بيجمّع بالاسم المترجم — «Religious» في الإنجليزي مش بيطابق تاج «ديني» فبيرجّع صفر.
+       بقى التجميع والفلترة بالمفتاح الخام، والعرض بس مترجم. */
+    LIST.forEach(function(x){ rawTags(x).forEach(function(k){ if(!groups[k]){ groups[k]=0; order.push(k); } groups[k]++; }); });
     if(!order.length) return;
     var sorted=order.sort(function(a,b){ return groups[b]-groups[a]; });
     tagsBox.style.flexDirection="column"; tagsBox.style.gap="2px"; tagsBox.style.width="100%"; tagsBox.style.maxWidth="100%";
@@ -298,14 +303,14 @@
     all.textContent=T("الكل","All")+" "+LIST.length;
     all.onclick=function(){ CURTAG=""; try{ localStorage.setItem("aq_radio_tag","__all__"); }catch(e){} fillTags(); render(); }; row.appendChild(all);
     var lim=RT_ALL?sorted.length:Math.min(8,sorted.length);
-    sorted.slice(0,lim).forEach(function(l){
-      var n=groups[l]||0;
-      var b=document.createElement("button"); b.type="button"; b.className="chip"+(CURTAG===l?" active":"");
+    sorted.slice(0,lim).forEach(function(k){
+      var l=labOf(k), n=groups[k]||0;
+      var b=document.createElement("button"); b.type="button"; b.className="chip"+(CURTAG===k?" active":"");
       var lsp=document.createElement("span");
       if(/^[A-Za-z0-9 ._-]+$/.test(l)) lsp.setAttribute("data-num","1");
       lsp.textContent=l; b.appendChild(lsp); b.appendChild(document.createTextNode(" "+n));
-      if(!n && CURTAG!==l){ b.disabled=true; b.style.opacity=".45"; }
-      else b.onclick=function(){ CURTAG=(CURTAG===l?"":l); try{ localStorage.setItem("aq_radio_tag",CURTAG); }catch(e){} fillTags(); render(); };
+      if(!n && CURTAG!==k){ b.disabled=true; b.style.opacity=".45"; }
+      else b.onclick=function(){ CURTAG=(CURTAG===k?"":k); try{ localStorage.setItem("aq_radio_tag",CURTAG); }catch(e){} fillTags(); render(); };
       row.appendChild(b);
     });
     if(sorted.length>8){
@@ -352,7 +357,7 @@
         /* لو النوع المختار مش موجود في البلد الجديدة، ارجع «الكل» بدل شاشة فاضية */
         if(CURTAG){
           var _has=false;
-          for(var _i=0;_i<got.length;_i++){ if(labelsOf(got[_i]).indexOf(CURTAG)>=0){ _has=true; break; } }
+          for(var _i=0;_i<got.length;_i++){ if(rawTags(got[_i]).indexOf(CURTAG)>=0){ _has=true; break; } }
           if(!_has){ CURTAG=""; try{ localStorage.setItem("aq_radio_tag","__all__"); }catch(e){} }
         }
         fillTags(); render();
@@ -376,7 +381,7 @@
     var rows=LIST.filter(function(x){
       if(nq && rnorm(x.name).indexOf(nq)<0) return false;
       if(!CURTAG) return true;
-      return labelsOf(x).indexOf(CURTAG)>=0;
+      return rawTags(x).indexOf(CURTAG)>=0;
     });
     body.innerHTML="";
     if(!rows.length){
