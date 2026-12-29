@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1730-7953cd";
+  var BUILD = "2026-12-29-1734-7e1b6f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2674,14 +2674,6 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           return;
         }
         var offsAll=mine.slice().sort(function(a,b){return (a.price||1e12)-(b.price||1e12);});
-        /* 2026-12-29: the badge must describe what is actually on screen: unique items among the rows drawn,
-           out of the store's loaded rows. Before it counted the whole loaded list, so a 6-row card read «12 من 12». */
-        if(!refsOnly){
-          /* 2026-12-29 (parent's rule): «N من M» is only honest when «المزيد» can reach M. It cannot — it pages
-             the loaded list — so the badge describes what is drawn: «N صف», no promise. */
-          var _drawn=offsAll.slice().sort(byCompleteness).sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount).length;
-          if(_drawn>0) _bdgEl.textContent=String(_drawn)+(window.__isEn()?" rows":" صف"); else _bdgEl.hidden=true; }
-        else { _bdgEl.hidden=true; /* 2026-12-29: refs-only store cards draw no rows; the refcard below carries «N صف» */ }
         var stats=el("div","meta");
         var nums=offsAll.map(function(o){return o.price;}).filter(function(p){return typeof p==="number" && isFinite(p) && p>0;});
         var cheapest = nums.length ? Math.min.apply(null,nums) : null;
@@ -2707,6 +2699,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         }
         var shownCount=(state.store!=="all") ? Math.max(24, state.offShow||24) : (anyOffFilter?12:6);
         var offs=mine.slice().sort(byCompleteness).sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount);
+        /* 2026-12-29 (parent's rule): «N من M» is only honest when «المزيد» can reach M. It pages the loaded list,
+           so it cannot — the badge describes what is drawn: «N صف». Cards that draw no rows carry no badge.
+           Note: [hidden] loses to the .badge display rule, so hide with style. */
+        if(refsOnly || !offs.length){ _bdgEl.style.display="none"; }
+        else { _bdgEl.textContent=String(offs.length)+(window.__isEn()?" rows":" صف"); }
         var moreN=Math.max(0, mine.length-shownCount);
         /* 2026-12-29: total rows come from the same list the «المزيد» button counts, so badge and button always agree */
         if(!st.placeholder && !refsOnly){ _bdgEl.textContent=String(badgeN)+(window.__isEn()?" of ":" من ")+fmt(mine.length)+(window.__isEn()?" offers":" عرض"); }
