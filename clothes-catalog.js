@@ -21,7 +21,7 @@
         return true; })
       .catch(function(){ return false; });
   }
-  var F={g:'all',c:'all',b:'all',s:'all',sz:'all',pr:'all',d:'all'};
+  var F={g:'all',c:'all',b:'all',s:'all',sz:'all',pr:'all',d:'all',co:'all'};
   var PR=[['0-500',0,500],['500-1000',500,1000],['1000-2000',1000,2000],['2000-5000',2000,5000],['5000-',5000,1e12]];
   var DS=[10,20,30,40,50];
   function isEn(){ return !!(window.__isEn&&window.__isEn()); }
@@ -55,6 +55,7 @@
     if(F.b!=='all'){ if(F.b==='none'){ if(o.b) return false; } else if(String(o.b||'')!==F.b) return false; }
     if(F.dl&&F.dl!=='all'){ var _d=(FEED.deliv[o.s]||{}).delivery||''; if(F.dl==='all_eg'){ if(_d!=='كل مصر') return false; } else if(F.dl==='cairo'){ if(_d!=='القاهرة والجيزة') return false; } else if(F.dl==='unv'){ if(_d==='كل مصر'||_d==='القاهرة والجيزة') return false; } }
     if(F.s!=='all'&&o.s!==F.s) return false;
+    if(F.co&&F.co!=='all'){ if(F.co==='none'){ if(o.color) return false; } else if(String(o.color||'')!==F.co) return false; }
     if(skip!=='pr'&&F.pr!=='all'){ var r=PR.filter(function(x){return x[0]===F.pr;})[0]; if(r){ var p=Number(o.p); if(!(p>=r[1]&&p<r[2])) return false; } }
     if(skip!=='d'&&F.d!=='all'){ var dmin=Number(F.d); if(!(Number(o.d||0)>=dmin)) return false; }
     if(skip!=='sz'&&F.sz!=='all'){ var z=o.z||[]; if(F.sz==='none'){ if(z.length) return false; } else if(z.indexOf(F.sz)<0) return false; }
@@ -63,7 +64,7 @@
   function brandOf(id){ if(!DATA) return null; for(var i=0;i<DATA.brands.length;i++){ if(String(DATA.brands[i].id)===String(id)) return DATA.brands[i]; } return null; }
   function storeOf(k){ if(!DATA) return null; for(var i=0;i<DATA.stores.length;i++){ if(DATA.stores[i].k===k) return DATA.stores[i]; } return null; }
   function counts(){
-    var out={g:{},c:{},b:{},s:{},pr:{},d:{},sz:{}};
+    var out={g:{},c:{},b:{},s:{},pr:{},d:{},sz:{},co:{},coNone:0};
     DATA.offers.forEach(function(o){
       if(pass(o,'g')) out.g[o.g]=(out.g[o.g]||0)+1;
       if(pass(o,'c')) out.c[o.c]=(out.c[o.c]||0)+1;
@@ -72,6 +73,7 @@
       if(pass(o,'pr')) PR.forEach(function(r){ var p=Number(o.p); if(p>=r[1]&&p<r[2]) out.pr[r[0]]=(out.pr[r[0]]||0)+1; });
       if(pass(o,'d')) DS.forEach(function(d){ if(Number(o.d||0)>=d) out.d[d]=(out.d[d]||0)+1; });
       if(pass(o,'sz')){ (o.z||[]).forEach(function(z){ out.sz[z]=(out.sz[z]||0)+1; }); }
+      if(pass(o,'co')){ if(o.color) out.co[o.color]=(out.co[o.color]||0)+1; else out.coNone++; }
     });
     return out;
   }
@@ -140,6 +142,15 @@
       schips.splice(1,0,chip(T('كل المتاجر','All stores')+' ('+_allSt.length+') ▾',null,false,function(){ window.__ccStoresAll=true; paint(); }));
     }
     group(host,T('المتجر','Store'),schips);
+    /* اللون: بعد المتجر وقبل المقاس — ترتيب تنازلي بالعدّاد، «غير محدد» آخر شيب */
+    var _coKeys=Object.keys(N.co||{}).filter(function(k){ return (N.co[k]||0)>0; })
+      .sort(function(a,b){ return (N.co[b]||0)-(N.co[a]||0); });
+    if(_coKeys.length){
+      var cochips=[chip(T('الكل','All'),null,(F.co||'all')==='all',function(){F.co='all';paint();})];
+      _coKeys.forEach(function(k){ cochips.push(chip(k,N.co[k],F.co===k,function(){F.co=k;paint();})); });
+      if(N.coNone>0) cochips.push(chip(T('غير محدد','Not specified'),N.coNone,F.co==='none',function(){F.co='none';paint();}));
+      group(host,T('اللون','Colour'),cochips,true);
+    }
     if(FEED.on){
       var dchips=[chip(T('الكل','All'),null,!F.dl||F.dl==='all',function(){F.dl='all';paint();})];
       dchips.push(chip(T('بيوصّل مصر','Delivers Egypt'),null,F.dl==='all_eg',function(){F.dl='all_eg';paint();}));
