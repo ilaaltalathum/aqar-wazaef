@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2201-faee25";
+  var BUILD = "2026-12-29-2210-243987";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1131,7 +1131,19 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       emp.hidden = list.length>0;
     }
     if(typeof FXAPT!=="undefined"){ try{
-      var _totN=(window.COUNTS&&typeof COUNTS.apts==="number"&&COUNTS.apts>0)?COUNTS.apts:have;
+      /* 2026-12-29: العدّاد لازم يعكس فلتر بيع/إيجار + النوع. كان «من ٢٢٢٩» والافتراضي بيع+شقق (١١١١). */
+      var _scopeN=(function(){
+        try{
+          var _dl=(state.aptDeal||"sale"), _ak=(state.aptKind||"apartment");
+          if(_dl==="all"&&_ak==="all") return 0;
+          return (state.data.apartments||[]).filter(function(r){
+            if(_dl!=="all" && String(r.deal||"")!==_dl) return false;
+            if(_ak!=="all" && String(r.kind||"apartment")!==_ak) return false;
+            return true;
+          }).length;
+        }catch(e){ return 0; }
+      })();
+      var _totN=(_scopeN>0)?_scopeN:((window.COUNTS&&typeof COUNTS.apts==="number"&&COUNTS.apts>0)?COUNTS.apts:have);
       var _filtN;
       if(state.aptKind&&state.aptKind!=="all"&&!aptOtherFilters()&&window.COUNTS&&COUNTS.apts_by_kind){
         _filtN=(COUNTS.apts_by_kind[state.aptKind]||list.length);   /* فلتر النوع لوحده: رقم ثابت من الكتالوج */
