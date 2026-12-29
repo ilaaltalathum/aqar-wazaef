@@ -3352,3 +3352,10 @@ body.wallmode main.wrap{min-height:0 !important}
 /* 2026-12-29: chip count was glued to its label ("أرخص من ٢٥٣٩") — needs a gap */
 .fxc .n{margin-inline-start:.34em}
 
+/* 2026-12-29: dark theme rendered dark-on-dark text. Measured before: .offerrow .pr 1.11:1,
+   .odesc 3.61:1, .cmpv ~2.1:1, .dncopy white box on a dark page. Minimum for body text is 4.5:1. */
+html[data-theme="dark"] .offerrow .pr,
+html[data-theme="dark"] .cmpv{color:#7fe3d2}
+html[data-theme="dark"] .odesc{color:#b9c6c4}
+html[data-theme="dark"] .dncopy{background:#1a2029;color:#7fe3d2;border-color:#2a3340}
+
