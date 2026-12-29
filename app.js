@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-0052-5e39a4";
+  var BUILD = "2026-12-30-0058-46c4ae";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1158,8 +1158,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       })();
       var _totN=(_scopeN>0)?_scopeN:((window.COUNTS&&typeof COUNTS.apts==="number"&&COUNTS.apts>0)?COUNTS.apts:have);
       var _filtN;
-      if(state.aptKind&&state.aptKind!=="all"&&!aptOtherFilters()&&window.COUNTS&&COUNTS.apts_by_kind){
-        _filtN=(COUNTS.apts_by_kind[state.aptKind]||list.length);   /* فلتر النوع لوحده: رقم ثابت من الكتالوج */
+      /* 2026-12-30: مع فلتر بيع/إيجار + النوع، الرقم من زوج COUNTS (sale|apartment) — كان بياخد
+         طول القايمة المحمّلة جزئيًا فيقول «٢٤ من ٥٩١ · من أصل ١١٥١» لنفس المجموعة */
+      var _dl0=(state.aptDeal||"sale"), _ak0=(state.aptKind||"apartment"), _pair=null;
+      try{ if(window.COUNTS&&COUNTS.apts_by_deal_kind) _pair=COUNTS.apts_by_deal_kind[_dl0+"|"+_ak0]; }catch(e){}
+      if(!aptOtherFilters() && _pair!=null){
+        _filtN=_pair;
+      } else if(state.aptKind&&state.aptKind!=="all"&&!aptOtherFilters()&&window.COUNTS&&COUNTS.apts_by_kind){
+        _filtN=(COUNTS.apts_by_kind[state.aptKind]||list.length);
       } else {
         _filtN=(typeof aptFiltersActive==="function"&&aptFiltersActive())?list.length:_totN;
       }
