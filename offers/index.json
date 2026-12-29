@@ -34,7 +34,7 @@
    "note": "٣ أنواع توصيل: بموعد · سريع ١٢٠ دقيقة · فوري ٤٥ دقيقة",
    "url": "https://www.carrefour.com.eg/",
    "verifiedCount": 566,
-   "missingLinks": 123,
+   "missingLinks": 117,
    "lastRefresh": "2026-12-23"
   },
   {
@@ -46,7 +46,7 @@
    "note": "فلاير كازيون الرسمي عبر 3orod.net — كل صف بلينك الفلاير وتاريخه",
    "url": "https://kazyon.com/",
    "verifiedCount": 159,
-   "delivers": true,
+   "delivers": false,
    "evidence": "تأكيد أحمد المباشر ٢٣ ديسمبر ٢٠٢٦ + ٤ فروع ٠٫٤–١ كم من المطرية",
    "flyers": [
     "٢٨ ديسمبر ٢٠٢٦",
@@ -59,7 +59,9 @@
     "٢٤ ديسمبر ٢٠٢٦"
    ],
    "missingLinks": 0,
-   "lastRefresh": "2026-12-28"
+   "lastRefresh": "2026-12-28",
+   "dfee": "مفيش توصيل أونلاين",
+   "deliveryEvidence": "kazyon.com موقع تعريفي + ستور لوكيتر، مفيش متجر أونلاين ولا صفحة توصيل (٢٨ ديسمبر ٢٠٢٦)"
   },
   {
    "name": "٢بي",
@@ -83,7 +85,10 @@
    "url": "https://breadfast.com/",
    "verifiedCount": 0,
    "missingLinks": 59,
-   "lastRefresh": "2026-12-28"
+   "lastRefresh": "2026-12-28",
+   "delivers": null,
+   "dfee": "مش منشور — بيتحدد وقت الطلب",
+   "deliveryEvidence": "لسه محتاج تأكيد من صفحة مناطق التوصيل عندهم — التطبيق بس"
   },
   {
    "name": "الهنا ماركت",
@@ -94,8 +99,11 @@
    "note": "",
    "url": "",
    "verifiedCount": 10,
-   "missingLinks": 10,
-   "lastRefresh": "2026-12-23"
+   "missingLinks": 2,
+   "lastRefresh": "2026-12-23",
+   "delivers": true,
+   "dfee": "٥٥ جنيه للمطرية",
+   "deliveryEvidence": "https://alhanamarket.com/delivery-pricing — «الزيتون والمطرية وعين شمس» ← المطرية ٥٥ جنيه، التوصيل من ١ م لـ١ ص"
   },
   {
    "name": "جوميا",
@@ -131,7 +139,10 @@
    "url": "https://www.talabat.com/egypt/grocery",
    "verifiedCount": 0,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-23",
+   "delivers": true,
+   "dfee": "مش منشور — بيتحدد وقت الطلب",
+   "deliveryEvidence": "نفس منصة طلبات (البقالة) — المطرية في قايمة المناطق"
   },
   {
    "name": "TOWN TEAM",
@@ -658,8 +669,11 @@
    "note": "أسعار مرجعية من تطبيق طلبات — مش سعر بيع حي",
    "url": "https://www.talabat.com/egypt/grocery",
    "verifiedCount": 0,
-   "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "missingLinks": 246,
+   "lastRefresh": "2026-12-23",
+   "delivers": true,
+   "dfee": "مش منشور على موقعهم — بيتحدد وقت الطلب",
+   "deliveryEvidence": "صفحة مناطق الخدمة في طلبات فيها «المطرية» — https://www.talabat.com/ar/egypt/all-areas/restaurants (٢٨ ديسمبر ٢٠٢٦)"
   }
  ],
  "total": 38886,

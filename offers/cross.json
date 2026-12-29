@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T20:15:00+02:00",
+ "updated": "2026-12-29T02:15:00+02:00",
  "rows": [
   {
    "item": "المراعي حليب باريستا كامل الدسم من المراعي ـ 1 لتر",
@@ -2865,7 +2865,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z8C0716A5E39D97797502Z-1/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -2885,8 +2885,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.noon.com/egypt-ar/black-tea-500g/Z381EC15AEC5299666293Z/p/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -2946,7 +2946,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z48B6C7654C6D2C2BBF8FZ-1/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -2967,8 +2967,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.noon.com/egypt-ar/dust-tea-250gm/Z0FEA4492F7F3FC1CAA23Z/p/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -3028,7 +3028,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.noon.com/egypt-ar/egyptian-white-rice-5kg/N30522021A/p/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -3039,69 +3039,6 @@
      }
     }
    ]
-  },
-  {
-   "item": "ليبتون شاي خرز أسود 250 جرام",
-   "unit": "g",
-   "unitLabel": "ج.م/100 جم",
-   "allFresh": true,
-   "triple": false,
-   "priceNote": "كل الأسعار مقروءة النهاردة ٢٠٢٦-١٢-٢٤",
-   "size": 250.0,
-   "n": 2,
-   "cheap": "noon",
-   "cheapStore": "نون",
-   "cheapUnitPrice": 28.78,
-   "spreadPct": 1.4,
-   "unitSource": "size",
-   "verifiedPair": true,
-   "prices": [
-    {
-     "k": "carrefour",
-     "store": "كارفور",
-     "item": "ليبتون شاى خرز - 250جم",
-     "price": 72.99,
-     "unitPrice": 29.2,
-     "qty": 250.0,
-     "unit": "g",
-     "unitLabel": "ج.م/100 جم",
-     "url": "https://www.carrefouregypt.com/mafegy/ar/loose-tea/lipton-tea-kharaz-250g/p/17082",
-     "priceDate": "2026-12-25",
-     "readAt": "2026-12-26T23:15:00+02:00",
-     "verified": "صفحة المنتج",
-     "stale": false,
-     "linkCheck": {
-      "date": "2026-12-24",
-      "ok": true,
-      "pageName": "ليبتون شاى خرز - 250جم",
-      "nameScore": 0.43
-     },
-     "priceUnconfirmedSince": "2026-12-27",
-     "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
-    },
-    {
-     "k": "noon",
-     "store": "نون",
-     "item": "ليبتون شاي خرز أسود 250 جرام",
-     "price": 71.95,
-     "unitPrice": 28.78,
-     "qty": 250.0,
-     "unit": "g",
-     "unitLabel": "ج.م/100 جم",
-     "url": "https://www.noon.com/egypt-ar/black-kharaz-tea-250g/N28992175A/p/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T20:15:00+02:00",
-     "verified": "كارت المنتج",
-     "stale": false,
-     "linkCheck": {
-      "date": "2026-12-24",
-      "ok": true,
-      "pageName": "شاي خرز أسود 250 جرام",
-      "nameScore": 0.83
-     }
-    }
-   ],
-   "hasUnconfirmed": true
   },
   {
    "item": "الضحى مكرونه بصوص الترافل 165 جرام",
@@ -3129,8 +3066,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/ready-to-eat-pasta/eldohatrufflepasta165g/p/675123",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -3210,8 +3147,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.noon.com/egypt-ar/easy-mebakbaka-pasta-180g/ZC1F2FE7C775203664BFAZ/p/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -3284,69 +3221,6 @@
    ]
   },
   {
-   "item": "الضحى مكرونة فرن 400جرام",
-   "unit": "g",
-   "unitLabel": "ج.م/100 جم",
-   "allFresh": true,
-   "triple": false,
-   "priceNote": "كل الأسعار مقروءة النهاردة ٢٠٢٦-١٢-٢٤",
-   "size": 400.0,
-   "n": 2,
-   "cheap": "carrefour",
-   "cheapStore": "كارفور",
-   "cheapUnitPrice": 6.62,
-   "spreadPct": 23.8,
-   "unitSource": "size",
-   "verifiedPair": true,
-   "prices": [
-    {
-     "k": "carrefour",
-     "store": "كارفور",
-     "item": "الضحى مكرونة فرن - 400 جرام",
-     "price": 26.5,
-     "unitPrice": 6.62,
-     "qty": 400.0,
-     "unit": "g",
-     "unitLabel": "ج.م/100 جم",
-     "url": "https://www.carrefouregypt.com/mafegy/ar/short-cut-pasta/el-doha-pasta-penne-rigate-400g/p/458680",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
-     "verified": "صفحة المنتج",
-     "stale": false,
-     "linkCheck": {
-      "date": "2026-12-24",
-      "ok": true,
-      "pageName": "الضحى مكرونة فرن - 400 جرام",
-      "nameScore": 0.5
-     }
-    },
-    {
-     "k": "noon",
-     "store": "نون",
-     "item": "الضحى مكرونة فرن 400جرام",
-     "price": 34.75,
-     "unitPrice": 8.69,
-     "qty": 400.0,
-     "unit": "g",
-     "unitLabel": "ج.م/100 جم",
-     "url": "https://www.noon.com/egypt-ar/penne-rigate-pasta-400grams/N27719597A/p/",
-     "priceDate": "2026-12-25",
-     "readAt": "2026-12-26T14:15:00+02:00",
-     "verified": "كارت المنتج",
-     "stale": false,
-     "linkCheck": {
-      "date": "2026-12-24",
-      "ok": true,
-      "pageName": "مكرونة فرن 400جرام",
-      "nameScore": 0.75
-     },
-     "priceUnconfirmedSince": "2026-12-26",
-     "priceNote": "سعر غير مؤكد من ٢٦ ديسمبر — صفحة المنتج من غير سعر"
-    }
-   ],
-   "hasUnconfirmed": true
-  },
-  {
    "item": "الضحى مكرونة مرمرية 400جرام",
    "unit": "g",
    "unitLabel": "ج.م/100 جم",
@@ -3372,8 +3246,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/short-cut-pasta/el-doha-pasta-small-rings-400g/p/458682",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T20:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -3394,7 +3268,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.noon.com/egypt-ar/small-rings-pasta-400grams/N27719599A/p/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -3405,69 +3279,6 @@
      }
     }
    ]
-  },
-  {
-   "item": "الضحى لسان عصفور 400جرام",
-   "unit": "g",
-   "unitLabel": "ج.م/100 جم",
-   "allFresh": true,
-   "triple": false,
-   "priceNote": "كل الأسعار مقروءة النهاردة ٢٠٢٦-١٢-٢٤",
-   "size": 400.0,
-   "n": 2,
-   "cheap": "carrefour",
-   "cheapStore": "كارفور",
-   "cheapUnitPrice": 6.62,
-   "spreadPct": 23.8,
-   "unitSource": "size",
-   "verifiedPair": true,
-   "prices": [
-    {
-     "k": "carrefour",
-     "store": "كارفور",
-     "item": "الضحى لسان عصفور - 400 جرام",
-     "price": 26.5,
-     "unitPrice": 6.62,
-     "qty": 400.0,
-     "unit": "g",
-     "unitLabel": "ج.م/100 جم",
-     "url": "https://www.carrefouregypt.com/mafegy/ar/short-cut-pasta/el-doha-pasta-rice-400g/p/458686",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
-     "verified": "صفحة المنتج",
-     "stale": false,
-     "linkCheck": {
-      "date": "2026-12-24",
-      "ok": true,
-      "pageName": "الضحى لسان عصفور - 400 جرام",
-      "nameScore": 0.5
-     }
-    },
-    {
-     "k": "noon",
-     "store": "نون",
-     "item": "الضحى لسان عصفور 400جرام",
-     "price": 34.75,
-     "unitPrice": 8.69,
-     "qty": 400.0,
-     "unit": "g",
-     "unitLabel": "ج.م/100 جم",
-     "url": "https://www.noon.com/egypt-ar/risoni-pasta-400grams/N27719603A/p/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T11:15:00+02:00",
-     "verified": "كارت المنتج",
-     "stale": false,
-     "linkCheck": {
-      "date": "2026-12-24",
-      "ok": true,
-      "pageName": "لسان عصفور 400جرام",
-      "nameScore": 0.75
-     },
-     "priceUnconfirmedSince": "2026-12-28",
-     "priceNote": "سعر غير مؤكد من ٢٨ ديسمبر — صفحة المنتج من غير سعر"
-    }
-   ],
-   "hasUnconfirmed": true
   },
   {
    "item": "كريستال سمن نباتي أبيض 350جرام",
@@ -3496,7 +3307,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/vegetable-ghee/crystal-vegetable-ghee-white-350g/p/333038",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -3516,8 +3327,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.noon.com/egypt-ar/white-vegetable-ghee-350grams/N27711250A/p/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -3577,7 +3388,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.noon.com/egypt-ar/brown-sugar-cubes-500grams/N49538604A/p/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -3615,8 +3426,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/loose-tea/ahmad-loose-tea-london-blend-200g/p/418954",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -3676,7 +3487,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/loose-sugar/eldoha-sugar-powder-1k/p/17963",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -3696,8 +3507,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z98A7B768AE78993BB171Z-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -3757,7 +3568,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z8C0716A5E39D97797502Z-1/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -3795,8 +3606,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/loose-tea/litpon-dust-40g/p/632488",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -3856,7 +3667,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/loose-tea/lipton-fine-tea-100-g/p/168513",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -3876,8 +3687,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z11C124BA1590897B0E75Z-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -3937,7 +3748,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z48B6C7654C6D2C2BBF8FZ-1/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -3976,8 +3787,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/brown-rice/al-doha-beyti-white-rice-320g/p/612524",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -4037,7 +3848,7 @@
      "unitLabel": "ج.م/100 مل",
      "url": "https://www.carrefouregypt.com/mafegy/ar/full-cream-milk/almarai-full-cream-milk-1l/p/310889",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -4057,8 +3868,8 @@
      "unit": "ml",
      "unitLabel": "ج.م/100 مل",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z4D237296CAD237817B0CZ-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -4118,7 +3929,7 @@
      "unitLabel": "ج.م/100 مل",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z8AE191420F45F7E293D7Z-1/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -4156,8 +3967,8 @@
      "unit": "ml",
      "unitLabel": "ج.م/100 مل",
      "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/helwa-mixed-oil-4-5l/p/480693",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -4217,7 +4028,7 @@
      "unitLabel": "ج.م/100 مل",
      "url": "https://www.carrefouregypt.com/mafegy/ar/sunflower-oil/slite-sunflower-oil2-1-l/p/666462",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -4237,8 +4048,8 @@
      "unit": "ml",
      "unitLabel": "ج.م/100 مل",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z56550BDDF43D08CF79C3Z-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -4249,69 +4060,6 @@
      }
     }
    ]
-  },
-  {
-   "item": "جهينه حليب كامل الدسم 200 مل",
-   "unit": "ml",
-   "unitLabel": "ج.م/100 مل",
-   "allFresh": true,
-   "triple": false,
-   "priceNote": "كل الأسعار مقروءة النهاردة ٢٠٢٦-١٢-٢٤",
-   "size": 200.0,
-   "n": 2,
-   "cheap": "carrefour",
-   "cheapStore": "كارفور",
-   "cheapUnitPrice": 7.5,
-   "spreadPct": 0.0,
-   "unitSource": "size",
-   "verifiedPair": true,
-   "prices": [
-    {
-     "k": "carrefour",
-     "store": "كارفور",
-     "item": "جهينه حليب كامل الدسم - 200 مل",
-     "price": 14.99,
-     "unitPrice": 7.5,
-     "qty": 200.0,
-     "unit": "ml",
-     "unitLabel": "ج.م/100 مل",
-     "url": "https://www.carrefouregypt.com/mafegy/ar/full-cream-milk/juhayna-full-cream-milk-200m/p/71390",
-     "priceDate": "2026-12-27",
-     "readAt": "2026-12-27T11:15:00+02:00",
-     "verified": "صفحة المنتج",
-     "stale": false,
-     "linkCheck": {
-      "date": "2026-12-24",
-      "ok": true,
-      "pageName": "جهينه حليب كامل الدسم - 200 مل",
-      "nameScore": 1.0
-     },
-     "priceUnconfirmedSince": "2026-12-28",
-     "priceNote": "سعر غير مؤكد من ٢٨ ديسمبر — صفحة المنتج من غير سعر"
-    },
-    {
-     "k": "noon_minutes",
-     "store": "نون مينتس",
-     "item": "جهينه حليب كامل الدسم 200 مل",
-     "price": 15.0,
-     "unitPrice": 7.5,
-     "qty": 200.0,
-     "unit": "ml",
-     "unitLabel": "ج.م/100 مل",
-     "url": "https://minutes.noon.com/egypt-ar/now-product/Z7D9AFB713740FD5DB4EEZ-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
-     "verified": "كارت المنتج",
-     "stale": false,
-     "linkCheck": {
-      "date": "2026-12-24",
-      "ok": true,
-      "pageName": "جهينه حليب كامل الدسم",
-      "nameScore": 0.8
-     }
-    }
-   ],
-   "hasUnconfirmed": true
   },
   {
    "item": "عبور لاند حليب كامل الدسم 1 لتر",
@@ -4399,8 +4147,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/feta-white-cheese/domty-natural-feta-cheese-500g/p/446647",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -4480,8 +4228,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.noon.com/egypt-ar/pasta-small-rings-400grams/N28863037A/p/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -4579,8 +4327,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z8060BC3A0CE7EC19F11AZ-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "كارت المنتج",
      "stale": false,
      "linkCheck": {
@@ -4612,65 +4360,6 @@
      }
     }
    ]
-  },
-  {
-   "item": "دريا أرز ذهبي طويل الحبة 1 كجم",
-   "unit": "g",
-   "unitLabel": "ج.م/100 جم",
-   "allFresh": true,
-   "triple": false,
-   "priceNote": "كل الأسعار مقروءة النهاردة ٢٠٢٦-١٢-٢٤",
-   "size": 1000.0,
-   "n": 2,
-   "cheap": "carrefour",
-   "cheapStore": "كارفور",
-   "cheapUnitPrice": 7.85,
-   "spreadPct": 12.8,
-   "unitSource": "size",
-   "verifiedPair": true,
-   "prices": [
-    {
-     "k": "carrefour",
-     "store": "كارفور",
-     "item": "دريا ارز ذهبى تايلاندى طويل الحبه - 1 كجم",
-     "price": 78.5,
-     "unitPrice": 7.85,
-     "qty": 1000.0,
-     "unit": "g",
-     "unitLabel": "ج.م/100 جم",
-     "url": "https://www.carrefouregypt.com/mafegy/ar/thai-jasmine-rice/daria-thiland-golden-basmati-rice1k/p/438716",
-     "priceDate": "2026-12-27",
-     "readAt": "2026-12-27T05:15:00+02:00",
-     "verified": "صفحة المنتج",
-     "stale": false,
-     "linkCheck": {
-      "date": "2026-12-24",
-      "ok": true
-     },
-     "priceUnconfirmedSince": "2026-12-27",
-     "priceNote": "سعر غير مؤكد من ٢٧ ديسمبر — صفحة المنتج من غير سعر"
-    },
-    {
-     "k": "noon_minutes",
-     "store": "نون مينتس",
-     "item": "دريا أرز ذهبي طويل الحبة 1 كجم",
-     "price": 90.0,
-     "unitPrice": 9.0,
-     "qty": 1000.0,
-     "unit": "g",
-     "unitLabel": "ج.م/100 جم",
-     "url": "https://minutes.noon.com/egypt-ar/now-product/Z39330170EFA84486ABECZ-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
-     "verified": "صفحة المنتج",
-     "stale": false,
-     "linkCheck": {
-      "date": "2026-12-24",
-      "ok": true
-     }
-    }
-   ],
-   "hasUnconfirmed": true
   },
   {
    "item": "دومتي جبنة إسطنبولي بلس 250 جم",
@@ -4717,8 +4406,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z9CE246A584DABAC0A7EAZ-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T20:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -4755,7 +4444,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/feta-white-cheese/domty-natural-feta-cheese-250g/p/446646",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -4810,8 +4499,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z1AC713FE63427FDFED2AZ-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T20:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -4830,7 +4519,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.noon.com/egypt-ar/pasta-big-rings-400grams/N28863101A/p/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -4885,8 +4574,8 @@
      "unit": "ml",
      "unitLabel": "ج.م/100 مل",
      "url": "https://www.noon.com/egypt-ar/multi-surface-and-fabric-cleaner-lemon-1-l/Z12AE6974DC1B47757C8EZ/p/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T20:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -4923,7 +4612,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/feta-white-cheese/domty-feta-plus-olive-250g/p/450578",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -4953,65 +4642,6 @@
    ]
   },
   {
-   "item": "دريا أرز أبيض طويل الحبة 1 كجم",
-   "unit": "g",
-   "unitLabel": "ج.م/100 جم",
-   "allFresh": true,
-   "triple": false,
-   "priceNote": "كل الأسعار مقروءة النهاردة ٢٠٢٦-١٢-٢٤",
-   "size": 1000.0,
-   "n": 2,
-   "cheap": "carrefour",
-   "cheapStore": "كارفور",
-   "cheapUnitPrice": 7.85,
-   "spreadPct": 19.5,
-   "unitSource": "size",
-   "verifiedPair": true,
-   "prices": [
-    {
-     "k": "carrefour",
-     "store": "كارفور",
-     "item": "أرز ابيض تايلندي طويل الحبة دريا - 1 كجم",
-     "price": 78.5,
-     "unitPrice": 7.85,
-     "qty": 1000.0,
-     "unit": "g",
-     "unitLabel": "ج.م/100 جم",
-     "url": "https://www.carrefouregypt.com/mafegy/ar/thai-jasmine-rice/daria-thiland-white-basmati-rice-1k/p/438718",
-     "priceDate": "2026-12-25",
-     "readAt": "2026-12-25T23:15:00+02:00",
-     "verified": "صفحة المنتج",
-     "stale": false,
-     "linkCheck": {
-      "date": "2026-12-24",
-      "ok": true
-     },
-     "priceUnconfirmedSince": "2026-12-26",
-     "priceNote": "سعر غير مؤكد من ٢٦ ديسمبر — صفحة المنتج من غير سعر"
-    },
-    {
-     "k": "noon_minutes",
-     "store": "نون مينتس",
-     "item": "دريا أرز أبيض طويل الحبة 1 كجم",
-     "price": 97.5,
-     "unitPrice": 9.75,
-     "qty": 1000.0,
-     "unit": "g",
-     "unitLabel": "ج.م/100 جم",
-     "url": "https://minutes.noon.com/egypt-ar/now-product/ZB2721D25CA43FA7B0DC4Z-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
-     "verified": "صفحة المنتج",
-     "stale": false,
-     "linkCheck": {
-      "date": "2026-12-24",
-      "ok": true
-     }
-    }
-   ],
-   "hasUnconfirmed": true
-  },
-  {
    "item": "ذا ميلك مان حليب كامل الدسم طويل الأجل 1 لتر",
    "unit": "ml",
    "unitLabel": "ج.م/100 مل",
@@ -5037,8 +4667,8 @@
      "unit": "ml",
      "unitLabel": "ج.م/100 مل",
      "url": "https://www.carrefouregypt.com/mafegy/ar/full-cream-milk/the-milkman-full-cream-milk-1l/p/648353",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5094,7 +4724,7 @@
      "unitLabel": "ج.م/100 مل",
      "url": "https://www.carrefouregypt.com/mafegy/ar/sunflower-oil/afia-sunflower-oil-2-2l/p/544731",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5112,8 +4742,8 @@
      "unit": "ml",
      "unitLabel": "ج.م/100 مل",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z16C47FFF9C06DCDF4B7CZ-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5169,7 +4799,7 @@
      "unitLabel": "ج.م/100 مل",
      "url": "https://minutes.noon.com/egypt-ar/now-product/ZD711A833EC70438EC4AEZ-1/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5205,8 +4835,8 @@
      "unit": "ml",
      "unitLabel": "ج.م/100 مل",
      "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/qalia-mixed-oil-1l/p/489630",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5262,7 +4892,7 @@
      "unitLabel": "ج.م/100 مل",
      "url": "https://www.carrefouregypt.com/mafegy/ar/frying-oil/hanady-mixed-oil-2-1l/p/494668",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5280,8 +4910,8 @@
      "unit": "ml",
      "unitLabel": "ج.م/100 مل",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z098463E33DB885157688Z-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5337,7 +4967,7 @@
      "unitLabel": "ج.م/100 مل",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z9DC229705C69ACBC1691Z-1/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5373,8 +5003,8 @@
      "unit": "ml",
      "unitLabel": "ج.م/100 مل",
      "url": "https://www.carrefouregypt.com/mafegy/ar/toilet-cleaner/brix-toilet-cleaner-blue-450-ml/p/616013",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5430,7 +5060,7 @@
      "unitLabel": "ج.م/100 مل",
      "url": "https://www.carrefouregypt.com/mafegy/ar/yogurt-drink/almarai-rayeb-220m/p/508837",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5448,8 +5078,8 @@
      "unit": "ml",
      "unitLabel": "ج.م/100 مل",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z1674B2A9D2E260EE0F22Z-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5505,7 +5135,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z13E9FF8B01AB1025A1C4Z-1/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5541,8 +5171,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/yogurt-drink/almarai-rayeb-lemon-mint-425g/p/667956",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5598,7 +5228,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/indian-basmati-rice/nahrain-basmati-rice-1k/p/18639",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5616,8 +5246,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z38E0E8233FF448274F43Z-1/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5673,7 +5303,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://minutes.noon.com/egypt-ar/now-product/Z0907778CA69CAD68843BZ-1/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5709,8 +5339,8 @@
      "unit": "ml",
      "unitLabel": "ج.م/100 مل",
      "url": "https://www.carrefouregypt.com/mafegy/ar/yogurt-drink/dina-farms-rayeb-milk-850m/p/297886",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5766,7 +5396,7 @@
      "unitLabel": "ج.م/100 مل",
      "url": "https://www.carrefouregypt.com/mafegy/ar/glass-cleaner/brix-glass-cleaner-flowers-500ml/p/569514",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5784,8 +5414,8 @@
      "unit": "ml",
      "unitLabel": "ج.م/100 مل",
      "url": "https://www.noon.com/egypt-ar/glass-cleaner-flowers-500ml/N51480598A/p/",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5839,7 +5469,7 @@
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.noon.com/egypt-ar/big-rings-pasta-400grams/N27719598A/p/",
      "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T14:15:00+02:00",
+     "readAt": "2026-12-28T23:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5877,8 +5507,8 @@
      "unit": "g",
      "unitLabel": "ج.م/100 جم",
      "url": "https://www.carrefouregypt.com/mafegy/ar/cubes-sticks-sugar/dobella-brown-sugar-400g/p/623249",
-     "priceDate": "2026-12-28",
-     "readAt": "2026-12-28T17:15:00+02:00",
+     "priceDate": "2026-12-29",
+     "readAt": "2026-12-29T02:15:00+02:00",
      "verified": "صفحة المنتج",
      "stale": false,
      "linkCheck": {
@@ -5916,5 +5546,5 @@
    "spreadPct": 2.0
   }
  ],
- "note": "مقارنات مؤكدة: السعر مقروء من صفحة المنتج نفسها (readAt) — 2026-12-25"
+ "note": "مقارنات مؤكدة: السعر مقروء من صفحة المنتج نفسها (readAt) — ٢٩ ديسمبر. الصفوف اللي سعرها مش متأكد اتشالت من المقارنات وفضلت في ملفات المتاجر."
 }
