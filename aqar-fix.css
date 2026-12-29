@@ -584,3 +584,11 @@ html[data-boot-tab] #swall{display:none !important}
 /* 2026-12-29: CLS على تاب الشقق — شيب المناطق وfxtop بيترسموا بعد أول paint فيزحزحوا الشقق ٢٤٠px.
    حجزنا ارتفاع بلوك الفلاتر (المقاس الفعلي ٣٢٤px على ٣٩٠) فما بقيش يزحزح اللي تحته. */
 @media (max-width:700px){ #panel-apts .filters{min-height:324px} }
+
+/* 2026-12-29: CLS — من __dbg بتاع الـboot: عند ٧٩٣ مللي الشريط بيقفز
+   tickerBar 46→64 وtabsfade 50→72 (الأخبار والتابات بتترسم بعد أول frame) = ~٤٠px إزاحة.
+   بنثبّت الارتفاع النهائي بدل ما نحجزه بس. */
+@media (max-width:480px){
+  #tickerBar{height:64px;min-height:64px}
+  .tabsfade{height:72px;min-height:72px}
+}
