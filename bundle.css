@@ -3365,3 +3365,11 @@ html[data-theme="dark"] .dncopy{background:#1a2029;color:#7fe3d2;border-color:#2
 #panel-tv .tvc .act button.p{background:#0f6b60;border-color:#0f6b60;color:#fff}
 .qr-btn{background:#8a5a12;border-color:#8a5a12;color:#fff}
 
+/* 2026-12-29 CLS: the top chrome is painted late, so main.wrap dropped 201px at ~2.1s
+   (measured layout-shift 0.80). Reserve the bars' final heights from the first frame, mobile only. */
+@media (max-width:480px){
+  header.top{min-height:58px}
+  #prayerBar{min-height:55px}
+  .tabsfade{min-height:50px}
+}
+
