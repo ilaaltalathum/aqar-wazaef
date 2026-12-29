@@ -791,8 +791,10 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
           var _s1 = g.source || 'iSagha';
           var _s2 = (g.second_source && g.second_source.name) || '';
           var _v2 = (g.second_source && g.second_source.karat21_sell) || '';
-          var note = 'المصادر مختلفة على عيار ٢١ بحوالي ' + num(diff) + ' جنيه (' + _s1 + ' ' + num(_p21) +
-            (_s2 ? ' · ' + _s2 + ' ' + num(_v2) : '') + '). اتأكد قبل ما تشتري.';
+          var _pair = '(' + _s1 + ' ' + num(_p21) + (_s2 ? ' · ' + _s2 + ' ' + num(_v2) : '') + ')';
+          var note = (window.__isEn && window.__isEn())
+            ? ('Sources differ on 21k by about ' + num(diff) + ' EGP ' + _pair + '. Check before buying.')
+            : ('المصادر مختلفة على عيار ٢١ بحوالي ' + num(diff) + ' جنيه ' + _pair + '. اتأكد قبل ما تشتري.');
           var _old = host.querySelectorAll('.gconflict');
           for (var _i = 0; _i < _old.length; _i++) { try { _old[_i].parentNode.removeChild(_old[_i]); } catch (e) {} }
           var _gc = document.createElement('div');
