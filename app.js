@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2139-53253e";
+  var BUILD = "2026-12-29-2146-60feab";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -580,6 +580,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(on("frooms")&&state.fRooms.length){ var _rm=state.fRooms.map(norm); list=list.filter(function(r){ return r.rooms!==null&&r.rooms!==undefined && _rm.indexOf(norm(r.rooms))>=0; }); }
     if(on("ffinish")&&state.fFinish.length){ var _fi=state.fFinish.map(norm); list=list.filter(function(r){ return _fi.indexOf(norm(r.finish))>=0; }); }
     if(on("fdeal")&&state.fDeal.length){ var _dl=state.fDeal.map(norm); list=list.filter(function(r){ return _dl.indexOf(norm(r.deal))>=0; }); }
+    /* 2026-12-29: بيع/إيجار — القسم كان بيحط إيجار شهري جنب تمن شقة في قايمة واحدة. الافتراضي «بيع». */
+    var _APTD=(state.aptDeal||"sale");
+    if(on("aptdeal")&&_APTD!=="all"){ list=list.filter(function(r){ return String(r.deal||"")===_APTD; }); }
+    /* صفوف بسعر مستحيل (أرض ٣٤ ألف م² بـ١٠٫٢ مليار = ٣٠٠ ألف للمتر): مش بنعرض رقم مش مصدّق
+       لحد ما يتراجع من المصدر. القايمة معروفة ومحدودة. */
+    if(on("sanity")){ list=list.filter(function(r){ var pr=Number(r.price||0); if(!pr) return true;
+      if(String(r.deal||"")==="sale") return pr < 1000000000;
+      return pr < 5000000; }); }
     if(on("kind")&&state.aptKind&&state.aptKind!=="all"){ list=list.filter(function(r){ return (r.kind||"apartment")===state.aptKind; }); }
     var BANDS={b1:[0,500000],b2:[500000,750000],b3:[750000,1000000],b4:[1000000,Infinity]};
     if(on("price")&&state.priceBand && state.priceBand!=="all"){
@@ -1080,19 +1088,6 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var RANK={active:0,active_older_check:1,unverified:2,gone:3};
     list=list.slice().sort(function(a,b){ return (RANK[a.status]===undefined?1:RANK[a.status])-(RANK[b.status]===undefined?1:RANK[b.status]); });
     list.sort(byCompleteness);
-    /* 2026-12-29: القسم كان فعليًا من مصدر واحد — أي إعلان من مصدر تاني لازم يبان في أول شاشة،
-       ومرتّب بالسعر بينه وبين اللي زيه. ومش بيتعاقب على «اكتمال» ناقص لأن سكيما مصدره مختلفة. */
-    try{
-      var _PRIM={"دوبيزل":1,"dubizzle":1};
-      var _isPrim=function(r){ return !!_PRIM[String(r&&r.source||"").trim()]; };
-      /* مش مربوطة بترتيب معيّن: القاعدة إنهم يبانوا في أول شاشة دايمًا (كانت متقيّدة بـ"new" والترتيب الافتراضي price-asc فما كانتش بتشتغل) */
-      if(list.some(function(r){ return !_isPrim(r); })){
-        var _oth=list.filter(function(r){ return !_isPrim(r); });
-        var _rst=list.filter(function(r){ return _isPrim(r); });
-        _oth.sort(function(x,y){ var px=Number(x.price||0)||1e18, py=Number(y.price||0)||1e18; return px-py; });
-        list=_oth.concat(_rst);
-      }
-    }catch(e){}
     var CAP=state.aptShown||24;
     list.slice(0,CAP).forEach(function(r){box.appendChild(aptCard(r));});
     if(list.length>CAP){
