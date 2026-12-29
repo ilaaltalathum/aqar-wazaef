@@ -1,7 +1,7 @@
 /* قسم الملابس — كتالوج بفلاتر تدريجية (بيانات من clothes/catalog.json) */
 (function(){
   var root=document.getElementById('panel-fashion'); if(!root) return;
-  var DATA=null, LOADED=false, SHOWN=60;
+  var DATA=null, LOADED=false, SHOWN=60, OFF=0, CAP=500;
   var FEED={on:false,index:null,files:[],next:0,per:1000,labels:{},deliv:{}};
   var CATNORM={'ملابس':'clothes','clothes':'clothes','تيشيرت':'clothes','قميص':'clothes','بنطلون':'clothes','فستان':'clothes','جاكيت':'clothes','أحذية':'shoes','shoes':'shoes','شنط':'bags','bags':'bags','إكسسوارات':'accessories','accessories':'accessories'};
   function catNorm(c){ return CATNORM[String(c||'').trim()]||'other'; }
@@ -9,6 +9,15 @@
     return {t:o.title||'', p:o.price, pb:o.was, d:(o.disc!=null?Math.round(Number(o.disc)):null),
       u:o.url, s:o.shop, sn:o.shopLabel||o.shop, b:String(o.brand||''), ba:o.brand_ar||'',
       g:o.gender||'unisex', c:catNorm(o.cat), z:(o.size?String(o.size).split(',').map(function(x){return x.trim();}).filter(Boolean):[]), im:(o.images&&o.images[0])||'', co:o.color||''};
+  }
+  function loadRest(){
+    if(!FEED.on || FEED.next>=FEED.files.length) return Promise.resolve(false);
+    return feedNext().then(function(ok){
+      if(!ok) return false;
+      if(FEED.next<FEED.files.length) return loadRest();
+      try{ paint(); }catch(e){}
+      return true;
+    });
   }
   function feedNext(){
     if(FEED.next>=FEED.files.length) return Promise.resolve(false);
@@ -24,6 +33,8 @@
   var F={g:'all',c:'all',b:'all',s:'all',sz:'all',pr:'all',d:'all',co:'all'};
   var PR=[['0-500',0,500],['500-1000',500,1000],['1000-2000',1000,2000],['2000-5000',2000,5000],['5000-',5000,1e12]];
   var DS=[10,20,30,40,50];
+  var CO_EN={'أسود':'Black','أزرق':'Blue','بيج':'Beige','أخضر':'Green','رمادي':'Grey','أبيض':'White','بني':'Brown','أحمر':'Red','وردي':'Pink','بنفسجي':'Purple','كحلي':'Navy','برتقالي':'Orange','أصفر':'Yellow','ذهبي':'Gold','تركواز':'Turquoise','فضي':'Silver'};
+  function coLabel(x){ return isEn()?(CO_EN[x]||x):x; }
   function isEn(){ return !!(window.__isEn&&window.__isEn()); }
   function T(a,e){ return isEn()?e:a; }
   function fmt(n){
@@ -146,7 +157,7 @@
       var _cos=FEED.index.colors.slice().sort(function(a,b){ return (Number(b.count)||0)-(Number(a.count)||0); });
       var cochips=[chip(T('الكل','All'),null,(F.co||'all')==='all',function(){F.co='all';paint();})];
       _cos.forEach(function(c0){ if(!c0||!c0.label||!(Number(c0.count)>0)) return;
-        cochips.push(chip(c0.label,Number(c0.count),F.co===c0.label,function(){F.co=c0.label;paint();})); });
+        cochips.push(chip(coLabel(c0.label),Number(c0.count),F.co===c0.label,function(){F.co=c0.label;paint();})); });
       var _cn=Number(FEED.index.colors_null||0);
       if(_cn>0) cochips.push(chip(T('غير محدد','Not specified'),_cn,F.co==='none',function(){F.co='none';paint();}));
       group(host,T('اللون','Colour'),cochips,true);
@@ -199,7 +210,7 @@
     Object.keys(F).forEach(function(k){
       if(!F[k]||F[k]==='all') return;
       any=true;
-      var lab=(labels[k]&&labels[k][F[k]])||(k==='b'&&(F.b==='none'?T('من غير براند','No brand'):(brandOf(F.b)||{}).ar))||(k==='s'&&(storeOf(F.s)||{}).ar)||F[k];
+      var lab=(k==='co'&&coLabel(F[k]))||(labels[k]&&labels[k][F[k]])||(k==='b'&&(F.b==='none'?T('من غير براند','No brand'):(brandOf(F.b)||{}).ar))||(k==='s'&&(storeOf(F.s)||{}).ar)||F[k];
       var b=el('button','chip on',lab+' ✕'); b.type='button';
       b.onclick=function(){ F[k]='all'; paint(); };
       host.appendChild(b);
@@ -228,7 +239,7 @@
     else { _prods=(FEED.on && FEED.totals && FEED.totals.products) || (FEED.on && FEED.index && FEED.index.products) || (DATA && DATA.meta && DATA.meta.products) || 0; }
     if(meta){
       var _seenS={}, _shownProds=0;
-      list.slice(0,SHOWN).forEach(function(o){ var _k=prodKey(o); if(!_seenS[_k]){ _seenS[_k]=1; _shownProds++; } });
+      list.slice(OFF,OFF+SHOWN).forEach(function(o){ var _k=prodKey(o); if(!_seenS[_k]){ _seenS[_k]=1; _shownProds++; } });
       var _shownNum=_prods?Math.min(_shownProds,_prods):Math.min(SHOWN,list.length);
       var _shownTxt=T('بتشوف ','Showing ')+fmt(_shownNum)+T(' من ',' of ');
       meta.textContent = _prods
@@ -236,7 +247,7 @@
         : (_shownTxt+fmt(_tot)+T(' صف',' rows'));
     }
     host.innerHTML='';
-    list.slice(0,SHOWN).forEach(function(o){
+    list.slice(OFF,OFF+SHOWN).forEach(function(o){
       var c=el('article','card ccc');
       var b=brandOf(o.b), s=storeOf(o.s);
       var h=el('div','cch',(b&&(isEn()?(b.en||b.ar):(b.ar||b.en)))||o.sn||'');
@@ -262,7 +273,7 @@
     });
     if(!list.length) host.appendChild(el('div','empty',T('مفيش عروض بالفلاتر دي','No offers match these filters')));
     var more=document.getElementById('ccMore');
-    if(more){ more.hidden = (list.length<=SHOWN) && !(FEED.on && FEED.next<FEED.files.length); }
+    if(more){ more.hidden = (OFF+SHOWN)>=list.length; }
     /* كل rebuild للصفوف بيمسح الكلاس — لازم يتحدد تاني في آخر render نفسه */
     try{ markScroll(); }catch(e){}
     /* وبعد أول layout: على ١٤٤٠ القراءة بدري بتطلع scrollWidth==clientWidth فالكلاس مبيتحطش */
@@ -329,7 +340,11 @@
           total:ix.total||0, brandTotals:ix.brand_counts_total||{}, sizeTotals:ix.sizes||[],
           sizeNo:(ix.size_counts_total&&ix.size_counts_total.without_size)||0};
         /* ٦٠ كارت أول ما يفتح (مش ١٠٠٠) — «شوف المزيد» بيزوّد. الرسم بـ١٠٠٠ كارت كان بيعمل DOM ٢٦ ألف عنصر */
-        return feedNext().then(function(){ if(!DATA.offers.length) throw 0; SHOWN=Math.min(60,FEED.per); LOADED=true; readURL(); paint(); });
+        return feedNext().then(function(){ if(!DATA.offers.length) throw 0; SHOWN=Math.min(60,FEED.per); LOADED=true; readURL(); paint();
+          /* ٢٠٢٦-١٢-٢٩: الفلاتر كانت بتشتغل على الملفات المحمّلة بس (١٠٠٠ صف) وأرقام الشيبس على الفيد كله
+             → رقمين لنفس الحاجة. بنكمّل الـ٣٢ ملف في الخلفية من غير رسم، وبعدها نرسم مرة واحدة. */
+          loadRest();
+        });
       })
       .catch(function(){
         return fetch('clothes/catalog.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
@@ -342,13 +357,10 @@
     var self=this;
     /* دفعات ٦٠ زي العروض — قبل كده كانت الضغطة بتزود ١٠٠٠ كارت مرة واحدة */
     if(!LOADED || !DATA || !DATA.offers){ self.disabled=true; load().then(function(){ self.disabled=false; render(); cards(); }).catch(function(){ self.disabled=false; }); return; }
-    SHOWN+=60;
-    if(SHOWN>DATA.offers.length && FEED.on && FEED.next<FEED.files.length){
-      self.disabled=true;
-      feedNext().then(function(ok){ self.disabled=false; if(ok){ render(); cards(); } });
-      return;
-    }
-    cards();
+    /* ٢٠٢٦-١٢-٢٩: سقف ٥٠٠ كارت في الصفحة — بعدها «شوف المزيد» يفتح الصفحة اللي بعدها بدل تكديس DOM */
+    if(SHOWN<CAP){ SHOWN=Math.min(CAP,SHOWN+60); }
+    else { OFF+=CAP; }
+    render(); cards();
   };
   var clr=document.getElementById('ccClear');
   if(clr) clr.onclick=function(){ ['g','c','b','s','sz','pr','d','dl','co'].forEach(function(k){ F[k]='all'; }); SHOWN=(FEED.on?Math.min(60,FEED.per):60); paint(); };
