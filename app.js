@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2255-bf04df";
+  var BUILD = "2026-12-29-2258-636231";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8886,9 +8886,9 @@ try{window.__APPEND=Math.round(performance.now());}catch(e){}
     var el = document.getElementById('adRem');
     if (!el) return;
     var tk = document.getElementById('tickerBar');
-    if (tk && el.previousElementSibling !== tk) {
-      tk.insertAdjacentElement('afterend', el);
-    }
+    var slot = document.getElementById('adhSlot');
+    if (slot) { if (el.parentElement !== slot) slot.appendChild(el); }
+    else if (tk && el.previousElementSibling !== tk) { tk.insertAdjacentElement('afterend', el); }
     el.classList.add('aq-inflow');
     /* «مش بيظهر» ≠ «اتقفل»: الشيب يظهر طول ما adhkar.js شايفه مستحق (كلاس on)
        والقفل بس بإيد المستخدم (dataset.aqdismiss) — الـinline display:none القديم
