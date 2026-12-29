@@ -19,7 +19,8 @@
 "k24": 6440.0,
 "k21": 5635.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T09:15+02:00",
@@ -61,7 +62,8 @@
 "k24": 6440.0,
 "k21": 5635.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T12:03+02:00",
@@ -75,7 +77,8 @@
 "k24": 6451.5,
 "k21": 5645.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T12:27+02:00",
@@ -103,7 +106,8 @@
 "k24": 6445.75,
 "k21": 5640.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T14:04+02:00",
@@ -117,7 +121,8 @@
 "k24": 6445.75,
 "k21": 5640.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T14:35+02:00",
@@ -131,14 +136,16 @@
 "k24": 6445.75,
 "k21": 5640.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T15:24",
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T15:26+02:00",
@@ -159,7 +166,8 @@
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T16:48+02:00",
@@ -173,14 +181,16 @@
 "k24": 6422.75,
 "k21": 5620.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T17:25",
 "k24": 6422.75,
 "k21": 5620.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T17:34+02:00",
@@ -194,7 +204,8 @@
 "k24": 6411.5,
 "k21": 5610.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T18:01+02:00",
@@ -208,7 +219,8 @@
 "k24": 6411.5,
 "k21": 5610.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T18:25+02:00",
@@ -222,7 +234,8 @@
 "k24": 6417.25,
 "k21": 5615.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T19:14+02:00",
@@ -250,14 +263,16 @@
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T20:26",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T20:45+02:00",
@@ -285,441 +300,504 @@
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T22:57",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T23:27",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-23T23:57",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T02:28",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T11:04",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T11:35",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T12:02",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T12:37",
 "k24": 6457.25,
 "k21": 5650.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T13:07",
 "k24": 6457.25,
 "k21": 5650.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T13:38",
 "k24": 6445.75,
 "k21": 5640.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T14:09",
 "k24": 6445.75,
 "k21": 5640.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T14:40",
 "k24": 6440.0,
 "k21": 5635.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T15:11",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T15:41",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T16:12",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T16:43",
 "k24": 6411.5,
 "k21": 5610.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T17:14",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T17:45",
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T18:15",
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T18:46",
 "k24": 6422.75,
 "k21": 5620.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T19:48",
 "k24": 6422.75,
 "k21": 5620.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T20:19",
 "k24": 6422.75,
 "k21": 5620.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T20:50",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T21:20",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-24T23:54",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T02:28",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T11:12",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T12:45",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T13:16",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T13:46",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T14:17",
 "k24": 6422.75,
 "k21": 5620.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T14:48",
 "k24": 6417.25,
 "k21": 5615.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T15:19",
 "k24": 6417.25,
 "k21": 5615.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T15:30",
 "k24": 6417.25,
 "k21": 5615.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T15:50",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T17:53",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T18:24",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T18:55",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-25T19:25",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-26T00:34",
 "k24": 6440.0,
 "k21": 5635.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-26T02:06",
 "k24": 6440.0,
 "k21": 5635.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-26T11:52",
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-26T12:23",
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-26T12:53",
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-26T13:24",
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-26T14:26",
 "k24": 6445.75,
 "k21": 5640.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-26T14:57",
 "k24": 6445.75,
 "k21": 5640.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-26T15:27",
 "k24": 6445.75,
 "k21": 5640.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-26T15:58",
 "k24": 6440.0,
 "k21": 5635.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-26T16:29",
 "k24": 6440.0,
 "k21": 5635.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-26T18:02",
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-26T18:33",
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-27T02:15",
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-27T09:38",
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-27T11:16",
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-27T13:14",
 "k24": 6434.25,
 "k21": 5630.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-27T14:19",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-27T14:33",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-28T02:28",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-28T11:36",
 "k24": 6428.5,
 "k21": 5625.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-28T13:37",
 "k24": 6417.25,
 "k21": 5615.0,
 "k18": null,
-"pound": null
+"pound": null,
+"source": "iSagha"
 },
 {
 "at": "2026-12-28T15:39",
 "k24": 6411.5,
 "k21": 5610.0,
 "k18": 4808.5,
-"pound": 44880.0
+"pound": 44880.0,
+"source": "iSagha"
 },
 {
 "at": "2026-12-28T16:21",
@@ -733,7 +811,8 @@
 "k24": 6411.5,
 "k21": 5610.0,
 "k18": 4808.5,
-"pound": 44880.0
+"pound": 44880.0,
+"source": "iSagha"
 },
 {
 "at": "2026-12-28T17:40",
@@ -754,7 +833,8 @@
 "k24": 6400.0,
 "k21": 5600.0,
 "k18": 4800.0,
-"pound": 44800.0
+"pound": 44800.0,
+"source": "iSagha"
 },
 {
 "at": "2026-12-28T20:43",
@@ -783,6 +863,90 @@
 "k21": 5610.0,
 "k18": 4808.5,
 "pound": 44880.0
+},
+{
+"at": "2026-12-28T23:45",
+"k24": 6411.5,
+"k21": 5610.0,
+"k18": 4808.5,
+"pound": 44880.0
+},
+{
+"at": "2026-12-29T00:30",
+"source": "goldinegypt",
+"k24": 6415,
+"k21": 5615,
+"k18": 4815,
+"pound": 44880.0
+},
+{
+"at": "2026-12-29T01:47",
+"source": "iSagha",
+"k24": 6411.5,
+"k21": 5610.0,
+"k18": 4808.5,
+"pound": 44880.0
+},
+{
+"at": "2026-12-29T02:47",
+"source": "iSagha",
+"k24": 6411.5,
+"k21": 5610.0,
+"k18": 4808.5,
+"pound": 44880.0
+},
+{
+"at": "2026-12-29T03:48",
+"source": "iSagha",
+"k24": 6411.5,
+"k21": 5610.0,
+"k18": 4808.5,
+"pound": 44880.0
+},
+{
+"at": "2026-12-29T04:49",
+"source": "iSagha",
+"k24": 6411.5,
+"k21": 5610.0,
+"k18": 4808.5,
+"pound": 44880.0
+},
+{
+"at": "2026-12-29T05:49",
+"source": "iSagha",
+"k24": 6411.5,
+"k21": 5610.0,
+"k18": 4808.5,
+"pound": 44880.0
+},
+{
+"at": "2026-12-29T06:51",
+"source": "iSagha",
+"k24": 6411.5,
+"k21": 5610.0,
+"k18": 4808.5,
+"pound": 44880.0
+},
+{
+"at": "2026-12-29T07:51",
+"source": "iSagha",
+"k24": 6411.5,
+"k21": 5610.0,
+"k18": 4808.5,
+"pound": 44880.0
+},
+{
+"at": "2026-12-29T08:52",
+"source": "iSagha",
+"k24": 6411.5,
+"k21": 5610.0,
+"k18": 4808.5,
+"pound": 44880.0
 }
+],
+"sources_note_ar": "كل قراءة ومعاها مصدرها. iSagha هو المرجع؛ لو كان واقف وقت القراءة بتتسجل من goldinegypt ومعلّمة بيه — فمفيش خلط بين مصدرين في نفس السلسلة.",
+"sources_present": [
+"goldinegypt",
+"iSagha"
 ]
 }
