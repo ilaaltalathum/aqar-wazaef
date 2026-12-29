@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1615-031e2a";
+  var BUILD = "2026-12-29-1618-0de154";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6173,7 +6173,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   /* ================= أدوية ================= */
   var MED_META=null, MED_TOP=null, MED_IDX=null, MED_IDX_P=null, MED_ERR="", MED_LINKS=null, MED_LINKS_P=null;
-  var MED_IDX_BY={}, MED_TOP_BY={}, MED_META_BY={}, MED_CC=null, MED_COUNTRIES=null; var MED_LASTCHK_BY={}, MED_INDEX_SD=null;
+  var MED_IDX_BY={}, MED_TOP_BY={}, MED_META_BY={}, MED_CC=null, MED_COUNTRIES=null; var MED_LASTCHK_BY={}, MED_INDEX_SD=null, MED_INDEX_LC=null;
   function medNum(v,d){ var n=Number(v); if(!isFinite(n)) return "—"; return n.toFixed(d==null?2:d); }
   function medCur(){ return (MED_META&&MED_META.currency)||(MED_CC==="SA"?"SAR":"EGP"); }
   var MEDF={q:"",group:"all",sort:"default",shown:60};
@@ -6398,7 +6398,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(MED_ERR){ box.innerHTML='<div class="empty">'+MED_ERR+'</div>'; return; }
     if(!MED_COUNTRIES){
       fetch(medU("med/index.json"),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
-        .then(function(j){ MED_COUNTRIES=(j&&j.countries)||[]; try{ if(j&&j.source_data_date) MED_INDEX_SD=j.source_data_date; }catch(e){} renderMedCountry(); })
+        .then(function(j){ MED_COUNTRIES=(j&&j.countries)||[]; try{ if(j&&j.source_data_date) MED_INDEX_SD=j.source_data_date; if(j&&j.last_checked) MED_INDEX_LC=j.last_checked; }catch(e){} renderMedCountry(); })
         .catch(function(){ MED_COUNTRIES=[]; });
     }
     var ccKey=(MED_CC||"EG").toLowerCase();
@@ -6495,6 +6495,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var _lc=MED_LASTCHK_BY[(MED_CC||"EG").toLowerCase()];
       var _lcLbl=_lc?(((window.__isEn&&window.__isEn())&&_lc.label_en)||_lc.label_ar):"";
       if(_lcLbl) _l2+=(_l2?" · ":"")+_lcLbl;
+      /* ٢٠٢٦-١٢-٢٩: مفيش last-checked.json لكل دولة → كان بيقع على generated_at (٢٨ ديسمبر) بينما
+         med/index.json فيه last_checked=15:55. الأحدث أولًا. */
+      else if(MED_INDEX_LC) _l2+=(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Last check: ":"آخر فحص: ")+seenLabel(MED_INDEX_LC);
       else if(MED_META&&MED_META.generated_at) _l2+=(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Index: ":"الفهرس: ")+seenLabel(MED_META.generated_at);
       var _l3="";
       if(MED_META&&MED_META.price_date_min) _l3=(window.__isEn&&window.__isEn())
