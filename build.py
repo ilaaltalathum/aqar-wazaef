@@ -219,6 +219,15 @@ try:
             if _c.get('offers') != _c.get('offers_products'):
                 print('BUILD WARNING offers != offers_products (%s vs %s)' % (_c.get('offers'), _c.get('offers_products')))
             print('BUILD offers: products=%s rows=%s stores=%s' % (_c.get('offers'), _c.get('offers_rows'), _c.get('offers_stores')))
+            # ٢٠٢٦-١٢-٢٩: clothes كان ٣١٧٤٢ بينما مجموع فئاته ٣١٣٨٨ (فرق ٣٥٤) — نفس مرض offers
+            _cl_keys = ['ملابس', 'clothes', 'shoes', 'accessories']
+            _cl = sum(int(_cats.get(k, 0)) for k in _cl_keys)
+            if _cl:
+                _old_cl = _c.get('clothes')
+                _c['clothes'] = _cl
+                print('BUILD clothes: categories=%d (was %s)' % (_cl, _old_cl))
+                if _old_cl and int(_old_cl) != _cl:
+                    print('BUILD WARNING clothes categories %d != previous %s' % (_cl, _old_cl))
     except Exception as _oe:
         print('offers counts derive skipped:', _oe)
     # counts.json لازم يتكتب كمان — الأرقام المشتقة (تبرعات/ملابس) كانت بتتحسب وبتتنسى
