@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1915-5fe68c";
+  var BUILD = "2026-12-29-1925-c17e08";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2505,6 +2505,22 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       return parts.join("|");
     }catch(e){ return "x"+Date.now(); }
   }
+  /* 2026-12-29: «المزيد» الحقيقية — تجيب ملف المتجر كامل مرة واحدة، وبعدها تكبّر المعروض ٦٠ كل ضغطة */
+  var _lmBusy={};
+  function loadMoreStore(st, btn){
+    try{
+      if(!st) { return; }
+      if(st._full){ state.offShow=(state.offShow||24)+60; renderOffers(); return; }
+      if(_lmBusy[st.name]) return;
+      _lmBusy[st.name]=1;
+      if(btn){ btn.textContent=(window.__isEn()?"Loading…":"بيتحمّل…"); btn.disabled=true; }
+      ensureStoreFull(st.name).then(function(){
+        _lmBusy[st.name]=0;
+        state.offShow=(state.offShow||24)+60;
+        renderOffers();
+      }).catch(function(){ _lmBusy[st.name]=0; if(btn){ btn.disabled=false; } });
+    }catch(e){ try{ console.warn("loadMoreStore",e); }catch(_){} }
+  }
   function renderOffers(){
     /* 2026-12-28: البحث كان بيدوّر في الـ٦٠٧ المحمّلين بس (٣ نتايج لـ«قهوة» من ١٠٠ في الفهرس).
        أي بحث = العرض الكامل (٣٨٨٧٦ صف)، والباقي يفضل جوه «شوف كل العروض» */
@@ -2716,12 +2732,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(moreN>0 && state.store==="all"){
           var mb=el("button","go",(window.__isEn()?"More (":"المزيد (")+fmt(moreN)+")");
           mb.type="button";
-          mb.onclick=function(){ state.offShow=(state.offShow||24)+60; renderOffers(); };
+          /* 2026-12-29: «المزيد» كانت بتعيد رسم نفس اللستة المحمّلة. بقت تجيب ملف المتجر كامل أول مرة
+             (offers/<store>.json) وبعدها تزوّد المعروض — صفر سقف. */
+          mb.onclick=function(){ loadMoreStore(st, mb); };
           foot.appendChild(mb);
         } else if(moreN>0){
           var mb2=el("button","go",(window.__isEn()?"Show more (+":"شوف المزيد (+")+fmt(Math.min(60,moreN))+")");
           mb2.type="button";
-          mb2.onclick=function(){ state.offShow=(state.offShow||24)+60; renderOffers(); };
+          mb2.onclick=function(){ loadMoreStore(st, mb2); };
           foot.appendChild(mb2);
         }
         if(st.url){ var a=el("a","go","المتجر ↗"); a.href=st.url; a.target="_blank"; a.rel="noopener nofollow"; foot.appendChild(a); }
