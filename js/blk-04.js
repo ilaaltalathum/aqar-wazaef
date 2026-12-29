@@ -855,6 +855,9 @@
         t=t.parentElement;
       }
     },true);
+    /* 2026-12-29: الترتيب كان بيتعمل على 400ms بعد أول رسم = إزاحة 0.66. بنعمله دلوقتي فورًا
+       (السكربتات deferred فالـDOM جاهز) — والنداءات المتأخرة بتبقى no-op لأن الدالة idempotent. */
+    islOrderOnce();
     setTimeout(islOrderOnce,400);
     setTimeout(islOrderOnce,1600);
   })();
