@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1725-382073";
+  var BUILD = "2026-12-29-1727-c400ba";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2676,9 +2676,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var offsAll=mine.slice().sort(function(a,b){return (a.price||1e12)-(b.price||1e12);});
         /* 2026-12-29: the badge must describe what is actually on screen: unique items among the rows drawn,
            out of the store's loaded rows. Before it counted the whole loaded list, so a 6-row card read «12 من 12». */
-        if(!refsOnly){ var _shownU={}; offsAll.slice().sort(byCompleteness).sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount).forEach(function(o){ _shownU[norm(o.item||"")]=1; });
-          var _su=Object.keys(_shownU).length;
-          _bdgEl.textContent=String(_su)+(window.__isEn()?" of ":" من ")+fmt(mine.length)+(window.__isEn()?" offers":" عرض"); }
+        if(!refsOnly){
+          /* 2026-12-29 (parent's rule): «N من M» is only honest when «المزيد» can reach M. It cannot — it pages
+             the loaded list — so the badge describes what is drawn: «N صف», no promise. */
+          var _drawn=offsAll.slice().sort(byCompleteness).sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount).length;
+          _bdgEl.textContent=String(_drawn)+(window.__isEn()?" rows":" صف"); }
         var stats=el("div","meta");
         var nums=offsAll.map(function(o){return o.price;}).filter(function(p){return typeof p==="number" && isFinite(p) && p>0;});
         var cheapest = nums.length ? Math.min.apply(null,nums) : null;
