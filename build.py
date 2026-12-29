@@ -219,15 +219,22 @@ try:
             if _c.get('offers') != _c.get('offers_products'):
                 print('BUILD WARNING offers != offers_products (%s vs %s)' % (_c.get('offers'), _c.get('offers_products')))
             print('BUILD offers: products=%s rows=%s stores=%s' % (_c.get('offers'), _c.get('offers_rows'), _c.get('offers_stores')))
-            # ٢٠٢٦-١٢-٢٩: clothes كان ٣١٧٤٢ بينما مجموع فئاته ٣١٣٨٨ (فرق ٣٥٤) — نفس مرض offers
+            # ٢٠٢٦-١٢-٢٩: clothes لازم يساوي صفوف فيد الملابس (نفس اللي التاب بيرسمه).
+            #   فئات العروض مصدر تاني → مفتاح منفصل offers_cat_clothes، مش نفس الرقم.
             _cl_keys = ['ملابس', 'clothes', 'shoes', 'accessories']
-            _cl = sum(int(_cats.get(k, 0)) for k in _cl_keys)
-            if _cl:
-                _old_cl = _c.get('clothes')
-                _c['clothes'] = _cl
-                print('BUILD clothes: categories=%d (was %s)' % (_cl, _old_cl))
-                if _old_cl and int(_old_cl) != _cl:
-                    print('BUILD WARNING clothes categories %d != previous %s' % (_cl, _old_cl))
+            _clcat = sum(int(_cats.get(k, 0)) for k in _cl_keys)
+            if _clcat:
+                _c['offers_cat_clothes'] = _clcat
+            try:
+                _fe = 0
+                for _fp in sorted(_g.glob('clothes/feed/feed-*.json')):
+                    _fj = json.load(io.open(_fp, encoding='utf-8'))
+                    _fe += len(_fj.get('items') or [])
+                if _fe:
+                    _c['clothes'] = _fe
+                    print('BUILD clothes: feed rows=%d · offers categories=%d (مصدرين مختلفين)' % (_fe, _clcat))
+            except Exception as _fe2:
+                print('clothes feed count skipped:', _fe2)
     except Exception as _oe:
         print('offers counts derive skipped:', _oe)
     # counts.json لازم يتكتب كمان — الأرقام المشتقة (تبرعات/ملابس) كانت بتتحسب وبتتنسى
