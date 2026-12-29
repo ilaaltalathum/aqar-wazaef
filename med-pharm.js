@@ -1,6 +1,6 @@
 /* ===== دليل الصيدليات — قسم جوه تاب الأدوية ===== */
 (function(){
-  var IDX=null, CUR=null, CC='EG', CACHE={}, SHOWN=60, Q='', A1='all', H24=false, NEAR=null;
+  var IDX=null, CUR=null, CC='EG', CACHE={}, SHOWN=60, Q='', A1='all', A2='all', H24=false, NEAR=null;
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function has(v){return v!==null&&v!==undefined&&String(v).trim()!=='';}
   function isEn(){ return !!(window.__isEn&&window.__isEn()); }
@@ -10,6 +10,7 @@
   function filtered(){
     var out=recs().filter(function(r){
       if(A1!=='all' && (r.admin1||'')!==A1) return false;
+      if(A2!=='all' && (r.city||'')!==A2) return false;
       if(H24 && r.open_24h!==true) return false;
       if(Q){ var q=Q.toLowerCase(); var n=((r.name||'')+' '+(r.name_en||'')).toLowerCase(); if(n.indexOf(q)<0) return false; }
       return true;
@@ -68,6 +69,21 @@
       names.forEach(function(n){ var o=document.createElement('option'); o.value=n; o.textContent=n; sel.appendChild(o); });
       sel.value='all'; A1='all';
     }
+    buildCities();
+  }
+  function buildCities(){
+    var sel=document.getElementById('phA2');
+    if(!sel) return;
+    sel.innerHTML='';
+    var o0=document.createElement('option'); o0.value='all'; o0.textContent=T('كل المدن','All cities'); sel.appendChild(o0);
+    var seen={}, cities=[];
+    recs().forEach(function(r){
+      if(A1!=='all' && (r.admin1||'')!==A1) return;
+      var c=String(r.city||'').trim(); if(!c||seen[c]) return; seen[c]=1; cities.push(c);
+    });
+    cities.sort(function(a,b){ return a.localeCompare(b,'ar'); });
+    cities.forEach(function(c){ var o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); });
+    sel.value='all'; A2='all';
   }
   function loadCountry(cc){
     CC=cc; SHOWN=60; NEAR=null;
@@ -118,7 +134,8 @@
       }).catch(function(){ var b=document.getElementById('phBody'); if(b){ b.innerHTML=''; b.appendChild(el('div','phempty',T('البيانات مش راضية تنزل. جرّب تاني.','Data did not load. Try again.'))); } });
     var q=document.getElementById('phQ');
     if(q) q.addEventListener('input',function(){ Q=q.value.trim(); SHOWN=60; render(); });
-    var a=document.getElementById('phA1'); if(a) a.addEventListener('change',function(){ A1=a.value; SHOWN=60; render(); });
+    var a=document.getElementById('phA1'); if(a) a.addEventListener('change',function(){ A1=a.value; A2='all'; SHOWN=60; buildCities(); render(); });
+    var a2=document.getElementById('phA2'); if(a2) a2.addEventListener('change',function(){ A2=a2.value; SHOWN=60; render(); });
     var h=document.getElementById('ph24'); if(h) h.addEventListener('change',function(){ H24=h.checked; SHOWN=60; render(); });
     var nb=document.getElementById('phNear'); if(nb){ nb.textContent=T('📍 أقرب صيدلية','📍 Nearest pharmacy'); nb.addEventListener('click',near); }
     try{ window.addEventListener('aq-lang',function(){ var b2=document.getElementById('phNear'); if(b2) b2.textContent=T('📍 أقرب صيدلية','📍 Nearest pharmacy'); }); }catch(e){}
