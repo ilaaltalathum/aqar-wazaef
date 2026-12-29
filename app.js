@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2146-60feab";
+  var BUILD = "2026-12-29-2147-a86215";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -588,7 +588,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(on("sanity")){ list=list.filter(function(r){ var pr=Number(r.price||0); if(!pr) return true;
       if(String(r.deal||"")==="sale") return pr < 1000000000;
       return pr < 5000000; }); }
-    if(on("kind")&&state.aptKind&&state.aptKind!=="all"){ list=list.filter(function(r){ return (r.kind||"apartment")===state.aptKind; }); }
+    var _AK=(state.aptKind||"apartment");   /* الافتراضي «شقق» — القسم كان بيعرض محلات ومقابر مع الشقق */
+    if(on("kind")&&_AK!=="all"){ list=list.filter(function(r){ return (r.kind||"apartment")===_AK; }); }
     var BANDS={b1:[0,500000],b2:[500000,750000],b3:[750000,1000000],b4:[1000000,Infinity]};
     if(on("price")&&state.priceBand && state.priceBand!=="all"){
       var bb=BANDS[state.priceBand];
@@ -1038,6 +1039,29 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         fil.insertBefore(host,fil.firstChild);
       }
       var all=(state.data&&state.data.apartments)||[];
+      /* 2026-12-29: شيب بيع/إيجار — الافتراضي «بيع» عشان الزائر مايقارنش إيجار شهري بتمن شقة */
+      (function(){
+        var dhost=document.getElementById("aptDealChips");
+        if(!dhost){
+          var pan2=document.getElementById("panel-apts"); if(!pan2) return;
+          var fil2=pan2.querySelector(".filters")||pan2;
+          dhost=document.createElement("div"); dhost.id="aptDealChips";
+          dhost.style.cssText="display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:0 0 6px;width:100%";
+          fil2.insertBefore(dhost, host);
+        }
+        var _cur=(state.aptDeal||"sale");
+        var _cSale=0,_cRent=0;
+        all.forEach(function(r){ var d=String(r.deal||""); if(d==="sale") _cSale++; else if(d==="rent") _cRent++; });
+        var _defs=[{k:"sale",l:"للبيع",e:"For sale",n:_cSale},{k:"rent",l:"للإيجار",e:"For rent",n:_cRent},{k:"all",l:"الكل",e:"All",n:_cSale+_cRent}];
+        dhost.innerHTML="";
+        _defs.forEach(function(d){
+          var b=document.createElement("button"); b.type="button";
+          b.className="chip"+(_cur===d.k?" active":"");
+          b.textContent=((window.__isEn&&window.__isEn())?d.e:d.l)+" "+(d.n?fmt(d.n):"\u2026");
+          b.onclick=function(){ state.aptDeal=d.k; state.aptShown=24; renderApts(); };
+          dhost.appendChild(b);
+        });
+      })();
       /* الأرقام من counts.json (المولّد من الداتا كلها) من أول لحظة — مش من الصفحات اللي وصلت،
          عشان العدّاد ما يكبرش قدام الزائر وهو بيحمّل. التحميل بيزوّد الكروت مش الأرقام. */
       var cnt={all:0}, _known=false;
@@ -1055,7 +1079,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       host.innerHTML="";
       defs.forEach(function(d){
         var b=document.createElement("button"); b.type="button";
-        b.className="chip"+((state.aptKind||"all")===d.k?" active":"");
+        b.className="chip"+((state.aptKind||"apartment")===d.k?" active":"");
         var _cl=(_known? (window.__isEn()?Number(cnt[d.k]||0).toLocaleString("en-US"):fmt(cnt[d.k]||0)) : "\u2026");
         b.textContent=((window.__isEn&&window.__isEn())?(d.e||d.l):window.__tr(d.l))+" "+_cl;
         b.onclick=function(){ state.aptKind=d.k; state.aptShown=24; renderApts(); };
