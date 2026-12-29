@@ -46,7 +46,7 @@ try{
 }catch(e){}})();
 
 /* ===== inline block 4 ===== */
-(function(){try{if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();
+(function(){try{/* 2026-12-29: ?embed=1 — مفيش تحويل الجذر جوه إطار */if(new URLSearchParams(location.search).has("embed"))return;if(window.top!==window.self&&window.top.location.host!==window.location.host){window.top.location=window.location.href;}}catch(e){try{window.top.location=window.location.href;}catch(_){}}})();
 
 /* ===== inline block 5 ===== */
 /* حماية: أي طلب ما يعلّقش الصفحة أكتر من ١٥ ثانية */(function(){var of=window.fetch;if(!of)return;window.fetch=function(u,o){o=o||{};try{if(!o.signal&&typeof AbortController!=="undefined"){var c=new AbortController();o.signal=c.signal;setTimeout(function(){try{c.abort();}catch(e){}},15000);}}catch(e){}return of.call(this,u,o);};})();

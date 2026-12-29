@@ -101,4 +101,4 @@
 })();
 
 ;
-(function(){try{if(window.top!==window.self){window.top.location=window.self.location;}}catch(e){try{document.documentElement.style.display="none";}catch(_){}}})();
+(function(){try{/* 2026-12-29: ?embed=1 بيتخطى الحماية عشان الموقع يبان جوه إطار (أبيكس) — أي حالة تانية زي ما هي */if(new URLSearchParams(location.search).has("embed"))return;if(window.top!==window.self){window.top.location=window.self.location;}}catch(e){try{if(new URLSearchParams(location.search).has("embed"))return;document.documentElement.style.display="none";}catch(_){}}})();
