@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1622-6a2893";
+  var BUILD = "2026-12-29-1626-63ec23";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6494,8 +6494,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
          (انتينال→فنتانيل · اوميبرازول→إيسوميبرازول · اسبرين→ميسبورين · لوسك→نيسكول · كتافاست→أكتيفاست · اموكسيل→ماكسيل).
          البحث رجع حرفي بحت لحد ما توصل خريطة aliases من وكيل الأدوية. */
       var _sk="";
+      /* ٢٠٢٦-١٢-٢٩: خريطة aliases مؤكدة من وكيل الأدوية (lookup صريح، مش اشتقاق).
+         المستخدم بيكتب «بنادول» والفهرس فيه «بانادول». */
+      var MED_ALIASES={"بنادول": "بانادول", "نوروفين": "نيوروفين", "زيرتك": "زيرتيك", "لوسك": "لوسيك", "كتافست": "كتافاست", "اموكسيل": "اموكسيسيلين", "باندول": "بانادول"};
+      var _al=MED_ALIASES[norm(q)];
+      var _nq2=_al?norm(_al):"";   /* الاسم القانوني — بنجرّبه مع الأصلي، مش بدله (اموكسيل ٤ ← ٠ لو بدلناه) */
       rows=medRows(MED_IDX).filter(function(it){
         if(norm(it.name_ar).indexOf(nq)>=0 || norm(it.name_en).indexOf(nq)>=0 || norm(it.active).indexOf(nq)>=0 || norm(it.company).indexOf(nq)>=0) return true;
+        if(_nq2 && (norm(it.name_ar).indexOf(_nq2)>=0 || norm(it.name_en).indexOf(_nq2)>=0)) return true;
         if(!_sk) return false;
         return arSkeleton(it.name_ar).indexOf(_sk)>=0 || arSkeleton(it.name_en).indexOf(_sk)>=0 || arSkeleton(it.active).indexOf(_sk)>=0;
       });
