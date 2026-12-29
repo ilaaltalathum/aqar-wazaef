@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-0930-96afc7";
+  var BUILD = "2026-12-29-0945-8e1cf1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -7029,6 +7029,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     build(); lastFocus=document.activeElement;
     var gal=im.closest(".gal");
     if(gal){ Array.prototype.forEach.call(gal.querySelectorAll("img[data-src]"),function(x){ if(!x.getAttribute("src")) x.setAttribute("src",x.getAttribute("data-src")); }); }
+    /* 2026-12-29: كروت العروض صورها .othumb جوه article.card — بتتجمع كجالery للكارت نفسه */
+    var cardGal=(!gal && im.closest("article.card"))?im.closest("article.card"):null;
+    if(cardGal){ gal=cardGal; }
     imgs=gal?Array.from(gal.querySelectorAll("img")):[im];
     idx=Math.max(0,imgs.indexOf(im));
     paint();
@@ -7047,7 +7050,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var t=e.target;
     if(!t||t.tagName!=="IMG") return;
     if(t.closest(".lb")||t.closest(".savatar")) return;
-    if(t.closest(".othumb") && !t.closest(".gal") && !t.closest(".resgal")) return;
+    /* 2026-12-29: .othumb في كارت عرض لازم يفتح اللايت بوكس (كان مستثنى فمكانش بيفتح خالص) */
+    if(t.closest(".othumb") && !t.closest(".gal") && !t.closest(".resgal") && !t.closest("article.card")) return;
     if(t.naturalWidth && t.naturalWidth<120 && !t.closest(".gal") && !t.closest(".othumb") && !t.closest("article.card")) return;
     e.preventDefault(); e.stopPropagation();
     open(t);
