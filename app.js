@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2147-a86215";
+  var BUILD = "2026-12-29-2201-faee25";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1138,6 +1138,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       } else {
         _filtN=(typeof aptFiltersActive==="function"&&aptFiltersActive())?list.length:_totN;
       }
+      try{ if(FXAPT.calcDomain) FXAPT.calcDomain(); }catch(e){}
       FXAPT.afterRender(Math.min(list.length,CAP), _filtN, _totN); }catch(e){ console.error("fx",e); } }
     $("n-apts").textContent = "⁦("+fmt(list.length)+")⁩";
     if(typeof refreshClearButtons==="function") refreshClearButtons();
@@ -1654,6 +1655,17 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function imgBlocked(u){ var h=imgHost(u); if(!h) return false; if(/(^|\.)ahram\.org\.eg$/i.test(h)) return true; return _imgBlock.indexOf(h)>=0; }
   function imgBlockAdd(u){ var h=imgHost(u); if(!h||_imgBlock.indexOf(h)>=0) return; _imgBlock.push(h); try{ localStorage.setItem("__imgBlock",JSON.stringify(_imgBlock.slice(-40))); }catch(e){} }
   window.__imgBlocked=imgBlocked;
+  /* 2026-12-29: صور الشقق الجديدة (.jpg) بتتخدم من HuggingFace — مش في الريبو.
+     قاعدة واحدة: img/apt/s/x.jpg → .../resolve/main/apt/s/x.jpg · img/apt/x.jpg → .../resolve/main/apt/x.jpg
+     الصور القديمة (.webp) تفضل من الريبو زي ما هي. */
+  var HF_APT="https://huggingface.co/datasets/ilaaltalathum/aqar-wazaef-hadith-audio/resolve/main/";
+  function aptImg(u){
+    u=String(u||""); if(!u) return u;
+    if(!/\.jpe?g$/i.test(u)) return u;
+    if(/^https?:/i.test(u)) return u;
+    return HF_APT+u.replace(/^img\/apt\//,"apt/");
+  }
+  window.__aptImg=aptImg;
   function offerThumb(o){
     var letter=String(o.item||"?").trim().charAt(0)||"?";
     if(o.img){
@@ -5322,14 +5334,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
                   deal:x.deal,rent_period:x.rent_period,property_type:x.type,kind:x.kind,status:x.status,
                   posted_at:x.posted_at,size_m2:x.area,rooms:x.rooms,baths:x.baths,finish:x.finish,
                   floor:x.floor,payment:x.payment,image_count:x.image_count,desc:x.description,
-                  link:x.source_url||null,source:x.source,imgs:(x.images||[]),location:x.area_name,_split:true,
+                  link:x.source_url||null,source:x.source,imgs:(x.images||[]).map(aptImg),location:x.area_name,_split:true,
                   price_flag:x.price_flag||null,
                   ppm:(x.price&&x.area)?Math.round(x.price/x.area):null};
         }
         return {id:x.i,title:x.t,price:x.p,area:x.a,sub_area:x.s,deal:x.d,rent_period:x.rp,
                 property_type:x.ty,kind:x.k,status:x.st,posted_at:x.pa,size_m2:x.m2,rooms:x.r,finish:x.f,
                 baths:x.b,furnished:x.fu,payment:x.pm,floor:x.fl,image_count:x.ic,
-                imgs:(x.im?[x.im]:[]),
+                imgs:(x.im?[aptImg(x.im)]:[]),
                 link:null,_split:true,
                 ppm:(x.p&&x.m2)?Math.round(x.p/x.m2):null};
   }
@@ -7341,7 +7353,8 @@ var FXAPT=(function(){
   var STORE="aq_apt_flt_v1";
   var built=false, price=null, size=null, D={pMin:0,pMax:0,sMin:0,sMax:0,ppmMed:null}, lastSave="", dragging=false, userTouched=false, savedSnap=null;
 
-  function rows(){ return (state.data&&state.data.apartments)||[]; }
+  /* 2026-12-29: مدى الشريط من الداتا بعد الفلترة (بيع/إيجار + النوع)، مش من كل الشقق. */
+  function rows(){ try{ return (typeof aptFiltered==="function")?aptFiltered():((state.data&&state.data.apartments)||[]); }catch(e){ return (state.data&&state.data.apartments)||[]; } }
   function nz(v){ return (v===null||v===undefined||v===""||isNaN(v))?null:Number(v); }
   function money(v){
     if(v===null||v===undefined) return "—";
@@ -7432,6 +7445,9 @@ var FXAPT=(function(){
     ps.sort(function(a,b){return a-b;}); ss.sort(function(a,b){return a-b;}); ppms.sort(function(a,b){return a-b;});
     function q(a,f){ if(!a.length) return 0; return a[Math.min(a.length-1,Math.max(0,Math.floor(a.length*f)))]; }
     D.pMax=Math.max(1000000,Math.ceil(q(ps,0.95)/500000)*500000);
+    /* الفلتر ممكن يقلّل المدى — حد سعر برّه المدى الجديد كان هيخفي كل النتايج */
+    if(state.prMax!=null && state.prMax>D.pMax) state.prMax=null;
+    if(state.prMin!=null && state.prMin>D.pMax) state.prMin=null;
     D.sMax=Math.max(50,Math.ceil(q(ss,0.95)/50)*50);
     D.ppmMed=ppms.length?ppms[Math.floor(ppms.length/2)]:null;
     D.n=rows().length;

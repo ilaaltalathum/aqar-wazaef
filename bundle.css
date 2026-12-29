@@ -3387,3 +3387,7 @@ html[data-boot-tab] #swall{display:none !important}
    خليناه ثابت أسفل الشاشة فمش بياخد مساحة من التدفق. */
 #verRow{min-height:40px}
 
+/* 2026-12-29: CLS — الهيدر بيفقد صف البحث (٦٤px) لحظة أول رسم لما يبدأ في وضع «is-min»
+   (سكرول مستعاد)، وبعدين يرجع → الصفحة كلها تنط لتحت. بنحجز ارتفاع الهيدر من الأول. */
+@media (max-width:700px){ header.top#hdr{min-height:139px} }
+

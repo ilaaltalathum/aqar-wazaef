@@ -393,9 +393,9 @@
  },
  "cmp": 108,
  "clothes": 31742,
- "apts": 2189,
+ "apts": 2229,
  "apts_by_kind": {
-  "apartment": 1488,
+  "apartment": 1528,
   "land": 142,
   "shop": 483,
   "factory": 38,
