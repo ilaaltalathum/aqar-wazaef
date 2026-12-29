@@ -769,7 +769,10 @@
       b.setAttribute("data-isl",x.k);
       if(!x.ready){ b.disabled=true; b.style.opacity=".55"; } else b.onclick=function(){ showOnly(x.k); selectIsl(x.k); if(x.go) x.go(); var _qp=document.getElementById("panel-quran"); var _v=_qp&&getComputedStyle(_qp).display!=="none"&&_qp.getBoundingClientRect().height>0; if(x.k==="quran"){ try{ var _r=document.getElementById("islQuranRow"); if(_r){ _r.hidden=false; var _ms=document.getElementById("islSecMounts"); if(_ms) Array.prototype.forEach.call(_ms.children,function(n){ n.hidden=true; }); } }catch(e){} } };
       row.appendChild(b);
-    }); selectIsl(window.__islSel||"quran"); }
+    });
+    /* 2026-12-29: قسم إسلامي كان بيبني نفس الأزرار مرتين (islamic.js + هنا) فبيطلع زرّين «الأذكار» واحد منهم ميت */
+    try{ var _seen={}; Array.prototype.slice.call(row.querySelectorAll("button[data-isl]")).forEach(function(bb){ var kk=bb.getAttribute("data-isl"); if(_seen[kk]){ bb.parentNode.removeChild(bb); } else { _seen[kk]=1; } }); }catch(e){}
+    selectIsl(window.__islSel||"quran"); }
   }
   function selectIsl(k){
     window.__islSel=k;

@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2258-636231";
+  var BUILD = "2026-12-29-2306-647bc8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6051,6 +6051,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       /* كارت الرئيسية بياخد رقمه من counts.json (المولّد من الداتا في البيلد) — مش من عدّاد التاب اللي بيتحرك وهو بيحمّل */
       var n;
       if(k==="fav"){ n=(typeof TOTAL[k]==="number")?TOTAL[k]:0; }
+      /* 2026-12-29: بلاطة «إسلامي» كانت بتعرض ٣ (عدد لينكات سلسلة زاد) — بقت عدد أقسام الموقع زي التابات التانية */
+      else if(k==="islamic"){ var _nt=document.querySelectorAll(".tab[data-tab]").length; n=_nt>0?_nt:COUNTS[k]; }
       else if(typeof COUNTS[k]==="number"&&COUNTS[k]>0){ n=COUNTS[k]; }
       else { n=(typeof TOTAL[k]==="number"&&TOTAL[k]>0)?TOTAL[k]:TABTOTAL[k]; }
       var cn=a.querySelector(".scnt"); if(!cn) return;
@@ -6940,7 +6942,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           var _ms=document.querySelectorAll('#islSecMounts > div');
           for(var _i=0;_i<_ms.length;_i++){ _ms[_i].hidden=true; }
           var row=document.getElementById("islQuranRow"); if(row) row.hidden=false;
-          var sr=document.getElementById("islSectionsRow"); if(sr) sr.style.removeProperty("display");
+          var sr=document.getElementById("islSectionsRow"); if(sr) sr.style.display="grid";
         }catch(e){}
         return;
       }catch(e){}

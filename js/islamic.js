@@ -116,6 +116,7 @@
     b.textContent=x.label+(x.ready?"":" — قريبًا");
     if(!x.ready){ b.disabled=true; b.setAttribute("aria-disabled","true"); b.style.opacity=".55"; }
     else b.onclick=function(){ if(x.go) x.go(); select(x.k); };
+    if(document.querySelector('#islSectionsRow button[data-isl="'+x.k+'"]')) return;
     b.setAttribute("data-isl",x.k);
     box.appendChild(b);
   });
