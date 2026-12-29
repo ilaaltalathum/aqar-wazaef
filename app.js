@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1944-ac0256";
+  var BUILD = "2026-12-29-1946-ef4cb7";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1501,6 +1501,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     offersPromise=grabIdx(3)
       .then(function(j){
         idx=j;
+        try{ window.__idxLR=(j&&j.lastRefresh)||null; }catch(e){}
         var slist=(Array.isArray(j)?j:((j&&j.stores)||[]));
         /* ٢٠٢٦-١٢-٢٩: كان بيكتب مجموع المتاجر (٣٨٨٤٠) في نفس خانة التاب اللي counts.json بيكتب فيها ٣٠٨٧٦
            → سباق: ٦ تحميلات طلع واحد منهم ٣٨٨٤٠. الخانة بقت لـcounts.json بس. */
@@ -2615,7 +2616,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var newest=null;
     stores().forEach(function(st){ (st.offers||[]).forEach(function(o){ if(o.seen && (!newest || Date.parse(o.seen)>Date.parse(newest))) newest=o.seen; }); });
     var lr=$("lastRound");
-    if(!newest) newest=state.data.offers_updated||null;
+    /* 2026-12-29: بدل ما «آخر فحص» يقع على تاريخ ثابت في data-core (كان ٢٢ ديسمبر = «من ٧ أيام» دايمًا)،
+       يقع على lastRefresh المنشور في offers/index.json — وهو متولّد من max(seen) في ملفات المتاجر. */
+    if(!newest) newest=window.__idxLR||state.data.offers_updated||null;
     if(lr){ var agl=ageText(newest); lr.textContent = agl ? ((window.__isEn()?"Last check: ":"آخر فحص: ")+agl.text) : (window.__isEn()?"Last check: —":"آخر فحص: —"); }
     var q=norm(state.qo);
     if(!state.cat) state.cat="all";
