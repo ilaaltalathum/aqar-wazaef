@@ -245,7 +245,9 @@ try:
     if _old != _c:
         io.open('counts.json', 'w', encoding='utf-8').write(json.dumps(_c, ensure_ascii=False, indent=1))
         print('BUILD counts.json updated')
-    src2 = _re.sub(r'var COUNTS=\{[^}]*\}; /\* COUNT_HINT \*/', 'var COUNTS=%s; /* COUNT_HINT */' % json.dumps(_c, ensure_ascii=False), src2, count=1)
+    # ٢٠٢٦-١٢-٢٩: النمط القديم [^}]* كان بيفشل بعد ما counts.json بقى فيه كائنات متداخلة
+    #   (offers_categories_merged) → COUNTS كان بيفضل أرقام قديمة (offers 30653). بقى غير جشع لحد الماركر.
+    src2 = _re.sub(r'var COUNTS=.*?; /\* COUNT_HINT \*/', lambda m: 'var COUNTS=%s; /* COUNT_HINT */' % json.dumps(_c, ensure_ascii=False), src2, count=1, flags=_re.S)
 except Exception:
     pass
 # نسخ الملفات المحلية: ?v=<build> على كل src/href محلي (كاش GitHub Pages 600 ثانية)

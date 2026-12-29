@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1627-49121c";
+  var BUILD = "2026-12-29-1628-02b022";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5938,6 +5938,18 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     });
   }
   window.__syncWall=syncWallCounts;
+  /* ٢٠٢٦-١٢-٢٩: COUNTS الثابت في الباندل بيبقى أرقام قديمة (الباندل بيشيل التعليقات فحقن البيلد مش بيوصله)
+     → بنقرا counts.json وقت التشغيل ونحدّث أرقام التابات. */
+  try{
+    (function(){
+      fetch("counts.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
+        .then(function(j){
+          if(!j) return;
+          try{ if(typeof COUNTS==="object"&&COUNTS){ for(var k in j){ if(typeof j[k]==="number") COUNTS[k]=j[k]; } } }catch(e){}
+          try{ if(typeof updateTabCounts==="function") updateTabCounts(); }catch(e){}
+        }).catch(function(){});
+    })();
+  }catch(e){}
   function updateTabCounts(){
     ["apts","jobs","govjobs","offers","cmp","fx","world","gold","jewel","clothes","shoes","housing","courses","news","used","islamic","quran","hadith","adhan","donations"].forEach(function(t){
       var e=document.getElementById("n-"+t); if(!e) return;
