@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1839-6a2e82";
+  var BUILD = "2026-12-29-1840-e8561d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -7906,7 +7906,7 @@ var FXCL=(function(){
       var n=0; pool.forEach(function(o){ if(s.test(o)) n++; });
       if(!n) return;
       var b=el("button","fxc"); b.type="button";
-      b.appendChild(document.createTextNode(s.label)); b.appendChild(el("span","n",fmtN(n)));
+      b.appendChild(document.createTextNode(s.label+" ")); b.appendChild(el("span","n",fmtN(n)));
       b.onclick=function(){ state.clSmart=state.clSmart||{}; state.clSmart[s.k]=true; renderClothes(state.gender||"all"); };
       host.appendChild(b);
     });
@@ -8184,7 +8184,7 @@ var FXSH=(function(){
       var n=0; pool.forEach(function(o){ if(s.test(o)) n++; });
       if(!n) return;
       var b=el("button","fxc"); b.type="button";
-      b.appendChild(document.createTextNode(s.label)); b.appendChild(el("span","n",fmtN(n)));
+      b.appendChild(document.createTextNode(s.label+" ")); b.appendChild(el("span","n",fmtN(n)));
       b.onclick=function(){ state.clSmart=state.clSmart||{}; state.clSmart[s.k]=true; renderShoes(state.gender||"all"); };
       host.appendChild(b);
     });
@@ -8461,7 +8461,7 @@ var FXOFF=(function(){
       var c=0; pool.forEach(function(o){ if(s.test(o)) c++; });
       if(!c) return; n++;
       var b=el("button","fxc"); b.type="button";
-      b.appendChild(document.createTextNode(s.label)); b.appendChild(el("span","n",fmt(c)));
+      b.appendChild(document.createTextNode(s.label+" ")); b.appendChild(el("span","n",fmt(c)));
       b.onclick=function(){ state.offSmart=state.offSmart||{}; state.offSmart[s.k]=true; renderOffers(); };
       host.appendChild(b);
     });
