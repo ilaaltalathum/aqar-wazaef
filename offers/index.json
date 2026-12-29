@@ -26,7 +26,7 @@
    "url": "https://www.noon.com/egypt-ar/",
    "verifiedCount": 1538,
    "missingLinks": 214,
-   "lastRefresh": "2026-12-29T14:28:00+02:00",
+   "lastRefresh": "2026-12-29",
    "delivers": null,
    "dfee": "مش منشور",
    "deliveryEvidence": "التغطية على مستوى دارك ستور لكل حي؛ الموقع مش بينشر قائمة أحياء — محتاج عنوان",
@@ -42,7 +42,7 @@
    "url": "https://www.carrefour.com.eg/",
    "verifiedCount": 566,
    "missingLinks": 117,
-   "lastRefresh": "2026-12-23",
+   "lastRefresh": "2026-12-27",
    "delivers": null,
    "dfee": "مش منشور",
    "deliveryEvidence": "مركز المساعدة (topics/236, articleId=4606) فيه أسئلة الشحن والرسوم بس مفيش قائمة مناطق؛ التغطية بتتحدد بعد إدخال العنوان — محتاج عنوان/حساب وده ممنوع"
@@ -113,7 +113,7 @@
    "url": "",
    "verifiedCount": 10,
    "missingLinks": 2,
-   "lastRefresh": "2026-12-23",
+   "lastRefresh": "2026-12-22",
    "delivers": true,
    "dfee": "٥٥ جنيه للمطرية",
    "deliveryEvidence": "https://alhanamarket.com/delivery-pricing — «الزيتون والمطرية وعين شمس» ← المطرية ٥٥ جنيه، التوصيل من ١ م لـ١ ص"
@@ -697,7 +697,7 @@
  ],
  "total": 38840,
  "round": "bg",
- "lastRefresh": "2026-12-29T14:28:00+02:00",
+ "lastRefresh": "2026-12-29",
  "missingLinks": 1451,
  "deliversSummary": {
   "yes": 6,
