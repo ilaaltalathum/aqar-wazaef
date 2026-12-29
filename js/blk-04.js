@@ -919,8 +919,9 @@
     x.onclick=function(){ try{ localStorage.setItem('aqUpdHide',nid); }catch(e){} wrap.remove(); try{ document.body.style.paddingBottom=''; }catch(e){} };
     wrap.appendChild(b); wrap.appendChild(x);
     document.body.appendChild(wrap);
-    try{ document.body.style.paddingBottom='128px'; }catch(e){}
-    setTimeout(function(){ try{ wrap.remove(); document.body.style.paddingBottom=''; }catch(e){} }, 60000);
+    /* 2026-12-29: البانر position:fixed — الـpadding كان بيزح الصفحة كلها ١٢٨px ويولّد CLS */
+
+    setTimeout(function(){ try{ wrap.remove(); }catch(e){} }, 60000);
   }
   function check(){
     fetch('version.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
