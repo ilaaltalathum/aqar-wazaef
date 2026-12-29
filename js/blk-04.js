@@ -771,7 +771,7 @@
       row.appendChild(b);
     });
     /* 2026-12-29: قسم إسلامي كان بيبني نفس الأزرار مرتين (islamic.js + هنا) فبيطلع زرّين «الأذكار» واحد منهم ميت */
-    try{ var _seen={}; Array.prototype.slice.call(row.querySelectorAll("button[data-isl]")).forEach(function(bb){ var kk=bb.getAttribute("data-isl"); if(_seen[kk]){ bb.parentNode.removeChild(bb); } else { _seen[kk]=1; } }); }catch(e){}
+    try{ var _all=Array.prototype.slice.call(row.querySelectorAll("button[data-isl]")), _keep={}; _all.forEach(function(bb){ var kk=bb.getAttribute("data-isl"); _keep[kk]=bb; }); _all.forEach(function(bb){ if(_keep[bb.getAttribute("data-isl")]!==bb) bb.parentNode.removeChild(bb); }); }catch(e){}
     selectIsl(window.__islSel||"quran"); }
   }
   function selectIsl(k){

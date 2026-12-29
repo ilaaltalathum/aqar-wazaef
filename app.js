@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2306-647bc8";
+  var BUILD = "2026-12-29-2310-2c8c8f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6118,6 +6118,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     ["apts","jobs","govjobs","govsvc","offers","cmp","fx","world","gold","jewel","clothes","shoes","housing","courses","news","used","islamic","quran","hadith","adhan","donations","med","hajj","radio","tv"].forEach(function(t){
       var e=document.getElementById("n-"+t); if(!e) return;
       var n=(typeof TOTAL[t]==="number")?TOTAL[t]:((TABTOTAL[t]!==undefined&&TABTOTAL[t]!==null&&TABTOTAL[t]>0)?TABTOTAL[t]:COUNTS[t]);
+      /* 2026-12-29: «إسلامي» كان بيعرض ٣ (عدد لينكات سلسلة زاد) — بقى عدد أقسام الموقع زي باقي التابات */
+      if(t==="islamic"){ var _ns=document.querySelectorAll(".tab[data-tab]").length; if(_ns>0) n=_ns; }
       if(n===undefined||n===null){ var p=document.getElementById("panel-"+t); n=p?p.querySelectorAll("article.card").length:0; }
       e.textContent=fmt(n);
     });
