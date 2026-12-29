@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1103-5c9075";
+  var BUILD = "2026-12-29-1111-1fc144";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3014,6 +3014,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
             sl.appendChild(sa);
             if(_r.read_at) sl.appendChild(document.createTextNode(" · قراءة "+seenLabel(_r.read_at)));
             c.appendChild(sl);
+          }
+          if(_r.stale){
+            var _sh=Math.round(Number(_r.static_hours)||0);
+            var _st=el("div",null,(window.__isEn&&window.__isEn())?("Last price update "+_sh+"h ago — check before using"):("آخر تحديث للسعر قبل "+arD(_sh)+" ساعة — اتأكد قبل ما تستخدمه"));
+            _st.style.cssText="font-size:12px;color:var(--muted);margin-top:2px";
+            c.appendChild(_st);
           }
           if(_r.read_at){ var _age=Date.now()-Date.parse(_r.read_at); if(isFinite(_age)&&_age>3600000){ var wd=el("div",null,"القراءة دي أقدم من ساعة — اتأكد قبل ما تعتمد عليها"); wd.style.cssText="font-size:12px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:8px;padding:4px 7px;margin-top:4px"; c.appendChild(wd); } }
         }catch(e){}

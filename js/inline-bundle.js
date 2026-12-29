@@ -782,7 +782,15 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
   function secondSource(host) {
     if (!host) return;
     get('gold_sources.json').then(function (j) {
-      if (!j || !j.diff) return;
+      if (!j || !j.diff || !j.diff['21'] || Math.abs(j.diff['21'].egp) < 25) {
+        /* مفيش gold_sources.json محدّث — استخدم تعارض المصادر اللي في gold.json نفسه */
+        return get('gold.json').then(function (g) {
+          if (!g || !g.sources_conflict) return;
+          var diff = Math.abs(Number(g.sources_diff_21) || 0);
+          var note = g.conflict_note_ar || ('المصادر مختلفة بحوالي ' + num(diff) + ' جنيه على عيار ٢١');
+          line(host, note, '#6b7280', '600');
+        }).catch(function () {});
+      }
       var d = j.diff['21'];
       if (!d || Math.abs(d.egp) < 25) return;
       var alt = (j.sources || []).filter(function (s) { return !s.is_primary; })[0];
