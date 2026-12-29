@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1925-c17e08";
+  var BUILD = "2026-12-29-1931-f426a0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2510,13 +2510,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function loadMoreStore(st, btn){
     try{
       if(!st) { return; }
-      if(st._full){ state.offShow=(state.offShow||24)+60; renderOffers(); return; }
+      if(st._full){ state.offShow=(state.offShow||24)+60; try{ window.__lm={calls:(window.__lm?window.__lm.calls:0)+1,offShow:state.offShow}; }catch(_){} renderOffers(); return; }
       if(_lmBusy[st.name]) return;
       _lmBusy[st.name]=1;
       if(btn){ btn.textContent=(window.__isEn()?"Loading…":"بيتحمّل…"); btn.disabled=true; }
       ensureStoreFull(st.name).then(function(){
         _lmBusy[st.name]=0;
         state.offShow=(state.offShow||24)+60;
+        try{ window.__lm={calls:(window.__lm?window.__lm.calls:0)+1,offShow:state.offShow,full:true}; }catch(_){}
         renderOffers();
       }).catch(function(){ _lmBusy[st.name]=0; if(btn){ btn.disabled=false; } });
     }catch(e){ try{ console.warn("loadMoreStore",e); }catch(_){} }
