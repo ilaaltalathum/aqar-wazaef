@@ -824,10 +824,8 @@
       [oldF,chips,meta,body].forEach(function(n){ if(n) n.style.display="none"; });
       if(window.AQ_ISL_SHOW) window.AQ_ISL_SHOW(window.__islSel||"quran");
     }
-    var zm=document.getElementById("islSec-zad");
-    /* 2026-12-29: zadBlock بيبدأ مخفي (display:none) عشان أول frame يطابق الحالة النهائية.
-       أول ما يتنقل جوه الماونت المخفي، نشيل الـinline عشان يظهر مع قسمه. */
-    if(zm){ if(zad.parentElement!==zm) zm.appendChild(zad); if(zad.style.display==="none") zad.style.display=""; }
+    /* 2026-12-29: بطّلنا ننقل zadBlock جوه #islSec-zad — كان بيختفي (الماونت مخفي)
+       والتلات لينكات بتاعة أحمد مكانت بتظهر. مكانه النهائي في المصدر، مفيش نقل = مفيش إزاحة. */
     var am=document.getElementById("islSec-adhkar");
     if(am && adwrap && adwrap.parentElement!==am) am.appendChild(adwrap);
     [sec,content].forEach(function(n){ if(n) p.appendChild(n); });
