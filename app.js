@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2046-5e7ea8";
+  var BUILD = "2026-12-29-2046-0a1bcd";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6619,8 +6619,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var cnt=$("medCount"), meta=$("medMeta");
     var _enMed=(window.__isEn&&window.__isEn())?true:false;
     if(cnt) cnt.textContent=_enMed
-      ? ((q? fmt(rows.length)+" results" : "Showing "+fmt(Math.min(MEDF.shown,rows.length))+" of "+fmt(rows.length))+" · Catalogue "+fmt((MED_META&&MED_META.count)||total)+" items")
-      : ((q? fmt(rows.length)+" نتيجة" : "بتشوف "+fmt(Math.min(MEDF.shown,rows.length))+" من "+fmt(rows.length))+" · الكتالوج "+fmt((MED_META&&MED_META.count)||total)+" صنف");
+      ? ((q? fmt(rows.length)+" results" : "Showing "+fmt(Math.min(MEDF.shown,rows.length))+" of "+fmt(rows.length)+" available")+" · Full catalogue "+fmt((MED_META&&MED_META.count)||total)+" items")
+      : ((q? fmt(rows.length)+" نتيجة" : "بتشوف "+fmt(Math.min(MEDF.shown,rows.length))+" من "+fmt(rows.length)+" متاح")+" · الكتالوج الكامل "+fmt((MED_META&&MED_META.count)||total)+" صنف");
     /* الهيدر كله من داتا الدولة المختارة: الدولة · المصادر بنسبها · تاريخ الفهرس · أقدم سعر */
     var _COEN={EG:"Egypt",SA:"Saudi Arabia"};
     var _ccName=(window.__isEn&&window.__isEn())?(_COEN[MED_CC||"EG"]||(MED_META&&MED_META.country)||"Egypt"):((MED_META&&MED_META.country_ar)||((MED_CC==="SA")?"السعودية":"مصر"));
@@ -6679,13 +6679,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     try{
       var _cnt2=$("medCount")||cnt;
       if(_cnt2) _cnt2.textContent=_enMed
-        ? ((q? fmt(rows.length)+" results" : "Showing "+fmt(Math.min(MEDF.shown,rows.length))+" of "+fmt(rows.length))+" · Catalogue "+fmt((MED_META&&MED_META.count)||total)+" items")
-        : ((q? fmt(rows.length)+" نتيجة" : "بتشوف "+fmt(Math.min(MEDF.shown,rows.length))+" من "+fmt(rows.length))+" · الكتالوج "+fmt((MED_META&&MED_META.count)||total)+" صنف");
+        ? ((q? fmt(rows.length)+" results" : "Showing "+fmt(Math.min(MEDF.shown,rows.length))+" of "+fmt(rows.length)+" available")+" · Full catalogue "+fmt((MED_META&&MED_META.count)||total)+" items")
+        : ((q? fmt(rows.length)+" نتيجة" : "بتشوف "+fmt(Math.min(MEDF.shown,rows.length))+" من "+fmt(rows.length)+" متاح")+" · الكتالوج الكامل "+fmt((MED_META&&MED_META.count)||total)+" صنف");
     }catch(e){}
     if(rows.length>MEDF.shown){
       var mb=document.createElement("button"); mb.type="button"; mb.className="chip";
       mb.style.cssText="grid-column:1/-1;justify-self:center;margin:8px auto";
-      mb.textContent="زوّد ٦٠ ("+fmt(rows.length-MEDF.shown)+" فاضل)";
+      /* 2026-12-29: كان اسمه «زوّد ٦٠» — باقي الأقسام بتقول «المزيد»، والبوابة ما لقتوش بالاسم ده. */
+      mb.textContent=(window.__isEn&&window.__isEn())?("Show more (+"+fmt(Math.min(60,rows.length-MEDF.shown))+")"):("المزيد (+"+fmt(Math.min(60,rows.length-MEDF.shown))+")");
       mb.onclick=function(){ MEDF.shown+=60; renderMed(); };
       box.appendChild(mb);
     }
