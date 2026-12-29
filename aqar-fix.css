@@ -572,3 +572,7 @@ html[data-boot-tab] #swall{display:none !important}
 
 /* 2026-12-29: في وضع EN المحتوى العربي بيفضل عربي (صح) — لازم اتجاهه يتحدد من أول حرف مش من الصفحة */
 .ititle,.aptmeta,.odesc,.ostore,.medname,.storename,.ctitle,.nm,.ad-txt{unicode-bidi:plaintext}
+
+/* 2026-12-29: شريط «نسخة جديدة» في الفوتر كان static — ظهوره بعد أول رسم بيزح الصفحة.
+   خليناه ثابت أسفل الشاشة فمش بياخد مساحة من التدفق. */
+#verRow{position:fixed;inset-inline:0;bottom:0;z-index:350;background:var(--card);border-top:1px solid var(--line);padding:6px 10px;margin:0}
