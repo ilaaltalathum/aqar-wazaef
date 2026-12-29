@@ -204,8 +204,31 @@ if isinstance(us.get('items'), list): out['used'] = len(us['items'])
 
 # احتفظ بمفاتيح مش محسوبة من الملف القديم
 old = L('counts.json') or {}
-for k, v in old.items():
+# ٢٠٢٦-١٢-٢٩: الملف المحلي اتنقص مرتين في يوم واحد (quran/hadith/adhan/islamic/hajj/fav راحوا)
+#   لأن كتابة سابقة كتبت out ناقص. المرجع بقى اللايف: أي مفتاح موجود هناك ومالوش حساب هنا بيتشال منه.
+_live = {}
+try:
+    import urllib.request as _u, random as _rnd
+    _url = 'https://ilaaltalathum.github.io/aqar-wazaef/counts.json?x=%d' % _rnd.randint(1, 999999)
+    with _u.urlopen(_url, timeout=20) as _r:
+        _live = json.loads(_r.read().decode('utf-8'))
+    if not isinstance(_live, dict): _live = {}
+except Exception as _le:
+    print('counts live read skipped:', _le)
+    _live = {}
+# مفاتيح مش مشتقة من ملفات في الريبو (quran/hadith/adhan/islamic/hajj/fav) — محفوظة في counts-seed.json
+#   عشان ما تروحش تاني لما اللايف نفسه يكون ناقص. القيم من آخر نسخة كانت شايلاها (٧c719a62).
+_seed = L('counts-seed.json') or {}
+_ref = dict(_seed)
+_ref.update(_live)
+_ref.update(old)
+for k, v in _ref.items():
     if k not in out and isinstance(v, int): out[k] = v
+_floor = max(len(_live), len(old), len(_seed))
+if len(out) < _floor:
+    print('REFUSE counts.json: keys would drop %d -> %d — not writing' % (_floor, len(out)))
+    raise SystemExit(1)
+print('counts keys: live=%d local=%d out=%d' % (len(_live), len(old), len(out)))
 
 try:
     _o = L('offers/index.json') or {}

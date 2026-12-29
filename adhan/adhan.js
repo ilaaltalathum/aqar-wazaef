@@ -431,7 +431,10 @@
       +'<button type="button" class="try" id="asTry">'+T("جرّب","Try")+'</button>'
       +'<p class="note" id="asIqama"></p>';
     sec.innerHTML=html;
-    panel.insertBefore(sec,panel.firstChild.nextSibling||panel.firstChild);
+    /* ٢٠٢٦-١٢-٢٩: panel فاضية لحظة البناء → firstChild = null → TypeError عند التحميل (bundle-d 1:491719).
+       من غير افتراض إن فيه عنصر قبلها: لو فاضية، sec بتبقى أول عنصر. */
+    var _fc = panel.firstChild;
+    panel.insertBefore(sec, _fc ? (_fc.nextSibling || _fc) : null);
     fillVoices();
 
     var on=sec.querySelector("#asOn");
