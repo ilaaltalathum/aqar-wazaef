@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1447-739528";
+  var BUILD = "2026-12-29-1503-91303b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3017,7 +3017,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           }
           if(_r.stale){
             var _sh=Math.round(Number(_r.static_hours)||0);
-            var _st=el("div",null,(window.__isEn&&window.__isEn())?("Last price update "+_sh+"h ago — check before using"):("آخر تحديث للسعر قبل "+arD(_sh)+" ساعة — اتأكد قبل ما تستخدمه"));
+            var _txt=(_r.stale_note_ar && !(window.__isEn&&window.__isEn())) ? String(_r.stale_note_ar)
+              : ((window.__isEn&&window.__isEn())?("Last price update "+_sh+"h ago — check before using"):("آخر تحديث للسعر قبل "+arD(_sh)+" ساعة — اتأكد قبل ما تستخدم"));
+            var _st=el("div",null,_txt);
             _st.style.cssText="font-size:12px;color:var(--muted);margin-top:2px";
             c.appendChild(_st);
           }
@@ -3280,8 +3282,35 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     win.addEventListener("input",calc); min.addEventListener("input",calc);
     paint(); calc();
   }
+  /* ٢٠٢٦-١٢-٢٩: metals.json كان منشور ومش بيتقرا (صفر إشارة في app.js) → الفضة مش واصلة للزائر */
+  function renderSilverBlock(mm){
+    try{
+      var body=$("goldBody"); if(!body||!mm||!mm.metals) return;
+      var host=document.getElementById("goldSilver");
+      if(!host){ host=document.createElement("div"); host.id="goldSilver"; host.style.cssText="margin:12px 0 6px"; if(body.parentNode) body.parentNode.insertBefore(host, body.nextSibling); }
+      host.innerHTML="";
+      var h=document.createElement("div"); h.textContent=(window.__isEn&&window.__isEn())?"Silver":"الفضة";
+      h.style.cssText="font-weight:800;margin:4px 0 8px"; host.appendChild(h);
+      mm.metals.forEach(function(m){
+        if(!m||m.key!=="silver"||!m.karats) return;
+        var wrap=document.createElement("div"); wrap.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+        m.karats.forEach(function(k){
+          var c=document.createElement("div");
+          c.style.cssText="border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:8px 12px;font-size:13px;min-width:104px;background:var(--card,#fff)";
+          var t=document.createElement("div"); t.textContent="عيار "+arD(String(k.karat)); t.style.cssText="font-weight:800";
+          var sv=document.createElement("div"); sv.textContent=arD(String(k.sell))+" ج.م"; sv.style.cssText="font-size:13px;margin-top:2px";
+          var by=document.createElement("div"); by.textContent="شراء "+arD(String(k.buy))+" ج.م"; by.style.cssText="font-size:11px;color:var(--muted);margin-top:2px";
+          c.appendChild(t); c.appendChild(sv); c.appendChild(by); wrap.appendChild(c);
+        });
+        host.appendChild(wrap);
+        var when=mm.as_of||m.as_of;
+        if(when){ var n=document.createElement("div"); n.textContent="آخر تحديث "+seenLabel(when); n.style.cssText="font-size:11px;color:var(--muted);margin-top:6px"; host.appendChild(n); }
+      });
+    }catch(e){}
+  }
   function renderGold(){
     var box=$("goldBody"), chips=$("goldChips"); if(!box) return;
+    try{ loadJson("metals.json").then(function(mm){ renderSilverBlock(mm); }).catch(function(){}); }catch(e){}
     loadJson("gold.json").then(function(j){
       GOLD=j;
       try{ renderGoldCalc(j); }catch(e){}
