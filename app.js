@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2322-b9eb28";
+  var BUILD = "2026-12-29-2325-b86d68";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6112,6 +6112,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         }).catch(function(){});
     })();
   }catch(e){}
+  /* 2026-12-29: بنحفظ آخر سكرول عشان aq_min-boot يعرف يبدأ بالهيدر المضغوط قبل أول رسم */
+  try{ var _sv=0; window.addEventListener("scroll",function(){ var t=Date.now(); if(t-_sv<400) return; _sv=t; try{ sessionStorage.setItem("aq_scroll",String(Math.round(window.scrollY||0))); }catch(e){} },{passive:true});
+    window.addEventListener("pagehide",function(){ try{ sessionStorage.setItem("aq_scroll",String(Math.round(window.scrollY||0))); }catch(e){} }); }catch(e){}
   function updateTabCounts(){
     ["apts","jobs","govjobs","govsvc","offers","cmp","fx","world","gold","jewel","clothes","shoes","housing","courses","news","used","islamic","quran","hadith","adhan","donations","med","hajj","radio","tv"].forEach(function(t){
       var e=document.getElementById("n-"+t); if(!e) return;

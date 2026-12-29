@@ -3392,6 +3392,8 @@ html[data-boot-tab] #swall{display:none !important}
 @media (max-width:700px){ header.top#hdr{min-height:139px} }
 /* 2026-12-29: في وضع is-min المحتوى ٤٨px بس، فحجز ١٣٩ كان بيسيب ٩١px فراغ أخضر فوق البانل. */
 @media (max-width:700px){ header.top#hdr.is-min{min-height:56px} }
+/* 2026-12-29: نفس الحالة قبل أول رسم (سكرول مستعاد) — مفيش قفزة ٨١px بعد الرسم */
+@media (max-width:700px){ html[data-min="1"] header.top#hdr{min-height:56px} }
 /* 2026-12-29: app.js كان بيمسح display:grid من الصف فالأزرار بتقع block بعرض كامل — نثبّتها grid */
 #islSectionsRow{display:grid !important;grid-template-columns:1fr 1fr !important;gap:8px}
 #islSectionsRow > button{width:auto !important;min-width:0}
