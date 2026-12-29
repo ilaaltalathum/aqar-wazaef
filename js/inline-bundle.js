@@ -788,7 +788,13 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
           if (!g || !g.sources_conflict) return;
           var diff = Math.abs(Number(g.sources_diff_21) || 0);
           var note = g.conflict_note_ar || ('المصادر مختلفة بحوالي ' + num(diff) + ' جنيه على عيار ٢١');
-          line(host, note, '#6b7280', '600');
+          var _old = host.querySelectorAll('.gconflict');
+          for (var _i = 0; _i < _old.length; _i++) { try { _old[_i].parentNode.removeChild(_old[_i]); } catch (e) {} }
+          var _gc = document.createElement('div');
+          _gc.className = 'gconflict';
+          _gc.style.cssText = 'font-size:12px;color:#6b7280;font-weight:600;margin-top:2px';
+          _gc.textContent = note;
+          host.appendChild(_gc);
         }).catch(function () {});
       }
       var d = j.diff['21'];
