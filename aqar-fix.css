@@ -589,6 +589,8 @@ html[data-boot-tab] #swall{display:none !important}
    tickerBar 46→64 وtabsfade 50→72 (الأخبار والتابات بتترسم بعد أول frame) = ~٤٠px إزاحة.
    بنثبّت الارتفاع النهائي بدل ما نحجزه بس. */
 @media (max-width:480px){
+  #panel-apts .filters{min-height:384px !important}
+  #aptDealChips,#aptKindChips{min-height:50px}
   #tickerBar{height:64px !important;min-height:64px !important}
   .tabsfade{height:72px !important;min-height:72px !important}
 }
