@@ -88,7 +88,7 @@
         if(b.p){ var pb=el('button','dncopy','📞 '+b.p); pb.type='button'; pb.onclick=function(){ copy(b.p,pb); }; r.appendChild(pb); }
         bs.appendChild(r);
       });
-      if(e.br_note) bs.appendChild(el('div','dnnote',T(e.br_note,e.br_note_en||e.br_note)));
+      if(e.br_note) bs.appendChild(el('div','dnbrnote',T(e.br_note,e.br_note_en||e.br_note)));
       c.appendChild(bs);
     }
     if((e.cs||[]).length){

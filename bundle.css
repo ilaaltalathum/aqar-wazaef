@@ -3332,4 +3332,5 @@ body.wallmode main.wrap{min-height:0 !important}
 
 /* كارت الجمعية الشرعية: عنوان «المقر الرئيسي» فوق سطر العنوان */
 .dnbrh{font-size:12px;font-weight:800;color:var(--muted);margin:6px 0 2px;letter-spacing:.2px}
+.dnbrnote{font-size:12px;color:var(--muted);margin:4px 0 0;font-weight:400}
 
