@@ -260,6 +260,14 @@
     var host=document.getElementById('ccFilters'); if(!host) return;
     [].slice.call(host.querySelectorAll('.ccr')).forEach(function(r){
       r.classList.toggle('is-scroll', r.scrollWidth > r.clientWidth + 1);
+      /* الصف بيتقاس قبل ما القسم يبان أو قبل ما الشيب تتملي → القياس بيطلع صفر.
+         ResizeObserver بيعيد الحساب أول ما الصف ياخد مقاسه الحقيقي. */
+      if(!r.__ccRO && window.ResizeObserver){
+        try{
+          r.__ccRO=new ResizeObserver(function(){ try{ r.classList.toggle('is-scroll', r.scrollWidth > r.clientWidth + 1); }catch(e){} });
+          r.__ccRO.observe(r);
+        }catch(e){}
+      }
     });
   }
   function paint(){ writeURL(); render(); activeChips(); cards(); markScroll(); }
