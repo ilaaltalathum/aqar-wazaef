@@ -29,6 +29,11 @@ except Exception as _je:
 try:
     import subprocess as _sp
     _sp.check_call([sys.executable, 'make_counts.py'], stdout=_sp.DEVNULL)
+    # 2026-12-29: فهرس صوت الأحاديث بيتجدد تلقائيًا من الملفات الفعلية (ريبو + أصول + Hugging Face)
+    try:
+        _sp.check_call([sys.executable, 'make_hadith_index.py'], timeout=900)
+    except Exception as _he:
+        print('WARN: hadith index refresh failed:', _he)
     # فحص نحوي لكل بلوك سكريبت + كل ملفات الجافاسكريبت قبل ما البيلد يتحسب ناجح
     _sp.check_call([sys.executable, 'jscheck.py', 'index.html'])
     for _js in ['lq-chat.js','aqar-fix.js','deadlinks.js','ph.js','tv.js','sw.js','theme-studio.js','quran-reader.js','adhkar.js','gold_freshness.js','ruqyah-section.js']:
