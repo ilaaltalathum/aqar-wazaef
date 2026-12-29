@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1634-758bad";
+  var BUILD = "2026-12-29-1658-fb4f32";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1502,7 +1502,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       .then(function(j){
         idx=j;
         var slist=(Array.isArray(j)?j:((j&&j.stores)||[]));
-        TABTOTAL.offers=slist.reduce(function(a,x){ return a+(x.count||0); },0);
+        /* ٢٠٢٦-١٢-٢٩: كان بيكتب مجموع المتاجر (٣٨٨٤٠) في نفس خانة التاب اللي counts.json بيكتب فيها ٣٠٨٧٦
+           → سباق: ٦ تحميلات طلع واحد منهم ٣٨٨٤٠. الخانة بقت لـcounts.json بس. */
+        TABTOTAL.offers_rows_sum=slist.reduce(function(a,x){ return a+(x.count||0); },0);
         updateTabCounts();
         state.data.stores=slist.map(function(x){ return {name:x.name,offers:[],verified:x.verified,note:x.note,url:x.url,_file:(x._file||x.file),_count:x.count}; });
         window.__SPLIT_STORES=state.data.stores; window.__SPLIT_INDEX=true;
@@ -5951,7 +5953,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     })();
   }catch(e){}
   function updateTabCounts(){
-    ["apts","jobs","govjobs","offers","cmp","fx","world","gold","jewel","clothes","shoes","housing","courses","news","used","islamic","quran","hadith","adhan","donations","med","hajj"].forEach(function(t){
+    ["apts","jobs","govjobs","govsvc","offers","cmp","fx","world","gold","jewel","clothes","shoes","housing","courses","news","used","islamic","quran","hadith","adhan","donations","med","hajj","radio","tv"].forEach(function(t){
       var e=document.getElementById("n-"+t); if(!e) return;
       var n=(typeof TOTAL[t]==="number")?TOTAL[t]:((TABTOTAL[t]!==undefined&&TABTOTAL[t]!==null&&TABTOTAL[t]>0)?TABTOTAL[t]:COUNTS[t]);
       if(n===undefined||n===null){ var p=document.getElementById("panel-"+t); n=p?p.querySelectorAll("article.card").length:0; }
@@ -5987,7 +5989,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         .then(function(j){ if(!j) return; var n=pick(j); if(typeof n==="number"){ TABTOTAL[url.split("/").pop().split(".")[0]]=n; } updateTabCounts(); }).catch(function(){});
     }
     fetch("offers/index.json?v="+encodeURIComponent((document.documentElement.getAttribute("data-build")||"").trim())+"&t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();})
-      .then(function(j){ var n=(j.stores||[]).reduce(function(a,x){return a+(x.count||0);},0); if(n>0){TOTAL.offers=TABTOTAL.offers=(typeof COUNTS.offers==="number"?COUNTS.offers:n);} updateTabCounts(); }).catch(function(){});
+      /* ٢٠٢٦-١٢-٢٩: ممنوع نحط مجموع المتاجر في خانة التاب — الرقم ده بيظهر في السطر تحتها.
+         الخانة بتتكتب من counts.json بس، ولو لسه ما وصلش تفضل فاضية. */
+      .then(function(){ updateTabCounts(); }).catch(function(){});
     /* (اتشال من أول تحميل — بيتحمّل لما التاب يتفتح) */
     fetch("currencies.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
       .then(function(j){ var n=Object.keys(j.rates||{}).length; if(n>0){TOTAL.fx=TABTOTAL.fx=n;} updateTabCounts(); }).catch(function(){});
