@@ -607,3 +607,8 @@ html[data-boot-tab] #swall{display:none !important}
   #tickerBar{height:64px !important;min-height:64px !important}
   .tabsfade{height:72px !important;min-height:72px !important}
 }
+
+/* 2026-12-30: شرائح الأقسام (.stile) كان ارتفاعها من المحتوى (min-height 104) وبتكبر لما الرقم
+   يجي أو سطر «في مصر · ١٨٥ دولة» يتزاد → صف كامل يكبر وكل اللي تحته يتحرك (إزاحة ٠٫٠٥٨).
+   القياس على ٣٩٠: كل شريحة ١٥٤px — بنحجز النهائي من الأول. */
+@media (max-width:480px){ #swall .stile{min-height:154px} }
