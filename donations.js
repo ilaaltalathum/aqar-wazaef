@@ -80,6 +80,7 @@
     }
     if((e.br||[]).length){
       var bs=el('div','dnbr');
+      if(e.br_label) bs.appendChild(el('div','dnbrh',T(e.br_label,e.br_label_en||e.br_label)));
       e.br.slice(0,6).forEach(function(b){
         var line=[b.g,b.c,b.a].filter(Boolean).join(' · ');
         var r=el('div','dnbrr');
@@ -87,6 +88,7 @@
         if(b.p){ var pb=el('button','dncopy','📞 '+b.p); pb.type='button'; pb.onclick=function(){ copy(b.p,pb); }; r.appendChild(pb); }
         bs.appendChild(r);
       });
+      if(e.br_note) bs.appendChild(el('div','dnnote',T(e.br_note,e.br_note_en||e.br_note)));
       c.appendChild(bs);
     }
     if((e.cs||[]).length){
