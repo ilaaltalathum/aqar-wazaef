@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1658-fb4f32";
+  var BUILD = "2026-12-29-1700-48c68d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2654,7 +2654,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         nm.appendChild(document.createTextNode((st.name||"")+(st.verified?" \u2705":"")));
         head.appendChild(nm);
         var badgeN = refsOnly ? allMine.filter(function(o){return o.ref;}).length : (function(){ var _u={}; mine.forEach(function(o){ _u[norm(o.item||"")]=1; }); return Object.keys(_u).length; })();
-        head.appendChild(el("span","badge", st.placeholder ? "قريبًا" : (String(badgeN)+(window.__isEn()?" offers":" عرض"))));
+        /* ٢٠٢٦-١٢-٢٩: الشارة كانت بتقول «١٢ عرض» كأنه كل اللي عند المتجر — بقت «١٢ من ٢٩٣٢ عرض» */
+        var _badgeTot=(typeof st._count==="number"&&st._count>0)?st._count:mine.length;
+        head.appendChild(el("span","badge", st.placeholder ? "قريبًا" : (String(badgeN)+(window.__isEn()?" of ":" من ")+fmt(_badgeTot)+(window.__isEn()?" offers":" عرض"))));
         c.appendChild(head);
         if(refsOnly){
           c.appendChild(el("p","desc","أسعار تطبيق طلبات مش لحظية — اتنقلت لقسم «أسعار مرجعية (مش لحظية)» تحت، ومش داخلة في الأرخص ولا السلة."));
