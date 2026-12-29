@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1707-726bcd";
+  var BUILD = "2026-12-29-1710-e45c6b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2659,7 +2659,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var _badgeTxt;
         if(st.placeholder) _badgeTxt="قريبًا";
         else if(refsOnly) _badgeTxt=String(badgeN)+(window.__isEn()?" rows":" صف");
-        else _badgeTxt=String(badgeN)+(window.__isEn()?" of ":" من ")+fmt(mine.length)+(window.__isEn()?" offers":" عرض");
+        else _badgeTxt=String(badgeN)+(window.__isEn()?" of ":" من ")+fmt(allMine.length)+(window.__isEn()?" offers":" عرض");
         head.appendChild(el("span","badge",_badgeTxt));
         c.appendChild(head);
         if(refsOnly){
