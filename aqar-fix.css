@@ -552,3 +552,9 @@ html[data-theme="dark"] .offerrow .pr,
 html[data-theme="dark"] .cmpv{color:#7fe3d2}
 html[data-theme="dark"] .odesc{color:#b9c6c4}
 html[data-theme="dark"] .dncopy{background:#1a2029;color:#7fe3d2;border-color:#2a3340}
+
+/* 2026-12-29: remaining low-contrast text (measured): #panel-govsvc .posted 2.7:1 (192 items),
+   TV play button white on #4bb1ab 2.57:1, .qr-btn white on #dfa24c 2.23:1. Minimum 4.5:1. */
+#panel-govsvc .posted{color:#06514b}
+#panel-tv .tvc .act button.p{background:#0f6b60;border-color:#0f6b60;color:#fff}
+.qr-btn{background:#8a5a12;border-color:#8a5a12;color:#fff}
