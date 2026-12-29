@@ -19,17 +19,18 @@
   {
    "name": "نون مينتس — ٢٠ دقيقة",
    "file": "offers/noon_express.json",
-   "count": 2080,
-   "rows": 2080,
+   "count": 2013,
+   "rows": 2013,
    "verified": true,
    "note": "٢٠ دقيقة",
    "url": "https://www.noon.com/egypt-ar/",
    "verifiedCount": 1538,
-   "missingLinks": 283,
-   "lastRefresh": "2026-12-29T08:22:00+02:00",
+   "missingLinks": 214,
+   "lastRefresh": "2026-12-29T14:28:00+02:00",
    "delivers": null,
    "dfee": "مش منشور",
-   "deliveryEvidence": "التغطية على مستوى دارك ستور لكل حي؛ الموقع مش بينشر قائمة أحياء — محتاج عنوان"
+   "deliveryEvidence": "التغطية على مستوى دارك ستور لكل حي؛ الموقع مش بينشر قائمة أحياء — محتاج عنوان",
+   "raw_count": 2080
   },
   {
    "name": "كارفور",
@@ -694,9 +695,9 @@
    "deliveryEvidence": "صفحة مناطق الخدمة في طلبات فيها «المطرية» — https://www.talabat.com/ar/egypt/all-areas/restaurants (٢٨ ديسمبر ٢٠٢٦)"
   }
  ],
- "total": 38886,
- "round": "be",
- "lastRefresh": "2026-12-29T08:22:00+02:00",
+ "total": 38840,
+ "round": "bg",
+ "lastRefresh": "2026-12-29T14:28:00+02:00",
  "missingLinks": 1451,
  "deliversSummary": {
   "yes": 6,

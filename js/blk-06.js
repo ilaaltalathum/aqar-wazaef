@@ -7,6 +7,8 @@
       meta=document.getElementById("hdMeta"), more=document.getElementById("hdMore");
   var MAN=null, BOOK=null, ROWS=[], SHOWN=20, CURBOOK=null, PARTS=[], LP=0, LOADING=false;
   var SHARH={}, SHARH_META=null, SHARH_LOADED={}, SHARH_BUSY=false;
+  /* ٢٠٢٦-١٢-٢٩: الشرح بقى شرائح ١٠٠ حديث — كنا بننزّل ١١ ملف = ٥٧ ميجا على أول ضغطة */
+  var SHARH_CHUNKS={}, SHARH_MAN=null, SHARH_MAN_BUSY=null, SHARH_MAN_FAIL=false, SHARH_FAIL={};
   var AUDIOBASE="https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/audio/hadith/";
   /* الصوت: aqar-assets الأول (الملفات الجديدة هناك)، ولو ٤٠٤ نرجع للمسار المحلي — والنتيجة تتكاش لكل ملف */
   var __AUDCACHE={};
@@ -67,7 +69,13 @@
     if(more) more.hidden=(v!=="read");
     if(lis) lis.hidden=(v!=="listen");
     if(v==="listen") renderListen();
-    if(v==="sharh"){ render(); loadSharh(); }
+    if(v==="sharh"){
+      render();
+      if(String(CURBOOK||"")==="bukhari"){
+        sharhMan().then(function(){ SHARH_MAN_FAIL=false; loadSharh(); },
+          function(){ SHARH_MAN_FAIL=true; render(); });
+      } else loadSharh();
+    }
   }
   /* تطبيع: البحث كان بيقارن نص المستخدم العادي بمتن متشكّل → صفر نتايج دايمًا */
   function hdNorm(v){
@@ -93,7 +101,13 @@
       var gk=gradeClass(x.grade), g=GAR[gk];
       var n=x.number||x.hadith_number||"";
       var sharh=x.sharh_ar||x.sharh||SHARH[String(n)]||"";
-      if(!sharh && HDV==="sharh") sharh="__NONE__";
+      if(!sharh && HDV==="sharh"){
+        if(String(CURBOOK||"")==="bukhari"){
+          if(SHARH_MAN_FAIL) sharh="__ERR__";
+          else { var _c=chunkFor(Number(n));
+            sharh=!_c?"__NONE__":(SHARH_CHUNKS[_c.file]?"__NONE__":(SHARH_FAIL[_c.file]?"__ERR__":"__LOADING__")); }
+        } else sharh="__NONE__";
+      }
       var link=(BOOK&&BOOK.grade_source_url_template&&x.number)?String(BOOK.grade_source_url_template).replace("{number}",x.number):"";
       return '<article class="hd-card"><div class="hd-t">'+esc(x.text_ar||"")+'</div>'
         +'<div class="hd-r"><span class="hd-g '+gk+'">'+esc(g)+'</span>'
@@ -103,7 +117,9 @@
         +(AUD[n]?('<button type="button" class="hd-btn" data-play="'+esc(n)+'">اسمع · '+ar(Math.round(AUD[n].dur||0))+' ث</button>'):'<span class="hd-noaudio">الصوت لسه مش متاح</span>')
         +'<button type="button" class="hd-btn" data-copy="'+i+'">انسخ</button>'
         +'<button type="button" class="hd-btn" data-mark="'+i+'">علّم</button></div>'
-        +(sharh==="__NONE__"?'<div class="hd-sharh hd-sharh-none" style="color:var(--muted);font-size:12px">'+(window.__isEn&&window.__isEn()?"Explanation not available for this hadith":"الشرح مش متاح للحديث ده")+'</div>'
+        +(sharh==="__ERR__"?'<div class="hd-sharh hd-sharh-none" style="color:var(--muted);font-size:12px">'+((window.__isEn&&window.__isEn())?"Explanation unavailable right now":"الشرح مش متاح دلوقتي")+'</div>'
+          :sharh==="__LOADING__"?'<div class="hd-sharh hd-sharh-none" style="color:var(--muted);font-size:12px">'+((window.__isEn&&window.__isEn())?"Loading explanation…":"بيحمّل الشرح…")+'</div>'
+          :sharh==="__NONE__"?'<div class="hd-sharh hd-sharh-none" style="color:var(--muted);font-size:12px">'+(window.__isEn&&window.__isEn()?"Explanation not available for this hadith":"الشرح مش متاح للحديث ده")+'</div>'
           :(sharh?('<div class="hd-sharh">'+esc(sharh)+'</div>'+((SHARH_META&&(x.sharh_ar||x.sharh||SHARH[String(n)]))?('<div class="hd-sharh-src" style="color:var(--muted);font-size:11px;margin-top:4px">'+esc((SHARH_META.name||"")+" — "+(SHARH_META.author||"")+(SHARH_META.death?(" (ت "+ar(SHARH_META.death)+"هـ)"):"")+" · "+(SHARH_META.src||""))+'</div>'):'')):''))
         +'</article>';
     }).join("")||('<div class="hd-card"><div class="hd-t">'+(q.value.trim()?"مفيش أحاديث فيها «"+esc(q.value.trim())+"» في الكتاب ده بالحكم المختار."+(LP<PARTS.length?" لسه فيه أجزاء مش محمّلة.":""):"مفيش أحاديث بالحكم ده في الكتاب ده.")+'</div>'
@@ -123,12 +139,12 @@
         window.__hdScrollBound=true;
         window.addEventListener("scroll",function(){
           try{
-            if(typeof CURBOOK==="undefined"||HDV!=="read") return;
+            if(typeof CURBOOK==="undefined"||(HDV!=="read"&&HDV!=="sharh")) return;
             var host=document.getElementById("hdBody"); if(!host) return;
             var r=host.getBoundingClientRect();
             if(r.bottom>window.innerHeight+320) return;
             if(LOADING) return;
-            if(SHOWN<ROWS.length){ SHOWN+=50; render(); return; }
+            if(SHOWN<ROWS.length){ SHOWN+=50; render(); if(HDV==="sharh") loadSharh(); return; }
             if(LP<PARTS.length){ loadPart(); }
           }catch(e){}
         },{passive:true});
@@ -148,7 +164,30 @@
       b2.onclick=function(){ var it=list[+b2.getAttribute("data-mark")]; try{ var k="aq_hadith_marks"; var a=JSON.parse(localStorage.getItem(k)||"[]"); a.push(CURBOOK+":"+it.number); localStorage.setItem(k,JSON.stringify(a.slice(-300))); b2.classList.add("on"); b2.textContent="معلَّم"; }catch(e){} };
     });
   }
-  function loadSharh(){
+  function sharhMan(){
+    if(SHARH_MAN) return Promise.resolve(SHARH_MAN);
+    if(SHARH_MAN_BUSY) return SHARH_MAN_BUSY;
+    SHARH_MAN_BUSY=getJson(BASE()+"sharh-bukhari-manifest.json").then(function(j){
+      SHARH_MAN_BUSY=null; if(j&&j.chunks){ SHARH_MAN=j; return j; } throw new Error("no manifest");
+    },function(e){ SHARH_MAN_BUSY=null; throw e; });
+    return SHARH_MAN_BUSY;
+  }
+  function chunkFor(n){
+    if(!SHARH_MAN) return null; var cs=SHARH_MAN.chunks||[];
+    for(var i=0;i<cs.length;i++){ if(n>=cs[i].from&&n<=cs[i].to) return cs[i]; }
+    return null;
+  }
+  function loadChunk(c){
+    if(SHARH_CHUNKS[c.file]) return SHARH_CHUNKS[c.file];
+    SHARH_CHUNKS[c.file]=getJson(BASE()+c.file).then(function(j){
+      if(j&&j.entries){ for(var k in j.entries){ if(!SHARH[k]) SHARH[k]=j.entries[k]; }
+        SHARH_META={name:j.sharh_name,author:j.author,death:j.author_death_hijri,src:j.source}; }
+      return j;
+    },function(e){ delete SHARH_CHUNKS[c.file]; SHARH_FAIL[c.file]=1; throw e; });
+    return SHARH_CHUNKS[c.file];
+  }
+  /* القديم: ملفات كاملة — بنستخدمه لغير البخاري، ولو مانيفست الشرايط وقع */
+  function loadSharhLegacy(){
     if(!BOOK||SHARH_BUSY) return;
     var files=(BOOK.sharh&&BOOK.sharh.files)||[];
     if(!files.length) return;
@@ -165,6 +204,26 @@
         step();
       }).catch(function(){ SHARH_LOADED[f]=0; step(); });
     })();
+  }
+  /* الجديد: ننزّل شريحة اللي فيها أرقام الأحاديث المعروضة بس، والشرايح بتتكاش في الميموري */
+  function loadSharh(){
+    if(!BOOK) return;
+    if(String(CURBOOK||"")!=="bukhari"){ loadSharhLegacy(); return; }
+    var vis=ROWS.slice(0,SHOWN), need={}, i, n, c;
+    for(i=0;i<vis.length;i++){
+      n=String(vis[i].number||vis[i].hadith_number||""); if(!n) continue;
+      if(SHARH[n]) continue;
+      c=chunkFor(Number(n)); if(!c) continue;
+      if(SHARH_CHUNKS[c.file]) continue;
+      need[c.file]=c;
+    }
+    SHARH_FAIL={};
+    var list=Object.keys(need).map(function(k){ return need[k]; });
+    if(!list.length){ try{ render(); }catch(e){} return; }
+    if(SHARH_BUSY) return;
+    SHARH_BUSY=true;
+    Promise.all(list.map(loadChunk)).then(function(){ SHARH_BUSY=false; try{ render(); }catch(e){} },
+      function(){ SHARH_BUSY=false; try{ render(); }catch(e){} });
   }
   function loadBook(key){
     CURBOOK=key; SHOWN=20; ROWS=[]; LP=0; LOADING=false;

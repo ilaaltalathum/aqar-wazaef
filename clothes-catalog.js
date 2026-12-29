@@ -241,7 +241,7 @@
        → رقم غلط بيتغيّر تحت إيد المستخدم. لحد ما الفيد يخلص: حالة تحميل، مش رقم. */
     var _loadingFeed = !!(FEED.on && FEED.next < FEED.files.length);
     if(meta && _loadingFeed && _filtered){
-      meta.textContent = T('بيتحمّل الكتالوج… ','Loading catalogue… ')+fmt(FEED.next)+'/'+fmt(FEED.files.length);
+      meta.textContent = T('بيتحمّل الكتالوج…','Loading catalogue…');
     } else if(meta){
       var _seenS={}, _shownProds=0;
       list.slice(OFF,OFF+SHOWN).forEach(function(o){ var _k=prodKey(o); if(!_seenS[_k]){ _seenS[_k]=1; _shownProds++; } });
