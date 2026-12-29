@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1851-f62725";
+  var BUILD = "2026-12-29-1855-51f97b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6621,7 +6621,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       /* ٢٠٢٦-١٢-٢٩: «آخر فحص» بيوحي إن الأسعار طازة، بينما بيانات المصدر متجمّدة من أكتوبر.
          سطر منفصل لتاريخ بيانات المصدر — «—» لو الحقل مش موجود (مش تاريخ البناء). */
       var _sd=(_lc&&_lc.source_data_date)||(MED_META&&MED_META.source_data_date)||MED_INDEX_SD||null;
-      var _l4=(window.__isEn&&window.__isEn()?"Source data: ":"بيانات المصدر: ")+(_sd?seenLabel(_sd):"—");
+      /* 2026-12-29: تاريخ أسعار المصدر جنب «آخر فحص» في نفس السطر — الفرق بين «فحصنا النهاردة»
+         و«الأسعار عمرها شهرين» لازم يبان في وش الزائر، مش سطر تحته. */
+      if(_sd){ _l2=_l2+(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Source prices: ":"أسعار المصدر: ")+seenLabel(_sd); }
+      var _l4="";
       meta.innerHTML=[_l1,_l2,_l3,_l4].filter(Boolean).map(function(x){
         return '<span style="display:block;line-height:1.55">'+x.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>';
       }).join("");
