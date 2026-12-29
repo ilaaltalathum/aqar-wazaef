@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2317-72dbe7";
+  var BUILD = "2026-12-29-2322-b9eb28";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6051,8 +6051,6 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       /* كارت الرئيسية بياخد رقمه من counts.json (المولّد من الداتا في البيلد) — مش من عدّاد التاب اللي بيتحرك وهو بيحمّل */
       var n;
       if(k==="fav"){ n=(typeof TOTAL[k]==="number")?TOTAL[k]:0; }
-      /* 2026-12-29: بلاطة «إسلامي» كانت بتعرض ٣ (عدد لينكات سلسلة زاد) — بقت عدد أقسام الموقع زي التابات التانية */
-      else if(k==="islamic"){ var _nt=document.querySelectorAll(".tab[data-tab]").length; n=_nt>0?_nt:COUNTS[k]; }
       else if(typeof COUNTS[k]==="number"&&COUNTS[k]>0){ n=COUNTS[k]; }
       else { n=(typeof TOTAL[k]==="number"&&TOTAL[k]>0)?TOTAL[k]:TABTOTAL[k]; }
       var cn=a.querySelector(".scnt"); if(!cn) return;
@@ -6118,8 +6116,6 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     ["apts","jobs","govjobs","govsvc","offers","cmp","fx","world","gold","jewel","clothes","shoes","housing","courses","news","used","islamic","quran","hadith","adhan","donations","med","hajj","radio","tv"].forEach(function(t){
       var e=document.getElementById("n-"+t); if(!e) return;
       var n=(typeof TOTAL[t]==="number")?TOTAL[t]:((TABTOTAL[t]!==undefined&&TABTOTAL[t]!==null&&TABTOTAL[t]>0)?TABTOTAL[t]:COUNTS[t]);
-      /* 2026-12-29: «إسلامي» كان بيعرض ٣ (عدد لينكات سلسلة زاد) — بقى عدد أقسام الموقع زي باقي التابات */
-      if(t==="islamic"){ var _ns=document.querySelectorAll(".tab[data-tab]").length; if(_ns>0) n=_ns; }
       if(n===undefined||n===null){ var p=document.getElementById("panel-"+t); n=p?p.querySelectorAll("article.card").length:0; }
       e.textContent=fmt(n);
     });
@@ -6160,7 +6156,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     fetch("currencies.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
       .then(function(j){ var n=Object.keys(j.rates||{}).length; if(n>0){TOTAL.fx=TABTOTAL.fx=n;} updateTabCounts(); }).catch(function(){});
     fetch("gold.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
-      .then(function(j){ var nt=(j&&j.types&&typeof j.types==="object")?Object.keys(j.types).length:0; var n=nt>0?nt:((j.karat&&typeof j.karat==="object")?Object.keys(j.karat).length:((j.karats||[]).length||0)); if(n>0){TOTAL.gold=TABTOTAL.gold=n;} updateTabCounts(); }).catch(function(){});
+      .then(function(j){ /* 2026-12-29: كان بيحسب الأنواع بس (١٨) ويغلب counts.json (٢٤). نفس صيغة المولّد: عيارات + أنواع + جنيه */ var _k=(j&&j.karat&&typeof j.karat==="object")?Object.keys(j.karat).length:((j&&j.karats)?j.karats.length:0); var _t=(j&&j.types&&typeof j.types==="object")?Object.keys(j.types).length:((j&&j.types&&j.types.length)?j.types.length:0); var _p=(j&&j.pound)?1:0; var n=_k+_t+_p; if(n>0){TOTAL.gold=TABTOTAL.gold=n;} updateTabCounts(); }).catch(function(){});
     /* (اتشال من أول تحميل — بيتحمّل لما التاب يتفتح) */
     /* (اتشال من أول تحميل — بيتحمّل لما التاب يتفتح) */
     /* (اتشال من أول تحميل — بيتحمّل لما التاب يتفتح) */

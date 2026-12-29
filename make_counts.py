@@ -149,7 +149,17 @@ for key, path, pick in [
 
 # مشغولات: أصناف (مش إجمالي منتجات المحلات)
 jw = L('jewelry.json') or {}
-if isinstance(jw.get('items'), list): out['jewel'] = len(jw['items'])
+# 2026-12-29: التاب بيعرض «٦٦ محل» — الرقم بقى عدد المحلات، والمنتجات في مفتاح مستقل
+if isinstance(jw.get('shops'), list) and jw['shops']: out['jewel'] = len(jw['shops'])
+elif isinstance(jw.get('items'), list): out['jewel'] = len(jw['items'])
+if isinstance(jw.get('items'), list): out['jewel_items'] = len(jw['items'])
+# 2026-12-29: «إسلامي» كان رقم ثابت في seed (٣) مش محسوب — بقى عدد أقسام js/islamic.js
+try:
+    _isl = io.open('js/islamic.js', encoding='utf-8').read()
+    _n = len(re.findall(r'\{k:"', _isl))
+    if _n: out['islamic'] = _n
+except Exception:
+    pass
 
 # عملات / ذهب
 cur = L('currencies.json') or {}
@@ -223,7 +233,9 @@ _ref = dict(_seed)
 _ref.update(_live)
 _ref.update(old)
 for k, v in _ref.items():
-    if k not in out and isinstance(v, int): out[k] = v
+    # 2026-12-29: كان بيرجّع المفاتيح الرقمية بس — أي مفتاح غير رقمي (قاموس/قائمة) كان بيضيع
+    # فالحماية كانت بترفض الكتابة أصلًا وcounts.json بقى قديم. بنرجّع أي مفتاح ناقص.
+    if k not in out: out[k] = v
 _floor = max(len(_live), len(old), len(_seed))
 if len(out) < _floor:
     print('REFUSE counts.json: keys would drop %d -> %d — not writing' % (_floor, len(out)))
