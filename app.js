@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-0028-654dd8";
+  var BUILD = "2026-12-30-0032-a1ba37";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1035,7 +1035,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var pan=document.getElementById("panel-apts"); if(!pan) return;
         var fil=pan.querySelector(".filters")||pan;
         host=document.createElement("div"); host.id="aptKindChips";
-        host.style.cssText="display:flex;gap:6px;flex-wrap:wrap;overflow:visible;padding:0 0 6px;width:100%";
+        host.style.cssText="display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding:0 0 6px;width:100%";
         fil.insertBefore(host,fil.firstChild);
       }
       var all=(state.data&&state.data.apartments)||[];
@@ -1046,7 +1046,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           var pan2=document.getElementById("panel-apts"); if(!pan2) return;
           var fil2=pan2.querySelector(".filters")||pan2;
           dhost=document.createElement("div"); dhost.id="aptDealChips";
-          dhost.style.cssText="display:flex;gap:6px;flex-wrap:wrap;overflow:visible;padding:0 0 6px;width:100%";
+          dhost.style.cssText="display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:0 0 6px;width:100%";
           fil2.insertBefore(dhost, host);
         }
         var _cur=(state.aptDeal||"sale");
@@ -1158,14 +1158,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       })();
       var _totN=(_scopeN>0)?_scopeN:((window.COUNTS&&typeof COUNTS.apts==="number"&&COUNTS.apts>0)?COUNTS.apts:have);
       var _filtN;
-      /* 2026-12-29: الرقم كان بياخد عدد النوع من الكتالوج كله وبيتجاهل فلتر بيع/إيجار — فـ«إيجار+شقق» كان بيقول ١٥٢٨ بدل ٣٧٧ */
-      /* 2026-12-30: لما الفلتر يكون بيع/إيجار + النوع بس، الرقم لازم ييجي من الكتالوج (زوج من COUNTS)
-         — كان بياخد طول القايمة المحمّلة (٥٩١) فيقول «٢٤ من ٥٩١ · من أصل ١١٥١» لنفس المجموعة */
-      var _dl0=(state.aptDeal||"sale"), _ak0=(state.aptKind||"apartment"), _pair=null;
-      try{ if(window.COUNTS&&COUNTS.apts_by_deal_kind) _pair=COUNTS.apts_by_deal_kind[_dl0+"|"+_ak0]; }catch(e){}
-      if(!aptOtherFilters() && _pair!=null){ _filtN=_pair; }
-      else if(state.aptKind&&state.aptKind!=="all"&&(state.aptDeal||"sale")==="all"&&!aptOtherFilters()&&window.COUNTS&&COUNTS.apts_by_kind){
-        _filtN=(COUNTS.apts_by_kind[state.aptKind]||list.length);
+      if(state.aptKind&&state.aptKind!=="all"&&!aptOtherFilters()&&window.COUNTS&&COUNTS.apts_by_kind){
+        _filtN=(COUNTS.apts_by_kind[state.aptKind]||list.length);   /* فلتر النوع لوحده: رقم ثابت من الكتالوج */
       } else {
         _filtN=(typeof aptFiltersActive==="function"&&aptFiltersActive())?list.length:_totN;
       }

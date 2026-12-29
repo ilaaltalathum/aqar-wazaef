@@ -3409,16 +3409,6 @@ html[data-boot-tab] #swall{display:none !important}
   #fxBudget{overflow:hidden}
   #aptKindChips,#areaChips,#aptDealChips{scrollbar-width:none;-ms-overflow-style:none}
   #aptKindChips::-webkit-scrollbar,#areaChips::-webkit-scrollbar,#aptDealChips::-webkit-scrollbar{display:none;height:0}
-/* 2026-12-29: صفوف الشيبس كانت سكرول أفقي فالشيب الأخير مقصوص + سطر سكرول ظاهر.
-   بنلمّها في صفين بدل السكرول (أحمد: «يا تبان كاملة يا تتلم في صف تاني»). */
-@media (max-width:700px){
-  /* 2026-12-30: لف الشيبس + حجز الارتفاع المقيس في نفس القاعدة. القياس على اللايف: .filters ٣٨٤→٤٨٤
-     (صف الأنواع ٥٠→١٥٠) والشيبس المقصوصة ٥→٠. الحجز ٤٨٤ بيمنع إزاحة DIV.grid اللي حصلت في ٢٣٣٠. */
-  #panel-apts #aptDealChips,#panel-apts #aptKindChips,#panel-apts #areaChips{flex-wrap:wrap !important;overflow:visible !important;overflow-x:visible !important;row-gap:6px}
-  #panel-apts .filters{min-height:484px !important}
-  #panel-apts #fxBudget{overflow:hidden !important}
-  #panel-apts #aptDealChips > *, #panel-apts #aptKindChips > *, #panel-apts #areaChips > *{flex:0 0 auto}
-}
   #adhSlot{display:block;height:50px}
   html[data-aqdismiss="1"] #adhSlot{height:0 !important}
   #adhSlot #adRem.aq-inflow{display:inline-flex}
