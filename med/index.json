@@ -22,7 +22,38 @@
   }
  ],
  "generated_at": "2026-12-27",
- "last_checked": "2026-12-29T10:55:45+02:00",
+ "last_checked": "2026-12-29T15:55:22+02:00",
  "last_checked_note_ar": "آخر مرة الأسعار اتفحصت فعليًا من مصدرها. بيتحدث كل ٣ ساعات حتى لو مفيش تغيير. مش تاريخ بناء الملفات.",
- "generated_at_note_ar": "آخر مرة ملفات الفهرس اتبنت (بتتغير بس لما يكون فيه تغيير حقيقي)."
+ "generated_at_note_ar": "آخر مرة ملفات الفهرس اتبنت (بتتغير بس لما يكون فيه تغيير حقيقي).",
+ "changes_last_cycle": 0,
+ "source_data_date": "2026-10-30",
+ "source_data_date_note_ar": "آخر تاريخ اتغيرت فيه بيانات المصدر الأساسي (كوميت eg-drugs). المصدر متجمد من يومها.",
+ "sources_dates": [
+  {
+   "source": "github/mahmoudfalous/eg-drugs",
+   "data_date": "2026-10-30",
+   "items": 22527,
+   "kind": "كتالوج مجتمعي"
+  },
+  {
+   "source": "chefaa",
+   "data_date": "2026-12-27",
+   "items": 6969,
+   "kind": "سعر سوق"
+  },
+  {
+   "source": "adwya.org",
+   "data_date": "2026-11-19",
+   "items": 48,
+   "kind": "أحداث تغيير موسومة"
+  },
+  {
+   "source": "press (youm7)",
+   "data_date": "2026-12-25",
+   "items": 37,
+   "kind": "خفض معلن"
+  }
+ ],
+ "checked_items": 22527,
+ "last_cycle_at": "2026-12-29T15:55"
 }

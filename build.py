@@ -139,16 +139,78 @@ try:
         pass
     # ٢٠٢٦-١٢-٢٩: offers_rows كان رقم قديم مخزّن (٣٨٬٩٠٧) بينما مجموع count في offers/index.json ٣٨٬٨٤٠
     #   → رقمين لنفس الحاجة على الشاشة. بنشتقه من الفهرس كل بيلد.
+    # ٢٠٢٦-١٢-٢٩: أرقام العروض كانت في ٣ أماكن (offers_rows · مجموع الأقسام · offers/search/index.json)
+    #   وكل واحد بيجي من مصدر مختلف → ٣٨٨٤٠ مقابل ٣٨٩٠٧. بنحسبهم مرة واحدة من ملفات المتاجر نفسها.
     try:
         _oi = json.load(io.open('offers/index.json', encoding='utf-8'))
-        _sum = sum(int(s.get('count') or 0) for s in (_oi.get('stores') or []))
-        if _sum:
-            _c['offers_rows'] = _sum
-            if isinstance(_oi.get('total'), int) and _oi['total'] != _sum:
-                _oi['total'] = _sum
+        _rows = 0
+        _cats = {}
+        _catprod = {}
+        _seen = {}
+        for _st in (_oi.get('stores') or []):
+            _f = 'offers/' + os.path.basename(_st.get('file') or '')
+            if not os.path.exists(_f):
+                continue
+            _j = json.load(io.open(_f, encoding='utf-8'))
+            _list = _j.get('offers') if isinstance(_j, dict) else _j
+            for _o in (_list or []):
+                _rows += 1
+                _k = str(_o.get('category') or _o.get('cat') or '').strip()
+                if not _k:
+                    continue
+                _cats[_k] = _cats.get(_k, 0) + 1
+                _pk = (str(_o.get('item') or '') + '|' + str(_o.get('size') or '')).strip().lower()
+                _kk = (_k, _pk)
+                if _kk not in _seen:
+                    _seen[_kk] = 1
+                    _catprod[_k] = _catprod.get(_k, 0) + 1
+        if _rows:
+            _old_merged = _c.get('offers_categories_merged') or {}
+            _merged = {}
+            _used = set()
+            for _name, _info in _old_merged.items():
+                _keys = [k for k in (_info.get('keys') or []) if k in _cats]
+                if not _keys:
+                    continue
+                _r = sum(_cats[k] for k in _keys)
+                _p = sum(_catprod.get(k, 0) for k in _keys)
+                _merged[_name] = {'rows': _r, 'products': _p, 'keys': _keys}
+                _used.update(_keys)
+            for _k, _v in _cats.items():
+                if _k in _used:
+                    continue
+                _merged[_k] = {'rows': _v, 'products': _catprod.get(_k, 0), 'keys': [_k]}
+            _c['offers_categories'] = _cats
+            _c['offers_categories_merged'] = dict(sorted(_merged.items(), key=lambda kv: -kv[1]['rows']))
+            _c['offers_rows'] = _rows
+            _c['offers_stores'] = len([x for x in (_oi.get('stores') or []) if x.get('file')])
+            if _oi.get('total') != _rows:
+                _oi['total'] = _rows
                 io.open('offers/index.json', 'w', encoding='utf-8').write(
                     json.dumps(_oi, ensure_ascii=False, separators=(',', ':')))
-                print('BUILD offers/index.json total fixed ->', _sum)
+            try:
+                _sp = 'offers/search/index.json'
+                _sj = json.load(io.open(_sp, encoding='utf-8'))
+                _changed = False
+                if _sj.get('total') != _rows:
+                    _sj['total'] = _rows; _changed = True
+                if _sj.get('rows_before_merge') != _rows:
+                    _sj['rows_before_merge'] = _rows; _changed = True
+                _today = now.strftime('%Y-%m-%d')
+                if _sj.get('generated_at') != _today:
+                    _sj['generated_at'] = _today; _changed = True
+                if _changed:
+                    io.open(_sp, 'w', encoding='utf-8').write(
+                        json.dumps(_sj, ensure_ascii=False, separators=(',', ':')))
+                    print('BUILD offers/search/index.json totals ->', _rows)
+            except Exception as _se:
+                print('offers/search totals skipped:', _se)
+            _cat_sum = sum(v['rows'] for v in _c['offers_categories_merged'].values())
+            print('BUILD offers counts: rows=%d categories=%d search=%s' % (
+                _c['offers_rows'], _cat_sum,
+                (lambda: (json.load(io.open('offers/search/index.json', encoding='utf-8')).get('total')))()))
+            if _cat_sum != _c['offers_rows']:
+                print('BUILD WARNING offers counts mismatch: categories %d != rows %d' % (_cat_sum, _c['offers_rows']))
     except Exception as _oe:
         print('offers counts derive skipped:', _oe)
     # counts.json لازم يتكتب كمان — الأرقام المشتقة (تبرعات/ملابس) كانت بتتحسب وبتتنسى
