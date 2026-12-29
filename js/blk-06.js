@@ -6,6 +6,7 @@
       q=document.getElementById("hdQ"), body=document.getElementById("hdBody"),
       meta=document.getElementById("hdMeta"), more=document.getElementById("hdMore");
   var MAN=null, BOOK=null, ROWS=[], SHOWN=20, CURBOOK=null, PARTS=[], LP=0, LOADING=false;
+  var SHARH={}, SHARH_META=null, SHARH_LOADED={}, SHARH_BUSY=false;
   var AUDIOBASE="https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/audio/hadith/";
   /* الصوت: aqar-assets الأول (الملفات الجديدة هناك)، ولو ٤٠٤ نرجع للمسار المحلي — والنتيجة تتكاش لكل ملف */
   var __AUDCACHE={};
@@ -62,10 +63,11 @@
     var seg=document.getElementById("hdSeg");
     if(seg) Array.prototype.forEach.call(seg.querySelectorAll(".hd-seg-b"),function(b){ b.classList.toggle("on", b.getAttribute("data-hdv")===v); });
     var read=document.getElementById("hdBody"), lis=document.getElementById("hdListen"), more=document.getElementById("hdMore");
-    if(read) read.hidden=(v!=="read");
+    if(read) read.hidden=(v==="listen");
     if(more) more.hidden=(v!=="read");
     if(lis) lis.hidden=(v!=="listen");
     if(v==="listen") renderListen();
+    if(v==="sharh"){ render(); loadSharh(); }
   }
   /* تطبيع: البحث كان بيقارن نص المستخدم العادي بمتن متشكّل → صفر نتايج دايمًا */
   function hdNorm(v){
@@ -90,7 +92,8 @@
     body.innerHTML=list.slice(0,SHOWN).map(function(x,i){
       var gk=gradeClass(x.grade), g=GAR[gk];
       var n=x.number||x.hadith_number||"";
-      var sharh=x.sharh_ar||x.sharh||"";
+      var sharh=x.sharh_ar||x.sharh||SHARH[String(n)]||"";
+      if(!sharh && HDV==="sharh") sharh="__NONE__";
       var link=(BOOK&&BOOK.grade_source_url_template&&x.number)?String(BOOK.grade_source_url_template).replace("{number}",x.number):"";
       return '<article class="hd-card"><div class="hd-t">'+esc(x.text_ar||"")+'</div>'
         +'<div class="hd-r"><span class="hd-g '+gk+'">'+esc(g)+'</span>'
@@ -100,7 +103,8 @@
         +(AUD[n]?('<button type="button" class="hd-btn" data-play="'+esc(n)+'">اسمع · '+ar(Math.round(AUD[n].dur||0))+' ث</button>'):'<span class="hd-noaudio">الصوت لسه مش متاح</span>')
         +'<button type="button" class="hd-btn" data-copy="'+i+'">انسخ</button>'
         +'<button type="button" class="hd-btn" data-mark="'+i+'">علّم</button></div>'
-        +(sharh?('<div class="hd-sharh">'+esc(sharh)+'</div>'):'')
+        +(sharh==="__NONE__"?'<div class="hd-sharh hd-sharh-none" style="color:var(--muted);font-size:12px">'+(window.__isEn&&window.__isEn()?"Explanation not available for this hadith":"الشرح مش متاح للحديث ده")+'</div>'
+          :(sharh?('<div class="hd-sharh">'+esc(sharh)+'</div>'+((SHARH_META&&(x.sharh_ar||x.sharh||SHARH[String(n)]))?('<div class="hd-sharh-src" style="color:var(--muted);font-size:11px;margin-top:4px">'+esc((SHARH_META.name||"")+" — "+(SHARH_META.author||"")+(SHARH_META.death?(" (ت "+ar(SHARH_META.death)+"هـ)"):"")+" · "+(SHARH_META.src||""))+'</div>'):'')):''))
         +'</article>';
     }).join("")||('<div class="hd-card"><div class="hd-t">'+(q.value.trim()?"مفيش أحاديث فيها «"+esc(q.value.trim())+"» في الكتاب ده بالحكم المختار."+(LP<PARTS.length?" لسه فيه أجزاء مش محمّلة.":""):"مفيش أحاديث بالحكم ده في الكتاب ده.")+'</div>'
       +(q.value.trim()&&LP<PARTS.length?'<div style="text-align:center;margin-top:8px"><button type="button" class="hd-btn" id="hdAllBtn">بحث في كل الكتاب ('+ar(PARTS.length)+' جزء)</button></div>':"")+'</div>');
@@ -143,6 +147,24 @@
     Array.prototype.forEach.call(body.querySelectorAll("[data-mark]"),function(b2){
       b2.onclick=function(){ var it=list[+b2.getAttribute("data-mark")]; try{ var k="aq_hadith_marks"; var a=JSON.parse(localStorage.getItem(k)||"[]"); a.push(CURBOOK+":"+it.number); localStorage.setItem(k,JSON.stringify(a.slice(-300))); b2.classList.add("on"); b2.textContent="معلَّم"; }catch(e){} };
     });
+  }
+  function loadSharh(){
+    if(!BOOK||SHARH_BUSY) return;
+    var files=(BOOK.sharh&&BOOK.sharh.files)||[];
+    if(!files.length) return;
+    SHARH_BUSY=true; var i=0;
+    (function step(){
+      if(i>=files.length){ SHARH_BUSY=false; try{ render(); }catch(e){} return; }
+      var f=files[i++];
+      if(SHARH_LOADED[f]) return step();
+      SHARH_LOADED[f]=1;
+      getJson(BASE()+f).then(function(j){
+        if(j&&j.entries){ for(var k in j.entries){ if(!SHARH[k]) SHARH[k]=j.entries[k]; }
+          SHARH_META={name:j.sharh_name,author:j.author,death:j.author_death_hijri,src:j.source}; }
+        try{ if(HDV==="sharh") render(); }catch(e){}
+        step();
+      }).catch(function(){ SHARH_LOADED[f]=0; step(); });
+    })();
   }
   function loadBook(key){
     CURBOOK=key; SHOWN=20; ROWS=[]; LP=0; LOADING=false;
