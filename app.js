@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1734-7e1b6f";
+  var BUILD = "2026-12-29-1738-463d60";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2705,8 +2705,6 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(refsOnly || !offs.length){ _bdgEl.style.display="none"; }
         else { _bdgEl.textContent=String(offs.length)+(window.__isEn()?" rows":" صف"); }
         var moreN=Math.max(0, mine.length-shownCount);
-        /* 2026-12-29: total rows come from the same list the «المزيد» button counts, so badge and button always agree */
-        if(!st.placeholder && !refsOnly){ _bdgEl.textContent=String(badgeN)+(window.__isEn()?" of ":" من ")+fmt(mine.length)+(window.__isEn()?" offers":" عرض"); }
         var _grp={}, _ord=[];
         offs.forEach(function(o){ var _k=norm(o.item||""); if(!_grp[_k]){ _grp[_k]={first:o,n:0}; _ord.push(_k); } _grp[_k].n++; });
         _ord.forEach(function(_k){
