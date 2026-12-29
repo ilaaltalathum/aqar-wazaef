@@ -125,19 +125,19 @@
       for(var i=0;i<all.length;i++){ if(st.grp&&st.grp!=="all" && String(all[i].g||"")!==st.grp) continue; arr.push({i:i,it:all[i]}); }
       for(var k2=0;k2<arr.length;k2++) h+=cardHTML(tab,arr[k2].i,arr[k2].it,k2);
     } else {
-      var q=(st.q||"").trim();
+      var q=(st.q||"").trim(); var qn=q?adNorm(q):"";
       var rows=[];
       if(st.filter!=="q"){
         for(var j=0;j<D.d.length;j++){
           var it=D.d[j];
-          if(q && (it.t+" "+it.g+" "+(it.r||"")).indexOf(q)<0) continue;
+          if(qn && adNorm(it.t+" "+it.g+" "+(it.r||"")).indexOf(qn)<0) continue;
           rows.push({g:it.g,t:it.t,r:it.r,c:it.c,n:it.n,k:"d",i:j});
         }
       }
       if(st.filter!=="d"){
         for(var z=0;z<D.q.length;z++){
           var qi=D.q[z];
-          if(q && (qi.t+" "+qi.g+" "+qi.l).indexOf(q)<0) continue;
+          if(qn && adNorm(qi.t+" "+qi.g+" "+qi.l).indexOf(qn)<0) continue;
           rows.push({g:qi.l,t:qi.t,r:qi.g,c:1,n:"",k:"q",i:z});
         }
       }

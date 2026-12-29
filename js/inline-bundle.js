@@ -787,7 +787,12 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
         return get('gold.json').then(function (g) {
           if (!g || !g.sources_conflict) return;
           var diff = Math.abs(Number(g.sources_diff_21) || 0);
-          var note = g.conflict_note_ar || ('المصادر مختلفة بحوالي ' + num(diff) + ' جنيه على عيار ٢١');
+          var _p21 = (g.karat && g.karat['21'] && g.karat['21'].sell) || '';
+          var _s1 = g.source || 'iSagha';
+          var _s2 = (g.second_source && g.second_source.name) || '';
+          var _v2 = (g.second_source && g.second_source.karat21_sell) || '';
+          var note = 'المصادر مختلفة على عيار ٢١ بحوالي ' + num(diff) + ' جنيه (' + _s1 + ' ' + num(_p21) +
+            (_s2 ? ' · ' + _s2 + ' ' + num(_v2) : '') + '). اتأكد قبل ما تشتري.';
           var _old = host.querySelectorAll('.gconflict');
           for (var _i = 0; _i < _old.length; _i++) { try { _old[_i].parentNode.removeChild(_old[_i]); } catch (e) {} }
           var _gc = document.createElement('div');
@@ -809,6 +814,14 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
       line(host, 'الرقم الأساسي من ' + ((j.sources[0] || {}).name || 'آي صاغة') + '.', '#9ca3af', '400');
     });
   }
+  function reSecond() {
+    try {
+      if (location.hash.indexOf('gold') < 0) return;
+      var h = q('goldMeta');
+      if (h) secondSource(h);
+    } catch (e) {}
+  }
+  try { window.addEventListener('hashchange', function () { setTimeout(reSecond, 900); }); } catch (e) {}
   function run() {
     try {
       var goldHost = q('goldMeta'), fxHost = q('fxMeta');
