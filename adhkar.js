@@ -243,17 +243,22 @@
   };
   window.AQ_ADH_QURAN=function(){ try{ openQuran(); }catch(e){} };
   function build(){
-    panel=$("panel-islamic"); if(!panel||$("adWrap")) return;
+    panel=$("panel-islamic"); if(!panel) return;
+    var pre=$("adWrap");
+    if(pre && pre.childElementCount) return; /* مبني بالفعل */
+    if(!pre && $("adSwitch")) return;
     injectCSS();
-    var sw=document.createElement("div"); sw.id="adSwitch"; sw.className="adseg";
-    sw.innerHTML='<button type="button" data-adm="q" class="on">'+T("القرآن","Qur'an")+'</button><button type="button" data-adm="a">'+T("الأذكار","Adhkar")+'</button>';
-    panel.insertBefore(sw,panel.firstChild);
-    wrap=document.createElement("div"); wrap.id="adWrap";
+    if(!$("adSwitch")){
+      var sw=document.createElement("div"); sw.id="adSwitch"; sw.className="adseg";
+      sw.innerHTML='<button type="button" data-adm="q" class="on">'+T("القرآن","Qur'an")+'</button><button type="button" data-adm="a">'+T("الأذكار","Adhkar")+'</button>';
+      panel.insertBefore(sw,panel.firstChild);
+    }
+    wrap=pre||document.createElement("div"); wrap.id="adWrap";
     wrap.innerHTML='<div class="adtabs" id="adTabs"></div><div class="adbar" id="adBar"></div>'
       +'<input type="search" id="adQ" class="adsearch" placeholder="'+T("دوّر على دعاء…","Search du\'as…")+'" aria-label="بحث في الأدعية">'
       +'<div class="adchips" id="adChips"></div><div id="adList"></div>'
       +'<p class="adnote">'+T("النصوص من «حصن المسلم» لسعيد بن علي بن وهف القحطاني، والتخريج من تخريج الكتاب. الآيات بالرسم العثماني.","Texts from Hisn al-Muslim; verses in Uthmani script.")+'</p>';
-    panel.appendChild(wrap);
+    if(!pre) panel.appendChild(wrap);
     tabsEl=$("adTabs"); barEl=$("adBar"); qEl=$("adQ"); chipsEl=$("adChips"); listEl=$("adList");
     panel.addEventListener("click",function(e){
       var b=e.target.closest?e.target.closest("[data-adm]"):null; if(!b) return;
