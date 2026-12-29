@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1628-02b022";
+  var BUILD = "2026-12-29-1630-3106a7";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5866,7 +5866,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   var KIND_L={standard:"عادي",duplex:"دوبليكس"};
   var FINISH_L={finished:"متشطب",semi_finished:"نص تشطيب",red_brick:"طوب أحمر"};
   var PAY_L={cash:"كاش",installment:"تقسيط"};
-  var COUNTS={"offers": 30653, "offers_rows": 38876, "cmp": 108, "clothes": 23650, "apts": 1905, "jobs": 12, "stores": 54, "govjobs": 5, "housing": 5, "courses": 10, "shoes": 88, "news": 60, "initiatives": 99, "health": 40, "govsvc": 40, "jewel": 384, "fx": 10, "gold": 24, "tv": 30703, "tv_countries": 231, "tv_live": 6046, "med": 29534, "med_sa": 8844, "world": 22, "used": 27, "islamic": 3, "radio": 69290, "hajj": 170, "fav": 0, "quran": 114, "hadith": 69095, "adhan": 5}; /* COUNT_HINT */
+  var COUNTS={}; /* COUNT_HINT */
   window.COUNTS=COUNTS;
   /* الأرقام المشتقة بتيجي من counts.json وقت التشغيل — الباندل ممكن يكون أقدم */
   try{
@@ -5951,7 +5951,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     })();
   }catch(e){}
   function updateTabCounts(){
-    ["apts","jobs","govjobs","offers","cmp","fx","world","gold","jewel","clothes","shoes","housing","courses","news","used","islamic","quran","hadith","adhan","donations"].forEach(function(t){
+    ["apts","jobs","govjobs","offers","cmp","fx","world","gold","jewel","clothes","shoes","housing","courses","news","used","islamic","quran","hadith","adhan","donations","med","hajj"].forEach(function(t){
       var e=document.getElementById("n-"+t); if(!e) return;
       var n=(typeof TOTAL[t]==="number")?TOTAL[t]:((TABTOTAL[t]!==undefined&&TABTOTAL[t]!==null&&TABTOTAL[t]>0)?TABTOTAL[t]:COUNTS[t]);
       if(n===undefined||n===null){ var p=document.getElementById("panel-"+t); n=p?p.querySelectorAll("article.card").length:0; }
