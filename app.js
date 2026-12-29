@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1058-b5bbc6";
+  var BUILD = "2026-12-29-1103-5c9075";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6412,9 +6412,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       }
       var _lc=MED_LASTCHK_BY[(MED_CC||"EG").toLowerCase()];
       var _lcLbl=_lc?(((window.__isEn&&window.__isEn())&&_lc.label_en)||_lc.label_ar):"";
-      var _lcChk=(MED_META&&MED_META.last_checked)?seenLabel(MED_META.last_checked):"—";
-      _l2+=(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Last checked: ":"آخر فحص: ")+_lcChk;
-      if(_lcLbl) _l2+=" · "+_lcLbl;
+      if(_lcLbl) _l2+=(_l2?" · ":"")+_lcLbl;
+      else if(MED_META&&MED_META.generated_at) _l2+=(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Index: ":"الفهرس: ")+seenLabel(MED_META.generated_at);
       var _l3="";
       if(MED_META&&MED_META.price_date_min) _l3=(window.__isEn&&window.__isEn())
         ? ("Oldest price: "+seenLabel(MED_META.price_date_min)+" · "+fmt(MED_META.price_date_recent_pct||0)+"% updated within a week")
