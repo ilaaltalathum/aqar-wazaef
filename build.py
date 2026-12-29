@@ -137,6 +137,20 @@ try:
             _c['clothes_delivery'] = _n
     except Exception:
         pass
+    # ٢٠٢٦-١٢-٢٩: offers_rows كان رقم قديم مخزّن (٣٨٬٩٠٧) بينما مجموع count في offers/index.json ٣٨٬٨٤٠
+    #   → رقمين لنفس الحاجة على الشاشة. بنشتقه من الفهرس كل بيلد.
+    try:
+        _oi = json.load(io.open('offers/index.json', encoding='utf-8'))
+        _sum = sum(int(s.get('count') or 0) for s in (_oi.get('stores') or []))
+        if _sum:
+            _c['offers_rows'] = _sum
+            if isinstance(_oi.get('total'), int) and _oi['total'] != _sum:
+                _oi['total'] = _sum
+                io.open('offers/index.json', 'w', encoding='utf-8').write(
+                    json.dumps(_oi, ensure_ascii=False, separators=(',', ':')))
+                print('BUILD offers/index.json total fixed ->', _sum)
+    except Exception as _oe:
+        print('offers counts derive skipped:', _oe)
     # counts.json لازم يتكتب كمان — الأرقام المشتقة (تبرعات/ملابس) كانت بتتحسب وبتتنسى
     try:
         _old = json.load(io.open('counts.json', encoding='utf-8'))
