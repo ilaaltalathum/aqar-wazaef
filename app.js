@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-2027-a26612";
+  var BUILD = "2026-12-29-2030-0acb63";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1615,6 +1615,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     return u;
   }
   window.__thumbUrl=thumbUrl;
+  /* 2026-12-29: مصادر بترفض الـhotlink (gate.ahram.org.eg بيرجّع 403) → صورة مكسورة في الكارت.
+     البلوكلست بتتعلم من نفسها: أي هوست بيفشل مرة بيتسجّل ومش بيتطلب تاني. */
+  var _imgBlock=(function(){ try{ return JSON.parse(localStorage.getItem("__imgBlock")||"[]")||[]; }catch(e){ return []; } })();
+  function imgHost(u){ try{ return new URL(u,location.href).hostname.replace(/^www\./i,"").toLowerCase(); }catch(e){ return ""; } }
+  function imgBlocked(u){ var h=imgHost(u); if(!h) return false; if(/(^|\.)ahram\.org\.eg$/i.test(h)) return true; return _imgBlock.indexOf(h)>=0; }
+  function imgBlockAdd(u){ var h=imgHost(u); if(!h||_imgBlock.indexOf(h)>=0) return; _imgBlock.push(h); try{ localStorage.setItem("__imgBlock",JSON.stringify(_imgBlock.slice(-40))); }catch(e){} }
+  window.__imgBlocked=imgBlocked;
   function offerThumb(o){
     var letter=String(o.item||"?").trim().charAt(0)||"?";
     if(o.img){
@@ -3644,10 +3651,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       cur.slice(0,NF.shown).forEach(function(x){
         var c=el("article","card");
         var _nsrc = x.img ? (window.absUrl?window.absUrl(x.img):x.img) : (x.image_url ? encodeURI(x.image_url) : "");
+        if(_nsrc && imgBlocked(_nsrc)) _nsrc=""; /* هوست بيرفض الـhotlink: مفيش src أصلًا بدل صورة مكسورة */
         if(_nsrc){
           var g=el("div","resgal");
           var im=document.createElement("img"); im.src=_nsrc; im.loading="lazy"; im.decoding="async"; im.referrerPolicy="no-referrer";
-          im.onerror=function(){ this.style.display="none"; try{ var _p=this.parentNode; if(_p && !_p.querySelector(".noph")){ var _d=document.createElement("div"); _d.className="noph"; _d.textContent="\ud83d\udcf0"; _d.__phname=(x.source_name||""); _d.style.cssText="width:100%;height:176px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;background:#eef2f0"; _p.appendChild(_d); } }catch(e){} };
+          im.onerror=function(){ imgBlockAdd(_nsrc); this.style.display="none"; try{ var _p=this.parentNode; if(_p && !_p.querySelector(".noph")){ var _d=document.createElement("div"); _d.className="noph"; _d.textContent="\ud83d\udcf0"; _d.__phname=(x.source_name||""); _d.style.cssText="width:100%;height:176px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;background:#eef2f0"; _p.appendChild(_d); } }catch(e){} };
           g.appendChild(im); c.appendChild(g);
         } else {
           var ph=phNode(x.source_name||"","news",176); ph.setAttribute("data-ph-upgraded","1"); c.appendChild(ph);
