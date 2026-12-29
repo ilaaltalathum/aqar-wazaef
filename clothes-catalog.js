@@ -237,7 +237,12 @@
     var _prods;
     if(_filtered){ var _seen={}, _n=0; list.forEach(function(o){ var k=prodKey(o); if(!_seen[k]){ _seen[k]=1; _n++; } }); _prods=_n; }
     else { _prods=(FEED.on && FEED.totals && FEED.totals.products) || (FEED.on && FEED.index && FEED.index.products) || (DATA && DATA.meta && DATA.meta.products) || 0; }
-    if(meta){
+    /* ٢٠٢٦-١٢-٢٩: العدّاد كان بيعرض رقم من الملفات المحمّلة بس في أول ثواني (٣٢ من ٢٣٤ بدل ٢٬٨٢٧)
+       → رقم غلط بيتغيّر تحت إيد المستخدم. لحد ما الفيد يخلص: حالة تحميل، مش رقم. */
+    var _loadingFeed = !!(FEED.on && FEED.next < FEED.files.length);
+    if(meta && _loadingFeed && _filtered){
+      meta.textContent = T('بيتحمّل الكتالوج… ','Loading catalogue… ')+fmt(FEED.next)+'/'+fmt(FEED.files.length);
+    } else if(meta){
       var _seenS={}, _shownProds=0;
       list.slice(OFF,OFF+SHOWN).forEach(function(o){ var _k=prodKey(o); if(!_seenS[_k]){ _seenS[_k]=1; _shownProds++; } });
       var _shownNum=_prods?Math.min(_shownProds,_prods):Math.min(SHOWN,list.length);
