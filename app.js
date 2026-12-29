@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-29-1935-5a1066";
+  var BUILD = "2026-12-29-1940-483e78";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2510,14 +2510,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function loadMoreStore(st, btn){
     try{
       if(!st) { return; }
-      if(st._full){ state.offShow=(state.offShow||24)+60; try{ window.__lm={calls:(window.__lm?window.__lm.calls:0)+1,offShow:state.offShow}; }catch(_){} renderOffers(); return; }
+      if(st._full){ window.__offShowExtra=(window.__offShowExtra||0)+60; try{ window.__lm={calls:(window.__lm?window.__lm.calls:0)+1,extra:window.__offShowExtra}; }catch(_){} renderOffers(); return; }
       if(_lmBusy[st.name]) return;
       _lmBusy[st.name]=1;
       if(btn){ btn.textContent=(window.__isEn()?"Loading…":"بيتحمّل…"); btn.disabled=true; }
       ensureStoreFull(st.name).then(function(){
         _lmBusy[st.name]=0;
-        state.offShow=(state.offShow||24)+60;
-        try{ window.__lm={calls:(window.__lm?window.__lm.calls:0)+1,offShow:state.offShow,full:true}; }catch(_){}
+        window.__offShowExtra=(window.__offShowExtra||0)+60;
+        try{ window.__lm={calls:(window.__lm?window.__lm.calls:0)+1,extra:window.__offShowExtra,full:true}; }catch(_){}
         renderOffers();
       }).catch(function(){ _lmBusy[st.name]=0; if(btn){ btn.disabled=false; } });
     }catch(e){ try{ console.warn("loadMoreStore",e); }catch(_){} }
@@ -2714,7 +2714,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           var _ocEl=$("offersCount");
           if(_ocEl){ _ocEl.hidden=false; _ocEl.textContent=(window.__isEn()?("Showing "+fmt(_pchN)+" items whose price changed"):("بتشوف "+fmt(_pchN)+" صنف اتغيّر سعره")); }
         }
-        var shownCount=(state.store!=="all") ? Math.max(24, state.offShow||24) : (anyOffFilter?12:6);
+        /* 2026-12-29: «المزيد» بتزوّد في global — لأن state.offShow بيترجع ٢٤ في مسار الرسم */
+        var shownCount=(state.store!=="all") ? Math.max(24, (state.offShow||24)+(window.__offShowExtra||0)) : (anyOffFilter?12:6)+(window.__offShowExtra||0);
         try{ window.__rd={mine:mine.length,shownCount:shownCount,offShow:state.offShow,store:state.store,anyOffFilter:!!anyOffFilter,allMine:allMine.length}; }catch(_){}
         var offs=mine.slice().sort(byCompleteness).sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount);
         /* 2026-12-29 (parent's rule): «N من M» is only honest when «المزيد» can reach M. It pages the loaded list,
