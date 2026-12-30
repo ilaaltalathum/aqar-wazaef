@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1444-d3f373";
+  var BUILD = "2026-12-30-1447-0e76cd";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1201,6 +1201,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var box=$("typeChips"); box.innerHTML="";
     var t=jobTypes(), total=jobsFiltered().length;
     var keys=Object.keys(t);
+    /* 2026-12-30: الوظايف كلها من غير نوع، فالمجموعة كانت شريحة واحدة «أخرى · ٢٠» بتساوي «الكل · ٢٠».
+       مجموعة بقيمة واحدة مش فلتر — تتشال. */
+    if(keys.length<2){ box.innerHTML=""; return; }
     var items=[{k:"all",label:"الكل",n:total}].concat(keys.map(function(k){return {k:k,label:k,n:t[k]};}));
     items.forEach(function(it){
       var b=el("button","chip"+(state.type===it.k?" active":""),it.label);
