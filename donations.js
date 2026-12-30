@@ -129,9 +129,13 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
     var _bad=(DATA&&DATA.meta&&DATA.meta.dw_domains)||[];
     var _uok=function(u){ try{ var h=String(u||'').toLowerCase().replace(/^https?:\/\//,'').split('/')[0].split(':')[0];
       return !_bad.some(function(d){ return h===d || h.slice(-(d.length+1))==='.'+d; }); }catch(x){ return true; } };
-    if(e.url && _uok(e.url)){ var a=el('a','dngo',T('صفحة الجهة ↗','Organisation page ↗')); a.href=e.url; a.target='_blank'; a.rel='noopener nofollow'; c.appendChild(a); }
+    /* 2026-12-30: «بلا قناة أونلاين» بتتقال الأول — ٤ من الـ١٨ عندهم لينك دليل مش قناة تبرع */
+    if(e.nor){ c.appendChild(el('div','dnnor', T('التبرع عبر مقر الجمعية — مفيش قناة أونلاين متحققة','Donate at the organisation\u2019s premises — no verified online channel'))); }
+    if(e.url && _uok(e.url)){
+      /* 2026-12-30: ٤ جمعيات هلال أحمر لينكها دليل الاتحاد الدولي — «صفحة الجهة الرسمية» مش زرار تبرع */
+      var _lbl=e.ns?T('صفحة الجهة الرسمية (IFRC)','Official society page (IFRC)'):T('صفحة الجهة ↗','Organisation page ↗');
+      var a=el('a','dngo'+(e.ns?' dnifrc':''),_lbl); a.href=e.url; a.target='_blank'; a.rel='noopener nofollow'; c.appendChild(a); }
     else if(e.url){ c.appendChild(el('div','dndown', T('اللينك مش على نطاق الجهة — متستخدموش','Link is not on the organisation domain — do not use'))); }
-    else if(e.nor){ c.appendChild(el('div','dnnor', T('التبرع عبر مقر الجمعية — مفيش قناة أونلاين متحققة','Donate at the organisation\u2019s premises — no verified online channel'))); }
     else if(e.url===null){ c.appendChild(el('div','dndown', T('مفيش موقع معلن للجهة','No published website for this organisation'))); }
     else if(e.url_down){ c.appendChild(el('div','dndown', T('الموقع مش متاح','Site not available'))); }
     if(e.dok===false){ c.appendChild(el('div','dndown', T('الموقع مش متاح','Site not available'))); }
