@@ -157,7 +157,10 @@
     ]);
     /* ٢٠٢٦-١٢-٣١: فئة عددها صفر كانت بتتعرض («شنط · ٠») — تتشال. لو هي المختارة تفضل عشان الزائر يقدر يخرج منها. */
     var _catChips=[chip(T('الكل','All'),null,F.c==='all',function(){F.c='all';paint();})];
-    [[T('ملابس','Clothes'),'clothes'],[T('أحذية','Shoes'),'shoes'],[T('شنط','Bags'),'bags'],[T('إكسسوارات','Accessories'),'accessories']].forEach(function(cc){
+    /* ٢٠٢٦-١٢-٣١: الفئات من totals.c = {clothes 31011 · accessories 370 · shoes 117 · other 244}.
+       «شنط» صفرها حقيقي (مش موجودة في الداتا) — و«أخرى» ٢٤٤ كانت **فئة مخفية** ملهاش شيب خالص.
+       المجموع لازم يساوي إجمالي القسم ٣١٧٤٢. */
+    [[T('ملابس','Clothes'),'clothes'],[T('أحذية','Shoes'),'shoes'],[T('شنط','Bags'),'bags'],[T('إكسسوارات','Accessories'),'accessories'],[T('أخرى','Other'),'other']].forEach(function(cc){
       var _n=TC(cc[1]);
       if((Number(_n)||0)<=0) return;   /* قاعدة الأب: صفر = تتشال، مفيش استثناء */
       _catChips.push(chip(cc[0],_n,F.c===cc[1],function(){F.c=cc[1];paint();}));
