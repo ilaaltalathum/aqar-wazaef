@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-2103-dea78a";
+  var BUILD = "2026-12-30-2123-e7ee2b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3836,6 +3836,22 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         gc.appendChild(sel);
       }
       metaLine("goldMeta", j.as_of, j.source, j.source_url);
+      /* 2026-12-30: السعر ممكن يكون ثابت ساعات والمصدر مقروء دلوقت — بنقول الاتنين صريحين:
+         «السعر ثابت من …» + «آخر فحص …» بتاريخ كامل بالسنة، من غير ما ندّعي إنه لحظي. */
+      try{
+        var _kk=j.karat||{}, _maxh=0, _chg=null;
+        Object.keys(_kk).forEach(function(k){ var r=_kk[k]||{}; var h=Number(r.static_hours)||0;
+          if(h>_maxh){ _maxh=h; _chg=r.price_changed_at||null; } });
+        var _gm=$("goldMeta");
+        if(_gm && _maxh>=1){
+          var _nd=document.createElement("div");
+          _nd.className="posted"; _nd.style.cssText="font-size:12px;color:var(--muted);margin-top:2px";
+          _nd.textContent=(window.__isEn&&window.__isEn())
+            ? ("Price unchanged since "+(_chg?fmtStamp(_chg):"—")+" · page checked "+fmtStamp(j.as_of))
+            : ("السعر ثابت من "+(_chg?fmtStamp(_chg):"—")+" · آخر فحص "+fmtStamp(j.as_of));
+          _gm.parentNode.insertBefore(_nd,_gm.nextSibling);
+        }
+      }catch(e){}
       try{ var _gc=$("goldCount"), _gm=$("goldMeta"); if(_gc&&_gm&&_gm.parentNode===_gc){ _gc.parentNode.insertBefore(_gm,_gc.nextSibling); } if(_gm){ _gm.style.cssText="font-size:12px;margin:2px 0 8px;color:var(--muted);white-space:normal;overflow:visible;width:100%"; } }catch(e){}
       loadJson("gold-history.json").then(function(h){
         var gh=$("goldHist"); if(gh) gh.hidden=true;
