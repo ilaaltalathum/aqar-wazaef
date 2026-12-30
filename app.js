@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1519-aab0a0";
+  var BUILD = "2026-12-30-1521-95c789";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2655,13 +2655,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     try{ if(!window.__topDone && !state.offAll) return; }catch(e){}
     try{ if(!panelIsVisible("panel-offers") && !state.offAll){ window.__offersDirty=true; return; } }catch(e){}
     var _sig=offersSig();
-    if(_sig===__lastOffSig && document.querySelector("#panel-offers .card")) return;
+    if(_sig===__lastOffSig && document.querySelector("#panel-offers .card")){ try{ syncOffersCount(); }catch(e){} return; }
     __lastOffSig=_sig;
     renderOffersCore();
-    try{ syncOffersCount(); }catch(e){}
-    setTimeout(function(){ try{ syncOffersCount(); }catch(e){} }, 800);
-    setTimeout(function(){ try{ syncOffersCount(); }catch(e){} }, 2500);
-    setTimeout(function(){ try{ syncOffersCount(); }catch(e){} }, 6000);
     /* 2026-12-28: صور العروض lazy — كانت ٢.٤ ميجا بتنزل وإحنا على تاب الشقق */
     try{ var _im=document.querySelectorAll('#panel-offers img'); for(var _i=0;_i<_im.length;_i++){ var _x=_im[_i]; if(_x.loading!=='lazy') _x.loading='lazy'; if(!_x.getAttribute('decoding')) _x.decoding='async'; } }catch(e){}
     try{ if(typeof FXOFF!=="undefined" && state.tab==="offers") FXOFF.afterRender(); }catch(e){ console.error("fxoff",e); }
@@ -2725,6 +2721,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
        وبعدها الصفوف الظاهرة مقابل رقم الشريحة. مفيش رقم مالوش أثر على الشاشة. */
     try{
       var panel=document.getElementById("panel-offers"); if(!panel) return;
+      if(!panel.querySelector("article.scard")) return; /* الشاشة مش شاشة المتاجر — سيب الرقم لصاحبه */
       var cards=Array.prototype.filter.call(panel.querySelectorAll("article.scard"),function(c){
         return c.querySelector(".offerrow:not([hidden])");
       }).length;
@@ -2774,7 +2771,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       }
       list.innerHTML="";
       rows.slice(0,ALLP.shown).forEach(function(r){ try{ list.appendChild(offerRow({store:r[1],item:r[0],category:r[2],price:r[3],old:r[4],url:r[5]||"",size:r[6]||"",unv:r[7]===1,priceUnconfirmedSince:r[8]||null,priceNote:r[9]||null},true)); }catch(e){} });
-      var oc=$("offersCount"); if(oc){ oc.hidden=false; var _oN=(typeof COUNTS.offers==="number"?COUNTS.offers:rows.length); oc.textContent=(window.__isEn()?("Showing "+fmt(Math.min(ALLP.shown,rows.length))+" of "+fmt(rows.length)+" results"):("بتشوف "+fmt(Math.min(ALLP.shown,rows.length))+" من "+fmt(rows.length)+" نتيجة"));try{ var _vr=(window.__OFFERS_VERIFIED||null); if(_vr){ var _sp=document.createElement("span"); _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px"; _sp.textContent=(window.__isEn()?(_vr.rows+" price offers from "+_vr.stores+" stores"):(fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر")); oc.appendChild(_sp); } }catch(e){} }
+      var oc=$("offersCount"); if(oc && !list.parentNode) oc=null; /* الرسم اتغيّر تحت إيدينا — مش وقته */
+      if(oc){ oc.hidden=false; var _oN=(typeof COUNTS.offers==="number"?COUNTS.offers:rows.length); oc.textContent=(window.__isEn()?("Showing "+fmt(Math.min(ALLP.shown,rows.length))+" of "+fmt(rows.length)+" results"):("بتشوف "+fmt(Math.min(ALLP.shown,rows.length))+" من "+fmt(rows.length)+" نتيجة"));try{ var _vr=(window.__OFFERS_VERIFIED||null); if(_vr){ var _sp=document.createElement("span"); _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px"; _sp.textContent=(window.__isEn()?(_vr.rows+" price offers from "+_vr.stores+" stores"):(fmt(_vr.rows)+" عرض سعر من "+fmt(_vr.stores)+" متجر")); oc.appendChild(_sp); } }catch(e){} }
       if(ALLP.shown<rows.length){
         var mb=el("button","go",(window.__isEn()?"Show 500 more (":"شوف ٥٠٠ زيادة (")+fmt(rows.length-ALLP.shown)+(window.__isEn()?")":" فاضل)")); mb.type="button"; mb.style.gridColumn="1/-1";
         mb.onclick=function(){ ALLP.shown+=500; paintAll(); };
@@ -3023,6 +3021,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
 
       }
     }
+    /* 2026-12-30 (تعليمات المالك): العدّاد آخر سطر في دالة الرسم نفسها — من الـDOM بعد الرسم.
+       مفيش handler منفصل ومفيش setTimeout. */
+    try{ syncOffersCount(); }catch(e){}
     if(typeof refreshClearButtons==="function") refreshClearButtons();
   }
 
@@ -8956,28 +8957,11 @@ var FXOFF=(function(){
     host.appendChild(wrap);
   }
   function renderCounter(){
-    var oc=$("offersCount"); if(!oc) return;
-    /* 2026-12-28: في «شوف كل العروض» العدّاد بيتكتب من paintAll بالفهرس الكامل —
-       renderCounter كان بيعدّي بعده ويكتب أرقام الـ٦٠٧ المحمّلين («١٢٠ من ١٥» بدل «١٢٠ من ١٥٦٠») */
+    /* 2026-12-30 (تعليمات المالك): كاتب واحد للعدّاد. كان فيه ٣ كتّاب (renderOffersCore،
+       FXOFF.renderCounter، عدّاد «كل العروض») وكل واحد بيعدّ جمهور مختلف — فالرقم يقف أو يكدب.
+       دلوقتي: شاشة المتاجر = syncOffersCount (من الـDOM بعد الرسم)، وشاشة «كل العروض» = paintAll بس. */
     try{ if(state.offAll) return; }catch(e){}
-    /* 2026-12-28: كان بيعدّ الصفوف اللي جوه .scard بس — في العرض الكامل الصفوف مش جوه .scard فكان يطلع ٠ */
-    var drawn=document.querySelectorAll("#offers .offerrow, #offers .orow").length;
-    var total=rows().length;
-    var filtered=poolSkip(null).length;
-    oc.hidden=false;
-    oc.textContent="";
-    var _oen=(window.__isEn&&window.__isEn());
-    if(!total){ oc.textContent=_oen?(offersLoaded?"No offers in this filter":"Offers are still loading…"):(offersLoaded?"مفيش عروض في الفلتر ده":"العروض لسه بتحمّل…"); return; }
-    if(!filtered){ oc.textContent=_oen?("No results — 0 of "+fmt(total)+" results"):("مفيش نتايج — ٠ من "+fmt(total)+" نتيجة"); return; }
-    /* رقم واحد للحقيقة (الكتالوج من counts.json)، والباقي مسمّى: بتشوف / محمّل */
-    var _cat=(typeof COUNTS.offers==="number")?COUNTS.offers:total;
-    var _den=(filtered||total);
-    var line=(window.__isEn&&window.__isEn())?("Showing "+fmt(drawn)+" of "+fmt(_den)+" results"):("بتشوف "+fmt(drawn)+" من "+fmt(_den)+" نتيجة");
-    oc.appendChild(document.createTextNode(line));
-    try{ var _vr=window.__OFFERS_VERIFIED; if(_vr){ var _sp=document.createElement("span");
-      _sp.style.cssText="display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin-top:2px";
-      _sp.textContent=gfmt(_vr.rows)+" عرض سعر من "+gfmt(_vr.stores)+" متجر"+(_vr.verified?(" — "+gfmt(_vr.verified)+" منها متحقق"):"");
-      oc.appendChild(_sp); } }catch(e){}
+    try{ syncOffersCount(); }catch(e){}
   }
   var sheetT=null;
   function afterRender(){
