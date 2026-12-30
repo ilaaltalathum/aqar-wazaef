@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-0121-ace4b8";
+  var BUILD = "2026-12-31-0122-4c167a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2842,9 +2842,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(!rows){ el.textContent = (den!=null && den>0) ? ("بيتحمّل "+fmt(den)+" عرض…") : "مفيش نتايج"; return; }
       /* 2026-12-30 (توحيد العدّادات): قالب واحد في كل قسم — «بتشوف المعروض من المطابق نتيجة» */
       /* 2026-12-30 (توحيد العدّادات): المعروض = كروت المتاجر اللي الزائر بيعدّها، والمطابق = صفوف العروض */
-      /* ٢٠٢٦-١٢-٣١: العدّاد كان بيقارن «كروت» بـ«صفوف» (٥٦ مقابل ٣١٧) — وحدتين مختلفتين، ومفيش
-         رقم واحد يوصف الشاشة دي بدقة. الرقم اتشال، وكل كارت متجر بيقول تعداده بنفسه. */
-      el.hidden=true; el.textContent="";
+      /* ٢٠٢٦-١٢-٣١: العدّاد كان بيقارن «كروت» بـ«صفوف» (٥٦ مقابل ٣١٧) — وحدتين مختلفتين.
+         الوحدة الصح هنا «متجر» وكل المتاجر معروضة ⇒ رقم مفرد بالاسم الصح، من اللي على الشاشة. */
+      var _stN=cards;
+      var _stTxt;
+      if(window.__isEn&&window.__isEn()){ _stTxt=fmt(_stN)+(_stN===1?" store":" stores"); }
+      else { try{ _stTxt=plNum(_stN,"متجر","متجرين","متاجر","متجر"); }catch(e){ _stTxt=fmt(_stN)+" متجر"; } }
+      el.hidden=false; el.textContent=_stTxt;
     }catch(e){}
   }
   /* 2026-12-30: عدّاد العقارات بيتكتب من renderCounter (drawn/filtered/total) — countedLine كان بيكتب فوقه برقم الشيب */
