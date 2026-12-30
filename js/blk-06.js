@@ -99,7 +99,15 @@
     });
     var tot=(BOOK&&BOOK.count)?BOOK.count:ROWS.length;
     var filtered=(gradeSel.value!=="all")||!!tq;
-    meta.innerHTML='<span class="hd-tot">'+ar(filtered?list.length:tot)+' حديث'+(q.value.trim()?" بالبحث":"")+(gradeSel.value!=="all"?" · "+gradeSel.options[gradeSel.selectedIndex].text:"")+'</span>'
+    /* 2026-12-30: العدّاد كان بيقرا list.length (المحمّل في الذاكرة) لما الفلتر شغال،
+       فكتاب بجزئين كان بيقول ٤٠٠٠ محمّل مقابل ٧٥٩٧ في «الكل». الأعداد بقت من المانيفست (counts لكل حكم). */
+    var _gv=gradeSel.value, _bc=null;
+    if(BOOK){
+      if(_gv==="sahih") _bc=(typeof BOOK.sahih==="number")?BOOK.sahih:null;
+      else if(_gv==="sahih+hasan") _bc=(typeof BOOK.sahih==="number")?((BOOK.sahih||0)+(BOOK.hasan||0)):null;
+    }
+    var _cnt=tq?list.length:(_gv==="all"?tot:(_bc!=null?_bc:list.length));
+    meta.innerHTML='<span class="hd-tot">'+ar(_cnt)+' حديث'+(q.value.trim()?" بالبحث":"")+(gradeSel.value!=="all"?" · "+gradeSel.options[gradeSel.selectedIndex].text:"")+'</span>'
       +((BOOK&&BOOK.count&&!(BOOK.hasan||0)&&!(BOOK.daif||0)&&!(BOOK.unknown||0))?('<span class="hd-sub">'+(window.__isEn()?"All of this book is Sahih — no other grades":"الكتاب ده كله صحيح — مفيش تصنيفات تانية")+'</span>'):'')
       +'<span class="hd-sub">معروض '+ar(Math.min(SHOWN,list.length))+(q.value.trim()?(" · مطابق "+ar(list.length)):"")+(PARTS.length?(" · محمّل "+ar(LP)+"/"+ar(PARTS.length)+" جزء"):"")+'</span>';
     body.innerHTML=list.slice(0,SHOWN).map(function(x,i){
