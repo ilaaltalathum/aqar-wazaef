@@ -273,13 +273,10 @@
     if(meta && _loadingFeed && _filtered){
       meta.textContent = T('بيتحمّل الكتالوج…','Loading catalogue…');
     } else if(meta){
-      var _seenS={}, _shownProds=0;
-      list.slice(OFF,OFF+SHOWN).forEach(function(o){ var _k=prodKey(o); if(!_seenS[_k]){ _seenS[_k]=1; _shownProds++; } });
-      var _shownNum=_prods?Math.min(_shownProds,_prods):Math.min(SHOWN,list.length);
-      var _shownTxt=T('بتشوف ','Showing ')+fmt(_shownNum)+T(' من ',' of ');
-      meta.textContent = _prods
-        ? (_shownTxt+fmt(_prods)+T(' منتج',' products')+T(' · ',' · ')+fmt(_tot)+T(' صف',' rows'))
-        : (_shownTxt+fmt(_tot)+T(' صف',' rows'));
+      /* 2026-12-30: قاعدة المالك — رقم العدّاد = عدد الكروت = رقم القسم. كان بيعدّ «منتجات» (٢٣٬٦٥٩)
+         والقسم ٣١٬٧٤٢ صف، والكروت ٦٠ → تلات أرقام مختلفة على نفس الشاشة. بقى صفوف بس. */
+      var _shownRows=Math.min(OFF+SHOWN,list.length);
+      meta.textContent = T('بتشوف ','Showing ')+fmt(_shownRows)+T(' من ',' of ')+fmt(_tot)+T(' صف',' rows');
     }
     host.innerHTML='';
     list.slice(OFF,OFF+SHOWN).forEach(function(o){

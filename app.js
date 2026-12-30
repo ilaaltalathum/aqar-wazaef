@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1915-732822";
+  var BUILD = "2026-12-30-1950-ba85f8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6252,6 +6252,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   /* 2026-12-30: حيطة الأقسام بشكل «المدرّج» — عمود واحد، كل قسم بارتفاع حسب حجم محتواه */
   function layoutWallCascade(){
     var host=document.getElementById("swall"); if(!host) return;
+    /* 2026-12-30: #swall.casc-wall عندها display:flex !important — فـdisplay:none المباشر مش بيمنعها.
+       تاب مفتوح ⇒ wall-off يقفلها بـ!important؛ والحيطة ترجع بس في وضع الرئيسية. */
+    try{ if(document.body.classList.contains("wallmode")) host.classList.remove("wall-off"); }catch(e){}
     var tiles=[].slice.call(host.querySelectorAll(".stile[data-skey]"));
     if(!tiles.length) return;
     function numOf(a){
@@ -7230,6 +7233,25 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(btn) btn.click();
   }
   window.goTab=goTab;
+  /* 2026-12-30: الرجوع للرئيسية لازم يرجّع حيطة الأقسام. زر «الأقسام» مش بيعيد تفعيل wallmode،
+     فبنشيل wall-off على أي رجوع (زر أو هاش فاضي) — الحيطة نفسها بتتعاد رسمها من layoutWallCascade. */
+  function _wallBackOn(){
+    try{
+      var s=document.getElementById("swall");
+      if(s){ s.classList.remove("wall-off"); s.hidden=false; s.style.display=""; }
+      if(typeof layoutWallCascade==="function") layoutWallCascade();
+    }catch(e){}
+  }
+  document.addEventListener("click",function(e){
+    try{
+      var b=e.target&&e.target.closest?e.target.closest("#hdrBackCards,#hdrBackCardsTop,#secback"):null;
+      if(!b) return;
+      setTimeout(_wallBackOn,0); setTimeout(_wallBackOn,120);
+    }catch(x){}
+  },true);
+  window.addEventListener("hashchange",function(){
+    try{ var h=(location.hash||"").replace("#",""); if(!h||h==="home"||h==="sections") setTimeout(_wallBackOn,0); }catch(x){}
+  });
   function hashRoute(tries){
     try{ if((location.hash||"")!=="#adhkar") window.__adhkarWant=false; }catch(e){}
     /* كتم قصير: منع الباس التاني اللي بيجي من كتابة التاب للهاش */
@@ -7332,7 +7354,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     {
       state.tab=t.getAttribute("data-tab");
       if(state.tab==="clothes") state.tab="fashion";   /* توحيد بانل الملابس */
-      try{ document.body.classList.remove("wallmode"); document.documentElement.removeAttribute("data-home"); var _sw=document.getElementById("swall"); if(_sw){ _sw.hidden=true; _sw.style.display="none"; } }catch(e){}
+      try{ document.body.classList.remove("wallmode"); document.documentElement.removeAttribute("data-home"); var _sw=document.getElementById("swall"); if(_sw){ _sw.hidden=true; _sw.style.display="none"; _sw.classList.add("wall-off"); } }catch(e){}
       document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x===t);});
       document.querySelectorAll('section[id^="panel-"]').forEach(function(pn){ pn.hidden = (pn.id !== "panel-"+state.tab); });
       try{ window.scrollTo(0,0); }catch(e){}

@@ -2245,3 +2245,6 @@ html[data-home="1"] #adhSlot{display:none !important}
 
 /* 2026-12-30: لينك دليل الاتحاد الدولي — يبان لينك نصي مش زرار تبرع */
 .card.dnc a.dnifrc{ background:transparent; border:1px dashed #9aa7bb; color:#33415c; font-weight:700; text-decoration:none; }
+
+/* 2026-12-30: أي تاب مفتوح = حيطة الأقسام مخفية (كانت بتفضل فوق المحتوى وتدفع الكروت ٣٦٥٠ بكسل لتحت) */
+#swall.casc-wall.wall-off{ display:none !important; }
