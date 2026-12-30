@@ -555,6 +555,9 @@ try:
         src2 = src2.replace('__STAMP__', _static_stamp(), 1)
     if '__BUILDTAG__' in src2:
         src2 = src2.replace('__BUILDTAG__', build_id.split('-')[-1], 1)
+    # رقم النسخة في الفوتر: يتكتب كل بيلد من البيلد نفسه — القيمة المكتوبة بإيد بتقدم بعد أول نشر
+    src2 = re.sub(r'(<span id="verBuild">)[^<]*(</span>)',
+                  lambda m: m.group(1) + 'نسخة ' + build_id.split('-')[-1] + m.group(2), src2, count=1)
 except Exception as _se:
     print('WARN: static stamp failed:', _se)
 try:

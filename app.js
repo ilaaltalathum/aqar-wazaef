@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1508-ebef61";
+  var BUILD = "2026-12-30-1510-27de64";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -7024,14 +7024,26 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     };
     return card;
   }
+  var WD_TRIES=0;
   function renderWorld(){
     var box=$("wdBody"); if(!box) return;
     if(WD_ERR){ box.innerHTML='<div class="empty">'+WD_ERR+'</div>'; return; }
     if(!WD){
       box.innerHTML='<div class="empty">بنجهّب بيانات الدول…</div>';
+      /* 2026-12-30: فشل شبكة لحظي كان بيسيب القسم على رسالة خطأ للأبد (WD_ERR ثابتة).
+         بقى فيه إعادتين تلقائيتين قبل الرسالة النهائية. */
       fetch(wdU("countries/index.json"),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
-        .then(function(j){ WD=j; renderWorld(); })
-        .catch(function(){ WD_ERR="مش قادرين نحمّل بيانات الدول دلوقتي — جرّب تحديث."; renderWorld(); });
+        .then(function(j){ WD=j; WD_TRIES=0; renderWorld(); })
+        .catch(function(){
+          if(WD_TRIES<2){
+            WD_TRIES++;
+            box.innerHTML='<div class="empty">بيحاول تاني… ('+ar(WD_TRIES)+' من ٢)</div>';
+            setTimeout(function(){ try{ renderWorld(); }catch(e){} }, 900*WD_TRIES);
+            return;
+          }
+          WD_ERR="مش قادرين نحمّل بيانات الدول دلوقتي — جرّب تحديث.";
+          renderWorld();
+        });
       return;
     }
     var list=(WD.countries||[]).slice();
