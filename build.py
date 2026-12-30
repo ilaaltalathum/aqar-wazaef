@@ -131,6 +131,34 @@ try:
             print('BUILD pharm/index.json stats refreshed')
     except Exception as _e:
         print('pharm index refresh skipped:', _e)
+    # 2026-12-30: date_label_ar / checked_label_ar في med/index.json — نص جاهز بالسنة،
+    # بيتولّد من التواريخ نفسها عشان الواجهة ما تحتاجش Intl (اللي طلّع تاريخ غلط قبل كده)
+    try:
+        _mp = 'med/index.json'
+        _mi = json.load(io.open(_mp, encoding='utf-8'))
+        _AR_M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+        def _ar_label(v):
+            if not v: return None
+            t = str(v)[:10]
+            try:
+                y, m, d = t.split('-')
+                _s = '%d %s %s' % (int(d), _AR_M[int(m)-1], y)
+                # أرقام هندية زي باقي الموقع (fmt) — النص ده بيتعرض للزائر كما هو
+                return _s.translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
+            except Exception:
+                return None
+        _dirty = False
+        _sd = _ar_label(_mi.get('source_data_date'))
+        _lc = _ar_label(_mi.get('last_checked'))
+        if _sd and _mi.get('date_label_ar') != _sd:
+            _mi['date_label_ar'] = _sd; _dirty = True
+        if _lc and _mi.get('checked_label_ar') != _lc:
+            _mi['checked_label_ar'] = _lc; _dirty = True
+        if _dirty:
+            json.dump(_mi, io.open(_mp, 'w', encoding='utf-8'), ensure_ascii=False)
+            print('BUILD med/index.json date labels:', _mi.get('date_label_ar'), '|', _mi.get('checked_label_ar'))
+    except Exception as _e:
+        print('med date labels skipped:', _e)
     _c = json.load(io.open('counts.json', encoding='utf-8'))
     # أعداد مشتقة من الداتا نفسها — مش أرقام مكتوبة بالإيد
     try:

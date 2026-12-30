@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-2140-9e1378";
+  var BUILD = "2026-12-30-2206-fbb6b8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6946,7 +6946,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(MED_ERR){ box.innerHTML='<div class="empty">'+MED_ERR+'</div>'; return; }
     if(!MED_COUNTRIES){
       fetch(medU("med/index.json"),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
-        .then(function(j){ MED_COUNTRIES=(j&&j.countries)||[]; try{ if(j&&j.source_data_date) MED_INDEX_SD=j.source_data_date; if(j&&j.last_checked) MED_INDEX_LC=j.last_checked; }catch(e){} renderMedCountry(); })
+        .then(function(j){ MED_COUNTRIES=(j&&j.countries)||[]; try{ if(j&&j.source_data_date) MED_INDEX_SD=j.source_data_date; if(j&&j.last_checked) MED_INDEX_LC=j.last_checked;
+          /* 2026-12-30: النص الجاهز من الملف يغلب Intl — Intl في المتصفح طلّع تاريخ غلط قبل كده */
+          if(j&&j.date_label_ar) window.MED_SD_LABEL=j.date_label_ar;
+          if(j&&j.checked_label_ar) window.MED_LC_LABEL=j.checked_label_ar; }catch(e){} renderMedCountry(); })
         .catch(function(){ MED_COUNTRIES=[]; });
     }
     var ccKey=(MED_CC||"EG").toLowerCase();
@@ -7100,7 +7103,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var _sd=(_lc&&_lc.source_data_date)||(MED_META&&MED_META.source_data_date)||MED_INDEX_SD||null;
       /* 2026-12-29: تاريخ أسعار المصدر جنب «آخر فحص» في نفس السطر — الفرق بين «فحصنا النهاردة»
          و«الأسعار عمرها شهرين» لازم يبان في وش الزائر، مش سطر تحته. */
-      if(_sd){ _l2=_l2+(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Source prices: ":"أسعار المصدر: ")+seenLabel(_sd); }
+      if(_sd){ _l2=_l2+(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Source prices: ":"أسعار المصدر: ")+(window.MED_SD_LABEL||seenLabel(_sd)); }
       var _l4="";
       meta.innerHTML=[_l1,_l2,_l3,_l4].filter(Boolean).map(function(x){
         return '<span style="display:block;line-height:1.55">'+x.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>';
