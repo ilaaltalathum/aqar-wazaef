@@ -122,7 +122,12 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
         if(b.u){ var bl=el('a','dnbrl',T('صفحة الفرع ↗','Branch page ↗')); bl.href=b.u; bl.target='_blank'; bl.rel='noopener nofollow'; r.appendChild(bl); }
         bs.appendChild(r);
       });
-      if(e.br_note) bs.appendChild(el('div','dnbrnote',T(e.br_note,e.br_note_en||e.br_note)));
+      /* ٢٠٢٦-١٢-٣١: جهة don=hq عندها فروع معروضة ⇒ سطر عن شغلنا إحنا، مش عن الجهة:
+         «الفروع المعروضة هي اللي اتأكدنا منها — والباقي مش منشور رسميًا».
+         لو الداتا جابت br_note بنستخدمه زي ما هو. جهة ملهاش فروع = مفيش سطر خالص. */
+      var _brn=e.br_note;
+      if(!_brn && e.don==='hq' && (e.br||[]).length) _brn='الفروع المعروضة هي اللي اتأكدنا منها — والباقي مش منشور رسميًا';
+      if(_brn) bs.appendChild(el('div','dnbrnote',T(_brn,(e.br_note_en||_brn))));
       c.appendChild(bs);
     }
     if((e.cs||[]).length){
