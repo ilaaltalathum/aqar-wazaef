@@ -43,7 +43,7 @@
     {k:"adhkar", label:"الأذكار", ready:true, go:function(){ _islClick("الأذكار"); }},
     {k:"doaa", label:"الأدعية", ready:true, go:function(){ onlyIsl("doaa"); var m=document.getElementById("islSec-doaa"); if(m){ m.hidden=false; m.scrollIntoView({block:"start"}); } }},
     {k:"ruqya", label:"الرقية الشرعية", ready:true, go:function(){ onlyIsl("ruqya"); var m=document.getElementById("islSec-ruqya"); if(m){ m.hidden=false; m.scrollIntoView({block:"start"}); } }},
-    {k:"zad", label:"سلسلة زاد", ready:true, go:function(){ onlyIsl("zad"); var m=document.getElementById("islSec-zad"); if(m){ m.hidden=false; m.scrollIntoView({block:"start"}); } }},
+    {k:"zad", label:"سلسلة زاد", ready:true, go:function(){ onlyIsl("zad"); var z=document.getElementById("zadBlock"); if(z){ z.hidden=false; try{ z.scrollIntoView({block:"start"}); }catch(e){} } }},
     {k:"skinah", label:"السكينة", ready:true, go:function(){ onlyIsl("skinah"); if(window.__skOpen) window.__skOpen(); }},
     {k:"plans", label:"خطط الحفظ", ready:true, go:function(){
         var t=document.querySelector('.tab[data-tab="quran"]'); if(t) t.click();
