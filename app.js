@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1406-8450a8";
+  var BUILD = "2026-12-30-1408-9355c8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4432,7 +4432,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           return sel==="all" || g2.get(r)===sel;
         });
       });
-      var m={__all:pool.length};
+      /* 2026-12-30: «الكل» = إجمالي القسم، مش عدد الصفوف المطابقة لباقي الفلاتر (كان بيطلع «الكل · ١٦» بعد فلتر ١٦) */
+      var m={__all:items.length};
       pool.forEach(function(r){ var v=g.get(r); if(v) m[v]=(m[v]||0)+1; });
       res[g.k]=m;
     });
