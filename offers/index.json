@@ -1,20 +1,23 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "stores": [
   {
    "name": "نون",
    "file": "offers/noon.json",
-   "count": 2932,
-   "rows": 2932,
+   "count": 2930,
+   "rows": 2930,
    "verified": true,
    "note": "أسعار صفحة المتجر الرسمية · آخر قراءة ٢٤ ديسمبر",
    "url": "https://www.noon.com/egypt-ar/",
    "verifiedCount": 2447,
-   "missingLinks": 485,
+   "missingLinks": 483,
    "lastRefresh": "2026-12-24",
    "delivers": true,
    "dfee": "مش منشور — بيتحدد وقت الطلب",
-   "deliveryEvidence": "https://www.noon.com/egypt-en/ — «We deliver to Cairo, Giza, and all other cities across Egypt» (اتقري ٢٩ ديسمبر ٢٠٢٦)"
+   "deliveryEvidence": "https://www.noon.com/egypt-en/ — «We deliver to Cairo, Giza, and all other cities across Egypt» (اتقري ٢٩ ديسمبر ٢٠٢٦)",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "نون مينتس — ٢٠ دقيقة",
@@ -24,38 +27,44 @@
    "verified": true,
    "note": "٢٠ دقيقة",
    "url": "https://www.noon.com/egypt-ar/",
-   "verifiedCount": 1538,
-   "missingLinks": 214,
+   "verifiedCount": 1805,
+   "missingLinks": 208,
    "lastRefresh": "2026-12-29",
    "delivers": null,
    "dfee": "مش منشور",
    "deliveryEvidence": "التغطية على مستوى دارك ستور لكل حي؛ الموقع مش بينشر قائمة أحياء — محتاج عنوان",
-   "raw_count": 2080
+   "raw_count": 2080,
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "كارفور",
    "file": "offers/carrefour.json",
-   "count": 566,
-   "rows": 566,
+   "count": 562,
+   "rows": 562,
    "verified": true,
    "note": "٣ أنواع توصيل: بموعد · سريع ١٢٠ دقيقة · فوري ٤٥ دقيقة",
    "url": "https://www.carrefour.com.eg/",
-   "verifiedCount": 566,
-   "missingLinks": 117,
-   "lastRefresh": "2026-12-27",
+   "verifiedCount": 449,
+   "missingLinks": 113,
+   "lastRefresh": "2026-12-30",
    "delivers": null,
    "dfee": "مش منشور",
-   "deliveryEvidence": "مركز المساعدة (topics/236, articleId=4606) فيه أسئلة الشحن والرسوم بس مفيش قائمة مناطق؛ التغطية بتتحدد بعد إدخال العنوان — محتاج عنوان/حساب وده ممنوع"
+   "deliveryEvidence": "مركز المساعدة (topics/236, articleId=4606) فيه أسئلة الشحن والرسوم بس مفيش قائمة مناطق؛ التغطية بتتحدد بعد إدخال العنوان — محتاج عنوان/حساب وده ممنوع",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "كازيون",
    "file": "offers/kazyon.json",
-   "count": 159,
-   "rows": 159,
+   "count": 148,
+   "rows": 148,
    "verified": true,
-   "note": "فلاير كازيون الرسمي عبر 3orod.net — كل صف بلينك الفلاير وتاريخه",
+   "note": "الأسعار من فلاير كازيون الرسمي (3orod.net) — مش سعر بيع حي",
    "url": "https://kazyon.com/",
-   "verifiedCount": 159,
+   "verifiedCount": 148,
    "delivers": false,
    "evidence": "تأكيد أحمد المباشر ٢٣ ديسمبر ٢٠٢٦ + ٤ فروع ٠٫٤–١ كم من المطرية",
    "flyers": [
@@ -71,7 +80,10 @@
    "missingLinks": 0,
    "lastRefresh": "2026-12-28",
    "dfee": "مفيش توصيل أونلاين",
-   "deliveryEvidence": "kazyon.com موقع تعريفي + ستور لوكيتر، مفيش متجر أونلاين ولا صفحة توصيل (٢٨ ديسمبر ٢٠٢٦)"
+   "deliveryEvidence": "kazyon.com موقع تعريفي + ستور لوكيتر، مفيش متجر أونلاين ولا صفحة توصيل (٢٨ ديسمبر ٢٠٢٦)",
+   "sourceType": "flyer",
+   "cadenceDays": 7,
+   "priceRealtime": false
   },
   {
    "name": "٢بي",
@@ -83,25 +95,31 @@
    "url": "https://2b.com.eg/ar/",
    "verifiedCount": 296,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23",
+   "lastRefresh": "2026-12-29",
    "delivers": true,
    "dfee": "مجاني فوق ٥٠٠ ج.م — غير كده بيتحسب وقت الطلب",
-   "deliveryEvidence": "https://2b.com.eg/ar/delivery — «القاهرة والجيزة» تسليم ١–٣ أيام عمل (اتقري ٢٩ ديسمبر ٢٠٢٦)"
+   "deliveryEvidence": "https://2b.com.eg/ar/delivery — «القاهرة والجيزة» تسليم ١–٣ أيام عمل (اتقري ٢٩ ديسمبر ٢٠٢٦)",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "بريدفاست",
    "file": "offers/breakfast.json",
-   "count": 60,
-   "rows": 60,
+   "count": 59,
+   "rows": 59,
    "verified": false,
-   "note": "أسعار من مرجع تجميعي (lowqta) بتاريخ ٢٨ ديسمبر — مش متأكدة من صفحة بريدفاست",
+   "note": "الأسعار من مرجع تجميعي (lowqta) — مش سعر بيع حي",
    "url": "https://breadfast.com/",
-   "verifiedCount": 0,
-   "missingLinks": 59,
+   "verifiedCount": 1,
+   "missingLinks": 58,
    "lastRefresh": "2026-12-28",
    "delivers": null,
    "dfee": "مش منشور — بيتحدد وقت الطلب",
-   "deliveryEvidence": "لسه محتاج تأكيد من صفحة مناطق التوصيل عندهم — التطبيق بس"
+   "deliveryEvidence": "لسه محتاج تأكيد من صفحة مناطق التوصيل عندهم — التطبيق بس",
+   "sourceType": "aggregator",
+   "cadenceDays": 7,
+   "priceRealtime": false
   },
   {
    "name": "الهنا ماركت",
@@ -111,12 +129,15 @@
    "verified": true,
    "note": "",
    "url": "",
-   "verifiedCount": 10,
+   "verifiedCount": 8,
    "missingLinks": 2,
-   "lastRefresh": "2026-12-22",
+   "lastRefresh": "2026-12-30",
    "delivers": true,
    "dfee": "٥٥ جنيه للمطرية",
-   "deliveryEvidence": "https://alhanamarket.com/delivery-pricing — «الزيتون والمطرية وعين شمس» ← المطرية ٥٥ جنيه، التوصيل من ١ م لـ١ ص"
+   "deliveryEvidence": "https://alhanamarket.com/delivery-pricing — «الزيتون والمطرية وعين شمس» ← المطرية ٥٥ جنيه، التوصيل من ١ م لـ١ ص",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "جوميا",
@@ -128,10 +149,13 @@
    "url": "https://www.jumia.com.eg/",
    "verifiedCount": 474,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23",
+   "lastRefresh": "2026-12-30",
    "delivers": null,
    "dfee": "مش منشور",
-   "deliveryEvidence": "صفحة الشحن الرسمية /ar/sp-shipping/ بترجع 404؛ صفحة التوصيل في نفس اليوم بتقول التغطية بتتأكد من صفحة المنتج — مفيش قائمة مناطق"
+   "deliveryEvidence": "صفحة الشحن الرسمية /ar/sp-shipping/ بترجع 404؛ صفحة التوصيل في نفس اليوم بتقول التغطية بتتأكد من صفحة المنتج — مفيش قائمة مناطق",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "أمازون مصر",
@@ -141,12 +165,15 @@
    "verified": false,
    "note": "المنتجات اللي عندها صورة وسعر بس",
    "url": "https://www.amazon.eg/",
-   "verifiedCount": 457,
+   "verifiedCount": 1606,
    "missingLinks": 0,
    "lastRefresh": "2026-12-23",
    "delivers": true,
    "dfee": "شحن مجاني على الأصناف المؤهلة — غير كده بيتحسب وقت الطلب",
-   "deliveryEvidence": "https://www.amazon.eg/-/en/gp/help/customer/display.html?nodeId=GZXW7X6AKTHNUP6H — «delivery within Egypt» (اتقري ٢٩ ديسمبر ٢٠٢٦)"
+   "deliveryEvidence": "https://www.amazon.eg/-/en/gp/help/customer/display.html?nodeId=GZXW7X6AKTHNUP6H — «delivery within Egypt» (اتقري ٢٩ ديسمبر ٢٠٢٦)",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "طلبات مارت",
@@ -154,14 +181,34 @@
    "count": 179,
    "rows": 179,
    "verified": false,
-   "note": "أسعار غير مؤكدة من تطبيق طلبات",
+   "note": "الأسعار غير مؤكدة من تطبيق طلبات — مش سعر بيع حي",
    "url": "https://www.talabat.com/egypt/grocery",
-   "verifiedCount": 0,
+   "verifiedCount": 179,
    "missingLinks": 0,
    "lastRefresh": "2026-12-23",
    "delivers": true,
    "dfee": "مش منشور — بيتحدد وقت الطلب",
-   "deliveryEvidence": "نفس منصة طلبات (البقالة) — المطرية في قايمة المناطق"
+   "deliveryEvidence": "نفس منصة طلبات (البقالة) — المطرية في قايمة المناطق",
+   "sourceType": "app",
+   "cadenceDays": 7,
+   "priceRealtime": false
+  },
+  {
+   "name": "جملة ماركت (فتح الله)",
+   "file": "offers/gomla.json",
+   "count": 40,
+   "rows": 40,
+   "verified": false,
+   "note": "فروع بس — مش أسعار",
+   "url": "https://gomlamarket.com/",
+   "verifiedCount": 0,
+   "missingLinks": 40,
+   "lastRefresh": "2026-12-23",
+   "delivers": "غير معروف",
+   "dfee": "غير معروف",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": false
   },
   {
    "name": "TOWN TEAM",
@@ -173,7 +220,10 @@
    "url": "",
    "verifiedCount": 1250,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-24"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "ANTI BASIC",
@@ -185,7 +235,10 @@
    "url": "",
    "verifiedCount": 54,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "ELBAYAT ELMASRY",
@@ -197,7 +250,10 @@
    "url": "",
    "verifiedCount": 31,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "SHAGHAFF",
@@ -209,7 +265,10 @@
    "url": "",
    "verifiedCount": 17,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "SUTRA",
@@ -221,7 +280,10 @@
    "url": "",
    "verifiedCount": 80,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "WYA",
@@ -233,7 +295,10 @@
    "url": "",
    "verifiedCount": 30,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-23",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "SHE STORE",
@@ -245,7 +310,10 @@
    "url": "",
    "verifiedCount": 5,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "CHIC",
@@ -257,7 +325,10 @@
    "url": "",
    "verifiedCount": 36,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "DALY DRESS",
@@ -269,7 +340,10 @@
    "url": "",
    "verifiedCount": 1000,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-24"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "OKHTEIN",
@@ -281,7 +355,10 @@
    "url": "",
    "verifiedCount": 233,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-24"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "Modish",
@@ -293,7 +370,10 @@
    "url": "",
    "verifiedCount": 57,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "PHILAN",
@@ -305,7 +385,10 @@
    "url": "",
    "verifiedCount": 6,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "HEKA",
@@ -317,7 +400,10 @@
    "url": "",
    "verifiedCount": 23,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "CREATIVE",
@@ -329,7 +415,10 @@
    "url": "",
    "verifiedCount": 31,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-23",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "PHARAONIC",
@@ -341,7 +430,10 @@
    "url": "",
    "verifiedCount": 12,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "QADIM",
@@ -353,7 +445,10 @@
    "url": "",
    "verifiedCount": 25,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "ASHYA",
@@ -365,7 +460,10 @@
    "url": "",
    "verifiedCount": 46,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "10UP",
@@ -377,7 +475,10 @@
    "url": "",
    "verifiedCount": 9,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "AORS",
@@ -389,7 +490,10 @@
    "url": "",
    "verifiedCount": 22,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "AXIS",
@@ -401,7 +505,10 @@
    "url": "",
    "verifiedCount": 16,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "AYM",
@@ -413,7 +520,10 @@
    "url": "",
    "verifiedCount": 95,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "DOCKLAND",
@@ -425,7 +535,10 @@
    "url": "",
    "verifiedCount": 139,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "EL KHORDAWATY",
@@ -437,7 +550,10 @@
    "url": "",
    "verifiedCount": 330,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "ELVIRA",
@@ -449,7 +565,10 @@
    "url": "",
    "verifiedCount": 21,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "FABY",
@@ -461,7 +580,10 @@
    "url": "",
    "verifiedCount": 10,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-23",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "FB1TZ1 JJ",
@@ -473,7 +595,10 @@
    "url": "",
    "verifiedCount": 6,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "GANOFFICIAL",
@@ -485,7 +610,10 @@
    "url": "",
    "verifiedCount": 58,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "GONATIVE",
@@ -497,7 +625,10 @@
    "url": "",
    "verifiedCount": 466,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-24"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "JAITHEBRAND",
@@ -509,7 +640,10 @@
    "url": "",
    "verifiedCount": 17,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "NORIEG",
@@ -521,7 +655,10 @@
    "url": "",
    "verifiedCount": 41,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "NOVARONLINESTORE",
@@ -533,7 +670,10 @@
    "url": "",
    "verifiedCount": 17,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "OLIVEEGYPT",
@@ -545,7 +685,10 @@
    "url": "",
    "verifiedCount": 112,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "ROYAL TEXT",
@@ -557,7 +700,10 @@
    "url": "",
    "verifiedCount": 75,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "SEERAH",
@@ -569,7 +715,10 @@
    "url": "",
    "verifiedCount": 38,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "STATELY",
@@ -581,7 +730,10 @@
    "url": "",
    "verifiedCount": 24,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "VOGYSTORE",
@@ -593,7 +745,10 @@
    "url": "",
    "verifiedCount": 9,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "CAESAR",
@@ -605,7 +760,10 @@
    "url": "",
    "verifiedCount": 2179,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-24"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "FUNKIFY",
@@ -617,7 +775,10 @@
    "url": "",
    "verifiedCount": 2997,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-24"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "KHOTWH",
@@ -629,7 +790,10 @@
    "url": "",
    "verifiedCount": 6000,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-24"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "SNUGGS EGYPT",
@@ -641,19 +805,26 @@
    "url": "",
    "verifiedCount": 2683,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-24"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "TIE HOUSE",
    "file": "offers/TIE HOUSE.json",
-   "count": 5999,
-   "rows": 5999,
+   "count": 1353,
+   "rows": 1353,
    "verified": false,
    "note": "",
    "url": "",
-   "verifiedCount": 5999,
-   "missingLinks": 0,
-   "lastRefresh": "2026-12-23"
+   "verifiedCount": 1351,
+   "missingLinks": 2,
+   "lastRefresh": "2026-12-30",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true,
+   "raw_count": 5999
   },
   {
    "name": "2S EGYPT",
@@ -665,7 +836,10 @@
    "url": "",
    "verifiedCount": 3000,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-24"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "ANDORA",
@@ -677,7 +851,10 @@
    "url": "",
    "verifiedCount": 3000,
    "missingLinks": 0,
-   "lastRefresh": "2026-12-24"
+   "lastRefresh": "2026-12-29",
+   "sourceType": "online",
+   "cadenceDays": 1,
+   "priceRealtime": true
   },
   {
    "name": "طلبات",
@@ -685,24 +862,27 @@
    "count": 246,
    "rows": 246,
    "verified": false,
-   "note": "أسعار مرجعية من تطبيق طلبات — مش سعر بيع حي",
+   "note": "الأسعار مرجعية من تطبيق طلبات — مش سعر بيع حي",
    "url": "https://www.talabat.com/egypt/grocery",
    "verifiedCount": 0,
    "missingLinks": 246,
    "lastRefresh": "2026-12-23",
    "delivers": true,
    "dfee": "مش منشور على موقعهم — بيتحدد وقت الطلب",
-   "deliveryEvidence": "صفحة مناطق الخدمة في طلبات فيها «المطرية» — https://www.talabat.com/ar/egypt/all-areas/restaurants (٢٨ ديسمبر ٢٠٢٦)"
+   "deliveryEvidence": "صفحة مناطق الخدمة في طلبات فيها «المطرية» — https://www.talabat.com/ar/egypt/all-areas/restaurants (٢٨ ديسمبر ٢٠٢٦)",
+   "sourceType": "app",
+   "cadenceDays": 7,
+   "priceRealtime": false
   }
  ],
- "total": 38840,
+ "total": 34216,
  "round": "bg",
- "lastRefresh": "2026-12-29",
- "missingLinks": 1451,
+ "lastRefresh": "2026-12-30",
+ "missingLinks": 1152,
  "deliversSummary": {
   "yes": 6,
   "no": 1,
   "unknown": 47
  },
- "lastRefreshAt": "2026-12-29T18:12:00+02:00"
+ "lastRefreshAt": "2026-12-30T10:27:35+02:00"
 }

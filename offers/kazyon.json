@@ -19,7 +19,9 @@
    "flyerPage": "1",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "غوريلا مشروب طاقة مانجو و جوز هند ٢٥٠ مل",
@@ -41,7 +43,9 @@
    "old": 24.0,
    "disc": 27.1,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "مصر كافيه كلاسيك ١٩٠ جم",
@@ -63,7 +67,9 @@
    "old": 299.95,
    "disc": 13.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "نسكافيه جولد باوتش ٩٥ جم",
@@ -85,7 +91,9 @@
    "old": 229.95,
    "disc": 6.5,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "هاينز كاتشب عادي أو حار دوباتش ٢٨٥ جم",
@@ -105,7 +113,9 @@
    "flyerPage": "1",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "هاينز مايونيز كلاسيك دوباتش ٢٨٥ جم",
@@ -125,7 +135,9 @@
    "flyerPage": "1",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "ايفا صابون سائل للاستحمام أنواع مختلفة ١ لتر",
@@ -147,7 +159,9 @@
    "old": 114.95,
    "disc": 17.4,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "ايفا غسول وجه و مزيل مكياج ١٥٠ مل",
@@ -169,7 +183,9 @@
    "old": 67.95,
    "disc": 19.1,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "فلورو معجون أسنان الأطفال ٥٠ جم",
@@ -191,7 +207,9 @@
    "old": 34.95,
    "disc": 14.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كريم بالصبار ٢٥٠ مل",
@@ -213,7 +231,9 @@
    "old": 79.95,
    "disc": 25.0,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كريم لليد ٦٠ جم",
@@ -235,7 +255,9 @@
    "old": 59.95,
    "disc": 11.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "وان كريم لإزالة الشعر بشرة حساسة ٤٠ جم",
@@ -257,7 +279,9 @@
    "old": 27.95,
    "disc": 14.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "ريل مان سبراي أنواع مختلفة ١٥٠ مل",
@@ -279,7 +303,9 @@
    "old": 108.95,
    "disc": 26.6,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "فوج بوكيت ١٧ مل",
@@ -301,7 +327,9 @@
    "old": 41.75,
    "disc": 23.5,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "فوج رول أون حريمي أو رجالي ٥٠ مل",
@@ -323,7 +351,9 @@
    "old": 71.75,
    "disc": 30.4,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "فوج سبراي رجالي ١٢٠ مل",
@@ -345,7 +375,9 @@
    "old": 154.95,
    "disc": 35.5,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "أبوعوف بسكويت محشي تمر ١٢ ق",
@@ -367,7 +399,9 @@
    "old": 83.4,
    "disc": 22.1,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "إيطاليانو جبنة موزاريلا ٨٠٠ جم",
@@ -389,7 +423,9 @@
    "old": 141.95,
    "disc": 8.5,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "جليد معطر هواء مالتي سبراي أنواع مختلفة ٤٦٠ مل",
@@ -411,7 +447,9 @@
    "old": 67.95,
    "disc": 48.6,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "ديري جبنة مثلثات دبل ١٦ ق",
@@ -433,7 +471,9 @@
    "old": 38.95,
    "disc": 12.8,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "ريفولي أو جوي صابون ١٦٥ جم ٢ ق",
@@ -453,7 +493,9 @@
    "flyerPage": "4",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "عبور لاند جبنة فيتا أو اسطنبولي أو بالزيتون ٢٥٠ جم",
@@ -475,7 +517,9 @@
    "old": 33.95,
    "disc": 17.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "مولبد فوط صحية حماية ناعمة ١٦ فوطة ٢ ق أو ١٤ فوطة ٢ ق",
@@ -497,7 +541,9 @@
    "old": 99.75,
    "disc": 24.9,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "إيلانو مياه معدنية ٦٠٠ مل، ٢٠ ق أو ١,٥ لتر ١٢ ق",
@@ -519,7 +565,9 @@
    "old": 120.0,
    "disc": 14.2,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "الأطيب أرز مصري فاخر ٥ ك",
@@ -539,7 +587,9 @@
    "flyerPage": "1",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "الأطيب أرز مصري ١ ك",
@@ -559,7 +609,9 @@
    "flyerPage": "1",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "الأطيب سكر ١ ك",
@@ -579,7 +631,9 @@
    "flyerPage": "1",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "الأطيب مكرونة أنواع مختلفة ٣٥٠ جم",
@@ -599,7 +653,9 @@
    "flyerPage": "1",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "الملكة مكرونة أنواع مختلفة ١ ك",
@@ -619,7 +675,9 @@
    "flyerPage": "1",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بيكي بيكر دقيق لجميع الاستخدامات",
@@ -642,7 +700,9 @@
    "old": 27.75,
    "disc": 10.1,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "روابي أو جنة سمن نباتي ٧٠٠ جم",
@@ -664,7 +724,9 @@
    "old": 102.95,
    "disc": 7.8,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "شريفة صلصة طماطم ٢٨٠ جم",
@@ -684,7 +746,9 @@
    "flyerPage": "1",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "شيفس سكريت تونة قطع ١٤٠ جم",
@@ -704,7 +768,9 @@
    "flyerPage": "1",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "صفين زيت خليط ٧٠٠ مل",
@@ -724,7 +790,9 @@
    "flyerPage": "1",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "عافية زيت ذرة ٢,٢ لتر",
@@ -746,7 +814,9 @@
    "old": 330.0,
    "disc": 3.0,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "عافية زيت عباد الشمس ٢,٢ لتر",
@@ -768,7 +838,9 @@
    "old": 265.95,
    "disc": 4.1,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "دوف شامبو أنواع مختلفة ٣٥٠ مل",
@@ -790,7 +862,9 @@
    "old": 139.95,
    "disc": 14.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كلوس أب معجون أسنان ٧٥ مل",
@@ -812,7 +886,9 @@
    "old": 57.95,
    "disc": 10.4,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "نيفيا سبراي حريمي أو رجالي ١٥٠ مل",
@@ -834,7 +910,9 @@
    "old": 164.95,
    "disc": 24.2,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كامي صابون ١١٠ جم ٤ ق",
@@ -856,7 +934,9 @@
    "old": 96.95,
    "disc": 10.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "مود صابون سائل لليدين ٥٠٠ مل",
@@ -878,7 +958,9 @@
    "old": 79.95,
    "disc": 18.8,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بيبي جوي حفاظات أطفال مقاس ٣ أو مقاس ٤",
@@ -901,7 +983,9 @@
    "old": 549.95,
    "disc": 18.2,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بيبي جوي حفاظات أطفال مقاس ٥",
@@ -924,7 +1008,9 @@
    "old": 579.95,
    "disc": 20.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "سوفي ماكسي مسك فوط صحية طويلة جداً 14 فوطة ٢ ق أو ضد الكلكعة طويل 16 فوطة ٢ ق",
@@ -946,7 +1032,9 @@
    "old": 109.95,
    "disc": 13.6,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بابيا مناديل تواليت ٥ + ١ ق",
@@ -968,7 +1056,9 @@
    "old": 74.95,
    "disc": 13.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بابيا مناديل مطبخ ٤ ق",
@@ -990,7 +1080,9 @@
    "old": 84.95,
    "disc": 8.2,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بابيا مناديل ٣ طبقات ٥٠٠ × ٦ ق",
@@ -1012,7 +1104,9 @@
    "old": 199.95,
    "disc": 12.5,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "برسيل جل أنواع مختلفة ٣ لتر",
@@ -1034,7 +1128,9 @@
    "old": 279.95,
    "disc": 11.1,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "برسيل مسحوق يدوي أنواع مختلفة ١,٥ ك",
@@ -1056,7 +1152,9 @@
    "old": 134.95,
    "disc": 14.8,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "لودفيك أقراص غسالة الأطباق ليمون أو نعناع ٤٠ قرص",
@@ -1078,7 +1176,9 @@
    "old": 374.95,
    "disc": 6.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "أوكسي مسحوق أوتوماتيك ٨ + ١ ك",
@@ -1100,7 +1200,9 @@
    "old": 529.95,
    "disc": 7.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "باهي مسحوق أوتوماتيك ٤ ك + ٥٠٠ جم",
@@ -1122,7 +1224,9 @@
    "old": 274.95,
    "disc": 15.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كلوركس مبيض ٢,٧٩ لتر",
@@ -1144,7 +1248,9 @@
    "old": 109.95,
    "disc": 9.1,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "مستر باور منظف أطباق ليمون ٤ لتر",
@@ -1164,7 +1270,9 @@
    "flyerPage": "8",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "مستر باور مسحوق غسيل يدوي",
@@ -1185,7 +1293,9 @@
    "sname": "كازيون",
    "sizeNote": "الحجم مش مذكور في الفلاير (أكثر من حجم أو بالقطعة)",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بيكيز بسكويت شاي سادة ١١٦ جم",
@@ -1207,7 +1317,9 @@
    "old": 66.0,
    "disc": 16.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كادبوري بسكويت ويفر رول بالكريمة ٢٢ جم ١٢ ق",
@@ -1229,7 +1341,9 @@
    "old": 120.0,
    "disc": 20.9,
    "priceReadAt": "2026-12-28T10:12+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "لارش كيك كاكاو بصوص الشوكولاتة ٦ ق",
@@ -1251,7 +1365,9 @@
    "old": 120.0,
    "disc": 16.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "ماكس وان بسكويت ساندوتش رول كاكاو و فانيليا",
@@ -1274,7 +1390,9 @@
    "old": 160.0,
    "disc": 21.9,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بنتي عصير أنواع مختلفة ٢٣٥ مل",
@@ -1296,7 +1414,9 @@
    "old": 9.45,
    "disc": 10.6,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "تايجر شيبس أنواع مختلفة ٥٢ – ٦٢ جم",
@@ -1318,7 +1438,9 @@
    "old": 39.0,
    "disc": 10.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "راني عصير حبيبات أنواع مختلفة ٢٣٥ مل",
@@ -1340,7 +1462,9 @@
    "old": 19.75,
    "disc": 11.6,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "إيلانو مياه معدنية ٦٠٠ مل ٢٠ ق أو ١,٥ لتر ١٢ ق",
@@ -1362,7 +1486,9 @@
    "old": 120.0,
    "disc": 14.2,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بيبسي أو سفن أب أو ميرندا برتقال ٩٧٠ مل7",
@@ -1383,7 +1509,9 @@
    "sname": "كازيون",
    "sizeNote": "الحجم مش مذكور في الفلاير (أكثر من حجم أو بالقطعة)",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "فيوري جولد سترايك ٤٠٠ مل",
@@ -1405,7 +1533,9 @@
    "old": 18.95,
    "disc": 11.6,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "العروبة بن سادة فاتح ٢٠٠ جم",
@@ -1427,7 +1557,9 @@
    "old": 174.0,
    "disc": 13.8,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "حلو الشام سحلب بالمكسرات ١٥٠ جم",
@@ -1449,7 +1581,9 @@
    "old": 34.95,
    "disc": 22.9,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كوفي بريك كابتشينو أنواع مختلفة ١٨,٥ جم ٨ ق",
@@ -1471,7 +1605,9 @@
    "old": 79.95,
    "disc": 12.5,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "عتريسة شاي ناعم ٢٥٠ جم",
@@ -1491,7 +1627,9 @@
    "flyerPage": "14",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "راضية حلاوة ٥٠٠ جم",
@@ -1511,7 +1649,9 @@
    "flyerPage": "15",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "فروت باسكت مربى تين أو فراولة ٨٠٠ جم",
@@ -1531,7 +1671,9 @@
    "flyerPage": "16",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "أطياب ستربس دجاج عادي ١ ك",
@@ -1553,7 +1695,9 @@
    "old": 354.95,
    "disc": 18.6,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "شهد وجبة دجاج مقلية عادي ١٢ ق",
@@ -1575,7 +1719,9 @@
    "old": 304.95,
    "disc": 24.6,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كوكي بانيه دجاج ٢٠ ق ك20",
@@ -1597,7 +1743,9 @@
    "old": 249.95,
    "disc": 18.0,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "ميتكوب بيف برجر ١ ك",
@@ -1619,7 +1767,9 @@
    "old": 269.95,
    "disc": 9.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "باندا جبنة سبريد قشطة أو شيدر ٢٤٠ جم",
@@ -1641,7 +1791,9 @@
    "old": 114.95,
    "disc": 17.4,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "دومتي جبنة بلس أنواع مختلفة ٥٠٠ جم",
@@ -1663,7 +1815,9 @@
    "old": 59.95,
    "disc": 16.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "رودس جبنة فيتا طبيعي جولد ٥٠٠ جم",
@@ -1685,7 +1839,9 @@
    "old": 99.95,
    "disc": 10.0,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "الحلوبه زبدة ٥٠٠ جم",
@@ -1707,7 +1863,9 @@
    "old": 84.95,
    "disc": 5.9,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بيكي بيكر دقيق لجميع الاستعمالات ك",
@@ -1730,7 +1888,9 @@
    "old": 27.75,
    "disc": 10.1,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "لبن حليب كامل أو خالي الدسم 1 لتر",
@@ -1750,7 +1910,9 @@
    "flyerPage": "19",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "الأطيب سكر ا ك",
@@ -1771,91 +1933,9 @@
    "sname": "كازيون",
    "sizeNote": "الحجم مش مذكور في الفلاير (أكثر من حجم أو بالقطعة)",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
-  },
-  {
-   "item": "الملكة مكرونة أنواع مختلفة ١ ك",
-   "key": "الملكة مكرونة أنواع مختلفة ١ ك",
-   "price": 35.5,
-   "size": "1 كجم",
-   "category": "مكونات طبخ",
-   "seen": "2026-12-24",
-   "source": "فلاير كازيون ٢٢–٢٨ ديسمبر ٢٠٢٦ — 3orod.net",
-   "url": "https://3orod.net/offers/kazyon-22-28-december-2026/",
-   "urlNote": "صفحة الفلاير (كازيون مالهاش صفحة منتج بسعر على النت)",
-   "img": "",
-   "desc": "ElMaleka · 1 كجم · مكونات طبخ",
-   "dmode": "غير معروف",
-   "dfee": "غير معروف",
-   "brand": "ElMaleka",
-   "flyerPage": "21",
-   "sname": "كازيون",
-   "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
-  },
-  {
-   "item": "روابي أو جنة سمن نباتي ٧٠٠ جم",
-   "key": "روابي أو جنة سمن نباتي ٧٠٠ جم",
-   "price": 94.95,
-   "size": "700 جم",
-   "category": "مكونات طبخ",
-   "seen": "2026-12-24",
-   "source": "فلاير كازيون ٢٢–٢٨ ديسمبر ٢٠٢٦ — 3orod.net",
-   "url": "https://3orod.net/offers/kazyon-22-28-december-2026/",
-   "urlNote": "صفحة الفلاير (كازيون مالهاش صفحة منتج بسعر على النت)",
-   "img": "",
-   "desc": "روابي · 700 جم · مكونات طبخ",
-   "dmode": "غير معروف",
-   "dfee": "غير معروف",
-   "brand": "روابي",
-   "flyerPage": "21",
-   "sname": "كازيون",
-   "old": 102.95,
-   "disc": 7.8,
-   "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
-  },
-  {
-   "item": "عافية زيت ذرة ٢,٢ لتر",
-   "key": "عافية زيت ذرة ٢,٢ لتر",
-   "price": 319.95,
-   "size": "2,2 لتر",
-   "category": "مكونات طبخ",
-   "seen": "2026-12-24",
-   "source": "فلاير كازيون ٢٢–٢٨ ديسمبر ٢٠٢٦ — 3orod.net",
-   "url": "https://3orod.net/offers/kazyon-22-28-december-2026/",
-   "urlNote": "صفحة الفلاير (كازيون مالهاش صفحة منتج بسعر على النت)",
-   "img": "",
-   "desc": "Afia · 2,2 لتر · مكونات طبخ",
-   "dmode": "غير معروف",
-   "dfee": "غير معروف",
-   "brand": "Afia",
-   "flyerPage": "21",
-   "sname": "كازيون",
-   "old": 330.0,
-   "disc": 3.0,
-   "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
-  },
-  {
-   "item": "صفين زيت خليط ٧٠٠ مل",
-   "key": "صفين زيت خليط ٧٠٠ مل",
-   "price": 59.95,
-   "size": "700 مل",
-   "category": "مكونات طبخ",
-   "seen": "2026-12-24",
-   "source": "فلاير كازيون ٢٢–٢٨ ديسمبر ٢٠٢٦ — 3orod.net",
-   "url": "https://3orod.net/offers/kazyon-22-28-december-2026/",
-   "urlNote": "صفحة الفلاير (كازيون مالهاش صفحة منتج بسعر على النت)",
-   "img": "",
-   "desc": "صفين · 700 مل · مكونات طبخ",
-   "dmode": "غير معروف",
-   "dfee": "غير معروف",
-   "brand": "صفين",
-   "flyerPage": "22",
-   "sname": "كازيون",
-   "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "شيفس سيكريت تونة قطع ١٤٠ جم",
@@ -1875,7 +1955,9 @@
    "flyerPage": "23",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "أرز أبيض مصري",
@@ -1896,7 +1978,9 @@
    "sname": "كازيون",
    "sizeNote": "الحجم مش مذكور في الفلاير (أكثر من حجم أو بالقطعة)",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "أرز مصري فاخر",
@@ -1917,7 +2001,9 @@
    "sname": "كازيون",
    "sizeNote": "الحجم مش مذكور في الفلاير (أكثر من حجم أو بالقطعة)",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "برسيل مسحوق يدوي أنواع مختلفة ١ ك",
@@ -1939,7 +2025,9 @@
    "old": 134.95,
    "disc": 14.8,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بيبي جوي حفاضات أطفال مقاس ٣ أو ٤ – ٨٠ ق",
@@ -1961,7 +2049,9 @@
    "old": 549.95,
    "disc": 18.2,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بيبي جوي حفاضات أطفال مقاس ٥ – ٧٦ ق",
@@ -1983,7 +2073,9 @@
    "old": 579.95,
    "disc": 20.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "دوف شامبو أنواع مختلفة ٢٥٠ مل",
@@ -2005,7 +2097,9 @@
    "old": 139.95,
    "disc": 14.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "سوڤي ماكسي مساك فوطة صحية طويلة جدا ٤٠ فوطة",
@@ -2027,7 +2121,9 @@
    "old": 109.95,
    "disc": 13.6,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كامي صابون ٦ × ١٠٠ جم",
@@ -2049,7 +2145,9 @@
    "old": 96.95,
    "disc": 10.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كلوركس مبيض ٢.٧٩ لتر",
@@ -2071,29 +2169,9 @@
    "old": 109.95,
    "disc": 9.1,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
-  },
-  {
-   "item": "كلوس أب معجون أسنان ٧٥ مل",
-   "key": "كلوس أب معجون أسنان ٧٥ مل",
-   "price": 51.95,
-   "size": "75 مل",
-   "category": "عناية شخصية",
-   "seen": "2026-12-24",
-   "source": "فلاير كازيون ٢٢–٢٨ ديسمبر ٢٠٢٦ — 3orod.net",
-   "url": "https://3orod.net/offers/kazyon-22-28-december-2026/",
-   "urlNote": "صفحة الفلاير (كازيون مالهاش صفحة منتج بسعر على النت)",
-   "img": "",
-   "desc": "Closeup · 75 مل · عناية شخصية",
-   "dmode": "غير معروف",
-   "dfee": "غير معروف",
-   "brand": "Closeup",
-   "flyerPage": "28",
-   "sname": "كازيون",
-   "old": 57.95,
-   "disc": 10.4,
-   "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "مستر باور مسحوق يدوي ١ ك",
@@ -2113,29 +2191,9 @@
    "flyerPage": "28",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
-  },
-  {
-   "item": "مود صابون سائل لليدين ٥٠٠ مل",
-   "key": "مود صابون سائل لليدين ٥٠٠ مل",
-   "price": 64.95,
-   "size": "500 مل",
-   "category": "عناية شخصية",
-   "seen": "2026-12-24",
-   "source": "فلاير كازيون ٢٢–٢٨ ديسمبر ٢٠٢٦ — 3orod.net",
-   "url": "https://3orod.net/offers/kazyon-22-28-december-2026/",
-   "urlNote": "صفحة الفلاير (كازيون مالهاش صفحة منتج بسعر على النت)",
-   "img": "",
-   "desc": "Mood · 500 مل · عناية شخصية",
-   "dmode": "غير معروف",
-   "dfee": "غير معروف",
-   "brand": "Mood",
-   "flyerPage": "28",
-   "sname": "كازيون",
-   "old": 79.95,
-   "disc": 18.8,
-   "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بنتي عصير أنواع مختلفة ٢٣٥ ملبنتي",
@@ -2158,28 +2216,9 @@
    "old": 9.45,
    "disc": 10.6,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
-  },
-  {
-   "item": "بيبسي أو سفن أب أو ميرندا برتقال ٩٧٠ مل7",
-   "key": "بيبسي أو سفن أب أو ميرندا برتقال ٩٧٠ مل7",
-   "price": 26.75,
-   "size": "",
-   "category": "سناكس ومشروبات",
-   "seen": "2026-12-24",
-   "source": "فلاير كازيون ٢٢–٢٨ ديسمبر ٢٠٢٦ — 3orod.net",
-   "url": "https://3orod.net/offers/kazyon-22-28-december-2026/",
-   "urlNote": "صفحة الفلاير (كازيون مالهاش صفحة منتج بسعر على النت)",
-   "img": "",
-   "desc": "7UP / Pepsi / MIRINDA · سناكس ومشروبات",
-   "dmode": "غير معروف",
-   "dfee": "غير معروف",
-   "brand": "7UP / Pepsi / MIRINDA",
-   "flyerPage": "29",
-   "sname": "كازيون",
-   "sizeNote": "الحجم مش مذكور في الفلاير (أكثر من حجم أو بالقطعة)",
-   "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بيكز بسكويت شاي سادة ١١٦ جم",
@@ -2201,7 +2240,9 @@
    "old": 66.0,
    "disc": 16.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "حلو الشام سحلب بالمكسرات ١٥٠ جمحلو الشام",
@@ -2224,7 +2265,9 @@
    "old": 34.95,
    "disc": 22.9,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "راني عصير حبيبات أنواع مختلفة ٣٢٥ مل",
@@ -2246,7 +2289,9 @@
    "old": 19.75,
    "disc": 11.6,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "عزيزة شاي ناعم ٢٥٠ جم",
@@ -2266,7 +2311,9 @@
    "flyerPage": "29",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كوفي بريك كابتشينو أنواع مختلفة ١٨.٥ جم ٨ أكياس",
@@ -2288,51 +2335,9 @@
    "old": 79.95,
    "disc": 12.5,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
-  },
-  {
-   "item": "لارش كيك كاكاو بصوص الشوكولاتة ٦ ق",
-   "key": "لارش كيك كاكاو بصوص الشوكولاتة ٦ ق",
-   "price": 99.95,
-   "size": "6 قطعة",
-   "category": "سناكس ومشروبات",
-   "seen": "2026-12-24",
-   "source": "فلاير كازيون ٢٢–٢٨ ديسمبر ٢٠٢٦ — 3orod.net",
-   "url": "https://3orod.net/offers/kazyon-22-28-december-2026/",
-   "urlNote": "صفحة الفلاير (كازيون مالهاش صفحة منتج بسعر على النت)",
-   "img": "",
-   "desc": "L’ARCH · 6 قطعة · سناكس ومشروبات",
-   "dmode": "غير معروف",
-   "dfee": "غير معروف",
-   "brand": "L’ARCH",
-   "flyerPage": "29",
-   "sname": "كازيون",
-   "old": 120.0,
-   "disc": 16.7,
-   "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
-  },
-  {
-   "item": "أطياب ستربس دجاج عادي ١ ك",
-   "key": "أطياب ستربس دجاج عادي ١ ك",
-   "price": 288.95,
-   "size": "1 كجم",
-   "category": "لحوم وأسماك ومجمدات",
-   "seen": "2026-12-24",
-   "source": "فلاير كازيون ٢٢–٢٨ ديسمبر ٢٠٢٦ — 3orod.net",
-   "url": "https://3orod.net/offers/kazyon-22-28-december-2026/",
-   "urlNote": "صفحة الفلاير (كازيون مالهاش صفحة منتج بسعر على النت)",
-   "img": "",
-   "desc": "Atyab · 1 كجم · لحوم وأسماك ومجمدات",
-   "dmode": "غير معروف",
-   "dfee": "غير معروف",
-   "brand": "Atyab",
-   "flyerPage": "30",
-   "sname": "كازيون",
-   "old": 355.95,
-   "disc": 18.8,
-   "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "تايجر شيبس أنواع مختلفة ٥٢ – ٦٣ جم",
@@ -2354,7 +2359,9 @@
    "old": 39.0,
    "disc": 10.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "دومتي جبنة بلس أنواع مختلفة ٥٠٠ جمدومتي",
@@ -2377,7 +2384,9 @@
    "old": 59.95,
    "disc": 16.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "رودس جبنة فيتا طبيعي جولد ٥٠٠ جمرودس",
@@ -2400,29 +2409,9 @@
    "old": 99.95,
    "disc": 10.0,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
-  },
-  {
-   "item": "شهد وجبة دجاج مقلية عادي ١٢ ق",
-   "key": "شهد وجبة دجاج مقلية عادي ١٢ ق",
-   "price": 229.95,
-   "size": "12 قطعة",
-   "category": "لحوم وأسماك ومجمدات",
-   "seen": "2026-12-24",
-   "source": "فلاير كازيون ٢٢–٢٨ ديسمبر ٢٠٢٦ — 3orod.net",
-   "url": "https://3orod.net/offers/kazyon-22-28-december-2026/",
-   "urlNote": "صفحة الفلاير (كازيون مالهاش صفحة منتج بسعر على النت)",
-   "img": "",
-   "desc": "شهد · 12 قطعة · لحوم وأسماك ومجمدات",
-   "dmode": "غير معروف",
-   "dfee": "غير معروف",
-   "brand": "شهد",
-   "flyerPage": "30",
-   "sname": "كازيون",
-   "old": 304.95,
-   "disc": 24.6,
-   "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كوكي بانيه دجاج ٥٠٠ جم",
@@ -2444,7 +2433,9 @@
    "old": 249.95,
    "disc": 18.0,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "لمار حليب كامل أو خالي الدسم ١ لتر",
@@ -2464,30 +2455,9 @@
    "flyerPage": "30",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
-  },
-  {
-   "item": "ماكس وان بسكويت ساندوتش رول كاكاو و فانيليا",
-   "key": "ماكس وان بسكويت ساندوتش رول كاكاو و فانيليا",
-   "price": 124.95,
-   "size": "",
-   "category": "سناكس ومشروبات",
-   "seen": "2026-12-24",
-   "source": "فلاير كازيون ٢٢–٢٨ ديسمبر ٢٠٢٦ — 3orod.net",
-   "url": "https://3orod.net/offers/kazyon-22-28-december-2026/",
-   "urlNote": "صفحة الفلاير (كازيون مالهاش صفحة منتج بسعر على النت)",
-   "img": "",
-   "desc": "momma · سناكس ومشروبات",
-   "dmode": "غير معروف",
-   "dfee": "غير معروف",
-   "brand": "momma",
-   "flyerPage": "30",
-   "sname": "كازيون",
-   "sizeNote": "الحجم مش مذكور في الفلاير (أكثر من حجم أو بالقطعة)",
-   "old": 160.0,
-   "disc": 21.9,
-   "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "ميتكو بيف برجر ١ ك",
@@ -2509,7 +2479,9 @@
    "old": 269.95,
    "disc": 9.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "برتقال بسرة ١ ك",
@@ -2531,7 +2503,9 @@
    "old": 24.95,
    "disc": 20.0,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بطاطا ك",
@@ -2554,7 +2528,9 @@
    "old": 14.95,
    "disc": 33.4,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "تفاح أحمر ك",
@@ -2577,7 +2553,9 @@
    "old": 86.95,
    "disc": 31.1,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "تفاح أصفر ك",
@@ -2600,7 +2578,9 @@
    "old": 84.95,
    "disc": 29.4,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "تفاح سكري ١ ك",
@@ -2622,7 +2602,9 @@
    "old": 86.95,
    "disc": 31.1,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "شيكارة بصل أحمر ٢ ك",
@@ -2644,7 +2626,9 @@
    "old": 92.95,
    "disc": 14.0,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "شيكارة بطاطس ٣ ك",
@@ -2666,7 +2650,9 @@
    "old": 89.95,
    "disc": 18.9,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "يوسفي ك",
@@ -2689,7 +2675,9 @@
    "old": 24.95,
    "disc": 20.0,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "تمر القصيم ا ك",
@@ -2712,7 +2700,9 @@
    "old": 173.95,
    "disc": 8.0,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "تمر الوادي ٧٠٠ جم",
@@ -2734,7 +2724,9 @@
    "old": 68.95,
    "disc": 13.1,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "خيار ا ك",
@@ -2757,7 +2749,9 @@
    "old": 32.95,
    "disc": 15.2,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "سوداني محمص بقشرة ٥٠٠ جم",
@@ -2779,7 +2773,9 @@
    "old": 65.95,
    "disc": 7.6,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كانتلوب ا ك",
@@ -2802,7 +2798,9 @@
    "old": 25.95,
    "disc": 23.1,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "ليمون ا ك",
@@ -2825,7 +2823,9 @@
    "old": 33.95,
    "disc": 17.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "مانجو كيت ا ك",
@@ -2848,7 +2848,9 @@
    "old": 54.95,
    "disc": 12.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "شوكولاتة كادبوري سادة أو بالبندق ١٥٠ جم",
@@ -2870,7 +2872,9 @@
    "old": 147.95,
    "disc": 12.2,
    "priceReadAt": "2026-12-28T10:12+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كادبوري ديري ميلك شوكولاتة سادة أو بالبندق ٥٠ جم",
@@ -2892,7 +2896,9 @@
    "old": 64.95,
    "disc": 15.4,
    "priceReadAt": "2026-12-28T10:12+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كادبوري شوكولاتة سادة أو بالبندق ٨٥ جم أو بايلي سادة ٨٧ جم",
@@ -2914,7 +2920,9 @@
    "old": 89.95,
    "disc": 11.1,
    "priceReadAt": "2026-12-28T10:12+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بريك ٢ أصابع ١٢,٥ جم",
@@ -2936,7 +2944,9 @@
    "old": 9.75,
    "disc": 18.5,
    "priceReadAt": "2026-12-28T10:12+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بيج بريك ٢٨,٥ جم أو بريك ٤ أصابع ٢٥ جم",
@@ -2958,7 +2968,9 @@
    "old": 19.95,
    "disc": 10.0,
    "priceReadAt": "2026-12-28T10:12+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كتاكيتو ويفر بالشوكولاتة ١ ق",
@@ -2978,7 +2990,9 @@
    "flyerPage": "2",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كورونا شيكولاتة لبن بالبندق بريميوم أو لبن الألبين",
@@ -3001,7 +3015,9 @@
    "old": 54.95,
    "disc": 18.2,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بارلي شوكولاتة ٢٤ جم (٤+١)",
@@ -3023,7 +3039,9 @@
    "old": 119.95,
    "disc": 16.7,
    "priceReadAt": "2026-12-28T10:12+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "جالاكسي شوكولاتة ٣٠ جم (٤+١ قطعة)",
@@ -3045,7 +3063,9 @@
    "old": 160.0,
    "disc": 6.3,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "جلاكسي شوكولاتة كريسبي ٢٤جم ٢ ق",
@@ -3067,7 +3087,9 @@
    "old": 30.0,
    "disc": 16.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كيندر جوي شوكولاتة للأولاد والبنات ٢٠ جم",
@@ -3087,7 +3109,9 @@
    "flyerPage": "4",
    "sname": "كازيون",
    "priceReadAt": "2026-12-28T10:12+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بشاير لبن كامل الدسم ١ لتر",
@@ -3109,7 +3133,9 @@
    "old": 49.95,
    "disc": 16.0,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بيبي جوي حفاضات أطفال كيلوت",
@@ -3132,7 +3158,9 @@
    "old": 414.95,
    "disc": 15.7,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "أوكسي جل أنواع مختلفة ٢,٥ لتر",
@@ -3154,7 +3182,9 @@
    "old": 219.95,
    "disc": 15.9,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بيبي جوي حفاظات أطفال كيلوت",
@@ -3177,7 +3207,9 @@
    "old": 389.95,
    "disc": 12.8,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "صن شاين تونة قطع ١٨٥ جم",
@@ -3197,7 +3229,9 @@
    "flyerPage": "1",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "حواء مكرونة أنواع مختلفة ٤٠٠ جم",
@@ -3217,7 +3251,9 @@
    "flyerPage": "2",
    "sname": "كازيون",
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "سمن نباتي أبيض أو أصفر ك",
@@ -3240,7 +3276,9 @@
    "old": 142.75,
    "disc": 5.4,
    "priceReadAt": "2026-12-24T09:05+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "بينسون مارشميلو مانجو أو بطيخ أو فراولة أو فانيليا ٥٠ جم",
@@ -3262,7 +3300,9 @@
    "priceReadAt": "2026-12-28T10:12+02:00",
    "priceSource": "flyer (3orod.net)",
    "old": 29.95,
-   "disc": 16.7
+   "disc": 16.7,
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "جيلي بينسون أنواع مختلفة ٦٥ جم",
@@ -3284,7 +3324,9 @@
    "priceReadAt": "2026-12-28T10:12+02:00",
    "priceSource": "flyer (3orod.net)",
    "old": 25.95,
-   "disc": 15.4
+   "disc": 15.4,
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كتاكيت ويفر بالشوكولاتة ١ ق",
@@ -3304,7 +3346,9 @@
    "flyerPage": "3",
    "sname": "كازيون",
    "priceReadAt": "2026-12-28T10:12+02:00",
-   "priceSource": "flyer (3orod.net)"
+   "priceSource": "flyer (3orod.net)",
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "كورونا شوكولاتة لبن بالبندق بريميوم أو لبن الألبين",
@@ -3326,7 +3370,9 @@
    "priceReadAt": "2026-12-28T10:12+02:00",
    "priceSource": "flyer (3orod.net)",
    "old": 54.95,
-   "disc": 18.2
+   "disc": 18.2,
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "جالكسي شوكولاتة كريسبي ٢٤جم ٢ ق",
@@ -3348,7 +3394,9 @@
    "priceReadAt": "2026-12-28T10:12+02:00",
    "priceSource": "flyer (3orod.net)",
    "old": 30.0,
-   "disc": 16.7
+   "disc": 16.7,
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "جالكسي شوكولاتة ٣٠ جم (٤+١ قطعة)",
@@ -3370,7 +3418,9 @@
    "priceReadAt": "2026-12-28T10:12+02:00",
    "priceSource": "flyer (3orod.net)",
    "old": 160.0,
-   "disc": 6.3
+   "disc": 6.3,
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "آريا لبن كامل الدسم ١ لتر",
@@ -3392,7 +3442,9 @@
    "priceReadAt": "2026-12-28T10:12+02:00",
    "priceSource": "flyer (3orod.net)",
    "old": 52.95,
-   "disc": 13.2
+   "disc": 13.2,
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "تايد جل أنواع مختلفة ٢,٣٥ لتر",
@@ -3414,7 +3466,9 @@
    "priceReadAt": "2026-12-28T10:12+02:00",
    "priceSource": "flyer (3orod.net)",
    "old": 204.5,
-   "disc": 14.4
+   "disc": 14.4,
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "أوكسي مسحوق أوتوماتيك أنواع مختلفة ٨ كجم",
@@ -3436,7 +3490,9 @@
    "priceReadAt": "2026-12-28T10:12+02:00",
    "priceSource": "flyer (3orod.net)",
    "old": 519.95,
-   "disc": 15.4
+   "disc": 15.4,
+   "priceRealtime": false,
+   "sourceType": "flyer"
   },
   {
    "item": "تشيكن بانيه",
@@ -3458,7 +3514,9 @@
    "priceReadAt": "2026-12-28T10:12+02:00",
    "priceSource": "flyer (3orod.net)",
    "old": 289.95,
-   "disc": 24.1
+   "disc": 24.1,
+   "priceRealtime": false,
+   "sourceType": "flyer"
   }
  ]
 }

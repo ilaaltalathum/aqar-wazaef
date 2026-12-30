@@ -27,19 +27,21 @@ for _pf in sorted(glob.glob('offers/search/part-*.json')):
     if isinstance(_rows, list): sr += _rows
 if not sr:
     sr = L('offers/search.json') or []
-names = []
+# 2026-12-30: تعريف «المنتج الفريد» بقى (name, size) زي ما هما في الملف — صفر trim، صفر توحيد حالة،
+# صفر تحويل أرقام. التعريف ده معلن وقابل للتكرار (٣٠٬٩٤٠ على داتا ٣٠ ديسمبر)، و٨٦.٦٪ من الصفوف
+# الحجم فيها فاضي فالمفتاح عمليًا الاسم. اسم المتجر مش جزء من المفتاح.
+_oprods = set()
 for r in sr:
     if isinstance(r, (list, tuple)):
-        names.append(r[0] if r else '')
+        _nm = r[0] if len(r) > 0 else ''
+        _sz = r[6] if len(r) > 6 else ''
     elif isinstance(r, dict):
-        names.append(r.get('name') or r.get('title') or '')
-if names: out['offers'] = uniq(names)
-# كارت العروض = اسم + متجر (مش الاسم لوحده)
-pairs = []
-for r in sr:
-    if isinstance(r, (list, tuple)) and len(r) > 1: pairs.append(str(r[0] or '') + '|' + str(r[1] or ''))
-    elif isinstance(r, dict): pairs.append(str(r.get('name') or '') + '|' + str(r.get('store') or ''))
-if pairs: out['offers'] = uniq(pairs)
+        _nm = r.get('name') or r.get('title') or ''
+        _sz = r.get('size') or ''
+    else:
+        continue
+    _oprods.add((_nm, _sz))
+if _oprods: out['offers'] = len(_oprods)
 out['offers_rows'] = len(sr)
 # فئات العروض بعددها من الكتالوج الكامل — الشرائح بتتبني منها، مش من الكروت المحمّلة
 _cats = {}
@@ -294,5 +296,9 @@ try:
         out['apts_by_deal_kind'] = dict(_dk)
 except Exception as _ae:
     print('apt counts skipped:', _ae)
+# 2026-12-30: المفتاح ده بيترجع من _ref (counts.json اللايف)، فبيتشال هنا بعد فحص الفلور.
+# 2026-12-30: الواجهة بتقرا COUNTS.offers بس (٦ مواضع في app.js + lq-chat.js). offers_products
+# كان مفتاح قديم بيترجع من _ref وبيتعارض مع offers — بيتشال.
+out.pop('offers_products', None)
 io.open('counts.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
 print(json.dumps(out, ensure_ascii=False))
