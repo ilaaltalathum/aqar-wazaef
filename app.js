@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1453-c1fd9b";
+  var BUILD = "2026-12-30-1501-75ca53";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1170,7 +1170,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         _filtN=(typeof aptFiltersActive==="function"&&aptFiltersActive())?list.length:_totN;
       }
       try{ if(FXAPT.calcDomain) FXAPT.calcDomain(); }catch(e){}
-      FXAPT.afterRender(Math.min(list.length,CAP), _filtN, _totN); }catch(e){ console.error("fx",e); } }
+      FXAPT.afterRender(Math.min(list.length,CAP), _filtN, _totN); try{ syncAptCount(); }catch(e){} }catch(e){ console.error("fx",e); } }
     /* 2026-12-29: مصدر واحد للحقيقة — نفس الأرقام اللي الشيب والعدّاد بيقروا منها، مطبوعة في سطر واحد
        مخفي وقت ?dbg=1 عشان أي قياس يقدر يطابق الشاشة بالداتا. */
     try{
@@ -2658,10 +2658,33 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(_sig===__lastOffSig && document.querySelector("#panel-offers .card")) return;
     __lastOffSig=_sig;
     renderOffersCore();
+    try{ syncOffersCount(); }catch(e){}
+    setTimeout(function(){ try{ syncOffersCount(); }catch(e){} }, 800);
+    setTimeout(function(){ try{ syncOffersCount(); }catch(e){} }, 2500);
+    setTimeout(function(){ try{ syncOffersCount(); }catch(e){} }, 6000);
     /* 2026-12-28: صور العروض lazy — كانت ٢.٤ ميجا بتنزل وإحنا على تاب الشقق */
     try{ var _im=document.querySelectorAll('#panel-offers img'); for(var _i=0;_i<_im.length;_i++){ var _x=_im[_i]; if(_x.loading!=='lazy') _x.loading='lazy'; if(!_x.getAttribute('decoding')) _x.decoding='async'; } }catch(e){}
     try{ if(typeof FXOFF!=="undefined" && state.tab==="offers") FXOFF.afterRender(); }catch(e){ console.error("fxoff",e); }
   }
+  /* 2026-12-30: «X من Y» كانت بتطلب رقمين من مصدرين — والمقام كان دايمًا مختلف («٢٠ من ١٣»).
+     بقى رقم واحد: عدد الكروت الظاهرة على الشاشة، من الـDOM بعد الرسم. مستحيل يعديه. */
+  function oneNumberCount(elId, panelId, sel, unit, excludeSel){
+    try{
+      var el=$(elId), panel=document.getElementById(panelId);
+      if(!el||!panel) return;
+      var n=panel.querySelectorAll(sel).length;
+      if(excludeSel) n-=panel.querySelectorAll(excludeSel).length;
+      if(n<0) n=0;
+      el.hidden=false;
+      if(n){ el.textContent = fmt(n)+" "+unit; return; }
+      /* صفر كروت ومتاجر الفئة لسه بتتحمّل = «بيتحمّل…» مش «مفيش نتايج» */
+      var _loading=false;
+      try{ if(elId==="offersCount" && state.cat && state.cat!=="all"){ _loading = !((window.__CATDONE||{})[state.cat]); } }catch(e){}
+      el.textContent = _loading? "بيتحمّل…" : "مفيش نتايج";
+    }catch(e){}
+  }
+  function syncOffersCount(){ oneNumberCount("offersCount","panel-offers",".offerrow:not([hidden])","عرض",".refcard .offerrow"); }
+  function syncAptCount(){ oneNumberCount("aptCounts","panel-apts","article.card","عرض"); }
   var ALLP={rows:null,shown:120};
   function renderAllOffers(){
     var box=$("offers"); if(!box) return;
