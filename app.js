@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1447-0e76cd";
+  var BUILD = "2026-12-30-1453-c1fd9b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3597,7 +3597,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           var row=el("div","fgroup");
           row.style.cssText="width:100%;max-width:100%;box-sizing:border-box;flex-wrap:wrap;overflow:visible;gap:5px;margin:0";
           row.appendChild(el("span","flabel",window.__tr(g.label)));
-          var _sum=0; keys.forEach(function(v){ _sum+=(g.weight?keys.filter(function(x){return x===v;}).reduce(function(acc,x){ var cc=all.filter(function(c2){ return g.get(c2)===x; }); return acc+(g.weight?cc.reduce(function(a2,c3){return a2+(g.weight(c3)||0);},0):(vals[x]||0)); },0):(vals[v]||0)); });
+          /* 2026-12-30: «الكل» كان مجموع عدّادات العيارات، فكان بيسقط الصفوف اللي من غير عيار
+             (أونصة الذهب) → «الكل · ٢٣» والإجمالي ٢٤. بقى عدد كل الصفوف المعروضة. */
+          var _sum = g.weight ? all.reduce(function(a2,c3){ return a2+(g.weight(c3)||0); },0) : all.length;
           var ac=el("button","chip"+(GOLDF[g.k]==="all"?" active":""),""); ac.type="button";
           ac.appendChild(document.createTextNode("الكل · "));
           /* الاسم والعدد منفصلين صريحين — وإلا fixChips بيقرا «عيار ٢٤»+«١٢» كنص واحد ويطلّع «عيار · ٢٤١٢» */
