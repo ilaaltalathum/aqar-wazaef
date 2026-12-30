@@ -163,7 +163,13 @@ performance.mark("iblk1_s");
       var prev=document.getElementById("tPrev"), next=document.getElementById("tNext"), sp=document.getElementById("tSpeed");
       var SPEEDS=(window.__isEn())?["1×","2×","0.5×"]:["عادي","سريع","بطيء"], CLS=["","fast","slow"];
       var si=parseInt(localStorage.getItem("aq_tick_speed")||"0",10)||0;
-      function applySpeed(){ bar.classList.remove("fast","slow"); if(CLS[si]) bar.classList.add(CLS[si]); sp.textContent=SPEEDS[si]; }
+      var LVL=[["عادي","Normal"],["سريع","Fast"],["بطيء","Slow"]];
+      function applySpeed(){ bar.classList.remove("fast","slow"); if(CLS[si]) bar.classList.add(CLS[si]);
+        if(sp){ sp.setAttribute("data-lv",String(si));
+          var _n=(window.__isEn&&window.__isEn())?LVL[si][1]:LVL[si][0];
+          var _t=((window.__isEn&&window.__isEn())?"Ticker speed: ":"سرعة الشريط: ")+_n;
+          sp.setAttribute("aria-label",_t); sp.setAttribute("title",_t); }
+      }
       applySpeed();
       sp.addEventListener("click",function(){ si=(si+1)%3; localStorage.setItem("aq_tick_speed",String(si)); applySpeed(); });
       function nudge(dir){

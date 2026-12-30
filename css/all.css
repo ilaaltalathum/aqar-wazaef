@@ -197,14 +197,14 @@ main.wrap{min-height:calc(100vh - 58px);min-height:calc(100svh - 58px);display:b
   #swall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px auto 0;width:min(100% - 32px,1600px)}
   @media(min-width:640px){#swall{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(min-width:1100px){#swall{grid-template-columns:repeat(6,minmax(0,1fr))}}
-  #bottombar{position:static;display:flex;gap:8px;align-items:center;padding:8px 14px;background:rgba(12,32,30,.96);border-top:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);box-sizing:border-box}
+  #bottombar{position:fixed;inset-inline:0;bottom:0;z-index:120;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:rgba(12,32,30,.96);border-top:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);box-sizing:border-box}
   #bottombar .bbtn{flex:1 1 0;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.10);color:#eafaf7;font-family:inherit;font-weight:800;font-size:.86rem;cursor:pointer}
   #bottombar .bbtn:active{transform:translateY(1px)}
-  #navfab{position:static;width:auto;min-width:44px;flex:0 0 auto;height:44px;min-height:44px;border-radius:12px}
-  #bottombar .bbtn{flex:1 1 0;width:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #navfab{display:none!important}
+  #bottombar .bbtn{width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #bottombar #refreshAll{display:inline-flex !important}
   @media(max-width:520px){#bottombar{gap:6px;padding:8px 10px}#bottombar .bbtn{font-size:.74rem;padding:0 6px}#bottombar #tSpeed{font-size:.72rem;padding:0 8px}}
-  body{padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
+  body{padding-bottom:72px}
   #reqNote:empty{display:none}
   header.top .btn-cart,.btn-cart{position:static !important;inset:auto !important;width:auto !important;min-height:40px;padding:0 10px;border-radius:12px;font-size:.8rem;white-space:nowrap;flex:0 0 auto}
   #introBox{display:flex;align-items:center;gap:10px;height:auto;max-height:88px;overflow:hidden;padding:8px 12px !important;border-radius:14px !important}
@@ -234,6 +234,13 @@ main.wrap{min-height:calc(100vh - 58px);min-height:calc(100svh - 58px);display:b
   #tickerBar{height:auto;min-height:44px;overflow:hidden;background:var(--card);border-block:1px solid var(--line);position:relative}
   #tickerBar{display:flex;align-items:center;gap:6px;padding:0 6px}
   #tickerBar .tview{flex:1 1 auto;overflow:hidden;min-width:0}
+  #tickerBar #tSpeed{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;padding:0}
+  #tickerBar #tSpeed:hover{background:rgba(0,0,0,.06)}
+  #tickerBar #tSpeed .ndl{transform-origin:12px 12.5px;transition:transform .18s ease}
+  #tickerBar #tSpeed[data-lv="0"] .ndl{transform:rotate(0deg)}
+  #tickerBar #tSpeed[data-lv="1"] .ndl{transform:rotate(38deg)}
+  #tickerBar #tSpeed[data-lv="2"] .ndl{transform:rotate(-38deg)}
+
   #tickerBar .tickertrack{display:flex;align-items:center;gap:26px;white-space:nowrap;padding:9px 0;font-size:.82rem;font-weight:700;animation:tickmove 48s linear infinite;will-change:transform}
   #tickerBar.slow .tickertrack{animation-duration:90s}
   #tickerBar.fast .tickertrack{animation-duration:22s}
@@ -1049,7 +1056,7 @@ header.top#hdr{
   box-shadow:0 10px 26px -22px rgba(4,26,24,.85);
   transition:box-shadow .18s ease;
 }
-body{padding-top:var(--hdr-h)!important;padding-bottom:calc(env(safe-area-inset-bottom) + 12px)!important}
+body{padding-top:var(--hdr-h)!important;padding-bottom:calc(var(--bb-h, 66px) + env(safe-area-inset-bottom) + 12px)!important}
 header.top#hdr .wrap{
   display:flex!important;flex-direction:column!important;align-items:stretch!important;
   gap:0!important;min-height:0!important;width:min(100% - 1.5rem,1560px)!important;padding:0!important;
@@ -1566,7 +1573,7 @@ footer .wrap{padding:0 12px}
   footer .wrap{width:min(100% - 2rem,1180px)}
   footer > p{max-width:1180px;margin-inline:auto}
   #prayerBar{padding-inline:max(12px, calc((100% - 1180px) / 2))}
-  #bottombar{max-width:760px;margin:8px auto;border-radius:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:8px 12px}
+  #bottombar{inset-inline:auto;left:0;right:0;max-width:1180px;margin-inline:auto;border-radius:16px 16px 0 0}
   /* على الديسكتوب: الشريط السفلي يبقى فوتر عادي في آخر المحتوى، مش شريط عايم */
   #bottombar.bbar-foot{position:static!important;inset:auto!important;left:auto!important;right:auto!important;
     display:flex!important;justify-content:center!important;gap:10px!important;

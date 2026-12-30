@@ -311,7 +311,7 @@ h1.brand {
    --------------------------------------------------------------------- */
 @media (max-width: 480px) {
   #tickerBar #tPrev, #tickerBar #tNext { display: none !important; }
-  #tickerBar #tSpeed { min-width: 40px; padding: 0 6px; }
+
   #tickerBar .tview { flex: 1 1 100%; }
 }
 
@@ -449,7 +449,7 @@ nav.tabs .tab .cnt{line-height:1.55;padding-block:1px}
 
 /* 2026-12-28: زرار سرعة الشريط كان جوّه الشريط وبيقطع أول كلمة من كل خبر — اتنقل للبار السفلي */
 #bottombar #tSpeed{flex:0 0 auto;min-height:38px;padding:0 10px;border-radius:12px;font-size:.78rem;font-weight:900;border:0;background:var(--chip,#eef2f2);color:var(--ink);font-family:inherit;cursor:pointer}
-#tickerBar #tSpeed{display:none !important}
+/* 2026-12-30: السرعة بقت جوّه شريط الأخبار — مفيش إخفاء */
 
 /* 2026-12-28 (D3): «اسألني» العائم على الموبايل كان بيغطي خانة البحث وزراير الأذكار — بقى دايرة أيقونة ٤٤px */
 @media (max-width:1023px){

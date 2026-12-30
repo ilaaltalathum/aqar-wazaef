@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1341-d8a24e";
+  var BUILD = "2026-12-30-1347-89ab07";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -9041,4 +9041,12 @@ try{window.__APPEND=Math.round(performance.now());}catch(e){}
 })();
 
 /* على الديسكتوب: شريط الموبايل السفلي يتحول فوتر عادي في آخر المحتوى */
-/* 2026-12-30: الشريط بقى صف ثابت تحت الأخبار — مفيش نقل لآخر الصفحة ولا كلاس bbar-foot */
+document.addEventListener("DOMContentLoaded",function(){
+  try{
+    if(!window.matchMedia||!window.matchMedia("(min-width:1024px)").matches) return;
+    var bb=document.getElementById("bottombar"); if(!bb) return;
+    bb.classList.add("bbar-foot");
+    var host=document.querySelector("main.wrap")||document.body;
+    host.appendChild(bb);
+  }catch(e){}
+});
