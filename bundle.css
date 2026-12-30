@@ -2298,14 +2298,18 @@ html[data-theme="dark"] .tab.active,html[data-theme="dark"] .tab.on{background:#
 html[data-theme="dark"] .tab .tc,html[data-theme="dark"] .tab span{color:inherit !important}
 
 /* 2026-12-30: صندوق بحث ظاهر على الموبايل — سطر كامل تحت الأيقونات، وعدسة واحدة بس */
-.hc-fld{display:none}
+#hdrMobSearch{display:none}
 @media(max-width:640px){
-  header.top#hdr .hdr-compact{flex-wrap:wrap;height:auto;padding-bottom:8px;row-gap:6px}
-  header.top#hdr .hc-fld{display:flex;align-items:center;gap:8px;width:100%;flex:0 0 100%;height:42px;
-    padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.16);
-    color:#fff;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer}
-  header.top#hdr .hc-fld svg{width:17px;height:17px;flex:0 0 17px;stroke:currentColor}
-  header.top#hdr .hc-fld span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header.top#hdr .hdr-compact{flex-wrap:wrap;height:auto;padding:6px 12px 8px;row-gap:6px;column-gap:6px}
+  /* 2026-12-30: صفين بس — الأيقونات والعنوان والطقس في صف، وصندوق البحث صف تحته */
+  header.top#hdr #hdrCompactBrand{order:1}
+  header.top#hdr #hdrBackCards{order:2}
+  header.top#hdr #hdrCompactNow{order:3}
+  header.top#hdr #hdrTemp{order:4;margin-inline-start:auto}
+  header.top#hdr #hdrCompactApps{order:5}
+  header.top#hdr #hdrMobSearch{order:9}
+  header.top#hdr #hdrMobSearch{display:flex;width:100%;flex:0 0 100%;height:44px;margin:0}
+  header.top#hdr #hdrMobSearch .hdr-field-ico{width:17px;height:17px;opacity:.6}
   header.top#hdr .hc-search{display:none!important}
   /* العنوان «الرئيسية» ما يتقصّش — اللي يتقصّر هو «الأقسام» */
   header.top#hdr .hc-now{flex:0 0 auto;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none}
