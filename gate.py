@@ -69,5 +69,15 @@ if len(sys.argv)>2:
             worse.append('med/index.json: checked_label_ar is null')
     except Exception as _e:
         worse.append('med/index.json unreadable: %s' % _e)
+    # 2026-12-30: أي عملة متأخرة (stale) لازم يكون معاها price_changed_at — الواجهة بتبني منه
+    # ملاحظة «آخر تحديث لسعر X: يوم شهر سنة، ساعة» بالسنة الكاملة (نص المصدر من غير سنة)
+    try:
+        for _f in ('currencies.json', 'fx.json'):
+            _fx = json.load(io.open(_f, encoding='utf-8'))
+            for _k, _v in ((_fx.get('rates') or {}).items()):
+                if isinstance(_v, dict) and _v.get('stale') and not _v.get('price_changed_at'):
+                    worse.append('%s: rates.%s stale without price_changed_at' % (_f, _k))
+    except Exception as _e:
+        worse.append('fx stale check: %s' % _e)
     print('REGRESSIONS:' if worse else 'OK — no regressions')
     for w in worse: print(' -',w)

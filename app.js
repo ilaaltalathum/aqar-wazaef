@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-2312-c80f86";
+  var BUILD = "2026-12-30-2326-c89b81";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3388,11 +3388,22 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
             c.appendChild(sl);
           }
           if(_r.stale){
+            /* ٢٠٢٦-١٢-٣٠: الملاحظة تطلع جنب العملة نفسها (اليورو) مش تحذير عام بس،
+               والتاريخ بالسنة كاملة — نص المصدر («30 ديسمبر 2:50 م») من غير سنة فمش بنعرضه زي ما هو،
+               بنبنيه من price_changed_at بـ fmtStamp (يوم + شهر + سنة + ساعة) */
             var _sh=Math.round(Number(_r.static_hours)||0);
-            var _txt=(_r.stale_note_ar && !(window.__isEn&&window.__isEn())) ? String(_r.stale_note_ar)
-              : ((window.__isEn&&window.__isEn())?("Last price update "+_sh+"h ago — check before using"):("آخر تحديث للسعر قبل "+arD(_sh)+" ساعة — اتأكد قبل ما تستخدم"));
+            var _en=(window.__isEn&&window.__isEn());
+            var _when=(_r.price_changed_at && !isNaN(Date.parse(_r.price_changed_at))) ? fmtStamp(_r.price_changed_at) : "";
+            var _txt;
+            if(_en){
+              _txt="Last price update for "+k+": "+(_when||(_sh+"h ago"))+" — not current, check before you use it";
+            } else {
+              _txt="آخر تحديث لسعر "+String(r.name||k)+": "+(_when||("قبل "+arD(_sh)+" ساعة"))+" — السعر مش محدّث، اتأكد قبل ما تحوّل";
+            }
             var _st=el("div",null,_txt);
-            _st.style.cssText="font-size:12px;color:var(--muted);margin-top:2px";
+            _st.className="fxstale";
+            _st.setAttribute("data-fx-stale",k);
+            _st.style.cssText="font-size:12px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:8px;padding:4px 7px;margin-top:4px";
             c.appendChild(_st);
           }
           if(_r.read_at){ var _age=Date.now()-Date.parse(_r.read_at); if(isFinite(_age)&&_age>3600000){ var wd=el("div",null,"القراءة دي أقدم من ساعة — اتأكد قبل ما تعتمد عليها"); wd.style.cssText="font-size:12px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:8px;padding:4px 7px;margin-top:4px"; c.appendChild(wd); } }
