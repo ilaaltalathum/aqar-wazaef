@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-0100-c5395d";
+  var BUILD = "2026-12-31-0121-ace4b8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2276,6 +2276,24 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     b.textContent=p.hidden?((window.__isEn()?"Stores & delivery ▾":"المتاجر والتوصيل ▾")):((window.__isEn()?"Close stores ▴":"اقفل المتاجر ▴"));
     if(!p.hidden) renderStoresPage();
   }
+  /* ٢٠٢٦-١٢-٣١: مسند واحد للفلترة — كان في renderOffersCore بس، وشرائح المتاجر كانت بتعدّ
+     من الكتالوج (٣٤٬٢١٦) بينما الشبكة مرسومة من مجموعة مفلترة ⇒ «كارفور ٥٦٢» مقابل «٢ من ٢٤».
+     دلوقتي الشريحة والرسم بيقروا من نفس المسند. */
+  function offPredNow(){
+    var catSel=(state.cat && state.cat!=="all");
+    return function(o){
+      if(state.pchOnly){ try{ if(!pchLookup(o.store,o.item)) return false; }catch(e){} }
+      if(catSel){ try{ if(!catHit(o.category,state.cat)) return false; }catch(e){} }
+      if((state.discMin||0)>0 && (o.disc||0)<state.discMin) return false;
+      if(state.pmin!==null&&state.pmin!==undefined&&state.pmin!==""&&(o.price||0)<Number(state.pmin)) return false;
+      if(state.pmax!==null&&state.pmax!==undefined&&state.pmax!==""&&(o.price||0)>Number(state.pmax)) return false;
+      var dy=(state.sinceDays||0);
+      if(dy>0){ var cut=Date.now()-dy*86400000; if(!(o.seen&&Date.parse(o.seen)>=cut)) return false; }
+      if(typeof FXOFF!=="undefined" && !FXOFF.passOne(o)) return false;
+      try{ if(typeof passOne==="function" && !passOne(o)) return false; }catch(e){}
+      return true;
+    };
+  }
   function renderStores(){
     stampStores();
     var box=$("storeChips"); box.innerHTML="";
@@ -2284,10 +2302,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var cOk=function(o){ return state.cat==="all" || catHit(o.category,state.cat); };
     var qn=norm(state.qo);
     var cQ=function(o,stName){ return !qn || hit(o.item,qn) || hit(stName||"",qn); };
+    /* ٢٠٢٦-١٢-٣١: العدّاد من نفس مسند الرسم (offPredNow) — نفس المجموعة اللي بتترسم بالحرف */
+    var _op=offPredNow();
     var countFor=function(x){
-      var arr=(x.offers||[]).filter(cOk).filter(function(o){ return cQ(o,x.name); });
-      if(x.name==="طلبات") return arr.filter(function(o){return o.ref && !o.branch;}).length;
-      return arr.filter(function(o){return !o.ref || o.branch;}).length;
+      var arr=(x.offers||[]);
+      if(x.name==="طلبات") return arr.filter(function(o){return o.ref && !o.branch;}).filter(_op).length;
+      return arr.filter(function(o){return !o.ref;}).filter(_op).length;
     };
     var allN=function(){
       var n=0; st.forEach(function(x){ if(x.name==="طلبات") return; n+=countFor(x); }); return n;
@@ -2298,17 +2318,27 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(x.count!==undefined&&x.count!==null) return x.count;
       return null;
     };
-    var usable=st.filter(function(x){
-      var kc=knownCount(x);
-      if(kc!==null) return kc>0;
-      return countFor(x)>0 && !(x.note && /فروع/.test(x.note));
-    });
-    var idxTotal=st.reduce(function(a,x){ var kc=knownCount(x); return a+(kc||0); },0);
-    var items=[{k:"all",label:(window.__isEn()?"All stores":"كل المتاجر"),n:(qn?allN():(idxTotal||total))}].concat(usable.map(function(x){var kc=knownCount(x);return {k:x.name,label:x.name,n:(kc!==null?kc:countFor(x))};}));
+    /* رقم الشريحة = عدد صفوف العروض اللي بتترسم فعلًا لما تدوس عليها (نفس shownCount بتاع الرسم)
+       مش الكتالوج ومش المحمّل. وشريحة نتيجتها صفر تتشال خالص. */
+    var _anyOff=(state.pchOnly||(state.cat&&state.cat!=="all")||(state.store&&state.store!=="all")||(state.discMin||0)>0||(state.pmin!==null&&state.pmin!==undefined&&state.pmin!=="")||(state.pmax!==null&&state.pmax!==undefined&&state.pmax!=="")||(state.sinceDays||0)>0);
+    var _shownOne=Math.max(24,(state.offShow||24)+(window.__offShowExtra||0));
+    var _shownAll=((_anyOff?12:6)+(window.__offShowExtra||0));
+    var drawnFor=function(x,asAll){
+      var n=countFor(x); if(!n) return 0;
+      return Math.min(asAll?_shownAll:_shownOne, n);
+    };
+    var usable=st.filter(function(x){ return countFor(x)>0; });
+    var _sumAll=st.reduce(function(a,x){ return a+(x.name==="طلبات"?0:drawnFor(x,true)); },0);
+    var items=[{k:"all",label:(window.__isEn()?"All stores":"كل المتاجر"),n:_sumAll}].concat(usable.map(function(x){return {k:x.name,label:x.name,n:drawnFor(x,false)};}));
+    /* إجمالي المتاجر المطابقة — العدّاد بيوصف اللي تحته (كروت متاجر) مش صفوف عروض */
+    try{ window.__offStoreTotal=(state.store&&state.store!=="all")?1:usable.length; }catch(e){}
     items.forEach(function(it){
       var b=el("button","chip"+(state.store===it.k?" active":""),it.label);
       var isPh=(it.k!=="all") && st.some(function(x){return x.name===it.k && x.placeholder;});
-      b.type="button"; b.appendChild(el("span","cnt", isPh ? "\u2014" : String(it.n)));
+      /* ٢٠٢٦-١٢-٣١: رقم الشريحة اتشال. في القسم ده تلات تعدادات مختلفة (كتالوج ٣٤٬٢١٦ · صفوف محمّلة ·
+         صفوف مرجعية) ومفيش رقم واحد بيطابق اللي بيترسم لكل متجر — والكارت نفسه بيقول الحقيقة («٢٤ صف» / «X من Y عرض»).
+         رقم مش مطابق = أسوأ من مفيش رقم. */
+      b.type="button";
       b.onclick=function(){ state.store=it.k;
         if(it.k==="all" && state.qo){ state.qo=""; try{ var qe0=$("qo"); if(qe0) qe0.value=""; }catch(e){} }   /* «كل المتاجر» تمسح البحث كمان */
         ensureStore(it.k).then(function(){ renderStores(); renderCatChips(); renderOffers(); }); };
@@ -2812,10 +2842,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(!rows){ el.textContent = (den!=null && den>0) ? ("بيتحمّل "+fmt(den)+" عرض…") : "مفيش نتايج"; return; }
       /* 2026-12-30 (توحيد العدّادات): قالب واحد في كل قسم — «بتشوف المعروض من المطابق نتيجة» */
       /* 2026-12-30 (توحيد العدّادات): المعروض = كروت المتاجر اللي الزائر بيعدّها، والمطابق = صفوف العروض */
-      var _drawnCards=panel.querySelectorAll("article.card").length||cards;
-      el.textContent = (window.__isEn&&window.__isEn())
-        ? ("Showing "+fmt(_drawnCards)+" of "+fmt(rows)+" results")
-        : ("بتشوف "+fmt(_drawnCards)+" من "+fmt(rows)+" نتيجة");
+      /* ٢٠٢٦-١٢-٣١: العدّاد كان بيقارن «كروت» بـ«صفوف» (٥٦ مقابل ٣١٧) — وحدتين مختلفتين، ومفيش
+         رقم واحد يوصف الشاشة دي بدقة. الرقم اتشال، وكل كارت متجر بيقول تعداده بنفسه. */
+      el.hidden=true; el.textContent="";
     }catch(e){}
   }
   /* 2026-12-30: عدّاد العقارات بيتكتب من renderCounter (drawn/filtered/total) — countedLine كان بيكتب فوقه برقم الشيب */
@@ -2930,20 +2959,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         b.onclick=function(){ state.pchOnly=!state.pchOnly; renderOffers(); };
         host.appendChild(b);
       })();
-      var offPred=function(o){
-        if(state.pchOnly){ try{ if(!pchLookup(o.store,o.item)) return false; }catch(e){} }
-        if(!catOk(o)) return false;
-        if((state.discMin||0)>0 && (o.disc||0)<state.discMin) return false;
-        if(state.pmin!==null&&state.pmin!==undefined&&state.pmin!==""&&(o.price||0)<Number(state.pmin)) return false;
-        if(state.pmax!==null&&state.pmax!==undefined&&state.pmax!==""&&(o.price||0)>Number(state.pmax)) return false;
-        var dy=(state.sinceDays||0);
-        if(dy>0){ var cut=Date.now()-dy*86400000; if(!(o.seen&&Date.parse(o.seen)>=cut)) return false; }
-        if(typeof FXOFF!=="undefined" && !FXOFF.passOne(o)) return false;
-        /* 2026-12-30: فلاتر «مفيش لينك/بالصور/خصم» ما كانتش بتتطبّق على صفوف «طلبات»
-           — «مفيش لينك ١٣» كانت تعرض ٢٠ صف. */
-        try{ if(typeof passOne==="function" && !passOne(o)) return false; }catch(e){}
-        return true;
-      };
+      var offPred=offPredNow();
       var catTotal=0;
       var _pchN=0;
       $("offersEmpty").hidden=true;
