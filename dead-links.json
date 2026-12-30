@@ -1,78 +1,104 @@
 {
  "v": 1,
- "note": "روابط اتفحصت وطلعت ميتة — الزرار بيتشال والكارت بيفضل",
+ "note": "روابط اتفحصت. الزرار بيتشال بس لما الرابط يطلع ميت في جولتين مختلفتين (dead_rounds فيها تاريخين). الحكم على المحتوى مش الستاتس: صفحة فيها عنوان/زرار تقديم = حيّة حتى لو الستاتس 404.",
  "dead": [
   {
    "url": "https://www.dubizzle.com.eg/ad/%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%83-%D8%A8%D8%AF%D9%88%D9%86-%D8%B9%D9%85%D9%88%D9%84%D9%87-%D8%B4%D9%82%D9%87-%D9%85%D9%81%D8%B1%D9%88%D8%B4%D9%87-%D9%84%D9%84%D8%A7%D9%8A%D8%AC%D8%A7%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85%D9%8A-%D9%84%D9%84%D8%B9%D9%84%D8%a7%D8%aa-ID199269387.html",
-   "why": "404 - دوبيزل /notfound",
+   "why": "404 - دوبيزل /notfound · جولة ٢ (2026-12-30): مش حاسم (دوبيزل 503 تحقق أمني · ديجيليانز تايم أوت) — محتاج جولة تانية",
    "tab": "apts",
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "dead_rounds": [
+    "2026-12-25"
+   ]
   },
   {
    "url": "https://www.digilians.gov.eg/",
-   "why": "بيفتح ٢٠٠ بس الصفحة فاضية",
+   "why": "بيفتح ٢٠٠ بس الصفحة فاضية · جولة ٢ (2026-12-30): مش حاسم (دوبيزل 503 تحقق أمني · ديجيليانز تايم أوت) — محتاج جولة تانية",
    "tab": "initiatives",
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "dead_rounds": [
+    "2026-12-25"
+   ]
   },
   {
    "url": "https://www.aleqaria.com.eg/post/details/362795/",
-   "why": "404 — أليك ريا",
+   "why": "404 — أليك ريا · جولة ٢ (2026-12-30): 404",
    "tab": "housing",
-   "checked": "2026-12-26"
-  },
-  {
-   "url": "https://remotive.com/remote/jobs/all-others/oracle-erp-cloud-consultant-6627791",
-   "why": "404 - remotive",
-   "tab": "jobs",
-   "checked": "2026-12-29"
-  },
-  {
-   "url": "https://remotive.com/remote/jobs/software-development/oracle-ebs-technical-lead-6392682",
-   "why": "404 - remotive",
-   "tab": "jobs",
-   "checked": "2026-12-29"
+   "checked": "2026-12-26",
+   "dead_rounds": [
+    "2026-12-26",
+    "2026-12-30"
+   ]
   },
   {
    "url": "https://youtube.com/user/alrahmahTvChannel",
-   "why": "404 - youtube channel",
+   "why": "404 - youtube channel · جولة ٢ (2026-12-30): 404",
    "tab": "tv",
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "dead_rounds": [
+    "2026-12-29",
+    "2026-12-30"
+   ]
   },
   {
    "url": "https://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8",
-   "why": "404 - myco stream",
+   "why": "404 - myco stream · جولة ٢ (2026-12-30): 404",
    "tab": "tv",
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "dead_rounds": [
+    "2026-12-29",
+    "2026-12-30"
+   ]
   },
   {
    "url": "https://qurango.net/radio",
-   "why": "404 - qurango radio",
+   "why": "404 - qurango radio · جولة ٢ (2026-12-30): 404",
    "tab": "radio",
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "dead_rounds": [
+    "2026-12-29",
+    "2026-12-30"
+   ]
   },
   {
    "url": "https://www.3yoontv.com/",
-   "why": "DNS - 3yoontv",
+   "why": "DNS - 3yoontv · جولة ٢ (2026-12-30): DNS",
    "tab": "tv",
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "dead_rounds": [
+    "2026-12-29",
+    "2026-12-30"
+   ]
   },
   {
    "url": "https://etc-tv.com/",
-   "why": "DNS - etc-tv",
+   "why": "DNS - etc-tv · جولة ٢ (2026-12-30): DNS",
    "tab": "tv",
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "dead_rounds": [
+    "2026-12-29",
+    "2026-12-30"
+   ]
   },
   {
    "url": "https://old.57357.org/ar/category/%d8%a7%d9%84%d8%a3%d8%b3%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d8%b4%d8%a7%d8%a6%d8%b9%d8%a9/%d8%a8%d9%86%d9%83-%d8%a7%d9%84%d8%af%d9%85/",
-   "why": "DNS - old.57357",
+   "why": "DNS - old.57357 · جولة ٢ (2026-12-30): DNS",
    "tab": "health",
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "dead_rounds": [
+    "2026-12-29",
+    "2026-12-30"
+   ]
   },
   {
    "url": "http://www.liveradiu.com/2018/04/amr-diab-fm-live-radio.html",
-   "why": "DNS - liveradiu",
+   "why": "DNS - liveradiu · جولة ٢ (2026-12-30): DNS",
    "tab": "radio",
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "dead_rounds": [
+    "2026-12-29",
+    "2026-12-30"
+   ]
   }
  ]
 }
