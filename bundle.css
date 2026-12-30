@@ -357,7 +357,7 @@ main.wrap{min-height:calc(100vh - 58px);min-height:calc(100svh - 58px);display:b
   #tickerBar{height:auto;min-height:44px;overflow:hidden;background:var(--card);border-block:1px solid var(--line);position:relative}
   #tickerBar{display:flex;align-items:center;gap:6px;padding:0 6px}
   #tickerBar .tview{flex:1 1 auto;overflow:hidden;min-width:0}
-  #tickerBar #tSpeed{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;padding:0}
+  #tickerBar #tSpeed{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:34px;min-width:34px!important;height:34px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;padding:0;margin-inline-end:-4px}
   #tickerBar #tSpeed:hover{background:rgba(0,0,0,.06)}
   #tickerBar #tSpeed .ndl{transform-origin:12px 12.5px;transition:transform .18s ease}
   #tickerBar #tSpeed[data-lv="0"] .ndl{transform:rotate(0deg)}
@@ -1262,7 +1262,7 @@ header.top#hdr h1.brand{
 .hdr-legacy{display:none!important}
 header.top#hdr .status{margin:0;padding:0;height:0;overflow:visible}
 /* الشريط المتقلّص */
-.hdr-compact{display:none;align-items:center;gap:6px;height:48px;min-width:0}
+.hdr-compact{display:none;align-items:center;gap:6px;height:48px;min-width:0;padding-inline:4px}
 header.top#hdr.is-min .hdr-top,
 header.top#hdr.is-min .hdr-goal,
 header.top#hdr.is-min .hdr-bar,
