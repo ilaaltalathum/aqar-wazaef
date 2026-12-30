@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.32";
+  var V = "1.33";
 
   var CFG = {
     name: "لاقي",
@@ -1111,6 +1111,13 @@
     return c;
   }
 
+  function missReply(q) {
+    return { blocks: [
+      { t: "p", v: "مفيش نتيجة لـ«" + q + "» — جرّب كلمة تانية." },
+      { t: "chips", v: ["لبن", "شقة إيجار", "وظيفة", "منظفات"] }
+    ] };
+  }
+
   function offersAnswer(q, slots) {
     var r = searchOffers(q, { max: slots.max, min: slots.min });
     if (!r) return loadOffers(PROG).then(function () { return offersAnswer(q, slots); });
@@ -1121,6 +1128,17 @@
     var blocks = [];
 
     if (!r.total) {
+      /* لو السؤال فيه كلمة قسم تاني، جرّب فهرسه قبل ما ترد «مفيش» — «مفيش» بس لما كل الفهارس ترجّع صفر */
+      var nq = norm(q);
+      var aptish = false;
+      try { aptish = KW.apts.some(function (w) { return kwHit(nq, w); }); } catch (e) { aptish = false; }
+      if (aptish) {
+        return loadApts().then(function () {
+          S.intent = "apts";
+          S.slots = { q: q, area: parseArea(q) || parseAreaNamed(q), deal: parseDeal(q), max: null, rooms: parseRooms(q) };
+          return aptsAnswer(S.slots);
+        }).catch(function () { return missReply(q); });
+      }
       if (r.store) {
         var bare = q.replace(r.store, "").replace(/\s+/g, " ").trim();
         var alt = searchOffers(bare || q, { max: slots.max });
@@ -1135,7 +1153,7 @@
       return freeAPI(q).then(function (f) {
         if (f) return f;
         return { blocks: [
-          { t: "p", v: "مفيش «" + q + "» في فهرس العروض (" + offersCountText() + " صنف). قربت من إيه؟" },
+          { t: "p", v: "مفيش نتيجة لـ«" + q + "» — جرّب كلمة تانية." },
           { t: "chips", v: ["لبن", "زبادي", "زيت", "مرتبة", "منظفات"] }
         ] };
       });
@@ -1213,14 +1231,42 @@
     if (x.products != null) t += " (" + fmt(x.products) + " منتج)";
     return t;
   }
+  /* قاعدة الاتساق: الإجمالي بيتقال بس لو offers_rows = مجموع صفوف الأقسام.
+     لو اختلفوا منبقولش أي إجمالي — الأقسام بس. ومفيش رقمين لنفس الحاجة في نفس الرد. */
+  function catRowsSum(m) {
+    if (!m || !m.length) return null;
+    var s = 0;
+    for (var i = 0; i < m.length; i++) {
+      if (m[i].rows == null || isNaN(m[i].rows)) return null;
+      s += +m[i].rows;
+    }
+    return s;
+  }
+  function offersRowsTotal(m) {
+    var rows = (COUNTS && COUNTS.offers_rows != null && !isNaN(COUNTS.offers_rows)) ? +COUNTS.offers_rows : null;
+    var sum = catRowsSum(m);
+    if (rows == null || sum == null) return null;
+    return (rows === sum) ? rows : null;
+  }
+  /* offers_verified بيتعرض بس لو مش أكبر من الإجمالي، والإجمالي نفسه متسق. غير كده مفيش رقم. */
+  function offersVerifiedOK() {
+    var c = COUNTS || {};
+    var v = (c.offers_verified != null && !isNaN(c.offers_verified)) ? +c.offers_verified : null;
+    var rows = (c.offers_rows != null && !isNaN(c.offers_rows)) ? +c.offers_rows : null;
+    if (v == null || rows == null) return null;
+    if (v < 0 || v > rows) return null;
+    return v;
+  }
   function offersCatsAnswer() {
     return loadCivic().catch(function () { return null; }).then(function () {
       var m = catMerged();
       if (!m || !m.length) return { blocks: [{ t: "p", v: "مش عندي الرقم ده دلوقتي." }], chips: ["العروض", "أرخص لبن", "إيه الموقع ده؟"] };
       var top = m.slice(0, 8);
       var txt = top.map(catLabel).join(" · ");
-      var rows = (COUNTS && COUNTS.offers_rows != null) ? fmt(+COUNTS.offers_rows) : null;
-      var line = rows ? ("الأرقام دي صفوف في فهرس العروض (المنتج في كل متجر) — إجمالي " + rows + " صف، والمنتج المختلف في القسم مكتوب بعده.") : "";
+      var total = offersRowsTotal(m);
+      var line = (total != null)
+        ? ("الأرقام دي صفوف في فهرس العروض (المنتج في كل متجر) — إجمالي " + fmt(total) + " صف، والمنتج المختلف في القسم مكتوب بعده.")
+        : "الأرقام دي صفوف في فهرس العروض (المنتج في كل متجر)، والمنتج المختلف في القسم مكتوب بعده.";
       return { blocks: [{ t: "p", v: "أكبر الأقسام: " + txt + "." }, { t: "p", v: line }], chips: ["أرخص لبن", "الملابس", "شقة إيجار"] };
     });
   }
@@ -1268,7 +1314,7 @@
     if (!APT) return loadApts().then(function () { return aptsAnswer(slots); }).catch(function () { return APT_FAIL; });
     var area = slots.area || null;
     if (!area) {
-      return { ask: "area", p: "أدور في أي منطقة؟", chips: allAreas().slice(0, 8) };
+      return { ask: "area", blocks: [{ t: "p", v: "أدور في أي منطقة؟" }], chips: allAreas().slice(0, 8) };
     }
     var _q = "";
     try{ _q = norm(slots.q || (S && S.lastQ) || ""); }catch(e){ _q = ""; }
@@ -1488,7 +1534,7 @@
   function addAreaFlow(text) {
     var name = String(text).replace(/^(ضيف|اضف|أضف|اضيف|ضيفلي|عايز اضيف|عاوز اضيف)\s*/,"").replace(/^(منطقه|منطقة|حي)\s*/,"").replace(/(في|علي|على)\s*الموقع.*$/,"").trim();
     if (!name || name.length < 3) {
-      return Promise.resolve({ ask: "areaname", p: "اسم المنطقة إيه؟ (مثال: التجمع الخامس، الشيخ زايد)", chips: ["التجمع الخامس", "الشيخ زايد", "6 أكتوبر"] });
+      return Promise.resolve({ ask: "areaname", blocks: [{ t: "p", v: "اسم المنطقة إيه؟ (مثال: التجمع الخامس، الشيخ زايد)" }], chips: ["التجمع الخامس", "الشيخ زايد", "6 أكتوبر"] });
     }
     return TOOLS.geo(name).then(function (g) {
       addCustomArea(name, g);
@@ -1967,7 +2013,8 @@
           var blocks = [{ t: "p", v: head }];
           if (ar && r && r.blocks && r.blocks.length) blocks.push({ t: "p", v: "Listings and area names are in Arabic — closest match:" });
           else if (!ar) blocks.push({ t: "p", v: "Tell me the area in Arabic (for example المطرية or العبور) and I'll list the cheapest listings there." });
-          return { blocks: blocks.concat((r && r.blocks) || []), chips: (r && r.chips) || EN_CHIPS, ask: r && r.ask };
+          /* الرد الإنجليزي بيكتب سؤاله بنفسه — منضمّش برومبت عربي في نص إنجليزي */
+          return { blocks: blocks.concat((ar && r && r.blocks) || []), chips: (r && r.chips) || EN_CHIPS, ask: r && r.ask };
         }, function () { return enIntro(); });
       }
       if (/hadith|sunnah/.test(n)) return { blocks: [{ t: "p", v: "The site indexes " + cnum("hadith") + " hadith. The texts are Arabic; open the Islamic tab to read them." }], chips: EN_CHIPS };
@@ -1983,10 +2030,55 @@
     if (qLang(text) !== "en") return respondAr(text);
     return Promise.resolve(enReply(text)).catch(function () { return enIntro(); });
   }
+  /* ------------------------------------------- أسئلة العدّ عن قسم
+     «كام عقار» / «كام متجر» / «كام شقة للبيع» لازم تروح للفهرس اللي فيه الرقم،
+     والرقم بيتقري من counts.json بالحرف — مفيش رقم مكتوب في الكود. */
+  var COUNT_SPECS = [
+    { re: /(^|\s)(ال)?(عقار|عقارات|عقاري)(\s|$)|(اعلان|اعلانات) عقاري/, key: "apts", unit: "إعلان عقاري", small: "إعلانات عقارية", tab: "apts", chip: "روح للعقارات" },
+    { re: /(^|\s)(ال)?(شقه|شقق)(\s|$)/, key: "apts_by_kind.apartment", unit: "شقة", small: "شقق", tab: "apts", chip: "روح للعقارات" },
+    { re: /(^|\s)(ال)?(متجر|متاجر)(\s|$)/, key: "stores", unit: "متجر", small: "متاجر", tab: "offers", chip: "العروض" },
+    { re: /(^|\s)(ال)?(وظايف حكوميه|وظائف حكوميه)(\s|$)/, key: "govjobs", unit: "وظيفة حكومية", small: "وظايف حكومية", tab: "govjobs", chip: "وظايف حكومية" },
+    { re: /(^|\s)(ال)?(وظيفه|وظايف|وظائف)(\s|$)/, key: "jobs", unit: "وظيفة", small: "وظايف", tab: "jobs", chip: "الوظايف" },
+    { re: /(^|\s)(ال)?(دوا|دواء|ادويه)(\s|$)/, key: "med", unit: "دواء", small: "أدوية", tab: "med", chip: "الأدوية" },
+    { re: /(^|\s)(ال)?(قناه|قنوات)(\s|$)/, key: "tv", unit: "قناة", small: "قنوات", tab: "tv", chip: "القنوات" },
+    { re: /(^|\s)(ال)?(صف|صفوف)(\s|$)/, key: "offers_rows", unit: "صف في فهرس العروض", small: "صفوف", tab: "offers", chip: "العروض" },
+    { re: /(^|\s)(ال)?(عرض|عروض)(\s|$)/, key: "offers", unit: "صنف في العروض", small: "أصناف", tab: "offers", chip: "العروض" },
+    { re: /(تبرع|تبرعات)/, key: "donations", unit: "حالة تبرع", small: "حالات تبرع", tab: "donations", chip: "التبرعات" }
+  ];
+  /* سؤال عدّ بس: فيه كام/كم/عدد + اسم قسم. «كام صنف ملابس» مش هنا — ده مسار التصنيفات */
+  function countSpec(n) {
+    if (!/(^|\s)(كام|كم|عدد|اجمالي)(\s|$)/.test(n)) return null;
+    if (/(صنف|قطعه|منتج)/.test(n)) return null;
+    /* «كام شقة في المطرية» مش سؤال عن إجمالي الموقع — ده إعلانات المنطقة، نسيبها لمسار العقارات */
+    if (/(^|\s)(ال)?(شقه|شقق|عقار|عقارات|عقاري)(\s|$)/.test(n)) {
+      if (parseAreaNamed(n) || parseArea(n)) return null;
+    }
+    if (/(^|\s)(ال)?(شقه|شقق)(\s|$)/.test(n)) {
+      if (/(للبيع|بيع|تمليك)/.test(n)) return { key: "apts_by_deal.sale", unit: "إعلان بيع", small: "إعلانات بيع", tab: "apts", chip: "روح للعقارات" };
+      if (/(للايجار|ايجار)/.test(n)) return { key: "apts_by_deal.rent", unit: "إعلان إيجار", small: "إعلانات إيجار", tab: "apts", chip: "روح للعقارات" };
+    }
+    for (var i = 0; i < COUNT_SPECS.length; i++) if (COUNT_SPECS[i].re.test(n)) return COUNT_SPECS[i];
+    return null;
+  }
+  function countReply(spec) {
+    return loadCivic().catch(function () { return null; }).then(function (c) {
+      var counts = (c && c.counts) || COUNTS || {};
+      var v = counts, ks = spec.key.split(".");
+      for (var i = 0; i < ks.length; i++) { v = (v == null) ? null : v[ks[i]]; }
+      if (v == null || isNaN(v)) return { blocks: [{ t: "p", v: "مش متاح دلوقتي." }, { t: "chips", v: ["إيه الموقع ده؟"] }] };
+      var n = +v;
+      /* أقل من ١١ بالكلام: الرقم الصغير في الخط ده بيتقري زي صفر */
+      var txt = (n > 10) ? ("عندنا " + fmt(n) + " " + spec.unit + " دلوقتي.")
+                         : ("عندنا " + wordNumF(n) + " " + (spec.small || spec.unit) + " دلوقتي.");
+      return { blocks: [{ t: "p", v: txt }, { t: "chips", v: [spec.chip, "إيه الموقع ده؟"] }] };
+    });
+  }
   function respondAr(text) {
     var t = String(text || "").trim(), n = norm(t);
     if (!t) return Promise.resolve({ blocks: [] });
     var pz = psychGate(t); if (pz) return pz;
+    /* سؤال عدّ عن قسم: الرقم من counts.json مباشرة، قبل أي بحث في العروض */
+    var cs = countSpec(n); if (cs) return countReply(cs);
 
     if (/^(لا|لأ|لاء)\b/.test(n) && t.length < 22) return Promise.resolve({ blocks: [{ t: "p", v: "ماشي. تحب نبدأ بإيه؟" }, { t: "chips", v: ["عروض", "عقارات", "وظايف", "إيه الموقع ده؟"] }] });
     if (/^(روح|افتح|شوف) (للعروض|العروض)/.test(n)) {
@@ -2005,7 +2097,7 @@
       var tab = /وظايف|وظائف/.test(n) ? "jobs" : /مبادر/.test(n) ? "initiatives" : /كورس/.test(n) ? "courses" : "govsvc";
       return Promise.resolve({ action: { kind: "tab", tab: tab }, blocks: [{ t: "p", v: "فتحتلك تاب «" + TAB_NAMES[tab] + "»." }] });
     }
-    if (/^ضيف منطقه تانيه|^ضيف منطقة تانية/.test(n)) return Promise.resolve({ ask: "areaname", p: "اسم المنطقة الجديدة إيه؟", chips: ["التجمع الخامس", "الشيخ زايد", "العاصمة الإدارية"] });
+    if (/^ضيف منطقه تانيه|^ضيف منطقة تانية/.test(n)) return Promise.resolve({ ask: "areaname", blocks: [{ t: "p", v: "اسم المنطقة الجديدة إيه؟" }], chips: ["التجمع الخامس", "الشيخ زايد", "العاصمة الإدارية"] });
     if (/^(ايه|إيه) اللي على الشاشه|^شوف الشاشه|^انت شايف ايه/.test(n)) return Promise.resolve(screenSummary());
     if (/^ازاي الموقع|^إزاي الموقع|الموقع بيشتغل/.test(n)) return Promise.resolve(aboutAnswer());
     if (/(اجازه|اجازات|عطله|اعياد رسميه|الأجازات الرسمية)/.test(n)) {
@@ -2067,7 +2159,7 @@
     if (intent === "offers_cat_one") return offersCatOneAnswer(t);
     if (intent === "clothes") return clothesAnswer();
     if (intent === "offers") {
-      if (!cleanQuery(t) && !prefs.lastOfferQ) return Promise.resolve({ ask: "product", p: "بتدور على إيه؟ اكتب اسم الصنف وأنا أدور في " + offersCountText() + " صنف.", chips: ["لبن", "زيت", "مرتبة", "منظفات", "شاحن"] });
+      if (!cleanQuery(t) && !prefs.lastOfferQ) return Promise.resolve({ ask: "product", blocks: [{ t: "p", v: "بتدور على إيه؟ اكتب اسم الصنف وأنا أدور في " + offersCountText() + " صنف." }], chips: ["لبن", "زيت", "مرتبة", "منظفات", "شاحن"] });
       S.intent = "offers";
       S.slots = { q: t, alt: cleanQuery(t), max: (parseBudget(t) || {}).max || null };
       return Promise.resolve(offersAnswer(t, S.slots));
