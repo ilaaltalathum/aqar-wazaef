@@ -2237,3 +2237,8 @@ html[data-home="1"] #adhSlot{display:none !important}
 /* 2026-12-30: شيب نوع بعدد صفر — يفضل في مكانه ومعطّل بدل ما يختفي ويتحرك الصف تحت الإصبع */
 #aptKindChips .chip.is-off{ opacity:.45; cursor:not-allowed; }
 #aptKindChips .chip.is-off:active{ transform:none; }
+
+/* 2026-12-30: حالات التبرعات — «محتاجة تأكيد» و«التبرع عبر مقر الجمعية» و«آخر تحقق» */
+.card.dnc .dnneed{ background:#fff4e5; border:1px solid #f0c48a; color:#7a4a00; border-radius:8px; padding:5px 8px; font-size:.78rem; font-weight:700; margin:4px 0; }
+.card.dnc .dnchk{ font-size:.74rem; opacity:.85; margin:2px 0; }
+.card.dnc .dnnor{ font-size:.78rem; background:#eef4ff; border:1px solid #b9cdf0; color:#1e3a6b; border-radius:8px; padding:5px 8px; margin:4px 0; }
