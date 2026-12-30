@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1442-f01b5e";
+  var BUILD = "2026-12-30-1443-399d38";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3915,7 +3915,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var g1=el("div","fgroup"); g1.appendChild(el("span","flabel","النوع"));
         [{k:"all",l:"الكل",e:"All",n:tot},{k:"gold",l:"ذهب",e:"Gold",n:totK.gold},{k:"diamond",l:"ألماس",e:"Diamond",n:totK.diamond},{k:"silver",l:"فضة",e:"Silver",n:totK.silver}].forEach(function(c){
           var b=el("button","chip"+(JWF.kind===c.k?" active":""),((window.__isEn&&window.__isEn())?(c.e||c.l):c.l)+" "+fmt(c.n));
-          b.type="button"; b.onclick=function(){ JWF.kind=c.k; JWF.shown=60; JWF.loading=c.l; try{ renderJewel(); }catch(e){} ensureJewelKind(c.k).then(function(){ JWF.loading=null; renderJewel(); }); }; g1.appendChild(b);
+          b.type="button"; b.onclick=function(){
+            if(c.k==="all"){
+              /* 2026-12-30: «الكل» في النوع كان بيصفّر النوع بس، فيفضل فلتر المحل شغّال والقايمة كلها تقفل على ٣٥.
+                 بقى يرجّع الزائر للعيّنة الكاملة (نوع + عيار + وزن + خصم + محل). */
+              JWF.kind="all"; JWF.karat="all"; JWF.wt="all"; JWF.disc="all"; JWF.shop="all";
+              JWF.shown=60; try{ renderJewel(); }catch(e){}
+              return;
+            }
+            JWF.kind=c.k; JWF.shown=60; JWF.loading=c.l; try{ renderJewel(); }catch(e){} ensureJewelKind(c.k).then(function(){ JWF.loading=null; renderJewel(); }); }; g1.appendChild(b);
         });
         chips.appendChild(g1);
         var g2=el("div","fgroup"); g2.appendChild(el("span","flabel",(window.__isEn&&window.__isEn())?"Karat":"العيار"));
