@@ -1,61 +1,61 @@
 {
- "as_of": "2026-12-30T23:23:00+02:00",
+ "as_of": "2026-12-31T01:25:00+02:00",
  "source": "iSagha",
  "source_url": "https://market.isagha.com/prices",
  "karat": {
   "14": {
    "buy": 3676.75,
    "sell": 3710.0,
-   "age_hours": 0.03,
+   "age_hours": 0.02,
    "source_note_ar": "iSagha · السعر ثابت من 18:20",
    "source_url": "https://market.isagha.com/prices",
    "price_changed_at": "2026-12-30T18:20:00+02:00",
-   "static_hours": 5.1,
-   "read_at": "2026-12-30T23:24:56+02:00",
+   "static_hours": 7.1,
+   "read_at": "2026-12-31T01:26:11+02:00",
    "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
   },
   "18": {
    "buy": 4727.25,
    "sell": 4770.0,
-   "age_hours": 0.03,
+   "age_hours": 0.02,
    "source_note_ar": "iSagha · السعر ثابت من 18:20",
    "source_url": "https://market.isagha.com/prices",
    "price_changed_at": "2026-12-30T18:20:00+02:00",
-   "static_hours": 5.1,
-   "read_at": "2026-12-30T23:24:56+02:00",
+   "static_hours": 7.1,
+   "read_at": "2026-12-31T01:26:11+02:00",
    "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
   },
   "21": {
    "buy": 5515.0,
    "sell": 5565.0,
-   "age_hours": 0.03,
+   "age_hours": 0.02,
    "source_note_ar": "iSagha · السعر ثابت من 18:20",
    "source_url": "https://market.isagha.com/prices",
    "price_changed_at": "2026-12-30T18:20:00+02:00",
-   "static_hours": 5.1,
-   "read_at": "2026-12-30T23:24:56+02:00",
+   "static_hours": 7.1,
+   "read_at": "2026-12-31T01:26:11+02:00",
    "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
   },
   "22": {
    "buy": 5777.5,
    "sell": 5830.0,
-   "age_hours": 0.03,
+   "age_hours": 0.02,
    "source_note_ar": "iSagha · السعر ثابت من 18:20",
    "source_url": "https://market.isagha.com/prices",
    "price_changed_at": "2026-12-30T18:20:00+02:00",
-   "static_hours": 5.1,
-   "read_at": "2026-12-30T23:24:56+02:00",
+   "static_hours": 7.1,
+   "read_at": "2026-12-31T01:26:11+02:00",
    "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
   },
   "24": {
    "buy": 6302.75,
    "sell": 6360.0,
-   "age_hours": 0.03,
+   "age_hours": 0.02,
    "source_note_ar": "iSagha · السعر ثابت من 18:20",
    "source_url": "https://market.isagha.com/prices",
    "price_changed_at": "2026-12-30T18:20:00+02:00",
-   "static_hours": 5.1,
-   "read_at": "2026-12-30T23:24:56+02:00",
+   "static_hours": 7.1,
+   "read_at": "2026-12-31T01:26:11+02:00",
    "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
   }
  },
@@ -64,45 +64,45 @@
   "sell": 44520.0,
   "source_url": "https://market.isagha.com/prices",
   "price_changed_at": "2026-12-30T18:20:00+02:00",
-  "static_hours": 5.1,
+  "static_hours": 7.1,
   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر",
   "source_note_ar": "iSagha · السعر ثابت من 18:20"
  },
  "ounce_usd": {
-  "buy": 3520.9,
-  "sell": 3521.24,
+  "buy": 3523.1,
+  "sell": 3523.7,
   "source_url": "https://market.isagha.com/prices",
-  "price_changed_at": "2026-12-30T23:23:00+02:00",
+  "price_changed_at": "2026-12-31T01:25:00+02:00",
   "static_hours": 0.0,
   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر",
-  "source_note_ar": "iSagha · السعر ثابت من 23:23"
+  "source_note_ar": "iSagha · السعر ثابت من 01:25"
  },
  "note": "شراء = سعر التاجر لما يشتري منك · بيع = سعر التاجر لما يبيع لك",
- "page_checked_at": "2026-12-30T23:24:52+02:00",
+ "page_checked_at": "2026-12-31T01:26:10+02:00",
  "second_source": {
   "name": "goldinegypt",
   "url": "https://www.goldinegypt.com/api/gold-prices",
   "karat21_sell": 5550,
   "karat24_sell": 6345,
-  "as_of": "2026-12-30T21:00:05.114Z",
+  "as_of": "2026-12-30T23:00:07.614Z",
   "note": "مصدر تاني للمقارنة بس — الرقم المنشور على الموقع من iSagha"
  },
  "sources": [
   {
    "name": "iSagha",
    "url": "https://market.isagha.com/prices",
-   "as_of": "2026-12-30T23:23:00+02:00",
+   "as_of": "2026-12-31T01:25:00+02:00",
    "karat21": 5565.0,
-   "age_hours": 0.03,
+   "age_hours": 0.02,
    "stuck_24h": false,
    "paused": false
   },
   {
    "name": "goldinegypt",
    "url": "https://www.goldinegypt.com/api/gold-prices",
-   "as_of": "2026-12-30T23:00:05+02:00",
+   "as_of": "2026-12-31T01:00:07+02:00",
    "karat21": 5550,
-   "age_hours": 0.41,
+   "age_hours": 0.43,
    "stuck_24h": false,
    "paused": false
   }
@@ -111,8 +111,8 @@
  "sources_diff_21": -15.0,
  "sources_conflict": false,
  "displayed_source": "iSagha",
- "page_updated_at": "2026-12-30T23:23:00+02:00",
- "age_hours": 0.03,
+ "page_updated_at": "2026-12-31T01:25:00+02:00",
+ "age_hours": 0.02,
  "is_stale": false,
  "stale_note_ar": null,
  "types": [
@@ -546,12 +546,12 @@
  ],
  "types_source": "iSagha marketplace listings",
  "types_source_url": "https://market.isagha.com/products?category=gold-bars",
- "types_read_at": "2026-12-30T23:24+02:00",
+ "types_read_at": "2026-12-31T01:26+02:00",
  "types_note": "كل نوع: عدد العروض المنشورة + أقل وأعلى سعر منشور (مش متوسط ومش محسوب من وزن)",
  "missing": [
   "lira: مفيش سعر منشور"
  ],
- "read_at": "2026-12-30T23:24:56+02:00",
- "has_stale_rate": false,
+ "read_at": "2026-12-31T01:26:11+02:00",
+ "has_stale_rate": true,
  "stale_warning": false
 }

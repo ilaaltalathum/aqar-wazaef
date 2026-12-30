@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-0122-4c167a";
+  var BUILD = "2026-12-31-0127-6aa1f9";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4136,8 +4136,22 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var totK={gold:0,diamond:0,silver:0}, tot=pool.length;
         pool.forEach(function(x){ var k=x.kind||x.type; if(totK[k]!==undefined) totK[k]++; });
         var catalogN=0; (meta2.shops||[]).forEach(function(s){ catalogN+=s.count||0; });
+        /* ٢٠٢٦-١٢-٣١: الشرائح كانت بتعد الـpool المحمّل (٣٤٤) بينما الدوسة بتحمّل الكتالوج كامل من
+           jewelry/<shop>-<kind>.json ⇒ «ذهب ٢٣٧» وبعد الدوسة ٣٤٢٥. الرقم بقى من jewelMeta (counts لكل محل)
+           = الكتالوج، ونهائي في اللحظة اللي الزائر بيقراه. ولو الميتا لسه ما وصلتش نرجع للـpool زي الأول. */
+        var catK={gold:0,diamond:0,silver:0}, hasCat=false;
+        (meta2.shops||[]).forEach(function(s){
+          if(!s) return;
+          var cc=s.counts||s.kinds||null; if(!cc) return;
+          hasCat=true;
+          Object.keys(cc).forEach(function(k){ if(catK[k]!==undefined) catK[k]+=(Number(cc[k])||0); });
+        });
+        var kindN=function(k){
+          if(hasCat && catalogN>0) return (k==="all")?catalogN:(catK[k]||0);
+          return (k==="all")?tot:(totK[k]||0);
+        };
         var g1=el("div","fgroup"); g1.appendChild(el("span","flabel","النوع"));
-        [{k:"all",l:"الكل",e:"All",n:tot},{k:"gold",l:"ذهب",e:"Gold",n:totK.gold},{k:"diamond",l:"ألماس",e:"Diamond",n:totK.diamond},{k:"silver",l:"فضة",e:"Silver",n:totK.silver}].forEach(function(c){
+        [{k:"all",l:"الكل",e:"All",n:kindN("all")},{k:"gold",l:"ذهب",e:"Gold",n:kindN("gold")},{k:"diamond",l:"ألماس",e:"Diamond",n:kindN("diamond")},{k:"silver",l:"فضة",e:"Silver",n:kindN("silver")}].forEach(function(c){
           var b=el("button","chip"+(JWF.kind===c.k?" active":""),((window.__isEn&&window.__isEn())?(c.e||c.l):c.l)+" "+fmt(c.n));
           b.type="button"; b.onclick=function(){
             if(c.k==="all"){

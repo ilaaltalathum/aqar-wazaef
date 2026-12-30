@@ -2253,3 +2253,9 @@ html[data-home="1"] #adhSlot{display:none !important}
 #panel-apts .apt-skel{ height:224px; border-radius:16px; margin:10px 0; background:linear-gradient(90deg,#e9eee9 25%,#f6f8f5 37%,#e9eee9 63%); background-size:400% 100%; animation:aptSkel 1.2s ease-in-out infinite; }
 @keyframes aptSkel{ 0%{background-position:100% 50%} 100%{background-position:0 50%} }
 @media(prefers-reduced-motion:reduce){ #panel-apts .apt-skel{ animation:none; } }
+  /* ٢٠٢٦-١٢-٣١: صف شرائح المشغولات كان بيتقفل في ٣٤px على الموبايل (scrollWidth ٤٥٤) —
+     الشيب مش ظاهرة ومش قابلة للدوس. نفس قواعد الأقسام التانية: عرض كامل + لف. */
+  #panel-jewel .filters > input{margin-bottom:0 !important;}
+  #jewelChips{width:100% !important;max-width:100% !important;flex-direction:column !important;gap:2px !important;min-width:0 !important;}
+  #jewelChips .fgroup{width:100% !important;max-width:100% !important;box-sizing:border-box !important;flex-wrap:wrap !important;overflow:visible !important;white-space:normal !important;min-width:0 !important;}
+  #jewelChips .fgroup .chip{white-space:nowrap !important;max-width:100% !important;min-height:44px !important;flex:0 0 auto !important;}
