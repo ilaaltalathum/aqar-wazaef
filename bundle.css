@@ -3424,12 +3424,3 @@ html[data-boot-tab] #swall{display:none !important}
 #swall .stile{min-height:154px}
 /* 2026-12-30: القياس على ١٢٨٠ كمان = ١٥٤px لكل شريحة، والحوش ٨١٠px. الحجز على كل المقاسات. */
 
-/* 2026-12-30 (بيلد قياس): لف صفوف الشيبس بدون أي حجز — بنقيس الارتفاع النهائي من اللايف
-   عبر ?dbg=1 (filtersH) وبعدها نحجز الرقم بالظبط في بيلد تاني. */
-@media (max-width:480px){
-  #panel-apts #aptDealChips,#panel-apts #aptKindChips,#panel-apts #areaChips{flex-wrap:wrap !important;overflow:visible !important;overflow-x:visible !important;row-gap:6px}
-  /* 2026-12-30: الارتفاع النهائي المقيس من اللايف على ٣٩٠ = ٥٨٤px (deal ٥٠ + kind ١٥٠ + area ١٤٨ + الباقي).
-     الـ٤٨٤ اللي حجزته قبل كده كان من قياس على صفحة شغّالة، مش من البيلد. */
-  #panel-apts .filters{min-height:584px !important}
-}
-
