@@ -329,7 +329,7 @@ h1.brand {
    (scrollHeight ٤٠ مقابل clientHeight ٣٠). بنوسّع السطر والكارت مع بعض.
    --------------------------------------------------------------------- */
 #swall .stile .scnt { line-height: 1.75; }
-body.wallmode #swall .stile { min-height: 154px; }
+body.wallmode #swall:not(.casc-wall) .stile { min-height: 154px; }
 #swall .stile { min-height: 124px; }
 
 /* زرار «اسألني» العايم: أصغر شوية على الموبايل + يختفي وانت نازل (JS في index.html) */
@@ -611,5 +611,5 @@ html[data-boot-tab] #swall{display:none !important}
 /* 2026-12-30: شرائح الأقسام (.stile) كان ارتفاعها من المحتوى (min-height 104) وبتكبر لما الرقم
    يجي أو سطر «في مصر · ١٨٥ دولة» يتزاد → صف كامل يكبر وكل اللي تحته يتحرك (إزاحة ٠٫٠٥٨).
    القياس على ٣٩٠: كل شريحة ١٥٤px — بنحجز النهائي من الأول. */
-#swall .stile{min-height:154px}
+#swall:not(.casc-wall) .stile{min-height:154px}   /* 2026-12-30: المدرّج بيحدد ارتفاعه بنفسه */
 /* 2026-12-30: القياس على ١٢٨٠ كمان = ١٥٤px لكل شريحة، والحوش ٨١٠px. الحجز على كل المقاسات. */

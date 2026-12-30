@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1823-773e90";
+  var BUILD = "2026-12-30-1831-f5b835";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6196,6 +6196,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(!j||typeof j!=="object") return;
       Object.keys(j).forEach(function(k){ COUNTS[k]=j[k]; });
       try{ if(typeof syncWallCounts==="function") syncWallCounts(); }catch(e){}
+      try{ if(typeof layoutWallCascade==="function") setTimeout(layoutWallCascade,60); }catch(e){}
       try{ if(state && state.tab==="apts") renderApts(); }catch(e){}
       try{ if(window.__syncWall) window.__syncWall(); }catch(e){}
       try{ if(typeof loadOffersMeta==="function") loadOffersMeta(); }catch(e){}
@@ -6203,6 +6204,32 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }catch(e){}
   try{ window.COUNTS=COUNTS; }catch(e){}
 
+  /* 2026-12-30: حيطة الأقسام بشكل «المدرّج» — عمود واحد، كل قسم بارتفاع حسب حجم محتواه */
+  function layoutWallCascade(){
+    var host=document.getElementById("swall"); if(!host) return;
+    var tiles=[].slice.call(host.querySelectorAll(".stile[data-skey]"));
+    if(!tiles.length) return;
+    function numOf(a){
+      var k=a.getAttribute("data-skey");
+      if(window.COUNTS && typeof COUNTS[k]==="number") return COUNTS[k];
+      var t=(a.querySelector(".scnt")||{}).textContent||"";
+      var m=String(t).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).match(/[0-9]+/);
+      return m?parseInt(m[0],10):0;
+    }
+    var nums=tiles.map(numOf), mx=Math.max.apply(null,nums.concat([0]));
+    tiles.forEach(function(a,i){
+      var n=nums[i], h=92;
+      if(mx>0){
+        if(n>=mx*0.45) h=152;          /* أكبر الأقسام: سطرين */
+        else if(n>=mx*0.12) h=116;     /* وسط */
+        else h=88;                     /* أصغر: سطر */
+      }
+      a.style.setProperty("--sh", h+"px");
+      a.classList.add("casc");
+    });
+    host.classList.add("casc-wall");
+  }
+  try{ window.AQ_WALL_CASCADE=layoutWallCascade; }catch(e){}
   function syncWallCounts(){
     var host=document.getElementById("swall"); if(!host) return;
     [].slice.call(host.querySelectorAll(".stile[data-skey]")).forEach(function(a){

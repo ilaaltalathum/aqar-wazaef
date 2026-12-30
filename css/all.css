@@ -166,7 +166,7 @@ main.wrap{min-height:calc(100vh - 58px);min-height:calc(100svh - 58px);display:b
   #aboutSite details{background:transparent !important;border:0 !important;padding:0 !important;text-align:center}
   #aboutSite summary{font-size:.8rem !important;color:var(--muted);font-weight:800}
   #aboutSite details[open]{background:var(--card) !important;border:1px solid var(--line) !important;padding:12px 16px !important;text-align:start;border-radius:14px}
-  body.wallmode #swall .stile{min-height:132px}
+  body.wallmode #swall:not(.casc-wall) .stile{min-height:132px}
   body.wallmode #swall .stile .snm{font-size:1.05rem}
   body.wallmode #swall .stile .scnt{font-size:1.7rem}
   #secbar .secnow{font-weight:900;font-size:.92rem;color:var(--ink);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline-end:6px}
@@ -732,7 +732,7 @@ main.wrap{min-height:calc(100vh - 58px);min-height:calc(100svh - 58px);display:b
   html[data-theme="dark"] .qseek::-moz-range-track{background:#38424f}
 
 /* 2026-12-28: ارتفاع البلاطة الساكنة = 154px زي اللي wallBuild بيطلعها (كانت 124 = فرق 390px في ارتفاع الحيط) */
-@media(max-width:520px){#swall .stile{min-height:154px}}
+@media(max-width:520px){#swall:not(.casc-wall) .stile{min-height:154px}}
 
 /* لاقيهالي — كل الـCSS في ملف واحد، بنفس ترتيب ظهوره في index.html */
 @media(max-width:767px){
@@ -2138,7 +2138,7 @@ header.top#hdr #hdrCompact .hc-search svg{stroke:currentColor}
 main.wrap{min-height:calc(100vh - 60px)}
 
 /* 2026-12-28: ارتفاع البلاطة ثابت (height مش min-height) — الحيط الساكن 1708 والباني 2098، والفرق 390px كان بيعمل إزاحة. القاعدة هنا لأن css/app.css بيتحمّل بعد app.css فبيكسب */
-@media(max-width:520px){#swall .stile{height:154px;min-height:154px}}
+@media(max-width:520px){#swall:not(.casc-wall) .stile{height:154px;min-height:154px}}
 #swall .stile .snm{font-size:13px;line-height:1.25}
 #swall .stile .scnt{font-size:11px}
 
@@ -2206,3 +2206,20 @@ html[data-theme="dark"] .tab .tc,html[data-theme="dark"] .tab span{color:inherit
 #hdrCompact .hdr-field .hdr-field-ph{color:#5b7a72}
 #hdrCompact .hdr-field .hdr-field-ico{stroke:#0a7c5a;opacity:.85}
 #hdrCompact .hdr-field .hdr-field-kbd{background:#eef4f2;color:#0a7c5a}
+
+/* 2026-12-30: حيطة الأقسام بشكل «المدرّج» — عمود واحد، البلاطة بارتفاع حسب حجم القسم */
+#swall.casc-wall{display:flex !important;flex-direction:column;gap:10px;grid-template-columns:none !important}
+#swall.casc-wall .stile{width:100%;min-height:var(--sh,96px);border-radius:18px;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+#swall.casc-wall .stile .sin{padding:12px 14px;width:100%}
+#swall.casc-wall .stile .snm{font-size:1.02rem;font-weight:900}
+#swall.casc-wall .stile .scnt{font-size:.92rem;font-weight:900;opacity:.95}
+@media(min-width:700px){
+  #swall.casc-wall{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;align-items:stretch}
+}
+
+/* 2026-12-30: المدرّج — الأيقونة في الركن والاسم تحتها، من غير تراكب */
+#swall.casc-wall .stile .sicow{position:absolute;top:10px;inset-inline-start:12px;opacity:.92;z-index:1}
+#swall.casc-wall .stile .sicow svg{width:26px;height:26px}
+#swall.casc-wall .stile .sin{padding:44px 14px 12px;width:100%;display:flex;flex-direction:column;gap:2px}
+#swall.casc-wall .stile .snm{line-height:1.2}
+#swall.casc-wall .stile .scnt{line-height:1.2}
