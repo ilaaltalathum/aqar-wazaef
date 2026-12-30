@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1332-a93a57";
+  var BUILD = "2026-12-30-1337-50145e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6488,32 +6488,32 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       _was.style.cssText="font-size:.78rem;font-weight:800;opacity:.65;text-decoration:line-through";
       row.appendChild(_was);
     }
-    /* 2026-12-30: السهم ما يظهرش من غير فترة واضحة على الكارت.
-       خلال ٣٠ يوم = النسبة · أقدم من كده = «أقل من آخر قراءة (شهر سنة)» بدون نسبة · من غير تاريخ = مفيش سهم. */
+    /* 2026-12-30: السهم بيقرا change_period من الداتا. فترة بتخلص خلال ٣٠ يوم = نسبة،
+       فترة أقدم = «أقل/أعلى من آخر قراءة (شهر ← شهر سنة)» بدون نسبة، مفيش فترة = مفيش سهم. */
     var _showArrow=!(isSA && String(it.change_precision||"")!=="2");
     if(_showArrow){
-      var _dir=(it.change==="up"||it.change==="down")?it.change:(function(){
-        var _a=Number(it.price), _b=Number(it.price_prev);
-        if(!isFinite(_a)||!isFinite(_b)||_a===_b||_b<=0) return null;
-        return _a>_b?"up":"down";
-      })();
-      var _cdt=it.change_date?new Date(it.change_date):null;
-      var _cok=_cdt&&!isNaN(_cdt.getTime());
-      var _days=_cok?((Date.now()-_cdt.getTime())/86400000):null;
-      var _mon=_cok?new Intl.DateTimeFormat((window.__isEn&&window.__isEn())?"en-GB":"ar-EG",{month:"long",year:"numeric"}).format(_cdt):null;
+      var _dir=(it.change==="up"||it.change==="down")?it.change:null;
+      var _per=String(it.change_period||"");
+      var _p2=_per.split("/");
+      var _st=_p2[0]||"", _en=_p2[1]||_per;
+      var _sd=_st?new Date(_st):null, _ed=_en?new Date(_en):null;
+      var _sok=_sd&&!isNaN(_sd.getTime()), _eok=_ed&&!isNaN(_ed.getTime());
+      var _recent=_eok && ((Date.now()-_ed.getTime())/86400000)<=30;
       var _enA=(window.__isEn&&window.__isEn());
-      var _arrowTxt=null, _cls="medchg";
-      if(_dir==="up"||_dir==="down"){
+      var _txt=null,_cls="medchg";
+      if(_dir){
         var _sym=_dir==="up"?"▲":"▼";
         if(_dir==="down") _cls="medchg down";
-        if(_days!=null && _days<=30 && it.change_pct!=null){
-          _arrowTxt=_sym+" "+medNum(Math.round(Math.abs(it.change_pct)),0)+"٪";
-        } else if(_mon){
-          _arrowTxt=_sym+" "+(_enA?("vs last reading ("+_mon+")"):("أقل من آخر قراءة ("+_mon+")"));
-          if(_dir==="up"&&!_enA) _arrowTxt=_sym+" أعلى من آخر قراءة ("+_mon+")";
+        if(_recent && it.change_pct!=null){
+          _txt=_sym+" "+medNum(Math.round(Math.abs(it.change_pct)),0)+"٪";
+        } else if(_eok){
+          var _mf=new Intl.DateTimeFormat(_enA?"en-GB":"ar-EG",{month:"long"});
+          var _yf=new Intl.DateTimeFormat(_enA?"en-GB":"ar-EG",{month:"long",year:"numeric"});
+          var _lbl=(_sok?(_mf.format(_sd)+" ← "+_yf.format(_ed)):_yf.format(_ed));
+          _txt=_sym+" "+(_enA?("vs last reading ("+_lbl+")"):((_dir==="down"?"أقل من آخر قراءة (":"أعلى من آخر قراءة (")+_lbl+")"));
         }
       }
-      if(_arrowTxt){ var _ce=el("span",_cls,_arrowTxt); _ce.setAttribute("data-raw",_arrowTxt); row.appendChild(_ce); }
+      if(_txt){ var _ce=el("span",_cls,_txt); _ce.setAttribute("data-raw",_txt); row.appendChild(_ce); }
     }
     if(it.rx) row.appendChild(el("span","medrx",(window.__isEn()?"Prescription":"روشتة")));
     info.appendChild(row);
