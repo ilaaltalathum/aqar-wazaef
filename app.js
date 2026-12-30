@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1521-95c789";
+  var BUILD = "2026-12-30-1526-4abecf";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3056,7 +3056,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     return m? (m[1]+"-"+m[2]+"-"+m[3]+"T"+m[4]+":"+m[5]+":00+02:00") : null;
   }
   function setStamp(){
-    var iso=buildStampISO();
+    /* 2026-12-30 (تعليمات المالك): «آخر تحديث للبيانات» = أحدث وقت في جدول الحالة نفسه،
+       مش وقت البناء. لو الجدول مش موجود، وقت البناء. */
+    var iso=null;
+    try{ var fs0=$("fstat"); if(fs0){ var dm=fs0.getAttribute("data-max"); if(dm) iso=dm; } }catch(e){}
+    if(!iso) iso=buildStampISO();
     var txt=(window.__isEn()?"Data last updated: ":"آخر تحديث للبيانات: ")+(iso?dateLabel(iso):"—");
     var st=$("stamp"); if(st){ st.textContent=txt; st.title=txt; }
     var fs=$("footStamp"); if(fs){ fs.textContent=txt; }

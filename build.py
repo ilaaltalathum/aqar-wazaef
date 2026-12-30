@@ -486,6 +486,8 @@ except Exception as _e:
     print('lq version stamp failed', _e)
 # (٠-ح) شريط «حالة البيانات» في الفوتر: ستاتيك وقت البيلد، من طوابع حقيقية من ملفات الداتا.
 # قاعدة: مصدر مالوش وقت حقيقي في الداتا = مفيش سطر ليه. ممنوع طابع متولّد أو مخترع.
+_FMAX_ISO = None
+_FMAX_TXT = None
 def _fstat_block():
     _AR = '٠١٢٣٤٥٦٧٨٩'
     _MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
@@ -523,6 +525,7 @@ def _fstat_block():
         ('الوظائف', 'data.json', 'jobs_updated'),
     ]
     _cache, _rows = {}, []
+    _maxts = None
     for _name, _path, _key in _srcs:
         if _path not in _cache:
             _cache[_path] = _load(_path)
@@ -538,8 +541,16 @@ def _fstat_block():
             _cls, _lbl = 'old', 'قديم'
         _when = _clock(_ts) if _ts.date() == now.date() else (_ar(_ts.day) + '/' + _ar('%02d' % _ts.month))
         _rows.append('<li><b>%s</b> <span class="fw">%s</span> <span class="st %s">%s</span></li>' % (_name, _when, _cls, _lbl))
+        if _maxts is None or _ts > _maxts:
+            _maxts = _ts
     if not _rows:
         return ''
+    # 2026-12-30 (تعليمات المالك): «آخر تحديث للبيانات» = أحدث وقت في الجدول نفسه (max)، مش وقت البناء.
+    # كان بيقول ٢:٠٦ م وجنبه «الأخبار ٣:١٥ م» — رقم بيكدب على نفسه.
+    global _FMAX_ISO, _FMAX_TXT
+    if _maxts is not None:
+        _FMAX_ISO = _maxts.isoformat(timespec='seconds')
+        _FMAX_TXT = '%s %s %s، %s' % (_ar(_maxts.day), _MON[_maxts.month - 1], _ar(_maxts.year), _clock(_maxts))
     return '\n      ' + '\n      '.join(_rows) + '\n    '
 # (٠-ط) ختم «آخر تحديث» ورقم النسخة ستاتيك وقت البيلد — ممنوع سطر فاضي «—» في الفوتر
 def _static_stamp():
@@ -565,6 +576,10 @@ try:
         _fb = _fstat_block()
         src2 = re.sub(r'<!--FSTAT-->.*?<!--/FSTAT-->', lambda m: '<!--FSTAT-->' + _fb + '<!--/FSTAT-->', src2, count=1, flags=re.S)
         print('BUILD fstat rows: %d' % (0 if not _fb else _fb.count('<li>')))
+        if _FMAX_ISO:
+            src2 = re.sub(r'(<ul class="fstat" id="fstat")', lambda m: m.group(1) + ' data-max="' + _FMAX_ISO + '"', src2, count=1)
+            src2 = re.sub(r'(<span id="stamp">)[^<]*(</span>)', lambda m: m.group(1) + 'آخر تحديث للبيانات: ' + _FMAX_TXT + m.group(2), src2, count=1)
+            print('BUILD stamp = max(source times) = ' + _FMAX_ISO)
 except Exception as _fe:
     print('WARN: fstat failed:', _fe)
 io.open('index.html','w',encoding='utf-8').write(src2)
