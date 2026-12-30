@@ -6,8 +6,8 @@
  "with_image": 9658,
  "with_price": 29408,
  "with_active": 24686,
- "changed": 0,
- "changed_dated": 0,
+ "changed": 10,
+ "changed_dated": 10,
  "changed_undated": 0,
  "groups": [
   {
@@ -286,7 +286,7 @@
    "short_label_ar": "سعر مسجّل من Chefaa",
    "short_label_en": "Recorded price from Chefaa",
    "date": "2026-12-30",
-   "count": 2808,
+   "count": 3154,
    "date_label_ar": "٣٠ ديسمبر ٢٠٢٦",
    "date_label_en": "30 Dec 2026"
   },
@@ -297,7 +297,7 @@
    "short_label_ar": "سعر مسجّل من Chefaa",
    "short_label_en": "Recorded price from Chefaa",
    "date": "2026-12-26",
-   "count": 2617,
+   "count": 2366,
    "date_label_ar": "٢٦ ديسمبر ٢٠٢٦",
    "date_label_en": "26 Dec 2026"
   },
@@ -319,7 +319,7 @@
    "short_label_ar": "سعر مسجّل من Chefaa",
    "short_label_en": "Recorded price from Chefaa",
    "date": "2026-12-27",
-   "count": 735,
+   "count": 640,
    "date_label_ar": "٢٧ ديسمبر ٢٠٢٦",
    "date_label_en": "27 Dec 2026"
   },
@@ -376,7 +376,7 @@
  "price_date_common_label_ar": "٣٠ أكتوبر ٢٠٢٦",
  "price_date_common_label_en": "30 Oct 2026",
  "crawl_started_at": "2026-12-29T17:56:36",
- "crawl_finished_at": "2026-12-30T13:31:26",
- "last_checked": "2026-12-30T13:31:26",
+ "crawl_finished_at": "2026-12-30T14:00:53",
+ "last_checked": "2026-12-30T14:00:53",
  "last_checked_note_ar": "آخر مرة اتقاس السعر فعليًا من صفحة المنتج (آخر صف اتقرأ)، مش وقت كتابة الملف."
 }
