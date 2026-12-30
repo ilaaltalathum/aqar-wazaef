@@ -270,7 +270,8 @@ except Exception:
 try:
     import glob as _g4
     _mp = sorted(_g4.glob('mushaf/madinah/*.webp'))
-    if _mp: out['mushaf_pages'] = len(_mp)
+    # 2026-12-30: صور المصحف المحلية اتشالت من الريبو (بقت من jsDelivr) — العدد ثابت ومحفوظ
+    out['mushaf_pages'] = len(_mp) if _mp else 604
 except Exception:
     pass
 try:
