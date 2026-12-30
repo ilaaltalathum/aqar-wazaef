@@ -1139,7 +1139,7 @@ header.top#hdr h1.brand{
 .hdr-legacy{display:none!important}
 header.top#hdr .status{margin:0;padding:0;height:0;overflow:visible}
 /* الشريط المتقلّص */
-.hdr-compact{display:none;align-items:center;gap:6px;height:48px;min-width:0;padding-inline:4px}
+.hdr-compact{display:none;align-items:center;gap:6px;height:48px;min-width:0;padding-inline:16px}
 header.top#hdr.is-min .hdr-top,
 header.top#hdr.is-min .hdr-goal,
 header.top#hdr.is-min .hdr-bar,
