@@ -155,13 +155,14 @@
       chip(T('ولادي','Kids'),TG('kids'),F.g==='kids',function(){F.g='kids';paint();}),
       chip(T('يونيسكس','Unisex'),TG('unisex'),F.g==='unisex',function(){F.g='unisex';paint();})
     ]);
-    group(host,T('الفئة','Category'),[
-      chip(T('الكل','All'),null,F.c==='all',function(){F.c='all';paint();}),
-      chip(T('ملابس','Clothes'),TC('clothes'),F.c==='clothes',function(){F.c='clothes';paint();}),
-      chip(T('أحذية','Shoes'),TC('shoes'),F.c==='shoes',function(){F.c='shoes';paint();}),
-      chip(T('شنط','Bags'),TC('bags'),F.c==='bags',function(){F.c='bags';paint();}),
-      chip(T('إكسسوارات','Accessories'),TC('accessories'),F.c==='accessories',function(){F.c='accessories';paint();})
-    ]);
+    /* ٢٠٢٦-١٢-٣١: فئة عددها صفر كانت بتتعرض («شنط · ٠») — تتشال. لو هي المختارة تفضل عشان الزائر يقدر يخرج منها. */
+    var _catChips=[chip(T('الكل','All'),null,F.c==='all',function(){F.c='all';paint();})];
+    [[T('ملابس','Clothes'),'clothes'],[T('أحذية','Shoes'),'shoes'],[T('شنط','Bags'),'bags'],[T('إكسسوارات','Accessories'),'accessories']].forEach(function(cc){
+      var _n=TC(cc[1]);
+      if((Number(_n)||0)<=0 && F.c!==cc[1]) return;
+      _catChips.push(chip(cc[0],_n,F.c===cc[1],function(){F.c=cc[1];paint();}));
+    });
+    group(host,T('الفئة','Category'),_catChips);
     var bchips=[chip(T('الكل','All'),null,F.b==='all',function(){F.b='all';paint();})];
     if(FEED.on&&DATA.brandTotals&&DATA.brandTotals.without_brand){
       bchips.push(chip(T('من غير براند','No brand'),DATA.brandTotals.without_brand,F.b==='none',function(){F.b='none';paint();}));
