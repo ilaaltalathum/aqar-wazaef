@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-2132-7e04cc";
+  var BUILD = "2026-12-30-2140-9e1378";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2810,7 +2810,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       el.hidden=false;
       /* 2026-12-30: صفر صف ظاهر مع مقام موجب = الداتا لسه بتوصل، مش «مفيش نتايج» */
       if(!rows){ el.textContent = (den!=null && den>0) ? ("بيتحمّل "+fmt(den)+" عرض…") : "مفيش نتايج"; return; }
-      el.textContent = fmt(cards)+" متجر · "+fmt(rows)+" من "+fmt(den==null?rows:den)+" عرض";
+      /* 2026-12-30 (توحيد العدّادات): قالب واحد في كل قسم — «بتشوف المعروض من المطابق نتيجة» */
+      /* 2026-12-30 (توحيد العدّادات): المعروض = كروت المتاجر اللي الزائر بيعدّها، والمطابق = صفوف العروض */
+      var _drawnCards=panel.querySelectorAll("article.card").length||cards;
+      el.textContent = (window.__isEn&&window.__isEn())
+        ? ("Showing "+fmt(_drawnCards)+" of "+fmt(rows)+" results")
+        : ("بتشوف "+fmt(_drawnCards)+" من "+fmt(rows)+" نتيجة");
     }catch(e){}
   }
   /* 2026-12-30: عدّاد العقارات بيتكتب من renderCounter (drawn/filtered/total) — countedLine كان بيكتب فوقه برقم الشيب */
