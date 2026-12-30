@@ -2297,6 +2297,22 @@ html[data-theme="dark"] #themeBtn{background:#1a2029 !important;color:#e6e8ea !i
 html[data-theme="dark"] .tab.active,html[data-theme="dark"] .tab.on{background:#2fb3a4 !important;color:#04211d !important}
 html[data-theme="dark"] .tab .tc,html[data-theme="dark"] .tab span{color:inherit !important}
 
+/* 2026-12-30: صندوق بحث ظاهر على الموبايل — سطر كامل تحت الأيقونات، وعدسة واحدة بس */
+.hc-fld{display:none}
+@media(max-width:640px){
+  header.top#hdr .hdr-compact{flex-wrap:wrap;height:auto;padding-bottom:8px;row-gap:6px}
+  header.top#hdr .hc-fld{display:flex;align-items:center;gap:8px;width:100%;flex:0 0 100%;height:42px;
+    padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.16);
+    color:#fff;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer}
+  header.top#hdr .hc-fld svg{width:17px;height:17px;flex:0 0 17px;stroke:currentColor}
+  header.top#hdr .hc-fld span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header.top#hdr .hc-search{display:none!important}
+  /* العنوان «الرئيسية» ما يتقصّش — اللي يتقصّر هو «الأقسام» */
+  header.top#hdr .hc-now{flex:0 0 auto;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none}
+  header.top#hdr .hc-back span{display:none}
+  header.top#hdr .hc-back{padding:0 8px}
+}
+
 
 /* ==== theme-studio.css ==== */
 /* ============================================================
