@@ -159,7 +159,7 @@
     var _catChips=[chip(T('الكل','All'),null,F.c==='all',function(){F.c='all';paint();})];
     [[T('ملابس','Clothes'),'clothes'],[T('أحذية','Shoes'),'shoes'],[T('شنط','Bags'),'bags'],[T('إكسسوارات','Accessories'),'accessories']].forEach(function(cc){
       var _n=TC(cc[1]);
-      if((Number(_n)||0)<=0 && F.c!==cc[1]) return;
+      if((Number(_n)||0)<=0) return;   /* قاعدة الأب: صفر = تتشال، مفيش استثناء */
       _catChips.push(chip(cc[0],_n,F.c===cc[1],function(){F.c=cc[1];paint();}));
     });
     group(host,T('الفئة','Category'),_catChips);
