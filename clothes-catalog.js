@@ -46,6 +46,17 @@
   var CO_EN={'أسود':'Black','أزرق':'Blue','بيج':'Beige','أخضر':'Green','رمادي':'Grey','أبيض':'White','بني':'Brown','أحمر':'Red','وردي':'Pink','بنفسجي':'Purple','كحلي':'Navy','برتقالي':'Orange','أصفر':'Yellow','ذهبي':'Gold','تركواز':'Turquoise','فضي':'Silver'};
   function coLabel(x){ return isEn()?(CO_EN[x]||x):x; }
   function isEn(){ return !!(window.__isEn&&window.__isEn()); }
+  /* 2026-12-30: كل كارت ملابس لازم يقول آخر تحقق. المصدر clothes/feed/index.json (as_of). */
+  var CC_M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var CC_ME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function ccAn(x){ return String(x).replace(/[0-9]/g,function(ch){ return '٠١٢٣٤٥٦٧٨٩'[+ch]; }); }
+  function ccDate(iso){
+    try{
+      var p=String(iso||'').split('-'); var y=+p[0], m=+p[1], d=+p[2];
+      if(!y||!m||!d||m>12) return '';
+      return isEn() ? (d+' '+CC_ME[m-1]+' '+y) : (ccAn(d)+' '+CC_M[m-1]+' '+ccAn(y));
+    }catch(e){ return ''; }
+  }
   function T(a,e){ return isEn()?e:a; }
   function fmt(n){
     try{
@@ -285,6 +296,9 @@
       c.appendChild(f);
       if(o.u){ var a=el('a','ccgo',T('شوف العرض ↗','See offer ↗')); a.href=o.u; a.target='_blank'; a.rel='noopener nofollow'; c.appendChild(a); }
       else { var na=el('div','ccno',T('موقع المتجر مش متاح دلوقتي','Store site unavailable right now')); c.appendChild(na); }
+      var _ck=ccDate((FEED.index&&FEED.index.as_of)||(DATA&&DATA.meta&&DATA.meta.as_of));
+      if(_ck){ var nk=el('div','ccd2',T('آخر تحقق: ','Last checked: ')+_ck);
+        nk.style.cssText='font-size:.72rem;color:#6b7280;font-weight:700;margin-top:2px'; c.appendChild(nk); }
       host.appendChild(c);
     });
     if(!list.length) host.appendChild(el('div','empty',T('مفيش عروض بالفلاتر دي','No offers match these filters')));
