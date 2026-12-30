@@ -211,6 +211,23 @@ window.__FAMS = [["all", "الكل"], ["home", "سكن وشغل"], ["shop", "ت�
      '<a class="dgo" href="#'+x.key+'">افتح القسم ‹</a></span>';
  }
  var a0=list(); state.sel=a0[0].key; renderFams(); render();
+ /* الأعداد من counts.json الحي وقت الفتح — واللي في الملف fallback */
+ function applyCounts(C){
+   if(!C||typeof C!=='object') return false;
+   var hit=0;
+   D.forEach(function(x){ var v=C[x.key]; if(typeof v==='number' && isFinite(v)){ x.n=v; hit++; } });
+   if(!hit) return false;
+   var a=list(); if(!a.some(function(x){return x.key===state.sel;})) state.sel=a[0].key;
+   renderFams(); render();
+   window.__COUNTS_SOURCE='live';
+   return true;
+ }
+ window.__applyCounts=applyCounts;
+ try{
+   fetch('../counts.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
+     .then(function(C){ if(!applyCounts(C)) window.__COUNTS_SOURCE='inline'; })
+     .catch(function(){ window.__COUNTS_SOURCE='inline'; });
+ }catch(e){ window.__COUNTS_SOURCE='inline'; }
 })();
 </script>
 
