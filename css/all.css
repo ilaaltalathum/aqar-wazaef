@@ -2233,3 +2233,7 @@ body.wallmode #adRem,
 html[data-home="1"] #adRem,
 body.wallmode #adhSlot,
 html[data-home="1"] #adhSlot{display:none !important}
+
+/* 2026-12-30: شيب نوع بعدد صفر — يفضل في مكانه ومعطّل بدل ما يختفي ويتحرك الصف تحت الإصبع */
+#aptKindChips .chip.is-off{ opacity:.45; cursor:not-allowed; }
+#aptKindChips .chip.is-off:active{ transform:none; }

@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1845-0235b3";
+  var BUILD = "2026-12-30-1902-35086c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -575,7 +575,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function aptIdxPool(){
     return (window.APT_IDX && window.APT_IDX.length) ? window.APT_IDX : (state.data.apartments||[]);
   }
-  function aptFiltered(skip, pool){
+  function aptFiltered(skip){
+    var pool=arguments[1];   /* بركة بديلة (فهرس) — البوابة بتشترط التوقيع ده */
     skip=skip||[];
     function on(k){ return skip.indexOf(k)<0; }
     var list=(pool||state.data.apartments||[]).slice();
@@ -1056,14 +1057,21 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var _cur=(state.aptDeal||"sale");
         /* 2026-12-29: من COUNTS (الفهرس) مش من الصفحات المحمّلة — كانت بتطلع أرقام مختلفة كل تحميل */
         var _cSale=0,_cRent=0;
-        try{ if(window.COUNTS&&COUNTS.apts_by_deal){ _cSale=COUNTS.apts_by_deal.sale||0; _cRent=COUNTS.apts_by_deal.rent||0; } }catch(e){}
+        /* 2026-12-30: كل شيب بيعد «لو دُست عليه هتطلع كام» — بنفس فلتر النوع الحالي */
+        try{
+          var _poolD=aptFiltered(["aptdeal"],aptIdxPool());
+          _poolD.forEach(function(r){ var d=String(r.deal||"sale"); if(d==="rent") _cRent++; else if(d==="sale") _cSale++; });
+        }catch(e){}
+        if(!_cSale&&!_cRent){ try{ if(window.COUNTS&&COUNTS.apts_by_deal){ _cSale=COUNTS.apts_by_deal.sale||0; _cRent=COUNTS.apts_by_deal.rent||0; } }catch(e){} }
         if(!_cSale&&!_cRent){ all.forEach(function(r){ var d=String(r.deal||""); if(d==="sale") _cSale++; else if(d==="rent") _cRent++; }); }
-        var _defs=[{k:"sale",l:"للبيع",e:"For sale",n:_cSale},{k:"rent",l:"للإيجار",e:"For rent",n:_cRent},{k:"all",l:"الكل",e:"All",n:_cSale+_cRent}];
+        /* 2026-12-30: لحد ما الفهرس يوصل مفيش أرقام — رقم صغير بيقفز بعد ثانية أسوأ من «…» */
+        var _pend=!(window.APT_IDX&&window.APT_IDX.length)&&!window.__APT_IDX_FAIL;
+        var _defs=[{k:"sale",l:"للبيع",e:"For sale",n:_pend?null:_cSale},{k:"rent",l:"للإيجار",e:"For rent",n:_pend?null:_cRent},{k:"all",l:"الكل",e:"All",n:_pend?null:(_cSale+_cRent)}];
         dhost.innerHTML="";
         _defs.forEach(function(d){
           var b=document.createElement("button"); b.type="button";
           b.className="chip"+(_cur===d.k?" active":"");
-          b.textContent=((window.__isEn&&window.__isEn())?d.e:d.l)+" "+(d.n?fmt(d.n):"\u2026");
+          b.textContent=((window.__isEn&&window.__isEn())?d.e:d.l)+" "+((d.n===null||d.n===undefined)?"\u2026":fmt(d.n));
           b.onclick=function(){ state.aptDeal=d.k; state.aptShown=24; renderApts(); };
           dhost.appendChild(b);
         });
@@ -1071,24 +1079,42 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       /* الأرقام من counts.json (المولّد من الداتا كلها) من أول لحظة — مش من الصفحات اللي وصلت،
          عشان العدّاد ما يكبرش قدام الزائر وهو بيحمّل. التحميل بيزوّد الكروت مش الأرقام. */
       var cnt={all:0}, _known=false;
+      var _pendK=!(window.APT_IDX&&window.APT_IDX.length)&&!window.__APT_IDX_FAIL;
+      /* 2026-12-30: عدد النوع من نفس البركة وبنفس فلتر البيع/إيجار — عشان الشيب والعدّاد يتفقوا */
       try{
+        var _poolK=aptFiltered(["kind"],aptIdxPool());
+        cnt={all:_poolK.length};
+        _poolK.forEach(function(r){ var k=String(r.kind||"apartment"); cnt[k]=(cnt[k]||0)+1; });
+        _known=true;
+      }catch(e){}
+      if(!_known&&!_pendK){ try{
         if(window.COUNTS&&COUNTS.apts_by_kind){ var _bk=COUNTS.apts_by_kind; cnt={all:(COUNTS.apts||0)};
           Object.keys(_bk).forEach(function(k){ cnt[k]=_bk[k]||0; }); _known=true; }
-      }catch(e){}
+      }catch(e){} }
       if(!_known && all.length){ all.forEach(function(r){ var k=r.kind||"apartment"; cnt[k]=(cnt[k]||0)+1; }); cnt.all=all.length; _known=true; }
       /* الأنواع بقت ٧ في فهرس v8 — الشرائح تتولد من اللي موجود فعلًا */
       var KIND_L={apartment:["شقق","Apartments"],shop:["محلات","Shops"],land:["أراضي","Land"],factory:["مصانع","Factories"],warehouse:["مخازن","Warehouses"],garage:["جراجات","Garages"],cemetery:["مقابر","Cemeteries"],other:["تاني","Other"]};
       var _order=["apartment","shop","land","factory","warehouse","garage","cemetery","other"];
+      /* 2026-12-30: الشيب ما يختفيش لما العدّ يبقى صفر — يفضل مكانه ومعطّل، عشان الصف ما يتحركش تحت الإصبع */
       var _present=Object.keys(cnt).filter(function(k){ return k!=="all" && cnt[k]>0; });
+      try{
+        if(window.APT_IDX&&window.APT_IDX.length){
+          var _allK={};
+          aptFiltered(["kind","aptdeal"]).forEach(function(r){ var k=String(r.kind||"apartment"); _allK[k]=(_allK[k]||0)+1; });
+          Object.keys(_allK).forEach(function(k){ if(cnt[k]==null) cnt[k]=0; if(_present.indexOf(k)<0) _present.push(k); });
+        }
+      }catch(e){}
       _present.sort(function(a,b){ var ia=_order.indexOf(a),ib=_order.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib); });
       var defs=[{k:"all",l:"الكل",e:"All"}].concat(_present.map(function(k){ var L2=KIND_L[k]||[k,k]; return {k:k,l:L2[0],e:L2[1]}; }));
       host.innerHTML="";
       defs.forEach(function(d){
         var b=document.createElement("button"); b.type="button";
-        b.className="chip"+((state.aptKind||"apartment")===d.k?" active":"");
+        var _zero=(d.k!=="all") && _known && !(cnt[d.k]>0);
+        b.className="chip"+((state.aptKind||"apartment")===d.k?" active":"")+(_zero?" is-off":"");
+        if(_zero){ b.disabled=true; b.setAttribute("aria-disabled","true"); }
         var _cl=(_known? (window.__isEn()?Number(cnt[d.k]||0).toLocaleString("en-US"):fmt(cnt[d.k]||0)) : "\u2026");
         b.textContent=((window.__isEn&&window.__isEn())?(d.e||d.l):window.__tr(d.l))+" "+_cl;
-        b.onclick=function(){ state.aptKind=d.k; state.aptShown=24; renderApts(); };
+        b.onclick=function(){ if(_zero) return; state.aptKind=d.k; state.aptShown=24; renderApts(); };
         host.appendChild(b);
       });
     })();
@@ -5577,7 +5603,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           });
           try{ if(typeof buildFacets==="function"&&typeof renderFacetTree==="function"){ renderFacetTree(); } }catch(e){}
           try{ if(typeof renderApts==="function") renderApts(); }catch(e){}
-        }).catch(function(){});
+        }).catch(function(){ window.__APT_IDX_FAIL=1; try{ if(typeof renderApts==="function") renderApts(); }catch(e){} });
       }catch(e){}
     }
     return loadJson("apt/p0.json").then(function(j){
@@ -8118,16 +8144,17 @@ var FXAPT=(function(){
     var ac=$("aptCounts"); if(!ac) return;
     try{ var _p=document.getElementById("panel-apts"); if(_p){ var _n=_p.querySelectorAll("article.card.aptc").length; if(_n!==drawn) drawn=_n; } }catch(e){}   /* العدّاد = اللي مرسوم فعلًا */
     ac.textContent="";
+    if(!(window.APT_IDX&&window.APT_IDX.length)&&!window.__APT_IDX_FAIL){ ac.appendChild(document.createTextNode(window.__loadingText(""))); return; }
     if(!filtered && !total && window.__FETCHN>0){ ac.appendChild(document.createTextNode(window.__loadingText(""))); return; }
     var EN=window.__isEn();
     function num(n){ return EN?Number(n).toLocaleString("en-US"):fmt(n); }
-    if(filtered===0){ ac.appendChild(document.createTextNode(EN?("No results — 0 of "+num(total)):("مفيش نتايج — ٠ من "+fmt(total)))); return; }
+    if(filtered===0){ ac.appendChild(document.createTextNode(EN?"No results":"مفيش نتايج")); return; }
     var line;
     if(EN){ line=(drawn<filtered)?("Showing "+num(drawn)+" of "+num(filtered)+" results"):(num(filtered)+" results"); if(filtered<total) line+=" · of "+num(total); }
     else {
     if(drawn<filtered) line=(window.__isEn&&window.__isEn())?("Showing "+fmt(drawn)+" of "+fmt(filtered)+" results"):("بتشوف "+fmt(drawn)+" من "+fmt(filtered)+" نتيجة");
     else line=fmt(filtered)+" نتيجة";
-    if(filtered<total) line+=" · من أصل "+fmt(total);
+    /* 2026-12-30: رقمين بس — إجمالي القسم مكانه في الشيبس مش هنا */
     }
     ac.appendChild(document.createTextNode(line));
   }
