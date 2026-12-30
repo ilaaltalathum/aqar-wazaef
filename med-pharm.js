@@ -7,10 +7,21 @@
   function T(a,e){ return isEn()?e:a; }
   function num(n){try{return Number(n).toLocaleString('ar-EG');}catch(e){return String(n);}}
   function recs(){ return (CUR&&CUR.records)||[]; }
+  /* ٢٠٢٦-١٢-٣٠: ترتيب مدن الصيدليات كان localeCompare('ar') خام ⇒ كل الأسماء اللاتينية
+     («10th District Nasr City» · «169 El Hegaz St.») بتطلع قبل العربي. مفتاح موحّد + العربي الأول. */
+  function phNorm(x){
+    return String(x==null?"":x)
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"")
+      .replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627")
+      .replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647")
+      .replace(/[\u200e\u200f\u202a-\u202e]/g,"")
+      .replace(/\s+/g," ").trim().toLowerCase();
+  }
+  function phIsAr(x){ return /[\u0600-\u06FF]/.test(String(x||"")); }
   function filtered(){
     var out=recs().filter(function(r){
       if(A1!=='all' && (r.admin1||'')!==A1) return false;
-      if(A2!=='all' && (r.city||'')!==A2) return false;
+      if(A2!=='all' && phNorm(r.city||'')!==phNorm(A2)) return false;
       if(H24 && r.open_24h!==true) return false;
       if(Q){ var q=Q.toLowerCase(); var n=((r.name||'')+' '+(r.name_en||'')).toLowerCase(); if(n.indexOf(q)<0) return false; }
       return true;
@@ -79,9 +90,16 @@
     var seen={}, cities=[];
     recs().forEach(function(r){
       if(A1!=='all' && (r.admin1||'')!==A1) return;
-      var c=String(r.city||'').trim(); if(!c||seen[c]) return; seen[c]=1; cities.push(c);
+      var c=String(r.city||'').trim(); if(!c) return;
+      var k=phNorm(c); if(!k) return;
+      if(seen[k]!==undefined){ if(!phIsAr(cities[seen[k]]) && phIsAr(c)) cities[seen[k]]=c; return; }
+      seen[k]=cities.length; cities.push(c);
     });
-    cities.sort(function(a,b){ return a.localeCompare(b,'ar'); });
+    cities.sort(function(a,b){
+      var aa=phIsAr(a), bb=phIsAr(b);
+      if(aa!==bb) return aa?-1:1;                 /* العربي الأول، اللاتيني بعده */
+      return phNorm(a).localeCompare(phNorm(b),'ar');
+    });
     cities.forEach(function(c){ var o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); });
     sel.value='all'; A2='all';
   }
