@@ -484,6 +484,86 @@ try:
         print('BUILD lq/index.html versioned')
 except Exception as _e:
     print('lq version stamp failed', _e)
+# (٠-ح) شريط «حالة البيانات» في الفوتر: ستاتيك وقت البيلد، من طوابع حقيقية من ملفات الداتا.
+# قاعدة: مصدر مالوش وقت حقيقي في الداتا = مفيش سطر ليه. ممنوع طابع متولّد أو مخترع.
+def _fstat_block():
+    _AR = '٠١٢٣٤٥٦٧٨٩'
+    _MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+    def _ar(v):
+        return ''.join(_AR[int(c)] if c.isdigit() else c for c in str(v))
+    def _load(p):
+        try:
+            return json.load(io.open(p, encoding='utf-8'))
+        except Exception:
+            return {}
+    def _parse(v):
+        if not isinstance(v, str) or not v.strip():
+            return None
+        try:
+            d = datetime.datetime.fromisoformat(v.strip())
+        except Exception:
+            try:
+                d = datetime.datetime.strptime(v.strip()[:10], '%Y-%m-%d')
+            except Exception:
+                return None
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=now.tzinfo)
+        return d.astimezone(now.tzinfo)
+    def _clock(d):
+        hh = (d.hour % 12) or 12
+        return _ar('%d:%02d' % (hh, d.minute)) + (' ص' if d.hour < 12 else ' م')
+    _srcs = [
+        ('الدهب', 'gold.json', 'as_of'),
+        ('الدولار', 'fx.json', 'as_of'),
+        ('الوقود', 'fuel.json', 'checked_at'),
+        ('الأخبار', 'ticker.json', 'generated_at'),
+        ('الأدوية', 'med/index.json', 'last_checked'),
+        ('الأحاديث', 'audio/hadith/bukhari/index.json', 'generated'),
+        ('الشقق', 'apt/index.json', 'generated_at'),
+        ('الوظائف', 'data.json', 'jobs_updated'),
+    ]
+    _cache, _rows = {}, []
+    for _name, _path, _key in _srcs:
+        if _path not in _cache:
+            _cache[_path] = _load(_path)
+        _ts = _parse(_cache[_path].get(_key))
+        if _ts is None:
+            continue
+        _age = max(0.0, (now - _ts).total_seconds() / 3600.0)
+        if _age <= 6:
+            _cls, _lbl = 'ok', 'محدّث'
+        elif _age <= 24:
+            _cls, _lbl = 'mid', 'متوسط'
+        else:
+            _cls, _lbl = 'old', 'قديم'
+        _when = _clock(_ts) if _ts.date() == now.date() else (_ar(_ts.day) + '/' + _ar('%02d' % _ts.month))
+        _rows.append('<li><b>%s</b> <span class="fw">%s</span> <span class="st %s">%s</span></li>' % (_name, _when, _cls, _lbl))
+    if not _rows:
+        return ''
+    return '\n      ' + '\n      '.join(_rows) + '\n    '
+# (٠-ط) ختم «آخر تحديث» ورقم النسخة ستاتيك وقت البيلد — ممنوع سطر فاضي «—» في الفوتر
+def _static_stamp():
+    _AR = '٠١٢٣٤٥٦٧٨٩'
+    _MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+    def _ar(v):
+        return ''.join(_AR[int(c)] if c.isdigit() else c for c in str(v))
+    _hh = (now.hour % 12) or 12
+    return 'آخر تحديث للبيانات: %s %s %s، %s:%s %s' % (
+        _ar(now.day), _MON[now.month - 1], _ar(now.year), _ar(_hh), _ar('%02d' % now.minute), 'ص' if now.hour < 12 else 'م')
+try:
+    if '__STAMP__' in src2:
+        src2 = src2.replace('__STAMP__', _static_stamp(), 1)
+    if '__BUILDTAG__' in src2:
+        src2 = src2.replace('__BUILDTAG__', build_id.split('-')[-1], 1)
+except Exception as _se:
+    print('WARN: static stamp failed:', _se)
+try:
+    if '<!--FSTAT-->' in src2:
+        _fb = _fstat_block()
+        src2 = re.sub(r'<!--FSTAT-->.*?<!--/FSTAT-->', lambda m: '<!--FSTAT-->' + _fb + '<!--/FSTAT-->', src2, count=1, flags=re.S)
+        print('BUILD fstat rows: %d' % (0 if not _fb else _fb.count('<li>')))
+except Exception as _fe:
+    print('WARN: fstat failed:', _fe)
 io.open('index.html','w',encoding='utf-8').write(src2)
 io.open('version.json','w',encoding='utf-8').write(json.dumps({
     'build_id': build_id, 'built_at': now.isoformat(timespec='seconds'), 'git_commit': commit or 'unknown'

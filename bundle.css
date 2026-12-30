@@ -1728,6 +1728,19 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .fnav{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;margin:0 0 8px}
 .fnav-b{min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer}
 .fnav-b:active{background:var(--chip)}
+/* شريط «حالة البيانات» — نصوص عريانة بفاصل رقيق، مفيش بوكسات. اللون مش لوحده: كلمة معاه */
+.fstat{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;margin:8px 0 2px;padding:8px 0 0;border-top:1px solid var(--line);font-size:.72rem;line-height:1.28;font-weight:700;color:var(--muted)}
+.fstat li{display:flex;align-items:baseline;gap:4px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fstat b{color:var(--ink);font-weight:800;flex:0 0 auto}
+.fstat .fw{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fstat .st{font-weight:800;flex:0 0 auto}
+.fstat .st.ok{color:#0e7a56}
+.fstat .st.mid{color:#96620a}
+.fstat .st.old{color:#6f7d80}
+html[data-theme="dark"] .fstat .st.ok{color:#57d3a3}
+html[data-theme="dark"] .fstat .st.mid{color:#e0ad4e}
+html[data-theme="dark"] .fstat .st.old{color:#9aa6aa}
+@media(min-width:900px){.fstat{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 18px;font-size:.76rem}}
 #fpSheet{position:fixed;inset:0;z-index:9760;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,20,18,.5)}
 #fpSheet[hidden]{display:none !important}
 #fpSheet .fp-panel{width:100%;max-width:520px;max-height:82vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#0f172a);border-radius:18px 18px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box}

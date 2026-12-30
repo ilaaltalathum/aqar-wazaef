@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1356-0b78a4";
+  var BUILD = "2026-12-30-1406-8450a8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2953,8 +2953,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function setChecked(ok, changed){
     var t=clockNow();
     var el2=$("checked");
-    if(!ok){ el2.textContent="فشل — بيحاول تاني"; el2.style.background="rgba(220,38,38,.5)"; return; }
-    el2.textContent = (window.__isEn()?"Updated · ":"تم التحديث · ")+"⁦"+t+"⁩"+(changed?"":(window.__isEn()?" · nothing new":" · مفيش جديد"));
+    if(!el2) return;
+    if(el2.hasAttribute("hidden")){ el2.removeAttribute("hidden"); }
+    if(!ok){ el2.textContent=" · فشل — بيحاول تاني"; el2.style.background="rgba(220,38,38,.5)"; return; }
+    el2.textContent = " · "+(window.__isEn()?"Updated · ":"تم التحديث · ")+"⁦"+t+"⁩"+(changed?"":(window.__isEn()?" · nothing new":" · مفيش جديد"));
     el2.style.background="rgba(255,255,255,.16)";
   }
   function renderResults(){
