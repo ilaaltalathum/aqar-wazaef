@@ -1494,7 +1494,10 @@ var FXHJ=(function(){
       });
   }
   function init(){
-    try{ baseSnap=loadSaved(); savedSnap=baseSnap; if(baseSnap) applySnap(baseSnap); }catch(e){ baseSnap=null; savedSnap=null; }
+    /* 2026-12-30 (السبب ٢): الفلتر المحفوظ ما بيرجعش لوحده عند التحميل — كان بيرجّع الشاشة
+       مفلترة قبل ما الزائر يلمس حاجة، والأرقام واللابل بيتغيّروا معاه. بيفضل متاح كاقتراح
+       («زي آخر مرة») والزائر يختار. */
+    try{ baseSnap=loadSaved(); savedSnap=null; }catch(e){ baseSnap=null; savedSnap=null; }
     try{ build(); }catch(e){}
     /* 2026-12-28: hajj.json (41 كيلو) ميتحمّلش غير لما القسم يتفتح */
     try{ if(!document.getElementById('panel-hajj').hidden) loadData(); }catch(e){}

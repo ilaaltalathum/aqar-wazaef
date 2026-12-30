@@ -2280,6 +2280,11 @@ body.wallmode #swall .stile .scnt{line-height:1.55}   /* 41px مطلوبة لل�
   body.wallmode #swall .stile .scnt.long{font-size:clamp(.85rem,3.8vw,1.25rem)}
 }
 
+/* 2026-12-30: ٢٦ قاعدة [hidden] في الموقع كلها scoped، فمفيش قاعدة عامة بتغطي عناصر
+   زي #hdListen (class .hd-list{display:grid}) → بتفضل مرسومة وبتاخد ٥٠٢٬١٤٧px.
+   القاعدة هنا لأن css/all.css من ضمن الـchunks اللي build.py بيجمّعها في bundle.css. */
+[hidden]{display:none !important}
+
 
 /* ==== theme-studio.css ==== */
 /* ============================================================
