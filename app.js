@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1053-70145e";
+  var BUILD = "2026-12-30-1057-abd130";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6794,11 +6794,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         return '<span style="display:block;line-height:1.55">'+x.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>';
       }).join("");
     }
-    /* 2026-12-30: تفريغ الشبكة قبل الرسم كان بيسيب ارتفاعها ٦px لحظة (قياس ١٥٨٥: ٠٫٣٢١).
-       بنحجز الارتفاع الحالي لحظة التبديل وبعدين بنفكّه. */
-    try{ box.__mh=box.offsetHeight; if(box.__mh>0){ box.style.minHeight=box.__mh+"px"; } }catch(e){}
     box.innerHTML="";
-    try{ requestAnimationFrame(function(){ requestAnimationFrame(function(){ try{ box.style.minHeight=""; }catch(e){} }); }); }catch(e){}
     if(!rows.length){ box.innerHTML='<div class="empty">مفيش نتايج'+(q?' لـ«'+q+'»':"")+' — جرّب كلمة تانية.</div>'; return; }
     if(q && !MED_LINKS && !MED_LINKS_P){
       MED_LINKS_P=fetch(medU("med/eg/medicines-links.json"),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
