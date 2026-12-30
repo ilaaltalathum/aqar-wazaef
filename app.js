@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1420-784c43";
+  var BUILD = "2026-12-30-1442-8b85bd";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2236,6 +2236,22 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     });
   }
   var CAT_KEYS={};
+  /* 2026-12-30: الفلتر كان بيشتغل على المتاجر المحمّلة بس، والعدّاد من الكتالوج كله —
+     ففئة زي «مخبوزات · ٧٥» كانت ترجع صفر لأن صفوفها في متجر لسه ما اتحمّلش.
+     offers/cat-stores.json (بيتولّد في البيلد) بيقول كل فئة في أنهي متاجر. */
+  var __CATS=null, __CATDONE={};
+  function ensureCatLoaded(cat){
+    if(!cat||cat==="all") return Promise.resolve();
+    if(__CATDONE[cat]) return Promise.resolve();
+    var get=__CATS?Promise.resolve(__CATS):loadJson("offers/cat-stores.json?v="+encodeURIComponent(BUILD)).then(function(m){ __CATS=m||{}; return __CATS; }).catch(function(){ __CATS={}; return __CATS; });
+    return get.then(function(m){
+      var keys=[cat].concat((CAT_KEYS&&CAT_KEYS[cat])||[]);
+      var names=[];
+      keys.forEach(function(k){ (m[k]||[]).forEach(function(n){ if(names.indexOf(n)<0) names.push(n); }); });
+      if(!names.length){ __CATDONE[cat]=true; return; }
+      return Promise.all(names.map(function(n){ try{ return ensureStoreFull(n); }catch(e){ return Promise.resolve(); } })).then(function(){ __CATDONE[cat]=true; });
+    });
+  }
   function catHit(cat,key){ if(!key||key==="all") return true; var arr=CAT_KEYS[key]; return arr? arr.indexOf(cat)>=0 : cat===key; }
   function renderCatChips(){
     var box=$("catChips"); if(!box) return;
@@ -2279,7 +2295,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       b.type="button"; b.appendChild(el("span","cnt",String(it.n)));
       b.onclick=function(){ state.cat=(it.k||"all");
         if((it.k||"all")==="all" && state.qo){ state.qo=""; try{ var qe1=$("qo"); if(qe1) qe1.value=""; }catch(e){} }   /* «كل الفئات» تمسح البحث كمان */
-        renderCatChips(); renderStores(); renderOffers(); };
+        renderCatChips();
+        var _go=function(){ renderStores(); renderOffers(); };
+        try{ ensureCatLoaded(state.cat).then(_go, _go); }catch(e){ _go(); } };
       box.appendChild(b);
     });
   }
@@ -2735,7 +2753,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       $("offersEmpty").hidden=true;
     } else {
       var catSel=(state.cat!=="all");
-      var catOk=function(o){ return !catSel || o.category===state.cat; };
+      /* 2026-12-30: كان بيقارن الاسم بالحرف بينما العدّاد بيستخدم catHit (قاموس الفئات) — فشريحة
+         «مخبوزات · ٧٥» كانت تعرض صفر. مسند واحد للعدّاد والعرض. */
+      var catOk=function(o){ return !catSel || catHit(o.category,state.cat); };
       var anyOffFilter=(state.pchOnly || catSel || (state.store&&state.store!=="all") || (state.discMin||0)>0 || (state.pmin!==null&&state.pmin!==undefined&&state.pmin!=="") || (state.pmax!==null&&state.pmax!==undefined&&state.pmax!=="") || (state.sinceDays||0)>0);
       /* شيب «اتغيّر سعره +١٠٪» — من غيره الـ٢٣٦ صف مش واصلين للزائر */
       (function(){
@@ -2757,6 +2777,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var dy=(state.sinceDays||0);
         if(dy>0){ var cut=Date.now()-dy*86400000; if(!(o.seen&&Date.parse(o.seen)>=cut)) return false; }
         if(typeof FXOFF!=="undefined" && !FXOFF.passOne(o)) return false;
+        /* 2026-12-30: فلاتر «مفيش لينك/بالصور/خصم» ما كانتش بتتطبّق على صفوف «طلبات»
+           — «مفيش لينك ١٣» كانت تعرض ٢٠ صف. */
+        try{ if(typeof passOne==="function" && !passOne(o)) return false; }catch(e){}
         return true;
       };
       var catTotal=0;
@@ -2870,7 +2893,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         rc.appendChild(rh);
         var rn=el("p","desc","دي أسعار من تطبيق طلبات اتشافتها في التاريخ المكتوب على كل صف — مش لحظية، ومش داخلة في «الأرخص» ولا السلة ولا المقارنة.");
         rn.style.webkitLineClamp="4"; rc.appendChild(rn);
-        var rlist=refs.filter(catOk);
+        /* 2026-12-30: صفوف «طلبات» كانت بتتضاف من غير فلتر — «مفيش لينك ١٣» كانت تعرض ٢٠ صف */
+        var rlist=refs.filter(catOk).filter(offPred);
         var per=24, pages=Math.max(1,Math.ceil(rlist.length/per));
         if(state.refPage>=pages) state.refPage=0;
         var from=state.refPage*per;
@@ -2895,7 +2919,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       ab.onclick=function(){ state.offAll=true; renderOffers(); };
       allc.appendChild(ab);
       box.appendChild(allc);
-      var drawnN=box.querySelectorAll(".offerrow").length;
+      /* 2026-12-30: كان بيعدّ صفوف كارت «طلبات» المرجعي كأنها من النتيجة — فطلع «بتشوف ٢٠ من ١٣».
+         عدّاد النتيجة للصفوف اللحظية بس، وكارت طلبات بيقول عدده بنفسه. */
+      var _refDrawn=box.querySelectorAll(".refcard .offerrow").length;
+      var drawnN=Math.max(0, box.querySelectorAll(".offerrow").length-_refDrawn);
       $("offersEmpty").hidden=catTotal>0;
       var oc2=$("offersCount");
       if(oc2){
