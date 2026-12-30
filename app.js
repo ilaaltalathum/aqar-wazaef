@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1956-c8fd00";
+  var BUILD = "2026-12-30-2000-d4a000";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1145,7 +1145,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     list=list.slice().sort(function(a,b){ return (RANK[a.status]===undefined?1:RANK[a.status])-(RANK[b.status]===undefined?1:RANK[b.status]); });
     list.sort(byCompleteness);
     var CAP=state.aptShown||24;
-    list.slice(0,CAP).forEach(function(r){box.appendChild(aptCard(r));});
+    /* 2026-12-30: كارت واحد بيرمي استثناء كان بيوقّع القايمة كلها ⇒ «بتشوف ٠ من ٢٩٥».
+       كل كارت في try/catch، ولو مفيش ولا كارت اترسم بنحط سكيلتون بدل قايمة فاضية. */
+    var _capList=list.slice(0,CAP), _drawnCards=0;
+    _capList.forEach(function(r){ try{ box.appendChild(aptCard(r)); _drawnCards++; }catch(e){ try{ console.warn("[apts] card skipped:",e&&e.message); }catch(_e){} } });
+    if(_capList.length && !_drawnCards){
+      for(var _sk=0;_sk<4;_sk++){ var _skd=document.createElement("div"); _skd.className="apt-skel"; box.appendChild(_skd); }
+    }
     if(list.length>CAP){
       var more=el("button","pbtn",(window.__isEn()?"Show more (+":"شوف المزيد (+")+fmt(Math.min(24,list.length-CAP))+")");
       more.type="button"; more.id="aptMoreBtn"; more.style.cssText="display:block;margin:10px auto 16px";
@@ -8167,6 +8173,8 @@ var FXAPT=(function(){
     try{ var _p=document.getElementById("panel-apts"); if(_p){ var _n=_p.querySelectorAll("article.card.aptc").length; if(_n!==drawn) drawn=_n; } }catch(e){}   /* العدّاد = اللي مرسوم فعلًا */
     ac.textContent="";
     if(!(window.APT_IDX&&window.APT_IDX.length)&&!window.__APT_IDX_FAIL){ ac.appendChild(document.createTextNode(window.__loadingText(""))); return; }
+    /* 2026-12-30: رقم بيوعد بقايمة فاضية أسوأ من تأخير نص ثانية — العدّاد يستنى الكروت */
+    if(drawn===0 && filtered>0){ ac.appendChild(document.createTextNode(window.__loadingText(""))); return; }
     if(!filtered && !total && window.__FETCHN>0){ ac.appendChild(document.createTextNode(window.__loadingText(""))); return; }
     var EN=window.__isEn();
     function num(n){ return EN?Number(n).toLocaleString("en-US"):fmt(n); }
