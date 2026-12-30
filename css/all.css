@@ -2223,3 +2223,13 @@ html[data-theme="dark"] .tab .tc,html[data-theme="dark"] .tab span{color:inherit
 #swall.casc-wall .stile .sin{padding:44px 14px 12px;width:100%;display:flex;flex-direction:column;gap:2px}
 #swall.casc-wall .stile .snm{line-height:1.2}
 #swall.casc-wall .stile .scnt{line-height:1.2}
+
+/* 2026-12-30: الوضع الليلي — الصور الفاتحة (خلفيتها بيضا) بتوهّج. تخفيت خفيف بدون لمس أي ملف صورة */
+html[data-theme="dark"] img:not([src*=".svg"]){filter:brightness(.86) contrast(1.02)}
+html[data-theme="dark"] .card img,html[data-theme="dark"] .aptcell img{border-radius:12px}
+
+/* 2026-12-30: شريحة «أذكار المساء» كانت تغطي أول بلاطة في حيطة الأقسام — تتخفي في وضع الأقسام بس */
+body.wallmode #adRem,
+html[data-home="1"] #adRem,
+body.wallmode #adhSlot,
+html[data-home="1"] #adhSlot{display:none !important}
