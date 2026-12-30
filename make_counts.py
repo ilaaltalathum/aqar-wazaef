@@ -107,10 +107,20 @@ for _pf in sorted(glob.glob('apt/p*.json')):
     _j = L(_pf) or {}
     _it = _j.get('items') if isinstance(_j, dict) else None
     if isinstance(_it, list): _ai += _it
+def _apt_sane(r):
+    # 2026-12-30: قاعدة الاستبعاد (سعر مستحيل) على كل أعداد العقارات — وإلا مجموع بيع+إيجار ما يساويش الإجمالي
+    try:
+        _p = float(r.get('price') or 0)
+    except Exception:
+        _p = 0
+    if not _p: return True
+    _d = str(r.get('deal') or '')
+    return not ((_d == 'sale' and _p >= 1000000000) or (_d == 'rent' and _p >= 5000000))
 if _ai:
+    _ai = [r for r in _ai if isinstance(r, dict) and _apt_sane(r)]
     _bk = {}
     for _r in _ai:
-        _k = (_r.get('kind') if isinstance(_r, dict) else None) or 'apartment'
+        _k = _r.get('kind') or 'apartment'
         _bk[_k] = _bk.get(_k, 0) + 1
     out['apts_by_kind'] = _bk
     out['apts'] = len(_ai)
@@ -276,14 +286,10 @@ try:
         for _r in _arows:
             _dd = str(_r.get('deal') or ''); _kk = str(_r.get('kind') or 'apartment')
             # نفس قاعدة الاستبعاد اللي في الواجهة: سعر مستحيل مايتعدّش
-            try:
-                _pp = float(_r.get('price') or 0)
-            except Exception:
-                _pp = 0
-            if _pp and ((_dd == 'sale' and _pp >= 1000000000) or (_dd == 'rent' and _pp >= 5000000)):
+            if not _apt_sane(_r):
                 continue
             _d[_dd] += 1; _dk[_dd + '|' + _kk] += 1
-        out['apts_total'] = len(_arows)
+        out['apts_total'] = sum(1 for _r in _arows if isinstance(_r, dict) and _apt_sane(_r))
         out['apts_by_deal'] = dict(_d)
         out['apts_by_deal_kind'] = dict(_dk)
 except Exception as _ae:
