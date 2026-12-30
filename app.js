@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-0127-6aa1f9";
+  var BUILD = "2026-12-31-0130-f8b0ca";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4197,7 +4197,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         });
         chips.appendChild(gs);
         var g5=el("div","fgroup"); g5.appendChild(el("span","flabel","المحل"));
-        var sa=el("button","chip"+(JWF.shop==="all"?" active":""),((window.__isEn&&window.__isEn())?"All shops ":"كل المحلات ")+fmt(tot));
+        /* ٢٠٢٦-١٢-٣١: «كل المحلات» كان بياخد عدد الـpool المحمّل (٣٤٤) جنب سطر بيقول ١٩٥٨٧ قطعة —
+           نفس عيب شرائح النوع. بقى إجمالي الكتالوج من jewelMeta. */
+        var sa=el("button","chip"+(JWF.shop==="all"?" active":""),((window.__isEn&&window.__isEn())?"All shops ":"كل المحلات ")+fmt((hasCat&&catalogN>0)?catalogN:tot));
         sa.type="button"; sa.onclick=function(){ JWF.shop="all"; JWF.shown=60; renderJewel(); }; g5.appendChild(sa);
         var shops=(meta2.shops||[]);
         var collapsed=shops.length>10 && !state.jwShopsOpen;
