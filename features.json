@@ -376,7 +376,7 @@
    "checks": [
     {
      "type": "filters_first",
-     "v": "clothes"
+     "v": "fashion"
     }
    ]
   },
