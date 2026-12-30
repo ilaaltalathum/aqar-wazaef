@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-0635-57fb28";
+  var BUILD = "2026-12-30-0640-a1380d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1035,7 +1035,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var pan=document.getElementById("panel-apts"); if(!pan) return;
         var fil=pan.querySelector(".filters")||pan;
         host=document.createElement("div"); host.id="aptKindChips";
-        host.style.cssText="display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding:0 0 6px;width:100%";
+        host.style.cssText="display:flex;gap:6px;flex-wrap:wrap;overflow:visible;padding:0 0 6px;width:100%";
         fil.insertBefore(host,fil.firstChild);
       }
       var all=(state.data&&state.data.apartments)||[];
@@ -1046,7 +1046,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           var pan2=document.getElementById("panel-apts"); if(!pan2) return;
           var fil2=pan2.querySelector(".filters")||pan2;
           dhost=document.createElement("div"); dhost.id="aptDealChips";
-          dhost.style.cssText="display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:0 0 6px;width:100%";
+          dhost.style.cssText="display:flex;gap:6px;flex-wrap:wrap;overflow:visible;padding:0 0 6px;width:100%";
           fil2.insertBefore(dhost, host);
         }
         var _cur=(state.aptDeal||"sale");
@@ -1184,9 +1184,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           else if(_dl!=="all") _scope=(_C.apts_by_deal||{})[_dl];
           else _scope=(_C.apts_by_kind||{})[_ak];
         }catch(e){}
+        var _fEl=document.querySelector("#panel-apts .filters"); var _fh=_fEl?Math.round(_fEl.getBoundingClientRect().height):0;
         var _d=$("aptDbg");
         if(!_d){ _d=document.createElement("div"); _d.id="aptDbg"; _d.style.cssText="display:none"; document.body.appendChild(_d); }
-        _d.textContent="total="+(_C.apts_total||"?")+" sale="+((_C.apts_by_deal||{}).sale||"?")+" rent="+((_C.apts_by_deal||{}).rent||"?")+" apt="+((_C.apts_by_kind||{}).apartment||"?")+" deal="+_dl+" kind="+_ak+" scope="+(_scope==null?"?":_scope)+" drawn="+document.querySelectorAll("#panel-apts .card.aptc").length+" list="+list.length;
+        _d.textContent="total="+(_C.apts_total||"?")+" sale="+((_C.apts_by_deal||{}).sale||"?")+" rent="+((_C.apts_by_deal||{}).rent||"?")+" apt="+((_C.apts_by_kind||{}).apartment||"?")+" deal="+_dl+" kind="+_ak+" scope="+(_scope==null?"?":_scope)+" drawn="+document.querySelectorAll("#panel-apts .card.aptc").length+" list="+list.length+" filtersH="+_fh;
       }
     }catch(e){}
     $("n-apts").textContent = "⁦("+fmt(list.length)+")⁩";
