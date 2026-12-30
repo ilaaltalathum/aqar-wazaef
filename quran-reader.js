@@ -64,12 +64,12 @@
   var EDITIONS = [
     {
       id: 'madinah',
-      ar: 'مصحف المدينة النبوية',
-      sub: 'مجمع الملك فهد · ٦٠٤ صفحة',
+      ar: 'مصحف المدينة النبوية — أبيض',
+      sub: 'مجمع الملك فهد · ٦٠٤ صفحة · خلفية بيضا',
       ok: true,
-      url: function (p) { return 'mushaf/madinah/' + p + '.webp'; },
-      alt: function (p) { return 'mushaf/madinah/' + p + '.webp'; },
-      src: 'صور صفحات مصحف المدينة النبوية (طبعة مجمع الملك فهد) — ١٢٠٠×١٩٤١'
+      url: function (p) { return 'https://cdn.jsdelivr.net/gh/AhmedElaaserAI/islamic-data-json@main/mushaf/madinah-pages/' + p + '.png'; },
+      alt: function (p) { return 'https://raw.githubusercontent.com/AhmedElaaserAI/islamic-data-json/main/mushaf/madinah-pages/' + p + '.png'; },
+      src: 'صور صفحات مصحف المدينة النبوية (طبعة مجمع الملك فهد) على خلفية بيضا — ١٢٠٠×١٩٤١'
     },
     {
       id: 'tajweed',

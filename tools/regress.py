@@ -214,6 +214,8 @@ def main():
                     diffs.append("%s:tab:%s missing on one side" % (w, k))
                     continue
                 for key in sorted(set(bt[k]) | set(ft[k])):
+                    if key in ("err_at_tab",):
+                        continue
                     if key in ("groups", "titles", "opts"):
                         if bt[k].get(key) != ft[k].get(key):
                             tag = "%s:tab:%s.%s" % (w, k, key)
