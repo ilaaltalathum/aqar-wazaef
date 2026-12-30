@@ -17,7 +17,7 @@
     try {
       var d = new Date(iso);
       if (isNaN(d)) return String(iso);
-      return d.toLocaleString((window.__isEn&&window.__isEn())?'en-GB':'ar-EG', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' });
+      return d.toLocaleString((window.__isEn&&window.__isEn())?'en-GB':'ar-EG', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short', year: 'numeric' });
     } catch (e) { return String(iso); }
   }
   function get(url) {

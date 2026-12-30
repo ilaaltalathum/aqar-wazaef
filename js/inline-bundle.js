@@ -608,7 +608,7 @@ performance.mark("iblk1_s");
     var res=(amt/pf)*pt;
     out.textContent=arNum(res,2)+" "+T;
     var _en=(window.__isEn&&window.__isEn());
-    var when=FXJ.as_of? new Date(FXJ.as_of).toLocaleString(_en?'en-GB':'ar-EG',{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}) : "—";
+    var when=FXJ.as_of? new Date(FXJ.as_of).toLocaleString(_en?'en-GB':'ar-EG',{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",year:"numeric"}) : "—";
     meta.innerHTML="";
     meta.appendChild(document.createTextNode(_en?("At the rate read "+when+" · Source: "):("بسعر قراءة "+when+" · المصدر: ")));
     var a=document.createElement("a"); a.href=FXJ.source_url||"https://open.er-api.com/v6/EGP"; a.target="_blank"; a.rel="noopener nofollow";
@@ -740,7 +740,7 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
       var d = new Date(iso);
       if (isNaN(d)) return String(iso);
       var _lc = (window.__isEn && window.__isEn()) ? 'en-GB' : 'ar-EG';
-      return d.toLocaleString(_lc, { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' });
+      return d.toLocaleString(_lc, { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short', year: 'numeric' });
     } catch (e) { return String(iso); }
   }
   function get(url) {

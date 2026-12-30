@@ -11,7 +11,7 @@
   function fmtDate(iso){
     try{ var d=new Date(iso); if(isNaN(d.getTime())) return '';
       var loc=isEn()?'en-GB':'ar-EG';
-      var f=new Intl.DateTimeFormat(loc,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'});
+      var f=new Intl.DateTimeFormat(loc,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'});
       return f.format(d);
     }catch(e){ return String(iso||'').slice(0,10); }
   }

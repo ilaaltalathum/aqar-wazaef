@@ -50,7 +50,6 @@
   "طعام الأطفال": 1,
   "shoes": 461,
   "clothes": 2379,
-  "فرع": 40,
   "accessories": 370
  },
  "offers_categories_merged": {
@@ -270,13 +269,6 @@
    "products": 42,
    "keys": [
     "أجهزة منزلية"
-   ]
-  },
-  "فرع": {
-   "rows": 40,
-   "products": 40,
-   "keys": [
-    "فرع"
    ]
   },
   "تونة": {

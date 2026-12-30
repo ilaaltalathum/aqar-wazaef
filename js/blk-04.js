@@ -266,8 +266,7 @@
     var hm=new Intl.DateTimeFormat(window.__isEn()?"en-GB":"ar-EG",{hour:"2-digit",minute:"2-digit",hour12:true}).format(d);
     if(sameDay(d,now)) return T("النهاردة ","Today ")+hm;
     if(sameDay(d,y)) return T("امبارح ","Yesterday ")+hm;
-    var dm=new Intl.DateTimeFormat(window.__isEn()?"en-GB":"ar-EG",{day:"numeric",month:"short"}).format(d);
-    if(d.getFullYear()!==now.getFullYear()) dm=dm+" "+new Intl.DateTimeFormat(window.__isEn()?"en-GB":"ar-EG",{year:"numeric"}).format(d);
+    var dm=new Intl.DateTimeFormat(window.__isEn()?"en-GB":"ar-EG",{day:"numeric",month:"short",year:"numeric"}).format(d);
     return dm+" · "+hm;
   }
 

@@ -45,11 +45,13 @@ if _oprods: out['offers'] = len(_oprods)
 out['offers_rows'] = len(sr)
 # فئات العروض بعددها من الكتالوج الكامل — الشرائح بتتبني منها، مش من الكروت المحمّلة
 _cats = {}
+# 2026-12-30: «فرع» اسم فرع متجر اتسجل كتصنيف (٤٠ صف) — مش قسم حقيقي، فمش بيتحسب قسم.
+_BRANCH_CATS = {'فرع', 'الفروع', 'فروع', 'فرع متجر', 'فرع المتجر', 'branches', 'branch', 'store branch'}
 for r in sr:
     c = None
     if isinstance(r, (list, tuple)) and len(r) > 2: c = r[2]
     elif isinstance(r, dict): c = r.get('category')
-    if c: _cats[str(c)] = _cats.get(str(c), 0) + 1
+    if c and str(c).strip() not in _BRANCH_CATS: _cats[str(c)] = _cats.get(str(c), 0) + 1
 if _cats: out['offers_categories'] = _cats
 # نسخة مدمجة: صفوف + منتجات مختلفة لكل تصنيف (المفتاحين بصيغتين = تصنيف واحد)
 if sr:

@@ -69,7 +69,7 @@
     if (!t) return '';
     var d = new Date(t.length === 10 ? t + 'T12:00:00' : t);
     if (isNaN(d)) return t;
-    return d.toLocaleDateString(AR, { day: 'numeric', month: 'short' });
+    return d.toLocaleDateString(AR, { day: 'numeric', month: 'short', year: 'numeric' });
   }
   function tKey(t) { return (t || '').slice(0, 10); }
 
