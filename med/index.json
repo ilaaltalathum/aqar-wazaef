@@ -6,7 +6,7 @@
    "currency": "EGP",
    "count": 29534,
    "file": "eg/medicines-index.json",
-   "updated_at": "2026-12-27",
+   "updated_at": "2026-12-30",
    "merged_duplicates": 4,
    "rows_before_merge": 29538
   },
@@ -21,11 +21,11 @@
    "rows_before_merge": 9220
   }
  ],
- "generated_at": "2026-12-27",
+ "generated_at": "2026-12-30",
  "last_checked": "2026-12-29T18:54:10+02:00",
  "last_checked_note_ar": "آخر مرة الأسعار اتفحصت فعليًا من مصدرها. بيتحدث كل ٣ ساعات حتى لو مفيش تغيير. مش تاريخ بناء الملفات.",
  "generated_at_note_ar": "آخر مرة ملفات الفهرس اتبنت (بتتغير بس لما يكون فيه تغيير حقيقي).",
- "changes_last_cycle": 0,
+ "changes_last_cycle": 9,
  "source_data_date": "2026-10-30",
  "source_data_date_note_ar": "آخر تاريخ اتغيرت فيه بيانات المصدر الأساسي (كوميت eg-drugs). المصدر متجمد من يومها.",
  "sources_dates": [

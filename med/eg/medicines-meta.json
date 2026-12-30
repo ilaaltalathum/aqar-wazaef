@@ -1,14 +1,14 @@
 {
  "country": "EG",
  "currency": "EGP",
- "generated_at": "2026-12-27",
+ "generated_at": "2026-12-30",
  "count": 29534,
- "with_image": 6769,
- "with_price": 29533,
+ "with_image": 9658,
+ "with_price": 29408,
  "with_active": 24686,
- "changed": 1,
- "changed_dated": 0,
- "changed_undated": 1,
+ "changed": 9,
+ "changed_dated": 9,
+ "changed_undated": 0,
  "groups": [
   {
    "key": "أخرى",
@@ -271,38 +271,68 @@
   {
    "key": "eg-drugs",
    "label": "كتالوج مجتمعي على GitHub (eg-drugs)",
-   "date": "2026-10-30",
-   "count": 22527,
    "label_en": "Community catalogue on GitHub (eg-drugs)",
    "short_label_ar": "كتالوج مجتمعي على GitHub",
-   "short_label_en": "Community catalogue on GitHub"
+   "short_label_en": "Community catalogue on GitHub",
+   "date": "2026-10-30",
+   "count": 22402,
+   "date_label_ar": "٣٠ أكتوبر ٢٠٢٦",
+   "date_label_en": "30 Oct 2026"
   },
   {
    "key": "chefaa",
    "label": "سعر مسجّل من Chefaa",
+   "label_en": "Recorded price from Chefaa",
+   "short_label_ar": "سعر مسجّل من Chefaa",
+   "short_label_en": "Recorded price from Chefaa",
+   "date": "2026-12-30",
+   "count": 2795,
+   "date_label_ar": "٣٠ ديسمبر ٢٠٢٦",
+   "date_label_en": "30 Dec 2026"
+  },
+  {
+   "key": "chefaa",
+   "label": "سعر مسجّل من Chefaa",
+   "label_en": "Recorded price from Chefaa",
+   "short_label_ar": "سعر مسجّل من Chefaa",
+   "short_label_en": "Recorded price from Chefaa",
    "date": "2026-12-26",
-   "count": 5429,
-   "label_en": "Recorded price from Chefaa",
-   "short_label_ar": "سعر مسجّل من Chefaa",
-   "short_label_en": "Recorded price from Chefaa"
+   "count": 2625,
+   "date_label_ar": "٢٦ ديسمبر ٢٠٢٦",
+   "date_label_en": "26 Dec 2026"
   },
   {
    "key": "chefaa",
    "label": "سعر مسجّل من Chefaa",
-   "date": "2026-12-27",
-   "count": 1540,
    "label_en": "Recorded price from Chefaa",
    "short_label_ar": "سعر مسجّل من Chefaa",
-   "short_label_en": "Recorded price from Chefaa"
+   "short_label_en": "Recorded price from Chefaa",
+   "date": "2026-12-29",
+   "count": 809,
+   "date_label_ar": "٢٩ ديسمبر ٢٠٢٦",
+   "date_label_en": "29 Dec 2026"
+  },
+  {
+   "key": "chefaa",
+   "label": "سعر مسجّل من Chefaa",
+   "label_en": "Recorded price from Chefaa",
+   "short_label_ar": "سعر مسجّل من Chefaa",
+   "short_label_en": "Recorded price from Chefaa",
+   "date": "2026-12-27",
+   "count": 740,
+   "date_label_ar": "٢٧ ديسمبر ٢٠٢٦",
+   "date_label_en": "27 Dec 2026"
   },
   {
    "key": "press",
    "label": "خفض معلن في تقرير صحفي، غير موثق مباشرة من EDA",
-   "date": "2026-12-25",
-   "count": 37,
    "label_en": "Announced cut in a press report, not directly verified by EDA",
    "short_label_ar": "تقرير صحفي",
-   "short_label_en": "Press report"
+   "short_label_en": "Press report",
+   "date": "2026-12-25",
+   "count": 37,
+   "date_label_ar": "٢٥ ديسمبر ٢٠٢٦",
+   "date_label_en": "25 Dec 2026"
   }
  ],
  "rows_before_merge": 29538,
@@ -313,7 +343,7 @@
  "price_recent_count": 6969,
  "price_dated_count": 29533,
  "price_recent_pct": 24,
- "price_date_recent_pct": 24,
+ "price_date_recent_pct": 23.7,
  "country_ar": "مصر",
  "with_current_price": 6969,
  "reported_only_price_count": 37,
@@ -338,7 +368,11 @@
   "policy_ar": "تعارض جرعة بين الاسم العربي والإنجليزي → الصنف مستبعد من أي مقارنة سعر لحد ما الاسم يتصلح من مصدر التسجيل.",
   "file": "name-conflicts-2026-12-27.csv"
  },
- "sources_line_ar": "كتالوج مجتمعي على GitHub (٢٢٥٢٧) · سعر مسجّل من Chefaa (٦٩٦٩) · تقرير صحفي (٣٧) — أسعار مسجّلة بمصادرها وتواريخها، مش لحظية.",
- "sources_line_en": "Community catalogue on GitHub (22527) · Recorded price from Chefaa (6969) · Press report (37) — recorded prices with their sources and dates, not live.",
- "sources_line_note_ar": "السطر ده متولّد من price_sources بالكود، مش مكتوب بالإيد. الأعداد بتتحدّث لوحدها لما الداتا تتغير."
+ "sources_line_ar": "كتالوج مجتمعي على GitHub (٢٢٤٠٢) · سعر مسجّل من Chefaa (٦٩٦٩) · تقرير صحفي (٣٧) — أسعار مسجّلة بمصادرها وتواريخها، مش لحظية.",
+ "sources_line_en": "Community catalogue on GitHub (22402) · Recorded price from Chefaa (6969) · Press report (37) — recorded prices with their sources and dates, not live.",
+ "sources_line_note_ar": "السطر ده متولّد من price_sources بالكود، مش مكتوب بالإيد. الأعداد بتتحدّث لوحدها لما الداتا تتغير.",
+ "price_date_min_label_ar": "٣٠ أكتوبر ٢٠٢٦",
+ "price_date_min_label_en": "30 Oct 2026",
+ "price_date_common_label_ar": "٣٠ أكتوبر ٢٠٢٦",
+ "price_date_common_label_en": "30 Oct 2026"
 }
