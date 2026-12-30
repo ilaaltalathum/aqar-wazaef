@@ -434,9 +434,9 @@
  "hajj": 170,
  "fav": 0,
  "donations": 746,
- "donations_verified": 591,
- "donations_needs_confirmation": 136,
- "donations_failed": 1,
+ "donations_verified": 600,
+ "donations_needs_confirmation": 137,
+ "donations_failed": 0,
  "donations_countries": 22,
  "donations_with_site": 569,
  "donations_site_down": 0,
@@ -470,7 +470,7 @@
   "sale|garage": 1
  },
  "as_of": "2026-12-30",
- "donations_no_online_route": 18,
+ "donations_no_online_route": 112,
  "by_country": {
   "السعودية": 161,
   "البحرين": 120,
@@ -496,17 +496,14 @@
   "جيبوتي": 12
  },
  "by_category": {
-  "orphans": 218,
-  "sharia": 1,
-  "assoc": 527
+  "orphans": 213,
+  "sharia": 31,
+  "assoc": 502
  },
  "by_method": {
-  "تحويل بنكي": 417,
-  "لينك": 267,
-  "التبرع عبر مقر الجمعية": 14,
-  "صفحة الجهة الرسمية": 4,
-  "إنستاباي": 3,
-  "فودافون كاش": 1,
-  "فوري": 1
+  "لينك": 459,
+  "التبرع عبر مقر الجمعية": 176,
+  "تحويل بنكي": 107,
+  "صفحة الجهة الرسمية": 4
  }
 }

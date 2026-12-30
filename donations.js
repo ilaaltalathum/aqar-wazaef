@@ -136,6 +136,8 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
       var _lbl=e.ns?T('صفحة الجهة الرسمية (IFRC)','Official society page (IFRC)'):T('صفحة الجهة ↗','Organisation page ↗');
       var a=el('a','dngo'+(e.ns?' dnifrc':''),_lbl); a.href=e.url; a.target='_blank'; a.rel='noopener nofollow'; c.appendChild(a); }
     else if(e.url){ c.appendChild(el('div','dndown', T('اللينك مش على نطاق الجهة — متستخدموش','Link is not on the organisation domain — do not use'))); }
+    else if(!e.nor){ /* 2026-12-30: أي جهة بلا url = مفيش لينك خالص — والنص بيبان بدل ما الكارت يفضل ساكت */
+      c.appendChild(el('div','dnnor', T('التبرع عبر مقر الجمعية — مفيش قناة أونلاين متحققة','Donate at the organisation\u2019s premises — no verified online channel'))); }
     else if(e.url===null){ c.appendChild(el('div','dndown', T('مفيش موقع معلن للجهة','No published website for this organisation'))); }
     else if(e.url_down){ c.appendChild(el('div','dndown', T('الموقع مش متاح','Site not available'))); }
     if(e.dok===false){ c.appendChild(el('div','dndown', T('الموقع مش متاح','Site not available'))); }
