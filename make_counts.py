@@ -300,5 +300,8 @@ except Exception as _ae:
 # 2026-12-30: الواجهة بتقرا COUNTS.offers بس (٦ مواضع في app.js + lq-chat.js). offers_products
 # كان مفتاح قديم بيترجع من _ref وبيتعارض مع offers — بيتشال.
 out.pop('offers_products', None)
+# 2026-12-30 (بيلد ٢): offers_verified رقم بلا تعريف ومفيش معادلة بتطلعه. الواجهة بقت بتقرا
+# offers_rows + offers_stores، فالسطر بيفضل ظاهر من غير «منها متحقق».
+out.pop('offers_verified', None)
 io.open('counts.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
 print(json.dumps(out, ensure_ascii=False))

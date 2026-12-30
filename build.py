@@ -9,6 +9,40 @@ elif os.path.isdir('.git'):
     try: commit = subprocess.check_output(['git','rev-parse','--short','HEAD']).decode().strip()
     except Exception: pass
 now = datetime.datetime.now().astimezone()
+# (٠-٠) شواردز الشقق — مفيش سكربت تاني بيعملها، وكانت بتتنسى فتخلي العدّاد مختلف عن الفهرس.
+def _write_apt_shards(per=280):
+    import glob as _g
+    if not os.path.exists('apt/index.json'):
+        return
+    _idx = json.load(io.open('apt/index.json', encoding='utf-8'))
+    _items = _idx.get('items') or []
+    if not _items:
+        return
+    def _key(r):
+        _d = str(r.get('deal') or ''); _k = str(r.get('kind') or 'apartment')
+        try:
+            _p = float(r.get('price') or 0)
+        except Exception:
+            _p = 0
+        if _d == 'sale' and _k == 'apartment': return (0, _p)
+        if _d == 'rent': return (1, _p)
+        return (2, _p)
+    _items = sorted(_items, key=_key)
+    _n = 0
+    for _i in range(0, len(_items), per):
+        _chunk = _items[_i:_i+per]
+        io.open('apt/p%d.json' % _n, 'w', encoding='utf-8').write(
+            json.dumps({'count': len(_chunk), 'items': _chunk}, ensure_ascii=False, separators=(',', ':')))
+        _n += 1
+    for _f in _g.glob('apt/p*.json'):
+        _b = os.path.basename(_f)[1:-5]
+        if _b.isdigit() and int(_b) >= _n:
+            os.remove(_f)
+    print('BUILD apt shards: %d shards, %d rows' % (_n, len(_items)))
+try:
+    _write_apt_shards()
+except Exception as _e0:
+    print('WARN: apt shards failed:', _e0)
 # (٠-أ) jobs.json هو مصدر الوظايف — لازم يتدمج في data.json قبل split_data (وإلا الموقع بيفضل على القديم)
 try:
     _jf = 'jobs.json'

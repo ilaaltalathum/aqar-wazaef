@@ -272,25 +272,37 @@
    "key": "eg-drugs",
    "label": "كتالوج مجتمعي على GitHub (eg-drugs)",
    "date": "2026-10-30",
-   "count": 22527
+   "count": 22527,
+   "label_en": "Community catalogue on GitHub (eg-drugs)",
+   "short_label_ar": "كتالوج مجتمعي على GitHub",
+   "short_label_en": "Community catalogue on GitHub"
   },
   {
    "key": "chefaa",
-   "label": "سعر السوق (Chefaa)",
+   "label": "سعر مسجّل من Chefaa",
    "date": "2026-12-26",
-   "count": 5429
+   "count": 5429,
+   "label_en": "Recorded price from Chefaa",
+   "short_label_ar": "سعر مسجّل من Chefaa",
+   "short_label_en": "Recorded price from Chefaa"
   },
   {
    "key": "chefaa",
-   "label": "سعر السوق (Chefaa)",
+   "label": "سعر مسجّل من Chefaa",
    "date": "2026-12-27",
-   "count": 1540
+   "count": 1540,
+   "label_en": "Recorded price from Chefaa",
+   "short_label_ar": "سعر مسجّل من Chefaa",
+   "short_label_en": "Recorded price from Chefaa"
   },
   {
    "key": "press",
    "label": "خفض معلن في تقرير صحفي، غير موثق مباشرة من EDA",
    "date": "2026-12-25",
-   "count": 37
+   "count": 37,
+   "label_en": "Announced cut in a press report, not directly verified by EDA",
+   "short_label_ar": "تقرير صحفي",
+   "short_label_en": "Press report"
   }
  ],
  "rows_before_merge": 29538,
@@ -325,5 +337,8 @@
   "flag": "name_conflict",
   "policy_ar": "تعارض جرعة بين الاسم العربي والإنجليزي → الصنف مستبعد من أي مقارنة سعر لحد ما الاسم يتصلح من مصدر التسجيل.",
   "file": "name-conflicts-2026-12-27.csv"
- }
+ },
+ "sources_line_ar": "كتالوج مجتمعي على GitHub (٢٢٥٢٧) · سعر مسجّل من Chefaa (٦٩٦٩) · تقرير صحفي (٣٧) — أسعار مسجّلة بمصادرها وتواريخها، مش لحظية.",
+ "sources_line_en": "Community catalogue on GitHub (22527) · Recorded price from Chefaa (6969) · Press report (37) — recorded prices with their sources and dates, not live.",
+ "sources_line_note_ar": "السطر ده متولّد من price_sources بالكود، مش مكتوب بالإيد. الأعداد بتتحدّث لوحدها لما الداتا تتغير."
 }
