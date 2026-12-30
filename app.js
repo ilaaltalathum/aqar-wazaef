@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1510-27de64";
+  var BUILD = "2026-12-30-1512-298bca";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2295,7 +2295,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     }));
     items.forEach(function(it){
       var b=el("button","chip"+(state.cat===it.k?" active":""),it.label);
-      b.type="button"; b.appendChild(el("span","cnt",String(it.n)));
+      b.type="button"; try{ b.setAttribute("data-count",String(it.n)); }catch(e){} b.appendChild(el("span","cnt",String(it.n)));
       b.onclick=function(){ state.cat=(it.k||"all");
         if((it.k||"all")==="all" && state.qo){ state.qo=""; try{ var qe1=$("qo"); if(qe1) qe1.value=""; }catch(e){} }   /* «كل الفئات» تمسح البحث كمان */
         renderCatChips();
@@ -2668,23 +2668,60 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   /* 2026-12-30: «X من Y» كانت بتطلب رقمين من مصدرين — والمقام كان دايمًا مختلف («٢٠ من ١٣»).
      بقى رقم واحد: عدد الكروت الظاهرة على الشاشة، من الـDOM بعد الرسم. مستحيل يعديه. */
-  function oneNumberCount(elId, panelId, sel, unit, excludeSel){
+  /* 2026-12-30: «X من Y» — البسط من الشاشة (كروت نتايج ظاهرة)، والمقام من data-count
+     على الشريحة النشطة اللي الزائر شايف رقمها. مفيش مصدر تالت. */
+  function _dcNum(el){ try{ var v=el&&el.getAttribute&&el.getAttribute("data-count"); if(v==null) return null; var n=parseInt(v,10); return isNaN(n)?null:n; }catch(e){ return null; } }
+  function _firstNum(el){
+    try{
+      var t=(el&&el.textContent||"");
+      var m=t.match(/[\u0660-\u0669\d][\u0660-\u0669\d\u066C\u060C,\.]*/);
+      if(!m) return null;
+      var raw=m[0].replace(/[\u066C\u060C,\.]/g,""), out="";
+      for(var i=0;i<raw.length;i++){ var c=raw[i]; out += (c>="\u0660"&&c<="\u0669")? String(c.charCodeAt(0)-0x0660) : c; }
+      var n=parseInt(out,10); return isNaN(n)? null : n;
+    }catch(e){ return null; }
+  }
+  function _lastNum(el){
+    try{
+      var t=(el&&el.textContent||"");
+      var m=t.match(/[\u0660-\u0669\d][\u0660-\u0669\d\u066C\u060C,\.]*/g);
+      if(!m||!m.length) return null;
+      var raw=m[m.length-1].replace(/[\u066C\u060C,\.]/g,""), out="";
+      for(var i=0;i<raw.length;i++){ var c=raw[i]; out += (c>="\u0660"&&c<="\u0669")? String(c.charCodeAt(0)-0x0660) : c; }
+      var n=parseInt(out,10); return isNaN(n)? null : n;
+    }catch(e){ return null; }
+  }
+  function offersDen(){
+    try{
+      var panel=document.getElementById("panel-offers"); if(!panel) return null;
+      var sm=panel.querySelector(".fxc.active"); var a=_dcNum(sm); if(a!=null) return a;
+      var cats=panel.querySelectorAll(".chip.active");
+      for(var i=0;i<cats.length;i++){
+        var t=(cats[i].textContent||"").trim();
+        if(/^(كل الفئات|الكل)/.test(t)) continue;
+        var b=_dcNum(cats[i]); if(b!=null) return b;
+      }
+      var note=panel.querySelector(".fxc.ghost"); var c=_firstNum(note); if(c!=null) return c;
+    }catch(e){}
+    return null;
+  }
+  function countedLine(elId, panelId, sel, excludeSel, unit, denFn){
     try{
       var el=$(elId), panel=document.getElementById(panelId);
       if(!el||!panel) return;
       var n=panel.querySelectorAll(sel).length;
       if(excludeSel) n-=panel.querySelectorAll(excludeSel).length;
       if(n<0) n=0;
+      var den=null;
+      try{ if(typeof denFn==="function") den=denFn(); }catch(e){}
+      if(den==null){ var act=panel.querySelector(".chip.active, .fxc.active"); den=_dcNum(act); if(den==null) den=_lastNum(act); }
       el.hidden=false;
-      if(n){ el.textContent = fmt(n)+" "+unit; return; }
-      /* صفر كروت ومتاجر الفئة لسه بتتحمّل = «بيتحمّل…» مش «مفيش نتايج» */
-      var _loading=false;
-      try{ if(elId==="offersCount" && state.cat && state.cat!=="all"){ _loading = !((window.__CATDONE||{})[state.cat]); } }catch(e){}
-      el.textContent = _loading? "بيتحمّل…" : "مفيش نتايج";
+      if(n||den!=null){ el.textContent = fmt(n)+" من "+fmt(den==null?n:den)+" "+unit; }
+      else { el.textContent = "مفيش نتايج"; }
     }catch(e){}
   }
-  function syncOffersCount(){ oneNumberCount("offersCount","panel-offers",".offerrow:not([hidden])","عرض",".refcard .offerrow"); }
-  function syncAptCount(){ oneNumberCount("aptCounts","panel-apts","article.card","عرض"); }
+  function syncOffersCount(){ countedLine("offersCount","panel-offers",".offerrow:not([hidden])",".refcard .offerrow","نتيجة",offersDen); }
+  function syncAptCount(){ countedLine("aptCounts","panel-apts","article.card.aptc",null,"عرض",null); }
   var ALLP={rows:null,shown:120};
   function renderAllOffers(){
     var box=$("offers"); if(!box) return;
@@ -8745,6 +8782,7 @@ var FXOFF=(function(){
       var c=0; pool.forEach(function(o){ if(s.test(o)) c++; });
       if(!c) return; n++;
       var b=el("button","fxc"); b.type="button";
+      try{ b.setAttribute("data-count",String(c)); }catch(e){}
       b.appendChild(document.createTextNode(s.label+" ")); b.appendChild(el("span","n",fmt(c)));
       b.onclick=function(){ state.offSmart=state.offSmart||{}; state.offSmart[s.k]=true; renderOffers(); };
       host.appendChild(b);
