@@ -117,12 +117,21 @@
     barEl.innerHTML='<div class="adprog">'+T("خلّصت ","Done ")+n2s(done)+" "+T("من","of")+" "+n2s(arr.length)+'</div><button type="button" class="adrst" id="adRst">'+T("تصفير","Reset")+'</button>';
     var r=$("adRst"); if(r) r.onclick=function(e){ e.stopPropagation(); prog.c={}; saveProg(); render(); };
   }
+  /* 2026-12-30: تطبيع البحث في مكان واحد — البحث بقى شغال على تابات الأذكار كمان مش الأدعية بس */
+  function _adNq(x){ return String(x||"").toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"")
+    .replace(/[\u0623\u0625\u0622]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647")
+    .replace(/[^\u0621-\u064A0-9 ]+/g," ").replace(/\s+/g," ").trim(); }
   function renderList(){
     if(!listEl) return;
     var tab=st.tab, h="";
     if(tab==="m"||tab==="e"){
       var all=itemsOf(tab), arr=[];
-      for(var i=0;i<all.length;i++){ if(st.grp&&st.grp!=="all" && String(all[i].g||"")!==st.grp) continue; arr.push({i:i,it:all[i]}); }
+      var _q=(st.q||"").trim(); var _qn=_q?_adNq(_q):"";
+      for(var i=0;i<all.length;i++){ if(st.grp&&st.grp!=="all" && String(all[i].g||"")!==st.grp) continue;
+        if(_qn && _adNq(all[i].t+" "+(all[i].g||"")+" "+(all[i].r||"")).indexOf(_qn)<0) continue;
+        arr.push({i:i,it:all[i]}); }
+      if(_qn && !arr.length){ listEl.innerHTML='<div class="adempty">'+T("مفيش نتيجة للكلمة دي","No match")+'</div>'; return; }
       for(var k2=0;k2<arr.length;k2++) h+=cardHTML(tab,arr[k2].i,arr[k2].it,k2);
     } else {
       var _nq=function(x){ return String(x||"").toLowerCase()
@@ -186,13 +195,13 @@
   }
   function render(){
     renderTabs(); renderChips(); renderBar(st.tab); renderList();
-    if(qEl) qEl.style.display=(st.tab==="d")?"block":"none";
+    if(qEl) qEl.style.display="block";   /* 2026-12-30: البحث ظاهر على كل تابات الأذكار */
   }
   function setTab(t){
     st.tab=t;
     st.grp="all";
-    if(t!=="d") st.q="";
-    if(qEl) qEl.value="";
+    /* 2026-12-30: الكلمة بتفضل معاك بين التابات بدل ما تتمسح */
+    if(qEl) qEl.value=(st.q||"");
     render();
   }
   function openAdhkar(period){
