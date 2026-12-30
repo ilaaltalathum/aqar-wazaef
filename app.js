@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1512-298bca";
+  var BUILD = "2026-12-30-1515-bfb495";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2720,7 +2720,24 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       else { el.textContent = "مفيش نتايج"; }
     }catch(e){}
   }
-  function syncOffersCount(){ countedLine("offersCount","panel-offers",".offerrow:not([hidden])",".refcard .offerrow","نتيجة",offersDen); }
+  function syncOffersCount(){
+    /* 2026-12-30 (تعليمات المالك): الرقم يعد حاجة الزائر شايفها = كروت المتاجر اللي فيها نتايج،
+       وبعدها الصفوف الظاهرة مقابل رقم الشريحة. مفيش رقم مالوش أثر على الشاشة. */
+    try{
+      var panel=document.getElementById("panel-offers"); if(!panel) return;
+      var cards=Array.prototype.filter.call(panel.querySelectorAll("article.scard"),function(c){
+        return c.querySelector(".offerrow:not([hidden])");
+      }).length;
+      var rows=panel.querySelectorAll(".offerrow:not([hidden])").length-panel.querySelectorAll(".refcard .offerrow").length;
+      if(rows<0) rows=0;
+      var den=null; try{ den=offersDen(); }catch(e){}
+      var el=$("offersCount"); if(!el) return;
+      el.hidden=false;
+      /* 2026-12-30: صفر صف ظاهر مع مقام موجب = الداتا لسه بتوصل، مش «مفيش نتايج» */
+      if(!rows){ el.textContent = (den!=null && den>0) ? ("بيتحمّل "+fmt(den)+" عرض…") : "مفيش نتايج"; return; }
+      el.textContent = fmt(cards)+" متجر · "+fmt(rows)+" من "+fmt(den==null?rows:den)+" عرض";
+    }catch(e){}
+  }
   function syncAptCount(){ countedLine("aptCounts","panel-apts","article.card.aptc",null,"عرض",null); }
   var ALLP={rows:null,shown:120};
   function renderAllOffers(){
@@ -2913,6 +2930,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var shownCount=(state.store!=="all") ? Math.max(24, (state.offShow||24)+(window.__offShowExtra||0)) : (anyOffFilter?12:6)+(window.__offShowExtra||0);
         try{ window.__rd={mine:mine.length,shownCount:shownCount,offShow:state.offShow,store:state.store,anyOffFilter:!!anyOffFilter,allMine:allMine.length}; }catch(_){}
         var offs=mine.slice().sort(byCompleteness).sort(function(a,b){return (b.disc||0)-(a.disc||0);}).slice(0,shownCount);
+        /* 2026-12-30 (تعليمات المالك): كارت متجر من غير ولا نتيجة ظاهرة ما يبانش خالص —
+           «٠ من ١٢ عرض» أسوأ من إن الكارت يختفي. */
+        if(!st.placeholder && !refsOnly && !offs.length) return;
         /* 2026-12-29 (parent's rule): «N من M» is only honest when «المزيد» can reach M. It pages the loaded list,
            so it cannot — the badge describes what is drawn: «N صف». Cards that draw no rows carry no badge.
            Note: [hidden] loses to the .badge display rule, so hide with style. */
