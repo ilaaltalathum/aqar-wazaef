@@ -96,7 +96,10 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
         var row=el('div','dnmrow');
         row.appendChild(el('span','dnmt',m.t||''));
         row.appendChild(el('span','dnmv',String(m.v||'')));
-        var st=el('span','dnst',(m.st||'')); row.appendChild(st);
+        /* 2026-12-30: أكواد داخلية (no_online_route) كانت بتتطبع للزائر — بتتحول لعربي أو تتخفي */
+        var _STM={no_online_route:['مفيش قناة أونلاين','no online channel'],published:['منشور','published'],unverified:['غير متحقق','unverified']};
+        var _stt=m.st?(_STM[m.st]||null):null;
+        if(_stt){ var st=el('span','dnst',T(_stt[0],_stt[1])); row.appendChild(st); }
         if(m.bank||m.pr){ var sub=el('div','dnsub',[m.bank,m.pr,m.cur].filter(Boolean).join(' · ')); row.appendChild(sub); }
         var b=el('button','dncopy',T('نسخ','Copy')); b.type='button';
         b.setAttribute('aria-label',T('انسخ ','Copy ')+(m.t||''));
