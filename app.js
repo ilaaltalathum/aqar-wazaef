@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-2206-fbb6b8";
+  var BUILD = "2026-12-30-2211-c4c89a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5448,7 +5448,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     });
     TABTOTAL.cmp=list.length;
     var cc=$("cmpCount");
-    if(cc){ cc.hidden=false; var _sh=Math.min(state.cmpShown||12,list.length); cc.textContent=fmt(list.length)+" صنف"+(_sh<list.length?(" · بتشوف "+fmt(_sh)):"")+(mode==="check"?" · أسعار مختلفة جدًا":" · مرتب بالأرخص"); }
+    if(cc){ cc.hidden=false; var _sh=Math.min(state.cmpShown||12,list.length); cc.textContent=((window.__isEn&&window.__isEn())?("Showing "+fmt(_sh)+" of "+fmt(list.length)+" results"):("بتشوف "+fmt(_sh)+" من "+fmt(list.length)+" نتيجة"))+(mode==="check"?" · أسعار مختلفة جدًا":" · مرتب بالأرخص"); }
     var _isOk0=function(r){ return !!(r.verifiedPair && r.allFresh!==false); };
     var _nOk0=list.filter(_isOk0).length, _nRest0=list.length-_nOk0;
     var _fn=el("div","posted","كل أسعار "+fmt(_nOk0)+" صنف من النهاردة — و"+fmt(_nRest0)+" صنف فيه سعر أقدم من النهاردة، معروض بتاريخه، اتأكد قبل ما تمشي."); _fn.style.fontWeight="800"; box.appendChild(_fn);
