@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1843-e7800c";
+  var BUILD = "2026-12-30-1845-0235b3";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -571,10 +571,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     box.appendChild(add);
   }
 
-  function aptFiltered(skip){
+  /* 2026-12-30: فهرس فلترة خفيف لكل الـ٢٩٩٩ (apt-index.json) — العدّاد والشيبس يقرأوا منه، الكروت تفضل lazy */
+  function aptIdxPool(){
+    return (window.APT_IDX && window.APT_IDX.length) ? window.APT_IDX : (state.data.apartments||[]);
+  }
+  function aptFiltered(skip, pool){
     skip=skip||[];
     function on(k){ return skip.indexOf(k)<0; }
-    var list=(state.data.apartments||[]).slice();
+    var list=(pool||state.data.apartments||[]).slice();
     if(on("area")&&state.selectedAreas.length){ var _sel=state.selectedAreas.map(norm); list=list.filter(function(r){ return _sel.indexOf(norm(r.area))>=0; }); }
     if(on("sub")&&state.subAreas.length){ var _sb=state.subAreas.map(norm); list=list.filter(function(r){ var v=r.sub_area||r.zone; return v && _sb.indexOf(norm(v))>=0; }); }
     if(on("frooms")&&state.fRooms.length){ var _rm=state.fRooms.map(norm); list=list.filter(function(r){ return r.rooms!==null&&r.rooms!==undefined && _rm.indexOf(norm(r.rooms))>=0; }); }
@@ -901,7 +905,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   function cntOf(list, fn){ var n=0; list.forEach(function(r){ if(fn(r)) n++; }); return n; }
   function buildFacets(){
-    var base=aptFiltered(["area","sub","frooms","ffinish","fdeal"]);
+    var base=aptFiltered(["area","sub","frooms","ffinish","fdeal"],aptIdxPool());
     var data=(state.data&&state.data.apartments)||[];
     var areas={}, subs={}, rooms={}, fin={}, deal={};
     data.forEach(function(r){ if(r.area) areas[norm(r.area)]=(areas[norm(r.area)]||0)+1; });
@@ -915,7 +919,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     out.area.sort(function(a,b){ return b.n-a.n; });
     // sub areas only for selected areas (or all when none)
     var selA=state.selectedAreas.map(norm);
-    var subBase=aptFiltered(["sub","frooms","ffinish","fdeal"]);
+    var subBase=aptFiltered(["sub","frooms","ffinish","fdeal"],aptIdxPool());
     data.forEach(function(r){
       var v=r.sub_area||r.zone; if(!v) return;
       if(selA.length && selA.indexOf(norm(r.area))<0) return;
@@ -925,7 +929,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       out.sub.push({k:k,label:subs[k].label,n:cntOf(subBase,function(r){return norm(r.sub_area||r.zone)===k;}),sel:state.subAreas.map(norm).indexOf(k)>=0});
     });
     out.sub.sort(function(a,b){return b.n-a.n;});
-    var rBase=aptFiltered(["frooms","ffinish","fdeal"]);
+    var rBase=aptFiltered(["frooms","ffinish","fdeal"],aptIdxPool());
     var rSeen={}, fSeen={}, dSeen={};
     data.forEach(function(r){ if(r.rooms!==null&&r.rooms!==undefined) rSeen[norm(r.rooms)]=1; if(r.finish) fSeen[norm(r.finish)]=1; if(r.deal) dSeen[norm(r.deal)]=1; });
     Object.keys(rSeen).forEach(function(k){ out.rooms.push({k:k,label:k+" غرف",n:cntOf(rBase,function(r){return norm(r.rooms)===k;}),sel:state.fRooms.map(norm).indexOf(k)>=0}); });
@@ -1169,6 +1173,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       } else {
         _filtN=(typeof aptFiltersActive==="function"&&aptFiltersActive())?list.length:_totN;
       }
+      /* 2026-12-30: الرقم من الفهرس الكامل مش من الصفحة المحمّلة */
+      try{ if(window.APT_IDX&&APT_IDX.length){ _filtN=aptFiltered([],APT_IDX).length; _totN=APT_IDX.length; } }catch(e){}
       try{ if(FXAPT.calcDomain) FXAPT.calcDomain(); }catch(e){}
       FXAPT.afterRender(Math.min(list.length,CAP), _filtN, _totN); try{ syncAptCount(); }catch(e){} }catch(e){ console.error("fx",e); } }
     /* 2026-12-29: مصدر واحد للحقيقة — نفس الأرقام اللي الشيب والعدّاد بيقروا منها، مطبوعة في سطر واحد
@@ -5559,6 +5565,21 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     },true);
   }catch(e){}
   function loadAptIndex(){
+    /* فهرس خفيف لكل الشقق — للعدّاد والشيبس (الكروت تفضل صفحة صفحة) */
+    if(!window.__APT_IDX_REQ){
+      window.__APT_IDX_REQ=1;
+      try{
+        loadJson("apt-index.json").then(function(d){
+          var rows=(d&&d.rows)||[];
+          if(!rows.length) return;
+          window.APT_IDX=rows.map(function(r){
+            return {id:String(r[0]),kind:r[1],deal:r[2],rooms:r[3],finish:r[4],price:r[5],area:r[6],sub_area:null,title:r[7],_idx:1};
+          });
+          try{ if(typeof buildFacets==="function"&&typeof renderFacetTree==="function"){ renderFacetTree(); } }catch(e){}
+          try{ if(typeof renderApts==="function") renderApts(); }catch(e){}
+        }).catch(function(){});
+      }catch(e){}
+    }
     return loadJson("apt/p0.json").then(function(j){
       var items=(j&&j.items)||[];
       if(!items.length) return null;
