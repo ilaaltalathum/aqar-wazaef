@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1337-50145e";
+  var BUILD = "2026-12-30-1341-d8a24e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6409,9 +6409,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         active:(d.actives||[])[c.active_i[i]]||"",company:(d.companies||[])[c.company_i[i]]||"",
         form:(d.forms||[])[c.form_i[i]]||"",group:(d.groups||[])[c.group_i[i]]||"",
         price:c.price[i],price_prev:c.price_prev[i],
-        /* change في الداتا رقم؛ الكارت بيقارن نصوص — بنحوّله هنا */
-        change:(function(cur,prev){ if(typeof cur!=="number"||typeof prev!=="number"||!prev) return ""; if(cur>prev) return "up"; if(cur<prev) return "down"; return ""; })(c.price[i],c.price_prev[i]),
-        change_pct:(function(cur,prev){ if(typeof cur!=="number"||typeof prev!=="number"||!prev) return null; return Math.round(((cur-prev)/prev)*1000)/10; })(c.price[i],c.price_prev[i]),
+        /* 2026-12-30: الداتا بقت بتحمل change و change_period — بنقراهم منها الأول،
+           والحساب من الأسعار يبقى احتياطي بس (لو العمود مش موجود). */
+        change:(function(){ var x=(c.change?c.change[i]:null); if(x==="up"||x==="down") return x;
+          var cur=c.price[i], prev=c.price_prev[i];
+          if(typeof cur!=="number"||typeof prev!=="number"||!prev) return ""; if(cur>prev) return "up"; if(cur<prev) return "down"; return ""; })(),
+        change_pct:(function(){ var x=(c.change_pct?c.change_pct[i]:null); if(x!=null&&isFinite(x)) return x;
+          var cur=c.price[i], prev=c.price_prev[i];
+          if(typeof cur!=="number"||typeof prev!=="number"||!prev) return null; return Math.round(((cur-prev)/prev)*1000)/10; })(),
+        change_period:(c.change_period?c.change_period[i]:null)||"",
         /* التاريخ الحقيقي: price_date_i → dict.price_dates */
         price_date:((d.price_dates||[])[c.price_date_i?c.price_date_i[i]:-1])||"",
         price_prev_date:c.price_prev_date?c.price_prev_date[i]:undefined,
