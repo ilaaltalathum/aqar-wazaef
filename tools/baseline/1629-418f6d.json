@@ -1,0 +1,4055 @@
+{
+ "url": "https://ilaaltalathum.github.io/aqar-wazaef/",
+ "ts": "2026-12-30T16:40:51",
+ "widths": {
+  "390": {
+   "url": "https://ilaaltalathum.github.io/aqar-wazaef/",
+   "width": 390,
+   "height": 844,
+   "build": "2026-12-30-1629-418",
+   "page": {
+    "sw": 390,
+    "cw": 390,
+    "docH": 3026,
+    "title": "لاقيهالي — دوّر مرة. شوف الكل."
+   },
+   "tabs": {
+    "apts": {
+     "cards": 3,
+     "titles": [
+      "+٣ صورة ‹ › استديو للبيع للسكن او للاستثمار يؤجر بخمسه ألف ك",
+      "استديو للبيع للسكن او للاستثمار يؤجر بخمسه ألف كامل التفاصيل",
+      "شبرا · تمليك"
+     ],
+     "with_num": 1,
+     "h": 15574,
+     "scrollH": 15574,
+     "nodes": 1147,
+     "btns": 89,
+     "filter_groups": 4,
+     "groups": [
+      {
+       "group": "aptDealChips",
+       "n": 3,
+       "opts": [
+        "للبيع · ٢٬٣٧٤",
+        "للإيجار · ٦٢٥",
+        "الكل · ٢٬٩٩٩"
+       ]
+      },
+      {
+       "group": "aptKindChips",
+       "n": 8,
+       "opts": [
+        "الكل · ٢٬٩٩٩",
+        "شقق · ٢٬٣٠١",
+        "محلات · ٤٨١",
+        "أراضي · ١٤١",
+        "مصانع · ٣٨",
+        "مخازن · ٣٢",
+        "جراجات · ١",
+        "مقابر · ٥"
+       ]
+      },
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "الكل · ٢٬٩٩٩ + إضافة منط"
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 2,
+       "opts": [
+        "الكل · ٢٬٩٩٩",
+        "+ إضافة منطقة"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "sort",
+       "n": 6,
+       "vis": false
+      },
+      {
+       "id": "pmf",
+       "n": 5,
+       "vis": false
+      },
+      {
+       "id": "pf",
+       "n": 5,
+       "vis": false
+      },
+      {
+       "id": "aptSort",
+       "n": 6,
+       "vis": false
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 1
+    },
+    "jobs": {
+     "cards": 1,
+     "titles": [
+      "Opus Technology Oracle APEX / PL-SQL Engineer – ١٠٠% remote "
+     ],
+     "with_num": 1,
+     "h": 15533,
+     "scrollH": 15533,
+     "nodes": 431,
+     "btns": 73,
+     "filter_groups": 4,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "كل الوظايف · ٢٠ Oracle A"
+       ]
+      },
+      {
+       "group": "fgroup",
+       "n": 7,
+       "opts": [
+        "الكل · ٢٠",
+        "Egypt · ٧",
+        "Tunisia · ١",
+        "United Arab Emirates · ٢",
+        "الكل · ٢٠",
+        "أيوه · ١٥",
+        "مش معلن · ٥"
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 4,
+       "opts": [
+        "كل الوظايف · ٢٠",
+        "Oracle Apps Technical٥×",
+        "Oracle EBS Technical٥×",
+        "+ إضافة وظيفة"
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الأحدث الأقدم الأقل راتب"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "jobSort",
+       "n": 5,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "govjobs": {
+     "cards": 2,
+     "titles": [
+      "Senior Microsoft Systems Administrator (Exchange Profile) ال",
+      "البنك المركزي المصري"
+     ],
+     "with_num": 1,
+     "h": 5354,
+     "scrollH": 5354,
+     "nodes": 129,
+     "btns": 14,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي أقرب ميعاد الأ"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "govjobsSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "initiatives": {
+     "cards": 3,
+     "titles": [
+      "مبادرة الرواد الرقميين وزارة الاتصالات وتكنولوجيا المعلومات ",
+      "وزارة الاتصالات وتكنولوجيا المعلومات · وزارة",
+      "مبادرة"
+     ],
+     "with_num": 1,
+     "h": 61333,
+     "scrollH": 61333,
+     "nodes": 1791,
+     "btns": 200,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي الأحدث الأقدم "
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "initiativesSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "health": {
+     "cards": 3,
+     "titles": [
+      "مديرية الشؤون الصحية خدمة صحية قافلة طبية بمركز المثلثات بال",
+      "مديرية الشؤون الصحية خدمة صحية",
+      "خدمة صحية"
+     ],
+     "with_num": 1,
+     "h": 25246,
+     "scrollH": 25246,
+     "nodes": 755,
+     "btns": 82,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي الأحدث الأقدم "
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "healthSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "govsvc": {
+     "cards": 2,
+     "titles": [
+      "شهادة الميلاد قطاع الأحوال المدنية – وزارة الداخلية الفئة: أ",
+      "قطاع الأحوال المدنية – وزارة الداخلية"
+     ],
+     "with_num": 1,
+     "h": 20283,
+     "scrollH": 20283,
+     "nodes": 639,
+     "btns": 82,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي الأكمل"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "govsvcSort",
+       "n": 2,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "offers": {
+     "cards": 2,
+     "titles": [
+      "ن نون ✅ ٦ صف آخر سحب: ٢٠٢٦-١٢-٢٤ أسعار صفحة المتجر الرسمية ·",
+      "ن نون ✅ ٦ صف"
+     ],
+     "with_num": 2,
+     "h": 28950,
+     "scrollH": 28950,
+     "nodes": 5386,
+     "btns": 511,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "اتغيّر سعره +١٠٪ (١٩٩)"
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 1,
+       "opts": [
+        "اتغيّر سعره +١٠٪ (١٩٩)"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "osort",
+       "n": 5,
+       "vis": false
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "cmp": {
+     "cards": 1,
+     "titles": [
+      "ليبتون شاي أسود ٥٠٠ غرام ٣ متاجر سعر الوحدة: ج.م/١٠٠ جم ٥٠٠ "
+     ],
+     "with_num": 1,
+     "h": 5089,
+     "scrollH": 5089,
+     "nodes": 379,
+     "btns": 37,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 3,
+       "opts": [
+        "",
+        "كل المتاجر · ١٠٨ نون مين",
+        "· ١٠٨ صنف ٣ متاجر وأكتر "
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 9,
+       "opts": [
+        "كل المتاجر · ١٠٨",
+        "نون مينتس — توصيل ٢٠ دقي",
+        "نون · ٤١",
+        "كارفور · ٦٩",
+        "طلبات · ٢٢",
+        "كازيون · ٤",
+        "نون مينتس — توصيل عادي ·",
+        "٣ متاجر وأكتر · ٧",
+        "متجرين · ١٠١"
+       ]
+      }
+     ],
+     "selects": [],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "fx": {
+     "cards": 2,
+     "titles": [
+      "حاسبة تحويل تحويل لحظي الجنيه المصري (EGP) الدولار الأمريكي ",
+      "الدولار الأمريكي USD سعر السوق ٥٣٫٥٣ ج.م لكل ١ USD سعر البيع"
+     ],
+     "with_num": 2,
+     "h": 3981,
+     "scrollH": 3981,
+     "nodes": 172,
+     "btns": 29,
+     "filter_groups": 4,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "الكل · ١٠ سعر السوق · ٩ "
+       ]
+      },
+      {
+       "group": "fgroup",
+       "n": 4,
+       "opts": [
+        "الكل · ١٠",
+        "سعر السوق · ٩",
+        "البنك المركزي · ١",
+        "آخر ٧ أيام · ١٠"
+       ]
+      },
+      {
+       "group": "resultcount",
+       "n": 3,
+       "opts": [
+        "بيع",
+        "شراء",
+        "الترتيب: الافتراضي الأغل"
+       ]
+      },
+      {
+       "group": "fxcalcrow",
+       "n": 2,
+       "opts": [
+        "⇄ اعكس",
+        "انسخ النتيجة"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "fxSort",
+       "n": 4,
+       "vis": true
+      },
+      {
+       "id": "fxFrom",
+       "n": 11,
+       "vis": true
+      },
+      {
+       "id": "fxTo",
+       "n": 11,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "world": {
+     "cards": 1,
+     "titles": [
+      "الإمارات AED مكتمل ذهب عيار ٢١ ٣٨٩٫٢٥ AED /جرام · ٢٥ ديسمبر "
+     ],
+     "with_num": 1,
+     "h": 5933,
+     "scrollH": 5933,
+     "nodes": 364,
+     "btns": 26,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "كل الدول مكتمل فيه نقص"
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 3,
+       "opts": [
+        "كل الدول",
+        "مكتمل",
+        "فيه نقص"
+       ]
+      }
+     ],
+     "selects": [],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "med": {
+     "cards": 1,
+     "titles": [
+      "فيدروب ٢٨٠٠ وحدة دولية/مل نقط فم ١٥ مل mup · قطرة · ١٥ ml ٢٦"
+     ],
+     "with_num": 1,
+     "h": 9832,
+     "scrollH": 9832,
+     "nodes": 647,
+     "btns": 21,
+     "filter_groups": 3,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "كل الفئات أخرى أدوية الأ"
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 15,
+       "opts": [
+        "كل الفئات",
+        "أخرى",
+        "أدوية الأطفال",
+        "ألبان وأغذية طبية",
+        "الأورام",
+        "الأورام والمناعة",
+        "التخسيس",
+        "الحساسية والجهاز التنفسي",
+        "الروماتيزم والمفاصل",
+        "السكري",
+        "الصحة النفسية والأعصاب",
+        "العظام والفيتامينات"
+       ]
+      },
+      {
+       "group": "grid",
+       "n": 1,
+       "opts": [
+        "المزيد (+٦٠)"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "phCC",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "phA1",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "phA2",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "ofCat",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "ofChain",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "ofBand",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "ofCur",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "whCountry",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "whGov",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "whType",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "whPub",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "medCountry",
+       "n": 2,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "gold": {
+     "cards": 2,
+     "titles": [
+      "حاسبة الذهب الوزن بالجرام العيار عيار ٢٤ عيار ٢٢ عيار ٢١ عيا",
+      "عيار ٢٤ جرام ٦٬٣٧١٫٥٠ ج.م شراء: ٦٬٣١٤٫٢٥ ج.م ♡ حفظ ⧉ لينك"
+     ],
+     "with_num": 2,
+     "h": 7163,
+     "scrollH": 7163,
+     "nodes": 288,
+     "btns": 61,
+     "filter_groups": 3,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "resultcount",
+       "n": 1,
+       "opts": [
+        "الترتيب: الافتراضي الأرخ"
+       ]
+      },
+      {
+       "group": "fgroup",
+       "n": 6,
+       "opts": [
+        "٧ أيام · ٢٨",
+        "٣٠ يوم · ٥٩",
+        "سنة · ٣٩٤",
+        "عيار · ٢١",
+        "عيار · ٢٤",
+        "الدولار"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "goldSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "jewel": {
+     "cards": 2,
+     "titles": [
+      "تعليقه ذهب عيار ١٨ Adham · ذهب العيار: ١٨ · الوزن: ٢٫٥٥ جم ١",
+      "Adham · ذهب"
+     ],
+     "with_num": 1,
+     "h": 41755,
+     "scrollH": 41755,
+     "nodes": 870,
+     "btns": 160,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "النوع الكل · ٣٤٤ ذهب · ٢"
+       ]
+      },
+      {
+       "group": "fgroup",
+       "n": 38,
+       "opts": [
+        "الكل · ٣٤٤",
+        "ذهب · ٢٣٧",
+        "ألماس · ٣٨",
+        "فضة · ٦٩",
+        "الكل",
+        "١٤ · ٣",
+        "١٨ · ٢٢٤",
+        "٢١ · ٢٢",
+        "٢٤ · ١",
+        "٨٠٠ · ٥",
+        "٩٠٠ · ١٠",
+        "٩٢٥ · ٤٢"
+       ]
+      }
+     ],
+     "selects": [],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "clothes": {
+     "cards": 1,
+     "titles": [
+      "أندورا Women's _rose _Printed_ Pullover ٦٩٩ ج.م ١١٬٩٩٩ ٩٤% A"
+     ],
+     "with_num": 1,
+     "h": 22307,
+     "scrollH": 22307,
+     "nodes": 935,
+     "btns": 139,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "ccr is-scroll",
+       "n": 17,
+       "opts": [
+        "الكل",
+        "رجالي · ٨٬٨١٨",
+        "نسائي · ٨٬٠٢٧",
+        "ولادي · ٢٬٨٠٧",
+        "يونيسكس · ١٢٬٠٩٠",
+        "الكل",
+        "ملابس · ٣١٬٠١١",
+        "أحذية · ١١٧",
+        "إكسسوارات · ٣٧٠",
+        "الكل",
+        "كل المتاجر (٤٥) ▾",
+        "TIE HOUSE · ٥٬٩٩٩"
+       ]
+      },
+      {
+       "group": "ccFilters",
+       "n": 1,
+       "opts": [
+        "باقي الفلاتر ▾"
+       ]
+      }
+     ],
+     "selects": [],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "donations": {
+     "cards": 1,
+     "titles": [
+      "جمعية الأورمان جمعية خيرية مصر آخر تحقق من الموقع: ٢٠٢٦-١٢-٣"
+     ],
+     "with_num": 1,
+     "h": 20926,
+     "scrollH": 20926,
+     "nodes": 1394,
+     "btns": 447,
+     "filter_groups": 3,
+     "groups": [
+      {
+       "group": "dnSecs",
+       "n": 4,
+       "opts": [
+        "الكل · ٧٤٦",
+        "الجمعية الشرعية · ١",
+        "جمعيات ومؤسسات · ٥٢٧",
+        "دور أيتام · ٢١٨"
+       ]
+      },
+      {
+       "group": "ccr",
+       "n": 295,
+       "opts": [
+        "الكل",
+        "السعودية · ١٦١",
+        "البحرين · ١٢٠",
+        "مصر · ٦٣",
+        "الكويت · ٤٥",
+        "عُمان · ٣٦",
+        "الإمارات · ٣١",
+        "الأردن · ٣٠",
+        "اليمن · ٢٣",
+        "قطر · ٢٢",
+        "ليبيا · ٢١",
+        "فلسطين · ١٨"
+       ]
+      },
+      {
+       "group": "dnBody",
+       "n": 1,
+       "opts": [
+        "شوف ٦٠ كمان (٦٠ من ٧٤٦)"
+       ]
+      }
+     ],
+     "selects": [],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "shoes": {
+     "cards": 1,
+     "titles": [
+      "١٨٩٫٧٥ ج.م النصر حذاء بحر أطفال بطبعات كرتونية ورباط قابل لل"
+     ],
+     "with_num": 1,
+     "h": 34410,
+     "scrollH": 34410,
+     "nodes": 881,
+     "btns": 123,
+     "filter_groups": 1,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "shoesSort",
+       "n": 5,
+       "vis": false
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "housing": {
+     "cards": 2,
+     "titles": [
+      "سكن لكل المصريين (٩) — برنامج الإيجار المدعوم صندوق الإسكان ",
+      "صندوق الإسكان الاجتماعي ودعم التمويل العقاري · سكن لكل المصر"
+     ],
+     "with_num": 2,
+     "h": 2962,
+     "scrollH": 2962,
+     "nodes": 66,
+     "btns": 12,
+     "filter_groups": 3,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "متاح دلوقتي · ١ قريب · ٤"
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 3,
+       "opts": [
+        "متاح دلوقتي · ١",
+        "قريب · ٤",
+        "أرشيف · ١"
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي الأرخص الأغلى "
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "housingSort",
+       "n": 5,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "courses": {
+     "cards": 2,
+     "titles": [
+      "شباب مصر الرقمية – الجاهز للتوظيف (دفعة يناير ٢٠٢٧) NTI / MC",
+      "NTI / MCIT · برمجة وDevOps · ذكاء اصطناعي · شبكات · أمن سيبر"
+     ],
+     "with_num": 1,
+     "h": 6199,
+     "scrollH": 6199,
+     "nodes": 160,
+     "btns": 22,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي أقرب ميعاد الأ"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "coursesSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "news": {
+     "cards": 3,
+     "titles": [
+      "«البريمرليغ»: ليدز يونايتد يقتحم المربع الذهبي «بخماسية» بمل",
+      "سكاي نيوز عربية خبر",
+      "خبر"
+     ],
+     "with_num": 1,
+     "h": 17144,
+     "scrollH": 17144,
+     "nodes": 408,
+     "btns": 63,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "DIV",
+       "n": 1,
+       "opts": [
+        "الأهم والأحدث الأحدث الأ"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "newsSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "used": {
+     "cards": 2,
+     "titles": [
+      "للبيع POCO X7 Pro، مساحة ٢٥٦ جيجا مع ٨ جيجا رام، بحالة ممتاز",
+      "عين شمس،القاهرة · السوق المفتوح"
+     ],
+     "with_num": 1,
+     "h": 15989,
+     "scrollH": 15989,
+     "nodes": 329,
+     "btns": 55,
+     "filter_groups": 1,
+     "groups": [
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي الأرخص الأغلى "
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "usedSort",
+       "n": 5,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "radio": {
+     "cards": 1,
+     "titles": [
+      "إذاعة القرآن الكريم من القاهرة اسلامي · دين تشغيلالموقع ↗ ♡ "
+     ],
+     "with_num": 0,
+     "h": 19708,
+     "scrollH": 19708,
+     "nodes": 674,
+     "btns": 233,
+     "filter_groups": 3,
+     "groups": [
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الولايات المتحدة (١٢٠) أ"
+       ]
+      },
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        "النوع الكل · ٧٤ قرآن · ٢"
+       ]
+      },
+      {
+       "group": "fgroup",
+       "n": 10,
+       "opts": [
+        "الكل · ٧٤",
+        "قرآن · ٢٢",
+        "إسلام · ٢٠",
+        "إسلامي · ٢٠",
+        "ديني · ٢٠",
+        "عربي · ١٩",
+        "بوب · ٧",
+        "قارئ · ٤",
+        "الحصري · ٣",
+        "كل الأنواع ٥٠ ▾"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "radioCountry",
+       "n": 185,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "tv": {
+     "cards": 0,
+     "titles": [],
+     "with_num": 0,
+     "h": 4921,
+     "scrollH": 4921,
+     "nodes": 642,
+     "btns": 47,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "tvfilters",
+       "n": 1,
+       "opts": [
+        "الكل · ١١٩ عام · ٣٤ ديني"
+       ]
+      },
+      {
+       "group": "tvchips",
+       "n": 17,
+       "opts": [
+        "الكل · ١١٩",
+        "عام · ٣٤",
+        "ديني · ١٨",
+        "أخبار · ١١",
+        "أفلام · ١١",
+        "مسلسلات · ٩",
+        "رياضة · ٧",
+        "تعليم · ٧",
+        "موسيقى · ٦",
+        "ترفيه · ٦",
+        "أطفال · ٣",
+        "لايف ستايل · ٣"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "tvLang",
+       "n": 2,
+       "vis": false
+      },
+      {
+       "id": "tvQual",
+       "n": 5,
+       "vis": false
+      },
+      {
+       "id": "shLang",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "shQual",
+       "n": 0,
+       "vis": false
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "islamic": {
+     "cards": 4,
+     "titles": [
+      "سلسلة زاد كل موقع بلينكه الرسمي — اتأكدنا منه ٢٤ ديسمبر ٢٠٢٦",
+      "زاد الهدى الموقع الرسمي ↗",
+      "زاد المصلح الموقع الرسمي ↗"
+     ],
+     "with_num": 1,
+     "h": 763,
+     "scrollH": 763,
+     "nodes": 23,
+     "btns": 7,
+     "filter_groups": 0,
+     "groups": [],
+     "selects": [
+      {
+       "id": "islSort",
+       "n": 4,
+       "vis": false
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "quran": {
+     "cards": 1,
+     "titles": [
+      "الشيخ والسورة كل الروايات (٣٠٢ تلاوة · ٢٤٦ شيخ) حفص عن عاصم "
+     ],
+     "with_num": 1,
+     "h": 1447,
+     "scrollH": 1447,
+     "nodes": 302,
+     "btns": 67,
+     "filter_groups": 0,
+     "groups": [],
+     "selects": [
+      {
+       "id": "qrRewaya",
+       "n": 21,
+       "vis": true
+      },
+      {
+       "id": "qrKind",
+       "n": 3,
+       "vis": true
+      },
+      {
+       "id": "qrSurah",
+       "n": 114,
+       "vis": true
+      },
+      {
+       "id": "qrAyahRec",
+       "n": 36,
+       "vis": true
+      },
+      {
+       "id": "qrMSurah",
+       "n": 114,
+       "vis": false
+      },
+      {
+       "id": "qrMemoMode",
+       "n": 2,
+       "vis": false
+      },
+      {
+       "id": "qrMemoPause",
+       "n": 4,
+       "vis": false
+      },
+      {
+       "id": "qrMemoRec",
+       "n": 36,
+       "vis": false
+      },
+      {
+       "id": "tfSel",
+       "n": 8,
+       "vis": false
+      },
+      {
+       "id": "tfSurah",
+       "n": 114,
+       "vis": false
+      },
+      {
+       "id": "tfSel2",
+       "n": 8,
+       "vis": false
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "hadith": {
+     "cards": 1,
+     "titles": [
+      "حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ، ق"
+     ],
+     "with_num": 1,
+     "h": 10590,
+     "scrollH": 10590,
+     "nodes": 196,
+     "btns": 56,
+     "filter_groups": 1,
+     "groups": [
+      {
+       "group": "fxrow",
+       "n": 2,
+       "opts": [
+        "صحيح البخاري (٧٥٩٧) صحيح",
+        "صحيح فقط صحيح وحسن الكل"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "hdBook",
+       "n": 9,
+       "vis": true
+      },
+      {
+       "id": "hdGrade",
+       "n": 3,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "adhan": {
+     "cards": 0,
+     "titles": [],
+     "with_num": 0,
+     "h": 718,
+     "scrollH": 718,
+     "nodes": 39,
+     "btns": 4,
+     "filter_groups": 0,
+     "groups": [],
+     "selects": [
+      {
+       "id": "",
+       "n": 8,
+       "vis": true
+      },
+      {
+       "id": "",
+       "n": 8,
+       "vis": true
+      },
+      {
+       "id": "",
+       "n": 8,
+       "vis": true
+      },
+      {
+       "id": "",
+       "n": 8,
+       "vis": true
+      },
+      {
+       "id": "",
+       "n": 8,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "fav": {
+     "cards": 0,
+     "titles": [],
+     "with_num": 0,
+     "h": 171,
+     "scrollH": 171,
+     "nodes": 4,
+     "btns": 0,
+     "filter_groups": 0,
+     "groups": [],
+     "selects": [],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "hajj": {
+     "cards": 3,
+     "titles": [
+      "الكرنك للسياحة ⚠ ٣٣،٠٠٠ ج.م تحديث السعر: ٢٥ أكتوبر ٢٠٢٦ مكة:",
+      "مكة: فندق سنود الريان (٢★) · ٤ ليالي · المدينة: ٣ ليالي",
+      "باقة"
+     ],
+     "with_num": 2,
+     "h": 93455,
+     "scrollH": 93455,
+     "nodes": 2183,
+     "btns": 344,
+     "filter_groups": 1,
+     "groups": [
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الأرخص الأغلى أطول مدة أ"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "hajjSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    },
+    "nafsi": {
+     "cards": 1,
+     "titles": [
+      "رحلة الاتزان الرحلة الأصلية في علم النفس والتربية والتزكية ا"
+     ],
+     "with_num": 1,
+     "h": 621,
+     "scrollH": 621,
+     "nodes": 17,
+     "btns": 0,
+     "filter_groups": 0,
+     "groups": [],
+     "selects": [],
+     "sw": 358,
+     "cw": 358,
+     "err_at_tab": 2
+    }
+   },
+   "chrome": [
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrBackCardsTop",
+     "cls": "hc-back hc-back2",
+     "t": "‹ الأقسام",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrBrand",
+     "cls": "hdr-brand",
+     "t": "لاقيهالي",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrCmd",
+     "cls": "hdr-field",
+     "t": "دوّر في الموقع… أو روح لقسم ",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrApps",
+     "cls": "hico hicoFlat",
+     "t": "",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hNew",
+     "cls": "hdr-chip is-new",
+     "t": "جديد+٠",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "copyList",
+     "cls": "btn-copy",
+     "t": "نسخ قائمة البحث",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "goSearchG",
+     "cls": "",
+     "t": "بحث",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrCompactBrand",
+     "cls": "hc-mark",
+     "t": "",
+     "h": 44,
+     "w": 44,
+     "vis": true
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrBackCards",
+     "cls": "hc-back",
+     "t": "الأقسام",
+     "h": 44,
+     "w": 86,
+     "vis": true
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrCompactApps",
+     "cls": "hc-apps",
+     "t": "",
+     "h": 44,
+     "w": 44,
+     "vis": true
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "",
+     "cls": "wx-mini",
+     "t": "☁️١٩°",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrTemp",
+     "cls": "hdrtemp",
+     "t": "☁️ ١٩°",
+     "h": 44,
+     "w": 55,
+     "vis": true
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrCompactSearch",
+     "cls": "hc-search",
+     "t": "",
+     "h": 44,
+     "w": 44,
+     "vis": true
+    },
+    {
+     "z": "footer",
+     "i": 0,
+     "id": "",
+     "cls": "fnav-b",
+     "t": "عن الموقع",
+     "h": 38,
+     "w": 81,
+     "vis": true
+    },
+    {
+     "z": "footer",
+     "i": 0,
+     "id": "",
+     "cls": "fnav-b",
+     "t": "الخصوصية",
+     "h": 38,
+     "w": 80,
+     "vis": true
+    },
+    {
+     "z": "footer",
+     "i": 0,
+     "id": "",
+     "cls": "fnav-b",
+     "t": "الشروط",
+     "h": 38,
+     "w": 63,
+     "vis": true
+    },
+    {
+     "z": "footer",
+     "i": 0,
+     "id": "",
+     "cls": "fnav-b",
+     "t": "اتصل بنا",
+     "h": 38,
+     "w": 66,
+     "vis": true
+    },
+    {
+     "z": "footer",
+     "i": 0,
+     "id": "verRefresh",
+     "cls": "",
+     "t": "تحديث",
+     "h": 40,
+     "w": 64,
+     "vis": true
+    }
+   ],
+   "counts": {
+    "offers": 30940,
+    "offers_rows": 34216,
+    "offers_categories": {
+     "ألبان وأجبان": 622,
+     "مكونات طبخ": 704,
+     "منظفات": 445,
+     "مستلزمات منزل": 337,
+     "مشروبات": 566,
+     "معلبات": 137,
+     "سناكس وحلويات": 441,
+     "ألبان": 44,
+     "جبن": 11,
+     "تونة": 35,
+     "فول": 29,
+     "بقالة": 934,
+     "عصير": 25,
+     "أرز": 48,
+     "زيوت": 52,
+     "سكر": 19,
+     "شاي": 110,
+     "مكرونة": 5,
+     "صابون": 42,
+     "بيض": 88,
+     "مراتب وأثاث": 530,
+     "أطفال": 80,
+     "عناية شخصية": 339,
+     "أسماك": 44,
+     "مجمدات": 45,
+     "إلكترونيات": 514,
+     "ملابس": 23532,
+     "خضار وفاكهة": 260,
+     "دواجن ولحوم": 220,
+     "مياه": 20,
+     "سكر ومحليات": 85,
+     "زيوت طعام": 154,
+     "أجبان": 14,
+     "مكرونة ونودلز": 130,
+     "ألبان وأجبان وبيض": 9,
+     "شاي ومشروبات ساخنة": 22,
+     "منظفات منزلية": 83,
+     "مخبوزات": 75,
+     "أطعمة طازجة": 28,
+     "سناكس ومشروبات": 25,
+     "مشروبات ساخنة": 7,
+     "عروض كازيون": 3,
+     "لحوم وأسماك ومجمدات": 8,
+     "أجهزة منزلية": 42,
+     "مكياج": 2,
+     "طعام الأطفال": 1,
+     "shoes": 461,
+     "clothes": 2379,
+     "accessories": 370
+    },
+    "offers_categories_merged": {
+     "ملابس": {
+      "rows": 25911,
+      "products": 22865,
+      "keys": [
+       "ملابس",
+       "clothes"
+      ]
+     },
+     "بقالة": {
+      "rows": 934,
+      "products": 934,
+      "keys": [
+       "بقالة"
+      ]
+     },
+     "مكونات طبخ": {
+      "rows": 704,
+      "products": 704,
+      "keys": [
+       "مكونات طبخ"
+      ]
+     },
+     "ألبان وأجبان": {
+      "rows": 622,
+      "products": 619,
+      "keys": [
+       "ألبان وأجبان"
+      ]
+     },
+     "مشروبات": {
+      "rows": 566,
+      "products": 566,
+      "keys": [
+       "مشروبات"
+      ]
+     },
+     "مراتب وأثاث": {
+      "rows": 530,
+      "products": 513,
+      "keys": [
+       "مراتب وأثاث"
+      ]
+     },
+     "إلكترونيات": {
+      "rows": 514,
+      "products": 512,
+      "keys": [
+       "إلكترونيات"
+      ]
+     },
+     "أحذية": {
+      "rows": 461,
+      "products": 340,
+      "keys": [
+       "shoes"
+      ]
+     },
+     "منظفات": {
+      "rows": 445,
+      "products": 445,
+      "keys": [
+       "منظفات"
+      ]
+     },
+     "سناكس وحلويات": {
+      "rows": 441,
+      "products": 441,
+      "keys": [
+       "سناكس وحلويات"
+      ]
+     },
+     "إكسسوارات": {
+      "rows": 370,
+      "products": 258,
+      "keys": [
+       "accessories"
+      ]
+     },
+     "عناية شخصية": {
+      "rows": 339,
+      "products": 338,
+      "keys": [
+       "عناية شخصية"
+      ]
+     },
+     "مستلزمات منزل": {
+      "rows": 337,
+      "products": 337,
+      "keys": [
+       "مستلزمات منزل"
+      ]
+     },
+     "خضار وفاكهة": {
+      "rows": 260,
+      "products": 259,
+      "keys": [
+       "خضار وفاكهة"
+      ]
+     },
+     "دواجن ولحوم": {
+      "rows": 220,
+      "products": 220,
+      "keys": [
+       "دواجن ولحوم"
+      ]
+     },
+     "زيوت طعام": {
+      "rows": 154,
+      "products": 152,
+      "keys": [
+       "زيوت طعام"
+      ]
+     },
+     "معلبات": {
+      "rows": 137,
+      "products": 137,
+      "keys": [
+       "معلبات"
+      ]
+     },
+     "مكرونة ونودلز": {
+      "rows": 130,
+      "products": 130,
+      "keys": [
+       "مكرونة ونودلز"
+      ]
+     },
+     "شاي": {
+      "rows": 110,
+      "products": 110,
+      "keys": [
+       "شاي"
+      ]
+     },
+     "بيض": {
+      "rows": 88,
+      "products": 87,
+      "keys": [
+       "بيض"
+      ]
+     },
+     "سكر ومحليات": {
+      "rows": 85,
+      "products": 85,
+      "keys": [
+       "سكر ومحليات"
+      ]
+     },
+     "منظفات منزلية": {
+      "rows": 83,
+      "products": 82,
+      "keys": [
+       "منظفات منزلية"
+      ]
+     },
+     "أطفال": {
+      "rows": 80,
+      "products": 79,
+      "keys": [
+       "أطفال"
+      ]
+     },
+     "مخبوزات": {
+      "rows": 75,
+      "products": 75,
+      "keys": [
+       "مخبوزات"
+      ]
+     },
+     "زيوت": {
+      "rows": 52,
+      "products": 52,
+      "keys": [
+       "زيوت"
+      ]
+     },
+     "أرز": {
+      "rows": 48,
+      "products": 48,
+      "keys": [
+       "أرز"
+      ]
+     },
+     "مجمدات": {
+      "rows": 45,
+      "products": 44,
+      "keys": [
+       "مجمدات"
+      ]
+     },
+     "ألبان": {
+      "rows": 44,
+      "products": 43,
+      "keys": [
+       "ألبان"
+      ]
+     },
+     "أسماك": {
+      "rows": 44,
+      "products": 42,
+      "keys": [
+       "أسماك"
+      ]
+     },
+     "صابون": {
+      "rows": 42,
+      "products": 42,
+      "keys": [
+       "صابون"
+      ]
+     },
+     "أجهزة منزلية": {
+      "rows": 42,
+      "products": 42,
+      "keys": [
+       "أجهزة منزلية"
+      ]
+     },
+     "تونة": {
+      "rows": 35,
+      "products": 35,
+      "keys": [
+       "تونة"
+      ]
+     },
+     "فول": {
+      "rows": 29,
+      "products": 29,
+      "keys": [
+       "فول"
+      ]
+     },
+     "أطعمة طازجة": {
+      "rows": 28,
+      "products": 28,
+      "keys": [
+       "أطعمة طازجة"
+      ]
+     },
+     "عصير": {
+      "rows": 25,
+      "products": 25,
+      "keys": [
+       "عصير"
+      ]
+     },
+     "سناكس ومشروبات": {
+      "rows": 25,
+      "products": 25,
+      "keys": [
+       "سناكس ومشروبات"
+      ]
+     },
+     "شاي ومشروبات ساخنة": {
+      "rows": 22,
+      "products": 22,
+      "keys": [
+       "شاي ومشروبات ساخنة"
+      ]
+     },
+     "مياه": {
+      "rows": 20,
+      "products": 20,
+      "keys": [
+       "مياه"
+      ]
+     },
+     "سكر": {
+      "rows": 19,
+      "products": 19,
+      "keys": [
+       "سكر"
+      ]
+     },
+     "أجبان": {
+      "rows": 14,
+      "products": 13,
+      "keys": [
+       "أجبان"
+      ]
+     },
+     "جبن": {
+      "rows": 11,
+      "products": 11,
+      "keys": [
+       "جبن"
+      ]
+     },
+     "ألبان وأجبان وبيض": {
+      "rows": 9,
+      "products": 9,
+      "keys": [
+       "ألبان وأجبان وبيض"
+      ]
+     },
+     "لحوم وأسماك ومجمدات": {
+      "rows": 8,
+      "products": 8,
+      "keys": [
+       "لحوم وأسماك ومجمدات"
+      ]
+     },
+     "مشروبات ساخنة": {
+      "rows": 7,
+      "products": 7,
+      "keys": [
+       "مشروبات ساخنة"
+      ]
+     },
+     "مكرونة": {
+      "rows": 5,
+      "products": 5,
+      "keys": [
+       "مكرونة"
+      ]
+     },
+     "عروض كازيون": {
+      "rows": 3,
+      "products": 3,
+      "keys": [
+       "عروض كازيون"
+      ]
+     },
+     "مكياج": {
+      "rows": 2,
+      "products": 2,
+      "keys": [
+       "مكياج"
+      ]
+     },
+     "طعام الأطفال": {
+      "rows": 1,
+      "products": 1,
+      "keys": [
+       "طعام الأطفال"
+      ]
+     }
+    },
+    "cmp": 108,
+    "clothes": 31742,
+    "apts": 2999,
+    "apts_by_kind": {
+     "apartment": 2301,
+     "shop": 481,
+     "land": 141,
+     "factory": 38,
+     "warehouse": 32,
+     "cemetery": 5,
+     "garage": 1
+    },
+    "jobs": 20,
+    "stores": 55,
+    "govjobs": 6,
+    "housing": 6,
+    "courses": 10,
+    "shoes": 88,
+    "news": 60,
+    "initiatives": 99,
+    "health": 40,
+    "govsvc": 40,
+    "jewel": 66,
+    "jewel_items": 344,
+    "islamic": 7,
+    "fx": 10,
+    "gold": 24,
+    "radio": 11680,
+    "radio_countries": 185,
+    "radio_eg": 74,
+    "tv": 30703,
+    "tv_countries": 231,
+    "tv_live": 6046,
+    "med": 29534,
+    "med_sa": 9161,
+    "world": 22,
+    "used": 27,
+    "quran": 114,
+    "hadith": 69095,
+    "adhan": 5,
+    "hajj": 170,
+    "fav": 0,
+    "donations": 746,
+    "donations_verified": 600,
+    "donations_needs_confirmation": 134,
+    "donations_failed": 12,
+    "donations_countries": 22,
+    "donations_with_site": 562,
+    "donations_site_down": 11,
+    "donations_with_cases": 1,
+    "donations_cases": 24,
+    "donations_cases_total_egp": 595665,
+    "offers_stores_verified": 7,
+    "offers_stores": 55,
+    "mushaf_pages": 604,
+    "apt_pages": 11,
+    "clothes_stores": 45,
+    "clothes_delivery": 11,
+    "offers_cat_clothes": 26742,
+    "apts_total": 2999,
+    "apts_by_deal": {
+     "sale": 2374,
+     "rent": 625
+    },
+    "apts_by_deal_kind": {
+     "sale|apartment": 1924,
+     "rent|apartment": 377,
+     "rent|land": 4,
+     "rent|shop": 186,
+     "sale|land": 137,
+     "sale|shop": 295,
+     "rent|factory": 29,
+     "rent|warehouse": 29,
+     "sale|factory": 9,
+     "sale|warehouse": 3,
+     "sale|cemetery": 5,
+     "sale|garage": 1
+    }
+   },
+   "errors": [
+    "log: Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin",
+    "log: Failed to load resource: the server responded with a status of 404 ()"
+   ],
+   "errors_total": 2
+  },
+  "1585": {
+   "url": "https://ilaaltalathum.github.io/aqar-wazaef/",
+   "width": 1585,
+   "height": 1000,
+   "build": "2026-12-30-1629-418",
+   "page": {
+    "sw": 1585,
+    "cw": 1585,
+    "docH": 1748,
+    "title": "لاقيهالي — دوّر مرة. شوف الكل."
+   },
+   "tabs": {
+    "apts": {
+     "cards": 3,
+     "titles": [
+      "+٣ صورة ‹ › استديو للبيع للسكن او للاستثمار يؤجر بخمسه ألف ك",
+      "استديو للبيع للسكن او للاستثمار يؤجر بخمسه ألف كامل التفاصيل",
+      "شبرا · تمليك"
+     ],
+     "with_num": 1,
+     "h": 6516,
+     "scrollH": 6516,
+     "nodes": 1226,
+     "btns": 89,
+     "filter_groups": 4,
+     "groups": [
+      {
+       "group": "aptDealChips",
+       "n": 3,
+       "opts": [
+        "للبيع · ٢٬٣٧٤",
+        "للإيجار · ٦٢٥",
+        "الكل · ٢٬٩٩٩"
+       ]
+      },
+      {
+       "group": "aptKindChips",
+       "n": 8,
+       "opts": [
+        "الكل · ٢٬٩٩٩",
+        "شقق · ٢٬٣٠١",
+        "محلات · ٤٨١",
+        "أراضي · ١٤١",
+        "مصانع · ٣٨",
+        "مخازن · ٣٢",
+        "جراجات · ١",
+        "مقابر · ٥"
+       ]
+      },
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "الكل · ٢٬٩٩٩ + إضافة منط"
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 2,
+       "opts": [
+        "الكل · ٢٬٩٩٩",
+        "+ إضافة منطقة"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "sort",
+       "n": 6,
+       "vis": false
+      },
+      {
+       "id": "pmf",
+       "n": 5,
+       "vis": false
+      },
+      {
+       "id": "pf",
+       "n": 5,
+       "vis": false
+      },
+      {
+       "id": "aptSort",
+       "n": 6,
+       "vis": false
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 1
+    },
+    "jobs": {
+     "cards": 1,
+     "titles": [
+      "Opus Technology Oracle APEX / PL-SQL Engineer – ١٠٠% remote "
+     ],
+     "with_num": 1,
+     "h": 4358,
+     "scrollH": 4358,
+     "nodes": 429,
+     "btns": 73,
+     "filter_groups": 4,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "كل الوظايف · ٢٠ Oracle A"
+       ]
+      },
+      {
+       "group": "fgroup",
+       "n": 7,
+       "opts": [
+        "الكل · ٢٠",
+        "Egypt · ٧",
+        "Tunisia · ١",
+        "United Arab Emirates · ٢",
+        "الكل · ٢٠",
+        "أيوه · ١٥",
+        "مش معلن · ٥"
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 4,
+       "opts": [
+        "كل الوظايف · ٢٠",
+        "Oracle Apps Technical٥×",
+        "Oracle EBS Technical٥×",
+        "+ إضافة وظيفة"
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الأحدث الأقدم الأقل راتب"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "jobSort",
+       "n": 5,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 4
+    },
+    "govjobs": {
+     "cards": 2,
+     "titles": [
+      "Senior Microsoft Systems Administrator (Exchange Profile) ال",
+      "البنك المركزي المصري"
+     ],
+     "with_num": 1,
+     "h": 2235,
+     "scrollH": 2235,
+     "nodes": 128,
+     "btns": 14,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي أقرب ميعاد الأ"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "govjobsSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 5
+    },
+    "initiatives": {
+     "cards": 3,
+     "titles": [
+      "مبادرة الرواد الرقميين وزارة الاتصالات وتكنولوجيا المعلومات ",
+      "وزارة الاتصالات وتكنولوجيا المعلومات · وزارة",
+      "مبادرة"
+     ],
+     "with_num": 1,
+     "h": 16789,
+     "scrollH": 16789,
+     "nodes": 1791,
+     "btns": 200,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي الأحدث الأقدم "
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "initiativesSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 5
+    },
+    "health": {
+     "cards": 3,
+     "titles": [
+      "مديرية الشؤون الصحية خدمة صحية قافلة طبية بمركز المثلثات بال",
+      "مديرية الشؤون الصحية خدمة صحية",
+      "خدمة صحية"
+     ],
+     "with_num": 1,
+     "h": 7148,
+     "scrollH": 7148,
+     "nodes": 755,
+     "btns": 82,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي الأحدث الأقدم "
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "healthSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 5
+    },
+    "govsvc": {
+     "cards": 2,
+     "titles": [
+      "شهادة الميلاد قطاع الأحوال المدنية – وزارة الداخلية الفئة: أ",
+      "قطاع الأحوال المدنية – وزارة الداخلية"
+     ],
+     "with_num": 1,
+     "h": 5580,
+     "scrollH": 5580,
+     "nodes": 639,
+     "btns": 82,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي الأكمل"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "govsvcSort",
+       "n": 2,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 5
+    },
+    "offers": {
+     "cards": 2,
+     "titles": [
+      "ن نون ✅ ٦ صف آخر سحب: ٢٠٢٦-١٢-٢٤ أسعار صفحة المتجر الرسمية ·",
+      "ن نون ✅ ٦ صف"
+     ],
+     "with_num": 2,
+     "h": 15485,
+     "scrollH": 15485,
+     "nodes": 5391,
+     "btns": 511,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "اتغيّر سعره +١٠٪ (١٩٩)"
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 1,
+       "opts": [
+        "اتغيّر سعره +١٠٪ (١٩٩)"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "osort",
+       "n": 5,
+       "vis": false
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "cmp": {
+     "cards": 1,
+     "titles": [
+      "ليبتون شاي أسود ٥٠٠ غرام ٣ متاجر سعر الوحدة: ج.م/١٠٠ جم ٥٠٠ "
+     ],
+     "with_num": 1,
+     "h": 4538,
+     "scrollH": 4538,
+     "nodes": 379,
+     "btns": 37,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 3,
+       "opts": [
+        "",
+        "كل المتاجر · ١٠٨ نون مين",
+        "· ١٠٨ صنف ٣ متاجر وأكتر "
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 9,
+       "opts": [
+        "كل المتاجر · ١٠٨",
+        "نون مينتس — توصيل ٢٠ دقي",
+        "نون · ٤١",
+        "كارفور · ٦٩",
+        "طلبات · ٢٢",
+        "كازيون · ٤",
+        "نون مينتس — توصيل عادي ·",
+        "٣ متاجر وأكتر · ٧",
+        "متجرين · ١٠١"
+       ]
+      }
+     ],
+     "selects": [],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "fx": {
+     "cards": 2,
+     "titles": [
+      "حاسبة تحويل تحويل لحظي الجنيه المصري (EGP) الدولار الأمريكي ",
+      "الدولار الأمريكي USD سعر السوق ٥٣٫٥٣ ج.م لكل ١ USD سعر البيع"
+     ],
+     "with_num": 2,
+     "h": 1856,
+     "scrollH": 1856,
+     "nodes": 172,
+     "btns": 29,
+     "filter_groups": 4,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "الكل · ١٠ سعر السوق · ٩ "
+       ]
+      },
+      {
+       "group": "fgroup",
+       "n": 4,
+       "opts": [
+        "الكل · ١٠",
+        "سعر السوق · ٩",
+        "البنك المركزي · ١",
+        "آخر ٧ أيام · ١٠"
+       ]
+      },
+      {
+       "group": "resultcount",
+       "n": 3,
+       "opts": [
+        "بيع",
+        "شراء",
+        "الترتيب: الافتراضي الأغل"
+       ]
+      },
+      {
+       "group": "fxcalcrow",
+       "n": 2,
+       "opts": [
+        "⇄ اعكس",
+        "انسخ النتيجة"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "fxSort",
+       "n": 4,
+       "vis": true
+      },
+      {
+       "id": "fxFrom",
+       "n": 11,
+       "vis": true
+      },
+      {
+       "id": "fxTo",
+       "n": 11,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "world": {
+     "cards": 1,
+     "titles": [
+      "الإمارات AED مكتمل ذهب عيار ٢١ ٣٨٩٫٢٥ AED /جرام · ٢٥ ديسمبر "
+     ],
+     "with_num": 1,
+     "h": 1833,
+     "scrollH": 1833,
+     "nodes": 364,
+     "btns": 26,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "كل الدول مكتمل فيه نقص"
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 3,
+       "opts": [
+        "كل الدول",
+        "مكتمل",
+        "فيه نقص"
+       ]
+      }
+     ],
+     "selects": [],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "med": {
+     "cards": 1,
+     "titles": [
+      "فيدروب ٢٨٠٠ وحدة دولية/مل نقط فم ١٥ مل mup · قطرة · ١٥ ml ٢٦"
+     ],
+     "with_num": 1,
+     "h": 3626,
+     "scrollH": 3626,
+     "nodes": 647,
+     "btns": 21,
+     "filter_groups": 3,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "كل الفئات أخرى أدوية الأ"
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 15,
+       "opts": [
+        "كل الفئات",
+        "أخرى",
+        "أدوية الأطفال",
+        "ألبان وأغذية طبية",
+        "الأورام",
+        "الأورام والمناعة",
+        "التخسيس",
+        "الحساسية والجهاز التنفسي",
+        "الروماتيزم والمفاصل",
+        "السكري",
+        "الصحة النفسية والأعصاب",
+        "العظام والفيتامينات"
+       ]
+      },
+      {
+       "group": "grid",
+       "n": 1,
+       "opts": [
+        "المزيد (+٦٠)"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "phCC",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "phA1",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "phA2",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "ofCat",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "ofChain",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "ofBand",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "ofCur",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "whCountry",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "whGov",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "whType",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "whPub",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "medCountry",
+       "n": 2,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "gold": {
+     "cards": 2,
+     "titles": [
+      "حاسبة الذهب الوزن بالجرام العيار عيار ٢٤ عيار ٢٢ عيار ٢١ عيا",
+      "عيار ٢٤ جرام ٦٬٣٧١٫٥٠ ج.م شراء: ٦٬٣١٤٫٢٥ ج.م ♡ حفظ ⧉ لينك"
+     ],
+     "with_num": 2,
+     "h": 2919,
+     "scrollH": 2919,
+     "nodes": 288,
+     "btns": 61,
+     "filter_groups": 3,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "resultcount",
+       "n": 1,
+       "opts": [
+        "الترتيب: الافتراضي الأرخ"
+       ]
+      },
+      {
+       "group": "fgroup",
+       "n": 6,
+       "opts": [
+        "٧ أيام · ٢٨",
+        "٣٠ يوم · ٥٩",
+        "سنة · ٣٩٤",
+        "عيار · ٢١",
+        "عيار · ٢٤",
+        "الدولار"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "goldSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "jewel": {
+     "cards": 2,
+     "titles": [
+      "تعليقه ذهب عيار ١٨ Adham · ذهب العيار: ١٨ · الوزن: ٢٫٥٥ جم ١",
+      "Adham · ذهب"
+     ],
+     "with_num": 1,
+     "h": 10707,
+     "scrollH": 10707,
+     "nodes": 870,
+     "btns": 160,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "النوع الكل · ٣٤٤ ذهب · ٢"
+       ]
+      },
+      {
+       "group": "fgroup",
+       "n": 38,
+       "opts": [
+        "الكل · ٣٤٤",
+        "ذهب · ٢٣٧",
+        "ألماس · ٣٨",
+        "فضة · ٦٩",
+        "الكل",
+        "١٤ · ٣",
+        "١٨ · ٢٢٤",
+        "٢١ · ٢٢",
+        "٢٤ · ١",
+        "٨٠٠ · ٥",
+        "٩٠٠ · ١٠",
+        "٩٢٥ · ٤٢"
+       ]
+      }
+     ],
+     "selects": [],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "clothes": {
+     "cards": 1,
+     "titles": [
+      "أندورا Women's _rose _Printed_ Pullover ٦٩٩ ج.م ١١٬٩٩٩ ٩٤% A"
+     ],
+     "with_num": 1,
+     "h": 5826,
+     "scrollH": 5826,
+     "nodes": 935,
+     "btns": 139,
+     "filter_groups": 3,
+     "groups": [
+      {
+       "group": "ccr",
+       "n": 9,
+       "opts": [
+        "الكل",
+        "رجالي · ٨٬٨١٨",
+        "نسائي · ٨٬٠٢٧",
+        "ولادي · ٢٬٨٠٧",
+        "يونيسكس · ١٢٬٠٩٠",
+        "الكل",
+        "ملابس · ٣١٬٠١١",
+        "أحذية · ١١٧",
+        "إكسسوارات · ٣٧٠"
+       ]
+      },
+      {
+       "group": "ccr is-scroll",
+       "n": 8,
+       "opts": [
+        "الكل",
+        "كل المتاجر (٤٥) ▾",
+        "TIE HOUSE · ٥٬٩٩٩",
+        "FUNKIFY · ٢٬٩٩٧",
+        "SNUGGS EGYPT · ٢٬٦٨٣",
+        "CAESAR · ٢٬١٧٩",
+        "TOWN TEAM · ١٬٢٥٠",
+        "lcwaikiki · ٨٢٨"
+       ]
+      },
+      {
+       "group": "ccFilters",
+       "n": 1,
+       "opts": [
+        "باقي الفلاتر ▾"
+       ]
+      }
+     ],
+     "selects": [],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "donations": {
+     "cards": 1,
+     "titles": [
+      "جمعية الأورمان جمعية خيرية مصر آخر تحقق من الموقع: ٢٠٢٦-١٢-٣"
+     ],
+     "with_num": 1,
+     "h": 10070,
+     "scrollH": 10070,
+     "nodes": 1394,
+     "btns": 447,
+     "filter_groups": 3,
+     "groups": [
+      {
+       "group": "dnSecs",
+       "n": 4,
+       "opts": [
+        "الكل · ٧٤٦",
+        "الجمعية الشرعية · ١",
+        "جمعيات ومؤسسات · ٥٢٧",
+        "دور أيتام · ٢١٨"
+       ]
+      },
+      {
+       "group": "ccr",
+       "n": 295,
+       "opts": [
+        "الكل",
+        "السعودية · ١٦١",
+        "البحرين · ١٢٠",
+        "مصر · ٦٣",
+        "الكويت · ٤٥",
+        "عُمان · ٣٦",
+        "الإمارات · ٣١",
+        "الأردن · ٣٠",
+        "اليمن · ٢٣",
+        "قطر · ٢٢",
+        "ليبيا · ٢١",
+        "فلسطين · ١٨"
+       ]
+      },
+      {
+       "group": "dnBody",
+       "n": 1,
+       "opts": [
+        "شوف ٦٠ كمان (٦٠ من ٧٤٦)"
+       ]
+      }
+     ],
+     "selects": [],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "shoes": {
+     "cards": 1,
+     "titles": [
+      "١٨٩٫٧٥ ج.م النصر حذاء بحر أطفال بطبعات كرتونية ورباط قابل لل"
+     ],
+     "with_num": 1,
+     "h": 9289,
+     "scrollH": 9289,
+     "nodes": 881,
+     "btns": 123,
+     "filter_groups": 1,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "shoesSort",
+       "n": 5,
+       "vis": false
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "housing": {
+     "cards": 2,
+     "titles": [
+      "سكن لكل المصريين (٩) — برنامج الإيجار المدعوم صندوق الإسكان ",
+      "صندوق الإسكان الاجتماعي ودعم التمويل العقاري · سكن لكل المصر"
+     ],
+     "with_num": 2,
+     "h": 1194,
+     "scrollH": 1194,
+     "nodes": 66,
+     "btns": 12,
+     "filter_groups": 3,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 2,
+       "opts": [
+        "",
+        "متاح دلوقتي · ١ قريب · ٤"
+       ]
+      },
+      {
+       "group": "chips",
+       "n": 3,
+       "opts": [
+        "متاح دلوقتي · ١",
+        "قريب · ٤",
+        "أرشيف · ١"
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي الأرخص الأغلى "
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "housingSort",
+       "n": 5,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "courses": {
+     "cards": 2,
+     "titles": [
+      "شباب مصر الرقمية – الجاهز للتوظيف (دفعة يناير ٢٠٢٧) NTI / MC",
+      "NTI / MCIT · برمجة وDevOps · ذكاء اصطناعي · شبكات · أمن سيبر"
+     ],
+     "with_num": 1,
+     "h": 2301,
+     "scrollH": 2301,
+     "nodes": 160,
+     "btns": 22,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي أقرب ميعاد الأ"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "coursesSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "news": {
+     "cards": 3,
+     "titles": [
+      "«البريمرليغ»: ليدز يونايتد يقتحم المربع الذهبي «بخماسية» بمل",
+      "سكاي نيوز عربية خبر",
+      "خبر"
+     ],
+     "with_num": 1,
+     "h": 4572,
+     "scrollH": 4572,
+     "nodes": 408,
+     "btns": 63,
+     "filter_groups": 2,
+     "groups": [
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        ""
+       ]
+      },
+      {
+       "group": "DIV",
+       "n": 1,
+       "opts": [
+        "الأهم والأحدث الأحدث الأ"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "newsSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "used": {
+     "cards": 2,
+     "titles": [
+      "للبيع POCO X7 Pro، مساحة ٢٥٦ جيجا مع ٨ جيجا رام، بحالة ممتاز",
+      "عين شمس،القاهرة · السوق المفتوح"
+     ],
+     "with_num": 1,
+     "h": 4590,
+     "scrollH": 4590,
+     "nodes": 329,
+     "btns": 55,
+     "filter_groups": 1,
+     "groups": [
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الافتراضي الأرخص الأغلى "
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "usedSort",
+       "n": 5,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "radio": {
+     "cards": 1,
+     "titles": [
+      "إذاعة القرآن الكريم من القاهرة اسلامي · دين تشغيل الموقع ↗ ♡"
+     ],
+     "with_num": 0,
+     "h": 4749,
+     "scrollH": 4749,
+     "nodes": 674,
+     "btns": 233,
+     "filter_groups": 3,
+     "groups": [
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الولايات المتحدة (١٢٠) أ"
+       ]
+      },
+      {
+       "group": "filters",
+       "n": 1,
+       "opts": [
+        "النوع الكل · ٧٤ قرآن · ٢"
+       ]
+      },
+      {
+       "group": "fgroup",
+       "n": 10,
+       "opts": [
+        "الكل · ٧٤",
+        "قرآن · ٢٢",
+        "إسلام · ٢٠",
+        "إسلامي · ٢٠",
+        "ديني · ٢٠",
+        "عربي · ١٩",
+        "بوب · ٧",
+        "قارئ · ٤",
+        "الحصري · ٣",
+        "كل الأنواع ٥٠ ▾"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "radioCountry",
+       "n": 185,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "tv": {
+     "cards": 0,
+     "titles": [],
+     "with_num": 0,
+     "h": 2163,
+     "scrollH": 2163,
+     "nodes": 645,
+     "btns": 46,
+     "filter_groups": 3,
+     "groups": [
+      {
+       "group": "tvfilters",
+       "n": 1,
+       "opts": [
+        "الكل · ١١٩ عام · ٣٤ ديني"
+       ]
+      },
+      {
+       "group": "tvchips",
+       "n": 17,
+       "opts": [
+        "الكل · ١١٩",
+        "عام · ٣٤",
+        "ديني · ١٨",
+        "أخبار · ١١",
+        "أفلام · ١١",
+        "مسلسلات · ٩",
+        "رياضة · ٧",
+        "تعليم · ٧",
+        "موسيقى · ٦",
+        "ترفيه · ٦",
+        "أطفال · ٣",
+        "لايف ستايل · ٣"
+       ]
+      },
+      {
+       "group": "tvrow desk",
+       "n": 2,
+       "opts": [
+        "كل اللغات العربية (١١٩)",
+        "كل الجودات 1080p 720p 67"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "tvLang",
+       "n": 2,
+       "vis": true
+      },
+      {
+       "id": "tvQual",
+       "n": 5,
+       "vis": true
+      },
+      {
+       "id": "shLang",
+       "n": 0,
+       "vis": false
+      },
+      {
+       "id": "shQual",
+       "n": 0,
+       "vis": false
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "islamic": {
+     "cards": 4,
+     "titles": [
+      "سلسلة زاد كل موقع بلينكه الرسمي — اتأكدنا منه ٢٤ ديسمبر ٢٠٢٦",
+      "زاد الهدى الموقع الرسمي ↗",
+      "زاد المصلح الموقع الرسمي ↗"
+     ],
+     "with_num": 1,
+     "h": 603,
+     "scrollH": 603,
+     "nodes": 23,
+     "btns": 7,
+     "filter_groups": 0,
+     "groups": [],
+     "selects": [
+      {
+       "id": "islSort",
+       "n": 4,
+       "vis": false
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "quran": {
+     "cards": 1,
+     "titles": [
+      "الشيخ والسورة كل الروايات (٣٠٢ تلاوة · ٢٤٦ شيخ) حفص عن عاصم "
+     ],
+     "with_num": 1,
+     "h": 1289,
+     "scrollH": 1289,
+     "nodes": 302,
+     "btns": 67,
+     "filter_groups": 0,
+     "groups": [],
+     "selects": [
+      {
+       "id": "qrRewaya",
+       "n": 21,
+       "vis": true
+      },
+      {
+       "id": "qrKind",
+       "n": 3,
+       "vis": true
+      },
+      {
+       "id": "qrSurah",
+       "n": 114,
+       "vis": true
+      },
+      {
+       "id": "qrAyahRec",
+       "n": 36,
+       "vis": true
+      },
+      {
+       "id": "qrMSurah",
+       "n": 114,
+       "vis": false
+      },
+      {
+       "id": "qrMemoMode",
+       "n": 2,
+       "vis": false
+      },
+      {
+       "id": "qrMemoPause",
+       "n": 4,
+       "vis": false
+      },
+      {
+       "id": "qrMemoRec",
+       "n": 36,
+       "vis": false
+      },
+      {
+       "id": "tfSel",
+       "n": 8,
+       "vis": false
+      },
+      {
+       "id": "tfSurah",
+       "n": 114,
+       "vis": false
+      },
+      {
+       "id": "tfSel2",
+       "n": 8,
+       "vis": false
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "hadith": {
+     "cards": 1,
+     "titles": [
+      "حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ، ق"
+     ],
+     "with_num": 1,
+     "h": 4402,
+     "scrollH": 4402,
+     "nodes": 196,
+     "btns": 56,
+     "filter_groups": 1,
+     "groups": [
+      {
+       "group": "fxrow",
+       "n": 2,
+       "opts": [
+        "صحيح البخاري (٧٥٩٧) صحيح",
+        "صحيح فقط صحيح وحسن الكل"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "hdBook",
+       "n": 9,
+       "vis": true
+      },
+      {
+       "id": "hdGrade",
+       "n": 3,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "adhan": {
+     "cards": 0,
+     "titles": [],
+     "with_num": 0,
+     "h": 698,
+     "scrollH": 698,
+     "nodes": 39,
+     "btns": 4,
+     "filter_groups": 0,
+     "groups": [],
+     "selects": [
+      {
+       "id": "",
+       "n": 8,
+       "vis": true
+      },
+      {
+       "id": "",
+       "n": 8,
+       "vis": true
+      },
+      {
+       "id": "",
+       "n": 8,
+       "vis": true
+      },
+      {
+       "id": "",
+       "n": 8,
+       "vis": true
+      },
+      {
+       "id": "",
+       "n": 8,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "fav": {
+     "cards": 0,
+     "titles": [],
+     "with_num": 0,
+     "h": 171,
+     "scrollH": 171,
+     "nodes": 4,
+     "btns": 0,
+     "filter_groups": 0,
+     "groups": [],
+     "selects": [],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "hajj": {
+     "cards": 3,
+     "titles": [
+      "الكرنك للسياحة ⚠ ٣٣،٠٠٠ ج.م تحديث السعر: ٢٥ أكتوبر ٢٠٢٦ مكة:",
+      "مكة: فندق سنود الريان (٢★) · ٤ ليالي · المدينة: ٣ ليالي",
+      "باقة"
+     ],
+     "with_num": 2,
+     "h": 25443,
+     "scrollH": 25443,
+     "nodes": 2183,
+     "btns": 344,
+     "filter_groups": 1,
+     "groups": [
+      {
+       "group": "row2",
+       "n": 1,
+       "opts": [
+        "الأرخص الأغلى أطول مدة أ"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "id": "hajjSort",
+       "n": 4,
+       "vis": true
+      }
+     ],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    },
+    "nafsi": {
+     "cards": 1,
+     "titles": [
+      "رحلة الاتزان الرحلة الأصلية في علم النفس والتربية والتزكية ا"
+     ],
+     "with_num": 1,
+     "h": 581,
+     "scrollH": 581,
+     "nodes": 17,
+     "btns": 0,
+     "filter_groups": 0,
+     "groups": [],
+     "selects": [],
+     "sw": 1180,
+     "cw": 1180,
+     "err_at_tab": 8
+    }
+   },
+   "chrome": [
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrBackCardsTop",
+     "cls": "hc-back hc-back2",
+     "t": "‹ الأقسام",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrBrand",
+     "cls": "hdr-brand",
+     "t": "لاقيهالي",
+     "h": 48,
+     "w": 1180,
+     "vis": true
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrCmd",
+     "cls": "hdr-field",
+     "t": "دوّر في الموقع… أو روح لقسم",
+     "h": 48,
+     "w": 1069,
+     "vis": true
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrTemp",
+     "cls": "hdrtemp",
+     "t": "☁️ ١٩°",
+     "h": 44,
+     "w": 55,
+     "vis": true
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrApps",
+     "cls": "hico hicoFlat",
+     "t": "",
+     "h": 44,
+     "w": 44,
+     "vis": true
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hNew",
+     "cls": "hdr-chip is-new",
+     "t": "جديد+٠",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "copyList",
+     "cls": "btn-copy",
+     "t": "نسخ قائمة البحث",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "goSearchG",
+     "cls": "",
+     "t": "بحث",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrCompactBrand",
+     "cls": "hc-mark",
+     "t": "",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrBackCards",
+     "cls": "hc-back",
+     "t": "الأقسام",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrCompactApps",
+     "cls": "hc-apps",
+     "t": "",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "",
+     "cls": "wx-mini",
+     "t": "☁️١٩°",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "header",
+     "i": 0,
+     "id": "hdrCompactSearch",
+     "cls": "hc-search",
+     "t": "",
+     "h": 0,
+     "w": 0,
+     "vis": false
+    },
+    {
+     "z": "footer",
+     "i": 0,
+     "id": "",
+     "cls": "fnav-b",
+     "t": "عن الموقع",
+     "h": 38,
+     "w": 81,
+     "vis": true
+    },
+    {
+     "z": "footer",
+     "i": 0,
+     "id": "",
+     "cls": "fnav-b",
+     "t": "الخصوصية",
+     "h": 38,
+     "w": 80,
+     "vis": true
+    },
+    {
+     "z": "footer",
+     "i": 0,
+     "id": "",
+     "cls": "fnav-b",
+     "t": "الشروط",
+     "h": 38,
+     "w": 63,
+     "vis": true
+    },
+    {
+     "z": "footer",
+     "i": 0,
+     "id": "",
+     "cls": "fnav-b",
+     "t": "اتصل بنا",
+     "h": 38,
+     "w": 66,
+     "vis": true
+    },
+    {
+     "z": "footer",
+     "i": 0,
+     "id": "verRefresh",
+     "cls": "",
+     "t": "تحديث",
+     "h": 40,
+     "w": 64,
+     "vis": true
+    }
+   ],
+   "counts": {
+    "offers": 30940,
+    "offers_rows": 34216,
+    "offers_categories": {
+     "ألبان وأجبان": 622,
+     "مكونات طبخ": 704,
+     "منظفات": 445,
+     "مستلزمات منزل": 337,
+     "مشروبات": 566,
+     "معلبات": 137,
+     "سناكس وحلويات": 441,
+     "ألبان": 44,
+     "جبن": 11,
+     "تونة": 35,
+     "فول": 29,
+     "بقالة": 934,
+     "عصير": 25,
+     "أرز": 48,
+     "زيوت": 52,
+     "سكر": 19,
+     "شاي": 110,
+     "مكرونة": 5,
+     "صابون": 42,
+     "بيض": 88,
+     "مراتب وأثاث": 530,
+     "أطفال": 80,
+     "عناية شخصية": 339,
+     "أسماك": 44,
+     "مجمدات": 45,
+     "إلكترونيات": 514,
+     "ملابس": 23532,
+     "خضار وفاكهة": 260,
+     "دواجن ولحوم": 220,
+     "مياه": 20,
+     "سكر ومحليات": 85,
+     "زيوت طعام": 154,
+     "أجبان": 14,
+     "مكرونة ونودلز": 130,
+     "ألبان وأجبان وبيض": 9,
+     "شاي ومشروبات ساخنة": 22,
+     "منظفات منزلية": 83,
+     "مخبوزات": 75,
+     "أطعمة طازجة": 28,
+     "سناكس ومشروبات": 25,
+     "مشروبات ساخنة": 7,
+     "عروض كازيون": 3,
+     "لحوم وأسماك ومجمدات": 8,
+     "أجهزة منزلية": 42,
+     "مكياج": 2,
+     "طعام الأطفال": 1,
+     "shoes": 461,
+     "clothes": 2379,
+     "accessories": 370
+    },
+    "offers_categories_merged": {
+     "ملابس": {
+      "rows": 25911,
+      "products": 22865,
+      "keys": [
+       "ملابس",
+       "clothes"
+      ]
+     },
+     "بقالة": {
+      "rows": 934,
+      "products": 934,
+      "keys": [
+       "بقالة"
+      ]
+     },
+     "مكونات طبخ": {
+      "rows": 704,
+      "products": 704,
+      "keys": [
+       "مكونات طبخ"
+      ]
+     },
+     "ألبان وأجبان": {
+      "rows": 622,
+      "products": 619,
+      "keys": [
+       "ألبان وأجبان"
+      ]
+     },
+     "مشروبات": {
+      "rows": 566,
+      "products": 566,
+      "keys": [
+       "مشروبات"
+      ]
+     },
+     "مراتب وأثاث": {
+      "rows": 530,
+      "products": 513,
+      "keys": [
+       "مراتب وأثاث"
+      ]
+     },
+     "إلكترونيات": {
+      "rows": 514,
+      "products": 512,
+      "keys": [
+       "إلكترونيات"
+      ]
+     },
+     "أحذية": {
+      "rows": 461,
+      "products": 340,
+      "keys": [
+       "shoes"
+      ]
+     },
+     "منظفات": {
+      "rows": 445,
+      "products": 445,
+      "keys": [
+       "منظفات"
+      ]
+     },
+     "سناكس وحلويات": {
+      "rows": 441,
+      "products": 441,
+      "keys": [
+       "سناكس وحلويات"
+      ]
+     },
+     "إكسسوارات": {
+      "rows": 370,
+      "products": 258,
+      "keys": [
+       "accessories"
+      ]
+     },
+     "عناية شخصية": {
+      "rows": 339,
+      "products": 338,
+      "keys": [
+       "عناية شخصية"
+      ]
+     },
+     "مستلزمات منزل": {
+      "rows": 337,
+      "products": 337,
+      "keys": [
+       "مستلزمات منزل"
+      ]
+     },
+     "خضار وفاكهة": {
+      "rows": 260,
+      "products": 259,
+      "keys": [
+       "خضار وفاكهة"
+      ]
+     },
+     "دواجن ولحوم": {
+      "rows": 220,
+      "products": 220,
+      "keys": [
+       "دواجن ولحوم"
+      ]
+     },
+     "زيوت طعام": {
+      "rows": 154,
+      "products": 152,
+      "keys": [
+       "زيوت طعام"
+      ]
+     },
+     "معلبات": {
+      "rows": 137,
+      "products": 137,
+      "keys": [
+       "معلبات"
+      ]
+     },
+     "مكرونة ونودلز": {
+      "rows": 130,
+      "products": 130,
+      "keys": [
+       "مكرونة ونودلز"
+      ]
+     },
+     "شاي": {
+      "rows": 110,
+      "products": 110,
+      "keys": [
+       "شاي"
+      ]
+     },
+     "بيض": {
+      "rows": 88,
+      "products": 87,
+      "keys": [
+       "بيض"
+      ]
+     },
+     "سكر ومحليات": {
+      "rows": 85,
+      "products": 85,
+      "keys": [
+       "سكر ومحليات"
+      ]
+     },
+     "منظفات منزلية": {
+      "rows": 83,
+      "products": 82,
+      "keys": [
+       "منظفات منزلية"
+      ]
+     },
+     "أطفال": {
+      "rows": 80,
+      "products": 79,
+      "keys": [
+       "أطفال"
+      ]
+     },
+     "مخبوزات": {
+      "rows": 75,
+      "products": 75,
+      "keys": [
+       "مخبوزات"
+      ]
+     },
+     "زيوت": {
+      "rows": 52,
+      "products": 52,
+      "keys": [
+       "زيوت"
+      ]
+     },
+     "أرز": {
+      "rows": 48,
+      "products": 48,
+      "keys": [
+       "أرز"
+      ]
+     },
+     "مجمدات": {
+      "rows": 45,
+      "products": 44,
+      "keys": [
+       "مجمدات"
+      ]
+     },
+     "ألبان": {
+      "rows": 44,
+      "products": 43,
+      "keys": [
+       "ألبان"
+      ]
+     },
+     "أسماك": {
+      "rows": 44,
+      "products": 42,
+      "keys": [
+       "أسماك"
+      ]
+     },
+     "صابون": {
+      "rows": 42,
+      "products": 42,
+      "keys": [
+       "صابون"
+      ]
+     },
+     "أجهزة منزلية": {
+      "rows": 42,
+      "products": 42,
+      "keys": [
+       "أجهزة منزلية"
+      ]
+     },
+     "تونة": {
+      "rows": 35,
+      "products": 35,
+      "keys": [
+       "تونة"
+      ]
+     },
+     "فول": {
+      "rows": 29,
+      "products": 29,
+      "keys": [
+       "فول"
+      ]
+     },
+     "أطعمة طازجة": {
+      "rows": 28,
+      "products": 28,
+      "keys": [
+       "أطعمة طازجة"
+      ]
+     },
+     "عصير": {
+      "rows": 25,
+      "products": 25,
+      "keys": [
+       "عصير"
+      ]
+     },
+     "سناكس ومشروبات": {
+      "rows": 25,
+      "products": 25,
+      "keys": [
+       "سناكس ومشروبات"
+      ]
+     },
+     "شاي ومشروبات ساخنة": {
+      "rows": 22,
+      "products": 22,
+      "keys": [
+       "شاي ومشروبات ساخنة"
+      ]
+     },
+     "مياه": {
+      "rows": 20,
+      "products": 20,
+      "keys": [
+       "مياه"
+      ]
+     },
+     "سكر": {
+      "rows": 19,
+      "products": 19,
+      "keys": [
+       "سكر"
+      ]
+     },
+     "أجبان": {
+      "rows": 14,
+      "products": 13,
+      "keys": [
+       "أجبان"
+      ]
+     },
+     "جبن": {
+      "rows": 11,
+      "products": 11,
+      "keys": [
+       "جبن"
+      ]
+     },
+     "ألبان وأجبان وبيض": {
+      "rows": 9,
+      "products": 9,
+      "keys": [
+       "ألبان وأجبان وبيض"
+      ]
+     },
+     "لحوم وأسماك ومجمدات": {
+      "rows": 8,
+      "products": 8,
+      "keys": [
+       "لحوم وأسماك ومجمدات"
+      ]
+     },
+     "مشروبات ساخنة": {
+      "rows": 7,
+      "products": 7,
+      "keys": [
+       "مشروبات ساخنة"
+      ]
+     },
+     "مكرونة": {
+      "rows": 5,
+      "products": 5,
+      "keys": [
+       "مكرونة"
+      ]
+     },
+     "عروض كازيون": {
+      "rows": 3,
+      "products": 3,
+      "keys": [
+       "عروض كازيون"
+      ]
+     },
+     "مكياج": {
+      "rows": 2,
+      "products": 2,
+      "keys": [
+       "مكياج"
+      ]
+     },
+     "طعام الأطفال": {
+      "rows": 1,
+      "products": 1,
+      "keys": [
+       "طعام الأطفال"
+      ]
+     }
+    },
+    "cmp": 108,
+    "clothes": 31742,
+    "apts": 2999,
+    "apts_by_kind": {
+     "apartment": 2301,
+     "shop": 481,
+     "land": 141,
+     "factory": 38,
+     "warehouse": 32,
+     "cemetery": 5,
+     "garage": 1
+    },
+    "jobs": 20,
+    "stores": 55,
+    "govjobs": 6,
+    "housing": 6,
+    "courses": 10,
+    "shoes": 88,
+    "news": 60,
+    "initiatives": 99,
+    "health": 40,
+    "govsvc": 40,
+    "jewel": 66,
+    "jewel_items": 344,
+    "islamic": 7,
+    "fx": 10,
+    "gold": 24,
+    "radio": 11680,
+    "radio_countries": 185,
+    "radio_eg": 74,
+    "tv": 30703,
+    "tv_countries": 231,
+    "tv_live": 6046,
+    "med": 29534,
+    "med_sa": 9161,
+    "world": 22,
+    "used": 27,
+    "quran": 114,
+    "hadith": 69095,
+    "adhan": 5,
+    "hajj": 170,
+    "fav": 0,
+    "donations": 746,
+    "donations_verified": 600,
+    "donations_needs_confirmation": 134,
+    "donations_failed": 12,
+    "donations_countries": 22,
+    "donations_with_site": 562,
+    "donations_site_down": 11,
+    "donations_with_cases": 1,
+    "donations_cases": 24,
+    "donations_cases_total_egp": 595665,
+    "offers_stores_verified": 7,
+    "offers_stores": 55,
+    "mushaf_pages": 604,
+    "apt_pages": 11,
+    "clothes_stores": 45,
+    "clothes_delivery": 11,
+    "offers_cat_clothes": 26742,
+    "apts_total": 2999,
+    "apts_by_deal": {
+     "sale": 2374,
+     "rent": 625
+    },
+    "apts_by_deal_kind": {
+     "sale|apartment": 1924,
+     "rent|apartment": 377,
+     "rent|land": 4,
+     "rent|shop": 186,
+     "sale|land": 137,
+     "sale|shop": 295,
+     "rent|factory": 29,
+     "rent|warehouse": 29,
+     "sale|factory": 9,
+     "sale|warehouse": 3,
+     "sale|cemetery": 5,
+     "sale|garage": 1
+    }
+   },
+   "errors": [
+    "log: Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin",
+    "log: Failed to load resource: the server responded with a status of 404 ()",
+    "log: Failed to load resource: the server responded with a status of 404 ()",
+    "log: Failed to load resource: the server responded with a status of 404 ()",
+    "log: Failed to load resource: the server responded with a status of 404 ()",
+    "log: Failed to load resource: net::ERR_HTTP2_PROTOCOL_ERROR",
+    "log: Failed to load resource: net::ERR_HTTP2_PROTOCOL_ERROR",
+    "log: Failed to load resource: net::ERR_HTTP2_PROTOCOL_ERROR"
+   ],
+   "errors_total": 8
+  }
+ }
+}
