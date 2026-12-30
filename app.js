@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1653-0f8a02";
+  var BUILD = "2026-12-30-1654-bee0f0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4668,6 +4668,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(x.cost) c.appendChild(el("div","posted","التكلفة: "+(x.cost==="free"?"مجاني":(x.cost==="paid"?"بمدفوع":"مش معلن"))));
         if(x.individual_allowed===false) c.appendChild(el("div","posted","التقديم: شركات"));
         else if(x.individual_allowed===true) c.appendChild(el("div","posted","التقديم: فردي"));
+        if(x.checked_at) c.appendChild(el("div","posted","آخر تحقق · "+arDate(x.checked_at)));
         if(x.summary){ var sm=el("div","odesc",x.summary); sm.setAttribute("dir","auto"); sm.style.cssText="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.55"; c.appendChild(sm); }
         var acts=el("div","acts");
         if(x.apply_url){ var a1=el("a","go","قدّم ↗"); a1.href=x.apply_url; a1.target="_blank"; a1.rel="noopener nofollow"; acts.appendChild(a1); attachDeadBadge(acts,x.apply_url); }
@@ -4757,6 +4758,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(x.end_date) c.appendChild(el("div","posted","ينتهي: "+govDate(x.end_date)));
         c.appendChild(el("div","posted","التغطية: "+(HCOV_L[x.coverage||"unknown"]||"مش معلن")));
         if(x.place) c.appendChild(el("div","posted","المكان: "+x.place));
+        if(x.checked_at) c.appendChild(el("div","posted","آخر تحقق · "+arDate(x.checked_at)));
         c.appendChild(el("div","posted","التكلفة: "+(x.cost==="free"?"مجاني":(x.cost==="paid"?"بمدفوع":"مش معلن"))));
         if(x.registration){ var rg=el("div","odesc",x.registration); rg.setAttribute("dir","auto"); rg.style.cssText="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;line-height:1.55"; c.appendChild(rg); }
         var acts=el("div","acts");
@@ -4913,6 +4915,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         }
         if(x.description){ var d1=el("p","desc",x.description); c.appendChild(d1); }
         if(x.documents) c.appendChild(el("div","posted","المستندات: "+x.documents));
+        if(x.checked_at) c.appendChild(el("div","posted","آخر تحقق · "+arDate(x.checked_at)));
         if(x.apply_url && x.status!=="closed"){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); attachDeadBadge(c,x.apply_url); }
         if(x.source_url){ var s2=el("a","go alt","صفحة المصدر ↗"); s2.href=x.source_url; s2.target="_blank"; s2.rel="noopener nofollow"; c.appendChild(s2); }
         box.appendChild(c);
@@ -4991,6 +4994,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(x.note){ var nt=el("p","desc",x.note); nt.style.fontWeight="800"; nt.style.color="#b45309"; c.appendChild(nt); }
         var sbHo=x.badge? el("span","badge",x.badge) : aqStatusBadge(x); if(sbHo) c.appendChild(sbHo);
         if(x.deadline) c.appendChild(el("div","posted","آخر ميعاد: "+postedLabel(x.deadline)));
+        if(x.checked_at) c.appendChild(el("div","posted","آخر تحقق · "+arDate(x.checked_at)));
         if(x.deadline && aqPastDate(x.deadline)){ dimExpired(c); }
         if(x.source_type==="media"){ var mw=el("div","cmpwarn","مصدر إعلامي — مش إعلان رسمي"); c.appendChild(mw); }
         if(x.apply_url){ var a=el("a","go","قدّم ↗"); a.href=x.apply_url; a.target="_blank"; a.rel="noopener nofollow"; c.appendChild(a); attachDeadBadge(c,x.apply_url); }
