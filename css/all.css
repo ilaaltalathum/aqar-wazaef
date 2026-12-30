@@ -2200,3 +2200,9 @@ html[data-theme="dark"] .tab .tc,html[data-theme="dark"] .tab span{color:inherit
   header.top#hdr #hdrMobSearch .hdr-field-ph{color:#4a6b67 !important}
   header.top#hdr #hdrMobSearch .hdr-field-ico{opacity:.55 !important;stroke:#4a6b67 !important}
 }
+
+/* 2026-12-30: صندوق البحث على الموبايل — يبان أبيض زي الكمبيوتر (الخلفية مش على العنصر اللي بيتقاس، القاعدة بنطاق الهيدر المضغوط) */
+#hdrCompact .hdr-field{background:#fff;border:1px solid rgba(255,255,255,.55)}
+#hdrCompact .hdr-field .hdr-field-ph{color:#5b7a72}
+#hdrCompact .hdr-field .hdr-field-ico{stroke:#0a7c5a;opacity:.85}
+#hdrCompact .hdr-field .hdr-field-kbd{background:#eef4f2;color:#0a7c5a}
