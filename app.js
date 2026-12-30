@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1656-0a43ca";
+  var BUILD = "2026-12-30-1659-5c5221";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1568,6 +1568,20 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var offersPromise=null, splitStarted=false;
   var IMG_BASE="https://ilaaltalathum.github.io/aqar-assets/";
+  /* 2026-12-30: صورة مكسورة (٤٠٤) ما تفضلش أيقونة مكسورة في الكارت — تتشال ويسيب مكانها */
+  (function(){
+    if(window.__aqImgFb) return; window.__aqImgFb=1;
+    document.addEventListener("error", function(e){
+      var t=e.target;
+      if(!t || t.tagName!=="IMG" || t.__fb) return;
+      t.__fb=1;
+      try{
+        var w=t.closest(".galwrap, .joblogo, .logo");
+        t.style.display="none";
+        if(w && !w.querySelector(".noph")){ w.style.display="none"; }
+      }catch(err){}
+    }, true);
+  })();
   function absUrl(u){ try{ u=String(u==null?"":u); if(/^(https?:)?\/\//i.test(u)||u.indexOf("data:")===0) return u;
     /* صور الشقق بقت في مستودع الموقع نفسه (img/apt) — مش aqar-assets */
     if(/^img\/apt\//.test(u)) return new URL(u, document.baseURI).href;
