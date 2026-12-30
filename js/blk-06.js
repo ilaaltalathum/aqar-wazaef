@@ -29,6 +29,9 @@
     }catch(e){ cb(local); }
   }
   var HDV="read";
+  /* 2026-12-30: تاب «مسموع» كان بيرسم ٣٩٥٣ كارت مرة واحدة = ٥٠٢ ألف بكسل على الديسكتوب
+     و٦٥٥ ألف على الموبايل. بقى ٥٠ في المرة + «شوف المزيد» (زي تاب «مقروء»). */
+  var LSHOWN=50;
   var AUD={}, AUDIOEL=null, PLAYING=null;
   function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -50,13 +53,24 @@
     if(!nums.length){ host.innerHTML='<div class="hd-card"><div class="hd-t">مفيش صوت للكتاب ده لحد دلوقتي.</div></div>'; return; }
     var byNum={};
     ROWS.forEach(function(x){ var n=Number(x.number); if(!isNaN(n)) byNum[n]=x; });
-    host.innerHTML=nums.map(function(n){
+    var _tot=nums.length;
+    var _shown=nums.slice(0,LSHOWN);
+    host.innerHTML=_shown.map(function(n){
       var a=AUD[n]; if(!a) return "";
       var t=byNum[n]?String(byNum[n].text_ar||""):"";
       return '<article class="hd-card"><div class="hd-t">'+(t?esc(t.slice(0,300))+(t.length>300?"…":""):("<span class=\"hd-noaudio\">حديث "+ar(n)+" — نصه في جزء لسه مش محمّل</span>"))+'</div>'
         +'<div class="hd-r"><span>حديث '+ar(n)+'</span><span>· '+ar(Math.round(a.dur||0))+' ث</span>'
         +'<button type="button" class="hd-btn" data-play="'+esc(n)+'">اسمع</button></div></article>';
     }).join("");
+    if(_tot>_shown.length){
+      var _w=document.createElement("div");
+      _w.style.cssText="text-align:center;margin:12px 0";
+      var _b=document.createElement("button");
+      _b.type="button"; _b.className="hd-btn";
+      _b.textContent="شوف المزيد (+"+ar(Math.min(50,_tot-_shown.length))+") — بيظهر "+ar(_shown.length)+" من "+ar(_tot);
+      _b.onclick=function(){ LSHOWN+=50; renderListen(); };
+      _w.appendChild(_b); host.appendChild(_w);
+    }
     Array.prototype.forEach.call(host.querySelectorAll("[data-play]"),function(b2){
       b2.onclick=function(){
         var num=b2.getAttribute("data-play"), a2=AUD[num]; if(!a2) return;
@@ -73,6 +87,7 @@
     if(read) read.hidden=(v==="listen");
     if(more) more.hidden=(v!=="read");
     if(lis) lis.hidden=(v!=="listen");
+    if(v!=="listen") LSHOWN=50;
     if(v==="listen") renderListen();
     if(v==="sharh"){
       render();
