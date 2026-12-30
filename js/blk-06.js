@@ -15,6 +15,50 @@
   /* 2026-12-29: الصوت بقى على Hugging Face (الريبو قرب من حده). الترتيب: HF ← aqar-assets ← المحلي.
      HF مسطّح (اسم الملف بس)، والاتنين التانيين بمسار bukhari/. */
   var HFBASE="https://huggingface.co/datasets/ilaaltalathum/aqar-wazaef-hadith-audio/resolve/main/";
+  /* ٢٠٢٦-١٢-٣٠: صوت القارئ الآلي (صوت الجهاز) — بديل لما مفيش ملف صوت شغّال، مش بديل عن التسجيل.
+     التسجيل الحقيقي هو الأساس دايمًا، والآلي يتقال صريح. ولو المتصفح مفيش فيه صوت عربي
+     الزرار يتشال خالص — عربي بلكنة إنجليزي أسوأ من مفيش زرار. */
+  var __ARV=null, __ARV_T=0;
+  function arVoice(){
+    /* مبنكاش «مفيش صوت» للأبد: الأصوات بتوصل متأخرة (voiceschanged) — بنسأل تاني كل ١٫٥ ثانية
+       طول ما مفيش صوت عربي، وبنكاش أول ما نلاقيه. */
+    if(__ARV) return __ARV;
+    var _now=Date.now();
+    if(_now-__ARV_T<1500) return __ARV;
+    __ARV_T=_now;
+    try{
+      var vs=(window.speechSynthesis&&window.speechSynthesis.getVoices&&window.speechSynthesis.getVoices())||[];
+      for(var i=0;i<vs.length;i++){
+        var l=String(vs[i].lang||"").toLowerCase().replace("_","-");
+        if(l.indexOf("ar")===0){ __ARV=vs[i]; break; }
+      }
+    }catch(e){ __ARV=null; }
+    return __ARV;
+  }
+  function ttsOn(){ try{ return !!window.speechSynthesis && !!arVoice(); }catch(e){ return false; } }
+  function ttsSpeak(txt,btn){
+    var v=arVoice(); if(!v) return false;
+    try{
+      window.speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(String(txt||"").slice(0,20000));
+      u.voice=v; u.lang=v.lang||"ar-EG"; u.rate=0.95;
+      var lbl=(btn&&btn.getAttribute&&btn.getAttribute("data-lbl"))||"اسمع";
+      if(btn&&btn.tagName==="BUTTON"){
+        u.onstart=function(){ btn.textContent="⏸ صوت القارئ الآلي"; };
+        u.onend=function(){ btn.textContent=lbl; };
+        u.onerror=function(){ btn.textContent=lbl; };
+      }
+      window.speechSynthesis.speak(u); return true;
+    }catch(e){ return false; }
+  }
+  try{
+    if(window.speechSynthesis){
+      window.speechSynthesis.onvoiceschanged=function(){
+        __ARV=null; __ARV_T=0; arVoice();
+        try{ if(CURBOOK) render(); }catch(e){}
+      };
+    }
+  }catch(e){}
   function pickAudio(file, cb){
     var key=String(CURBOOK||"")+"/"+String(file||"");
     if(__AUDCACHE[key]){ cb(__AUDCACHE[key]); return; }
@@ -23,10 +67,19 @@
     var remote=AUDIOBASE+key;
     var head=function(u){ return fetch(u,{method:"HEAD",cache:"force-cache"}).then(function(r){ return (r&&r.ok)?u:null; }).catch(function(){ return null; }); };
     try{
-      head(hf).then(function(u){ return u||head(remote); }).then(function(u){
-        var pick=u||local; __AUDCACHE[key]=pick; cb(pick);
-      }).catch(function(){ __AUDCACHE[key]=local; cb(local); });
-    }catch(e){ cb(local); }
+      head(hf).then(function(u){ return u||head(remote); }).then(function(u){ return u||head(local); }).then(function(u){
+        /* ٢٠٢٦-١٢-٣٠: زمان كنا بنرجّع المسار المحلي حتى لو ٤٠٤ — فالزرار يبقى ميت. دلوقتي null = مفيش صوت. */
+        __AUDCACHE[key]=u||null; cb(u||null);
+      }).catch(function(){ __AUDCACHE[key]=null; cb(null); });
+    }catch(e){ cb(null); }
+  }
+  /* ٢٠٢٦-١٢-٣٠: تشغيل موحّد — الملف المتسجل الأول، ولو مفيش ملف شغّال يقع على صوت القارئ الآلي */
+  function hdPlayAudio(a2,btn,ttl,txt){
+    pickAudio(a2&&a2.file,function(u){
+      if(u && window.__recPlay){ window.__recPlay(u,btn,ttl); return; }
+      if(ttsOn() && txt){ if(!ttsSpeak(txt,btn) && btn && btn.tagName==="BUTTON") btn.textContent="الصوت مش متاح"; return; }
+      if(btn&&btn.tagName==="BUTTON") btn.textContent="الصوت مش متاح";
+    });
   }
   var HDV="read";
   /* 2026-12-30: تاب «مسموع» كان بيرسم ٣٩٥٣ كارت مرة واحدة = ٥٠٢ ألف بكسل على الديسكتوب
@@ -75,7 +128,8 @@
       b2.onclick=function(){
         var num=b2.getAttribute("data-play"), a2=AUD[num]; if(!a2) return;
         var ttl="حديث "+ar(num)+((BOOK&&BOOK.name_ar)?(" — "+BOOK.name_ar):"");
-        if(window.__recPlay) pickAudio(a2.file,function(u){ window.__recPlay(u,b2,ttl); });
+        var it2=byNum[num];
+        hdPlayAudio(a2, b2, ttl, it2?String(it2.text_ar||it2.text||""):"");
       };
     });
   }
@@ -142,13 +196,13 @@
         +'<span>حديث '+ar(n)+(link&&x.edition?(" · ترقيم "+esc(String(x.edition).replace(/^\s*ترقيم\s+/,""))):"")+'</span>'
         +(x.bab?('<span>'+esc(x.bab)+'</span>'):'')
         +(link?('<a class="hd-btn" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer nofollow">افتح في sunnah</a>'):'')
-        +(AUD[n]?('<button type="button" class="hd-btn" data-play="'+esc(n)+'">اسمع · '+ar(Math.round(AUD[n].dur||0))+' ث</button>'):'<span class="hd-noaudio">الصوت لسه مش متاح</span>')
+        +(AUD[n]?('<button type="button" class="hd-btn" data-play="'+esc(n)+'">اسمع · '+ar(Math.round(AUD[n].dur||0))+' ث</button>'):(ttsOn()?('<button type="button" class="hd-btn" data-tts="'+i+'" data-lbl="🔊 اسمع · صوت القارئ الآلي">🔊 اسمع · صوت القارئ الآلي</button>'):'<span class="hd-noaudio">الصوت لسه مش متاح</span>'))
         +'<button type="button" class="hd-btn" data-copy="'+i+'">انسخ</button>'
         +'<button type="button" class="hd-btn" data-mark="'+i+'">علّم</button></div>'
         +(sharh==="__ERR__"?'<div class="hd-sharh hd-sharh-none" style="color:var(--muted);font-size:12px">'+((window.__isEn&&window.__isEn())?"Explanation unavailable right now":"الشرح مش متاح دلوقتي")+'</div>'
           :sharh==="__LOADING__"?'<div class="hd-sharh hd-sharh-none" style="color:var(--muted);font-size:12px">'+((window.__isEn&&window.__isEn())?"Loading explanation…":"بيحمّل الشرح…")+'</div>'
           :sharh==="__NONE__"?'<div class="hd-sharh hd-sharh-none" style="color:var(--muted);font-size:12px">'+(window.__isEn&&window.__isEn()?"Explanation not available for this hadith":"الشرح مش متاح للحديث ده")+'</div>'
-          :(sharh?('<div class="hd-sharh">'+esc(sharh)+'</div>'+((SHARH_META&&(x.sharh_ar||x.sharh||SHARH[String(n)]))?('<div class="hd-sharh-src" style="color:var(--muted);font-size:11px;margin-top:4px">'+esc((SHARH_META.name||"")+" — "+(SHARH_META.author||"")+(SHARH_META.death?(" (ت "+ar(SHARH_META.death)+"هـ)"):"")+" · "+(SHARH_META.src||""))+'</div>'):'')):''))
+          :(sharh?('<div class="hd-sharh">'+esc(sharh)+'</div>'+(ttsOn()?('<div class="hd-r" style="margin-top:6px"><button type="button" class="hd-btn" data-tts-sharh="'+i+'" data-lbl="🔊 اسمع الشرح">🔊 اسمع الشرح</button><span class="hd-noaudio">صوت القارئ الآلي — مش تسجيل الشيخ</span></div>'):'')+((SHARH_META&&(x.sharh_ar||x.sharh||SHARH[String(n)]))?('<div class="hd-sharh-src" style="color:var(--muted);font-size:11px;margin-top:4px">'+esc((SHARH_META.name||"")+" — "+(SHARH_META.author||"")+(SHARH_META.death?(" (ت "+ar(SHARH_META.death)+"هـ)"):"")+" · "+(SHARH_META.src||""))+'</div>'):'')):''))
         +'</article>';
     }).join("")||('<div class="hd-card"><div class="hd-t">'+(q.value.trim()?"مفيش أحاديث فيها «"+esc(q.value.trim())+"» في الكتاب ده بالحكم المختار."+(LP<PARTS.length?" لسه فيه أجزاء مش محمّلة.":""):"مفيش أحاديث بالحكم ده في الكتاب ده.")+'</div>'
       +(q.value.trim()&&LP<PARTS.length?'<div style="text-align:center;margin-top:8px"><button type="button" class="hd-btn" id="hdAllBtn">بحث في كل الكتاب ('+ar(PARTS.length)+' جزء)</button></div>':"")+'</div>');
@@ -185,7 +239,24 @@
       b2.onclick=function(){
         var num=b2.getAttribute("data-play"), a2=AUD[num]; if(!a2) return;
         var ttl="حديث "+ar(num)+((BOOK&&BOOK.name_ar)?(" — "+BOOK.name_ar):"");
-        if(window.__recPlay){ pickAudio(a2.file,function(u){ window.__recPlay(u, b2, ttl); }); return; }
+        var it=null; for(var _i=0;_i<ROWS.length;_i++){ if(String(ROWS[_i].number)===String(num)){ it=ROWS[_i]; break; } }
+        hdPlayAudio(a2, b2, ttl, it?String(it.text_ar||it.text||""):"");
+      };
+    });
+    /* صوت القارئ الآلي — متن الحديث (لما مفيش ملف متسجل) */
+    Array.prototype.forEach.call(body.querySelectorAll("[data-tts]"),function(b2){
+      b2.onclick=function(){
+        var it=list[+b2.getAttribute("data-tts")];
+        ttsSpeak(String((it&&(it.text_ar||it.text))||""), b2);
+      };
+    });
+    /* صوت القارئ الآلي — الشرح */
+    Array.prototype.forEach.call(body.querySelectorAll("[data-tts-sharh]"),function(b2){
+      b2.onclick=function(){
+        var it=list[+b2.getAttribute("data-tts-sharh")]; if(!it) return;
+        var num=it.number||it.hadith_number;
+        var t=it.sharh_ar||it.sharh||SHARH[String(num)]||"";
+        ttsSpeak(String(t||""), b2);
       };
     });
     Array.prototype.forEach.call(body.querySelectorAll("[data-mark]"),function(b2){
