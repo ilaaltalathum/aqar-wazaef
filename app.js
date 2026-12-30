@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-1706-7ca7a2";
+  var BUILD = "2026-12-30-1709-d01957";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2724,6 +2724,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(n<0) n=0;
       var den=null;
       try{ if(typeof denFn==="function") den=denFn(); }catch(e){}
+      /* 2026-12-30: عدّاد العقارات — المقسوم عليه إجمالي القسم (٢٩٩٩) مش رقم الشيب النشِط */
+      if(elId==="aptCounts" && window.COUNTS && typeof COUNTS.apts==="number" && COUNTS.apts>0){
+        el.hidden=false; el.textContent = fmt(n)+" من "+fmt(COUNTS.apts)+" عرض"; return;
+      }
       if(den==null){ var act=panel.querySelector(".chip.active, .fxc.active"); den=_dcNum(act); if(den==null) den=_lastNum(act); }
       el.hidden=false;
       if(n||den!=null){ el.textContent = fmt(n)+" من "+fmt(den==null?n:den)+" "+unit; }

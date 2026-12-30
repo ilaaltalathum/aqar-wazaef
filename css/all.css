@@ -2179,17 +2179,24 @@ html[data-theme="dark"] .tab .tc,html[data-theme="dark"] .tab span{color:inherit
 @media(max-width:640px){
   header.top#hdr .hdr-compact{flex-wrap:wrap;height:auto;padding:6px 12px 8px;row-gap:6px;column-gap:6px}
   /* 2026-12-30: صفين بس — الأيقونات والعنوان والطقس في صف، وصندوق البحث صف تحته */
-  header.top#hdr #hdrCompactBrand{order:1}
+  /* 2026-12-30: علامة البراند على الموبايل شكلها عدسة بحث — بتتشال عشان تفضل عدسة واحدة (اللي جوه الصندوق) */
+  header.top#hdr #hdrCompactBrand{display:none}
   header.top#hdr #hdrBackCards{order:2}
   header.top#hdr #hdrCompactNow{order:3}
   header.top#hdr #hdrTemp{order:4;margin-inline-start:auto}
   header.top#hdr #hdrCompactApps{order:5}
   header.top#hdr #hdrMobSearch{order:9}
-  header.top#hdr #hdrMobSearch{display:flex;width:100%;flex:0 0 100%;height:44px;margin:0}
+  header.top#hdr #hdrMobSearch{display:flex;width:100%;flex:0 0 100%;height:44px;margin:0;background:#fff !important;border-color:#fff !important;box-shadow:0 1px 2px rgba(0,0,0,.12)}
   header.top#hdr #hdrMobSearch .hdr-field-ico{width:17px;height:17px;opacity:.6}
   header.top#hdr .hc-search{display:none!important}
   /* العنوان «الرئيسية» ما يتقصّش — اللي يتقصّر هو «الأقسام» */
   header.top#hdr .hc-now{flex:0 0 auto;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none}
-  header.top#hdr .hc-back span{display:none}
   header.top#hdr .hc-back{padding:0 8px}
+}
+
+/* 2026-12-30: صندوق البحث على الموبايل — نفس شكل صندوق الكمبيوتر (أبيض) فوق الهيدر الأخضر */
+@media(max-width:640px){
+  header.top#hdr #hdrMobSearch,header.top#hdr #hdrMobSearch:active{background:#fff !important;color:#0c2523 !important;border:1px solid #fff !important}
+  header.top#hdr #hdrMobSearch .hdr-field-ph{color:#4a6b67 !important}
+  header.top#hdr #hdrMobSearch .hdr-field-ico{opacity:.55 !important;stroke:#4a6b67 !important}
 }

@@ -1775,7 +1775,11 @@ var FXHJ=(function(){
 
   FIELD.addEventListener('click', openPalette);
   var cs=document.getElementById('hdrCompactSearch'); if(cs) cs.addEventListener('click', openPalette);
-  var ms=document.getElementById('hdrMobSearch'); if(ms) ms.addEventListener('click', openPalette);
+  var ms=document.getElementById('hdrMobSearch'); if(ms){
+    ms.addEventListener('click', openPalette);
+    /* 2026-12-30: نفس شكل صندوق الكمبيوتر (أبيض) فوق الهيدر الأخضر */
+    try{ ms.style.background='#fff'; ms.style.borderColor='#fff'; ms.style.color='#0c2523'; }catch(e){}
+  }
   var nw=document.getElementById('hNew'); if(nw) nw.addEventListener('click', openPalette);
   var cl=document.getElementById('hdrPalClose'); if(cl) cl.addEventListener('click', closePalette);
   SC.addEventListener('click', closePalette);
