@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-0133-2a7388";
+  var BUILD = "2026-12-31-0134-519023";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3505,6 +3505,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var cntH=function(k){ var c=_cuts[k]||86400e3; return hist.filter(function(r){ var t=Date.parse(r.at); return !isNaN(t) && (now-t)<=c && r[pick]!==null && r[pick]!==undefined; }).length; };
     [["1h","آخر ساعة"],["24h","آخر ٢٤ ساعة"],["7d","آخر ٧ أيام"]].forEach(function(r){
       var n=cntH(r[0]);
+      /* ٢٠٢٦-١٢-٣١ (قرار الأب): شيب نتيجتها صفر تتشال — المعلومة موجودة جنب السعر نفسه في ملاحظة stale.
+         بترجع لوحدها لما القراءات تكتر (الشرط ديناميكي، مش شيل نهائي). */
+      if(n===0 && rng!==r[0]) return;
       var b=el("button","chip"+(rng===r[0]?" active":""),r[1]); b.type="button";
       b.appendChild(el("span","cnt",String(n)));
       if(n<2){ b.disabled=true; b.style.opacity=".45"; b.title="مفيش قراءات كفاية في الفترة دي"; }
@@ -3556,6 +3559,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       };
       [["24h","٢٤ ساعة"],["7d","٧ أيام"],["30d","٣٠ يوم"],["year","سنة"]].forEach(function(r){
         var n=cntFor(r[0]);
+        /* إذن محدود من الأب: شيب الذهب الصفرية بس — لو هي المختارة تفضل. */
+        if(n===0 && rng!==r[0]) return;
         var b=el("button","chip"+(rng===r[0]?" active":""),r[1]); b.type="button";
         b.appendChild(el("span","cnt",String(n)));
         if(n<3){ b.disabled=true; b.style.opacity=".45"; b.title="مفيش نقط كفاية في الفترة دي"; }
