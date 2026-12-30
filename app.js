@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-2213-76e6c7";
+  var BUILD = "2026-12-30-2308-ff9237";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3705,9 +3705,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(conflict){
         var diff=Math.abs(Number(j.sources_diff_21)||0);
         var d=document.createElement("div");
+        /* 2026-12-30: السطر لازم يقول الرقمين مين من مين + خطوة عملية، مش الفرق بس */
+        var _srcs=(j.sources||[]).filter(function(x){ return x&&x.karat21!=null; });
+        var _pair=_srcs.map(function(x){ return (x.name||"")+" "+arD(String(x.karat21)); }).join(" · ");
         d.textContent=(window.__isEn&&window.__isEn())
-          ? ("Sources disagree — gap on 21k: "+arD(String(diff))+" EGP")
-          : ("المصادر مختلفة — الفرق على عيار ٢١: "+arD(String(diff))+" ج.م");
+          ? ("Sources disagree on 21k by about "+arD(String(diff))+" EGP ("+_pair+"). Check before you buy.")
+          : ("المصادر مختلفة على عيار ٢١ بحوالي "+arD(String(diff))+" جنيه ("+_pair+"). اتأكد قبل ما تشتري.");
         d.style.cssText="font-weight:800;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:6px 8px;margin-bottom:4px";
         host.appendChild(d);
       }
