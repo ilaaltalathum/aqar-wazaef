@@ -7,8 +7,17 @@
   function catNorm(c){ return CATNORM[String(c||'').trim()]||'other'; }
   /* 2026-12-29: كارت الملابس كان نص بس — صفر <img> في ٦٠ كارت. الصورة موجودة في الفيد (995 من ١٠٠٠).
      لو المتجر مالوش صورة: مستطيل رمادي، مش src فاضي. */
+  /* 2026-12-30: الصور المحلية (images/… و img/…) بقت من aqar-assets عبر IMG_BASE — الريبو بيتخفّ */
+  function ccAbs(u){
+    u=String(u||'');
+    if(!u) return u;
+    if(/^https?:/i.test(u) || u.indexOf('//')===0 || u.indexOf('data:')===0) return u;
+    if(/^(images|img|ofimg|logos)\//.test(u)) return String(window.IMG_BASE||'')+u;
+    return u;
+  }
   function ccThumb(card, src){
     if(src){
+      src=ccAbs(src);
       var im=el('img','ccimg'); im.alt=''; im.loading='lazy'; im.decoding='async';
       im.width=160; im.height=110; im.referrerPolicy='no-referrer';
       im.onerror=function(){ try{ var ph=el('div','ccph',''); if(this.parentNode) this.parentNode.replaceChild(ph,this); }catch(e){} };
