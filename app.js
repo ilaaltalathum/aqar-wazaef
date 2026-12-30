@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-30-2008-7a583b";
+  var BUILD = "2026-12-30-2059-b54f5e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -705,6 +705,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function gallery(r){
     var full=(r.link&&APT_GAL[r.link])?APT_GAL[r.link].map(function(x){ return absUrl(x); }):null;
     var imgs=(full&&full.length)?full:(r.imgs||[]).map(function(x){ return /^https?:/i.test(x)?x:absUrl(x.indexOf("img/")===0?x:("img/"+x)); });
+    /* 2026-12-30: صفّين بلا صورة ليهم تايل بديل من الداتا — الكارت ما يفضلش فاضي */
+    if(!imgs.length && r.fb){ imgs=[absUrl(String(r.fb).indexOf("img/")===0?r.fb:("img/"+r.fb))];
+      if(r.fbt){ try{ r._fbSmall=absUrl(String(r.fbt).indexOf("img/")===0?r.fbt:("img/"+r.fbt)); }catch(e){} } }
     if(!imgs.length) return aptPh(r);
     var wrap=el("div","galwrap");
     var g=el("div","gal");
@@ -717,10 +720,23 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var _nm=String(src).split("/").pop();
       var _small=(window.SMALL_IMGS&&window.SMALL_IMGS[_nm])?String(src).replace("img/apt/","img/apt/s/"):src;
       if(_small!==src){ im.srcset=_small+" 400w, "+src+" 900w"; im.sizes="(max-width:420px) 92vw, 320px"; im.src=_small; }
+      else if(r._fbSmall && i===0){ im.srcset=r._fbSmall+" 320w, "+src+" 800w"; im.sizes="(max-width:420px) 92vw, 320px"; im.src=r._fbSmall; }
       else { im.src=src; }
       if(i>0) im.className="lazyimg";
       im.alt=""; 
-      im.onerror=function(){ this.style.display="none"; };
+      /* 2026-12-30: صورة ملفها مش موجود ⇒ تايل بديل من الداتا، ولو مفيش ⇒ تايل مولّد.
+         مش بنلمس الداتا: لما الملف يوصل بعدين الصورة تظهر لوحدها. */
+      im.onerror=function(){
+        try{
+          if(!this.__fbTry){
+            this.__fbTry=1;
+            var _alt=r.fb?absUrl(String(r.fb).indexOf("img/")===0?r.fb:("img/"+r.fb)):null;
+            if(_alt && this.getAttribute("src")!==_alt){ this.removeAttribute("srcset"); this.src=_alt; return; }
+          }
+        }catch(e){}
+        this.style.display="none";
+        try{ var _ph=aptPh(r); if(this.parentNode) this.parentNode.replaceChild(_ph,this); }catch(_){}
+      };
       g.appendChild(im);
     });
     wrap.appendChild(g);
@@ -833,7 +849,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(r.price_flag) c.appendChild(el("div","aptwarn",(window.__isEn()?"⚠ Price flagged by the data: looks like a price per m² or an incomplete number":"⚠ السعر موسوم في الداتا: يبدو سعر متر أو رقم ناقص")));
     else if(_outlier) c.appendChild(el("div","aptwarn",(window.__isEn()?"⚠ Price not verified — outside the normal range":"⚠ سعر غير مؤكد — خارج النطاق المعقول")));
     if(r.area || r.sub_area){
-      var locTxt=[r.area||"", r.sub_area||"", (r.deal?(DEAL_L[r.deal]||r.deal):"")].filter(function(x){ return x; }).join(" · ");
+      /* 2026-12-30: تعارض حي/منطقة — بنعرض المنطقة الفرعية الصح الأول ونقول المسجّل جنبها، مش نخبّيه ولا نسميه بالغلط */
+      var _locs;
+      if(r.dconf){
+        var _true=r.sub_area||r.dtit||r.area||"";
+        var _reg=(r.dreg&&_true&&String(r.dreg)!==String(_true))?r.dreg:(r.area&&String(r.area)!==String(_true)?r.area:null);
+        _locs=[_true,(_reg?((window.__isEn()?"registered: ":"مسجّل: ")+_reg):null)];
+      } else { _locs=[r.area||"", r.sub_area||""]; }
+      var locTxt=_locs.concat([(r.deal?(DEAL_L[r.deal]||r.deal):"")]).filter(function(x){ return x; }).join(" · ");
       c.appendChild(el("div","aptmeta",locTxt));
     }
     var lbl=(r.posted_label||"").trim();
@@ -851,13 +874,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       ["الغرف", num(r.rooms)?fmtN(r.rooms):"مش معلن"],
       ["الحمامات", num(r.baths)?fmtN(r.baths):"مش معلن"],
       ["الدور", (r.floor!==null&&r.floor!==undefined&&r.floor!=="")?fmtN(r.floor):"مش معلن"],
-      ["التشطيب", r.finish?(FINISH_L[r.finish]||r.finish):"مش معلن"],
+      /* 2026-12-30: التشطيب فاضي في ١٤٤٣ صف — السطر يتشال بدل «مش معلن» */
+      r.finish?["التشطيب",(FINISH_L[r.finish]||r.finish)]:null,
       ["السداد", r.payment?(PAY_L[r.payment]||r.payment):"مش معلن"],
       ["المقدم", num(r.down)?(fmtN(r.down)+" ج.م"):"مش معلن"],
       ["نوع الإعلان", r.deal?(DEAL_L[r.deal]||r.deal):"مش معلن"],
       ["الحالة", r.status?(STATUS_L[r.status]||r.status):"مش معلن"]
     ];
     var g2=el("div","aptgrid");
+    rows=rows.filter(function(kv){ return !!kv; });
     rows.forEach(function(kv){
       var cell=el("div","aptcell");
       cell.appendChild(el("span","k",kv[0]));
@@ -5573,6 +5598,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
                   posted_at:x.posted_at,checked_at:x.checked_at,last_verified_at:x.last_verified_at,size_m2:x.area,rooms:x.rooms,baths:x.baths,finish:x.finish,
                   floor:x.floor,payment:x.payment,image_count:x.image_count,desc:x.description,
                   link:x.source_url||null,source:x.source,imgs:(x.images||[]).map(aptImg),location:x.area_name,_split:true,
+                  fb:x.img_fallback||null, fbt:x.img_fallback_thumb||null,
+                  dconf:!!x.district_conflict, dreg:x.district_registered||null, dtit:x.district_title||null,
                   price_flag:x.price_flag||null,
                   ppm:(x.price&&x.area)?Math.round(x.price/x.area):null};
         }

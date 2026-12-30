@@ -1,1 +1,513 @@
-{"offers":30940,"offers_rows":34216,"offers_categories":{"ألبان وأجبان":622,"مكونات طبخ":704,"منظفات":445,"مستلزمات منزل":337,"مشروبات":566,"معلبات":137,"سناكس وحلويات":441,"ألبان":44,"جبن":11,"تونة":35,"فول":29,"بقالة":934,"عصير":25,"أرز":48,"زيوت":52,"سكر":19,"شاي":110,"مكرونة":5,"صابون":42,"بيض":88,"مراتب وأثاث":530,"أطفال":80,"عناية شخصية":339,"أسماك":44,"مجمدات":45,"إلكترونيات":514,"ملابس":23532,"خضار وفاكهة":260,"دواجن ولحوم":220,"مياه":20,"سكر ومحليات":85,"زيوت طعام":154,"أجبان":14,"مكرونة ونودلز":130,"ألبان وأجبان وبيض":9,"شاي ومشروبات ساخنة":22,"منظفات منزلية":83,"مخبوزات":75,"أطعمة طازجة":28,"سناكس ومشروبات":25,"مشروبات ساخنة":7,"عروض كازيون":3,"لحوم وأسماك ومجمدات":8,"أجهزة منزلية":42,"مكياج":2,"طعام الأطفال":1,"shoes":461,"clothes":2379,"accessories":370},"offers_categories_merged":{"ملابس":{"rows":25911,"products":22865,"keys":["ملابس","clothes"]},"بقالة":{"rows":934,"products":934,"keys":["بقالة"]},"مكونات طبخ":{"rows":704,"products":704,"keys":["مكونات طبخ"]},"ألبان وأجبان":{"rows":622,"products":619,"keys":["ألبان وأجبان"]},"مشروبات":{"rows":566,"products":566,"keys":["مشروبات"]},"مراتب وأثاث":{"rows":530,"products":513,"keys":["مراتب وأثاث"]},"إلكترونيات":{"rows":514,"products":512,"keys":["إلكترونيات"]},"أحذية":{"rows":461,"products":340,"keys":["shoes"]},"منظفات":{"rows":445,"products":445,"keys":["منظفات"]},"سناكس وحلويات":{"rows":441,"products":441,"keys":["سناكس وحلويات"]},"إكسسوارات":{"rows":370,"products":258,"keys":["accessories"]},"عناية شخصية":{"rows":339,"products":338,"keys":["عناية شخصية"]},"مستلزمات منزل":{"rows":337,"products":337,"keys":["مستلزمات منزل"]},"خضار وفاكهة":{"rows":260,"products":259,"keys":["خضار وفاكهة"]},"دواجن ولحوم":{"rows":220,"products":220,"keys":["دواجن ولحوم"]},"زيوت طعام":{"rows":154,"products":152,"keys":["زيوت طعام"]},"معلبات":{"rows":137,"products":137,"keys":["معلبات"]},"مكرونة ونودلز":{"rows":130,"products":130,"keys":["مكرونة ونودلز"]},"شاي":{"rows":110,"products":110,"keys":["شاي"]},"بيض":{"rows":88,"products":87,"keys":["بيض"]},"سكر ومحليات":{"rows":85,"products":85,"keys":["سكر ومحليات"]},"منظفات منزلية":{"rows":83,"products":82,"keys":["منظفات منزلية"]},"أطفال":{"rows":80,"products":79,"keys":["أطفال"]},"مخبوزات":{"rows":75,"products":75,"keys":["مخبوزات"]},"زيوت":{"rows":52,"products":52,"keys":["زيوت"]},"أرز":{"rows":48,"products":48,"keys":["أرز"]},"مجمدات":{"rows":45,"products":44,"keys":["مجمدات"]},"ألبان":{"rows":44,"products":43,"keys":["ألبان"]},"أسماك":{"rows":44,"products":42,"keys":["أسماك"]},"صابون":{"rows":42,"products":42,"keys":["صابون"]},"أجهزة منزلية":{"rows":42,"products":42,"keys":["أجهزة منزلية"]},"تونة":{"rows":35,"products":35,"keys":["تونة"]},"فول":{"rows":29,"products":29,"keys":["فول"]},"أطعمة طازجة":{"rows":28,"products":28,"keys":["أطعمة طازجة"]},"عصير":{"rows":25,"products":25,"keys":["عصير"]},"سناكس ومشروبات":{"rows":25,"products":25,"keys":["سناكس ومشروبات"]},"شاي ومشروبات ساخنة":{"rows":22,"products":22,"keys":["شاي ومشروبات ساخنة"]},"مياه":{"rows":20,"products":20,"keys":["مياه"]},"سكر":{"rows":19,"products":19,"keys":["سكر"]},"أجبان":{"rows":14,"products":13,"keys":["أجبان"]},"جبن":{"rows":11,"products":11,"keys":["جبن"]},"ألبان وأجبان وبيض":{"rows":9,"products":9,"keys":["ألبان وأجبان وبيض"]},"لحوم وأسماك ومجمدات":{"rows":8,"products":8,"keys":["لحوم وأسماك ومجمدات"]},"مشروبات ساخنة":{"rows":7,"products":7,"keys":["مشروبات ساخنة"]},"مكرونة":{"rows":5,"products":5,"keys":["مكرونة"]},"عروض كازيون":{"rows":3,"products":3,"keys":["عروض كازيون"]},"مكياج":{"rows":2,"products":2,"keys":["مكياج"]},"طعام الأطفال":{"rows":1,"products":1,"keys":["طعام الأطفال"]}},"cmp":108,"clothes":31742,"apts":2999,"apts_by_kind":{"apartment":2301,"shop":481,"land":141,"factory":38,"warehouse":32,"cemetery":5,"garage":1},"jobs":20,"stores":55,"govjobs":6,"housing":6,"courses":10,"shoes":88,"news":60,"initiatives":99,"health":40,"govsvc":40,"jewel":66,"jewel_items":344,"islamic":7,"fx":10,"gold":24,"radio":11680,"radio_countries":185,"radio_eg":74,"tv":30703,"tv_countries":231,"tv_live":6046,"med":29534,"med_sa":9161,"world":22,"used":27,"quran":114,"hadith":69095,"adhan":5,"hajj":170,"fav":0,"donations":746,"donations_verified":600,"donations_needs_confirmation":137,"donations_failed":0,"donations_countries":22,"donations_with_site":569,"donations_site_down":0,"donations_with_cases":1,"donations_cases":24,"donations_cases_total_egp":595665,"offers_stores_verified":7,"offers_stores":55,"mushaf_pages":604,"apt_pages":11,"clothes_stores":45,"clothes_delivery":11,"offers_cat_clothes":26742,"apts_total":2999,"apts_by_deal":{"sale":2374,"rent":625},"apts_by_deal_kind":{"sale|apartment":1924,"rent|apartment":377,"rent|land":4,"rent|shop":186,"sale|land":137,"sale|shop":295,"rent|factory":29,"rent|warehouse":29,"sale|factory":9,"sale|warehouse":3,"sale|cemetery":5,"sale|garage":1},"as_of":"2026-12-30","donations_no_online_route":112,"by_country":{"السعودية":161,"البحرين":120,"مصر":63,"الكويت":45,"عُمان":36,"الإمارات":31,"الأردن":30,"اليمن":23,"قطر":22,"ليبيا":21,"فلسطين":18,"سوريا":18,"المغرب":18,"لبنان":17,"السودان":17,"موريتانيا":17,"العراق":16,"تونس":16,"الجزائر":16,"الصومال":15,"جزر القمر":14,"جيبوتي":12},"by_category":{"orphans":213,"sharia":31,"assoc":502},"by_method":{"لينك":459,"التبرع عبر مقر الجمعية":177,"تحويل بنكي":106,"صفحة الجهة الرسمية":4},"donations_don_link":247,"donations_don_hq":108,"donations_don_need":137,"donations_don_site":254}
+{
+ "offers": 30940,
+ "offers_rows": 34216,
+ "offers_categories": {
+  "ألبان وأجبان": 622,
+  "مكونات طبخ": 704,
+  "منظفات": 445,
+  "مستلزمات منزل": 337,
+  "مشروبات": 566,
+  "معلبات": 137,
+  "سناكس وحلويات": 441,
+  "ألبان": 44,
+  "جبن": 11,
+  "تونة": 35,
+  "فول": 29,
+  "بقالة": 934,
+  "عصير": 25,
+  "أرز": 48,
+  "زيوت": 52,
+  "سكر": 19,
+  "شاي": 110,
+  "مكرونة": 5,
+  "صابون": 42,
+  "بيض": 88,
+  "مراتب وأثاث": 530,
+  "أطفال": 80,
+  "عناية شخصية": 339,
+  "أسماك": 44,
+  "مجمدات": 45,
+  "إلكترونيات": 514,
+  "ملابس": 23532,
+  "خضار وفاكهة": 260,
+  "دواجن ولحوم": 220,
+  "مياه": 20,
+  "سكر ومحليات": 85,
+  "زيوت طعام": 154,
+  "أجبان": 14,
+  "مكرونة ونودلز": 130,
+  "ألبان وأجبان وبيض": 9,
+  "شاي ومشروبات ساخنة": 22,
+  "منظفات منزلية": 83,
+  "مخبوزات": 75,
+  "أطعمة طازجة": 28,
+  "سناكس ومشروبات": 25,
+  "مشروبات ساخنة": 7,
+  "عروض كازيون": 3,
+  "لحوم وأسماك ومجمدات": 8,
+  "أجهزة منزلية": 42,
+  "مكياج": 2,
+  "طعام الأطفال": 1,
+  "shoes": 461,
+  "clothes": 2379,
+  "accessories": 370
+ },
+ "offers_categories_merged": {
+  "ملابس": {
+   "rows": 25911,
+   "products": 22865,
+   "keys": [
+    "ملابس",
+    "clothes"
+   ]
+  },
+  "بقالة": {
+   "rows": 934,
+   "products": 934,
+   "keys": [
+    "بقالة"
+   ]
+  },
+  "مكونات طبخ": {
+   "rows": 704,
+   "products": 704,
+   "keys": [
+    "مكونات طبخ"
+   ]
+  },
+  "ألبان وأجبان": {
+   "rows": 622,
+   "products": 619,
+   "keys": [
+    "ألبان وأجبان"
+   ]
+  },
+  "مشروبات": {
+   "rows": 566,
+   "products": 566,
+   "keys": [
+    "مشروبات"
+   ]
+  },
+  "مراتب وأثاث": {
+   "rows": 530,
+   "products": 513,
+   "keys": [
+    "مراتب وأثاث"
+   ]
+  },
+  "إلكترونيات": {
+   "rows": 514,
+   "products": 512,
+   "keys": [
+    "إلكترونيات"
+   ]
+  },
+  "أحذية": {
+   "rows": 461,
+   "products": 340,
+   "keys": [
+    "shoes"
+   ]
+  },
+  "منظفات": {
+   "rows": 445,
+   "products": 445,
+   "keys": [
+    "منظفات"
+   ]
+  },
+  "سناكس وحلويات": {
+   "rows": 441,
+   "products": 441,
+   "keys": [
+    "سناكس وحلويات"
+   ]
+  },
+  "إكسسوارات": {
+   "rows": 370,
+   "products": 258,
+   "keys": [
+    "accessories"
+   ]
+  },
+  "عناية شخصية": {
+   "rows": 339,
+   "products": 338,
+   "keys": [
+    "عناية شخصية"
+   ]
+  },
+  "مستلزمات منزل": {
+   "rows": 337,
+   "products": 337,
+   "keys": [
+    "مستلزمات منزل"
+   ]
+  },
+  "خضار وفاكهة": {
+   "rows": 260,
+   "products": 259,
+   "keys": [
+    "خضار وفاكهة"
+   ]
+  },
+  "دواجن ولحوم": {
+   "rows": 220,
+   "products": 220,
+   "keys": [
+    "دواجن ولحوم"
+   ]
+  },
+  "زيوت طعام": {
+   "rows": 154,
+   "products": 152,
+   "keys": [
+    "زيوت طعام"
+   ]
+  },
+  "معلبات": {
+   "rows": 137,
+   "products": 137,
+   "keys": [
+    "معلبات"
+   ]
+  },
+  "مكرونة ونودلز": {
+   "rows": 130,
+   "products": 130,
+   "keys": [
+    "مكرونة ونودلز"
+   ]
+  },
+  "شاي": {
+   "rows": 110,
+   "products": 110,
+   "keys": [
+    "شاي"
+   ]
+  },
+  "بيض": {
+   "rows": 88,
+   "products": 87,
+   "keys": [
+    "بيض"
+   ]
+  },
+  "سكر ومحليات": {
+   "rows": 85,
+   "products": 85,
+   "keys": [
+    "سكر ومحليات"
+   ]
+  },
+  "منظفات منزلية": {
+   "rows": 83,
+   "products": 82,
+   "keys": [
+    "منظفات منزلية"
+   ]
+  },
+  "أطفال": {
+   "rows": 80,
+   "products": 79,
+   "keys": [
+    "أطفال"
+   ]
+  },
+  "مخبوزات": {
+   "rows": 75,
+   "products": 75,
+   "keys": [
+    "مخبوزات"
+   ]
+  },
+  "زيوت": {
+   "rows": 52,
+   "products": 52,
+   "keys": [
+    "زيوت"
+   ]
+  },
+  "أرز": {
+   "rows": 48,
+   "products": 48,
+   "keys": [
+    "أرز"
+   ]
+  },
+  "مجمدات": {
+   "rows": 45,
+   "products": 44,
+   "keys": [
+    "مجمدات"
+   ]
+  },
+  "ألبان": {
+   "rows": 44,
+   "products": 43,
+   "keys": [
+    "ألبان"
+   ]
+  },
+  "أسماك": {
+   "rows": 44,
+   "products": 42,
+   "keys": [
+    "أسماك"
+   ]
+  },
+  "صابون": {
+   "rows": 42,
+   "products": 42,
+   "keys": [
+    "صابون"
+   ]
+  },
+  "أجهزة منزلية": {
+   "rows": 42,
+   "products": 42,
+   "keys": [
+    "أجهزة منزلية"
+   ]
+  },
+  "تونة": {
+   "rows": 35,
+   "products": 35,
+   "keys": [
+    "تونة"
+   ]
+  },
+  "فول": {
+   "rows": 29,
+   "products": 29,
+   "keys": [
+    "فول"
+   ]
+  },
+  "أطعمة طازجة": {
+   "rows": 28,
+   "products": 28,
+   "keys": [
+    "أطعمة طازجة"
+   ]
+  },
+  "عصير": {
+   "rows": 25,
+   "products": 25,
+   "keys": [
+    "عصير"
+   ]
+  },
+  "سناكس ومشروبات": {
+   "rows": 25,
+   "products": 25,
+   "keys": [
+    "سناكس ومشروبات"
+   ]
+  },
+  "شاي ومشروبات ساخنة": {
+   "rows": 22,
+   "products": 22,
+   "keys": [
+    "شاي ومشروبات ساخنة"
+   ]
+  },
+  "مياه": {
+   "rows": 20,
+   "products": 20,
+   "keys": [
+    "مياه"
+   ]
+  },
+  "سكر": {
+   "rows": 19,
+   "products": 19,
+   "keys": [
+    "سكر"
+   ]
+  },
+  "أجبان": {
+   "rows": 14,
+   "products": 13,
+   "keys": [
+    "أجبان"
+   ]
+  },
+  "جبن": {
+   "rows": 11,
+   "products": 11,
+   "keys": [
+    "جبن"
+   ]
+  },
+  "ألبان وأجبان وبيض": {
+   "rows": 9,
+   "products": 9,
+   "keys": [
+    "ألبان وأجبان وبيض"
+   ]
+  },
+  "لحوم وأسماك ومجمدات": {
+   "rows": 8,
+   "products": 8,
+   "keys": [
+    "لحوم وأسماك ومجمدات"
+   ]
+  },
+  "مشروبات ساخنة": {
+   "rows": 7,
+   "products": 7,
+   "keys": [
+    "مشروبات ساخنة"
+   ]
+  },
+  "مكرونة": {
+   "rows": 5,
+   "products": 5,
+   "keys": [
+    "مكرونة"
+   ]
+  },
+  "عروض كازيون": {
+   "rows": 3,
+   "products": 3,
+   "keys": [
+    "عروض كازيون"
+   ]
+  },
+  "مكياج": {
+   "rows": 2,
+   "products": 2,
+   "keys": [
+    "مكياج"
+   ]
+  },
+  "طعام الأطفال": {
+   "rows": 1,
+   "products": 1,
+   "keys": [
+    "طعام الأطفال"
+   ]
+  }
+ },
+ "cmp": 108,
+ "clothes": 31742,
+ "apts": 3009,
+ "apts_by_kind": {
+  "apartment": 2311,
+  "shop": 481,
+  "land": 141,
+  "factory": 38,
+  "warehouse": 32,
+  "cemetery": 5,
+  "garage": 1
+ },
+ "jobs": 20,
+ "stores": 55,
+ "govjobs": 6,
+ "housing": 6,
+ "courses": 10,
+ "shoes": 88,
+ "news": 60,
+ "initiatives": 99,
+ "health": 40,
+ "govsvc": 40,
+ "jewel": 66,
+ "jewel_items": 344,
+ "islamic": 7,
+ "fx": 10,
+ "gold": 24,
+ "radio": 11680,
+ "radio_countries": 185,
+ "radio_eg": 74,
+ "tv": 30703,
+ "tv_countries": 231,
+ "tv_live": 6046,
+ "med": 29534,
+ "med_sa": 9161,
+ "world": 22,
+ "used": 27,
+ "quran": 114,
+ "hadith": 69095,
+ "adhan": 5,
+ "hajj": 170,
+ "fav": 0,
+ "donations": 746,
+ "donations_verified": 600,
+ "donations_needs_confirmation": 137,
+ "donations_failed": 0,
+ "donations_countries": 22,
+ "donations_with_site": 569,
+ "donations_site_down": 0,
+ "donations_with_cases": 1,
+ "donations_cases": 24,
+ "donations_cases_total_egp": 595665,
+ "offers_stores_verified": 7,
+ "offers_stores": 55,
+ "mushaf_pages": 604,
+ "apt_pages": 11,
+ "clothes_stores": 45,
+ "clothes_delivery": 11,
+ "offers_cat_clothes": 26742,
+ "apts_total": 3009,
+ "apts_by_deal": {
+  "sale": 2384,
+  "rent": 625
+ },
+ "apts_by_deal_kind": {
+  "sale|apartment": 1934,
+  "rent|apartment": 377,
+  "rent|land": 4,
+  "rent|shop": 186,
+  "sale|land": 137,
+  "sale|shop": 295,
+  "rent|factory": 29,
+  "rent|warehouse": 29,
+  "sale|factory": 9,
+  "sale|warehouse": 3,
+  "sale|cemetery": 5,
+  "sale|garage": 1
+ },
+ "as_of": "2026-12-30",
+ "donations_no_online_route": 112,
+ "by_country": {
+  "السعودية": 161,
+  "البحرين": 120,
+  "مصر": 63,
+  "الكويت": 45,
+  "عُمان": 36,
+  "الإمارات": 31,
+  "الأردن": 30,
+  "اليمن": 23,
+  "قطر": 22,
+  "ليبيا": 21,
+  "فلسطين": 18,
+  "سوريا": 18,
+  "المغرب": 18,
+  "لبنان": 17,
+  "السودان": 17,
+  "موريتانيا": 17,
+  "العراق": 16,
+  "تونس": 16,
+  "الجزائر": 16,
+  "الصومال": 15,
+  "جزر القمر": 14,
+  "جيبوتي": 12
+ },
+ "by_category": {
+  "orphans": 213,
+  "sharia": 31,
+  "assoc": 502
+ },
+ "by_method": {
+  "لينك": 459,
+  "التبرع عبر مقر الجمعية": 177,
+  "تحويل بنكي": 106,
+  "صفحة الجهة الرسمية": 4
+ },
+ "donations_don_link": 247,
+ "donations_don_hq": 108,
+ "donations_don_need": 137,
+ "donations_don_site": 254
+}
