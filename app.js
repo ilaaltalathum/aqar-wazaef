@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-0720-aa058c";
+  var BUILD = "2026-12-31-0725-7d228c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4155,7 +4155,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         });
         chips.appendChild(g1);
         var g2=el("div","fgroup"); g2.appendChild(el("span","flabel",(window.__isEn&&window.__isEn())?"Karat":"العيار"));
-        var ac=el("button","chip"+(JWF.karat==="all"?" active":""),"الكل");
+        /* 2026-12-31 (الأب): «الكل» في العيار والوزن لازم ياخد رقمه — الإجمالي من jewelMeta (نفس رقم النوع)،
+           مش مجموع الشرائح الفرعية (العيار مجموعها ٣٬٧٠١ والوزن ٢٢ لأن كتير من القطع من غير عيار/وزن). */
+        var ac=el("button","chip"+(JWF.karat==="all"?" active":""),"الكل "+fmt(kindN("all")));
         ac.type="button"; ac.onclick=function(){ JWF.karat="all"; renderJewel(); }; g2.appendChild(ac);
         var kc={}, knull=0;
         pool.forEach(function(x){ var k=x.karat?String(x.karat):(x.purity?String(x.purity):null); if(k) kc[k]=(kc[k]||0)+1; else knull++; });
@@ -4169,7 +4171,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(knull){ var bn=el("button","chip"+(JWF.karat==="__null"?" active":""),"مش معلن"); bn.type="button"; bn.onclick=function(){ JWF.karat="__null"; renderJewel(); }; g2.appendChild(bn); }
         chips.appendChild(g2);
         var g3=el("div","fgroup"); g3.appendChild(el("span","flabel","الوزن"));
-        var wa=el("button","chip"+(JWF.wt==="all"?" active":""),"الكل");
+        var wa=el("button","chip"+(JWF.wt==="all"?" active":""),"الكل "+fmt(kindN("all")));
         wa.type="button"; wa.onclick=function(){ JWF.wt="all"; renderJewel(); }; g3.appendChild(wa);
         [{k:"w1",l:"أقل من ٣ جم"},{k:"w2",l:"٣–٦ جم"},{k:"w3",l:"٦–١٠ جم"},{k:"w4",l:"١٠ جم+"}].forEach(function(w){
           var b=el("button","chip"+(JWF.wt===w.k?" active":""),w.l);
