@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.35";
+  var V = "1.36";
 
   var CFG = {
     name: "لاقي",
@@ -23,11 +23,20 @@
 
   /* ---------------------------------------------------------------- utils */
   function $(s, r) { return (r || document).querySelector(s); }
-  /* الأرقام جوه span بـdir=ltr وdata-num=1: محوّل الأرقام بتاع الصفحة بيتخطى العناصر دي،
-     فالأرقام تفضل لاتينية وواضحة بدل ٥٥ اللي بتتقري ٠٠. */
+  /* كل الأرقام اللي البوت بيكتبها عربي-هندي زي باقي الموقع (٣٠٩٤٠ مش 30,940) — مفيش خلط.
+     الفاصلة الألفية بتتشال و«.» العشري بيتحول لـ«٫» زي الموقع.
+     الاستثناء الوحيد: أرقام التليفونات (١٦٣٢٨ و١٢٣) تفضل لاتينية جوه span بـdir=ltr
+     عشان تتنقر وتتقري صح — محوّل الأرقام بتاع الصفحة بيتخطى العناصر دي. */
+  var KEEP_LATIN = { "16328": 1, "123": 1 };
+  function arNum(s) {
+    return String(s).replace(/,/g, "").replace(/\./g, "\u066B")
+      .replace(/[0-9]/g, function (d) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[+d]; });
+  }
   var NUM_RE = /[0-9][0-9.,]*/g;
   function setRichText(node, txt) {
     var s = latDigits(txt);
+    var EN = false;
+    try { EN = !!(window.__isEn && window.__isEn()); } catch (e) {}
     var m, last = 0;
     NUM_RE.lastIndex = 0;
     node.textContent = "";
@@ -35,13 +44,17 @@
       var raw = m[0], clean = raw.replace(/[.,]+$/, "");
       if (m.index > last) node.appendChild(document.createTextNode(s.slice(last, m.index)));
       if (clean) {
-        var sp = document.createElement("span");
-        sp.setAttribute("dir", "ltr");
-        sp.setAttribute("data-num", "1");
-        sp.style.direction = "ltr";
-        sp.style.unicodeBidi = "isolate";
-        sp.textContent = clean;
-        node.appendChild(sp);
+        if (EN || KEEP_LATIN[clean]) {
+          var sp = document.createElement("span");
+          sp.setAttribute("dir", "ltr");
+          sp.setAttribute("data-num", "1");
+          sp.style.direction = "ltr";
+          sp.style.unicodeBidi = "isolate";
+          sp.textContent = clean;
+          node.appendChild(sp);
+        } else {
+          node.appendChild(document.createTextNode(arNum(clean)));
+        }
       }
       last = m.index + clean.length;
       NUM_RE.lastIndex = last;
@@ -1153,7 +1166,7 @@
       meta: [it.store, it.size].filter(Boolean).join(" · "),
       price: it.price,
       old: disc ? it.old : null,
-      badge: disc ? "خصم " + fmt(disc) + "%" : ""
+      badge: disc ? "خصم " + fmt(disc) + "٪" : ""
     };
     if (it.url) c.link = { label: "المنتج ↗", href: it.url };
     c.act = { kind: "offers", q: it.name, name: it.name };
@@ -1258,7 +1271,7 @@
     var blocks = [{ t: "p", v: "مفيش تقييمات نجوم في الداتا، فأنا برتب بالقيمة: أكبر خصم على سعر حقيقي. أحسن " + fmt(pick.length) + " من " + fmt(r.total) + ":" }];
     blocks.push({ t: "cards", v: pick.map(function (it) {
       var disc = Math.round((1 - it.price / it.old) * 100);
-      return { title: cap(it.name, 62), meta: it.store, price: it.price, old: it.old, badge: "خصم " + fmt(disc) + "%", act: { kind: "offers", q: it.name } };
+      return { title: cap(it.name, 62), meta: it.store, price: it.price, old: it.old, badge: "خصم " + fmt(disc) + "٪", act: { kind: "offers", q: it.name } };
     }) });
     blocks.push({ t: "chips", v: ["أرخص ٥", "تحت " + fmt(niceBudget(r.min)), "روح للعروض"] });
     return { blocks: blocks };
@@ -1565,7 +1578,7 @@
       if (counts.hadith != null && !isNaN(counts.hadith) && +counts.hadith > 0) {
         rows.push(["الأحاديث", fmt(+counts.hadith) + " حديث" + (books ? " في " + wordNumF(books) + " كتب" : "")]);
       }
-      if (adh) rows.push(["الأذكار", numText(adh.sections) + " قسم · " + numText(adh.clips) + " مقطع"]);
+      if (adh) rows.push(["الأذكار", numText(adh.sections) + " قسم و" + numText(adh.clips) + " مقطع"]);
       if (counts.adhan != null && !isNaN(counts.adhan) && +counts.adhan > 0) rows.push(["الأذان", wordNumF(counts.adhan) + " صلوات"]);
       if (offers != null || storesN != null) rows.push(["العروض", (offers == null ? "مش متاح دلوقتي" : fmt(offers) + " صنف") + (storesN == null ? "" : " من " + numText(storesN) + " متجر")]);
       if (aptsN != null) rows.push(["العقارات", fmt(aptsN) + " إعلان"]);
