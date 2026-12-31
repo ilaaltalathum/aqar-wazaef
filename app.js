@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-0227-165ebe";
+  var BUILD = "2026-12-31-0354-c15adf";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -48,17 +48,6 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(state.tab==="offers"){ return {kind:"offers", scope: state.store==="all" ? "all" : state.store}; }
     return {kind:"jobs", scope: (state.roles&&state.roles.length)? state.roles.join("، ") : "all"};
   }
-  function fileRequest(kind, q, scope){
-    var body={kind:kind||"all", query:q||null, note:scope?("scope: "+scope):"طلب من زرار التحديث"};
-    return fetch(SB_URL+"/rest/v1/search_requests",{method:"POST",headers:Object.assign({Prefer:"return=minimal"},sbHeaders()),body:JSON.stringify(body)})
-      .then(function(r){
-        return r.text().then(function(t){
-          var id=null; try{ var j=JSON.parse(t); id=(j&&j[0]&&j[0].id)||null; }catch(e){}
-          return {ok:r.ok, status:r.status, id:id, body:String(t||"").slice(0,240)};
-        });
-      })
-      .catch(function(e){ return {ok:false, status:0, id:null, body:String((e&&e.message)||e)}; });
-  }
   function showReq(r, label, scopeTxt){
     var n=$("reqNote"); if(!n) return;
     n.hidden=false;
@@ -76,11 +65,6 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     sub.style.color="#475569";
     n.appendChild(sub);
     arabize(n);
-  }
-  function sbFileRequest(){
-    var body={kind:"all", query:(state.tab==="offers"? (state.qo||""):(state.q||"")) || null, note:"طلب من زرار التحديث"};
-    return fetch(SB_URL+"/rest/v1/search_requests",{method:"POST",headers:sbHeaders(),body:JSON.stringify(body)})
-      .then(function(r){ return r.ok; }).catch(function(){ return false; });
   }
   function sbOffersMeta(){
     return fetch(SB_URL+"/rest/v1/offers?select=seen_at&order=seen_at.desc&limit=1",{headers:Object.assign({"Prefer":"count=exact"},sbHeaders()),cache:"no-store"})
@@ -5383,18 +5367,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         return s.indexOf(t)>-1;
       });
       if(!hits.length){
-        box.innerHTML='<div class="empty">مفيش نتايج لـ«'+q.replace(/[<>&]/g,"")+'» في الإعلانات المنزّلة. سجّلنا طلبك وبنلف على المواقع.</div>';
+        box.innerHTML='<div class="empty">مفيش نتايج لـ«'+q.replace(/[<>&]/g,"")+'» في الإعلانات المنزّلة.</div>';
         if(meta) meta.textContent="٠ نتيجة";
         return;
       }
       var items=genericSort(hits,"used",{date:["posted_at"],price:["price"],fields:["title","desc","price","url","images","city","source"]});
       drawUsed(items, meta, box);
     }).catch(function(){ if(box) box.innerHTML='<div class="empty">مش قادرين نبحث دلوقتي — جرّب تاني.</div>'; });
-    /* ٢) تسجيل الطلب في الخلفية — من غير ما يعطّل الشاشة */
-    try{
-      fetch(SB_URL+"/rest/v1/search_requests",{method:"POST",headers:Object.assign({Prefer:"return=minimal"},sbHeaders()),
-        body:JSON.stringify({kind:"used",query:q,note:"طلب من تاب مستعمل",handled:false})}).catch(function(){});
-    }catch(e){}
+    /* ٢٠٢٦-١٢-٣١: تسجيل الطلب في Supabase اتشال — الكتابة كانت بترجع ٤٠١ (RLS) والزائر كان بيحس إن الطلب اتبعت. */
   }
   var FXLOADED=false;
   function loadFx(){
@@ -7555,8 +7535,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   ($("cartBtn")||$("cartBtn2")).onclick=openCart;
   (function(){
     var c2=$("cartBtn2"); if(c2) c2.onclick=openCart;
-    var ra=$("refreshAll"); if(ra) ra.onclick=function(){ LAST_LOAD_AT=Date.now(); doRefresh(false); };
-    (function(){ var cc=$("cartCount2"), c1=$("cartCount");
+      (function(){ var cc=$("cartCount2"), c1=$("cartCount");
       function sync(){ if(c1&&cc) cc.textContent=c1.textContent; }
       setInterval(sync,800); sync(); })();
   })();
@@ -7583,7 +7562,6 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     state.qo=v;
     try{ state.offAll = norm(v).length ? true : false; }catch(e){}
     var nv=norm(v);
-    if(nv.length>=2 && nv!==lastLoggedQ){ lastLoggedQ=nv; fileRequest("search", v.trim(), "offers"); }
 
     renderOffers();
   },160);};
@@ -7645,24 +7623,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   var gc=$("goCmp"); if(gc){ gc.onclick=function(){ state.cmpQ=$("qcmp").value; state.cmpShown=12; renderCmp(); }; }
   var qc=$("qcmp"); if(qc){ qc.onkeydown=function(e){ if(e.key==="Enter"){ state.cmpQ=this.value; renderCmp(); } }; qc.oninput=function(){ state.cmpQ=this.value; renderCmp(); }; }
   function doRefresh(all){
-    var sc=currentScope();
-    var ks=all ? "all" : sc.scope;
+    /* ٢٠٢٦-١٢-٣١: الزرار بقى «تحميل من الملفات» بس. طلبات Supabase (search_requests) اتشالت:
+       الكتابة كانت بترجع ٤٠١ RLS والموقع كان بيقول للزائر «طلبك اتسجل» وهو ما اتسجلش. */
     var p=load({});
-    var q=state.tab==="offers"? state.qo : (state.tab==="apts"? state.q : "");
-    var req=fileRequest(all?"all":sc.kind, q, ks);
-    Promise.all([p,req,sbFresh(),sbOffersMeta()]).then(function(res){
-      var filed=res[1]&&res[1].ok, fresh=res[2];
-      showReq(res[1], (state.tab==="jobs"?"وظايف":(state.tab==="offers"?"عروض التسوق":"شقق")), all?"كل الأقسام":sc.scope);
+    p.then(function(){
       localStorage.setItem(LS_LASTCHECK, new Date().toISOString());
       var el2=$("checked");
-      if(el2){
-        var t=clockNow();
-        el2.textContent = filed
-          ? ("طلبك اتسجل ("+(res[1]&&res[1].id?("#"+res[1].id):ks)+") — آخر تحديث: "+"\u2066"+t+"\u2069")
-          : ((window.__isEn()?"Updated · ":"تم التحديث · ")+"\u2066"+t+"\u2069");
-        if(fresh>0) el2.textContent += " · جديد: "+fmt(fresh);
-      }
-      toast(filed ? "طلبك اتسجل — النتايج بتيجي خلال دقايق" : "الطلب فشل — شوف الرسالة فوق");
+      if(el2){ el2.textContent=(window.__isEn()?"Updated · ":"تم التحديث · ")+"\u2066"+clockNow()+"\u2069"; }
     });
   }
   // --- auto refresh: 10 min while open, and on focus/visibility after 60s ---
@@ -7687,19 +7654,6 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   window.addEventListener("focus",function(){ softRefresh("focus"); });
   var __rf=$("refresh")||$("refreshAll");
   if(__rf) __rf.onclick=function(){ LAST_LOAD_AT=Date.now(); doRefresh(false); };
-  var __old_refresh=function(){
-    var p=load({});
-    var req=sbFileRequest();
-    Promise.all([p,req,sbFresh(),sbOffersMeta()]).then(function(res){
-      var filed=res[1], fresh=res[2], meta=res[3];
-      localStorage.setItem(LS_LASTCHECK, new Date().toISOString());
-      var el2=$("checked");
-      if(el2){
-        var t=clockNow();
-        el2.textContent=(window.__isEn()?"Updated · ":"تم التحديث · ")+"⁦"+t+"⁩"+(filed?(window.__isEn()?" · search request logged":" · طلب بحث اتسجل"):"")+(fresh>0?((window.__isEn()?" · new: ":" · جديد: ")+fmt(fresh)):"");
-      }
-    });
-  };
   if($("copyList")) $("copyList").onclick=function(){
     var txt="المناطق المضافة: "+(lsGet(LS_AREAS).join(" · ")||"مفيش")+"\n"+"الوظايف المضافة: "+(lsGet(LS_ROLES).join(" · ")||"مفيش");
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){toast("اتنسخت — ابعتها لإنستنكت");},function(){window.prompt("انسخ النص ده:",txt);}); }
