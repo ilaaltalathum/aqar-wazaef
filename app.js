@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1645-0a83db";
+  var BUILD = "2026-12-31-1658-c3f3c0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1380,12 +1380,23 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var all=(state.data&&state.data.jobs)||[];
     var groups=[
       {k:"mode",label:"مكان العمل",get:function(r){return r.work_mode;},map:MODE_L},
-      {k:"country",label:"البلد",get:function(r){return r.country;},map:{}},
+      /* 2026-12-31 (الأب): أسماء الدول بالعربي + شيبة «غير محدد» للوظايف اللي من غير بلد
+         (١٠ وظايف ريموت) — «الكل» لازم يساوي مجموع الشيبات بالحرف. */
+      {k:"country",label:"البلد",get:function(r){return r.country||"__none";},
+       map:{"__none":"غير محدد","Egypt":"مصر","Tunisia":"تونس","United Arab Emirates":"الإمارات","Saudi Arabia":"السعودية",
+            "Qatar":"قطر","Kuwait":"الكويت","Jordan":"الأردن","Oman":"عُمان","Bahrain":"البحرين","Morocco":"المغرب",
+            "Algeria":"الجزائر","Lebanon":"لبنان","Iraq":"العراق","Turkey":"تركيا","Germany":"ألمانيا","USA":"أمريكا",
+            "United States":"أمريكا","UK":"بريطانيا","United Kingdom":"بريطانيا","Canada":"كندا","Netherlands":"هولندا",
+            "France":"فرنسا","Spain":"إسبانيا","Italy":"إيطاليا","Sweden":"السويد","Norway":"النرويج","Denmark":"الدنمارك",
+            "Switzerland":"سويسرا","Austria":"النمسا","Ireland":"أيرلندا","Belgium":"بلجيكا","Poland":"بولندا","India":"الهند",
+            "Pakistan":"باكستان","Philippines":"الفلبين","Malaysia":"ماليزيا","Singapore":"سنغافورة","China":"الصين",
+            "Japan":"اليابان","Australia":"أستراليا","South Africa":"جنوب أفريقيا","Nigeria":"نيجيريا","Kenya":"كينيا",
+            "Sudan":"السودان","Syria":"سوريا","Yemen":"اليمن","Libya":"ليبيا","Palestine":"فلسطين","Russia":"روسيا"}},
       {k:"accepts",label:"بتقبل مصريين",get:function(r){ if(r.accepts_egypt===true) return "yes"; if(r.accepts_egypt===false) return "no"; return "unknown"; },map:{yes:"أيوه",no:"لأ",unknown:"مش معلن"}}
     ];
     groups.forEach(function(g){
       var pool=jobsFiltered([g.k]);
-      var vals={__all:pool.length}; pool.forEach(function(r){ var v=g.get(r); if(v) vals[v]=(vals[v]||0)+1; });
+      var vals={__all:pool.length}; pool.forEach(function(r){ var v=g.get(r); if(v||g.k==="country") { v=v||"__none"; vals[v]=(vals[v]||0)+1; } });
       var keys=Object.keys(vals).filter(function(k){return k!=="__all";});
       if(keys.length<2) return;
       var row=el("div","fgroup");
@@ -1542,7 +1553,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var list=(state.data.jobs||[]).filter(function(j){return (j.status||"active")==="active";}).filter(function(j){return !on("type")||state.type==="all"||(j.type||"أخرى")===state.type;});
     if(on("role")&&state.roles.length) list=list.filter(function(j){return state.roles.some(function(r){return jobMatchesRole(j,r);});});
     if(on("mode")&&JOBF.mode!=="all") list=list.filter(function(j){ return j.work_mode===JOBF.mode; });
-    if(on("country")&&JOBF.country!=="all") list=list.filter(function(j){ return j.country===JOBF.country; });
+    if(on("country")&&JOBF.country!=="all") list=list.filter(function(j){ return (j.country||"__none")===JOBF.country; });
     if(on("accepts")&&JOBF.accepts!=="all") list=list.filter(function(j){
       var v=(j.accepts_egypt===true)?"yes":((j.accepts_egypt===false)?"no":"unknown");
       return v===JOBF.accepts;
