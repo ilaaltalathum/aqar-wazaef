@@ -1724,7 +1724,11 @@ footer .wrap{padding:0 12px}
 
 
 
-footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+/* 2026-12-31 (الأب): كان ٩٢px فراغ ثابت على كل المقاسات.
+   على الديسكتوب الشريط السفلي بقى عنصر في الفوتر (bbar-foot · static) ⇒ مفيش حاجة تستاه ٩٢px.
+   على الموبايل الشريط لسه fixed وارتفاعه ٦١px ⇒ نسيب له ٧٤px (٦١ + ١٣ فاصل) بس. */
+footer{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+@media (max-width:1023px){footer{padding-bottom:calc(74px + env(safe-area-inset-bottom))}}
 .fnav{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;margin:0 0 8px}
 .fnav-b{min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer}
 .fnav-b:active{background:var(--chip)}
