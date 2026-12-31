@@ -6,7 +6,7 @@
    "currency": "EGP",
    "count": 29534,
    "file": "eg/medicines-index.json",
-   "updated_at": "2026-12-30",
+   "updated_at": "2026-12-31",
    "merged_duplicates": 4,
    "rows_before_merge": 29538
   },
@@ -21,8 +21,8 @@
    "rows_before_merge": 9220
   }
  ],
- "generated_at": "2026-12-30",
- "last_checked": "2026-12-31T15:29:33+02:00",
+ "generated_at": "2026-12-31",
+ "last_checked": "2026-12-31T22:10:14+02:00",
  "last_checked_note_ar": "آخر مرة الأسعار اتفحصت فعليًا من مصدرها. بيتحدث كل ٣ ساعات حتى لو مفيش تغيير. مش تاريخ بناء الملفات.",
  "generated_at_note_ar": "آخر مرة ملفات الفهرس اتبنت (بتتغير بس لما يكون فيه تغيير حقيقي).",
  "changes_last_cycle": 0,
@@ -37,7 +37,7 @@
   },
   {
    "source": "chefaa",
-   "data_date": "2026-12-27",
+   "data_date": "2026-12-31",
    "items": 6969,
    "kind": "سعر سوق"
   },
@@ -55,7 +55,7 @@
   }
  ],
  "checked_items": 20930,
- "last_cycle_at": "2026-12-31T15:29",
+ "last_cycle_at": "2026-12-31T22:10",
  "date_label_ar": "٣٠ أكتوبر ٢٠٢٦",
  "checked_label_ar": "٣١ ديسمبر ٢٠٢٦"
 }
