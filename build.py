@@ -169,6 +169,17 @@ try:
             _vis=[x for x in _ents if not x.get('merged_from')]
             _c['donations'] = len(_vis)
             _ents = _vis
+            # 2026-12-31: ميتا الملف كانت بتقول ٩١٠ بينما المعروض ٩٠٢ ⇒ نكتب الأعداد من الصفوف المعروضة
+            try:
+                _m=_d.get('meta') or {}
+                _cn=_m.get('counts') or {}
+                _cn['entities']=len(_vis)
+                _cn['verified']=sum(1 for x in _vis if x.get('v'))
+                _m['counts']=_cn; _d['meta']=_m
+                io.open('donations/donations.json','w',encoding='utf-8').write(
+                    json.dumps(_d, ensure_ascii=False, separators=(',',':')))
+            except Exception as _de:
+                print('donations meta fix skipped:', _de)
             _cc = {e.get('cc') for e in _ents if e.get('cc')}
             if _cc:
                 _c['donations_countries'] = len(_cc)
