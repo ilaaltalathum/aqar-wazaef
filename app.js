@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-2043-83254a";
+  var BUILD = "2026-12-31-2047-18c48e";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3609,9 +3609,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       try{
         var _st=$("fxStale");
         if(_st){
-          if(_primary && _primary.stale_warning && _primary.as_of){
+          /* ٢٠٢٦-١٢-٣١ (قرار الأب): الشرط على currencies.json، والنص على الأحدث من fx.json وcurrencies.json */
+          if(j && j.stale_warning && j.as_of){
+            var _ta=Date.parse(j.as_of)||0, _tb=(fj&&fj.as_of)?(Date.parse(fj.as_of)||0):0;
+            var _newestAsOf=(_tb>_ta)?fj.as_of:j.as_of;
             _st.hidden=false;
-            _st.textContent=((window.__isEn&&window.__isEn())?("\u26a0 These figures are not current — last update from source: "):("\u26a0 الأرقام دي مش محدّثة دلوقتي — آخر تحديث من المصدر: "))+seenLabel(fj.as_of);
+            _st.textContent=((window.__isEn&&window.__isEn())?("\u26a0 These figures are not current — last update from source: "):("\u26a0 الأرقام دي مش محدّثة دلوقتي — آخر تحديث من المصدر: "))+seenLabel(_newestAsOf);
           } else { _st.hidden=true; _st.textContent=""; }
         }
       }catch(e){}

@@ -3,19 +3,23 @@
    بيلف حوالين عنصر الصوت الموجود #aqAudio — مفيش عنصر صوت جديد، والصوت واحد في المرة. */
 (function(){
   "use strict";
-  var FLAG=(function(){
+  /* ٢٠٢٦-١٢-٣١ (قرار الأب): الأسطوانة بقت الافتراضية — الشريط القديم #recBar ورا ?player=bar كطريق رجوع */
+  var OFF=(function(){
     try{
-      if(/[?&]player=disc\b/.test(location.search)) { try{ localStorage.setItem("aqPlayer","disc"); }catch(e){} return true; }
-      if(/[?&]player=old\b/.test(location.search)) { try{ localStorage.removeItem("aqPlayer"); }catch(e){} return false; }
-      return localStorage.getItem("aqPlayer")==="disc";
+      if(/[?&]player=bar\b/.test(location.search) || /[?&]player=old\b/.test(location.search)){
+        try{ localStorage.setItem("aqPlayer","bar"); }catch(e){} return true;
+      }
+      if(/[?&]player=disc\b/.test(location.search)) { try{ localStorage.removeItem("aqPlayer"); }catch(e){} return false; }
+      return localStorage.getItem("aqPlayer")==="bar";
     }catch(e){ return false; }
   })();
-  if(!FLAG) return;
+  if(OFF) return;
   var A=document.getElementById("aqAudio"); if(!A) return;
 
   var CSS="";
   CSS+=".aqd{position:fixed;inset-inline-end:12px;inset-block-end:var(--aqdb,12px);z-index:9998;width:300px;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:20px;box-shadow:0 12px 34px rgba(0,0,0,.16);padding:14px 14px 12px;font-family:inherit;display:none;direction:rtl}";
   CSS+=".aqd.on{display:block}";
+  CSS+="#recBar{display:none !important}";
   CSS+="@media(max-width:520px){.aqd{inset-inline:8px;inset-block-end:var(--aqdb,8px);width:auto;border-radius:18px;padding:12px}}";
   CSS+=".aqd-hd{display:flex;align-items:center;gap:8px;margin-block-end:8px}";
   CSS+=".aqd-t{font-size:.86rem;font-weight:800;color:var(--ink,#0f172a);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
