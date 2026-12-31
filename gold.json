@@ -1,62 +1,71 @@
 {
- "as_of": "2026-12-31T20:40:00+02:00",
- "source": "iSagha",
- "source_url": "https://market.isagha.com/prices",
+ "as_of": "2026-12-31T23:30:02+02:00",
+ "source": "goldinegypt",
+ "source_url": "https://www.goldinegypt.com/api/gold-prices",
  "karat": {
   "14": {
-   "buy": 3700.0,
-   "sell": 3733.25,
-   "age_hours": 0.02,
-   "source_note_ar": "iSagha · السعر ثابت من 7:39 م",
-   "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-31T19:39:00+02:00",
-   "static_hours": 1.0,
-   "read_at": "2026-12-31T20:41:27+02:00",
-   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
+   "buy": 3705,
+   "sell": 3735,
+   "source": "goldinegypt",
+   "age_hours": 0.23,
+   "source_note_ar": "goldinegypt · السعر ثابت من 31/12 9:30 م",
+   "source_url": "https://www.goldinegypt.com/api/gold-prices",
+   "price_changed_at": "2026-12-31T21:30:03+02:00",
+   "static_hours": 2.2,
+   "read_at": "2026-12-31T23:43:52+02:00",
+   "price_changed_at_basis": "وقت آخر snapshot منشور على المصدر (مش بالضرورة وقت تغيير السعر)"
   },
   "18": {
-   "buy": 4757.25,
-   "sell": 4800.0,
-   "age_hours": 0.02,
-   "source_note_ar": "iSagha · السعر ثابت من 7:39 م",
-   "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-31T19:39:00+02:00",
-   "static_hours": 1.0,
-   "read_at": "2026-12-31T20:41:27+02:00",
-   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
+   "buy": 4765,
+   "sell": 4800,
+   "source": "goldinegypt",
+   "age_hours": 0.23,
+   "source_note_ar": "goldinegypt · السعر ثابت من 10:00 م",
+   "source_url": "https://www.goldinegypt.com/api/gold-prices",
+   "price_changed_at": "2026-12-31T22:00:03+02:00",
+   "static_hours": 1.7,
+   "read_at": "2026-12-31T23:43:52+02:00",
+   "price_changed_at_basis": "وقت آخر snapshot منشور على المصدر (مش بالضرورة وقت تغيير السعر)"
   },
   "21": {
-   "buy": 5550.0,
-   "sell": 5600.0,
-   "age_hours": 0.02,
-   "source_note_ar": "iSagha · السعر ثابت من 7:39 م",
-   "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-31T19:39:00+02:00",
-   "static_hours": 1.0,
-   "read_at": "2026-12-31T20:41:27+02:00",
-   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
-  },
-  "22": {
-   "buy": 5814.25,
-   "sell": 5866.75,
-   "age_hours": 0.02,
-   "source_note_ar": "iSagha · السعر ثابت من 7:39 م",
-   "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-31T19:39:00+02:00",
-   "static_hours": 1.0,
-   "read_at": "2026-12-31T20:41:27+02:00",
-   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
+   "buy": 5560,
+   "sell": 5600,
+   "source": "goldinegypt",
+   "age_hours": 0.23,
+   "source_note_ar": "goldinegypt · السعر ثابت من 10:00 م",
+   "source_url": "https://www.goldinegypt.com/api/gold-prices",
+   "price_changed_at": "2026-12-31T22:00:03+02:00",
+   "static_hours": 1.7,
+   "read_at": "2026-12-31T23:43:52+02:00",
+   "price_changed_at_basis": "وقت آخر snapshot منشور على المصدر (مش بالضرورة وقت تغيير السعر)"
   },
   "24": {
-   "buy": 6342.75,
-   "sell": 6400.0,
-   "age_hours": 0.02,
-   "source_note_ar": "iSagha · السعر ثابت من 7:39 م",
-   "source_url": "https://market.isagha.com/prices",
-   "price_changed_at": "2026-12-31T19:39:00+02:00",
-   "static_hours": 1.0,
-   "read_at": "2026-12-31T20:41:27+02:00",
-   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
+   "buy": 6355,
+   "sell": 6400,
+   "source": "goldinegypt",
+   "age_hours": 0.23,
+   "source_note_ar": "goldinegypt · السعر ثابت من 10:00 م",
+   "source_url": "https://www.goldinegypt.com/api/gold-prices",
+   "price_changed_at": "2026-12-31T22:00:03+02:00",
+   "static_hours": 1.7,
+   "read_at": "2026-12-31T23:43:52+02:00",
+   "price_changed_at_basis": "وقت آخر snapshot منشور على المصدر (مش بالضرورة وقت تغيير السعر)"
+  },
+  "22": {
+   "buy": 5825.42,
+   "sell": 5866.67,
+   "source": "goldinegypt",
+   "derived": true,
+   "derivation": "عيار ٢٢ = عيار ٢٤ × 22/24",
+   "age_hours": 0.23,
+   "source_note_ar": "goldinegypt · السعر ثابت من 10:00 م",
+   "source_url": "https://www.goldinegypt.com/api/gold-prices",
+   "price_changed_at": "2026-12-31T22:00:03+02:00",
+   "static_hours": 1.7,
+   "read_at": "2026-12-31T23:43:52+02:00",
+   "price_changed_at_basis": "وقت آخر snapshot منشور على المصدر (مش بالضرورة وقت تغيير السعر)",
+   "card_note_ar": "محسوب من ع٢٤",
+   "card_note_basis": "عيار ٢٢ = عيار ٢٤ × 22/24"
   }
  },
  "pound": {
@@ -64,56 +73,58 @@
   "sell": 44800.0,
   "source_url": "https://market.isagha.com/prices",
   "price_changed_at": "2026-12-31T19:39:00+02:00",
-  "static_hours": 1.0,
+  "static_hours": 4.1,
+  "card_source_ar": "المصدر: iSagha",
   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر",
-  "source_note_ar": "iSagha · السعر ثابت من 7:39 م"
+  "source_note_ar": "iSagha · السعر ثابت من 31/12 7:39 م"
  },
  "ounce_usd": {
-  "buy": 3581.18,
-  "sell": 3581.52,
+  "buy": 3576.15,
+  "sell": 3576.49,
   "source_url": "https://market.isagha.com/prices",
-  "price_changed_at": "2026-12-31T20:40:00+02:00",
-  "static_hours": 0.0,
+  "price_changed_at": "2026-12-31T23:30:02+02:00",
+  "static_hours": 0.2,
+  "card_source_ar": "المصدر: iSagha",
   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر",
-  "source_note_ar": "iSagha · السعر ثابت من 8:40 م"
+  "source_note_ar": "iSagha · السعر ثابت من 11:30 م"
  },
- "note": "شراء = سعر التاجر لما يشتري منك · بيع = سعر التاجر لما يبيع لك",
- "page_checked_at": "2026-12-31T20:41:25+02:00",
+ "note": "شراء = سعر التاجر لما يشتري منك · بيع = سعر التاجر لما يبيع لك · الأرقام المعروضة من goldinegypt لأنه الأحدث؛ الجنيه والأونصة من iSagha ولهم وقتهم الخاص",
+ "page_checked_at": "2026-12-31T23:43:51+02:00",
  "second_source": {
   "name": "goldinegypt",
   "url": "https://www.goldinegypt.com/api/gold-prices",
-  "karat21_sell": 5605,
-  "karat24_sell": 6405,
-  "as_of": "2026-12-31T18:30:03.926Z",
+  "karat21_sell": 5600,
+  "karat24_sell": 6400,
+  "as_of": "2026-12-31T21:30:02.991Z",
   "note": "مصدر تاني للمقارنة بس — الرقم المنشور على الموقع من iSagha"
  },
  "sources": [
   {
    "name": "iSagha",
    "url": "https://market.isagha.com/prices",
-   "as_of": "2026-12-31T20:40:00+02:00",
+   "as_of": "2026-12-31T23:43:00+02:00",
    "karat21": 5600.0,
-   "age_hours": 0.02,
+   "age_hours": 0.01,
    "stuck_24h": false,
    "paused": false
   },
   {
    "name": "goldinegypt",
    "url": "https://www.goldinegypt.com/api/gold-prices",
-   "as_of": "2026-12-31T20:30:03+02:00",
-   "karat21": 5605,
-   "age_hours": 0.19,
+   "as_of": "2026-12-31T23:30:02+02:00",
+   "karat21": 5600,
+   "age_hours": 0.23,
    "stuck_24h": false,
    "paused": false
   }
  ],
  "sources_paused": [],
- "sources_diff_21": 5.0,
+ "sources_diff_21": 0.0,
  "sources_conflict_threshold": 56.0,
  "sources_conflict": false,
- "displayed_source": "iSagha",
- "page_updated_at": "2026-12-31T20:40:00+02:00",
- "age_hours": 0.02,
+ "displayed_source": "goldinegypt",
+ "page_updated_at": "2026-12-31T23:30:02+02:00",
+ "age_hours": 0.23,
  "is_stale": false,
  "stale_note_ar": null,
  "types": [
@@ -496,13 +507,13 @@
    "samples": [
     {
      "title": "عُشر جنية ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
-     "price": 4610.0,
-     "url": "https://market.isagha.com/products/9297"
+     "price": 4605.0,
+     "url": "https://market.isagha.com/products/9357"
     },
     {
      "title": "عُشر جنية ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
-     "price": 4605.0,
-     "url": "https://market.isagha.com/products/9357"
+     "price": 4610.0,
+     "url": "https://market.isagha.com/products/9297"
     }
    ],
    "list_url": "https://market.isagha.com/products?category=104"
@@ -547,12 +558,12 @@
  ],
  "types_source": "iSagha marketplace listings",
  "types_source_url": "https://market.isagha.com/products?category=gold-bars",
- "types_read_at": "2026-12-31T20:41+02:00",
+ "types_read_at": "2026-12-31T23:43+02:00",
  "types_note": "كل نوع: عدد العروض المنشورة + أقل وأعلى سعر منشور (مش متوسط ومش محسوب من وزن)",
  "missing": [
   "lira: مفيش سعر منشور"
  ],
- "read_at": "2026-12-31T20:41:27+02:00",
+ "read_at": "2026-12-31T23:43:52+02:00",
  "has_stale_rate": false,
  "stale_warning": false
 }
