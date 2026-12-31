@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-0940-cbd304";
+  var BUILD = "2026-12-31-1002-82cdc8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -825,11 +825,26 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var gal=gallery(r); if(gal) c.appendChild(gal);
     if(r.title){ var h=el("h3","apttitle",r.title); h.setAttribute("dir","auto"); c.appendChild(h); }
     var _ppm=(typeof r.ppm==="number"&&isFinite(r.ppm))?r.ppm:null;
-    var _outlier=(_ppm!==null && (_ppm>200000 || _ppm<500));
+    /* 2026-12-31 (الأب): فترة الإيجار من الفهرس مش من القسمة على ٣٠.
+       DAY/WEEK ⇒ بادج «إيجار يومي/أسبوعي» بدون سعر متر وبدون تحذير نطاق.
+       null مع إعلان إيجار ⇒ «فترة الإيجار غير مؤكدة» بدون تحذير سعر (مش بنعرضه كشهري).
+       MONTH/YEAR زي ما هما: سعر المتر + تحذير النطاق. */
+    var _pp=String(r.price_period||"").toUpperCase();
+    var _isRent=(r.deal==="rent"||r.deal==="rental");
+    var _dayWeek=(_pp==="DAY"||_pp==="WEEK");
+    var _periodUnknown=(_isRent && !_pp);
+    var _skipPpm=(_isRent && (_dayWeek || _periodUnknown));
+    var _periodBadge=null;
+    if(_isRent){
+      if(_dayWeek) _periodBadge=(r.period_display?("إيجار "+String(r.period_display)):(_pp==="DAY"?"إيجار يومي":"إيجار أسبوعي"));
+      else if(_periodUnknown) _periodBadge="فترة الإيجار غير مؤكدة";
+    }
+    var _outlier=(!_skipPpm && _ppm!==null && (_ppm>200000 || _ppm<500));
     var p=el("div","price"+( _outlier?" unverified":""),fmtMoney(r.price));
     p.setAttribute("title",String(r.price)+" ج.م"); p.setAttribute("data-num","1");
     if(_outlier) p.setAttribute("title",String(r.price)+" ج.م · سعر المتر "+fmtN(_ppm)+" ج.م — خارج النطاق المعقول");
     c.appendChild(p);
+    if(_periodBadge){ var _pb=el("div","aptmeta",_periodBadge); _pb.setAttribute("data-pp",_pp||"null"); c.appendChild(_pb); }
     if(r.price_flag) c.appendChild(el("div","aptwarn",(window.__isEn()?"⚠ Price flagged by the data: looks like a price per m² or an incomplete number":"⚠ السعر موسوم في الداتا: يبدو سعر متر أو رقم ناقص")));
     else if(_outlier) c.appendChild(el("div","aptwarn",(window.__isEn()?"⚠ Price not verified — outside the normal range":"⚠ سعر غير مؤكد — خارج النطاق المعقول")));
     if(r.area || r.sub_area){
@@ -854,7 +869,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     function num(v){ return v!==null&&v!==undefined&&v!==""&&!isNaN(Number(v)); }
     var rows=[
       ["المساحة", num(r.size_m2)?(fmtN(r.size_m2)+" م²"):"مش معلن"],
-      ["سعر المتر", num(r.ppm)?(fmtN(r.ppm)+" ج.م"):"مش معلن"],
+      _skipPpm?null:["سعر المتر", num(r.ppm)?(fmtN(r.ppm)+" ج.م"):"مش معلن"],
       ["الغرف", num(r.rooms)?fmtN(r.rooms):"مش معلن"],
       ["الحمامات", num(r.baths)?fmtN(r.baths):"مش معلن"],
       ["الدور", (r.floor!==null&&r.floor!==undefined&&r.floor!=="")?fmtN(r.floor):"مش معلن"],
@@ -5670,6 +5685,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
                   fb:x.img_fallback||null, fbt:x.img_fallback_thumb||null,
                   dconf:!!x.district_conflict, dreg:x.district_registered||null, dtit:x.district_title||null,
                   price_flag:x.price_flag||null,
+                  price_period:x.price_period||null, period_display:x.period_display||null,
                   ppm:(x.price&&x.area)?Math.round(x.price/x.area):null};
         }
         return {id:x.i,title:x.t,price:x.p,area:x.a,sub_area:x.s,deal:x.d,rent_period:x.rp,
