@@ -109,6 +109,24 @@
     if(typeof _stop==="function") _stop();
     elSub.textContent="متوقف"; elNote.textContent=""; paint();
   };
+  /* ٢٠٢٦-١٢-٣١: «اسمع» في الأحاديث كان بيروح لمشغّل تاني (شريط recBar) — مش المشغّل الموحّد.
+     بقى يعدّي على نفس #aqAudio، والزرار يقول «إيقاف» وهو شغال. */
+  var _rec=window.__recPlay, _recBtn=null;
+  function recLabel(t){ try{ if(_recBtn&&_recBtn.tagName==="BUTTON") _recBtn.textContent=t; }catch(e){} }
+  window.__recPlay=function(url,btn,title){
+    if(!url){ if(typeof _rec==="function") return _rec.apply(window,arguments); return; }
+    var same=!!A.src && A.src===url;
+    if(same && !A.paused){ try{ A.pause(); }catch(e){} if(btn&&btn.tagName==="BUTTON") btn.textContent="اسمع"; return; }
+    _recBtn=(btn&&btn.tagName==="BUTTON")?btn:_recBtn;
+    recLabel("… بيتحمّل");
+    window.__aqPlay(title||"حديث", url);
+    var reset=function(){ recLabel("اسمع"); try{ A.removeEventListener("pause",reset); A.removeEventListener("ended",reset); }catch(e){} };
+    try{ A.addEventListener("pause",reset); A.addEventListener("ended",reset); }catch(e){}
+    try{ A.addEventListener("playing",function once(){ recLabel("إيقاف"); A.removeEventListener("playing",once); },{once:true}); }catch(e){}
+    setTimeout(function(){ if(A.src&&!A.paused) recLabel("إيقاف"); },700);
+    setTimeout(function(){ if(A.src&&A.paused&&A.readyState===0) recLabel("الصوت مش متاح"); },15000);
+  };
+
   /* الزرار القديم في الشريط يفضل يشتغل لو ظهر */
   window.__aqdOpen=function(){ show(true); };
 
