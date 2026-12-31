@@ -578,7 +578,7 @@
     if (Number(r.surah_total) > 0 && Number(r.surah_total) < 114) badges += '<span class="b p">' + ar(r.surah_total) + ' سورة</span>';
     return '<button class="qr-rec" type="button" role="option" data-id="' + esc(r.moshaf_id) + '" aria-pressed="' + (String(S.surahReciter && S.surahReciter.moshaf_id) === String(r.moshaf_id)) + '">'
       + '<span class="nm">' + esc(recName(r)) + '</span>'
-      + '<span class="b">' + esc(r.rewaya || riwayahOf(r)) + '</span>' + badges + '</button>';
+      + '<span class="b">' + esc(rwNorm(r.rewaya || riwayahOf(r))) + '</span>' + badges + '</button>';
   }
   function recCountText() {
     if (!U.recCount) return;
