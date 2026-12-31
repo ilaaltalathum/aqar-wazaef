@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1929-8d5308";
+  var BUILD = "2026-12-31-1957-13d020";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3698,6 +3698,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       head.appendChild(el("span","badge",_srcLbl));
       host.appendChild(head);
       var r1=el("div","fgroup");
+      /* 2026-12-31 (الأب): المجموعتين دول كانوا من غير عنوان — الزائر بيشوف أرقام وخيارات من غير ما يعرف بتغيّر إيه. */
+      try{ r1.appendChild(el("span","flabel",(window.__isEn&&window.__isEn())?"Range":"المدة")); }catch(e){}
       var _cut={"24h":86400e3,"7d":7*86400e3,"30d":30*86400e3,"year":370*86400e3};
       var cntFor=function(k){
         var c=_cut[k]||370*86400e3;
@@ -3715,6 +3717,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       host.appendChild(r1);
       host.appendChild(el("div","posted","الشرايح دي بتغيّر الرسم البياني بس — أسعار النهاردة فوق مش مرتبطة بفترة."));
       var r2=el("div","fgroup");
+      try{ r2.appendChild(el("span","flabel",(window.__isEn&&window.__isEn())?"Price":"السعر")); }catch(e){}
       [["gold21","عيار ٢١"],["gold24","عيار ٢٤"],["usd","الدولار"]].forEach(function(r){
         var b=el("button","chip"+(pick===r[0]?" active":""),r[1]); b.type="button";
         b.onclick=function(){ GCHART.pick=r[0]; draw(); }; r2.appendChild(b);
