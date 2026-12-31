@@ -612,7 +612,9 @@ performance.mark("iblk1_s");
     if(amt===null||amt<=0){ out.textContent=_enL?"Enter a valid amount":"اكتب مبلغ صحيح"; meta.textContent=""; return; }
     if(pf===null||pt===null){ out.textContent=_enL?("No rate for "+((pf===null)?F:T)+" right now"):("سعر "+((pf===null)?F:T)+" مش متاح دلوقتي"); meta.textContent=""; return; }
     var res=(amt/pf)*pt;
-    out.textContent=arNum(res,2)+" "+T;
+    /* 2026-12-31 (الأب): «٥٣٬٥٣٠٫٣٢ EGP» كانت بتتعرض مقلوبة («EGP ٠٣٥٬٣٥٢») لأن الأرقام العربية
+       والكود اللاتيني في سطر RTL بيتقلبوا في العرض. الحل: عزل LTR حوالين الناتج كله. */
+    out.innerHTML='<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+arNum(res,2)+" "+T+'</span>';
     var _en=(window.__isEn&&window.__isEn());
     var when=FXJ.as_of? new Date(FXJ.as_of).toLocaleString(_en?'en-GB':'ar-EG',{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",year:"numeric"}) : "—";
     meta.innerHTML="";
@@ -756,6 +758,15 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
   }
   function line(host, text, color, weight) {
     if (!host) return null;
+    /* 2026-12-31 (الأب): نفس السطر كان بيترسم مرتين (التحذير البرتقالي فوق الحاسبة).
+       أي سطر بنفس النص موجود جنب الـhost خلاص ⇒ مش بنضيفه تاني. */
+    try {
+      var _sib = host.parentNode ? host.parentNode.children : null;
+      if (_sib) for (var _i = 0; _i < _sib.length; _i++) {
+        var _e = _sib[_i];
+        if (_e !== host && _e.nodeType === 1 && (_e.textContent || '').trim() === text) return _e;
+      }
+    } catch (e) {}
     var el = document.createElement('div');
     el.textContent = text;
     el.style.cssText = 'font-size:.78rem;margin-top:4px;line-height:1.7;color:' + (color || 'inherit') +
@@ -779,6 +790,8 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
     var _enF = (window.__isEn && window.__isEn());
     line(host, _enF ? ('Read: ' + when(asOf) + ' · last price change: ' + when(changed))
                     : ('قراءة: ' + when(asOf) + ' · آخر تغير في السعر: ' + when(changed)), null, '600');
+    /* 2026-12-31: في تاب العملات (fxMeta) البيانات دي عيارات ذهب — التحذير بيقول للزائر حاجة عن غير اللي
+       قدامه. تاب العملات عنده تحذيره لكل عملة ([data-fx-stale]). */
     if (worst >= 6) {
       line(host, _enF ? ('⚠ Price unchanged for ' + num(Math.round(worst), 0) + ' hours — the market may have moved.')
                       : ('⚠ السعر مش اتغيّر من ' + num(Math.round(worst), 0) + ' ساعة — السوق ممكن يكون اتحرك.'),
@@ -832,9 +845,12 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
   try { window.addEventListener('hashchange', function () { setTimeout(reSecond, 900); }); } catch (e) {}
   function run() {
     try {
+      /* 2026-12-31 (الأب): التحذير كان بيترسم مرتين — لأن run() بتتنادى أكتر من مرة (تحميل + بعد الرسم)
+         وكل نداء بيلمس ويرجع يضيف. توكن: النداء الأحدث بس هو اللي يكتب. */
+      var _tok = (window.__fxFreshTok = (window.__fxFreshTok || 0) + 1);
       var goldHost = q('goldMeta'), fxHost = q('fxMeta');
-      if (goldHost) { goldHost.innerHTML = ''; get('gold.json').then(function (j) { try { freshness(goldHost, j); } catch (e) {} }); }
-      if (fxHost) { fxHost.innerHTML = ''; get('currencies.json').then(function (j) { try { freshness(fxHost, j); } catch (e) {} }); }
+      if (goldHost) { goldHost.innerHTML = ''; get('gold.json').then(function (j) { if (window.__fxFreshTok !== _tok) return; try { freshness(goldHost, j); } catch (e) {} }); }
+      if (fxHost) { fxHost.innerHTML = ''; get('currencies.json').then(function (j) { if (window.__fxFreshTok !== _tok) return; try { freshness(fxHost, j); } catch (e) {} }); }
       if (goldHost) secondSource(goldHost);
     } catch (e) { /* never break the tab */ }
   }

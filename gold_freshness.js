@@ -27,6 +27,15 @@
   }
   function line(host, text, color, weight) {
     if (!host) return null;
+    /* 2026-12-31 (الأب): نفس السطر كان بيترسم مرتين (التحذير البرتقالي فوق الحاسبة).
+       أي سطر بنفس النص موجود جنب الـhost خلاص ⇒ مش بنضيفه تاني. */
+    try {
+      var _sib = host.parentNode ? host.parentNode.children : null;
+      if (_sib) for (var _i = 0; _i < _sib.length; _i++) {
+        var _e = _sib[_i];
+        if (_e !== host && _e.nodeType === 1 && (_e.textContent || '').trim() === text) return _e;
+      }
+    } catch (e) {}
     var el = document.createElement('div');
     el.textContent = text;
     el.style.cssText = 'font-size:.78rem;margin-top:4px;line-height:1.7;color:' + (color || 'inherit') +
@@ -67,6 +76,8 @@
       }
       if (basis && host.lastElementChild) host.lastElementChild.title = basis;
     } catch (e) {}
+    /* 2026-12-31: في تاب العملات (fxMeta) البيانات دي عيارات ذهب — التحذير بيقول للزائر حاجة عن غير اللي
+       قدامه. تاب العملات عنده تحذيره لكل عملة ([data-fx-stale]). */
     if (worst >= 6) {
       var _enF=(window.__isEn&&window.__isEn());
       line(host, _enF ? ('⚠ Price unchanged for ' + num(Math.round(worst), 0) + ' hours — the market may have moved.')
