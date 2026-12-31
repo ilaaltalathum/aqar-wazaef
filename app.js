@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1011-449930";
+  var BUILD = "2026-12-31-1014-23d7a1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6767,7 +6767,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         /* التاريخ الحقيقي: price_date_i → dict.price_dates */
         price_date:((d.price_dates||[])[c.price_date_i?c.price_date_i[i]:-1])||"",
         price_prev_date:c.price_prev_date?c.price_prev_date[i]:undefined,
-        img:(c.img[i]>=0)?((ix.image_base||"")+((d.images||[])[c.img[i]]||"")):"",
+        /* 2026-12-31 (الأب): صور adwya روابط كاملة (https://adwya.org/...) — لزق image_base قدامها بيكسرها.
+           لو المسار يبدأ بـhttp نستخدمه زي ما هو، وإلا نضيف base زي الأول (Chefaa أسماء ملفاتها مش بتبدأ بـhttp). */
+        img:(function(){ var _p=(c.img[i]>=0)?((d.images||[])[c.img[i]]||""):"";
+          if(!_p) return ""; return /^https?:\/\//i.test(_p) ? _p : ((ix.image_base||"")+_p); })(),
         popularity:c.popularity[i]||0,in_stock:c.in_stock[i],rx:c.rx[i],
         change_date:c.change_date[i]||"",dup_of:(c.dup_of?c.dup_of[i]:null)});
     }
