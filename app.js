@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-2003-937da9";
+  var BUILD = "2026-12-31-2008-9bdf45";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5445,6 +5445,16 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(x.city) bits.push(x.city);
         if(bits.length) c.appendChild(el("div","posted",bits.join(" · ")));
         c.appendChild(el("div","posted",(x.cost==="paid")?"بمقابل":"مجاني"));
+        /* 2026-12-31 (الأب): البرنامج اللي استمارته مش متأكد إنها فاتحة ميتعرضش كأنه مفتوح. */
+        try{
+          var _ver=String(x.verification||"");
+          var _conf=(_ver==="verified"||_ver==="verified_form_open");
+          if(x.status!=="closed" && _ver && !_conf){
+            var _un=el("div","posted","الإعلان فاتح · التسجيل لسه ما اتأكدش");
+            _un.style.cssText="color:#92400e;font-weight:700";
+            c.appendChild(_un);
+          }
+        }catch(e){}
         var dl="";
         if(x.status==="closed") dl="التقديم مقفول"+(x.apply_closes_at?(" · كان لحد "+arDate(x.apply_closes_at)):"");
         else if(x.apply_closes_at) dl="التقديم لحد "+arDate(x.apply_closes_at);
