@@ -135,14 +135,14 @@
         var jz='<option value="all">كل الأجزاء</option>';
         for(var j=1;j<=30;j++) jz+='<option value="'+j+'">الجزء '+ar(j)+'</option>';
         QJ.innerHTML=jz;
-        var rw={}; RECS.forEach(function(r){ if(r.riwayah) rw[r.riwayah]=1; });
+        var rw={}; RECS.forEach(function(r){ var _k=String(r.riwayah||'').replace(/\s+/g,' ').trim(); if(_k) rw[_k]=1; });
         QW.innerHTML='<option value="all">كل الروايات</option>'+Object.keys(rw).map(function(k){ return '<option value="'+esc(k)+'">'+esc(k)+'</option>'; }).join("");
         qfillRec(); qrender();
       }).catch(function(){ QL.innerHTML='<div class="dst">مش قادرين نحمّل بيانات القرآن دلوقتي.</div>'; });
     }
     function qfillRec(){
       var rw=QW.value;
-      var list=RECS.filter(function(r){ return rw==="all"||r.riwayah===rw; }).slice(0,120);
+      var list=RECS.filter(function(r){ return rw==="all"||String(r.riwayah||'').replace(/\s+/g,' ').trim()===rw; }).slice(0,120);
       QRC.innerHTML=list.map(function(r,i){ return '<option value="'+r.rid+'">'+esc(r.name_ar||r.name_en)+(r.type?' — '+esc(r.type):'')+'</option>'; }).join("");
     }
     function curRec(){ var rid=+QRC.value; return RECS.filter(function(r){ return r.rid===rid; })[0]||RECS[0]; }
