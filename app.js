@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1606-793a6c";
+  var BUILD = "2026-12-31-1628-6a6bce";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8216,7 +8216,9 @@ var FXAPT=(function(){
     host.appendChild(g);
   }
   function topVals(key,getter,limit){
-    var pool=aptFiltered([key]), map={};
+    /* 2026-12-31 (الأب): شيبات الشيت كانت بتعد من الصفحات المحمّلة (٢٨٠) بينما النتايج
+       بتتفلتر على الفهرس الكامل (٣٠١١) ⇒ «٢ غرف ١٠٥» ونتايج ٣٥٦. العدّ بقى من نفس الفهرس. */
+    var pool=aptFiltered([key],aptIdxPool()), map={};
     pool.forEach(function(r){ var v=getter(r); if(v===null||v===undefined||v==="") return; var k=norm(v); if(!map[k]) map[k]={v:v,n:0}; map[k].n++; });
     var arr=Object.keys(map).map(function(k){ return {v:map[k].v,n:map[k].n}; }).sort(function(a,b){ return b.n-a.n; });
     return limit?arr.slice(0,limit):arr;
