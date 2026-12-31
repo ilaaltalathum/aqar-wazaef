@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.34";
+  var V = "1.35";
 
   var CFG = {
     name: "لاقي",
@@ -490,6 +490,22 @@
     var w = { 1: "واحدة", 2: "اتنين", 3: "تلاتة", 4: "أربعة", 5: "خمس", 6: "ست", 7: "سبع", 8: "تمن", 9: "تسع", 10: "عشر" };
     return w[+n] || fmt(n);
   }
+  /* قاعدة الأرقام: أي عدد أقل من ١٠٠ يتكتب بالكلام (الرقم الصغير في الخط ده بيتقري زي صفر)،
+     وأي عدد ١٠٠ أو أكتر يفضل رقم. مفيش رقم ثابت في الكود — دي بس طريقة كتابة الرقم. */
+  function arWords(n) {
+    n = Math.floor(+n);
+    if (isNaN(n) || n < 0 || n > 99) return fmt(n);
+    if (n === 0) return "صفر";
+    var u = ["", "واحد", "اتنين", "تلاتة", "أربعة", "خمسة", "ستة", "سبعة", "تمانية", "تسعة"];
+    var te = { 1: "حداشر", 2: "اتناشر", 3: "تلاتاشر", 4: "أربعتاشر", 5: "خمستاشر", 6: "ستاشر", 7: "سبعتاشر", 8: "تمنتاشر", 9: "تسعتاشر" };
+    var dz = { 2: "عشرين", 3: "تلاتين", 4: "أربعين", 5: "خمسين", 6: "ستين", 7: "سبعين", 8: "تمنين", 9: "تسعين" };
+    if (n === 10) return "عشرة";
+    if (n < 10) return u[n];
+    if (n < 20) return te[n - 10];
+    var dd = Math.floor(n / 10), uu = n % 10;
+    return (uu ? u[uu] + " و" : "") + dz[dd];
+  }
+  function numText(n) { n = +n; return (isNaN(n)) ? fmt(n) : ((n < 100) ? arWords(n) : fmt(n)); }
 
   /* ------------------------------------------------------------ مستعمل */
   var USED = null;
@@ -1144,9 +1160,19 @@
     return c;
   }
 
+  /* عدد الصفوف اللي اتدوّر فيها فعلًا — من فهرس العروض المحمّل، ولو مش محمّل من counts.json */
+  function rowsSearched() {
+    try { if (IX && IX.rows && IX.rows.length) return IX.rows.length; } catch (e) {}
+    try { var c = COUNTS || {}; if (c.offers_rows != null && !isNaN(c.offers_rows)) return +c.offers_rows; } catch (e2) {}
+    return null;
+  }
+  function missText(q) {
+    var n = rowsSearched();
+    return "مفيش نتيجة لـ«" + q + "»" + (n ? " — دوّرت في " + numText(n) + " صف في فهرس العروض" : "") + ". جرّب كلمة تانية.";
+  }
   function missReply(q) {
     return { blocks: [
-      { t: "p", v: "مفيش نتيجة لـ«" + q + "» — جرّب كلمة تانية." },
+      { t: "p", v: missText(q) },
       { t: "chips", v: ["لبن", "شقة إيجار", "وظيفة", "منظفات"] }
     ] };
   }
@@ -1177,7 +1203,7 @@
         var alt = searchOffers(bare || q, { max: slots.max });
         blocks.push({ t: "p", v: "مفيش «" + (bare || q) + "» عند «" + r.store + "» في الموقع." });
         if (alt && alt.total) {
-          blocks.push({ t: "p", v: "بس موجود عند " + fmt(alt.stores.length) + " متجر تاني — دي أقرب نتايج:" });
+          blocks.push({ t: "p", v: "بس موجود عند " + numText(alt.stores.length) + " متجر تاني — دي أقرب نتايج:" });
           blocks.push({ t: "cards", v: alt.items.slice(0, 3).map(offerCard) });
           blocks.push({ t: "chips", v: ["أرخص ٥", "روح للعروض"] });
           return { blocks: blocks };
@@ -1186,7 +1212,7 @@
       return freeAPI(q).then(function (f) {
         if (f) return f;
         return { blocks: [
-          { t: "p", v: "مفيش نتيجة لـ«" + q + "» — جرّب كلمة تانية." },
+          { t: "p", v: missText(q) },
           { t: "chips", v: ["لبن", "زبادي", "زيت", "مرتبة", "منظفات"] }
         ] };
       });
@@ -1539,25 +1565,24 @@
       if (counts.hadith != null && !isNaN(counts.hadith) && +counts.hadith > 0) {
         rows.push(["الأحاديث", fmt(+counts.hadith) + " حديث" + (books ? " في " + wordNumF(books) + " كتب" : "")]);
       }
-      if (adh) rows.push(["الأذكار", fmt(adh.sections) + " قسم · " + fmt(adh.clips) + " مقطع"]);
+      if (adh) rows.push(["الأذكار", numText(adh.sections) + " قسم · " + numText(adh.clips) + " مقطع"]);
       if (counts.adhan != null && !isNaN(counts.adhan) && +counts.adhan > 0) rows.push(["الأذان", wordNumF(counts.adhan) + " صلوات"]);
-      if (offers != null || storesN != null) rows.push(["العروض", (offers == null ? "مش متاح دلوقتي" : fmt(offers) + " صنف") + (storesN == null ? "" : " من " + fmt(storesN) + " متجر")]);
+      if (offers != null || storesN != null) rows.push(["العروض", (offers == null ? "مش متاح دلوقتي" : fmt(offers) + " صنف") + (storesN == null ? "" : " من " + numText(storesN) + " متجر")]);
       if (aptsN != null) rows.push(["العقارات", fmt(aptsN) + " إعلان"]);
-      if (counts.jobs != null && !isNaN(counts.jobs)) rows.push(["الوظايف", fmt(+counts.jobs) + " وظيفة"]);
+      if (counts.jobs != null && !isNaN(counts.jobs)) rows.push(["الوظايف", numText(+counts.jobs) + " وظيفة"]);
       if (counts.govjobs != null && !isNaN(counts.govjobs)) rows.push(["وظايف حكومية", govjobsText(counts.govjobs)]);
-      if (counts.initiatives != null && !isNaN(counts.initiatives)) rows.push(["مبادرات", fmt(+counts.initiatives)]);
-      if (counts.govsvc != null && !isNaN(counts.govsvc)) rows.push(["خدمات حكومية", fmt(+counts.govsvc)]);
-      if (counts.health != null && !isNaN(counts.health)) rows.push(["صحة", fmt(+counts.health) + " خدمة"]);
-      if (counts.courses != null && !isNaN(counts.courses)) rows.push(["كورسات", fmt(+counts.courses)]);
-      if (counts.cmp != null && !isNaN(counts.cmp) && +counts.cmp > 0) rows.push(["المقارنات", fmt(+counts.cmp)]);
+      if (counts.initiatives != null && !isNaN(counts.initiatives)) rows.push(["مبادرات", numText(+counts.initiatives) + " مبادرة"]);
+      if (counts.govsvc != null && !isNaN(counts.govsvc)) rows.push(["خدمات حكومية", numText(+counts.govsvc) + " خدمة حكومية"]);
+      if (counts.health != null && !isNaN(counts.health)) rows.push(["صحة", numText(+counts.health) + " خدمة"]);
+      if (counts.courses != null && !isNaN(counts.courses)) rows.push(["كورسات", numText(+counts.courses) + (+counts.courses < 11 ? " كورسات" : " كورس")]);
+      if (counts.cmp != null && !isNaN(counts.cmp) && +counts.cmp > 0) rows.push(["المقارنات", numText(+counts.cmp) + " مقارنة"]);
       if (counts.tv != null && !isNaN(counts.tv) && +counts.tv > 0) {
         var tvTxt = fmt(+counts.tv) + " قناة";
         if (counts.tv_countries != null && !isNaN(counts.tv_countries) && +counts.tv_countries > 0) tvTxt += " في " + fmt(+counts.tv_countries) + " بلد";
         if (counts.tv_live != null && !isNaN(counts.tv_live) && +counts.tv_live > 0) tvTxt += " — " + fmt(+counts.tv_live) + " شغالة";
         rows.push(["قنوات التلفزيون", tvTxt]);
       }
-      if (counts.used != null && !isNaN(counts.used) && +counts.used > 0) rows.push(["مستعمل", fmt(+counts.used) + " إعلان"]);
-      rows.push(["الأسعار", "آخر تحديث من الموقع"]);
+      if (counts.used != null && !isNaN(counts.used) && +counts.used > 0) rows.push(["مستعمل", numText(+counts.used) + " إعلان"]);
       var blocks = [
         { t: "p", v: "أنا «لاقي» — مساعد جوه لاقيهالي. بشتغل على داتا الموقع نفسها، من غير تسجيل ومن غير أي حساب. الداتا بتتحفظ على جهازك، فالردود بعد كده بتطلع فورًا من غير تحميل." },
         { t: "rows", v: rows },
@@ -2091,7 +2116,21 @@
     { re: /(^|\s)(ال)?(فرع|فروع)(\s|$)/, key: "offers_uncategorized", unit: "فرع", small: "فروع", tab: "offers", chip: "العروض" },
     { re: /(^|\s)(ال)?(صف|صفوف)(\s|$)/, key: "offers_rows", unit: "صف في فهرس العروض", small: "صفوف", tab: "offers", chip: "العروض" },
     { re: /(^|\s)(ال)?(عرض|عروض)(\s|$)/, key: "offers", unit: "صنف في العروض", small: "أصناف", tab: "offers", chip: "العروض" },
-    { re: /(تبرع|تبرعات)/, key: "donations", unit: "حالة تبرع", small: "حالات تبرع", tab: "donations", chip: "التبرعات" }
+    { re: /(تبرع|تبرعات)/, key: "donations", unit: "حالة تبرع", small: "حالات تبرع", tab: "donations", chip: "التبرعات" },
+    /* مفاتيح عدّ تانية موجودة في counts.json — الرقم بيتقري من الملف، ولو المفتاح مش موجود «مش متاح دلوقتي» */
+    { re: /(^|\s)(ال)?(راديو|محطه|محطات|اذاعه)(\s|$)/, key: "radio", unit: "محطة راديو", small: "محطات راديو", tab: "radio", chip: "الراديو" },
+    { re: /(^|\s)(ال)?(تلفزيون|تليفزيون)(\s|$)/, key: "tv", unit: "قناة", small: "قنوات", tab: "tv", chip: "القنوات" },
+    { re: /(^|\s)(ال)?(سوره|سور)(\s|$)/, key: "quran", unit: "سورة", small: "سور", tab: "islamic", chip: "إسلامي" },
+    { re: /(^|\s)(ال)?(حديث|احاديث)(\s|$)/, key: "hadith", unit: "حديث", small: "أحاديث", tab: "islamic", chip: "إسلامي" },
+    { re: /(^|\s)(ال)?(مبادره|مبادرات)(\s|$)/, key: "initiatives", unit: "مبادرة", small: "مبادرات", tab: "initiatives", chip: "المبادرات" },
+    { re: /(^|\s)(ال)?(خدمه حكوميه|خدمات حكوميه)(\s|$)/, key: "govsvc", unit: "خدمة حكومية", small: "خدمات حكومية", tab: "govsvc", chip: "الخدمات الحكومية" },
+    { re: /(^|\s)(ال)?(كورس|كورسات|دوره|دورات)(\s|$)/, key: "courses", unit: "كورس", small: "كورسات", tab: "courses", chip: "الكورسات" },
+    { re: /(^|\s)(ال)?(مقارنه|مقارنات)(\s|$)/, key: "cmp", unit: "مقارنة", small: "مقارنات", tab: "cmp", chip: "المقارنات" },
+    { re: /(^|\s)(ال)?(اسلامي|اسلاميه)(\s|$)/, key: "islamic", unit: "قسم إسلامي", small: "أقسام إسلامية", tab: "islamic", chip: "إسلامي" },
+    { re: /(^|\s)(ال)?(حج|حجاج)(\s|$)/, key: "hajj", unit: "مناسبة حج", small: "مناسبات حج", tab: "hajj", chip: "الحج" },
+    { re: /(^|\s)(ال)?(مستعمل|مستعمله)(\s|$)/, key: "used", unit: "إعلان مستعمل", small: "إعلانات مستعمل", tab: "used", chip: "مستعمل" },
+    { re: /(^|\s)(ال)?(ذهب|دهب)(\s|$)/, key: "gold", unit: "سعر ذهب", small: "أسعار ذهب", tab: "gold", chip: "الذهب" },
+    { re: /(^|\s)(ال)?(عمله|عملات)(\s|$)/, key: "fx", unit: "عملة", small: "عملات", tab: "fx", chip: "العملات" }
   ];
   /* سؤال عدّ بس: فيه كام/كم/عدد + اسم قسم. «كام صنف ملابس» مش هنا — ده مسار التصنيفات */
   function countSpec(n) {
@@ -2113,18 +2152,20 @@
       var counts = (c && c.counts) || COUNTS || {};
       var v = counts, ks = spec.key.split(".");
       if (spec.key === "categories") {
-        /* عدد الأقسام من counts.json نفسه — مش رقم في الكود */
-        var oc = (counts.offers_categories && typeof counts.offers_categories === "object") ? counts.offers_categories : null;
+        /* عدد الأقسام من counts.json نفسه — مش رقم في الكود.
+           offers_categories_merged الأول: offers_categories فيها مفاتيح إنجليزية مكررة
+           (clothes/shoes/accessories) بنفس أقسام عربية، فبتعدّ القسم مرتين. */
         var mm = (counts.offers_categories_merged && typeof counts.offers_categories_merged === "object") ? counts.offers_categories_merged : null;
-        v = oc ? Object.keys(oc).length : (mm ? Object.keys(mm).length : null);
+        var oc = (counts.offers_categories && typeof counts.offers_categories === "object") ? counts.offers_categories : null;
+        v = mm ? Object.keys(mm).length : (oc ? Object.keys(oc).length : null);
       } else {
         for (var i = 0; i < ks.length; i++) { v = (v == null) ? null : v[ks[i]]; }
       }
       if (v == null || isNaN(v)) return { blocks: [{ t: "p", v: "مش متاح دلوقتي." }, { t: "chips", v: ["إيه الموقع ده؟"] }] };
       var n = +v;
-      /* أقل من ١١ بالكلام: الرقم الصغير في الخط ده بيتقري زي صفر */
-      var txt = (n > 10) ? ("عندنا " + fmt(n) + " " + spec.unit + " دلوقتي.")
-                         : ("عندنا " + wordNumF(n) + " " + (spec.small || spec.unit) + " دلوقتي.");
+      /* الجمع للصغير: «عشرة كورسات» مش «عشرة كورس» */
+      var u = (n < 11 && spec.small) ? spec.small : spec.unit;
+      var txt = "عندنا " + numText(n) + " " + u + " دلوقتي.";
       return { blocks: [{ t: "p", v: txt }, { t: "chips", v: [spec.chip, "إيه الموقع ده؟"] }] };
     });
   }
