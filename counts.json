@@ -434,8 +434,8 @@
  "hajj": 170,
  "fav": 0,
  "donations": 746,
- "donations_verified": 600,
- "donations_needs_confirmation": 137,
+ "donations_verified": 608,
+ "donations_needs_confirmation": 133,
  "donations_failed": 0,
  "donations_countries": 22,
  "donations_with_site": 569,
@@ -506,9 +506,9 @@
   "تحويل بنكي": 106,
   "صفحة الجهة الرسمية": 4
  },
- "donations_don_link": 247,
+ "donations_don_link": 249,
  "donations_don_hq": 108,
- "donations_don_need": 137,
- "donations_don_site": 254,
- "donations_verified_no_link": 103
+ "donations_don_need": 133,
+ "donations_don_site": 256,
+ "donations_verified_no_link": 251
 }
