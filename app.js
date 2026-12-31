@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1857-c180c8";
+  var BUILD = "2026-12-31-1859-d2379b";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1061,13 +1061,6 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   })();
   function renderApts(){
     /* counter is rendered by FXAPT.afterRender so it always matches what is drawn */
-    /* 2026-12-31 (الأب): أرقام الفلاتر السريعة كانت «…» للأبد لأن الفيد مش بيكمل غير لما الزائر يضغط
-       شيبة. بنكمّل تحميل الصفحات في الخلفية أول ما تاب العقارات يظهر ⇒ الأرقام تظهر في ٤–٥ ثواني
-       من غير أي ضغط، وتفضل ثابتة بعد كده (الفلتر والرقم من نفس الصفوف). */
-    try{
-      var _pan=document.getElementById('panel-apts');
-      if(_pan && !_pan.hidden && !window.__aptAllLoaded && !window.__aptAllLoad){ aptLoadAll(); }
-    }catch(e){}
     var fsig=JSON.stringify([APTF,state.selectedAreas,state.priceBand,state.ppmBand,state.q,state.sort]);
     if(fsig!==state._aptSig){ state._aptSig=fsig; state.aptShown=24; }
     if(typeof FXAPT==="undefined"){
