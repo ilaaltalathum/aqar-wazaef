@@ -561,7 +561,8 @@ window.assetUrl=function(p){ return window.ASSETS_BASE+String(p||"").replace(/^\
     var grades=[{k:"all",l:"كل الدرجات",n:inType.length}].concat(inType.map(function(x){ return {k:x.id,l:x.name,n:1}; }));
     var list=inType.filter(function(x){ return st.karat==="all"||x.id===st.karat; });
     var h='<div class="hp-h"><b>أسعار البنزين</b><button type="button" class="hp-x" aria-label="إغلاق">✕</button></div>'
-      +'<div class="hp-m">آخر تحديث: <b>'+(j&&j.updated_at?(dAr(j.updated_at)+" · "+hhmm(j.updated_at)):"—")+'</b>'+(j&&j.status_now?(" · "+esc(j.status_now)):"")+'</div>'
+      /* ٢٠٢٦-١٢-٣١ (قرار الأب): السطر يقرا checked_at (التحقق الحقيقي) مش updated_at اللي بيتحرك مع كل نبضة. */
+      +'<div class="hp-m">آخر تحديث: <b>'+((j&&(j.checked_at||j.updated_at))?(dAr(j.checked_at||j.updated_at)+" · "+hhmm(j.checked_at||j.updated_at)):"—")+'</b>'+(j&&j.status_now?(" · "+esc(j.status_now)):"")+'</div>'
       +segRow(types,st.metal,"metal")+segRow(grades,st.karat,"karat");
     h+=list.map(function(it){
       return '<div class="hp-r"><div class="t"><span class="n">'+esc(it.name)+'</span><span class="s">'+num(it.price)+' ج.م</span></div>'
