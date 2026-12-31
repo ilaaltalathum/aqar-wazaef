@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1448-96a4e2";
+  var BUILD = "2026-12-31-1503-b19e67";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -572,11 +572,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     /* 2026-12-29: بيع/إيجار — القسم كان بيحط إيجار شهري جنب تمن شقة في قايمة واحدة. الافتراضي «بيع». */
     var _APTD=(state.aptDeal||"sale");
     if(on("aptdeal")&&_APTD!=="all"){ list=list.filter(function(r){ return String(r.deal||"")===_APTD; }); }
-    /* صفوف بسعر مستحيل (أرض ٣٤ ألف م² بـ١٠٫٢ مليار = ٣٠٠ ألف للمتر): مش بنعرض رقم مش مصدّق
-       لحد ما يتراجع من المصدر. القايمة معروفة ومحدودة. */
-    if(on("sanity")){ list=list.filter(function(r){ var pr=Number(r.price||0); if(!pr) return true;
-      if(String(r.deal||"")==="sale") return pr < 1000000000;
-      return pr < 5000000; }); }
+    /* 2026-12-31 (الأب): فلتر «السعر المستحيل» اتشال من الواجهة — الفهرس بقى منقّى من المصدر
+       (وكيل الشقق راجع الصفوف واحد واحد)، والقاعدة الثابتة كانت بتحذف إعلانات سليمة
+       (أرض النيل ١٠٫٢ مليار سعرها موثق، وفندق النيل ٦ مليون إيجار سوق). المصدر = الفهرس. */
     var _AK=(state.aptKind||"apartment");   /* الافتراضي «شقق» — القسم كان بيعرض محلات ومقابر مع الشقق */
     if(on("kind")&&_AK!=="all"){ list=list.filter(function(r){ return (r.kind||"apartment")===_AK; }); }
     var BANDS={b1:[0,500000],b2:[500000,750000],b3:[750000,1000000],b4:[1000000,Infinity]};
