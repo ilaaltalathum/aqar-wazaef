@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مقترح ٢ — الموجة · مشغل صوت لاقيهالي</title>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url("https://ilaaltalathum.github.io/aqar-wazaef/fonts/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2") format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:swap;src:url("https://ilaaltalathum.github.io/aqar-wazaef/fonts/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2") format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url("https://ilaaltalathum.github.io/aqar-wazaef/fonts/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2") format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url("https://ilaaltalathum.github.io/aqar-wazaef/fonts/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2") format('woff2')}
+
+:root{
+  --bg:#f1f6f5; --card:#ffffff; --ink:#0c2523; --muted:#5b7378; --line:#e1ecea;
+  --brand:#0b6b63; --brand-2:#074540; --accent:#e08a00; --chip:#ecf5f3;
+  --radius:20px; --shadow:0 1px 2px rgba(8,38,36,.05), 0 16px 36px -20px rgba(8,38,36,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+  line-height:1.65;-webkit-text-size-adjust:100%;padding:18px 14px 60px}
+.shell{max-width:1180px;margin:0 auto}
+.demo-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 16px}
+.demo-hd .k{font-size:.72rem;font-weight:800;letter-spacing:.4px;color:var(--brand);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.demo-hd h1{font-size:clamp(1.05rem,2.4vw,1.45rem);margin:0;font-weight:800}
+.demo-hd p{margin:0;color:var(--muted);font-size:.82rem}
+
+.cards{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);
+  padding:clamp(13px,2.2vw,20px);min-width:0;display:flex;flex-direction:column;gap:10px;transition:border-color .2s, box-shadow .2s}
+.card[data-s="playing"]{border-color:#9fd4cb}
+.card[data-s="error"]{border-color:#f0b8b3}
+.card-hd{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.kind{font-size:.66rem;font-weight:800;letter-spacing:.4px;color:var(--brand);background:var(--chip);border-radius:999px;padding:2px 10px;flex:0 0 auto;margin-top:4px}
+.card-hd .txt{min-width:0}
+.card-hd h3{margin:0;font-size:.98rem;font-weight:800;line-height:1.4}
+.card-hd .who{margin:2px 0 0;font-size:.74rem;color:var(--muted);line-height:1.45}
+.card-hd .who b{color:var(--brand-2);font-weight:800}
+
+.wvwrap{position:relative;margin:2px 0 0;min-width:0}
+canvas.wv{display:block;width:100%;height:86px;touch-action:none;cursor:pointer}
+.bubble{position:absolute;top:-6px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.68rem;font-weight:800;
+  padding:2px 8px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .12s;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wvwrap:hover .bubble{opacity:1}
+
+.card-ft{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.pbtn{width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;background:var(--brand);color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.pbtn svg{width:18px;height:18px;fill:currentColor}
+.pbtn[data-s="loading"]{background:var(--accent)}
+.pbtn[data-s="error"]{background:#c0392b}
+.time{font-variant-numeric:tabular-nums;font-size:.8rem;font-weight:800;white-space:nowrap}
+.time .tot{color:var(--muted);font-weight:600}
+.state{font-size:.72rem;font-weight:800;color:var(--muted);background:var(--chip);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.state[data-s="playing"]{color:var(--brand);background:#e6f4f1}
+.state[data-s="loading"]{color:var(--accent);background:#fdf3e2}
+.state[data-s="error"]{color:#c0392b;background:#fdecea}
+.state[data-s="ended"]{color:var(--brand-2);background:#e6f4f1}
+.spacer{flex:1 1 auto}
+.mini{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 11px;font-family:inherit;
+  font-size:.72rem;font-weight:800;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.mini:hover{border-color:var(--brand);color:var(--brand)}
+.mini svg{width:13px;height:13px;fill:currentColor}
+.mini[data-s="loading"]{color:var(--accent);border-color:var(--accent)}
+.mini[data-s="done"]{color:var(--brand);border-color:var(--brand);background:#e6f4f1}
+.mini[data-s="error"]{color:#c0392b;border-color:#c0392b}
+.srcline{font-size:.68rem;color:var(--muted);direction:ltr;text-align:right;unicode-bidi:plaintext;word-break:break-all;margin:0}
+
+.states{margin-top:18px;border:1px dashed #cfe0dd;border-radius:var(--radius);padding:14px 16px;background:rgba(255,255,255,.6)}
+.states .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.states .h b{font-size:.8rem}.states .h span{font-size:.72rem;color:var(--muted)}
+.states .row{display:flex;gap:8px;flex-wrap:wrap}
+.schip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font-family:inherit;font-size:.75rem;font-weight:800;cursor:pointer;color:var(--ink)}
+.schip:hover{border-color:var(--brand);color:var(--brand)}
+.schip[data-on="1"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.note{font-size:.72rem;color:var(--muted);margin:10px 0 0;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="demo-hd">
+    <span class="k">مقترح ٢</span>
+    <h1>الموجة — انت بتمسك الصوت من شكله</h1>
+    <p>كل ملف ليه موجته الحقيقية (مقيسة من الملف نفسه)، والتقدّم بيملأ الموجة. اضغط أو اسحب في أي حتة تروح لها.</p>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="states">
+    <div class="h"><b>حالات المشغل</b><span>كل زرار بينفّذ الحالة فعليًا على الصوت (مش صورة ثابتة)</span></div>
+    <div class="row">
+      <button class="schip" data-state="idle">واقف</button>
+      <button class="schip" data-state="loading">تحميل</button>
+      <button class="schip" data-state="playing">شغال</button>
+      <button class="schip" data-state="paused">موقّف مؤقتًا</button>
+      <button class="schip" data-state="ended">خلص</button>
+      <button class="schip" data-state="error">خطأ</button>
+    </div>
+    <p class="note">الحالات بتتطبّق على الكارت اللي شغّال. حالة «خطأ» بتوجّه الصوت لملف مش موجود، و«جرّب تاني» بيرجّعه.</p>
+  </div>
+</div>
+
+<script>
+const PEAKS = {"quran":[0.0,0.19,0.405,0.385,0.294,0.358,0.441,0.34,0.351,0.246,0.206,0.314,0.214,0.456,0.285,0.332,0.238,0.508,0.523,0.374,0.065,0.039,0.024,0.017,0.012,0.005,0.041,0.145,0.325,0.374,0.821,0.493,0.394,0.528,0.242,0.488,0.438,0.285,0.482,0.163,0.357,0.413,0.378,0.262,0.043,0.031,0.029,0.016,0.011,0.007,0.003,0.417,0.318,0.449,0.295,0.286,0.402,0.784,0.517,0.548,0.113,0.613,0.707,0.808,0.525,0.353,0.38,0.364,0.338,0.143,0.047,0.021,0.016,0.013,0.008,0.005,0.003,0.005,0.647,0.685,0.216,0.673,0.534,0.41,0.621,0.305,0.788,0.808,0.78,0.535,0.164,0.046,0.038,0.024,0.019,0.009,0.005,0.003,0.002,0.002,0.277,0.625,0.583,0.317,0.831,0.489,0.633,0.088,0.621,0.741,0.7,0.681,0.497,0.276,0.046,0.016,0.026,0.015,0.011,0.006,0.003,0.184,0.346,0.676,0.373,0.588,0.461,0.255,0.405,0.634,0.303,0.449,0.636,0.397,0.463,0.324,0.352,0.521,0.648,0.739,0.745,0.465,0.127,0.046,0.026,0.021,0.019,0.009,0.007,0.007,0.122,0.507,0.319,0.567,0.113,0.707,0.717,0.435,0.683,0.377,0.226,0.45,0.654,0.78,0.833,0.696,0.305,0.047,0.039,0.023,0.017,0.009,0.006,0.005,0.003,0.002,0.001,0.001,0.001,0.479,0.889,0.549,0.587,0.696,0.329,0.393,0.521,0.508,0.769,0.31,0.519,0.98,0.79,0.495,0.447,0.566,0.752,0.505,0.535,0.539,0.34,0.395,0.404,0.594,0.77,0.596,0.417,0.413,0.625,0.639,0.257,0.088,0.07,0.658,0.846,0.808,0.875,0.86,0.883,0.932,0.933,1.0,0.946,0.924,0.831,0.694,0.543,0.474,0.516,0.529,0.506,0.485,0.416,0.145,0.043,0.023,0.02,0.016,0.008,0.003],"hadith":[0.417,1.0,0.747,0.213,0.646,0.59,0.661,0.318,0.483,0.381,0.536,0.399,0.448,0.323,0.168,0.428,0.455,0.395,0.097,0.003,0.002,0.002,0.002,0.557,0.705,0.859,0.472,0.585,0.55,0.691,0.64,0.415,0.305,0.154,0.019,0.031,0.002,0.002,0.001,0.002,0.496,0.651,0.561,0.513,0.417,0.597,0.517,0.571,0.612,0.585,0.622,0.614,0.347,0.084,0.005,0.003,0.002,0.002,0.002,0.398,0.392,0.408,0.632,0.323,0.602,0.53,0.43,0.528,0.318,0.539,0.44,0.703,0.49,0.334,0.102,0.678,0.383,0.427,0.315,0.011,0.021,0.509,0.549,0.636,0.614,0.489,0.479,0.629,0.431,0.422,0.428,0.61,0.592,0.059,0.002,0.001,0.002,0.561,0.617,0.339,0.527,0.291,0.281,0.612,0.306,0.503,0.734,0.66,0.581,0.263,0.478,0.216,0.196,0.207,0.061,0.014,0.003,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.001,0.002,0.002,0.002,0.002,0.195,0.321,0.588,0.41,0.276,0.357,0.617,0.612,0.178,0.002,0.004,0.725,0.676,0.214,0.294,0.865,0.318,0.445,0.695,0.621,0.659,0.596,0.414,0.428,0.532,0.492,0.006,0.002,0.002,0.217,0.485,0.559,0.632,0.564,0.326,0.063,0.001,0.002,0.002,0.001,0.002,0.002,0.002,0.401,0.641,0.517,0.31,0.023,0.376,0.06,0.611,0.679,0.639,0.402,0.022,0.011,0.017,0.009,0.004,0.002,0.434,0.661,0.612,0.59,0.558,0.115,0.443,0.193,0.015,0.002,0.004,0.003,0.002,0.002,0.082,0.752,0.805,0.911,0.719,0.63,0.747,0.098,0.002,0.001,0.296,0.401,0.7,0.565,0.11,0.017,0.003,0.003,0.002,0.001,0.147,0.456,0.688,0.571,0.82,0.677,0.401,0.007,0.003,0.123,0.328,0.213,0.511,0.112,0.014,0.003,0.001],"adhkar":[0.003,0.528,0.539,0.417,0.337,0.522,0.684,0.716,0.799,0.692,0.659,0.666,0.726,0.636,0.717,0.682,0.675,0.648,0.707,0.654,0.713,0.646,0.58,0.8,0.666,0.589,0.777,0.691,0.659,0.543,0.667,0.623,0.688,0.651,0.734,0.797,0.686,0.684,0.615,0.625,0.707,0.674,0.653,0.688,0.679,0.728,0.859,0.569,0.723,0.761,0.727,0.72,0.501,0.573,0.8,0.69,0.645,0.67,0.743,0.625,0.728,0.712,0.728,0.811,0.764,0.792,0.646,0.745,0.695,0.825,0.602,0.561,0.775,0.654,0.622,0.626,0.725,0.731,0.854,0.761,0.809,0.664,0.764,0.698,0.667,0.677,0.597,0.683,0.748,0.639,0.698,0.693,0.732,0.646,0.672,0.688,0.82,0.686,0.783,0.65,0.63,0.689,0.696,0.823,0.631,0.668,0.63,0.484,0.662,0.637,0.706,0.762,0.666,0.732,0.584,0.62,0.606,0.656,0.638,0.716,0.737,0.65,0.662,0.641,0.66,0.79,0.747,0.828,0.621,0.723,0.672,0.801,0.704,0.473,0.673,0.835,0.701,0.662,0.729,0.716,0.766,0.651,0.8,0.681,0.592,0.597,0.868,0.777,0.574,0.605,0.712,0.817,0.846,0.732,0.698,0.69,0.781,0.765,0.682,0.707,0.798,0.691,0.764,0.814,0.725,0.729,0.756,0.781,0.696,0.728,0.822,0.796,0.785,0.753,0.687,0.708,0.75,0.667,0.717,0.709,0.74,0.735,0.563,0.645,0.681,0.648,0.671,0.67,0.698,0.631,0.676,0.734,0.732,0.791,0.836,0.482,0.455,0.785,0.886,0.924,0.897,0.936,0.797,0.824,0.775,0.666,0.891,0.853,0.817,0.789,0.872,0.874,0.721,0.817,0.68,0.706,0.759,0.724,0.887,0.947,0.851,0.623,0.836,0.758,0.889,0.951,0.706,1.0,0.88,0.653,0.913,0.797,0.813,0.775,0.826,0.809,0.794,0.836,0.844,0.018]};
+
+const ITEMS = [
+  {id:'quran', kind:'القرآن', title:'سورة الفاتحة', who:'عبدالباسط عبدالصمد — حفص عن عاصم، مرتل',
+   dur:47, src:'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/001.mp3', host:'cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/001.mp3'},
+  {id:'hadith', kind:'الأحاديث', title:'صحيح البخاري — حديث ١', who:'«إنما الأعمال بالنيات» — تسجيل بصوت Achird',
+   dur:32, src:'https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/audio/hadith/bukhari/1.mp3', host:'aqar-assets/audio/hadith/bukhari/1.mp3'},
+  {id:'adhkar', kind:'الأذكار', title:'أذكار النوم', who:'ماهر المعيقلي',
+   dur:401, src:'https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/audio/adhkar/sleep-21.mp3', host:'aqar-assets/audio/adhkar/sleep-21.mp3'}
+];
+const BROKEN = 'https://raw.githubusercontent.com/ilaaltalathum/aqar-assets/main/audio/__missing-file__.mp3';
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const fmt = s => { if(!isFinite(s)||s<0) s=0; const m=Math.floor(s/60), x=Math.floor(s%60); return AR(m)+':'+AR(String(x).padStart(2,'0')); };
+
+const audio = new Audio(); window.__audio = audio; audio.preload='metadata';
+const cardsEl = document.getElementById('cards');
+
+const STATE_TXT = {idle:'واقف', loading:'بيحمّل…', playing:'شغّال', paused:'موقّف مؤقتًا', ended:'خلص', error:'خطأ'};
+
+cardsEl.innerHTML = ITEMS.map((it,i)=>`
+  <article class="card" data-i="${i}" data-s="idle">
+    <div class="card-hd">
+      <span class="kind">${it.kind}</span>
+      <div class="txt"><h3>${it.title}</h3><p class="who">${it.who}</p></div>
+    </div>
+    <div class="wvwrap">
+      <canvas class="wv"></canvas>
+      <div class="bubble">٠:٠٠</div>
+    </div>
+    <div class="card-ft">
+      <button class="pbtn" data-role="play" aria-label="تشغيل ${it.title}">
+        <svg viewBox="0 0 24 24" data-ic="play"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l10.5-6.86a1.06 1.06 0 0 0 0-1.8L9.56 4.24A1.06 1.06 0 0 0 8 5.14z"/></svg>
+        <svg viewBox="0 0 24 24" data-ic="pause" style="display:none"><path d="M7 4h3.4v16H7zM13.6 4H17v16h-3.4z"/></svg>
+        <svg viewBox="0 0 24 24" data-ic="retry" style="display:none"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+      </button>
+      <span class="time"><span data-role="cur">٠:٠٠</span> <span class="tot" data-role="tot">/ ${fmt(it.dur)}</span></span>
+      <span class="state" data-role="state" data-s="idle">واقف</span>
+      <span class="spacer"></span>
+      <button class="mini" data-role="dl" data-s="idle">
+        <svg viewBox="0 0 24 24"><path d="M12 3v10.6l3.3-3.3 1.4 1.4L12 17.4l-4.7-4.7 1.4-1.4L12 13.6V3zM5 19h14v2H5z"/></svg>
+        <span data-role="dltxt">تحميل</span>
+      </button>
+    </div>
+    <p class="srcline">${it.host}</p>
+  </article>`).join('');
+
+const cards = [...cardsEl.querySelectorAll('.card')].map((root,i)=>({
+  root, i,
+  canvas: root.querySelector('canvas'),
+  bubble: root.querySelector('.bubble'),
+  state: root.querySelector('[data-role=state]'),
+  cur: root.querySelector('[data-role=cur]'),
+  tot: root.querySelector('[data-role=tot]'),
+  pbtn: root.querySelector('[data-role=play]'),
+  dl: root.querySelector('[data-role=dl]'),
+  dltxt: root.querySelector('[data-role=dltxt]'),
+  st: 'idle', dlSt: 'idle'
+}));
+
+let active = 0, broken = false;
+
+function setState(c, s){
+  c.st = s; c.root.dataset.s = s; c.state.dataset.s = s; c.state.textContent = STATE_TXT[s];
+  c.pbtn.dataset.s = s;
+  c.pbtn.querySelector('[data-ic=play]').style.display  = (s==='playing'||s==='loading'||s==='error') ? 'none':'block';
+  c.pbtn.querySelector('[data-ic=pause]').style.display = (s==='playing'||s==='loading') ? 'block':'none';
+  c.pbtn.querySelector('[data-ic=retry]').style.display = (s==='error') ? 'block':'none';
+  document.querySelectorAll('.schip').forEach(b=>b.dataset.on = (b.dataset.state===s && c.i===active)?'1':'0');
+}
+
+function draw(c){
+  const cv = c.canvas, dpr = Math.min(2, window.devicePixelRatio||1);
+  const w = cv.clientWidth || 300, h = 86;
+  if (cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)){ cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  const peaks = PEAKS[ITEMS[c.i].id];
+  const n = peaks.length;
+  const barW = Math.max(1.5, (w - n*2) / n);
+  const gap = (w - barW*n) / (n-1);
+  const mid = h/2;
+  const dur = isFinite(audio.duration)&&audio.duration>0?audio.duration:ITEMS[c.i].dur;
+  const p = c.i===active ? (c.st==='ended'?1:Math.min(1,(audio.currentTime||0)/dur)) : 0;
+  const playedUpTo = Math.floor(p*n);
+  for (let k=0;k<n;k++){
+    const v = Math.max(0.06, peaks[k]);
+    const bh = Math.max(2, v*(h-14));
+    const x = w - (k+1)*barW - k*gap;
+    let col = '#d7e5e2';
+    if (k < playedUpTo) col = '#0b6b63';
+    else if (k === playedUpTo && p>0) col = '#e08a00';
+    if (c.st==='error') col = k<playedUpTo ? '#c0392b' : '#f0c9c5';
+    ctx.fillStyle = col;
+    const r = barW/2;
+    const y = mid - bh/2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, barW, bh, r); else ctx.rect(x,y,barW,bh);
+    ctx.fill();
+  }
+  if (c.i===active && p>0 && p<1){
+    const px = w - p*w;
+    ctx.strokeStyle = 'rgba(224,138,0,.55)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(px, 2); ctx.lineTo(px, h-2); ctx.stroke();
+  }
+}
+
+function paint(){
+  cards.forEach(c=>{
+    const isActive = c.i===active;
+    c.cur.textContent = isActive ? fmt(audio.currentTime||0) : fmt(0);
+    const dur = isActive && isFinite(audio.duration)&&audio.duration>0 ? audio.duration : ITEMS[c.i].dur;
+    c.tot.textContent = '/ ' + fmt(dur);
+    draw(c);
+  });
+}
+
+function pick(i, {play=true}={}){
+  active = i; broken = false;
+  cards.forEach(c=>{ if (c.i!==i) setState(c,'idle'); });
+  const c = cards[i];
+  audio.src = ITEMS[i].src;
+  c.dlSt='idle'; c.dl.dataset.s='idle'; c.dltxt.textContent='تحميل';
+  setState(c, 'loading');
+  if (play) audio.play().catch(()=>{});
+  paint();
+}
+
+cards.forEach(c=>{
+  const it = ITEMS[c.i];
+  c.pbtn.addEventListener('click', ()=>{
+    if (c.st==='error'){ pick(c.i,{play:true}); return; }
+    if (c.i!==active){ pick(c.i,{play:true}); return; }
+    if (c.st==='ended'){ audio.currentTime=0; audio.play().catch(()=>{}); return; }
+    if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+  });
+
+  const seekAt = e=>{
+    const r = c.canvas.getBoundingClientRect();
+    const x = Math.min(r.width, Math.max(0, e.clientX - r.left));
+    const dur = isFinite(audio.duration)&&audio.duration>0?audio.duration:it.dur;
+    if (c.i!==active) pick(c.i,{play:false});
+    audio.currentTime = (1 - x/r.width)*dur;
+    if (c.st==='ended') setState(c,'paused');
+    paint();
+  };
+  let drag=false;
+  c.canvas.addEventListener('pointerdown', e=>{ drag=true; c.canvas.setPointerCapture(e.pointerId); seekAt(e); });
+  c.canvas.addEventListener('pointermove', e=>{
+    const r = c.canvas.getBoundingClientRect();
+    const x = Math.min(r.width, Math.max(0, e.clientX - r.left));
+    const dur = isFinite(audio.duration)&&audio.duration>0&&c.i===active?audio.duration:it.dur;
+    c.bubble.textContent = fmt((1 - x/r.width)*dur);
+    c.bubble.style.left = x + 'px';
+    if (drag) seekAt(e);
+  });
+  c.canvas.addEventListener('pointerup', ()=>drag=false);
+  c.canvas.addEventListener('pointercancel', ()=>drag=false);
+
+  c.dl.addEventListener('click', async ()=>{
+    if (c.dlSt==='loading') return;
+    if (c.dlSt==='done'){ c.dlSt='idle'; c.dl.dataset.s='idle'; c.dltxt.textContent='تحميل'; return; }
+    c.dlSt='loading'; c.dl.dataset.s='loading'; c.dltxt.textContent='بيحمّل…';
+    try{
+      const res = await fetch(it.src);
+      if (!res.ok) throw new Error(res.status);
+      const total = +res.headers.get('content-length')||0;
+      const reader = res.body.getReader(); const chunks=[]; let got=0;
+      while(true){
+        const {done,value} = await reader.read(); if (done) break;
+        chunks.push(value); got += value.length;
+        c.dltxt.textContent = total ? 'بيحمّل ' + AR(Math.round(got/total*100)) + '٪' : 'بيحمّل…';
+      }
+      const blob = new Blob(chunks,{type:'audio/mpeg'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = it.id + '.mp3'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 20000);
+      c.dlSt='done'; c.dl.dataset.s='done'; c.dltxt.textContent='اتحمّل ✓';
+    }catch(err){
+      c.dlSt='error'; c.dl.dataset.s='error'; c.dltxt.textContent='فشل — جرّب تاني';
+      setTimeout(()=>{ c.dlSt='idle'; c.dl.dataset.s='idle'; c.dltxt.textContent='تحميل'; }, 2600);
+    }
+  });
+});
+
+audio.addEventListener('loadstart', ()=>setState(cards[active],'loading'));
+audio.addEventListener('waiting', ()=>setState(cards[active],'loading'));
+audio.addEventListener('canplay', ()=>{ const c=cards[active]; if (c.st==='loading') setState(c,'paused'); paint(); });
+audio.addEventListener('playing', ()=>{ setState(cards[active],'playing'); paint(); });
+audio.addEventListener('pause', ()=>{ const c=cards[active]; if (c.st!=='ended'&&c.st!=='error') setState(c,'paused'); });
+audio.addEventListener('timeupdate', paint);
+audio.addEventListener('durationchange', paint);
+audio.addEventListener('ended', ()=>{ setState(cards[active],'ended'); paint(); });
+audio.addEventListener('error', ()=>{ setState(cards[active],'error'); paint(); });
+
+document.querySelectorAll('.schip').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const s = b.dataset.state, c = cards[active];
+    if (s==='idle'){ audio.pause(); audio.currentTime=0; setState(c,'idle'); paint(); return; }
+    if (s==='loading'){ broken=false; audio.pause(); audio.src = ITEMS[active].src + '?t=' + Date.now(); audio.load(); setState(c,'loading'); paint(); return; }
+    if (s==='playing'){ if (broken) pick(active); audio.play().catch(()=>{}); return; }
+    if (s==='paused'){ audio.pause(); setState(c,'paused'); paint(); return; }
+    if (s==='ended'){ const d = isFinite(audio.duration)&&audio.duration>0?audio.duration:ITEMS[active].dur; audio.currentTime=Math.max(0,d-0.3); audio.play().catch(()=>{}); return; }
+    if (s==='error'){ broken=true; audio.pause(); audio.src = BROKEN + '?t=' + Date.now(); audio.load(); setState(c,'error'); paint(); return; }
+  });
+});
+
+window.addEventListener('resize', paint);
+pick(0, {play:false});
+setTimeout(paint, 300);
+</script>
+</body>
+</html>
