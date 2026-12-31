@@ -165,7 +165,10 @@ try:
         _d = json.load(io.open('donations/donations.json', encoding='utf-8'))
         _ents = _d.get('entities') if isinstance(_d, dict) else None
         if isinstance(_ents, list) and _ents:
-            _c['donations'] = len(_ents)
+            # 2026-12-31 (الأب): الصفوف المدموجة (merged_from) مش بتتعرض ⇒ متتحسبش في الإجمالي
+            _vis=[x for x in _ents if not x.get('merged_from')]
+            _c['donations'] = len(_vis)
+            _ents = _vis
             _cc = {e.get('cc') for e in _ents if e.get('cc')}
             if _cc:
                 _c['donations_countries'] = len(_cc)

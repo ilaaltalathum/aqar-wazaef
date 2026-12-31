@@ -79,6 +79,12 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
     var c=el('article','card dnc'+(e.v?'':' unv'));
     var h=el('div','dnh');
     h.appendChild(el('b',null,e.name||''));
+    /* 2026-12-31 (الأب): صفوف الفروع (١٧٢) لازم تعرض الجهة الأم. */
+    try{
+      if(e.parent_name && String(e.parent_name).trim() && String(e.parent_name).trim()!==String(e.name||'').trim()){
+        h.appendChild(el('span','dntype',T('فرع من: ','Branch of: ')+(e.parent_short||e.parent_name)));
+      }
+    }catch(err){}
     if(e.type) h.appendChild(el('span','dntype',e.type));
     if(e.co) h.appendChild(el('span','dntype',e.co));
     c.appendChild(h);
@@ -256,7 +262,8 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
     return fetch('donations/donations.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){ if(!j) throw 0;
         try{ var _dw=(j.meta&&j.meta.dw_domains)||[]; var _hid=0;
-          j.entities=(j.entities||[]).filter(function(e){ return true; });
+          /* 2026-12-31 (الأب): أي صف فيه merged_from = صف مدموج — ميتعرضش للزائر. */
+          j.entities=(j.entities||[]).filter(function(e){ return !e.merged_from; });
           try{ j.entities.forEach(function(e){ if(e.cc&&e.co&&!CO_CC[e.co]) CO_CC[e.co]=e.cc; }); }catch(e){}
           window.__dnHidden=_hid; }catch(_x){}
         LOADING=false; DATA=j; LOADED=true; render();
