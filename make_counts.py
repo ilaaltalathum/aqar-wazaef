@@ -42,7 +42,13 @@ for r in sr:
         continue
     _oprods.add((_nm, _sz))
 if _oprods: out['offers'] = len(_oprods)
-out['offers_rows'] = len(sr)
+# 2026-12-31 (قرار الأب): ٤٠ صف «فرع …» (بلا سعر ولا لينك ولا حجم) مش صفوف عروض — مش بتتحسب صفوف
+_BRANCH = {'فرع', 'الفروع', 'فروع', 'فرع متجر', 'فرع المتجر', 'branches', 'branch', 'store branch'}
+def _row_cat(r):
+    if isinstance(r, (list, tuple)) and len(r) > 2: return str(r[2] or '').strip()
+    if isinstance(r, dict): return str(r.get('category') or '').strip()
+    return ''
+out['offers_rows'] = sum(1 for r in sr if _row_cat(r) not in _BRANCH)
 # فئات العروض بعددها من الكتالوج الكامل — الشرائح بتتبني منها، مش من الكروت المحمّلة
 _cats = {}
 # 2026-12-30: «فرع» اسم فرع متجر اتسجل كتصنيف (٤٠ صف) — مش قسم حقيقي، فمش بيتحسب قسم.
@@ -70,7 +76,11 @@ if sr:
         a = _agg.setdefault(c, {'rows': 0, 'products': 0, 'keys': []})
         a['rows'] += 1
         if str(cat).strip() not in a['keys']: a['keys'].append(str(cat).strip())
-        key = (c, norm(nm or ''))
+        # 2026-12-31 (قرار الأب): الحجم جزء من المفتاح — «١٫٥ لتر» و«٦٠٠ مل» مش منتج واحد
+        _sz = ''
+        if isinstance(r, (list, tuple)) and len(r) > 6: _sz = str(r[6] or '')
+        elif isinstance(r, dict): _sz = str(r.get('size') or '')
+        key = (c, norm(nm or ''), _sz)
         if key not in _seen:
             _seen[key] = 1
             a['products'] += 1

@@ -216,8 +216,11 @@ try:
             _j = json.load(io.open(_f, encoding='utf-8'))
             _list = _j.get('offers') if isinstance(_j, dict) else _j
             for _o in (_list or []):
-                _rows += 1
                 _k = str(_o.get('category') or _o.get('cat') or '').strip()
+                # 2026-12-31: صفوف «فرع …» مش صفوف عروض — مش بتتحسب في offers_rows
+                if _k in {'فرع', 'الفروع', 'فروع', 'فرع متجر', 'فرع المتجر', 'branches', 'branch', 'store branch'}:
+                    continue
+                _rows += 1
                 # 2026-12-30: اسم فرع متجر مش قسم — بيتشال من الأقسام (نفس القايمة في make_counts).
                 if not _k or _k in {'فرع', 'الفروع', 'فروع', 'فرع متجر', 'فرع المتجر', 'branches', 'branch', 'store branch'}:
                     continue
