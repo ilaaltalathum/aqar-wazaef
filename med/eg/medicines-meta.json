@@ -1,9 +1,9 @@
 {
  "country": "EG",
  "currency": "EGP",
- "generated_at": "2026-12-30",
+ "generated_at": "2026-12-31",
  "count": 29534,
- "with_image": 9658,
+ "with_image": 10158,
  "with_price": 29408,
  "with_active": 24686,
  "changed": 1507,
@@ -286,7 +286,7 @@
    "short_label_ar": "سعر مسجّل من Chefaa",
    "short_label_en": "Recorded price from Chefaa",
    "date": "2026-12-30",
-   "count": 3465,
+   "count": 2419,
    "date_label_ar": "٣٠ ديسمبر ٢٠٢٦",
    "date_label_en": "30 Dec 2026"
   },
@@ -307,10 +307,10 @@
    "label_en": "Recorded price from Chefaa",
    "short_label_ar": "سعر مسجّل من Chefaa",
    "short_label_en": "Recorded price from Chefaa",
-   "date": "2026-12-29",
-   "count": 809,
-   "date_label_ar": "٢٩ ديسمبر ٢٠٢٦",
-   "date_label_en": "29 Dec 2026"
+   "date": "2026-12-31",
+   "count": 1702,
+   "date_label_ar": "٣١ ديسمبر ٢٠٢٦",
+   "date_label_en": "31 Dec 2026"
   },
   {
    "key": "chefaa",
@@ -319,7 +319,7 @@
    "short_label_ar": "سعر مسجّل من Chefaa",
    "short_label_en": "Recorded price from Chefaa",
    "date": "2026-12-27",
-   "count": 559,
+   "count": 558,
    "date_label_ar": "٢٧ ديسمبر ٢٠٢٦",
    "date_label_en": "27 Dec 2026"
   },
@@ -344,6 +344,17 @@
    "count": 161,
    "date_label_ar": "٩ نوفمبر ٢٠٢٦",
    "date_label_en": "09 Nov 2026"
+  },
+  {
+   "key": "chefaa",
+   "label": "سعر مسجّل من Chefaa",
+   "label_en": "Recorded price from Chefaa",
+   "short_label_ar": "سعر مسجّل من Chefaa",
+   "short_label_en": "Recorded price from Chefaa",
+   "date": "2026-12-29",
+   "count": 154,
+   "date_label_ar": "٢٩ ديسمبر ٢٠٢٦",
+   "date_label_en": "29 Dec 2026"
   },
   {
    "key": "adwya",
@@ -712,15 +723,16 @@
  "reported_only_price_count": 37,
  "image_coverage": {
   "rows": 29534,
-  "with_image": 6769,
-  "pct": 22.9,
+  "with_image": 10158,
+  "pct": 34.4,
   "eg_rows": 27613,
   "eg_with_image": 5019,
   "eg_pct": 18.2,
   "sa_rows": 9161,
   "sa_with_image": 0,
-  "source": "chefaa",
-  "image_base": "https://cdn.chefaa.com/public/uploads/products/"
+  "source": "chefaa+adwya",
+  "image_base": "https://cdn.chefaa.com/public/uploads/products/",
+  "adwya_note_ar": "صور من صفحة المنتج على adwya.org لصفوف ملهاش صورة، مفلترة بالمقاس (≥٤٠٠×٤٠٠) والحجم (>٥ كيلو) وتفريد md5 — الفلتر مش ضمان ضد العلامات المائية."
  },
  "image_policy_ar": "الصورة بتتعرض بس لو الاسم والجرعة والشكل وعدد العبوة متطابقين مع المنتج اللي الصورة بتاعته. غير كده الكارت بيقول «مفيش صورة متاحة من المصدر» بدل مربع فاضي.",
  "image_gap_note_ar": "٢٢٬٥٩٥ صف مصري بلا صورة، وأغلبهم أصناف مش موجودة في كتالوج Chefaa أصلًا (مستورد/موقوف/بديل). يعني الفجوة في المصدر نفسه مش في السكربت: خرّيطة Chefaa العامة ٤٬٧٢٩ منتج، سحبنا منها ٣٦٤ صفحة ولقينا مطابقة واحدة بس، والمنتجات الدوائية اللي طلعت كانت عندها صور أصلًا.",
@@ -738,15 +750,16 @@
  "price_date_min_label_en": "30 Oct 2026",
  "price_date_common_label_ar": "٣٠ أكتوبر ٢٠٢٦",
  "price_date_common_label_en": "30 Oct 2026",
- "crawl_started_at": "2026-12-29T17:56:36",
- "crawl_finished_at": "2026-12-30T15:06:28",
- "last_checked": "2026-12-30T15:06:28",
+ "crawl_started_at": "2026-12-31T11:06:30",
+ "crawl_finished_at": "2026-12-31T12:48:27",
+ "last_checked": "2026-12-31T12:48:27",
  "last_checked_note_ar": "آخر مرة اتقاس السعر فعليًا من صفحة المنتج (آخر صف اتقرأ)، مش وقت كتابة الملف.",
  "adwya_patch": {
   "rows": 1598,
   "source": "adwya.org",
   "june_group_moved": 9,
-  "june_group_before": 931,
+  "june_group_before": 922,
   "rule_ar": "السعر بتاريخ رصد adwya نفسه، والسهم بين قراءتينا (تاريخ قراءتنا → تاريخ رصدهم)."
- }
+ },
+ "images_updated_at": "2026-12-30"
 }
