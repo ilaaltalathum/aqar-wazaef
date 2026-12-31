@@ -99,7 +99,7 @@
   var _play=window.__aqPlay, _stop=window.__aqStop;
   window.__aqPlay=function(name,url,fb){
     if(typeof _play==="function") _play(name,url,fb);
-    setTitle(name||"مشغل الصوت"); dl(url); elNote.textContent=""; show(true); setTimeout(paint,300);
+    setTitle(name||"مشغل الصوت"); dl(url); elNote.textContent=""; show(true); fitBottom(); setTimeout(paint,300); setTimeout(fitBottom,600);
   };
   window.__aqStop=function(){
     if(typeof _stop==="function") _stop();
@@ -112,7 +112,7 @@
   /* المشغل لازم يقف فوق الشريط السفلي الثابت — مش تحته */
   function fitBottom(){
     var pad=0;
-    var cand=document.querySelectorAll("body > *");
+    var cand=document.querySelectorAll("body div, body nav, body footer, body aside, body section, body > *");
     for(var i=0;i<cand.length;i++){
       var e=cand[i]; if(!e||e===wrap||e.tagName==="SCRIPT"||e.tagName==="STYLE") continue;
       var cs; try{ cs=getComputedStyle(e); }catch(err){ continue; }
