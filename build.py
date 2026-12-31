@@ -615,15 +615,13 @@ except Exception as _se:
     print('WARN: static stamp failed:', _se)
 try:
     if '<!--FSTAT-->' in src2:
-        _fb = _fstat_block()
-        src2 = re.sub(r'<!--FSTAT-->.*?<!--/FSTAT-->', lambda m: '<!--FSTAT-->' + _fb + '<!--/FSTAT-->', src2, count=1, flags=re.S)
-        print('BUILD fstat rows: %d' % (0 if not _fb else _fb.count('<li>')))
-        if _FMAX_ISO:
-            # 2026-12-31: كان بيلزق data-max جديد كل بيلد من غير ما يشيل القديم ⇒ ١٦٠+ نسخة في index.html
-            src2 = re.sub(r'(<ul class="fstat" id="fstat")(?:\s+data-max="[^"]*")*', r'\1', src2, count=1)
-            src2 = re.sub(r'(<ul class="fstat" id="fstat")', lambda m: m.group(1) + ' data-max="' + _FMAX_ISO + '"', src2, count=1)
-            src2 = re.sub(r'(<span id="stamp">)[^<]*(</span>)', lambda m: m.group(1) + 'آخر تحديث للبيانات: ' + _FMAX_TXT + m.group(2), src2, count=1)
-            print('BUILD stamp = max(source times) = ' + _FMAX_ISO)
+        # 2026-12-31 (الأب): «كل رقم على الموقع له مصدره ووقته». سطور الفوتر والـ«آخر تحديث»
+        # بقوا يتحسبوا وقت التحميل في app.js من نفس ملفات الداتا اللي التابات بتقراها.
+        # البيلد بيسيب المكان فاضي و«—» بس — ممنوع أي سطر أو وقت بيتولّد هنا.
+        src2 = re.sub(r'<!--FSTAT-->.*?<!--/FSTAT-->', '<!--FSTAT--><!--/FSTAT-->', src2, count=1, flags=re.S)
+        src2 = re.sub(r'(<ul class="fstat" id="fstat")(?:\s+data-max="[^"]*")*', r'\1', src2, count=1)
+        src2 = re.sub(r'(<span id="stamp">)[^<]*(</span>)', lambda m: m.group(1) + 'آخر تحديث للبيانات: —' + m.group(2), src2, count=1)
+        print('BUILD fstat: runtime-rendered (0 baked rows)')
 except Exception as _fe:
     print('WARN: fstat failed:', _fe)
 io.open('index.html','w',encoding='utf-8').write(src2)

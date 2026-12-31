@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1315-9733d5";
+  var BUILD = "2026-12-31-1441-e5d98a";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3166,11 +3166,84 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
        مش وقت البناء. لو الجدول مش موجود، وقت البناء. */
     var iso=null;
     try{ var fs0=$("fstat"); if(fs0){ var dm=fs0.getAttribute("data-max"); if(dm) iso=dm; } }catch(e){}
-    if(!iso) iso=buildStampISO();
+    /* 2026-12-31 (الأب): مفيش رجوع لوقت البيلد — «آخر تحديث للبيانات» بيجي من الداتا بس. */
     var txt=(window.__isEn()?"Data last updated: ":"آخر تحديث للبيانات: ")+(iso?dateLabel(iso):"—");
     var st=$("stamp"); if(st){ st.textContent=txt; st.title=txt; }
     var fs=$("footStamp"); if(fs){ fs.textContent=txt; }
   }
+  /* 2026-12-31 (الأب): «كل رقم على الموقع له مصدره ووقته». سطور الفوتر + «آخر تحديث للبيانات»
+     بتتحسب هنا وقت التحميل من نفس ملفات الداتا اللي التابات بتقراها — مش من البيلد.
+     البيلد بيسيب المكان فاضي. التحميل بيتأجّل لحد ما الفوتر يقرب من الشاشة (مش طلبات على أول كارت). */
+  var FSTAT_SRC=[
+    {n:"الدهب",  p:"gold.json",                        k:"as_of"},
+    {n:"الدولار",p:"fx.json",                          k:"as_of"},
+    {n:"الوقود", p:"fuel.json",                        k:"checked_at"},
+    {n:"الأخبار",p:"ticker.json",                      k:"generated_at"},
+    {n:"الأدوية",p:"med/index.json",                   k:"last_checked"},
+    {n:"الأحاديث",p:"audio/hadith/bukhari/index.json", k:"generated"},
+    {n:"الشقق",  p:"apt/index.json",                   k:"generated_at"},
+    {n:"الوظائف",p:"data.json",                        k:"jobs_updated"}
+  ];
+  var __fstatRun=false;
+  function fstatRow(ul,name,iso){
+    var _e=(window.__isEn&&window.__isEn());
+    var li=document.createElement("li");
+    var b=document.createElement("b"); b.textContent=name; li.appendChild(b);
+    li.appendChild(document.createTextNode(" "));
+    var sp=document.createElement("span"); sp.className="fw";
+    var st=document.createElement("span");
+    if(!iso){
+      sp.textContent=_e?"not available":"غير متاح";
+      st.className="st old"; st.textContent=_e?"not available":"غير متاح";
+    } else {
+      sp.textContent=String(dateLabel(iso)).replace("\u060c "," · ");
+      var _t=new Date(iso).getTime();
+      var _age=isNaN(_t)?999:(Date.now()-_t)/3600000;
+      var _c=_age<=6?"ok":(_age<=24?"mid":"old");
+      st.className="st "+_c;
+      st.textContent=_e?(_c==="ok"?"fresh":(_c==="mid"?"recent":"old")):(_c==="ok"?"محدّث":(_c==="mid"?"متوسط":"قديم"));
+    }
+    li.appendChild(sp);
+    li.appendChild(document.createTextNode(" "));
+    li.appendChild(st);
+    ul.appendChild(li);
+    var _v=new Date(iso).getTime();
+    return isNaN(_v)?null:_v;
+  }
+  function fstatLoad(){
+    if(__fstatRun) return; __fstatRun=true;
+    var ul=$("fstat"); if(!ul) return;
+    var reqs=FSTAT_SRC.map(function(s){
+      return fetch(s.p+"?v="+encodeURIComponent(BUILD),{cache:"no-store"})
+        .then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; });
+    });
+    Promise.all(reqs).then(function(js){
+      var times=[];
+      ul.innerHTML="";
+      for(var i=0;i<FSTAT_SRC.length;i++){
+        var s=FSTAT_SRC[i], j=js[i]||null, iso=null;
+        try{ if(j && j[s.k]) iso=j[s.k]; }catch(e){}
+        var v=fstatRow(ul,s.n,iso);
+        if(v) times.push(v);
+      }
+      var mx=times.length?new Date(Math.max.apply(null,times)):null;
+      var txt=(window.__isEn&&window.__isEn()?"Data last updated: ":"آخر تحديث للبيانات: ")+(mx?dateLabel(mx):"—");
+      var st=$("stamp"); if(st){ st.textContent=txt; st.title=txt; }
+      var fs=$("footStamp"); if(fs) fs.textContent=txt;
+      try{ ul.setAttribute("data-max", mx?mx.toISOString():"") }catch(e){}
+    });
+  }
+  (function fstatWatch(){
+    try{
+      var ul=$("fstat"); if(!ul) return;
+      if("IntersectionObserver" in window){
+        var io=new IntersectionObserver(function(es){
+          for(var i=0;i<es.length;i++){ if(es[i].isIntersecting){ io.disconnect(); fstatLoad(); return; } }
+        },{rootMargin:"700px"});
+        io.observe(ul);
+      } else { fstatLoad(); }
+    }catch(e){}
+  })();
   function setChecked(ok, changed){
     var t=clockNow();
     var el2=$("checked");
