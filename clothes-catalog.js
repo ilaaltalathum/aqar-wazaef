@@ -183,7 +183,9 @@
     ss.forEach(function(s){ schips.push(chip(isEn()?(s.en||s.ar):(s.ar||s.en),N.s[s.k]||0,F.s===s.k,function(){F.s=s.k;paint();})); });
     if(_allSt.length>ss.length){
       /* الشيب ده لازم يبقى في أول الصف — الصف `.ccr` ارتفاعه ثابت ١٣٢px وبيسكرول، فلو حطّيناه في الآخر بيقع تحت الشاشة */
-      schips.splice(1,0,chip(T('كل المتاجر','All stores')+' ('+_allSt.length+') ▾',null,false,function(){ window.__ccStoresAll=true; paint(); }));
+      /* 2026-12-31: الرقم كان بيعدّ المتاجر اللي وصلت (٣٨ → ٤٥ في نفس الجلسة). بقى من فهرس الفيد النهائي */
+      var _allStN=(FEED.on&&FEED.index&&FEED.index.shops&&FEED.index.shops.length)?FEED.index.shops.length:_allSt.length;
+      schips.splice(1,0,chip(T('كل المتاجر','All stores')+' ('+_allStN+') ▾',null,false,function(){ window.__ccStoresAll=true; paint(); }));
     }
     group(host,T('المتجر','Store'),schips);
     /* اللون: بعد المتجر وقبل المقاس — إجماليات الفيد كله من index.colors (زي المقاس) */

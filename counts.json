@@ -55,7 +55,7 @@
  "offers_categories_merged": {
   "ملابس": {
    "rows": 25911,
-   "products": 22865,
+   "products": 22860,
    "keys": [
     "ملابس",
     "clothes"
@@ -70,21 +70,21 @@
   },
   "مكونات طبخ": {
    "rows": 704,
-   "products": 704,
+   "products": 662,
    "keys": [
     "مكونات طبخ"
    ]
   },
   "ألبان وأجبان": {
    "rows": 622,
-   "products": 619,
+   "products": 611,
    "keys": [
     "ألبان وأجبان"
    ]
   },
   "مشروبات": {
    "rows": 566,
-   "products": 566,
+   "products": 521,
    "keys": [
     "مشروبات"
    ]
@@ -112,14 +112,14 @@
   },
   "منظفات": {
    "rows": 445,
-   "products": 445,
+   "products": 434,
    "keys": [
     "منظفات"
    ]
   },
   "سناكس وحلويات": {
    "rows": 441,
-   "products": 441,
+   "products": 438,
    "keys": [
     "سناكس وحلويات"
    ]
@@ -140,21 +140,21 @@
   },
   "مستلزمات منزل": {
    "rows": 337,
-   "products": 337,
+   "products": 294,
    "keys": [
     "مستلزمات منزل"
    ]
   },
   "خضار وفاكهة": {
    "rows": 260,
-   "products": 259,
+   "products": 256,
    "keys": [
     "خضار وفاكهة"
    ]
   },
   "دواجن ولحوم": {
    "rows": 220,
-   "products": 220,
+   "products": 214,
    "keys": [
     "دواجن ولحوم"
    ]
@@ -168,7 +168,7 @@
   },
   "معلبات": {
    "rows": 137,
-   "products": 137,
+   "products": 136,
    "keys": [
     "معلبات"
    ]
@@ -182,14 +182,14 @@
   },
   "شاي": {
    "rows": 110,
-   "products": 110,
+   "products": 109,
    "keys": [
     "شاي"
    ]
   },
   "بيض": {
    "rows": 88,
-   "products": 87,
+   "products": 76,
    "keys": [
     "بيض"
    ]
@@ -217,7 +217,7 @@
   },
   "مخبوزات": {
    "rows": 75,
-   "products": 75,
+   "products": 74,
    "keys": [
     "مخبوزات"
    ]
@@ -252,7 +252,7 @@
   },
   "أسماك": {
    "rows": 44,
-   "products": 42,
+   "products": 40,
    "keys": [
     "أسماك"
    ]
@@ -269,6 +269,13 @@
    "products": 42,
    "keys": [
     "أجهزة منزلية"
+   ]
+  },
+  "فرع": {
+   "rows": 40,
+   "products": 40,
+   "keys": [
+    "فرع"
    ]
   },
   "تونة": {
@@ -469,7 +476,7 @@
   "sale|cemetery": 5,
   "sale|garage": 1
  },
- "as_of": "2026-12-30",
+ "as_of": "2026-12-31",
  "donations_no_online_route": 112,
  "by_country": {
   "السعودية": 161,

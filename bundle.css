@@ -3574,3 +3574,6 @@ html body #prayerBar #adhanGo { max-width: none !important; width: auto !importa
 .fstat .fw { flex: 0 0 auto; overflow: visible; text-overflow: clip }
 @media (max-width: 1400px) { .fstat { grid-template-columns: 1fr } }
 
+/* 2026-12-31: الهيدر المضغوط (.is-min) كان وارث min-height:139px من index.html — ٩١px أخضر فاضي فوق كل صفحة على ١٢٨٠ */
+html body header.top#hdr.is-min{min-height:48px}
+

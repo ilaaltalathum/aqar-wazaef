@@ -306,5 +306,12 @@ out.pop('offers_products', None)
 # 2026-12-30 (بيلد ٢): offers_verified رقم بلا تعريف ومفيش معادلة بتطلعه. الواجهة بقت بتقرا
 # offers_rows + offers_stores، فالسطر بيفضل ظاهر من غير «منها متحقق».
 out.pop('offers_verified', None)
+# 2026-12-31: as_of كان بيتوارث من counts.json اللايف (فضل 2026-12-30 يومين) — بقى تاريخ التوليد بتوقيت القاهرة
+try:
+    from zoneinfo import ZoneInfo as _ZI
+    import datetime as _dt
+    out['as_of'] = _dt.datetime.now(_ZI('Africa/Cairo')).date().isoformat()
+except Exception as _tz_e:
+    print('as_of skipped:', _tz_e)
 io.open('counts.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
 print(json.dumps(out, ensure_ascii=False))
