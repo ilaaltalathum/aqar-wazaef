@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1532-c0497d";
+  var BUILD = "2026-12-31-1541-4633e1";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -558,6 +558,28 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   /* 2026-12-30: فهرس فلترة خفيف لكل الـ٢٩٩٩ (apt-index.json) — العدّاد والشيبس يقرأوا منه، الكروت تفضل lazy */
   function aptIdxPool(){
     return (window.APT_IDX && window.APT_IDX.length) ? window.APT_IDX : (state.data.apartments||[]);
+  }
+  /* 2026-12-31 (الأب): شيب «٢ غرف ١٠٥» كان بيطلّع ٠ نتيجة لأن الشيب بيعد من فهرس الـ٣٠١١
+     بينما القايمة بتترسم من الصفحات المحمّلة (٢٨٠). لما الفلتر يطلب صفوف مش محمّلة بنجيب
+     باقي الصفحات فورًا ونعيد الرسم — نفس المصدر للشيب والنتايج والعدّاد. */
+  function aptLoadAll(){
+    if(window.__aptAllLoad) return; window.__aptAllLoad=1;
+    var pages=(typeof COUNTS!=="undefined"&&COUNTS&&COUNTS.apt_pages)||20;
+    (function next(n){
+      if(n>=pages){ window.__aptAllLoaded=1; try{ renderApts(); }catch(e){} return; }
+      loadJson("apt/p"+n+".json").then(function(k){
+        var more=(k&&k.items)||[];
+        if(more.length && state.data && state.data.apartments){
+          var seen={}; state.data.apartments.forEach(function(x){ seen[x.id]=1; });
+          more.map(mapAptItem).forEach(function(x){ if(!seen[x.id]){ seen[x.id]=1; state.data.apartments.push(x); } });
+        }
+        next(n+1);
+      }).catch(function(){ next(n+1); });
+    })(1);
+  }
+  function aptIdxCount(){
+    try{ if(window.APT_IDX&&APT_IDX.length) return aptFiltered([],APT_IDX).length; }catch(e){}
+    return 0;
   }
   function aptFiltered(skip){
     var pool=arguments[1];   /* بركة بديلة (فهرس) — البوابة بتشترط التوقيع ده */
@@ -1186,9 +1208,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     }
     var emp=$("aptsEmpty");
     if(emp){
-      if(list.length===0 && typeof FXAPT!=="undefined"){ FXAPT.renderEmpty(emp); }
-      else if(list.length===0){ emp.textContent=window.__loadingText("مفيش نتايج بالفلتر ده."); }
-      emp.hidden = list.length>0;
+      var _idxN=aptIdxCount();
+      if(list.length===0 && _idxN>0 && !window.__aptAllLoaded){
+        /* الفهرس يقول فيه نتايج — القايمة ناقصة صفحات، مش «مفيش نتايج» */
+        aptLoadAll();
+        emp.textContent="بنجيب النتايج… ("+fmt(_idxN)+")";
+        emp.hidden=false;
+      } else if(list.length===0 && typeof FXAPT!=="undefined"){ FXAPT.renderEmpty(emp); emp.hidden=false; }
+      else if(list.length===0){ emp.textContent=window.__loadingText("مفيش نتايج بالفلتر ده."); emp.hidden=false; }
+      else { emp.hidden=true; }
     }
     if(typeof FXAPT!=="undefined"){ try{
       /* 2026-12-29: العدّاد لازم يعكس فلتر بيع/إيجار + النوع. كان «من ٢٢٢٩» والافتراضي بيع+شقق (١١١١). */
@@ -3663,7 +3691,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       host.appendChild(chg);
       var box2=el("div","sparkbox"); box2.innerHTML=sparkSVG(vals,Math.min(760,Math.max(280,window.innerWidth-80)),110);
       host.appendChild(box2);
-      host.appendChild(el("div","posted",fmt(pts.length)+" نقطة · آخر نقطة "+seenLabel(pts[pts.length-1].t)+" · المصدر: "+(pts[pts.length-1].source||"—")));
+      /* 2026-12-31 (الأب): السلسلة بتسجّل لما الرقم يتغيّر، مش لما يتفحص — فالكابشن بيقول
+         «آخر تغيير» + «آخر فحص» من last_checked لو موجود، بدل ما وقت التغيير يتقرا كأنه آخر قراءة. */
+      var _lp=pts[pts.length-1];
+      var _cap=fmt(pts.length)+" نقطة · آخر تغيير "+seenLabel(_lp.t);
+      if(_lp.last_checked && _lp.last_checked!==_lp.t) _cap+=" · آخر فحص "+seenLabel(_lp.last_checked);
+      _cap+=" · المصدر: "+(_lp.source||"—");
+      host.appendChild(el("div","posted",_cap));
       arabize(host);
     }
     if(GCHART.all){ draw(); return; }
