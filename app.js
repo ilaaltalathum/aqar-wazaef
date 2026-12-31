@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1557-0b2bb5";
+  var BUILD = "2026-12-31-1606-793a6c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -619,7 +619,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     }
     if(on("smart")&&typeof FXAPT!=="undefined"&&FXAPT.anySmart()){ list=list.filter(FXAPT.passSmart); }
     APT_FKEYS.forEach(function(k){
-      if(on(k)&&APTF[k]!=="all"){ var gf=APT_FGET[k]; list=list.filter(function(r){ return aptNorm(gf(r))===APTF[k]; }); }
+      /* 2026-12-31: المقارنة كانت نص بحرف — قيمة الشيب رقمية والداتا نصية (أو العكس) ⇒ صفر نتايج
+         مع شيب مكتوب عليه رقم. بنوحّد الطرفين قبل المقارنة. */
+      if(on(k)&&APTF[k]!=="all"){ var gf=APT_FGET[k]; list=list.filter(function(r){ return aptNorm(gf(r))===aptNorm(APTF[k]); }); }
     });
     if(on("q")&&state.q){
       var q=state.q.trim().toLowerCase();
