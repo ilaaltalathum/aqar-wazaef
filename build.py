@@ -175,6 +175,12 @@ try:
                 _cn=_m.get('counts') or {}
                 _cn['entities']=len(_vis)
                 _cn['verified']=sum(1 for x in _vis if x.get('v'))
+                # 2027-01-01 (الأب): كل الأعداد من الصفوف المعروضة — مش أرقام مكتوبة بإيد
+                _par=[x for x in _vis if x.get('m')]
+                _cn['parents']=len(_par)
+                _cn['branch_rows']=len(_vis)-len(_par)
+                _cn['verified_parents']=sum(1 for x in _par if x.get('v'))
+                _cn['verified_branches']=sum(1 for x in _vis if x.get('v') and not x.get('m'))
                 _m['counts']=_cn; _d['meta']=_m
                 io.open('donations/donations.json','w',encoding='utf-8').write(
                     json.dumps(_d, ensure_ascii=False, separators=(',',':')))
