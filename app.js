@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1548-d75b44";
+  var BUILD = "2026-12-31-1557-0b2bb5";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -988,6 +988,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var f=buildFacets();
     host.innerHTML="";
     function group(title,items,apply,openByDefault){
+      /* 2026-12-31 (الأب): شيب مكتوب عليه صفر مايتعرضش — يا مخفي يا معطّل.
+         بنشيله من العرض إلا لو هو المختار (المختار لازم يفضل ظاهر عشان الزائر يشيله). */
+      items=items.filter(function(i){ return (i.n>0)||i.sel; });
       if(!items.length) return;
       var d=document.createElement("details");
       if(openByDefault||items.some(function(i){return i.sel;})) d.open=true;
