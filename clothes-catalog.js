@@ -204,9 +204,9 @@
       var _cos=FEED.index.colors.slice().sort(function(a,b){ return (Number(b.count)||0)-(Number(a.count)||0); });
       var cochips=[chip(T('الكل','All'),null,(F.co||'all')==='all',function(){F.co='all';paint();})];
       _cos.forEach(function(c0){ if(!c0||!c0.label||!(Number(c0.count)>0)) return;
-        cochips.push(chip(coLabel(c0.label),_FULL?Number(c0.count):null,F.co===c0.label,function(){F.co=c0.label;paint();})); });
+        cochips.push(chip(coLabel(c0.label),null,F.co===c0.label,function(){F.co=c0.label;paint();})); });
       var _cn=Number(FEED.index.colors_null||0);
-      if(_cn>0) cochips.push(chip(T('غير محدد','Not specified'),_FULL?_cn:null,F.co==='none',function(){F.co='none';paint();}));
+      if(_cn>0) cochips.push(chip(T('غير محدد','Not specified'),null,F.co==='none',function(){F.co='none';paint();}));
       group(host,T('اللون','Colour'),cochips,true);
     }
     if(FEED.on){
