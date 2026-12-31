@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1829-2f413a";
+  var BUILD = "2026-12-31-1839-c72d1d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -584,6 +584,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function aptFiltered(skip){
     var pool=arguments[1];   /* بركة بديلة (فهرس) — البوابة بتشترط التوقيع ده */
     skip=skip||[];
+    /* 2026-12-31 (الأب): الفلاتر السريعة (بالصور · مفروش · كاش · آخر ٧ أيام) بتقرا حقول مش موجودة في
+       فهرس الـ٣٠١١ (image_count · desc · payment · posted_at)، فالشيبة كانت تقول ٢٨٠ والفلتر يرجّع صفر.
+       تحت أي فلتر سريع بنفلتر على الصفوف المحمّلة الكاملة — نفس المصدر اللي رقم الشيبة بيتحسب منه. */
+    try{
+      if(typeof FXAPT!=="undefined" && FXAPT.anySmart && FXAPT.anySmart() && state.data && state.data.apartments && state.data.apartments.length){
+        pool=state.data.apartments;
+      }
+    }catch(e){}
     function on(k){ return skip.indexOf(k)<0; }
     var list=(pool||state.data.apartments||[]).slice();
     if(on("area")&&state.selectedAreas.length){ var _sel=state.selectedAreas.map(norm); list=list.filter(function(r){ return _sel.indexOf(norm(r.area))>=0; }); }
@@ -8199,7 +8207,7 @@ var FXAPT=(function(){
       var b=el("button","fxc"); b.type="button";
       b.appendChild(document.createTextNode(s.label));
       b.appendChild(el("span","n",fmt(n)));
-      b.onclick=function(){ state.smart=state.smart||{}; state.smart[s.k]=true; renderApts(); };
+      b.onclick=function(){ state.smart=state.smart||{}; state.smart[s.k]=true; try{ aptLoadAll(); }catch(e){} renderApts(); };
       host.appendChild(b);
     });
     var saved=savedSnap||loadSaved();
