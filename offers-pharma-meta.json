@@ -1,57 +1,54 @@
 {
   "section": "أهم العروض",
   "section_slug": "top-offers",
-  "generated_at": "2026-12-31T18:28:29+02:00",
-  "as_of": "2026-12-31T18:28:29+02:00",
+  "generated_at": "2026-12-31T23:21:22+02:00",
+  "as_of": "2026-12-31T23:21:22+02:00",
   "refresh_interval_hours": 6,
-  "next_refresh_at": "2027-01-01T00:28:29+02:00",
+  "next_refresh_at": "2027-01-01T05:21:22+02:00",
   "counts": {
-    "total": 296,
+    "total": 310,
     "by_chain": {
       "صيدليات سيف": 30,
       "صيدليات عبدالخالق وجمال": 30,
       "العربية للصيدليات": 43,
-      "صيدليات النهدي": 43,
+      "صيدليات النهدي": 44,
       "صيدليات الدواء": 45,
       "صيدلية.كوم": 28,
-      "لايف فارمسي": 32,
+      "لايف فارمسي": 45,
       "بوتس الخليج": 45
     },
     "by_country": {
       "EG": 103,
-      "SA": 116,
-      "AE": 77
+      "SA": 117,
+      "AE": 90
     },
     "by_currency": {
       "EGP": 103,
-      "SAR": 116,
-      "AED": 77
+      "SAR": 117,
+      "AED": 90
     },
     "by_category": {
-      "مستحضرات تجميل": 114,
-      "منتجات صيدليات": 108,
-      "مكملات غذائية": 70,
-      "أدوية": 4
+      "مستحضرات تجميل": 118,
+      "منتجات صيدليات": 110,
+      "مكملات غذائية": 75,
+      "أدوية": 7
     },
     "found_before_cap": {
-      "صيدليات سيف": 140,
+      "صيدليات سيف": 130,
       "صيدليات عبدالخالق وجمال": 106,
       "العربية للصيدليات": 99,
-      "صيدليات النهدي": 126,
-      "صيدليات الدواء": 105,
+      "صيدليات النهدي": 127,
+      "صيدليات الدواء": 157,
+      "لايف فارمسي": 70,
       "بوتس الخليج": 105,
-      "صيدلية.كوم": 34,
-      "لايف فارمسي": 32
+      "صيدلية.كوم": 34
     },
-    "product_links": 180,
+    "product_links": 194,
     "offers_page_links": 116,
     "with_start_date": 0,
     "with_expiry_date": 0,
-    "with_image": 295,
-    "verified": 296,
-    "carried_forward": {
-      "lifepharmacy": 32
-    }
+    "with_image": 309,
+    "verified": 310
   },
   "sources": [
     {
@@ -60,9 +57,9 @@
       "country": "EG",
       "url": "https://seif-online.com/ar",
       "status": "ok",
-      "offers_found": 140,
+      "offers_found": 130,
       "offers_included": 30,
-      "checked_at": "2026-12-31T18:28:29+02:00",
+      "checked_at": "2026-12-31T23:21:22+02:00",
       "note": "المتجر الأونلاين الرسمي: /ar/products/deals?sort=high-discount + الصفحة الرئيسية"
     },
     {
@@ -73,7 +70,7 @@
       "status": "ok",
       "offers_found": 106,
       "offers_included": 30,
-      "checked_at": "2026-12-31T18:28:29+02:00",
+      "checked_at": "2026-12-31T23:21:22+02:00",
       "note": "صفحة العروض الرسمية: 107 منتج مخفّض بسعر قديم وجديد"
     },
     {
@@ -84,7 +81,7 @@
       "status": "ok",
       "offers_found": 99,
       "offers_included": 43,
-      "checked_at": "2026-12-31T18:28:29+02:00",
+      "checked_at": "2026-12-31T23:21:22+02:00",
       "note": "صفحات العروض الرسمية: offers.html و15% و10% و70% وتصفيات و1+1"
     },
     {
@@ -93,9 +90,9 @@
       "country": "SA",
       "url": "https://www.nahdionline.com/ar-sa/plp/beauty-deals",
       "status": "ok",
-      "offers_found": 126,
-      "offers_included": 43,
-      "checked_at": "2026-12-31T18:28:29+02:00",
+      "offers_found": 127,
+      "offers_included": 44,
+      "checked_at": "2026-12-31T23:21:22+02:00",
       "note": "صفحات العروض الرسمية: beauty-deals و clearance50/60/70 و beauty-clearance1 — السعر الخاص والسعر العادي اتأكدوا على صفحة المنتج"
     },
     {
@@ -104,9 +101,9 @@
       "country": "SA",
       "url": "https://www.al-dawaa.com/ar/offers/c/offers",
       "status": "ok",
-      "offers_found": 105,
+      "offers_found": 157,
       "offers_included": 45,
-      "checked_at": "2026-12-31T18:28:29+02:00",
+      "checked_at": "2026-12-31T23:21:22+02:00",
       "note": "اتقرأ من المتصفح (السيرفر بيرفض بـ403): صفحة العروض + عروض الفيتامينات + العناية الشخصية + التصفية — نسبة الخصم مكتوبة على الكارت"
     },
     {
@@ -117,8 +114,19 @@
       "status": "ok",
       "offers_found": 34,
       "offers_included": 28,
-      "checked_at": "2026-12-31T18:28:29+02:00",
+      "checked_at": "2026-12-31T23:21:22+02:00",
       "note": "اتقرأ من المتصفح: صفحة العروض (Regular price / Sale price + نسبة الخصم)"
+    },
+    {
+      "chain": "لايف فارمسي",
+      "chain_slug": "lifepharmacy",
+      "country": "AE",
+      "url": "https://www.lifepharmacy.com/ae-ar/life-year-end-sale",
+      "status": "ok",
+      "offers_found": 70,
+      "offers_included": 45,
+      "checked_at": "2026-12-31T23:21:22+02:00",
+      "note": "اتقرأ من المتصفح: صفحة تخفيضات نهاية السنة — السعر بالدرهم + السعر قبل + نسبة مكتوبة"
     },
     {
       "chain": "بوتس الخليج",
@@ -128,19 +136,11 @@
       "status": "ok",
       "offers_found": 105,
       "offers_included": 45,
-      "checked_at": "2026-12-31T18:28:29+02:00",
+      "checked_at": "2026-12-31T23:21:22+02:00",
       "note": "اتقرأ من المتصفح: صفحات Big Boots Sale (فيتامينات/رعاية صحية/بشرة/شعر) — الكارت مكتوب عليه (Save X%) والسعرين"
     }
   ],
   "unavailable_sources": [
-    {
-      "chain": "لايف فارمسي",
-      "chain_slug": "lifepharmacy",
-      "country": "AE",
-      "url": "https://www.lifepharmacy.com/ae-ar/life-year-end-sale",
-      "status": "blocked_cloudflare",
-      "note": "الموقع حط تحدي Cloudflare («Just a moment») على صفحة تخفيضات نهاية السنة في دورة 2026-12-31T18:28:29+02:00 — اترفض بـ config-b وconfig-h. العروض اللي في الملف دي آخر نسخة متحققة زي ما هي، وas_of بتاع كل عرض بيفضل تاريخ آخر فحص ناجح له."
-    },
     {
       "chain": "صيدليات العزبي",
       "chain_slug": "elezaby",
@@ -155,9 +155,9 @@
       "country": "EG",
       "url": "https://www.19011.com/",
       "status": "abandoned",
-      "note": "الموقع بيرجع 521 — محاولة رقم 3 على التوالي (آخر محاولة 2026-12-31T18:28:29+02:00). هيتم الاستبعاد بعد ٣ محاولات فاشلة متتالية.",
+      "note": "الموقع بيرجع 521 — محاولة رقم 3 على التوالي (آخر محاولة 2026-12-31T23:21:22+02:00). هيتم الاستبعاد بعد ٣ محاولات فاشلة متتالية.",
       "consecutive_failures": 3,
-      "last_attempt": "2026-12-31T18:28:29+02:00"
+      "last_attempt": "2026-12-31T23:21:22+02:00"
     },
     {
       "chain": "صيدليات رشدي",
