@@ -3581,3 +3581,12 @@ html body header.top#hdr.is-min{min-height:48px}
    عند ١٩٫٢px. المقاس بس على أرقام السعر — مش على نصوص الكروت ولا العناوين. */
 html body .cmpprice .cmpv{font-size:1.5rem;line-height:1.25}
 
+/* 2026-12-31 (قرار الأب): على الموبايل صف عنوان الكارت كان nowrap+overflow:hidden فاسم المنتج والشيبات بيتقصّوا.
+   العنوان ياخد سطره، والشيبات تنزل تحته وتلف — والملف دا بيتحمّل بعد css/all.css فبيلغي قاعدة 2136. */
+@media (max-width:700px){
+  html body .cmprowh{flex-wrap:wrap !important;overflow:visible !important;white-space:normal !important;align-items:flex-start !important;row-gap:6px !important}
+  html body .cmprowh > div:first-child{flex:1 1 100% !important;min-width:0 !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:anywhere !important;line-height:1.45 !important}
+  html body .cmprowh .badge{flex:0 0 auto !important;white-space:nowrap !important;max-width:100% !important;overflow:visible !important;text-overflow:clip !important}
+  html body #cmpStoreChips, html body .chips{flex-wrap:wrap !important;overflow:visible !important}
+}
+
