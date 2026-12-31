@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1158-e06073";
+  var BUILD = "2026-12-31-1210-7e04a6";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5755,8 +5755,17 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         }, 400);
       })(1);
       };
-      if(document.readyState==='complete') setTimeout(_startBg,1200);
-      else window.addEventListener('load',function(){ setTimeout(_startBg,1200); });
+      /* 2026-12-31 (قرار الأب): كان بيجرّ باقي الصفحات (١١ صفحة ≈ ١٫١ ميجا) بعد ١٢٠٠ms من load.
+         بقى: الصفحة الأولى بس، والباقي لما الزائر يقرب من آخر القائمة أو يغيّر فلتر. */
+      window.__aptStartBg=_startBg;
+      var _aptNear=function(){
+        var host=document.getElementById('aptsBody')||document.getElementById('aptList')||document.getElementById('apts');
+        if(!host) return false;
+        var r=host.getBoundingClientRect();
+        return (r.bottom - window.innerHeight) < 800;
+      };
+      window.addEventListener('scroll',function(){ if(_aptNear()) _startBg(); },{passive:true});
+      setTimeout(function(){ if(_aptNear()) _startBg(); },1500);
       return mapped;
     }).catch(function(){ return null; });
   }
