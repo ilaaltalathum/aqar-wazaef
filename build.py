@@ -567,7 +567,8 @@ def _fstat_block():
             _cls, _lbl = 'mid', 'متوسط'
         else:
             _cls, _lbl = 'old', 'قديم'
-        _when = _clock(_ts) if _ts.date() == now.date() else (_ar(_ts.day) + '/' + _ar('%02d' % _ts.month))
+        # 2026-12-31 (قرار الأب): كل سطر في الفوتر = تاريخ كامل بالسنة + الوقت — «٣٠/١٢» من غير سنة ممنوع
+        _when = _ar(_ts.day) + ' ' + _MON[_ts.month - 1] + ' ' + _ar(_ts.year) + ' · ' + _clock(_ts)
         _rows.append('<li><b>%s</b> <span class="fw">%s</span> <span class="st %s">%s</span></li>' % (_name, _when, _cls, _lbl))
         if _maxts is None or _ts > _maxts:
             _maxts = _ts

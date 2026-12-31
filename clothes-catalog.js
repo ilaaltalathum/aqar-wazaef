@@ -282,7 +282,7 @@
       /* 2026-12-30: قاعدة المالك — رقم العدّاد = عدد الكروت = رقم القسم. كان بيعدّ «منتجات» (٢٣٬٦٥٩)
          والقسم ٣١٬٧٤٢ صف، والكروت ٦٠ → تلات أرقام مختلفة على نفس الشاشة. بقى صفوف بس. */
       var _shownRows=Math.min(OFF+SHOWN,list.length);
-      meta.textContent = T('بتشوف ','Showing ')+fmt(_shownRows)+T(' من ',' of ')+fmt(_tot)+T(' صف',' rows');
+      meta.textContent = T('بتشوف ','Showing ')+fmt(_shownRows)+T(' من ',' of ')+fmt(_tot)+T(' عرض',' offers');
     }
     host.innerHTML='';
     list.slice(OFF,OFF+SHOWN).forEach(function(o){
