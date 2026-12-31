@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1902-6175b8";
+  var BUILD = "2026-12-31-1903-f2992c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -703,7 +703,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(_m2) _specs.push(arNum(_m2,0)+" م²");
     if(_fin) _specs.push(_fin);
     if(r.furnished===true||r.fu===true||r.fu==="yes"||r.fu==="مفروش"||r.furnished==="مفروش") _specs.push("مفروش");
-    if(_floor) _specs.push("دور "+(_floor===String(_floor)&&isNaN(Number(_floor))?_floor:arNum(_floor,0)));
+    /* 2026-12-31 (الأب): floor "0" معناه أرضي — يتعرض «دور أرضي» والقيمة تفضل "0" في الداتا
+       (الفلتر بيشترط "0" بالحرف). */
+    if(_floor!==undefined && _floor!==null && String(_floor).trim()!==""){
+      var _fl=String(_floor).trim();
+      if(_fl==="0"||_fl==="٠"||_fl==="صفر") _specs.push("دور أرضي");
+      else _specs.push("دور "+(isNaN(Number(_fl))?_fl:arNum(_fl,0)));
+    }
     if(_pay) _specs.push(_pay);
     if(_specs.length){
       var _sp=el("div",""); _sp.style.cssText="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:100%;padding:0 2px";
@@ -5860,6 +5866,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         loadJson("apt-index.json").then(function(d){
           var rows=(d&&d.rows)||[];
           if(!rows.length) return;
+          try{ window.APT_IDX_QUICK=(d&&d.quick)||null; window.APT_IDX_GEN=(d&&d.generated_at)||null; }catch(e){}
           window.APT_IDX=rows.map(function(r){
             return {id:String(r[0]),kind:r[1],deal:r[2],rooms:r[3],finish:r[4],price:r[5],area:r[6],sub_area:null,title:r[7],_idx:1};
           });
@@ -8207,14 +8214,22 @@ var FXAPT=(function(){
        موجودة في الصفحات المحمّلة بس. الرقم قبل تحميل كل الصفحات كان ٢٨٠ والنتيجة بعده ١٩٣٢.
        القاعدة: رقم مش مضمون = «…» لحد ما الصفحات تخلص، وبعدها الرقم النهائي. */
     var _full=!!window.__aptAllLoaded;
+    /* 2026-12-31 (الأب): أرقام الشيبات بقت من `quick` اللي مالك الفهرس بيحسبه وقت البناء
+       (apt-index.json) — من أول لحظة، من غير أي منطق مكرر هنا. ولما الصفحات الكاملة تتحمّل
+       (وقت الضغط) الرقم بيتحسب من نفس الصفوف اللي الفلتر بيفلترها. */
+    var QK=window.APT_IDX_QUICK||null;
+    var QMAP={photos:"has_image",lowppm:"cheap_meter",furn:"furnished",ground:"ground",ready:"ready",cash:"cash"};
     SMART.forEach(function(s){
       if(smartOn(s.k)) return;
+      if(s.k==="new7") return;   /* سناب شوت بيغلط بعد يوم — الشيب بيتشال بدل رقم غلط */
       var n=0; pool.forEach(function(r){ if(s.test(r)) n++; });
-      if(!n && _full) return;
+      var _q=(QK&&QMAP[s.k]!=null)?QK[QMAP[s.k]]:null;
+      var _num=_full?n:(_q!=null?_q:null);
+      if(_num===0 && _full) return;
       shown++;
       var b=el("button","fxc"); b.type="button";
       b.appendChild(document.createTextNode(s.label));
-      b.appendChild(el("span","n",_full?fmt(n):"\u2026"));
+      b.appendChild(el("span","n",_num==null?"\u2026":fmt(_num)));
       b.onclick=function(){ state.smart=state.smart||{}; state.smart[s.k]=true; try{ aptLoadAll(); }catch(e){} renderApts(); };
       host.appendChild(b);
     });
