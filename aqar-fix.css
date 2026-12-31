@@ -503,8 +503,11 @@ body.wallmode main.wrap{min-height:0 !important}
 
 /* 2026-12-29: صف شيب الملابس سطر واحد أفقي بسكرول بدل wrap بارتفاع 132px
    — الفلتر كانت ٤٦٨px وأول كارت ٨٤٧px. نفس نمط #dnFilters الموجود. */
-#ccFilters .ccr{max-height:none;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+/* 2026-12-31 (الأب): «أخرى · ٢٤٤» كانت بره الشاشة على ٣٩٠ ورا سحب أفقي محدش يعرفه.
+   صفوف شيب الملابس بقت تلف (wrap) زي صفوف المشغولات، والشيب min-height 44px. */
+#ccFilters .ccr{max-height:none;overflow:visible;flex-wrap:wrap;padding-bottom:0;gap:6px;width:100%}
 #ccFilters .ccr>*{flex:0 0 auto}
+#ccFilters .ccr>.chip{min-height:44px}
 
 /* «النوع» أهم فلتر في الملابس — الـ٥ شيب كانوا ٤٨٢px في صندوق ٣٥٨px فيقع «يونيسكس» ورا السحب.
    تصغير الحشوة والخط للمجموعة دي بس (٥ شيب = ٣٥٠px، فيه ٨px فايض). «المتجر» سايبها بسكرول. */
