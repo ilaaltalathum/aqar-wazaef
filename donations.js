@@ -196,6 +196,9 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
         var row=el('div','ccr');
         var all=el('button','chip'+(F[key]==='all'?' active':'')); all.type='button';
         var al=el('span','lbl',T('الكل','All')); all.appendChild(al);
+        /* ٢٠٢٦-١٢-٣١: «الكل» كانت عريانة وسط شيب كلها أرقام — بقت مجموع نفس اللي تحتها */
+        var _grpTot=0; Object.keys(obj).forEach(function(k){ _grpTot+=(obj[k]||0); });
+        all.appendChild(cnt(_grpTot));
         all.onclick=function(){ F[key]='all'; SHOWN=60; render(); }; row.appendChild(all);
         keys.sort(function(a,b){ return obj[b]-obj[a]; }).forEach(function(k){
           var b=el('button','chip'+(F[key]===k?' active':'')); b.type='button';

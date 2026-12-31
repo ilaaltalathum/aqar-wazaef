@@ -348,7 +348,9 @@
     for (var i = 0; i < ROWS.length; i++) {
       var r = ROWS[i], stt = chanState(r);
       if (ST.onlyOn && !stt.on) continue;
-      if (ST.cat !== 'all' && r.k.indexOf(ST.cat) < 0) continue;
+      /* ٢٠٢٦-١٢-٣١: قنوات بلا فئة كانت مش داخلة تحت أي شيب — «الكل» ١١٩ ومجموع الشيب ١١٣ */
+      if (ST.cat === '__none') { if (r.k && r.k.length) continue; }
+      else if (ST.cat !== 'all' && r.k.indexOf(ST.cat) < 0) continue;
       if (ST.lang !== 'all' && r.l.indexOf(ST.lang) < 0) continue;
       if (ST.qual !== 'all' && !(stt.best && stt.best[0] === ST.qual)) continue;
       if (q && (r.n + ' ' + r.k.join(' ') + ' ' + r.l.join(' ')).toLowerCase().indexOf(q) < 0) continue;
@@ -360,12 +362,13 @@
   function renderChannels(b) {
     if (!ROWS) return;
     var cr = countryRow(ST.cc) || { n: ST.cc, f: '' };
-    var cats = {}, quals = {}, langs = {}, onCount = 0;
+    var cats = {}, quals = {}, langs = {}, onCount = 0, uncat = 0;
     ROWS.forEach(function (r) {
       var s = chanState(r);
       if (s.on) onCount++;
       if (ST.onlyOn && !s.on) return;
-      r.k.forEach(function (k) { cats[k] = (cats[k] || 0) + 1; });
+      if (!r.k || !r.k.length) uncat++;
+      (r.k || []).forEach(function (k) { cats[k] = (cats[k] || 0) + 1; });
       if (s.best && s.best[0]) quals[s.best[0]] = (quals[s.best[0]] || 0) + 1;
       r.l.forEach(function (l) { langs[l] = (langs[l] || 0) + 1; });
     });
@@ -401,6 +404,12 @@
       c.type = 'button'; c.onclick = function () { ST.cat = k; ST.page = 1; renderChannels(b); };
       cc.appendChild(c);
     });
+    /* شيب «غير مصنّف» — الشيب اللي ملهاش نتيجة تتشال، والكل لازم يساوي مجموع الشيب */
+    if (uncat > 0) {
+      var cu = el('button', 'tvchip' + (ST.cat === '__none' ? ' on' : ''), __t('غير مصنّف ','Uncategorized ') + '<b>' + ((window.__isEn&&window.__isEn())?window.__num(uncat):uncat) + '</b>');
+      cu.type = 'button'; cu.onclick = function () { ST.cat = '__none'; ST.page = 1; renderChannels(b); };
+      cc.appendChild(cu);
+    }
     $('#tvBack').onclick = function () { ST.cc = null; ROWS = null; render(); };
     $('#tvOn').onclick = function () { ST.onlyOn = !ST.onlyOn; ST.page = 1; renderChannels(b); };
     $('#tvQ').oninput = function () { ST.q = this.value; ST.page = 1; renderList(); };

@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-0355-9d05bd";
+  var BUILD = "2026-12-31-0421-ce0a6f";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -4158,11 +4158,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         ac.type="button"; ac.onclick=function(){ JWF.karat="all"; renderJewel(); }; g2.appendChild(ac);
         var kc={}, knull=0;
         pool.forEach(function(x){ var k=x.karat?String(x.karat):(x.purity?String(x.purity):null); if(k) kc[k]=(kc[k]||0)+1; else knull++; });
+        /* ٢٠٢٦-١٢-٣١ (قرار الأب): العيار بلا أرقام — الدوسة بتحمّل الكتالوج كامل، فالرقم قبلها ≠ بعدها.
+           والشيب اللي ملهاش نتايج في المحمّل تتشال خالص. */
         ["14","18","21","24","75","750","800","900","925","999"].forEach(function(kv){
-          var b=el("button","chip"+(JWF.karat===kv?" active":""),kv+" "+fmt(kc[kv]||0));
-          b.type="button"; if(!kc[kv]){ b.disabled=true; b.style.opacity=".45"; } else b.onclick=function(){ JWF.karat=kv; renderJewel(); }; g2.appendChild(b);
+          if(!kc[kv] && JWF.karat!==kv) return;
+          var b=el("button","chip"+(JWF.karat===kv?" active":""),kv);
+          b.type="button"; b.onclick=function(){ JWF.karat=kv; renderJewel(); }; g2.appendChild(b);
         });
-        if(knull){ var bn=el("button","chip"+(JWF.karat==="__null"?" active":""),"مش معلن "+fmt(knull)); bn.type="button"; bn.onclick=function(){ JWF.karat="__null"; renderJewel(); }; g2.appendChild(bn); }
+        if(knull){ var bn=el("button","chip"+(JWF.karat==="__null"?" active":""),"مش معلن"); bn.type="button"; bn.onclick=function(){ JWF.karat="__null"; renderJewel(); }; g2.appendChild(bn); }
         chips.appendChild(g2);
         var g3=el("div","fgroup"); g3.appendChild(el("span","flabel","الوزن"));
         var wa=el("button","chip"+(JWF.wt==="all"?" active":""),"الكل");
@@ -4172,7 +4175,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           b.type="button"; b.onclick=function(){ JWF.wt=w.k; renderJewel(); }; g3.appendChild(b);
         });
         var wnull=pool.filter(function(x){ return x.weight===null||x.weight===undefined; }).length;
-        if(wnull){ var bw=el("button","chip"+(JWF.wt==="__null"?" active":""),"مش معلن "+fmt(wnull)); bw.type="button"; bw.onclick=function(){ JWF.wt="__null"; renderJewel(); }; g3.appendChild(bw); }
+        if(wnull){ var bw=el("button","chip"+(JWF.wt==="__null"?" active":""),"مش معلن"); bw.type="button"; bw.onclick=function(){ JWF.wt="__null"; renderJewel(); }; g3.appendChild(bw); }
         chips.appendChild(g3);
         var g4=el("div","fgroup"); g4.appendChild(el("span","flabel","خصم"));
         [{k:"all",l:"الكل"},{k:"yes",l:"فيه خصم"}].forEach(function(d){
@@ -5170,7 +5173,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function courseMatch(x, skip){
     var paid=(x.cost==="paid"||x.paid===true);
     if(skip!=="cost" && COURSEF.cost!=="all" && ((COURSEF.cost==="paid")!==paid)) return false;
-    if(skip!=="mode" && COURSEF.mode!=="all" && x.mode!==COURSEF.mode) return false;
+    if(skip!=="mode" && COURSEF.mode!=="all"){ if(COURSEF.mode==="__none"){ if(x.mode) return false; } else if(x.mode!==COURSEF.mode) return false; }
     if(skip!=="status" && COURSEF.status!=="all" && x.status!==COURSEF.status) return false;
     if(skip!=="field" && COURSEF.field!=="all" && courseFields(x).indexOf(COURSEF.field)<0) return false;
     if(skip!=="dur" && COURSEF.dur!=="all" && courseDur(x)!==COURSEF.dur) return false;
@@ -5204,15 +5207,22 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         {k:"dur",label:"المدة",get:function(x){return courseDur(x);},map:CDUR_L}
       ];
       single.forEach(function(g){
-        var vals={};
-        all.forEach(function(x){ if(!courseMatch(x,g.k)) return; var v=g.get(x); if(v) vals[v]=(vals[v]||0)+1; });
+        var vals={}, noneN=0;
+        all.forEach(function(x){ if(!courseMatch(x,g.k)) return; var v=g.get(x); if(v) vals[v]=(vals[v]||0)+1; else noneN++; });
         var keys=Object.keys(vals);
-        if(keys.length<2) return;
+        /* ٢٠٢٦-١٢-٣١: كورس نوعه مش مذكور (mode=null) كان بيختفي من الشيب (٩+١=١٠) —
+           بقى له شيب «مش مذكور · N» عشان مجموع الشيب = «الكل». */
+        if(keys.length<2 && !noneN) return;
         var row=rowFor(g.label);
         allChip(row,g.k);
+        if(noneN && g.k==="mode"){
+          var nb=el("button","chip"+(COURSEF[g.k]==="__none"?" active":""),"مش مذكور "+fmt(noneN));
+          nb.type="button"; nb.onclick=function(){ COURSEF[g.k]="__none"; renderCourses(mode); };
+          row.appendChild(nb);
+        }
         keys.sort(function(a,b){ return vals[b]-vals[a]; }).forEach(function(v){
           var n=vals[v]||0;
-          var b=el("button","chip"+(COURSEF[g.k]===v?" active":""),_ml(g,v)+fmt(n));
+          var b=el("button","chip"+(COURSEF[g.k]===v?" active":""),_ml(g,v)+" "+fmt(n));
           b.type="button";
           if(!n && COURSEF[g.k]!==v){ b.disabled=true; b.style.opacity=".45"; }
           else b.onclick=function(){ COURSEF[g.k]=v; renderCourses(mode); };
@@ -5236,7 +5246,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           trow.appendChild(b);
         });
         if(tkeys.length>8){
-          var xb=el("button","chip",CF_ALL?"أقل ▴":("كل المجالات"+fmt(tkeys.length)+" ▾"));
+          var xb=el("button","chip",CF_ALL?"أقل ▴":("كل المجالات "+fmt(tkeys.length)+" ▾"));
           xb.type="button"; xb.onclick=function(){ CF_ALL=!CF_ALL; renderCourses(mode); };
           trow.appendChild(xb);
         }
