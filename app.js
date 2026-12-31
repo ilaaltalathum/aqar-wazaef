@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1441-e5d98a";
+  var BUILD = "2026-12-31-1445-48081c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3174,16 +3174,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   /* 2026-12-31 (الأب): «كل رقم على الموقع له مصدره ووقته». سطور الفوتر + «آخر تحديث للبيانات»
      بتتحسب هنا وقت التحميل من نفس ملفات الداتا اللي التابات بتقراها — مش من البيلد.
      البيلد بيسيب المكان فاضي. التحميل بيتأجّل لحد ما الفوتر يقرب من الشاشة (مش طلبات على أول كارت). */
-  var FSTAT_SRC=[
-    {n:"الدهب",  p:"gold.json",                        k:"as_of"},
-    {n:"الدولار",p:"fx.json",                          k:"as_of"},
-    {n:"الوقود", p:"fuel.json",                        k:"checked_at"},
-    {n:"الأخبار",p:"ticker.json",                      k:"generated_at"},
-    {n:"الأدوية",p:"med/index.json",                   k:"last_checked"},
-    {n:"الأحاديث",p:"audio/hadith/bukhari/index.json", k:"generated"},
-    {n:"الشقق",  p:"apt/index.json",                   k:"generated_at"},
-    {n:"الوظائف",p:"data.json",                        k:"jobs_updated"}
-  ];
+  /* 2026-12-31 (الأب): الفوتر بياخد أوقاته من ملف واحد صغير (`stamps.json`) البيلد بيكتبه
+     من ملفات الداتا نفسها — طلب واحد ~١ كيلو، مفيش وقت موروث، والمصدر اللي مش مقروء = «غير متاح». */
   var __fstatRun=false;
   function fstatRow(ul,name,iso){
     var _e=(window.__isEn&&window.__isEn());
@@ -3213,25 +3205,31 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function fstatLoad(){
     if(__fstatRun) return; __fstatRun=true;
     var ul=$("fstat"); if(!ul) return;
-    var reqs=FSTAT_SRC.map(function(s){
-      return fetch(s.p+"?v="+encodeURIComponent(BUILD),{cache:"no-store"})
-        .then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; });
-    });
-    Promise.all(reqs).then(function(js){
-      var times=[];
-      ul.innerHTML="";
-      for(var i=0;i<FSTAT_SRC.length;i++){
-        var s=FSTAT_SRC[i], j=js[i]||null, iso=null;
-        try{ if(j && j[s.k]) iso=j[s.k]; }catch(e){}
-        var v=fstatRow(ul,s.n,iso);
-        if(v) times.push(v);
-      }
-      var mx=times.length?new Date(Math.max.apply(null,times)):null;
-      var txt=(window.__isEn&&window.__isEn()?"Data last updated: ":"آخر تحديث للبيانات: ")+(mx?dateLabel(mx):"—");
-      var st=$("stamp"); if(st){ st.textContent=txt; st.title=txt; }
-      var fs=$("footStamp"); if(fs) fs.textContent=txt;
-      try{ ul.setAttribute("data-max", mx?mx.toISOString():"") }catch(e){}
-    });
+    fetch("stamps.json?v="+encodeURIComponent(BUILD),{cache:"no-store"})
+      .then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+      .then(function(j){
+        var rows=(j&&j.rows)||null;
+        ul.innerHTML="";
+        if(!rows||!rows.length){
+          var li=document.createElement("li");
+          li.appendChild(document.createElement("b")).textContent=(window.__isEn&&window.__isEn())?"Status":"حالة البيانات";
+          var sp=document.createElement("span"); sp.className="fw";
+          sp.textContent=(window.__isEn&&window.__isEn())?"not available":"غير متاح";
+          li.appendChild(sp); ul.appendChild(li);
+          var st0=$("stamp"); if(st0){ st0.textContent=(window.__isEn&&window.__isEn()?"Data last updated: ":"آخر تحديث للبيانات: ")+"—"; }
+          return;
+        }
+        var times=[];
+        for(var i=0;i<rows.length;i++){
+          var v=fstatRow(ul,rows[i].n||"",rows[i].iso||null);
+          if(v) times.push(v);
+        }
+        var mx=times.length?new Date(Math.max.apply(null,times)):null;
+        var txt=(window.__isEn&&window.__isEn()?"Data last updated: ":"آخر تحديث للبيانات: ")+(mx?dateLabel(mx):"—");
+        var st=$("stamp"); if(st){ st.textContent=txt; st.title=txt; }
+        var fs=$("footStamp"); if(fs) fs.textContent=txt;
+        try{ ul.setAttribute("data-max", mx?mx.toISOString():"") }catch(e){}
+      });
   }
   (function fstatWatch(){
     try{
