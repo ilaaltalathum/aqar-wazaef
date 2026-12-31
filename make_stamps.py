@@ -42,7 +42,11 @@ def write(root='.'):
     out = {'generated_at': now.isoformat(timespec='seconds'), 'rows': rows}
     with io.open(os.path.join(root, 'stamps.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False)
-    print('stamps.json: %d rows · %d with a source time' % (len(rows), sum(1 for r in rows if r['iso'])))
+    _have = sum(1 for r in rows if r['iso'])
+    print('stamps.json: %d rows · %d with a source time' % (len(rows), _have))
+    # 2026-12-31 (الأب): ملف بلا أي وقت مصدر = فوتر بيكدب. البيلد لازم يفشل، مش ينشر.
+    if not _have:
+        raise RuntimeError('stamps.json: مفيش ولا وقت مصدر — الفوتر هيفضل فاضي، البيلد اتوقف')
     return out
 
 

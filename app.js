@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1503-b19e67";
+  var BUILD = "2026-12-31-1532-c0497d";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3232,12 +3232,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   (function fstatWatch(){
     try{
       var ul=$("fstat"); if(!ul) return;
+      /* 2026-12-31 (الأب): الفوتر مينفعش يفضل «—» لحد ما الزائر يوصل لتحت الصفحة.
+         الطلب كيلو واحد، فبيتطلب بعد التحميل بهدوء، وIO بيديه إشارة أبدر لو الفوتر قرب. */
       if("IntersectionObserver" in window){
         var io=new IntersectionObserver(function(es){
           for(var i=0;i<es.length;i++){ if(es[i].isIntersecting){ io.disconnect(); fstatLoad(); return; } }
         },{rootMargin:"700px"});
         io.observe(ul);
-      } else { fstatLoad(); }
+      }
+      setTimeout(function(){ try{ fstatLoad(); }catch(e){} },1500);
     }catch(e){}
   })();
   function setChecked(ok, changed){

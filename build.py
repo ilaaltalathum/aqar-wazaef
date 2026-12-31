@@ -620,7 +620,8 @@ try:
         import make_stamps as _ms
         _ms.write('.')
     except Exception as _e:
-        print('WARN: stamps.json failed:', _e)
+        # 2026-12-31 (الأب): ممنوع بيلد ينشر فوتر فاضي — الفشل هنا بيوقف البيلد كله.
+        raise SystemExit('BUILD ABORTED: stamps.json failed: %s' % _e)
     if '<!--FSTAT-->' in src2:
         # 2026-12-31 (الأب): «كل رقم على الموقع له مصدره ووقته». سطور الفوتر والـ«آخر تحديث»
         # بقوا يتحسبوا وقت التحميل في app.js من نفس ملفات الداتا اللي التابات بتقراها.
