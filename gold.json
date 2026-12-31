@@ -1,130 +1,119 @@
 {
- "as_of": "2026-12-31T15:30:04+02:00",
- "source": "goldinegypt",
- "source_url": "https://www.goldinegypt.com/api/gold-prices",
+ "as_of": "2026-12-31T17:38:00+02:00",
+ "source": "iSagha",
+ "source_url": "https://market.isagha.com/prices",
  "karat": {
   "14": {
-   "buy": 3685,
-   "sell": 3715,
-   "source": "goldinegypt",
-   "age_hours": 0.12,
-   "source_note_ar": "goldinegypt · السعر ثابت من 3:30 م",
-   "source_url": "https://www.goldinegypt.com/api/gold-prices",
-   "price_changed_at": "2026-12-31T15:30:04+02:00",
-   "static_hours": 0.1,
-   "read_at": "2026-12-31T15:37:30+02:00",
-   "price_changed_at_basis": "وقت آخر snapshot منشور على المصدر (مش بالضرورة وقت تغيير السعر)"
+   "buy": 3700.0,
+   "sell": 3733.25,
+   "age_hours": 0.02,
+   "source_note_ar": "iSagha · السعر ثابت من 5:38 م",
+   "source_url": "https://market.isagha.com/prices",
+   "price_changed_at": "2026-12-31T17:38:00+02:00",
+   "static_hours": 0.0,
+   "read_at": "2026-12-31T17:39:02+02:00",
+   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
   },
   "18": {
-   "buy": 4740,
-   "sell": 4775,
-   "source": "goldinegypt",
-   "age_hours": 0.12,
-   "source_note_ar": "goldinegypt · السعر ثابت من 3:30 م",
-   "source_url": "https://www.goldinegypt.com/api/gold-prices",
-   "price_changed_at": "2026-12-31T15:30:04+02:00",
-   "static_hours": 0.1,
-   "read_at": "2026-12-31T15:37:30+02:00",
-   "price_changed_at_basis": "وقت آخر snapshot منشور على المصدر (مش بالضرورة وقت تغيير السعر)"
+   "buy": 4757.25,
+   "sell": 4800.0,
+   "age_hours": 0.02,
+   "source_note_ar": "iSagha · السعر ثابت من 5:38 م",
+   "source_url": "https://market.isagha.com/prices",
+   "price_changed_at": "2026-12-31T17:38:00+02:00",
+   "static_hours": 0.0,
+   "read_at": "2026-12-31T17:39:02+02:00",
+   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
   },
   "21": {
-   "buy": 5530,
-   "sell": 5570,
-   "source": "goldinegypt",
-   "age_hours": 0.12,
-   "source_note_ar": "goldinegypt · السعر ثابت من 3:30 م",
-   "source_url": "https://www.goldinegypt.com/api/gold-prices",
-   "price_changed_at": "2026-12-31T15:30:04+02:00",
-   "static_hours": 0.1,
-   "read_at": "2026-12-31T15:37:30+02:00",
-   "price_changed_at_basis": "وقت آخر snapshot منشور على المصدر (مش بالضرورة وقت تغيير السعر)"
-  },
-  "24": {
-   "buy": 6320,
-   "sell": 6365,
-   "source": "goldinegypt",
-   "age_hours": 0.12,
-   "source_note_ar": "goldinegypt · السعر ثابت من 3:30 م",
-   "source_url": "https://www.goldinegypt.com/api/gold-prices",
-   "price_changed_at": "2026-12-31T15:30:04+02:00",
-   "static_hours": 0.1,
-   "read_at": "2026-12-31T15:37:30+02:00",
-   "price_changed_at_basis": "وقت آخر snapshot منشور على المصدر (مش بالضرورة وقت تغيير السعر)"
+   "buy": 5550.0,
+   "sell": 5600.0,
+   "age_hours": 0.02,
+   "source_note_ar": "iSagha · السعر ثابت من 5:38 م",
+   "source_url": "https://market.isagha.com/prices",
+   "price_changed_at": "2026-12-31T17:38:00+02:00",
+   "static_hours": 0.0,
+   "read_at": "2026-12-31T17:39:02+02:00",
+   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
   },
   "22": {
-   "buy": 5793.33,
-   "sell": 5834.58,
-   "source": "goldinegypt",
-   "derived": true,
-   "derivation": "عيار ٢٢ = عيار ٢٤ × 22/24",
-   "age_hours": 0.12,
-   "source_note_ar": "goldinegypt · السعر ثابت من 3:30 م",
-   "source_url": "https://www.goldinegypt.com/api/gold-prices",
-   "price_changed_at": "2026-12-31T15:30:04+02:00",
-   "static_hours": 0.1,
-   "read_at": "2026-12-31T15:37:30+02:00",
-   "price_changed_at_basis": "وقت آخر snapshot منشور على المصدر (مش بالضرورة وقت تغيير السعر)",
-   "card_note_ar": "محسوب من ع٢٤",
-   "card_note_basis": "عيار ٢٢ = عيار ٢٤ × 22/24"
+   "buy": 5814.25,
+   "sell": 5866.75,
+   "age_hours": 0.02,
+   "source_note_ar": "iSagha · السعر ثابت من 5:38 م",
+   "source_url": "https://market.isagha.com/prices",
+   "price_changed_at": "2026-12-31T17:38:00+02:00",
+   "static_hours": 0.0,
+   "read_at": "2026-12-31T17:39:02+02:00",
+   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
+  },
+  "24": {
+   "buy": 6342.75,
+   "sell": 6400.0,
+   "age_hours": 0.02,
+   "source_note_ar": "iSagha · السعر ثابت من 5:38 م",
+   "source_url": "https://market.isagha.com/prices",
+   "price_changed_at": "2026-12-31T17:38:00+02:00",
+   "static_hours": 0.0,
+   "read_at": "2026-12-31T17:39:02+02:00",
+   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر"
   }
  },
  "pound": {
-  "buy": 44160.0,
-  "sell": 44560.0,
+  "buy": 44400.0,
+  "sell": 44800.0,
   "source_url": "https://market.isagha.com/prices",
-  "price_changed_at": "2026-12-31T13:35:00+02:00",
-  "static_hours": 2.0,
-  "card_source_ar": "المصدر: iSagha",
+  "price_changed_at": "2026-12-31T17:38:00+02:00",
+  "static_hours": 0.0,
   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر",
-  "source_note_ar": "iSagha · السعر ثابت من 31/12 1:35 م"
+  "source_note_ar": "iSagha · السعر ثابت من 5:38 م"
  },
  "ounce_usd": {
-  "buy": 3560.5,
-  "sell": 3560.84,
+  "buy": 3575.97,
+  "sell": 3576.31,
   "source_url": "https://market.isagha.com/prices",
-  "price_changed_at": "2026-12-31T15:30:04+02:00",
-  "static_hours": 0.1,
-  "card_source_ar": "المصدر: iSagha",
+  "price_changed_at": "2026-12-31T17:38:00+02:00",
+  "static_hours": 0.0,
   "price_changed_at_basis": "آخر تحديث معلن على صفحة المصدر",
-  "source_note_ar": "iSagha · السعر ثابت من 3:30 م"
+  "source_note_ar": "iSagha · السعر ثابت من 5:38 م"
  },
- "note": "شراء = سعر التاجر لما يشتري منك · بيع = سعر التاجر لما يبيع لك · الأرقام المعروضة من goldinegypt لأنه الأحدث؛ الجنيه والأونصة من iSagha ولهم وقتهم الخاص",
- "page_checked_at": "2026-12-31T15:37:28+02:00",
+ "note": "شراء = سعر التاجر لما يشتري منك · بيع = سعر التاجر لما يبيع لك",
+ "page_checked_at": "2026-12-31T17:39:01+02:00",
  "second_source": {
   "name": "goldinegypt",
   "url": "https://www.goldinegypt.com/api/gold-prices",
-  "karat21_sell": 5570,
-  "karat24_sell": 6365,
-  "as_of": "2026-12-31T13:30:04.424Z",
+  "karat21_sell": 5600,
+  "karat24_sell": 6400,
+  "as_of": "2026-12-31T15:30:04.158Z",
   "note": "مصدر تاني للمقارنة بس — الرقم المنشور على الموقع من iSagha"
  },
  "sources": [
   {
    "name": "iSagha",
    "url": "https://market.isagha.com/prices",
-   "as_of": "2026-12-31T15:37:00+02:00",
-   "karat21": 5570.0,
-   "age_hours": 0.01,
+   "as_of": "2026-12-31T17:38:00+02:00",
+   "karat21": 5600.0,
+   "age_hours": 0.02,
    "stuck_24h": false,
    "paused": false
   },
   {
    "name": "goldinegypt",
    "url": "https://www.goldinegypt.com/api/gold-prices",
-   "as_of": "2026-12-31T15:30:04+02:00",
-   "karat21": 5570,
-   "age_hours": 0.12,
+   "as_of": "2026-12-31T17:30:04+02:00",
+   "karat21": 5600,
+   "age_hours": 0.15,
    "stuck_24h": false,
    "paused": false
   }
  ],
  "sources_paused": [],
  "sources_diff_21": 0.0,
- "sources_conflict_threshold": 55.7,
+ "sources_conflict_threshold": 56.0,
  "sources_conflict": false,
- "displayed_source": "goldinegypt",
- "page_updated_at": "2026-12-31T15:30:04+02:00",
- "age_hours": 0.12,
+ "displayed_source": "iSagha",
+ "page_updated_at": "2026-12-31T17:38:00+02:00",
+ "age_hours": 0.02,
  "is_stale": false,
  "stale_note_ar": null,
  "types": [
@@ -404,22 +393,22 @@
    "kind": "coin",
    "karat": 21,
    "count": 8,
-   "min_price": 45210.0,
-   "max_price": 45815.0,
+   "min_price": 45450.0,
+   "max_price": 46060.0,
    "samples": [
     {
      "title": "جنيه ذهب عيار 21 من ملاك وبشرى MB",
-     "price": 45495.0,
+     "price": 45735.0,
      "url": "https://market.isagha.com/products/8509"
     },
     {
      "title": "جنيه ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
-     "price": 45410.0,
+     "price": 45655.0,
      "url": "https://market.isagha.com/products/9217"
     },
     {
      "title": "جنيه ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
-     "price": 45410.0,
+     "price": 45655.0,
      "url": "https://market.isagha.com/products/9218"
     }
    ],
@@ -431,22 +420,22 @@
    "kind": "coin",
    "karat": 21,
    "count": 6,
-   "min_price": 22600.0,
-   "max_price": 23110.0,
+   "min_price": 22720.0,
+   "max_price": 23230.0,
    "samples": [
     {
      "title": "نصف جنيه ذهب عيار 21 من بي تي سي BTC",
-     "price": 22910.0,
+     "price": 23030.0,
      "url": "https://market.isagha.com/products/1698"
     },
     {
      "title": "نصف جنيه ذهب عيار 21 من ملاك وبشرى MB",
-     "price": 22910.0,
+     "price": 23030.0,
      "url": "https://market.isagha.com/products/8511"
     },
     {
      "title": "نصف جنيه ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
-     "price": 22750.0,
+     "price": 22870.0,
      "url": "https://market.isagha.com/products/9215"
     }
    ],
@@ -458,22 +447,22 @@
    "kind": "coin",
    "karat": 21,
    "count": 9,
-   "min_price": 11255.0,
-   "max_price": 13520.0,
+   "min_price": 11315.0,
+   "max_price": 13590.0,
    "samples": [
     {
      "title": "ربع جنيه ذهب عيار 21 من بي تي سي BTC",
-     "price": 13520.0,
+     "price": 13590.0,
      "url": "https://market.isagha.com/products/9012"
     },
     {
      "title": "ربع جنيه ذهب عيار 21 من بي تي سي BTC",
-     "price": 11555.0,
+     "price": 11615.0,
      "url": "https://market.isagha.com/products/52"
     },
     {
      "title": "ربع جنيه ذهب عيار 21 من ملاك وبشرى MB",
-     "price": 11555.0,
+     "price": 11615.0,
      "url": "https://market.isagha.com/products/8510"
     }
    ],
@@ -485,12 +474,12 @@
    "kind": "coin",
    "karat": 21,
    "count": 1,
-   "min_price": 5705.0,
-   "max_price": 5705.0,
+   "min_price": 5735.0,
+   "max_price": 5735.0,
    "samples": [
     {
      "title": "ثُمن جنيه ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
-     "price": 5705.0,
+     "price": 5735.0,
      "url": "https://market.isagha.com/products/9213"
     }
    ],
@@ -502,17 +491,17 @@
    "kind": "coin",
    "karat": 21,
    "count": 2,
-   "min_price": 4580.0,
-   "max_price": 4585.0,
+   "min_price": 4605.0,
+   "max_price": 4610.0,
    "samples": [
     {
      "title": "عُشر جنية ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
-     "price": 4585.0,
+     "price": 4610.0,
      "url": "https://market.isagha.com/products/9297"
     },
     {
      "title": "عُشر جنية ذهب عيار 21 من مركز الملاذ الآمن - Safe Haven Hub",
-     "price": 4580.0,
+     "price": 4605.0,
      "url": "https://market.isagha.com/products/9357"
     }
    ],
@@ -524,22 +513,22 @@
    "kind": "coin",
    "karat": 21,
    "count": 6,
-   "min_price": 226485.0,
-   "max_price": 227250.0,
+   "min_price": 227695.0,
+   "max_price": 228465.0,
    "samples": [
     {
      "title": "خمسة جنيه ذهب عيار 21 من بي تي سي BTC",
-     "price": 227250.0,
+     "price": 228465.0,
      "url": "https://market.isagha.com/products/9019"
     },
     {
      "title": "خمسة جنيه ذهب عيار 21 من بي تي سي BTC",
-     "price": 226485.0,
+     "price": 227695.0,
      "url": "https://market.isagha.com/products/3547"
     },
     {
      "title": "خمسة جنيه ذهب عيار 21 من بي تي سي BTC",
-     "price": 226485.0,
+     "price": 227695.0,
      "url": "https://market.isagha.com/products/3546"
     }
    ],
@@ -558,12 +547,12 @@
  ],
  "types_source": "iSagha marketplace listings",
  "types_source_url": "https://market.isagha.com/products?category=gold-bars",
- "types_read_at": "2026-12-31T15:37+02:00",
+ "types_read_at": "2026-12-31T17:39+02:00",
  "types_note": "كل نوع: عدد العروض المنشورة + أقل وأعلى سعر منشور (مش متوسط ومش محسوب من وزن)",
  "missing": [
   "lira: مفيش سعر منشور"
  ],
- "read_at": "2026-12-31T15:37:30+02:00",
+ "read_at": "2026-12-31T17:39:02+02:00",
  "has_stale_rate": false,
  "stale_warning": false
 }
