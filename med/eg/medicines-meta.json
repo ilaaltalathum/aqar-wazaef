@@ -3,7 +3,7 @@
  "currency": "EGP",
  "generated_at": "2026-12-31",
  "count": 29534,
- "with_image": 13406,
+ "with_image": 13468,
  "with_price": 29408,
  "with_active": 24686,
  "changed": 1508,
@@ -712,14 +712,14 @@
  "reported_only_price_count": 37,
  "image_coverage": {
   "rows": 29534,
-  "with_image": 13406,
-  "pct": 45.4,
+  "with_image": 13468,
+  "pct": 45.6,
   "eg_rows": 27613,
   "eg_with_image": 5019,
   "eg_pct": 18.2,
   "sa_rows": 9161,
   "sa_with_image": 0,
-  "source": "chefaa+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya",
+  "source": "chefaa+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya",
   "image_base": "https://cdn.chefaa.com/public/uploads/products/",
   "adwya_note_ar": "صور من صفحة المنتج على adwya.org لصفوف ملهاش صورة، مفلترة بالمقاس (≥٤٠٠×٤٠٠) والحجم (>٥ كيلو) وتفريد md5 — الفلتر مش ضمان ضد العلامات المائية."
  },
@@ -751,5 +751,5 @@
   "rule_ar": "السعر بتاريخ رصد adwya نفسه، والسهم بين قراءتينا (تاريخ قراءتنا → تاريخ رصدهم)."
  },
  "images_updated_at": "2027-01-01",
- "images_adwya_note_ar": "صور adwya.org بتتحمّل عن طريق بروكسي images.weserv.nl (w=300&output=jpg) لأن المصدر بيرفض الهوت لينك في المتصفح، والرابط المباشر بيرجع 200 للسيرفر بس المتصفح بيعرض 💊."
+ "images_adwya_note_ar": "صور adwya.org بتتحمّل عن طريق بروكسي images.weserv.nl (w=300&output=jpg) لأن المصدر بيرفض الهوت لينك في المتصفح."
 }
