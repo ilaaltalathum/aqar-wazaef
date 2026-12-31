@@ -280,12 +280,16 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
     return fetch('donations/first.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){
         if(!j || !j.entities || !j.entities.length){ LOADING=false; return loadFull(); }
+        try{ j.entities=(j.entities||[]).filter(function(e){ return !e.merged_from; }); }catch(e){}
         DATA=j; LOADED=true; LOADING=false; render();
         try{ var tot=(j.meta&&j.meta.counts&&j.meta.counts.entities)||j.entities.length;
              var t=document.querySelector('.stile[data-skey="donations"] .scnt'); if(t) t.textContent=String(tot);
              try{ var nt=document.getElementById('n-donations'); if(nt && !(nt.textContent||'').trim()) nt.textContent=String(tot).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x];}); }catch(e){} }catch(e){}
         fetch('donations/donations.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
-          .then(function(fj){ if(fj && fj.entities && fj.entities.length){ DATA=fj; render(); } }).catch(function(){});
+          .then(function(fj){ if(fj && fj.entities && fj.entities.length){
+                 /* 2026-12-31 (الأب): الملف الكامل فيه الصفوف المدموجة — تتشال هنا كمان، مش في الصفحة الأولى بس. */
+                 fj.entities=fj.entities.filter(function(e){ return !e.merged_from; });
+                 DATA=fj; render(); } }).catch(function(){});
       })
       .catch(function(){ LOADING=false; return loadFull(); });
   }
