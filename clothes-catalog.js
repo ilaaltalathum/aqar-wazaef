@@ -2,7 +2,7 @@
 (function(){
   var root=document.getElementById('panel-fashion'); if(!root) return;
   var DATA=null, LOADED=false, SHOWN=60, OFF=0, CAP=500;
-  var FEED={on:false,index:null,files:[],next:0,per:1000,labels:{},deliv:{}};
+  var FEED={on:false,index:null,files:[],next:0,per:1000,labels:{},deliv:{},wantAll:false,busy:false};
   var CATNORM={'ملابس':'clothes','clothes':'clothes','تيشيرت':'clothes','قميص':'clothes','بنطلون':'clothes','فستان':'clothes','جاكيت':'clothes','أحذية':'shoes','shoes':'shoes','شنط':'bags','bags':'bags','إكسسوارات':'accessories','accessories':'accessories'};
   function catNorm(c){ return CATNORM[String(c||'').trim()]||'other'; }
   /* 2026-12-29: كارت الملابس كان نص بس — صفر <img> في ٦٠ كارت. الصورة موجودة في الفيد (995 من ١٠٠٠).
@@ -29,15 +29,22 @@
       u:o.url, s:o.shop, sn:o.shopLabel||o.shop, b:String(o.brand||''), ba:o.brand_ar||'',
       g:o.gender||'unisex', c:catNorm(o.cat), z:(o.size?String(o.size).split(',').map(function(x){return x.trim();}).filter(Boolean):[]), im:(o.images&&o.images[0])||'', co:o.color||''};
   }
-  function loadRest(){
+  /* 2026-12-31 (قرار الأب): كان بيجرّ الـ٣٢ ملف (≈٢٣ ميجا) ورا أول كارت — على الموبايل ده بيجمّد الصفحة.
+     بقى: ملف واحد في المرة، وبيرسم بعد كل ملف، وبيكمّل بس لما المستخدم يطلب (سكرول لتحت/فلتر/شوف المزيد). */
+  function loadMore(){
     if(!FEED.on || FEED.next>=FEED.files.length) return Promise.resolve(false);
+    if(FEED.busy) return Promise.resolve(false);
+    FEED.busy=true;
     return feedNext().then(function(ok){
+      FEED.busy=false;
       if(!ok) return false;
-      if(FEED.next<FEED.files.length) return loadRest();
-      try{ paint(); }catch(e){}
+      try{ if(LOADED){ render(); cards(); } }catch(e){}
+      if(FEED.wantAll && FEED.next<FEED.files.length) return loadMore();
       return true;
-    });
+    }, function(){ FEED.busy=false; return false; });
   }
+  function wantAll(){ FEED.wantAll=true; return loadMore(); }
+  function anyFilter(){ return ['g','c','b','s','sz','pr','d','dl','co'].some(function(k){ return F[k] && F[k]!=='all'; }); }
   function feedNext(){
     if(FEED.next>=FEED.files.length) return Promise.resolve(false);
     var f=FEED.files[FEED.next], b=encodeURIComponent(document.documentElement.getAttribute('data-build')||'');
@@ -337,7 +344,7 @@
       }
     });
   }
-  function paint(){ writeURL(); render(); activeChips(); cards(); markScroll(); }
+  function paint(){ if(FEED.on && FEED.next<FEED.files.length && !FEED.wantAll && anyFilter()) wantAll(); writeURL(); render(); activeChips(); cards(); markScroll(); }
   var LOADING=null, LASTERR=null;
   function load(){
     /* تحميل واحد في المرة، والفشل بيتسجل بدل ما يختفي */
@@ -385,7 +392,7 @@
         return feedNext().then(function(){ if(!DATA.offers.length) throw 0; SHOWN=Math.min(60,FEED.per); LOADED=true; readURL(); paint();
           /* ٢٠٢٦-١٢-٢٩: الفلاتر كانت بتشتغل على الملفات المحمّلة بس (١٠٠٠ صف) وأرقام الشيبس على الفيد كله
              → رقمين لنفس الحاجة. بنكمّل الـ٣٢ ملف في الخلفية من غير رسم، وبعدها نرسم مرة واحدة. */
-          loadRest();
+          /* مفيش تحميل تلقائي للباقي — بيبدأ بسكرول المستخدم أو فلتر أو «شوف المزيد» */
         });
       })
       .catch(function(){
@@ -394,6 +401,13 @@
       })
       .catch(function(){ var h=document.getElementById('ccBody'); if(h) h.innerHTML='<div class="empty">'+(isEn()?'Clothes catalogue is loading…':'كتالوج الملابس بيحمّل…')+'</div>'; });
   }
+  /* سكرول: لما الزائر يقرب من آخر الكروت نكمّل الملف اللي بعده (مش كلهم مرة واحدة) */
+  window.addEventListener('scroll', function(){
+    if(!LOADED || !FEED.on || FEED.next>=FEED.files.length) return;
+    var b=document.getElementById('ccBody'); if(!b) return;
+    var r=b.getBoundingClientRect();
+    if(r.bottom - window.innerHeight < 700) wantAll();
+  }, {passive:true});
   var btn=document.getElementById('ccMore');
   if(btn) btn.onclick=function(){
     var self=this;
