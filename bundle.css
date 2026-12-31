@@ -3577,3 +3577,7 @@ html body #prayerBar #adhanGo { max-width: none !important; width: auto !importa
 /* 2026-12-31: الهيدر المضغوط (.is-min) كان وارث min-height:139px من index.html — ٩١px أخضر فاضي فوق كل صفحة على ١٢٨٠ */
 html body header.top#hdr.is-min{min-height:48px}
 
+/* 2026-12-31 (قرار الأب): أرقام أسعار المقارنة ١٩٫٢px → ٢٤px. السبب: ٥ (حلقة) و٠ (نقطة) بيتقروا زي بعض
+   عند ١٩٫٢px. المقاس بس على أرقام السعر — مش على نصوص الكروت ولا العناوين. */
+html body .cmpprice .cmpv{font-size:1.5rem;line-height:1.25}
+
