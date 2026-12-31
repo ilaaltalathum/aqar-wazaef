@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1221-ea0ed9";
+  var BUILD = "2026-12-31-1222-001975";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6522,10 +6522,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       fetch(url+"?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
         .then(function(j){ if(!j) return; var n=pick(j); if(typeof n==="number"){ TABTOTAL[url.split("/").pop().split(".")[0]]=n; } updateTabCounts(); }).catch(function(){});
     }
-    fetch("offers/index.json?v="+encodeURIComponent((document.documentElement.getAttribute("data-build")||"").trim())+"&t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();})
-      /* ٢٠٢٦-١٢-٢٩: ممنوع نحط مجموع المتاجر في خانة التاب — الرقم ده بيظهر في السطر تحتها.
-         الخانة بتتكتب من counts.json بس، ولو لسه ما وصلش تفضل فاضية. */
-      .then(function(){ updateTabCounts(); }).catch(function(){});
+    /* 2026-12-31: الطلب ده كان بيجيب offers/index.json (٤ كيلو) وبعدين مابيعملش بيه حاجة —
+       خانة التاب بتتكتب من counts.json بس (قرار ٢٠٢٦-١٢-٢٩). اتشال؛ كان تاني طلب لنفس الملف. */
     /* (اتشال من أول تحميل — بيتحمّل لما التاب يتفتح) */
     fetch("currencies.json?v="+encodeURIComponent(BUILD),{cache:"no-store"}).then(function(r){return r.json();})
       .then(function(j){ var n=Object.keys(j.rates||{}).length; if(n>0){TOTAL.fx=TABTOTAL.fx=n;} updateTabCounts(); }).catch(function(){});
