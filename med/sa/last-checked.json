@@ -1,0 +1,12 @@
+{
+ "country": "SA",
+ "check_mode": "official_list",
+ "last_checked_at": null,
+ "updated_at": "2026-12-27",
+ "label_ar": "السعودية: قائمة رسمية — آخر تحديث ٢٧ ديسمبر ٢٠٢٦",
+ "label_en": "Saudi Arabia: official list — last updated 27 Dec 2026",
+ "source": "SFDA official price list (هيئة الغذاء والدواء)",
+ "rows": 9161,
+ "note_ar": "الأسعار السعودية قائمة رسمية (سعر الهيئة) مبنية مرة واحدة بتاريخ ٢٧ ديسمبر ٢٠٢٦ — مش سعر سوق، ومش داخلة دورة الـ٣ ساعات. الرقم هنا هو تاريخ بناء الملف، مفيش فحص دوري عليه.",
+ "cycle_note_ar": "مصر بس هي اللي بتتفحص كل ٣ ساعات (مصدرها eg-drugs)."
+}

@@ -1,7 +1,9 @@
 {
+ "country": "EG",
+ "check_mode": "every_3h",
  "last_checked_at": "2027-01-01T00:52",
- "label_ar": "آخر فحص: ١ يناير ٢٠٢٧ · ١٢:٥٢ ص",
- "label_en": "Last checked: 01 Jan 2027, 00:52",
+ "label_ar": "مصر: يتفحص كل ٣ ساعات — آخر فحص ١ يناير ٢٠٢٧ · ١٢:٥٢ ص",
+ "label_en": "Egypt: checked every 3 hours — last checked 01 Jan 2027, 00:52",
  "cycles_today": 1,
  "cycles": [
   {

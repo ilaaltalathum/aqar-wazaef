@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2027-01-01-0138-83335e";
+  var BUILD = "2027-01-01-0141-f3bba6";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -7350,13 +7350,21 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       /* 2026-12-29: med/<cc>/last-checked.json كان واقف على 28 ديسمبر بينما med/index.json فيه
          last_checked = 29 ديسمبر 15:55. الهيدر كان بيفضّل الملف الأقدم. الأحدث من الاتنين يكسب. */
       var _lcT=_lc&&_lc.last_checked_at?Date.parse(_lc.last_checked_at):NaN;
-      var _idxT=MED_INDEX_LC?Date.parse(MED_INDEX_LC):NaN;
-      if(!isNaN(_idxT)&&(isNaN(_lcT)||_idxT>_lcT)){ _lc=null; }
+      /* ٢٠٢٧-٠١-٠١ (الأب): المقارنة تبقى مع آخر فحص *البلد نفسه* من med/index.json
+         مش مع الرقم العام — وإلا لابل السعودية (قائمة رسمية ٢٧ ديسمبر) كان بيتشال
+         ويظهر تاريخ مصر مكانه. */
+      var _idxLcForCc=null;
+      try{ (MED_COUNTRIES||[]).forEach(function(c){ if(String(c.code||"").toUpperCase()===_lck.toUpperCase() && c.last_checked) _idxLcForCc=c.last_checked; }); }catch(e){}
+      if(!_idxLcForCc && MED_INDEX_LC && _lck.toLowerCase()==="eg") _idxLcForCc=MED_INDEX_LC;
+      var _idxT=_idxLcForCc?Date.parse(_idxLcForCc):NaN;
+      /* ٢٠٢٧-٠١-٠١: لابل الملف هو النص المنضبط (وتيرة الفحص لكل بلد) — بنسقطه بس لو
+         الفهرس أحدث بفرق حقيقي (أكتر من ساعة)، مش بفرق ثواني. */
+      if(!isNaN(_idxT)&&(isNaN(_lcT)||(_idxT-_lcT)>3600e3)){ _lc=null; }
       var _lcLbl=_lc?(((window.__isEn&&window.__isEn())&&_lc.label_en)||_lc.label_ar):"";
       if(_lcLbl) _l2+=(_l2?" · ":"")+_lcLbl;
       /* ٢٠٢٦-١٢-٢٩: مفيش last-checked.json لكل دولة → كان بيقع على generated_at (٢٨ ديسمبر) بينما
          med/index.json فيه last_checked=15:55. الأحدث أولًا. */
-      else if(MED_INDEX_LC) _l2+=(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Last check: ":"آخر فحص: ")+seenLabel(MED_INDEX_LC);
+      else if(_idxLcForCc) _l2+=(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Last check: ":"آخر فحص: ")+seenLabel(_idxLcForCc);
       else if(MED_META&&MED_META.generated_at) _l2+=(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Index: ":"الفهرس: ")+seenLabel(MED_META.generated_at);
       var _l3="";
       if(MED_META&&MED_META.price_date_min) _l3=(window.__isEn&&window.__isEn())
