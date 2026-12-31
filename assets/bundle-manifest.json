@@ -22,7 +22,8 @@
   "med-pharm.js",
   "med-offers.js",
   "med-extra.js",
-  "med-press.js"
+  "med-press.js",
+  "js/disc-player.js"
  ],
  "css": [
   "fonts.css",
