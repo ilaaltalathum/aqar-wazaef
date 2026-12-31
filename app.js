@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1307-76188a";
+  var BUILD = "2026-12-31-1311-d2bd21";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6789,6 +6789,14 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         popularity:c.popularity[i]||0,in_stock:c.in_stock[i],rx:c.rx[i],
         change_date:c.change_date[i]||"",dup_of:(c.dup_of?c.dup_of[i]:null)});
     }
+    /* 2026-12-31: تشخيص مشروط (?meddbg=1) — بيقرا it.img/imgIdx لأول ٢٠ صف. مفيش أثر للزوار. */
+    try{
+      if(new URLSearchParams(location.search).has('meddbg')){
+        window.__MEDDBG=(window.__MEDDBG||[]).concat(out.slice(0,20).map(function(r,i){
+          return {id:r.id,img:String(r.img||'').slice(0,70),imgIdx:(c.img?c.img[i]:null),imagesLen:(d.images||[]).length};
+        }));
+      }
+    }catch(e){}
     /* صفوف dup_of غير الفاضية مكررة بالاسم والشركة والعبوة — منعرضهاش مرتين في الجريد */
     out=out.filter(function(r){ var d=r.dup_of; return !(d && d.length); });
     ix._rows=out; return out;
