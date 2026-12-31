@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1210-7e04a6";
+  var BUILD = "2026-12-31-1216-99fe27";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1662,6 +1662,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     offersPromise=grabIdx(3)
       .then(function(j){
         idx=j;
+        /* 2026-12-31: فهرس العروض كان بيتطلب مرتين (مرة هنا ومرة في ensureStoreFull) — كاش واحد */
+        try{ window.__OFFERS_IDX_P=Promise.resolve(j); }catch(e){}
         try{ window.__idxLR=(j&&j.lastRefresh)||null; window.__idxLRAt=(j&&j.lastRefreshAt)||null; }catch(e){}
         var slist=(Array.isArray(j)?j:((j&&j.stores)||[]));
         /* ٢٠٢٦-١٢-٢٩: كان بيكتب مجموع المتاجر (٣٨٨٤٠) في نفس خانة التاب اللي counts.json بيكتب فيها ٣٠٨٧٦
@@ -1717,7 +1719,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(st._full) return Promise.resolve();
     if(st._loading) return st._loadingP||Promise.resolve();
     if(!st._file){
-      return loadJson("offers/index.json").then(function(j){
+      return (window.__OFFERS_IDX_P||loadJson("offers/index.json")).then(function(j){
         var sl2=(Array.isArray(j)?j:((j&&j.stores)||[]));
         var m=sl2.filter(function(x){ return x.name===st.name; })[0];
         if(m&&(m._file||m.file)){ st._file=(m._file||m.file); st._count=m.count; }
