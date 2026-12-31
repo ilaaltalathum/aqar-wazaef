@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (window.LQChat) return;
-  var V = "1.33";
+  var V = "1.34";
 
   var CFG = {
     name: "لاقي",
@@ -23,10 +23,36 @@
 
   /* ---------------------------------------------------------------- utils */
   function $(s, r) { return (r || document).querySelector(s); }
+  /* الأرقام جوه span بـdir=ltr وdata-num=1: محوّل الأرقام بتاع الصفحة بيتخطى العناصر دي،
+     فالأرقام تفضل لاتينية وواضحة بدل ٥٥ اللي بتتقري ٠٠. */
+  var NUM_RE = /[0-9][0-9.,]*/g;
+  function setRichText(node, txt) {
+    var s = latDigits(txt);
+    var m, last = 0;
+    NUM_RE.lastIndex = 0;
+    node.textContent = "";
+    while ((m = NUM_RE.exec(s)) !== null) {
+      var raw = m[0], clean = raw.replace(/[.,]+$/, "");
+      if (m.index > last) node.appendChild(document.createTextNode(s.slice(last, m.index)));
+      if (clean) {
+        var sp = document.createElement("span");
+        sp.setAttribute("dir", "ltr");
+        sp.setAttribute("data-num", "1");
+        sp.style.direction = "ltr";
+        sp.style.unicodeBidi = "isolate";
+        sp.textContent = clean;
+        node.appendChild(sp);
+      }
+      last = m.index + clean.length;
+      NUM_RE.lastIndex = last;
+    }
+    if (last < s.length) node.appendChild(document.createTextNode(s.slice(last)));
+    return node;
+  }
   function el(tag, cls, txt) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
-    if (txt != null) n.textContent = txt;
+    if (txt != null) { if (typeof txt === "string") setRichText(n, txt); else n.textContent = txt; }
     return n;
   }
   function norm(s) {
@@ -67,14 +93,21 @@
   function arDigits(s) {
     return String(s).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
   }
+  /* أرقام لاتينية: الـ٥ والـ٠ في الأرقام الهندية بيتلخبطوا في خط الموقع */
+  function latDigits(s) {
+    return String(s == null ? "" : s)
+      .replace(/[٠-٩]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); })
+      .replace(/[۰-۹]/g, function (d) { return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)); })
+      .replace(/\u066C/g, ",");
+  }
   function fmt(n) {
     if (n == null || isNaN(n)) return "—";
-    return Number(n).toLocaleString("ar-EG", { maximumFractionDigits: 0 });
+    return Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
   }
   function money(n) {
     if (n == null) return "السعر مش معلن";
     var v = Math.abs(n) < 1000 && Math.round(n * 100) % 100 !== 0
-      ? Number(n).toLocaleString("ar-EG", { maximumFractionDigits: 2 })
+      ? Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 })
       : fmt(n);
     return v + " ج.م";
   }
@@ -1263,10 +1296,23 @@
       if (!m || !m.length) return { blocks: [{ t: "p", v: "مش عندي الرقم ده دلوقتي." }], chips: ["العروض", "أرخص لبن", "إيه الموقع ده؟"] };
       var top = m.slice(0, 8);
       var txt = top.map(catLabel).join(" · ");
-      var total = offersRowsTotal(m);
-      var line = (total != null)
-        ? ("الأرقام دي صفوف في فهرس العروض (المنتج في كل متجر) — إجمالي " + fmt(total) + " صف، والمنتج المختلف في القسم مكتوب بعده.")
-        : "الأرقام دي صفوف في فهرس العروض (المنتج في كل متجر)، والمنتج المختلف في القسم مكتوب بعده.";
+      /* الإجمالي مش مجموع الأقسام: في صفوف مش متصنّفة (فروع). بنعرض الرقمين ونفرّقهم. */
+      var rowsN = (COUNTS && COUNTS.offers_rows != null && !isNaN(COUNTS.offers_rows)) ? +COUNTS.offers_rows : null;
+      var catSumN = catRowsSum(m);
+      var uncatN = (COUNTS && COUNTS.offers_uncategorized != null && !isNaN(COUNTS.offers_uncategorized)) ? +COUNTS.offers_uncategorized : null;
+      var catTotalN = (COUNTS && COUNTS.offers_categories_sum != null && !isNaN(COUNTS.offers_categories_sum)) ? +COUNTS.offers_categories_sum : null;
+      var line;
+      if (rowsN != null && catSumN != null && rowsN !== catSumN) {
+        var nCats = (COUNTS && COUNTS.offers_categories && typeof COUNTS.offers_categories === "object") ? Object.keys(COUNTS.offers_categories).length : m.length;
+        line = "إجمالي " + fmt(rowsN) + " صف في العروض · منهم " + fmt(catSumN) + " موزّعين على " + fmt(nCats) + " قسم"
+          + ((uncatN != null && uncatN > 0) ? " و" + fmt(uncatN) + " غير مصنّفين" : "")
+          + ". الأرقام فوق صفوف في فهرس العروض (المنتج في كل متجر)، والمنتج المختلف في القسم مكتوب بعده.";
+      } else {
+        var totN = (catTotalN != null) ? catTotalN : rowsN;
+        line = (totN != null)
+          ? ("الأرقام دي صفوف في فهرس العروض (المنتج في كل متجر) — إجمالي " + fmt(totN) + " صف، والمنتج المختلف في القسم مكتوب بعده.")
+          : "الأرقام دي صفوف في فهرس العروض (المنتج في كل متجر)، والمنتج المختلف في القسم مكتوب بعده.";
+      }
       return { blocks: [{ t: "p", v: "أكبر الأقسام: " + txt + "." }, { t: "p", v: line }], chips: ["أرخص لبن", "الملابس", "شقة إيجار"] };
     });
   }
@@ -2041,6 +2087,8 @@
     { re: /(^|\s)(ال)?(وظيفه|وظايف|وظائف)(\s|$)/, key: "jobs", unit: "وظيفة", small: "وظايف", tab: "jobs", chip: "الوظايف" },
     { re: /(^|\s)(ال)?(دوا|دواء|ادويه)(\s|$)/, key: "med", unit: "دواء", small: "أدوية", tab: "med", chip: "الأدوية" },
     { re: /(^|\s)(ال)?(قناه|قنوات)(\s|$)/, key: "tv", unit: "قناة", small: "قنوات", tab: "tv", chip: "القنوات" },
+    { re: /(^|\s)(ال)?(قسم|اقسام)(\s|$)/, key: "categories", unit: "قسم في العروض", small: "أقسام", tab: "offers", chip: "أقسام العروض" },
+    { re: /(^|\s)(ال)?(فرع|فروع)(\s|$)/, key: "offers_uncategorized", unit: "فرع", small: "فروع", tab: "offers", chip: "العروض" },
     { re: /(^|\s)(ال)?(صف|صفوف)(\s|$)/, key: "offers_rows", unit: "صف في فهرس العروض", small: "صفوف", tab: "offers", chip: "العروض" },
     { re: /(^|\s)(ال)?(عرض|عروض)(\s|$)/, key: "offers", unit: "صنف في العروض", small: "أصناف", tab: "offers", chip: "العروض" },
     { re: /(تبرع|تبرعات)/, key: "donations", unit: "حالة تبرع", small: "حالات تبرع", tab: "donations", chip: "التبرعات" }
@@ -2064,7 +2112,14 @@
     return loadCivic().catch(function () { return null; }).then(function (c) {
       var counts = (c && c.counts) || COUNTS || {};
       var v = counts, ks = spec.key.split(".");
-      for (var i = 0; i < ks.length; i++) { v = (v == null) ? null : v[ks[i]]; }
+      if (spec.key === "categories") {
+        /* عدد الأقسام من counts.json نفسه — مش رقم في الكود */
+        var oc = (counts.offers_categories && typeof counts.offers_categories === "object") ? counts.offers_categories : null;
+        var mm = (counts.offers_categories_merged && typeof counts.offers_categories_merged === "object") ? counts.offers_categories_merged : null;
+        v = oc ? Object.keys(oc).length : (mm ? Object.keys(mm).length : null);
+      } else {
+        for (var i = 0; i < ks.length; i++) { v = (v == null) ? null : v[ks[i]]; }
+      }
       if (v == null || isNaN(v)) return { blocks: [{ t: "p", v: "مش متاح دلوقتي." }, { t: "chips", v: ["إيه الموقع ده؟"] }] };
       var n = +v;
       /* أقل من ١١ بالكلام: الرقم الصغير في الخط ده بيتقري زي صفر */
