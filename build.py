@@ -215,12 +215,14 @@ try:
                 continue
             _j = json.load(io.open(_f, encoding='utf-8'))
             _list = _j.get('offers') if isinstance(_j, dict) else _j
+            _st_rows = 0
             for _o in (_list or []):
                 _k = str(_o.get('category') or _o.get('cat') or '').strip()
                 # 2026-12-31: صفوف «فرع …» مش صفوف عروض — مش بتتحسب في offers_rows
                 if _k in {'فرع', 'الفروع', 'فروع', 'فرع متجر', 'فرع المتجر', 'branches', 'branch', 'store branch'}:
                     continue
                 _rows += 1
+                _st_rows += 1
                 # 2026-12-30: اسم فرع متجر مش قسم — بيتشال من الأقسام (نفس القايمة في make_counts).
                 if not _k or _k in {'فرع', 'الفروع', 'فروع', 'فرع متجر', 'فرع المتجر', 'branches', 'branch', 'store branch'}:
                     continue
@@ -230,6 +232,14 @@ try:
                 if _kk not in _seen:
                     _seen[_kk] = 1
                     _catprod[_k] = _catprod.get(_k, 0) + 1
+            # 2026-12-31: صفوف المتجر نفسها من غير «فرع» — عشان مجموع المتاجر = offers_rows
+            try:
+                if _st.get('rows') != _st_rows:
+                    if _st.get('count') == _st.get('rows'): _st['count'] = _st_rows
+                    _st['rows'] = _st_rows
+                    _oi['_storeRowsFixed'] = True
+            except Exception:
+                pass
         if _rows:
             _old_merged = _c.get('offers_categories_merged') or {}
             _merged = {}
@@ -256,7 +266,7 @@ try:
             _prod_sum = sum(v.get('products', 0) for v in _c.get('offers_categories_merged', {}).values())
             _c.pop('offers_products', None)
             _c['offers_stores'] = len([x for x in (_oi.get('stores') or []) if x.get('file')])
-            if _oi.get('total') != _rows:
+            if _oi.get('total') != _rows or _oi.pop('_storeRowsFixed', False):
                 _oi['total'] = _rows
                 io.open('offers/index.json', 'w', encoding='utf-8').write(
                     json.dumps(_oi, ensure_ascii=False, separators=(',', ':')))

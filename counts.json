@@ -55,7 +55,7 @@
  "offers_categories_merged": {
   "ملابس": {
    "rows": 25911,
-   "products": 22860,
+   "products": 22865,
    "keys": [
     "ملابس",
     "clothes"
@@ -182,7 +182,7 @@
   },
   "شاي": {
    "rows": 110,
-   "products": 109,
+   "products": 110,
    "keys": [
     "شاي"
    ]
@@ -269,13 +269,6 @@
    "products": 42,
    "keys": [
     "أجهزة منزلية"
-   ]
-  },
-  "فرع": {
-   "rows": 40,
-   "products": 40,
-   "keys": [
-    "فرع"
    ]
   },
   "تونة": {
