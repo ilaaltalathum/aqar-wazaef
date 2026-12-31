@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1839-c72d1d";
+  var BUILD = "2026-12-31-1843-d70093";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8199,14 +8199,18 @@ var FXAPT=(function(){
     host.innerHTML="";
     var pool=aptFiltered(["smart"]);
     var shown=0;
+    /* 2026-12-31 (الأب): الحقول اللي الفلاتر السريعة بتقراها (صور · وصف · سداد · تاريخ النشر)
+       موجودة في الصفحات المحمّلة بس. الرقم قبل تحميل كل الصفحات كان ٢٨٠ والنتيجة بعده ١٩٣٢.
+       القاعدة: رقم مش مضمون = «…» لحد ما الصفحات تخلص، وبعدها الرقم النهائي. */
+    var _full=!!window.__aptAllLoaded;
     SMART.forEach(function(s){
       if(smartOn(s.k)) return;
       var n=0; pool.forEach(function(r){ if(s.test(r)) n++; });
-      if(!n) return;
+      if(!n && _full) return;
       shown++;
       var b=el("button","fxc"); b.type="button";
       b.appendChild(document.createTextNode(s.label));
-      b.appendChild(el("span","n",fmt(n)));
+      b.appendChild(el("span","n",_full?fmt(n):"\u2026"));
       b.onclick=function(){ state.smart=state.smart||{}; state.smart[s.k]=true; try{ aptLoadAll(); }catch(e){} renderApts(); };
       host.appendChild(b);
     });
