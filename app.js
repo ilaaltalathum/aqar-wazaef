@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1909-face92";
+  var BUILD = "2026-12-31-1911-e5f5d8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -584,14 +584,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function aptFiltered(skip){
     var pool=arguments[1];   /* بركة بديلة (فهرس) — البوابة بتشترط التوقيع ده */
     skip=skip||[];
-    /* 2026-12-31 (الأب): الفلاتر السريعة (بالصور · مفروش · كاش · آخر ٧ أيام) بتقرا حقول مش موجودة في
-       فهرس الـ٣٠١١ (image_count · desc · payment · posted_at)، فالشيبة كانت تقول ٢٨٠ والفلتر يرجّع صفر.
-       تحت أي فلتر سريع بنفلتر على الصفوف المحمّلة الكاملة — نفس المصدر اللي رقم الشيبة بيتحسب منه. */
-    try{
-      if(typeof FXAPT!=="undefined" && FXAPT.anySmart && FXAPT.anySmart() && state.data && state.data.apartments && state.data.apartments.length){
-        pool=state.data.apartments;
-      }
-    }catch(e){}
+
     function on(k){ return skip.indexOf(k)<0; }
     var list=(pool||state.data.apartments||[]).slice();
     if(on("area")&&state.selectedAreas.length){ var _sel=state.selectedAreas.map(norm); list=list.filter(function(r){ return _sel.indexOf(norm(r.area))>=0; }); }
@@ -625,7 +618,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       list=list.filter(function(r){ var z=r.size_m2; if(z===null||z===undefined||z==="") return false; z=Number(z);
         if(state.szMin!=null&&z<state.szMin) return false; if(state.szMax!=null&&z>state.szMax) return false; return true; });
     }
-    if(on("smart")&&typeof FXAPT!=="undefined"&&FXAPT.anySmart()){ list=list.filter(FXAPT.passSmart); }
+    /* 2026-12-31 (الأب): الفلتر السريع بقى على فلاج الصف من الفهرس v42 — نفس المصدر اللي عدّاد الشيبة
+       بيتحسب منه. مفيش إعادة حساب من نص الصفحات. */
+    if(on("smart")&&typeof FXAPT!=="undefined"&&FXAPT.anySmart()){
+      var _ids={}; try{ (window.APT_IDX||[]).forEach(function(x){ if(FXAPT.passFlags(x)) _ids[String(x.id)]=1; }); }catch(e){}
+      list=list.filter(function(r){ return _ids[String(r.id)]; });
+    }
     APT_FKEYS.forEach(function(k){
       /* 2026-12-31: المقارنة كانت نص بحرف — قيمة الشيب رقمية والداتا نصية (أو العكس) ⇒ صفر نتايج
          مع شيب مكتوب عليه رقم. بنوحّد الطرفين قبل المقارنة. */
@@ -5867,8 +5865,10 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           var rows=(d&&d.rows)||[];
           if(!rows.length) return;
           try{ window.APT_IDX_QUICK=(d&&d.quick)||null; window.APT_IDX_GEN=(d&&d.generated_at)||null; }catch(e){}
+          /* 2026-12-31 (الأب): v42 بقى معاه ٦ فلاج لكل صف — الفلتر بيقراها زي ما هي، مفيش إعادة حساب. */
           window.APT_IDX=rows.map(function(r){
-            return {id:String(r[0]),kind:r[1],deal:r[2],rooms:r[3],finish:r[4],price:r[5],area:r[6],sub_area:null,title:r[7],_idx:1};
+            return {id:String(r[0]),kind:r[1],deal:r[2],rooms:r[3],finish:r[4],price:r[5],area:r[6],sub_area:null,title:r[7],_idx:1,
+                    cash:!!r[9],ready:!!r[10],ground:!!r[11],furnished:!!r[12],has_image:!!r[13],cheap_meter:!!r[14]};
           });
           try{ if(typeof buildFacets==="function"&&typeof renderFacetTree==="function"){ renderFacetTree(); } }catch(e){}
           try{ if(typeof renderApts==="function") renderApts(); }catch(e){}
@@ -8018,6 +8018,13 @@ var FXAPT=(function(){
     {k:"new7",   label:"آخر ٧ أيام", test:function(r){ var t=r.posted_at?Date.parse(r.posted_at):NaN; return !isNaN(t) && (Date.now()-t)<=7*864e5; }}
   ];
   function smartOn(k){ return !!(state.smart&&state.smart[k]); }
+  /* 2026-12-31 (الأب): فلاج كل شيب سريع — من الفهرس v43 زي ما هو، مفيش إعادة حساب في الجافاسكريبت. */
+  var FLAG={photos:"has_image",lowppm:"cheap_meter",furn:"furnished",ground:"ground",ready:"ready",cash:"cash"};
+  function passFlags(r){
+    if(!r) return false;
+    for(var i=0;i<SMART.length;i++){ var k=SMART[i].k; if(smartOn(k)){ var f=FLAG[k]; if(f && !r[f]) return false; } }
+    return true;
+  }
   function anySmart(){ return !!(state.smart&&Object.keys(state.smart).some(function(k){ return state.smart[k]; })); }
   function passSmart(r){
     for(var i=0;i<SMART.length;i++){ var s=SMART[i]; if(smartOn(s.k) && !s.test(r)) return false; }
@@ -8214,6 +8221,7 @@ var FXAPT=(function(){
        موجودة في الصفحات المحمّلة بس. الرقم قبل تحميل كل الصفحات كان ٢٨٠ والنتيجة بعده ١٩٣٢.
        القاعدة: رقم مش مضمون = «…» لحد ما الصفحات تخلص، وبعدها الرقم النهائي. */
     var _full=!!window.__aptAllLoaded;
+    var _idxPool=null; try{ _idxPool=aptFiltered(["smart"], (window.APT_IDX&&APT_IDX.length)?APT_IDX:null); }catch(e){ _idxPool=null; }
     /* 2026-12-31 (الأب): أرقام الشيبات بقت من `quick` اللي مالك الفهرس بيحسبه وقت البناء
        (apt-index.json) — من أول لحظة، من غير أي منطق مكرر هنا. ولما الصفحات الكاملة تتحمّل
        (وقت الضغط) الرقم بيتحسب من نفس الصفوف اللي الفلتر بيفلترها. */
@@ -8222,17 +8230,16 @@ var FXAPT=(function(){
     SMART.forEach(function(s){
       if(smartOn(s.k)) return;
       if(s.k==="new7") return;   /* سناب شوت بيغلط بعد يوم — الشيب بيتشال بدل رقم غلط */
-      var n=0; pool.forEach(function(r){ if(s.test(r)) n++; });
-      var _q=(QK&&QMAP[s.k]!=null)?QK[QMAP[s.k]]:null;
-      /* 2026-12-31: أرقام `quick` (٣٠٠٩/١٥٤١/١١٢٩…) مش قابلة لإعادة الإنتاج من صفوف الصفحات:
-         الفهرس معدّل المفردات (Cash/كاش) بينما الصفحات فيها القيم الخام ⇒ كليك «كاش ١٥٤١» رجّع ٧٤٨.
-         القاعدة: مفيش رقم إلا لو مضمون ⇒ «…» لحد ما الصفحات الكاملة تتحمّل (وقت الضغط) وبعدها الرقم من نفس الصفوف. */
-      var _num=_full?n:null;
-      if(_num===0 && _full) return;
+      /* 2026-12-31 (الأب): العدّاد = عدد صفوف الفهرس اللي فلاجها مفتوح، على نفس المصفوفة اللي
+         الكليك بيفلترها (v43). محسوب محليًا ⇒ يظهر فورًا، صفر تحميل زيادة، ومستحيل يخالف النتيجة. */
+      var f=FLAG[s.k], n=0;
+      if(_idxPool && f){ _idxPool.forEach(function(r){ if(r[f]) n++; }); }
+      else { pool.forEach(function(r){ if(s.test(r)) n++; }); }
+      if(!n) return;
       shown++;
       var b=el("button","fxc"); b.type="button";
       b.appendChild(document.createTextNode(s.label));
-      b.appendChild(el("span","n",_num==null?"\u2026":fmt(_num)));
+      b.appendChild(el("span","n",fmt(n)));
       b.onclick=function(){ state.smart=state.smart||{}; state.smart[s.k]=true; try{ aptLoadAll(); }catch(e){} renderApts(); };
       host.appendChild(b);
     });
@@ -8524,7 +8531,7 @@ var FXAPT=(function(){
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 
-  return {afterRender:afterRender, anySmart:anySmart, passSmart:passSmart, clearAll:clearAll,
+  return {afterRender:afterRender, anySmart:anySmart, passSmart:passSmart, passFlags:passFlags, FLAG:FLAG, clearAll:clearAll,
           isActive:aptActive, renderEmpty:renderEmpty, calcDomain:function(){ calcDomain(); },
           paint:function(){ paintSliders(); }, openSheet:openSheet, save:save};
 })();
