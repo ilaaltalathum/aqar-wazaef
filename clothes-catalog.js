@@ -155,6 +155,10 @@
     var host=document.getElementById('ccFilters'); if(!host) return;
     host.innerHTML='';
     var N=countsCache();
+    /* 2026-12-31: عدّاد الشيبة = نتيجة الفلتر. المتجر/اللون/السعر/الخصم أرقامهم كانت بتتحسب على
+       اللي اتحمّل بس، والفلتر بيشتغل على الفيد كامل بعد wantAll → رقم بيتغيّر تحت إيد الزائر.
+       بقى: الرقم يظهر بس لما كل ملفات الفيد تخلص تحميل (النوع/الفئة/المقاس من إجماليات الفيد، مش من هنا). */
+    var _FULL=!(FEED.on&&FEED.next<FEED.files.length);
     group(host,T('النوع','Type'),[
       chip(T('الكل','All'),null,F.g==='all',function(){F.g='all';paint();}),
       chip(T('رجالي','Men'),TG('men'),F.g==='men',function(){F.g='men';paint();}),
@@ -187,7 +191,7 @@
     /* 2026-12-28: ١٠ متاجر بس + «كل المتاجر» — المجموعة كانت ٣٩ شيب بتدفع أول منتج لتحت */
     var ss=window.__ccStoresAll?_allSt:_allSt.slice(0,10);
     var schips=[chip(T('الكل','All'),null,F.s==='all',function(){F.s='all';paint();})];
-    ss.forEach(function(s){ schips.push(chip(isEn()?(s.en||s.ar):(s.ar||s.en),N.s[s.k]||0,F.s===s.k,function(){F.s=s.k;paint();})); });
+    ss.forEach(function(s){ schips.push(chip(isEn()?(s.en||s.ar):(s.ar||s.en),_FULL?(N.s[s.k]||0):null,F.s===s.k,function(){F.s=s.k;paint();})); });
     if(_allSt.length>ss.length){
       /* الشيب ده لازم يبقى في أول الصف — الصف `.ccr` ارتفاعه ثابت ١٣٢px وبيسكرول، فلو حطّيناه في الآخر بيقع تحت الشاشة */
       /* 2026-12-31: الرقم كان بيعدّ المتاجر اللي وصلت (٣٨ → ٤٥ في نفس الجلسة). بقى من فهرس الفيد النهائي */
@@ -200,9 +204,9 @@
       var _cos=FEED.index.colors.slice().sort(function(a,b){ return (Number(b.count)||0)-(Number(a.count)||0); });
       var cochips=[chip(T('الكل','All'),null,(F.co||'all')==='all',function(){F.co='all';paint();})];
       _cos.forEach(function(c0){ if(!c0||!c0.label||!(Number(c0.count)>0)) return;
-        cochips.push(chip(coLabel(c0.label),Number(c0.count),F.co===c0.label,function(){F.co=c0.label;paint();})); });
+        cochips.push(chip(coLabel(c0.label),_FULL?Number(c0.count):null,F.co===c0.label,function(){F.co=c0.label;paint();})); });
       var _cn=Number(FEED.index.colors_null||0);
-      if(_cn>0) cochips.push(chip(T('غير محدد','Not specified'),_cn,F.co==='none',function(){F.co='none';paint();}));
+      if(_cn>0) cochips.push(chip(T('غير محدد','Not specified'),_FULL?_cn:null,F.co==='none',function(){F.co='none';paint();}));
       group(host,T('اللون','Colour'),cochips,true);
     }
     if(FEED.on){
@@ -231,11 +235,11 @@
     var pc=[chip(T('الكل','All'),null,F.pr==='all',function(){F.pr='all';paint();})];
     PR.forEach(function(r){
       var lab = (r[2]>=1e12) ? (fmt(r[1])+'+') : (T('حتى ','Up to ').trim()+' '+fmt(r[2])+T(' ج.م',' EGP'));
-      pc.push(chip(lab,N.pr[r[0]]||0,F.pr===r[0],function(){F.pr=r[0];paint();}));
+      pc.push(chip(lab,_FULL?(N.pr[r[0]]||0):null,F.pr===r[0],function(){F.pr=r[0];paint();}));
     });
     group(host,T('السعر','Price'),pc,true);
     var dc=[chip(T('الكل','All'),null,F.d==='all',function(){F.d='all';paint();})];
-    DS.forEach(function(d){ dc.push(chip(fmt(d)+'%+',N.d[d]||0,String(F.d)===String(d),function(){F.d=String(d);paint();})); });
+    DS.forEach(function(d){ dc.push(chip(fmt(d)+'%+',_FULL?(N.d[d]||0):null,String(F.d)===String(d),function(){F.d=String(d);paint();})); });
     group(host,T('الخصم','Discount'),dc,true);
     /* زرار طيّ باقي الفلاتر — المجموعات الإضافية مخفية لحد ما يتدوس */
     if(host.querySelector('[data-ccx]')){
