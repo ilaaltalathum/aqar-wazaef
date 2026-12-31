@@ -3590,3 +3590,9 @@ html body .cmpprice .cmpv{font-size:1.5rem;line-height:1.25}
   html body #cmpStoreChips, html body .chips{flex-wrap:wrap !important;overflow:visible !important}
 }
 
+/* 2026-12-31: على ٣٢٠px السعر ٢٤px أوسع من الخلية (١٠١px) فالعملة كانت بتنزل سطر. الرقم سطر والعملة سطر أصغر. */
+@media (max-width:360px){
+  html body .cmpprice .cmpv .mnum{white-space:nowrap}
+  html body .cmpprice .cmpv .mcur{display:block;font-size:.62em;line-height:1.15;margin-top:1px}
+}
+

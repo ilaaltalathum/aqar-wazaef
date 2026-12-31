@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1137-80b0a3";
+  var BUILD = "2026-12-31-1142-570694";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5574,14 +5574,18 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         else if(p.ref) top.appendChild(el("span","tagref","مرجع"));
         cell.appendChild(top);
         var v;
+        /* 2026-12-31: الرقم والعملة في spanين — على ٣٢٠px «ج.م» كانت بتنزل سطر لوحدها بالصدفة */
+        var _fillMoney=function(host){ var _s=String(fmtMoney(p.price)), _i=_s.lastIndexOf(" ");
+          if(_i>0){ host.appendChild(el("span","mnum",_s.slice(0,_i))); host.appendChild(document.createTextNode(" ")); host.appendChild(el("span","mcur",_s.slice(_i+1))); }
+          else host.appendChild(document.createTextNode(_s)); };
         var _unav = p.priceUnavailable || p.priceUnconfirmedSince;   /* الصف بس مش كفاية — كل سعر بيتحكم في نفسه */
         if(_unav){
           /* سعر قديم على صنف مش متوفر أسوأ من «غير متوفر» — منعرضش رقم */
           v=el("div","cmpv","غير متوفر");
           v.style.cssText="color:#991b1b;font-weight:900";
         }
-        else if(p.url){ v=el("a","cmpv",""); v.href=p.url; v.target="_blank"; v.rel="noopener nofollow"; v.appendChild(document.createTextNode(fmtMoney(p.price))); }
-        else { v=el("div","cmpv",""); v.appendChild(document.createTextNode(fmtMoney(p.price))); }
+        else if(p.url){ v=el("a","cmpv",""); v.href=p.url; v.target="_blank"; v.rel="noopener nofollow"; _fillMoney(v); }
+        else { v=el("div","cmpv",""); _fillMoney(v); }
         cell.appendChild(v);
         if(!_unav && p.unitPrice!=null && p.unitLabel){ var up=el("div","cmpt",fmtN(p.unitPrice)+" "+p.unitLabel); up.style.fontWeight="800"; cell.appendChild(up); }
         if(p.unitSource==="name-derived"){ var ud=el("span","badge src","حجم مقدّر"); ud.title="الحجم مشتق من اسم المنتج، مش من المتجر"; cell.appendChild(ud); }
