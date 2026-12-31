@@ -3556,3 +3556,16 @@ html[data-boot-tab] #swall{display:none !important}
 #swall:not(.casc-wall) .stile{min-height:154px}   /* 2026-12-30: المدرّج بيحدد ارتفاعه بنفسه */
 /* 2026-12-30: القياس على ١٢٨٠ كمان = ١٥٤px لكل شريحة، والحوش ٨١٠px. الحجز على كل المقاسات. */
 
+/* 2026-12-31 (الأب): توحيد النصوص الصغيرة على ١٣px — الهيدر والفوتر بس.
+   مقاسات كانت ١١٫٨٤ / ١٢ / ١٢٫١٦ / ١٢٫٤٨ / ١٢٫٨ ومتفاوتة. نصوص الكروت والمحتوى ما اتلمستش. */
+header#hdr .t, header#hdr .wx-i, header#hdr .wx-t, header#hdr #copyList, header#hdr .tagline,
+footer .sig, footer .fstat, footer .fstat b, footer .fstat .fw, footer .fstat .st,
+footer #stamp, footer .fxnote, footer #verBuild, footer #verRefresh,
+footer .fnav-b, footer .wrap > p,
+header#hdr .hdr-goal, header#hdr .hdr-goal span, header#hdr .hdr-field-ph, header#hdr .hdr-field-kbd,
+header#hdr .hc-back, header#hdr .hc-back span, header#hdr .hdr-chip { font-size: 13px !important }
+/* 2026-12-31: «اسمع الأذان» كان ٢٠px = حشوة ١٠+١٠ والنص مقصوص (max-width:0 من قاعدة تانية).
+   الزائر بيشوف شريحة ٢٠px فاضية — بنخلي الزرار على قد نصه. مش لامس القاعدة القديمة (:746). */
+html body #prayerBar #adhanGo { max-width: none !important; width: auto !important; min-width: 0 !important;
+  white-space: nowrap !important; overflow: visible !important; padding: 0 10px !important }
+
