@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1641-fdbb13";
+  var BUILD = "2026-12-31-1645-0a83db";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8349,6 +8349,14 @@ var FXAPT=(function(){
     sel.onchange=function(){ state.sort=this.value; var a=$("aptSort"); if(a) a.value=this.value; renderApts(); };
     gso.appendChild(sel); list.appendChild(gso);
 
+    /* 2026-12-31 (الأب): شيب عدده صفر مايتعرضش (إلا لو هو المختار) — «الكل ٠» كان بيوعد بحاجة مش موجودة */
+    try{
+      [].slice.call(list.querySelectorAll('.fxgchips > button.fxc')).forEach(function(b){
+        var n=b.querySelector('span.n'); if(!n) return;
+        var v=String(n.textContent||'').replace(/[٠-٩]/g,function(c){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)); });
+        if(parseInt(v,10)===0 && !/(^|\s)on(\s|$)/.test(b.className)){ b.style.display='none'; b.setAttribute('aria-hidden','true'); }
+      });
+    }catch(e){}
     /* 2026-12-31 (الأب): رقم زر التطبيق من نفس عدّاد الشيب (فهرس الـ٣٠١١) — مش من المحمّل */
     var res=aptIdxCount(); if(!res) res=aptFiltered().length;
     var fb=$("fxSheetDone"); if(fb) fb.textContent="وريني "+fmt(res)+" نتيجة";
