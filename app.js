@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1859-c6409c";
+  var BUILD = "2026-12-31-1902-6175b8";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -7154,7 +7154,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     host.appendChild(all);
     groups.slice(0,14).forEach(function(g){
       var b=document.createElement("button"); b.type="button";
-      b.className="chip"+(MEDF.group===g.key?" active":""); b.textContent=g.key;
+      b.className="chip"+(MEDF.group===g.key?" active":"");
+      /* 2026-12-31 (الأب): كل اختيار فلتر لازم يبان عليه عدده. العدد من ميتا الكتالوج
+         (نفس مصدر الصفوف) — مش محسوب في المتصفح. */
+      b.appendChild(document.createTextNode(g.key));
+      if(g.count!=null){ b.appendChild(document.createTextNode(" ")); var _c=document.createElement("span"); _c.className="cnt"; _c.textContent=fmt(g.count); b.appendChild(_c); }
       b.onclick=function(){ MEDF.group=g.key; MEDF.shown=60; renderMed(); };
       host.appendChild(b);
     });
