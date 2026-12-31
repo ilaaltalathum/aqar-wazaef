@@ -629,3 +629,8 @@ header#hdr .hc-back, header#hdr .hc-back span, header#hdr .hdr-chip { font-size:
    الزائر بيشوف شريحة ٢٠px فاضية — بنخلي الزرار على قد نصه. مش لامس القاعدة القديمة (:746). */
 html body #prayerBar #adhanGo { max-width: none !important; width: auto !important; min-width: 0 !important;
   white-space: nowrap !important; overflow: visible !important; padding: 0 10px !important }
+
+/* 2026-12-31 (الأب): في ١٢٨٠px كان الوقت بيتقطع بنقط («٧:٥٠...») في خلايا الفوتر.
+   الوقت ما يتقصّش أبدًا: الخلية تاخد سطر كامل لحد ١٤٠٠px، والقيمة تفضل كاملة. */
+.fstat .fw { flex: 0 0 auto; overflow: visible; text-overflow: clip }
+@media (max-width: 1400px) { .fstat { grid-template-columns: 1fr } }

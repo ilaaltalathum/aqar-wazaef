@@ -605,6 +605,8 @@ try:
         src2 = re.sub(r'<!--FSTAT-->.*?<!--/FSTAT-->', lambda m: '<!--FSTAT-->' + _fb + '<!--/FSTAT-->', src2, count=1, flags=re.S)
         print('BUILD fstat rows: %d' % (0 if not _fb else _fb.count('<li>')))
         if _FMAX_ISO:
+            # 2026-12-31: كان بيلزق data-max جديد كل بيلد من غير ما يشيل القديم ⇒ ١٦٠+ نسخة في index.html
+            src2 = re.sub(r'(<ul class="fstat" id="fstat")(?:\s+data-max="[^"]*")*', r'\1', src2, count=1)
             src2 = re.sub(r'(<ul class="fstat" id="fstat")', lambda m: m.group(1) + ' data-max="' + _FMAX_ISO + '"', src2, count=1)
             src2 = re.sub(r'(<span id="stamp">)[^<]*(</span>)', lambda m: m.group(1) + 'آخر تحديث للبيانات: ' + _FMAX_TXT + m.group(2), src2, count=1)
             print('BUILD stamp = max(source times) = ' + _FMAX_ISO)
