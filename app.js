@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1914-4dc082";
+  var BUILD = "2026-12-31-1924-6bbdde";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -621,8 +621,16 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     /* 2026-12-31 (الأب): الفلتر السريع بقى على فلاج الصف من الفهرس v42 — نفس المصدر اللي عدّاد الشيبة
        بيتحسب منه. مفيش إعادة حساب من نص الصفحات. */
     if(on("smart")&&typeof FXAPT!=="undefined"&&FXAPT.anySmart()){
-      var _ids={}; try{ (window.APT_IDX||[]).forEach(function(x){ if(FXAPT.passFlags(x)) _ids[String(x.id)]=1; }); }catch(e){}
-      list=list.filter(function(r){ return _ids[String(r.id)]; });
+      /* 2026-12-31 (الأب): مجموعة الـid بتيجي من الفهرس بعد تطبيق **كل** الفلاتر التانية عليه،
+         وبعدها الصفوف بتتفلتر بالـid بس — عشان الفلترة متتطبقش مرتين على مصدرين مختلفين
+         (كانت بتسقط صف واحد: ١٣٤٦ في النص و١٣٤٧ في الشيب). */
+      var _ids={};
+      try{
+        var _base=aptFiltered(["smart"], (window.APT_IDX&&APT_IDX.length)?APT_IDX:null);
+        _base.forEach(function(x){ if(FXAPT.passFlags(x)) _ids[String(x.id)]=1; });
+      }catch(e){}
+      var _src=(pool||state.data.apartments||[]);
+      return _src.filter(function(r){ return _ids[String(r.id)]; });
     }
     APT_FKEYS.forEach(function(k){
       /* 2026-12-31: المقارنة كانت نص بحرف — قيمة الشيب رقمية والداتا نصية (أو العكس) ⇒ صفر نتايج
@@ -8231,19 +8239,29 @@ var FXAPT=(function(){
     var QK=window.APT_IDX_QUICK||null;
     var QMAP={photos:"has_image",lowppm:"cheap_meter",furn:"furnished",ground:"ground",ready:"ready",cash:"cash"};
     SMART.forEach(function(s){
-      if(smartOn(s.k)) return;
       if(s.k==="new7") return;   /* سناب شوت بيغلط بعد يوم — الشيب بيتشال بدل رقم غلط */
+      var _on=smartOn(s.k);
       /* 2026-12-31 (الأب): العدّاد = عدد صفوف الفهرس اللي فلاجها مفتوح، على نفس المصفوفة اللي
          الكليك بيفلترها (v43). محسوب محليًا ⇒ يظهر فورًا، صفر تحميل زيادة، ومستحيل يخالف النتيجة. */
       var f=FLAG[s.k], n=0;
-      if(_idxPool && f){ _idxPool.forEach(function(r){ if(r[f]) n++; }); }
+      /* 2026-12-31: فيه id مكرر في الفهرس — العدّاد كان بيعدّ الصفّين والكليك بيجيب صف واحد (٨٠٧ ضد ٨٠٦).
+         العدّ بمعرّف فريد = نفس اللي بيترسم. */
+      if(_idxPool && f){ var _seen={}; _idxPool.forEach(function(r){ var id=String(r.id); if(r[f] && !_seen[id]){ _seen[id]=1; n++; } }); }
       else { pool.forEach(function(r){ if(s.test(r)) n++; }); }
-      if(!n) return;
+      if(!n && !_on) return;
       shown++;
-      var b=el("button","fxc"); b.type="button";
+      var b=el("button","fxc"+(_on?" on active":"")); b.type="button";
+      if(_on) b.setAttribute("aria-pressed","true");
       b.appendChild(document.createTextNode(s.label));
       b.appendChild(el("span","n",fmt(n)));
-      b.onclick=function(){ state.smart=state.smart||{}; state.smart[s.k]=true; try{ aptLoadAll(); }catch(e){} renderApts(); };
+      /* 2026-12-31 (الأب): الشيب الفعّال يفضل ظاهر ومتحدد، والضغط عليه تاني يشيل الفلتر. */
+      b.onclick=function(){
+        state.smart=state.smart||{};
+        var now=!state.smart[s.k];
+        state.smart[s.k]=now;
+        if(now){ try{ aptLoadAll(); }catch(e){} }
+        renderApts();
+      };
       host.appendChild(b);
     });
     var saved=savedSnap||loadSaved();
