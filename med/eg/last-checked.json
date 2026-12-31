@@ -1,47 +1,18 @@
 {
- "last_checked_at": "2026-12-28T18:07",
- "cycles_today": 7,
+ "last_checked_at": "2026-12-31T12:20",
+ "label_ar": "آخر فحص: ٣١ ديسمبر ٢٠٢٦ · ١٢:٢٠ م",
+ "label_en": "Last checked: 31 Dec 2026, 12:20",
+ "cycles_today": 1,
  "cycles": [
   {
-   "at": "2026-12-28T00:07",
-   "rows_checked": 22527,
-   "changes": 0
-  },
-  {
-   "at": "2026-12-28T03:07",
-   "rows_checked": 22527,
-   "changes": 0
-  },
-  {
-   "at": "2026-12-28T06:07",
-   "rows_checked": 22527,
-   "changes": 0
-  },
-  {
-   "at": "2026-12-28T09:07",
-   "rows_checked": 22527,
-   "changes": 0
-  },
-  {
-   "at": "2026-12-28T12:07",
-   "rows_checked": 22527,
-   "changes": 0
-  },
-  {
-   "at": "2026-12-28T15:07",
-   "rows_checked": 22527,
-   "changes": 0
-  },
-  {
-   "at": "2026-12-28T18:07",
-   "rows_checked": 22527,
+   "at": "2026-12-31T12:20",
+   "rows_checked": 20930,
    "changes": 0
   }
  ],
  "source": "github/mahmoudfalous/eg-drugs",
- "rows_checked": 22527,
+ "rows_checked": 20930,
  "changes_today": 0,
- "chefaa_note_ar": "أسعار Chefaa آخر قراءة ٢٦/٢٧ ديسمبر — السحب متوقف بقرار، فمش بتتحدث.",
- "label_ar": "آخر فحص: ٢٨ ديسمبر ٢٠٢٦ · ٦:٠٧ م",
- "label_en": "Last checked: 28 Dec 2026, 18:07"
+ "note_ar": "الرقم ده بيتكتب في نهاية كل دورة من نفس مصدر med/index.json (last_checked). الواجهة بتقرا label_ar من هنا.",
+ "chefaa_note_ar": "أسعار Chefaa: سحب يومي هادي (١ طلب/ثانية) بدأ ٢٩ ديسمبر — بيتحدث بأسعار حقيقية من صفحة كل منتج، وتاريخ السعر = يوم السحب لأن الصفحة مفيهاش تاريخ."
 }
