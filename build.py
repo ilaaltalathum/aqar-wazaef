@@ -614,36 +614,11 @@ try:
 except Exception as _se:
     print('WARN: static stamp failed:', _se)
 try:
-    # 2026-12-31 (الأب): ملف واحد صغير للفوتر — الوقت بيتقري من ملف الداتا نفسه وقت البيلد.
-    # ممنوع أي وقت موروث: المصدر اللي مش مقروء ⇒ null ⇒ الفرونت بيكتب «غير متاح».
+    # 2026-12-31 (الأب): أوقات الفوتر من ملفات الداتا نفسها — ملف واحد صغير (stamps.json).
+    # نفس السكربت بيتشغّل في كل دفع داتا (بدون بيلد) عشان الفوتر يبقى صح من غير إعادة بناء.
     try:
-        _SRC_STAMPS = [
-            ('الدهب', 'gold.json', 'as_of'),
-            ('الدولار', 'fx.json', 'as_of'),
-            ('الوقود', 'fuel.json', 'checked_at'),
-            ('الأخبار', 'news.json', '__max_published_at'),
-            ('الأدوية', 'med/index.json', 'last_checked'),
-            ('الأحاديث', 'audio/hadith/bukhari/index.json', 'generated'),
-            ('الشقق', 'apt/index.json', 'generated_at'),
-            ('الوظائف', 'data.json', 'jobs_updated'),
-        ]
-        _rows = []
-        for _n, _p, _k in _SRC_STAMPS:
-            _iso = None
-            try:
-                _j = json.load(io.open(_p, encoding='utf-8'))
-                if _k == '__max_published_at':
-                    _items = _j if isinstance(_j, list) else ((_j or {}).get('items') or [])
-                    _vals = [str(x.get('published_at')) for x in _items if isinstance(x, dict) and x.get('published_at')]
-                    _iso = max(_vals) if _vals else None
-                elif isinstance(_j, dict):
-                    _iso = _j.get(_k)
-            except Exception as _e:
-                print('stamps: %s unreadable (%s)' % (_p, _e))
-            _rows.append({'n': _n, 'iso': _iso})
-        json.dump({'generated_at': now.isoformat(timespec='seconds'), 'rows': _rows},
-                  io.open('stamps.json', 'w', encoding='utf-8'), ensure_ascii=False)
-        print('BUILD stamps.json: %d rows, %d have a source time' % (len(_rows), sum(1 for r in _rows if r['iso'])))
+        import make_stamps as _ms
+        _ms.write('.')
     except Exception as _e:
         print('WARN: stamps.json failed:', _e)
     if '<!--FSTAT-->' in src2:
