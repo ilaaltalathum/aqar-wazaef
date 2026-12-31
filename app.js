@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1911-e5f5d8";
+  var BUILD = "2026-12-31-1914-4dc082";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -5151,6 +5151,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       .catch(function(){ box.innerHTML='<div class="empty">مش قادرين نقرأ الخدمات دلوقتي.</div>'; });
   }
   function renderGovJobs(mode){
+    /* 2026-12-31 (الأب): النداء من غير وسيط (زي تغيير الترتيب) كان بيرجّع العرض لـ"all" ويمسح
+       فلتر الزائر ⇒ الحالة تتقرا من state.govMode لو مفيش وسيط. قفل اللوحة يغيّر العرض بس. */
+    if(mode===undefined||mode===null) mode=state.govMode||"all";
     var box=$("govBody"), chips=$("govChips"), meta=$("govMeta");
     function paint(){
       var all=(GOVJOBS||[]);
