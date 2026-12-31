@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-0725-7d228c";
+  var BUILD = "2026-12-31-0729-aaf7a0";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1360,15 +1360,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var c=el("article","card");
     var _je=(window.__isEn&&window.__isEn())?true:false;
     var _MODE_EN={remote:"Remote",onsite:"On-site",hybrid:"Hybrid"};
+    /* 2026-12-31 (الأب): كارت الوظيفة كان بيعرض مساحة ١٠٤px فاضية وأيقونة صورة مكسورة لما ملف اللوجو
+       مش موجود (٨ من ١٥ ملف لوجو مش في الريبو). الحاوية بتتشال خالص لو اللوجو فشل أو مش موجود —
+       والكارت يبدأ بالعنوان. ومفيش بديل رمادي فاضي. */
     if(j.logo_local){
       var lw=el("div","galwrap"); var im=document.createElement("img");
       im.src=absUrl(j.logo_local); im.alt=j.company||""; im.loading="lazy"; im.decoding="async";
       im.style.cssText="width:100%;height:104px;object-fit:contain;background:#fff;border-radius:12px;display:block;padding:10px;border:1px solid #eef2f0";
+      im.onerror=function(){ try{ if(lw&&lw.parentNode) lw.parentNode.removeChild(lw); }catch(e){} };
       lw.appendChild(im); c.appendChild(lw);
-    } else {
-      var ph2=el("div","noph",(j.company||"الشركة"));
-      ph2.style.cssText="height:84px;display:flex;align-items:center;justify-content:center;background:#f1f5f9;border-radius:12px;color:#475569;font-weight:700";
-      c.appendChild(ph2);
     }
     var top=el("div","top");
     if(j.type) top.appendChild(el("span","badge "+(j.type.indexOf("عقد")>=0?"contract":"hire"),j.type));
