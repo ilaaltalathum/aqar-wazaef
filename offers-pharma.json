@@ -3,7 +3,7 @@
   "section_slug": "top-offers",
   "generated_at": "2026-12-31T23:28:42+02:00",
   "as_of": "2026-12-31T23:28:42+02:00",
-  "count": 518,
+  "count": 516,
   "currencies": [
     "EGP",
     "SAR",
@@ -153,7 +153,8 @@
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
       "rank": 5,
-      "featured": false
+      "featured": false,
+      "verify_manually": true
     },
     {
       "id": "of-e92e1bfe3a",
@@ -359,35 +360,6 @@
       "featured": true
     },
     {
-      "id": "of-76754537eb",
-      "product_name": "بيوتى تايم، فرشاة مسحوق تجميل، إحترافية - 1 قطعة",
-      "brand": null,
-      "chain": "صيدليات الدواء",
-      "chain_slug": "aldawaa",
-      "country": "SA",
-      "currency": "SAR",
-      "category": "مستحضرات تجميل",
-      "price_before": 77.05,
-      "price_after": 1.0,
-      "savings": 76.05,
-      "discount_percent": 98.7,
-      "discount_source": "computed_from_listed_prices",
-      "starts_at": null,
-      "expires_at": null,
-      "city": null,
-      "branches": "توصيل داخل السعودية",
-      "channel": "أونلاين",
-      "image_url": "https://stgprevapi.al-dawaa.com/medias/%D8%A8%D9%8A%D9%88%D8%AA%D9%89-%D8%AA%D8%A7%D9%8A%D9%85-%D9%81%D8%B1%D8%B4%D8%A7%D8%A9-%D9%85%D8%B3%D8%AD%D9%88%D9%82-%D8%AA%D8%AC%D9%85%D9%8A%D9%84-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-1-%D9%82%D8%B7%D8%B9%D8%A9_0_300.webp?context=bWFzdGVyfGltYWdlc3wzMDk0fGltYWdlL3dlYnB8YURVM0wyZ3dPQzg1TnpFMk9EWXpNak00TVRjMEx6VXdNalk1T1Y4d1gyRnlYek13TUZkNE16QXdTRjlYUlVKUUxuZGxZbkF8YzcwOGE5YzYwOGMzZjZlN2EyODYxMDBkYTcwNGZmNmE4MGFmNjFiZWM4MzYzNzU2YjllNzllZjVjZGY1MmE0Mw",
-      "url": "https://www.al-dawaa.com/ar/p/502699/beautytime-powder-brush-professional-1-pc",
-      "link_type": "product",
-      "source": "https://www.al-dawaa.com/ar/offers/c/offers",
-      "as_of": "2026-12-31T23:28:42+02:00",
-      "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 13,
-      "featured": false
-    },
-    {
       "id": "of-2e7be7eca1",
       "product_name": "كولجيت فرش اسنان دبل اكشن وسط",
       "brand": null,
@@ -413,7 +385,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 14,
+      "rank": 13,
       "featured": false
     },
     {
@@ -442,7 +414,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 15,
+      "rank": 14,
       "featured": false
     },
     {
@@ -471,7 +443,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 16,
+      "rank": 15,
       "featured": false
     },
     {
@@ -500,7 +472,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 17,
+      "rank": 16,
       "featured": false
     },
     {
@@ -529,7 +501,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 18,
+      "rank": 17,
       "featured": false
     },
     {
@@ -558,7 +530,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 15% والسعرين المنشورين بيدّوا 32.4%",
-      "rank": 19,
+      "rank": 18,
       "featured": false
     },
     {
@@ -587,36 +559,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 20,
-      "featured": false
-    },
-    {
-      "id": "of-6e47fa16dc",
-      "product_name": "بيوتى تايم، فرشاة بلاشر قابلة للسحب BT244 - قطعة واحدة",
-      "brand": null,
-      "chain": "صيدليات الدواء",
-      "chain_slug": "aldawaa",
-      "country": "SA",
-      "currency": "SAR",
-      "category": "مستحضرات تجميل",
-      "price_before": 63.25,
-      "price_after": 1.0,
-      "savings": 62.25,
-      "discount_percent": 98.4,
-      "discount_source": "computed_from_listed_prices",
-      "starts_at": null,
-      "expires_at": null,
-      "city": null,
-      "branches": "توصيل داخل السعودية",
-      "channel": "أونلاين",
-      "image_url": "https://stgprevapi.al-dawaa.com/medias/%D8%A8%D9%8A%D9%88%D8%AA%D9%89-%D8%AA%D8%A7%D9%8A%D9%85-%D9%81%D8%B1%D8%B4%D8%A7%D8%A9-%D8%A8%D9%84%D8%A7%D8%B4%D8%B1-%D9%82%D8%A7%D8%A8%D9%84%D8%A9-%D9%84%D9%84%D8%B3%D8%AD%D8%A8-BT244-%D9%82%D8%B7%D8%B9%D8%A9-%D9%88%D8%A7%D8%AD%D8%AF%D8%A9_0_300.webp?context=bWFzdGVyfGltYWdlc3w2NTY2fGltYWdlL3dlYnB8YUdJMkwyaGlaaTg1TnpFMk9UY3dNVEkzTXprd0x6VXdOVEV4TWw4d1gyRnlYek13TUZkNE16QXdTRjlYUlVKUUxuZGxZbkF8MWM3MjU1NmY2ZmE3YWY1MzZkNjZlMTExY2NkNTI1N2Q0Mjg4OGU4ZWExZGY2ZThiNzQ5ODY0ZDExYWU5ZDI0OQ",
-      "url": "https://www.al-dawaa.com/ar/p/505112/beauty-time-retractable-blusher-brush-applicator-bt244-1pc",
-      "link_type": "product",
-      "source": "https://www.al-dawaa.com/ar/offers/c/offers",
-      "as_of": "2026-12-31T23:28:42+02:00",
-      "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 21,
+      "rank": 19,
       "featured": false
     },
     {
@@ -645,7 +588,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 22,
+      "rank": 20,
       "featured": false
     },
     {
@@ -674,7 +617,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 23,
+      "rank": 21,
       "featured": false
     },
     {
@@ -703,7 +646,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 24,
+      "rank": 22,
       "featured": false
     },
     {
@@ -732,7 +675,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 25,
+      "rank": 23,
       "featured": false
     },
     {
@@ -761,7 +704,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 26,
+      "rank": 24,
       "featured": false
     },
     {
@@ -790,7 +733,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 27,
+      "rank": 25,
       "featured": false
     },
     {
@@ -819,7 +762,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 28,
+      "rank": 26,
       "featured": false
     },
     {
@@ -848,7 +791,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 29,
+      "rank": 27,
       "featured": false
     },
     {
@@ -877,7 +820,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 30,
+      "rank": 28,
       "featured": false
     },
     {
@@ -906,7 +849,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 31,
+      "rank": 29,
       "featured": false
     },
     {
@@ -935,7 +878,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 32,
+      "rank": 30,
       "featured": false
     },
     {
@@ -964,7 +907,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 33,
+      "rank": 31,
       "featured": false
     },
     {
@@ -993,7 +936,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 34,
+      "rank": 32,
       "featured": false
     },
     {
@@ -1022,7 +965,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 35,
+      "rank": 33,
       "featured": false
     },
     {
@@ -1051,7 +994,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 36,
+      "rank": 34,
       "featured": false
     },
     {
@@ -1080,7 +1023,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 37,
+      "rank": 35,
       "featured": false
     },
     {
@@ -1109,7 +1052,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 38,
+      "rank": 36,
       "featured": false
     },
     {
@@ -1138,7 +1081,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 39,
+      "rank": 37,
       "featured": false
     },
     {
@@ -1167,7 +1110,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 40,
+      "rank": 38,
       "featured": false
     },
     {
@@ -1196,7 +1139,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 41,
+      "rank": 39,
       "featured": false
     },
     {
@@ -1225,7 +1168,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 42,
+      "rank": 40,
       "featured": false
     },
     {
@@ -1254,7 +1197,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 43,
+      "rank": 41,
       "featured": false
     },
     {
@@ -1283,7 +1226,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 44,
+      "rank": 42,
       "featured": false
     },
     {
@@ -1312,7 +1255,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 45,
+      "rank": 43,
       "featured": false
     },
     {
@@ -1341,7 +1284,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 46,
+      "rank": 44,
       "featured": false
     },
     {
@@ -1370,7 +1313,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 47,
+      "rank": 45,
       "featured": false
     },
     {
@@ -1399,7 +1342,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 48,
+      "rank": 46,
       "featured": false
     },
     {
@@ -1428,7 +1371,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 49,
+      "rank": 47,
       "featured": false
     },
     {
@@ -1457,7 +1400,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 50,
+      "rank": 48,
       "featured": false
     },
     {
@@ -1486,7 +1429,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 15% والسعرين المنشورين بيدّوا 25.4%",
-      "rank": 51,
+      "rank": 49,
       "featured": false
     },
     {
@@ -1515,7 +1458,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 52,
+      "rank": 50,
       "featured": false
     },
     {
@@ -1544,7 +1487,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 53,
+      "rank": 51,
       "featured": false
     },
     {
@@ -1573,7 +1516,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 54,
+      "rank": 52,
       "featured": false
     },
     {
@@ -1602,7 +1545,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 55,
+      "rank": 53,
       "featured": false
     },
     {
@@ -1631,7 +1574,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 56,
+      "rank": 54,
       "featured": false
     },
     {
@@ -1660,7 +1603,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 57,
+      "rank": 55,
       "featured": false
     },
     {
@@ -1689,7 +1632,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 58,
+      "rank": 56,
       "featured": false
     },
     {
@@ -1718,7 +1661,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 59,
+      "rank": 57,
       "featured": false
     },
     {
@@ -1747,7 +1690,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 60,
+      "rank": 58,
       "featured": false
     },
     {
@@ -1776,7 +1719,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 61,
+      "rank": 59,
       "featured": false
     },
     {
@@ -1805,7 +1748,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 62,
+      "rank": 60,
       "featured": false
     },
     {
@@ -1834,7 +1777,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 63,
+      "rank": 61,
       "featured": false
     },
     {
@@ -1863,7 +1806,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 64,
+      "rank": 62,
       "featured": false
     },
     {
@@ -1892,7 +1835,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 65,
+      "rank": 63,
       "featured": false
     },
     {
@@ -1921,7 +1864,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 66,
+      "rank": 64,
       "featured": false
     },
     {
@@ -1950,7 +1893,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 67,
+      "rank": 65,
       "featured": false
     },
     {
@@ -1979,7 +1922,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 68,
+      "rank": 66,
       "featured": false
     },
     {
@@ -2008,7 +1951,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 69,
+      "rank": 67,
       "featured": false
     },
     {
@@ -2037,7 +1980,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 70,
+      "rank": 68,
       "featured": false
     },
     {
@@ -2066,7 +2009,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 71,
+      "rank": 69,
       "featured": false
     },
     {
@@ -2095,7 +2038,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 72,
+      "rank": 70,
       "featured": false
     },
     {
@@ -2124,7 +2067,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 73,
+      "rank": 71,
       "featured": false
     },
     {
@@ -2153,7 +2096,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 74,
+      "rank": 72,
       "featured": false
     },
     {
@@ -2182,7 +2125,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 75,
+      "rank": 73,
       "featured": false
     },
     {
@@ -2211,7 +2154,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 76,
+      "rank": 74,
       "featured": false
     },
     {
@@ -2240,7 +2183,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 77,
+      "rank": 75,
       "featured": false
     },
     {
@@ -2269,7 +2212,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 78,
+      "rank": 76,
       "featured": false
     },
     {
@@ -2298,7 +2241,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 79,
+      "rank": 77,
       "featured": false
     },
     {
@@ -2327,7 +2270,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 80,
+      "rank": 78,
       "featured": false
     },
     {
@@ -2356,7 +2299,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 81,
+      "rank": 79,
       "featured": false
     },
     {
@@ -2385,7 +2328,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 82,
+      "rank": 80,
       "featured": false
     },
     {
@@ -2414,7 +2357,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 83,
+      "rank": 81,
       "featured": false
     },
     {
@@ -2443,7 +2386,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 84,
+      "rank": 82,
       "featured": false
     },
     {
@@ -2472,7 +2415,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 85,
+      "rank": 83,
       "featured": false
     },
     {
@@ -2501,7 +2444,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 86,
+      "rank": 84,
       "featured": false
     },
     {
@@ -2530,7 +2473,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 87,
+      "rank": 85,
       "featured": false
     },
     {
@@ -2559,7 +2502,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 88,
+      "rank": 86,
       "featured": false
     },
     {
@@ -2588,7 +2531,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 89,
+      "rank": 87,
       "featured": false
     },
     {
@@ -2617,7 +2560,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 90,
+      "rank": 88,
       "featured": false
     },
     {
@@ -2646,7 +2589,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 15% والسعرين المنشورين بيدّوا 19.9%",
-      "rank": 91,
+      "rank": 89,
       "featured": false
     },
     {
@@ -2675,7 +2618,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 92,
+      "rank": 90,
       "featured": false
     },
     {
@@ -2704,7 +2647,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 93,
+      "rank": 91,
       "featured": false
     },
     {
@@ -2733,7 +2676,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 94,
+      "rank": 92,
       "featured": false
     },
     {
@@ -2762,7 +2705,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 95,
+      "rank": 93,
       "featured": false
     },
     {
@@ -2791,7 +2734,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 96,
+      "rank": 94,
       "featured": false
     },
     {
@@ -2820,7 +2763,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 97,
+      "rank": 95,
       "featured": false
     },
     {
@@ -2849,7 +2792,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 98,
+      "rank": 96,
       "featured": false
     },
     {
@@ -2878,7 +2821,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 99,
+      "rank": 97,
       "featured": false
     },
     {
@@ -2907,7 +2850,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 100,
+      "rank": 98,
       "featured": false
     },
     {
@@ -2936,7 +2879,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 101,
+      "rank": 99,
       "featured": false
     },
     {
@@ -2965,7 +2908,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 102,
+      "rank": 100,
       "featured": false
     },
     {
@@ -2994,7 +2937,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 103,
+      "rank": 101,
       "featured": false
     },
     {
@@ -3023,7 +2966,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 104,
+      "rank": 102,
       "featured": false
     },
     {
@@ -3052,7 +2995,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 105,
+      "rank": 103,
       "featured": false
     },
     {
@@ -3081,7 +3024,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 106,
+      "rank": 104,
       "featured": false
     },
     {
@@ -3110,7 +3053,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 107,
+      "rank": 105,
       "featured": false
     },
     {
@@ -3139,7 +3082,7 @@
       "as_of": "2026-12-31T18:28:29+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 108,
+      "rank": 106,
       "featured": false
     },
     {
@@ -3168,7 +3111,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 109,
+      "rank": 107,
       "featured": false
     },
     {
@@ -3197,7 +3140,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 110,
+      "rank": 108,
       "featured": false
     },
     {
@@ -3226,7 +3169,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 111,
+      "rank": 109,
       "featured": false
     },
     {
@@ -3255,7 +3198,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 112,
+      "rank": 110,
       "featured": false
     },
     {
@@ -3284,7 +3227,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 113,
+      "rank": 111,
       "featured": false
     },
     {
@@ -3313,7 +3256,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 114,
+      "rank": 112,
       "featured": false
     },
     {
@@ -3342,7 +3285,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 115,
+      "rank": 113,
       "featured": false
     },
     {
@@ -3371,7 +3314,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 116,
+      "rank": 114,
       "featured": false
     },
     {
@@ -3400,7 +3343,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 117,
+      "rank": 115,
       "featured": false
     },
     {
@@ -3429,7 +3372,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 118,
+      "rank": 116,
       "featured": false
     },
     {
@@ -3458,7 +3401,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 119,
+      "rank": 117,
       "featured": false
     },
     {
@@ -3487,7 +3430,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 120,
+      "rank": 118,
       "featured": false
     },
     {
@@ -3516,7 +3459,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 121,
+      "rank": 119,
       "featured": false
     },
     {
@@ -3545,7 +3488,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 122,
+      "rank": 120,
       "featured": false
     },
     {
@@ -3574,7 +3517,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 123,
+      "rank": 121,
       "featured": false
     },
     {
@@ -3603,7 +3546,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 124,
+      "rank": 122,
       "featured": false
     },
     {
@@ -3632,7 +3575,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 125,
+      "rank": 123,
       "featured": false
     },
     {
@@ -3661,7 +3604,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 126,
+      "rank": 124,
       "featured": false
     },
     {
@@ -3690,7 +3633,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 127,
+      "rank": 125,
       "featured": false
     },
     {
@@ -3719,7 +3662,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 128,
+      "rank": 126,
       "featured": false
     },
     {
@@ -3748,7 +3691,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 129,
+      "rank": 127,
       "featured": false
     },
     {
@@ -3777,7 +3720,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 130,
+      "rank": 128,
       "featured": false
     },
     {
@@ -3806,7 +3749,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 131,
+      "rank": 129,
       "featured": false
     },
     {
@@ -3835,7 +3778,7 @@
       "as_of": "2026-12-31T18:28:29+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 132,
+      "rank": 130,
       "featured": false
     },
     {
@@ -3864,7 +3807,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 133,
+      "rank": 131,
       "featured": false
     },
     {
@@ -3893,7 +3836,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 134,
+      "rank": 132,
       "featured": false
     },
     {
@@ -3922,7 +3865,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 135,
+      "rank": 133,
       "featured": false
     },
     {
@@ -3951,7 +3894,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 136,
+      "rank": 134,
       "featured": false
     },
     {
@@ -3980,7 +3923,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 137,
+      "rank": 135,
       "featured": false
     },
     {
@@ -4009,7 +3952,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 138,
+      "rank": 136,
       "featured": false
     },
     {
@@ -4038,7 +3981,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 139,
+      "rank": 137,
       "featured": false
     },
     {
@@ -4067,7 +4010,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 140,
+      "rank": 138,
       "featured": false
     },
     {
@@ -4096,7 +4039,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 141,
+      "rank": 139,
       "featured": false
     },
     {
@@ -4125,7 +4068,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 142,
+      "rank": 140,
       "featured": false
     },
     {
@@ -4154,7 +4097,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 143,
+      "rank": 141,
       "featured": false
     },
     {
@@ -4183,7 +4126,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 144,
+      "rank": 142,
       "featured": false
     },
     {
@@ -4212,7 +4155,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 145,
+      "rank": 143,
       "featured": false
     },
     {
@@ -4241,7 +4184,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 146,
+      "rank": 144,
       "featured": false
     },
     {
@@ -4270,7 +4213,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 147,
+      "rank": 145,
       "featured": false
     },
     {
@@ -4299,7 +4242,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 148,
+      "rank": 146,
       "featured": false
     },
     {
@@ -4328,7 +4271,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 149,
+      "rank": 147,
       "featured": false
     },
     {
@@ -4357,7 +4300,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 150,
+      "rank": 148,
       "featured": false
     },
     {
@@ -4386,7 +4329,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 151,
+      "rank": 149,
       "featured": false
     },
     {
@@ -4415,7 +4358,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 152,
+      "rank": 150,
       "featured": false
     },
     {
@@ -4444,7 +4387,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 153,
+      "rank": 151,
       "featured": false
     },
     {
@@ -4473,7 +4416,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 154,
+      "rank": 152,
       "featured": false
     },
     {
@@ -4502,7 +4445,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 155,
+      "rank": 153,
       "featured": false
     },
     {
@@ -4531,7 +4474,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 156,
+      "rank": 154,
       "featured": false
     },
     {
@@ -4560,7 +4503,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 157,
+      "rank": 155,
       "featured": false
     },
     {
@@ -4589,7 +4532,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 158,
+      "rank": 156,
       "featured": false
     },
     {
@@ -4618,7 +4561,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 159,
+      "rank": 157,
       "featured": false
     },
     {
@@ -4647,7 +4590,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 160,
+      "rank": 158,
       "featured": false
     },
     {
@@ -4676,7 +4619,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 161,
+      "rank": 159,
       "featured": false
     },
     {
@@ -4705,7 +4648,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 162,
+      "rank": 160,
       "featured": false
     },
     {
@@ -4734,7 +4677,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 163,
+      "rank": 161,
       "featured": false
     },
     {
@@ -4763,7 +4706,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 164,
+      "rank": 162,
       "featured": false
     },
     {
@@ -4792,7 +4735,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 165,
+      "rank": 163,
       "featured": false
     },
     {
@@ -4821,7 +4764,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 166,
+      "rank": 164,
       "featured": false
     },
     {
@@ -4850,7 +4793,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 167,
+      "rank": 165,
       "featured": false
     },
     {
@@ -4879,7 +4822,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 168,
+      "rank": 166,
       "featured": false
     },
     {
@@ -4908,7 +4851,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 169,
+      "rank": 167,
       "featured": false
     },
     {
@@ -4937,7 +4880,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 170,
+      "rank": 168,
       "featured": false
     },
     {
@@ -4966,7 +4909,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 171,
+      "rank": 169,
       "featured": false
     },
     {
@@ -4995,7 +4938,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 172,
+      "rank": 170,
       "featured": false
     },
     {
@@ -5024,7 +4967,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 173,
+      "rank": 171,
       "featured": false
     },
     {
@@ -5053,7 +4996,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 174,
+      "rank": 172,
       "featured": false
     },
     {
@@ -5082,7 +5025,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 175,
+      "rank": 173,
       "featured": false
     },
     {
@@ -5111,7 +5054,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 176,
+      "rank": 174,
       "featured": false
     },
     {
@@ -5140,7 +5083,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 177,
+      "rank": 175,
       "featured": false
     },
     {
@@ -5169,7 +5112,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 178,
+      "rank": 176,
       "featured": false
     },
     {
@@ -5198,7 +5141,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 179,
+      "rank": 177,
       "featured": false
     },
     {
@@ -5227,7 +5170,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 180,
+      "rank": 178,
       "featured": false
     },
     {
@@ -5256,7 +5199,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 181,
+      "rank": 179,
       "featured": false
     },
     {
@@ -5285,7 +5228,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 182,
+      "rank": 180,
       "featured": false
     },
     {
@@ -5314,7 +5257,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 183,
+      "rank": 181,
       "featured": false
     },
     {
@@ -5343,7 +5286,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 184,
+      "rank": 182,
       "featured": false
     },
     {
@@ -5372,7 +5315,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 185,
+      "rank": 183,
       "featured": false
     },
     {
@@ -5401,7 +5344,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 186,
+      "rank": 184,
       "featured": false
     },
     {
@@ -5430,7 +5373,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 187,
+      "rank": 185,
       "featured": false
     },
     {
@@ -5459,7 +5402,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 188,
+      "rank": 186,
       "featured": false
     },
     {
@@ -5488,7 +5431,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 189,
+      "rank": 187,
       "featured": false
     },
     {
@@ -5517,7 +5460,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 190,
+      "rank": 188,
       "featured": false
     },
     {
@@ -5546,7 +5489,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 191,
+      "rank": 189,
       "featured": false
     },
     {
@@ -5575,7 +5518,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 192,
+      "rank": 190,
       "featured": false
     },
     {
@@ -5604,7 +5547,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 193,
+      "rank": 191,
       "featured": false
     },
     {
@@ -5633,7 +5576,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 194,
+      "rank": 192,
       "featured": false
     },
     {
@@ -5662,7 +5605,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 195,
+      "rank": 193,
       "featured": false
     },
     {
@@ -5691,7 +5634,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 196,
+      "rank": 194,
       "featured": false
     },
     {
@@ -5720,7 +5663,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 197,
+      "rank": 195,
       "featured": false
     },
     {
@@ -5749,7 +5692,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 198,
+      "rank": 196,
       "featured": false
     },
     {
@@ -5778,7 +5721,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 199,
+      "rank": 197,
       "featured": false
     },
     {
@@ -5807,7 +5750,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 200,
+      "rank": 198,
       "featured": false
     },
     {
@@ -5836,7 +5779,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 201,
+      "rank": 199,
       "featured": false
     },
     {
@@ -5865,7 +5808,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 202,
+      "rank": 200,
       "featured": false
     },
     {
@@ -5894,7 +5837,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 15% والسعرين المنشورين بيدّوا 17.1%",
-      "rank": 203,
+      "rank": 201,
       "featured": false
     },
     {
@@ -5923,7 +5866,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 204,
+      "rank": 202,
       "featured": false
     },
     {
@@ -5952,7 +5895,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 205,
+      "rank": 203,
       "featured": false
     },
     {
@@ -5981,7 +5924,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 206,
+      "rank": 204,
       "featured": false
     },
     {
@@ -6010,7 +5953,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 207,
+      "rank": 205,
       "featured": false
     },
     {
@@ -6039,7 +5982,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 208,
+      "rank": 206,
       "featured": false
     },
     {
@@ -6068,7 +6011,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 209,
+      "rank": 207,
       "featured": false
     },
     {
@@ -6097,7 +6040,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 210,
+      "rank": 208,
       "featured": false
     },
     {
@@ -6126,7 +6069,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 211,
+      "rank": 209,
       "featured": false
     },
     {
@@ -6155,7 +6098,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 212,
+      "rank": 210,
       "featured": false
     },
     {
@@ -6184,7 +6127,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 213,
+      "rank": 211,
       "featured": false
     },
     {
@@ -6213,7 +6156,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 214,
+      "rank": 212,
       "featured": false
     },
     {
@@ -6242,7 +6185,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 215,
+      "rank": 213,
       "featured": false
     },
     {
@@ -6271,7 +6214,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 216,
+      "rank": 214,
       "featured": false
     },
     {
@@ -6300,7 +6243,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 217,
+      "rank": 215,
       "featured": false
     },
     {
@@ -6329,7 +6272,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 218,
+      "rank": 216,
       "featured": false
     },
     {
@@ -6358,7 +6301,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 15% والسعرين المنشورين بيدّوا 17%",
-      "rank": 219,
+      "rank": 217,
       "featured": false
     },
     {
@@ -6387,7 +6330,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 220,
+      "rank": 218,
       "featured": false
     },
     {
@@ -6416,7 +6359,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 221,
+      "rank": 219,
       "featured": false
     },
     {
@@ -6445,7 +6388,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 222,
+      "rank": 220,
       "featured": false
     },
     {
@@ -6474,7 +6417,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 223,
+      "rank": 221,
       "featured": false
     },
     {
@@ -6503,7 +6446,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 224,
+      "rank": 222,
       "featured": false
     },
     {
@@ -6532,7 +6475,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 225,
+      "rank": 223,
       "featured": false
     },
     {
@@ -6561,7 +6504,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 226,
+      "rank": 224,
       "featured": false
     },
     {
@@ -6590,7 +6533,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 227,
+      "rank": 225,
       "featured": false
     },
     {
@@ -6619,7 +6562,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 228,
+      "rank": 226,
       "featured": false
     },
     {
@@ -6648,7 +6591,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 229,
+      "rank": 227,
       "featured": false
     },
     {
@@ -6677,7 +6620,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 230,
+      "rank": 228,
       "featured": false
     },
     {
@@ -6706,7 +6649,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 231,
+      "rank": 229,
       "featured": false
     },
     {
@@ -6735,7 +6678,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 232,
+      "rank": 230,
       "featured": false
     },
     {
@@ -6764,7 +6707,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 233,
+      "rank": 231,
       "featured": false
     },
     {
@@ -6793,7 +6736,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 234,
+      "rank": 232,
       "featured": false
     },
     {
@@ -6822,7 +6765,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 235,
+      "rank": 233,
       "featured": false
     },
     {
@@ -6851,7 +6794,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 236,
+      "rank": 234,
       "featured": false
     },
     {
@@ -6880,7 +6823,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 237,
+      "rank": 235,
       "featured": false
     },
     {
@@ -6909,7 +6852,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 238,
+      "rank": 236,
       "featured": false
     },
     {
@@ -6938,7 +6881,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 239,
+      "rank": 237,
       "featured": false
     },
     {
@@ -6967,7 +6910,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 240,
+      "rank": 238,
       "featured": false
     },
     {
@@ -6996,7 +6939,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 241,
+      "rank": 239,
       "featured": false
     },
     {
@@ -7025,7 +6968,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 242,
+      "rank": 240,
       "featured": false
     },
     {
@@ -7054,7 +6997,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 243,
+      "rank": 241,
       "featured": false
     },
     {
@@ -7083,7 +7026,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 244,
+      "rank": 242,
       "featured": false
     },
     {
@@ -7112,7 +7055,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 245,
+      "rank": 243,
       "featured": false
     },
     {
@@ -7141,7 +7084,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 246,
+      "rank": 244,
       "featured": false
     },
     {
@@ -7170,7 +7113,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 247,
+      "rank": 245,
       "featured": false
     },
     {
@@ -7199,7 +7142,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 248,
+      "rank": 246,
       "featured": false
     },
     {
@@ -7228,7 +7171,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 249,
+      "rank": 247,
       "featured": false
     },
     {
@@ -7257,7 +7200,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 250,
+      "rank": 248,
       "featured": false
     },
     {
@@ -7286,7 +7229,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 251,
+      "rank": 249,
       "featured": false
     },
     {
@@ -7315,7 +7258,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 252,
+      "rank": 250,
       "featured": false
     },
     {
@@ -7344,7 +7287,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 253,
+      "rank": 251,
       "featured": false
     },
     {
@@ -7373,7 +7316,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 254,
+      "rank": 252,
       "featured": false
     },
     {
@@ -7402,7 +7345,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 255,
+      "rank": 253,
       "featured": false
     },
     {
@@ -7431,7 +7374,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 256,
+      "rank": 254,
       "featured": false
     },
     {
@@ -7460,7 +7403,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 257,
+      "rank": 255,
       "featured": false
     },
     {
@@ -7489,7 +7432,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 258,
+      "rank": 256,
       "featured": false
     },
     {
@@ -7518,7 +7461,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 259,
+      "rank": 257,
       "featured": false
     },
     {
@@ -7547,7 +7490,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 260,
+      "rank": 258,
       "featured": false
     },
     {
@@ -7576,7 +7519,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 261,
+      "rank": 259,
       "featured": false
     },
     {
@@ -7605,7 +7548,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 262,
+      "rank": 260,
       "featured": false
     },
     {
@@ -7634,7 +7577,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 263,
+      "rank": 261,
       "featured": false
     },
     {
@@ -7663,7 +7606,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 264,
+      "rank": 262,
       "featured": false
     },
     {
@@ -7692,7 +7635,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 265,
+      "rank": 263,
       "featured": false
     },
     {
@@ -7721,7 +7664,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 266,
+      "rank": 264,
       "featured": false
     },
     {
@@ -7750,7 +7693,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 267,
+      "rank": 265,
       "featured": false
     },
     {
@@ -7779,7 +7722,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 268,
+      "rank": 266,
       "featured": false
     },
     {
@@ -7808,7 +7751,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 269,
+      "rank": 267,
       "featured": false
     },
     {
@@ -7837,7 +7780,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 270,
+      "rank": 268,
       "featured": false
     },
     {
@@ -7866,7 +7809,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 271,
+      "rank": 269,
       "featured": false
     },
     {
@@ -7895,7 +7838,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 272,
+      "rank": 270,
       "featured": false
     },
     {
@@ -7924,7 +7867,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 273,
+      "rank": 271,
       "featured": false
     },
     {
@@ -7953,7 +7896,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 274,
+      "rank": 272,
       "featured": false
     },
     {
@@ -7982,7 +7925,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 10% والسعرين المنشورين بيدّوا 15.4%",
-      "rank": 275,
+      "rank": 273,
       "featured": false
     },
     {
@@ -8011,7 +7954,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 276,
+      "rank": 274,
       "featured": false
     },
     {
@@ -8040,7 +7983,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 277,
+      "rank": 275,
       "featured": false
     },
     {
@@ -8069,7 +8012,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 278,
+      "rank": 276,
       "featured": false
     },
     {
@@ -8098,7 +8041,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 279,
+      "rank": 277,
       "featured": false
     },
     {
@@ -8127,7 +8070,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 280,
+      "rank": 278,
       "featured": false
     },
     {
@@ -8156,7 +8099,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 281,
+      "rank": 279,
       "featured": false
     },
     {
@@ -8185,7 +8128,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 282,
+      "rank": 280,
       "featured": false
     },
     {
@@ -8214,7 +8157,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 283,
+      "rank": 281,
       "featured": false
     },
     {
@@ -8243,7 +8186,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 284,
+      "rank": 282,
       "featured": false
     },
     {
@@ -8272,7 +8215,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 285,
+      "rank": 283,
       "featured": false
     },
     {
@@ -8301,7 +8244,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 286,
+      "rank": 284,
       "featured": false
     },
     {
@@ -8330,7 +8273,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 287,
+      "rank": 285,
       "featured": false
     },
     {
@@ -8359,7 +8302,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 288,
+      "rank": 286,
       "featured": false
     },
     {
@@ -8388,7 +8331,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 289,
+      "rank": 287,
       "featured": false
     },
     {
@@ -8417,7 +8360,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 290,
+      "rank": 288,
       "featured": false
     },
     {
@@ -8446,7 +8389,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 291,
+      "rank": 289,
       "featured": false
     },
     {
@@ -8475,7 +8418,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 292,
+      "rank": 290,
       "featured": false
     },
     {
@@ -8504,7 +8447,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 293,
+      "rank": 291,
       "featured": false
     },
     {
@@ -8533,7 +8476,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 294,
+      "rank": 292,
       "featured": false
     },
     {
@@ -8562,7 +8505,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 295,
+      "rank": 293,
       "featured": false
     },
     {
@@ -8591,7 +8534,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 70% والسعرين المنشورين بيدّوا 15%",
-      "rank": 296,
+      "rank": 294,
       "featured": false
     },
     {
@@ -8620,7 +8563,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 297,
+      "rank": 295,
       "featured": false
     },
     {
@@ -8649,7 +8592,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 298,
+      "rank": 296,
       "featured": false
     },
     {
@@ -8678,7 +8621,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 299,
+      "rank": 297,
       "featured": false
     },
     {
@@ -8707,7 +8650,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 300,
+      "rank": 298,
       "featured": false
     },
     {
@@ -8736,7 +8679,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 301,
+      "rank": 299,
       "featured": false
     },
     {
@@ -8765,7 +8708,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 302,
+      "rank": 300,
       "featured": false
     },
     {
@@ -8794,7 +8737,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 303,
+      "rank": 301,
       "featured": false
     },
     {
@@ -8823,7 +8766,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 304,
+      "rank": 302,
       "featured": false
     },
     {
@@ -8852,7 +8795,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 305,
+      "rank": 303,
       "featured": false
     },
     {
@@ -8881,7 +8824,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 306,
+      "rank": 304,
       "featured": false
     },
     {
@@ -8910,7 +8853,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 307,
+      "rank": 305,
       "featured": false
     },
     {
@@ -8939,7 +8882,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 308,
+      "rank": 306,
       "featured": false
     },
     {
@@ -8968,7 +8911,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 309,
+      "rank": 307,
       "featured": false
     },
     {
@@ -8997,7 +8940,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 310,
+      "rank": 308,
       "featured": false
     },
     {
@@ -9026,7 +8969,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 311,
+      "rank": 309,
       "featured": false
     },
     {
@@ -9055,7 +8998,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 312,
+      "rank": 310,
       "featured": false
     },
     {
@@ -9084,7 +9027,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 313,
+      "rank": 311,
       "featured": false
     },
     {
@@ -9113,7 +9056,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 314,
+      "rank": 312,
       "featured": false
     },
     {
@@ -9142,7 +9085,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 315,
+      "rank": 313,
       "featured": false
     },
     {
@@ -9171,7 +9114,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 316,
+      "rank": 314,
       "featured": false
     },
     {
@@ -9200,7 +9143,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 317,
+      "rank": 315,
       "featured": false
     },
     {
@@ -9229,7 +9172,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 318,
+      "rank": 316,
       "featured": false
     },
     {
@@ -9258,7 +9201,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 319,
+      "rank": 317,
       "featured": false
     },
     {
@@ -9287,7 +9230,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 320,
+      "rank": 318,
       "featured": false
     },
     {
@@ -9316,7 +9259,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 321,
+      "rank": 319,
       "featured": false
     },
     {
@@ -9345,7 +9288,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 322,
+      "rank": 320,
       "featured": false
     },
     {
@@ -9374,7 +9317,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 323,
+      "rank": 321,
       "featured": false
     },
     {
@@ -9403,7 +9346,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 70% والسعرين المنشورين بيدّوا 13.3%",
-      "rank": 324,
+      "rank": 322,
       "featured": false
     },
     {
@@ -9432,7 +9375,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 325,
+      "rank": 323,
       "featured": false
     },
     {
@@ -9461,7 +9404,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 326,
+      "rank": 324,
       "featured": false
     },
     {
@@ -9490,7 +9433,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 327,
+      "rank": 325,
       "featured": false
     },
     {
@@ -9519,7 +9462,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 328,
+      "rank": 326,
       "featured": false
     },
     {
@@ -9548,7 +9491,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 329,
+      "rank": 327,
       "featured": false
     },
     {
@@ -9577,7 +9520,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 330,
+      "rank": 328,
       "featured": false
     },
     {
@@ -9606,7 +9549,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 331,
+      "rank": 329,
       "featured": false
     },
     {
@@ -9635,7 +9578,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 332,
+      "rank": 330,
       "featured": false
     },
     {
@@ -9664,7 +9607,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 333,
+      "rank": 331,
       "featured": false
     },
     {
@@ -9693,7 +9636,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 334,
+      "rank": 332,
       "featured": false
     },
     {
@@ -9722,7 +9665,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 335,
+      "rank": 333,
       "featured": false
     },
     {
@@ -9751,7 +9694,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 336,
+      "rank": 334,
       "featured": false
     },
     {
@@ -9780,7 +9723,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 337,
+      "rank": 335,
       "featured": false
     },
     {
@@ -9809,7 +9752,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 338,
+      "rank": 336,
       "featured": false
     },
     {
@@ -9838,7 +9781,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 339,
+      "rank": 337,
       "featured": false
     },
     {
@@ -9867,7 +9810,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 340,
+      "rank": 338,
       "featured": false
     },
     {
@@ -9896,7 +9839,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 341,
+      "rank": 339,
       "featured": false
     },
     {
@@ -9925,7 +9868,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 342,
+      "rank": 340,
       "featured": false
     },
     {
@@ -9954,7 +9897,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 343,
+      "rank": 341,
       "featured": false
     },
     {
@@ -9983,7 +9926,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 344,
+      "rank": 342,
       "featured": false
     },
     {
@@ -10012,7 +9955,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 15% والسعرين المنشورين بيدّوا 12%",
-      "rank": 345,
+      "rank": 343,
       "featured": false
     },
     {
@@ -10041,7 +9984,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 346,
+      "rank": 344,
       "featured": false
     },
     {
@@ -10070,7 +10013,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 347,
+      "rank": 345,
       "featured": false
     },
     {
@@ -10099,7 +10042,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 348,
+      "rank": 346,
       "featured": false
     },
     {
@@ -10128,7 +10071,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 349,
+      "rank": 347,
       "featured": false
     },
     {
@@ -10157,7 +10100,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 350,
+      "rank": 348,
       "featured": false
     },
     {
@@ -10186,7 +10129,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 351,
+      "rank": 349,
       "featured": false
     },
     {
@@ -10215,7 +10158,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 352,
+      "rank": 350,
       "featured": false
     },
     {
@@ -10244,7 +10187,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 353,
+      "rank": 351,
       "featured": false
     },
     {
@@ -10273,7 +10216,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 354,
+      "rank": 352,
       "featured": false
     },
     {
@@ -10302,7 +10245,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 355,
+      "rank": 353,
       "featured": false
     },
     {
@@ -10331,7 +10274,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 356,
+      "rank": 354,
       "featured": false
     },
     {
@@ -10360,7 +10303,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 357,
+      "rank": 355,
       "featured": false
     },
     {
@@ -10389,7 +10332,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 358,
+      "rank": 356,
       "featured": false
     },
     {
@@ -10418,7 +10361,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 359,
+      "rank": 357,
       "featured": false
     },
     {
@@ -10447,7 +10390,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 360,
+      "rank": 358,
       "featured": false
     },
     {
@@ -10476,7 +10419,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 361,
+      "rank": 359,
       "featured": false
     },
     {
@@ -10505,7 +10448,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 362,
+      "rank": 360,
       "featured": false
     },
     {
@@ -10534,7 +10477,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 363,
+      "rank": 361,
       "featured": false
     },
     {
@@ -10563,7 +10506,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 364,
+      "rank": 362,
       "featured": false
     },
     {
@@ -10592,7 +10535,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 365,
+      "rank": 363,
       "featured": false
     },
     {
@@ -10621,7 +10564,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 366,
+      "rank": 364,
       "featured": false
     },
     {
@@ -10650,7 +10593,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 367,
+      "rank": 365,
       "featured": false
     },
     {
@@ -10679,7 +10622,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 368,
+      "rank": 366,
       "featured": false
     },
     {
@@ -10708,7 +10651,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 369,
+      "rank": 367,
       "featured": false
     },
     {
@@ -10737,7 +10680,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 370,
+      "rank": 368,
       "featured": false
     },
     {
@@ -10766,7 +10709,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 371,
+      "rank": 369,
       "featured": false
     },
     {
@@ -10795,7 +10738,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 372,
+      "rank": 370,
       "featured": false
     },
     {
@@ -10824,7 +10767,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 373,
+      "rank": 371,
       "featured": false
     },
     {
@@ -10853,7 +10796,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 374,
+      "rank": 372,
       "featured": false
     },
     {
@@ -10882,7 +10825,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 375,
+      "rank": 373,
       "featured": false
     },
     {
@@ -10911,7 +10854,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 376,
+      "rank": 374,
       "featured": false
     },
     {
@@ -10940,7 +10883,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 377,
+      "rank": 375,
       "featured": false
     },
     {
@@ -10969,7 +10912,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 378,
+      "rank": 376,
       "featured": false
     },
     {
@@ -10998,7 +10941,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 379,
+      "rank": 377,
       "featured": false
     },
     {
@@ -11027,7 +10970,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 380,
+      "rank": 378,
       "featured": false
     },
     {
@@ -11056,7 +10999,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 381,
+      "rank": 379,
       "featured": false
     },
     {
@@ -11085,7 +11028,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 382,
+      "rank": 380,
       "featured": false
     },
     {
@@ -11114,7 +11057,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 383,
+      "rank": 381,
       "featured": false
     },
     {
@@ -11143,7 +11086,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 384,
+      "rank": 382,
       "featured": false
     },
     {
@@ -11172,7 +11115,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 385,
+      "rank": 383,
       "featured": false
     },
     {
@@ -11201,7 +11144,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 386,
+      "rank": 384,
       "featured": false
     },
     {
@@ -11230,7 +11173,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 387,
+      "rank": 385,
       "featured": false
     },
     {
@@ -11259,7 +11202,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 388,
+      "rank": 386,
       "featured": false
     },
     {
@@ -11288,7 +11231,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 389,
+      "rank": 387,
       "featured": false
     },
     {
@@ -11317,7 +11260,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 390,
+      "rank": 388,
       "featured": false
     },
     {
@@ -11346,7 +11289,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 391,
+      "rank": 389,
       "featured": false
     },
     {
@@ -11375,7 +11318,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 392,
+      "rank": 390,
       "featured": false
     },
     {
@@ -11404,7 +11347,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 393,
+      "rank": 391,
       "featured": false
     },
     {
@@ -11433,7 +11376,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 394,
+      "rank": 392,
       "featured": false
     },
     {
@@ -11462,7 +11405,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 395,
+      "rank": 393,
       "featured": false
     },
     {
@@ -11491,7 +11434,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 396,
+      "rank": 394,
       "featured": false
     },
     {
@@ -11520,7 +11463,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 397,
+      "rank": 395,
       "featured": false
     },
     {
@@ -11549,7 +11492,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 398,
+      "rank": 396,
       "featured": false
     },
     {
@@ -11578,7 +11521,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 399,
+      "rank": 397,
       "featured": false
     },
     {
@@ -11607,7 +11550,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 400,
+      "rank": 398,
       "featured": false
     },
     {
@@ -11636,7 +11579,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 401,
+      "rank": 399,
       "featured": false
     },
     {
@@ -11665,7 +11608,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 402,
+      "rank": 400,
       "featured": false
     },
     {
@@ -11694,7 +11637,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 403,
+      "rank": 401,
       "featured": false
     },
     {
@@ -11723,7 +11666,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 404,
+      "rank": 402,
       "featured": false
     },
     {
@@ -11752,7 +11695,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 405,
+      "rank": 403,
       "featured": false
     },
     {
@@ -11781,7 +11724,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 406,
+      "rank": 404,
       "featured": false
     },
     {
@@ -11810,7 +11753,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 407,
+      "rank": 405,
       "featured": false
     },
     {
@@ -11839,7 +11782,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 408,
+      "rank": 406,
       "featured": false
     },
     {
@@ -11868,7 +11811,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 409,
+      "rank": 407,
       "featured": false
     },
     {
@@ -11897,7 +11840,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 410,
+      "rank": 408,
       "featured": false
     },
     {
@@ -11926,7 +11869,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 411,
+      "rank": 409,
       "featured": false
     },
     {
@@ -11955,7 +11898,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 412,
+      "rank": 410,
       "featured": false
     },
     {
@@ -11984,7 +11927,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 413,
+      "rank": 411,
       "featured": false
     },
     {
@@ -12013,7 +11956,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 414,
+      "rank": 412,
       "featured": false
     },
     {
@@ -12042,7 +11985,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 415,
+      "rank": 413,
       "featured": false
     },
     {
@@ -12071,7 +12014,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 416,
+      "rank": 414,
       "featured": false
     },
     {
@@ -12100,7 +12043,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 417,
+      "rank": 415,
       "featured": false
     },
     {
@@ -12129,7 +12072,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 418,
+      "rank": 416,
       "featured": false
     },
     {
@@ -12158,7 +12101,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 419,
+      "rank": 417,
       "featured": false
     },
     {
@@ -12187,7 +12130,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 420,
+      "rank": 418,
       "featured": false
     },
     {
@@ -12216,7 +12159,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 421,
+      "rank": 419,
       "featured": false
     },
     {
@@ -12245,7 +12188,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 422,
+      "rank": 420,
       "featured": false
     },
     {
@@ -12274,7 +12217,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 423,
+      "rank": 421,
       "featured": false
     },
     {
@@ -12303,7 +12246,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 15% والسعرين المنشورين بيدّوا 10%",
-      "rank": 424,
+      "rank": 422,
       "featured": false
     },
     {
@@ -12332,7 +12275,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 425,
+      "rank": 423,
       "featured": false
     },
     {
@@ -12361,7 +12304,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 426,
+      "rank": 424,
       "featured": false
     },
     {
@@ -12390,7 +12333,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 427,
+      "rank": 425,
       "featured": false
     },
     {
@@ -12419,7 +12362,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 428,
+      "rank": 426,
       "featured": false
     },
     {
@@ -12448,7 +12391,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 429,
+      "rank": 427,
       "featured": false
     },
     {
@@ -12477,7 +12420,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 430,
+      "rank": 428,
       "featured": false
     },
     {
@@ -12506,7 +12449,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 431,
+      "rank": 429,
       "featured": false
     },
     {
@@ -12535,7 +12478,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 432,
+      "rank": 430,
       "featured": false
     },
     {
@@ -12564,7 +12507,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 433,
+      "rank": 431,
       "featured": false
     },
     {
@@ -12593,7 +12536,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 434,
+      "rank": 432,
       "featured": false
     },
     {
@@ -12622,7 +12565,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 435,
+      "rank": 433,
       "featured": false
     },
     {
@@ -12651,7 +12594,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 436,
+      "rank": 434,
       "featured": false
     },
     {
@@ -12680,7 +12623,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 437,
+      "rank": 435,
       "featured": false
     },
     {
@@ -12709,7 +12652,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 438,
+      "rank": 436,
       "featured": false
     },
     {
@@ -12738,7 +12681,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 439,
+      "rank": 437,
       "featured": false
     },
     {
@@ -12767,7 +12710,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 440,
+      "rank": 438,
       "featured": false
     },
     {
@@ -12796,7 +12739,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 441,
+      "rank": 439,
       "featured": false
     },
     {
@@ -12825,7 +12768,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 10% والسعرين المنشورين بيدّوا 8.3%",
-      "rank": 442,
+      "rank": 440,
       "featured": false
     },
     {
@@ -12854,7 +12797,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 443,
+      "rank": 441,
       "featured": false
     },
     {
@@ -12883,7 +12826,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 444,
+      "rank": 442,
       "featured": false
     },
     {
@@ -12912,7 +12855,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 445,
+      "rank": 443,
       "featured": false
     },
     {
@@ -12941,7 +12884,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 446,
+      "rank": 444,
       "featured": false
     },
     {
@@ -12970,7 +12913,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 447,
+      "rank": 445,
       "featured": false
     },
     {
@@ -12999,7 +12942,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 448,
+      "rank": 446,
       "featured": false
     },
     {
@@ -13028,7 +12971,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 449,
+      "rank": 447,
       "featured": false
     },
     {
@@ -13057,7 +13000,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 450,
+      "rank": 448,
       "featured": false
     },
     {
@@ -13086,7 +13029,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 451,
+      "rank": 449,
       "featured": false
     },
     {
@@ -13115,7 +13058,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 452,
+      "rank": 450,
       "featured": false
     },
     {
@@ -13144,7 +13087,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 453,
+      "rank": 451,
       "featured": false
     },
     {
@@ -13173,7 +13116,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 454,
+      "rank": 452,
       "featured": false
     },
     {
@@ -13202,7 +13145,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 455,
+      "rank": 453,
       "featured": false
     },
     {
@@ -13231,7 +13174,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 456,
+      "rank": 454,
       "featured": false
     },
     {
@@ -13260,7 +13203,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 457,
+      "rank": 455,
       "featured": false
     },
     {
@@ -13289,7 +13232,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 458,
+      "rank": 456,
       "featured": false
     },
     {
@@ -13318,7 +13261,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 459,
+      "rank": 457,
       "featured": false
     },
     {
@@ -13347,7 +13290,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 460,
+      "rank": 458,
       "featured": false
     },
     {
@@ -13376,7 +13319,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 461,
+      "rank": 459,
       "featured": false
     },
     {
@@ -13405,7 +13348,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 462,
+      "rank": 460,
       "featured": false
     },
     {
@@ -13434,7 +13377,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 463,
+      "rank": 461,
       "featured": false
     },
     {
@@ -13463,7 +13406,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 464,
+      "rank": 462,
       "featured": false
     },
     {
@@ -13492,7 +13435,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 465,
+      "rank": 463,
       "featured": false
     },
     {
@@ -13521,7 +13464,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 466,
+      "rank": 464,
       "featured": false
     },
     {
@@ -13550,7 +13493,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 467,
+      "rank": 465,
       "featured": false
     },
     {
@@ -13579,7 +13522,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 468,
+      "rank": 466,
       "featured": false
     },
     {
@@ -13608,7 +13551,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 469,
+      "rank": 467,
       "featured": false
     },
     {
@@ -13637,7 +13580,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 470,
+      "rank": 468,
       "featured": false
     },
     {
@@ -13666,7 +13609,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 471,
+      "rank": 469,
       "featured": false
     },
     {
@@ -13695,7 +13638,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 472,
+      "rank": 470,
       "featured": false
     },
     {
@@ -13724,7 +13667,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 473,
+      "rank": 471,
       "featured": false
     },
     {
@@ -13753,7 +13696,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 474,
+      "rank": 472,
       "featured": false
     },
     {
@@ -13782,7 +13725,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 475,
+      "rank": 473,
       "featured": false
     },
     {
@@ -13811,7 +13754,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 476,
+      "rank": 474,
       "featured": false
     },
     {
@@ -13840,7 +13783,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 477,
+      "rank": 475,
       "featured": false
     },
     {
@@ -13869,7 +13812,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 478,
+      "rank": 476,
       "featured": false
     },
     {
@@ -13898,7 +13841,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 479,
+      "rank": 477,
       "featured": false
     },
     {
@@ -13927,7 +13870,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 480,
+      "rank": 478,
       "featured": false
     },
     {
@@ -13956,7 +13899,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 481,
+      "rank": 479,
       "featured": false
     },
     {
@@ -13985,7 +13928,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 482,
+      "rank": 480,
       "featured": false
     },
     {
@@ -14014,7 +13957,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 483,
+      "rank": 481,
       "featured": false
     },
     {
@@ -14043,7 +13986,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 484,
+      "rank": 482,
       "featured": false
     },
     {
@@ -14072,7 +14015,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 485,
+      "rank": 483,
       "featured": false
     },
     {
@@ -14101,7 +14044,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 486,
+      "rank": 484,
       "featured": false
     },
     {
@@ -14130,7 +14073,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 487,
+      "rank": 485,
       "featured": false
     },
     {
@@ -14159,7 +14102,7 @@
       "as_of": "2026-12-31T18:28:29+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 488,
+      "rank": 486,
       "featured": false
     },
     {
@@ -14188,7 +14131,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 489,
+      "rank": 487,
       "featured": false
     },
     {
@@ -14217,7 +14160,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 490,
+      "rank": 488,
       "featured": false
     },
     {
@@ -14246,7 +14189,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 491,
+      "rank": 489,
       "featured": false
     },
     {
@@ -14275,7 +14218,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 492,
+      "rank": 490,
       "featured": false
     },
     {
@@ -14304,7 +14247,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 493,
+      "rank": 491,
       "featured": false
     },
     {
@@ -14333,7 +14276,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 494,
+      "rank": 492,
       "featured": false
     },
     {
@@ -14362,7 +14305,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 495,
+      "rank": 493,
       "featured": false
     },
     {
@@ -14391,7 +14334,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 496,
+      "rank": 494,
       "featured": false
     },
     {
@@ -14420,7 +14363,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 497,
+      "rank": 495,
       "featured": false
     },
     {
@@ -14449,7 +14392,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 498,
+      "rank": 496,
       "featured": false
     },
     {
@@ -14478,7 +14421,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 499,
+      "rank": 497,
       "featured": false
     },
     {
@@ -14507,7 +14450,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 500,
+      "rank": 498,
       "featured": false
     },
     {
@@ -14536,7 +14479,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 501,
+      "rank": 499,
       "featured": false
     },
     {
@@ -14565,7 +14508,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 502,
+      "rank": 500,
       "featured": false
     },
     {
@@ -14594,7 +14537,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 503,
+      "rank": 501,
       "featured": false
     },
     {
@@ -14623,7 +14566,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 504,
+      "rank": 502,
       "featured": false
     },
     {
@@ -14652,7 +14595,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 505,
+      "rank": 503,
       "featured": false
     },
     {
@@ -14681,7 +14624,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 506,
+      "rank": 504,
       "featured": false
     },
     {
@@ -14710,7 +14653,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 507,
+      "rank": 505,
       "featured": false
     },
     {
@@ -14739,7 +14682,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 508,
+      "rank": 506,
       "featured": false
     },
     {
@@ -14768,7 +14711,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 509,
+      "rank": 507,
       "featured": false
     },
     {
@@ -14797,7 +14740,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 510,
+      "rank": 508,
       "featured": false
     },
     {
@@ -14826,7 +14769,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 511,
+      "rank": 509,
       "featured": false
     },
     {
@@ -14855,7 +14798,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 512,
+      "rank": 510,
       "featured": false
     },
     {
@@ -14884,7 +14827,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 513,
+      "rank": 511,
       "featured": false
     },
     {
@@ -14913,7 +14856,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 514,
+      "rank": 512,
       "featured": false
     },
     {
@@ -14942,7 +14885,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 515,
+      "rank": 513,
       "featured": false
     },
     {
@@ -14971,7 +14914,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 516,
+      "rank": 514,
       "featured": false
     },
     {
@@ -15000,7 +14943,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 517,
+      "rank": 515,
       "featured": false
     },
     {
@@ -15029,7 +14972,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 518,
+      "rank": 516,
       "featured": false
     }
   ]

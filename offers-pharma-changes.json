@@ -3,7 +3,7 @@
   "as_of": "2026-12-31T23:28:42+02:00",
   "prev_as_of": "2026-12-31T18:28:29+02:00",
   "added_count": 222,
-  "removed_count": 0,
+  "removed_count": 2,
   "price_changed_count": 7,
   "added": [
     {
@@ -2005,7 +2005,44 @@
       "new_to_site": true
     }
   ],
-  "removed": [],
+  "removed": [
+    {
+      "id": "of-76754537eb",
+      "chain": "صيدليات الدواء",
+      "product_name": "بيوتى تايم، فرشاة مسحوق تجميل، إحترافية - 1 قطعة",
+      "price_after": 1.0,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "price_reverted",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/502699/beautytime-powder-brush-professional-1-pc",
+        "checked_at": "2026-12-31T23:29:00+02:00",
+        "page_price": 77.05,
+        "page_original": null,
+        "note": "صفحة المنتج فيها سعر واحد ٧٧٫٠٥ ر.س بدون سعر قبل — الكارت في صفحة العروض كان بيقول ١ ر.س"
+      }
+    },
+    {
+      "id": "of-6e47fa16dc",
+      "chain": "صيدليات الدواء",
+      "product_name": "بيوتى تايم، فرشاة بلاشر قابلة للسحب BT244 - قطعة واحدة",
+      "price_after": 1.0,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "price_reverted",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/505112/beauty-time-retractable-blusher-brush-applicator-bt244-1pc",
+        "checked_at": "2026-12-31T23:29:00+02:00",
+        "page_price": 63.25,
+        "page_original": null,
+        "note": "صفحة المنتج فيها سعر واحد ٦٣٫٢٥ ر.س بدون سعر قبل — الكارت في صفحة العروض كان بيقول ١ ر.س"
+      }
+    }
+  ],
   "price_changed": [
     {
       "id": "of-cfdc3a8262",
@@ -2195,5 +2232,22 @@
       "price_before": 131.23
     }
   ],
-  "dropped_from_selection_count": 10
+  "dropped_from_selection_count": 10,
+  "verify_manually": [
+    {
+      "id": "of-6842742a65",
+      "chain": "صيدليات الدواء",
+      "product_name": "بيوتي تايم، اسفنجة بحر طبيعية حجم وسط - 1 قطع",
+      "price_after": 1.0,
+      "price_before": 92.0,
+      "evidence": {
+        "status": "ok",
+        "checked_at": "2026-12-31T23:29:00+02:00",
+        "url": "https://www.al-dawaa.com/ar/p/505118/beautytime-natural-sea-sponge-medium-1-pc",
+        "page_price": 1.0,
+        "page_original": 92.0,
+        "note": "صفحة المنتج فيها السعرين ١ و٩٢ ر.س — العرض حقيقي"
+      }
+    }
+  ]
 }
