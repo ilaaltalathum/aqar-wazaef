@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1903-211b81";
+  var BUILD = "2026-12-31-1909-face92";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -8224,7 +8224,10 @@ var FXAPT=(function(){
       if(s.k==="new7") return;   /* سناب شوت بيغلط بعد يوم — الشيب بيتشال بدل رقم غلط */
       var n=0; pool.forEach(function(r){ if(s.test(r)) n++; });
       var _q=(QK&&QMAP[s.k]!=null)?QK[QMAP[s.k]]:null;
-      var _num=_full?n:(_q!=null?_q:null);
+      /* 2026-12-31: أرقام `quick` (٣٠٠٩/١٥٤١/١١٢٩…) مش قابلة لإعادة الإنتاج من صفوف الصفحات:
+         الفهرس معدّل المفردات (Cash/كاش) بينما الصفحات فيها القيم الخام ⇒ كليك «كاش ١٥٤١» رجّع ٧٤٨.
+         القاعدة: مفيش رقم إلا لو مضمون ⇒ «…» لحد ما الصفحات الكاملة تتحمّل (وقت الضغط) وبعدها الرقم من نفس الصفوف. */
+      var _num=_full?n:null;
       if(_num===0 && _full) return;
       shown++;
       var b=el("button","fxc"); b.type="button";
