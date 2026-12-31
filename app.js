@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1112-b37bb8";
+  var BUILD = "2026-12-31-1124-6ac7c2";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3549,7 +3549,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       var head=el("div","storehead");
       head.appendChild(el("div","storename",(window.__isEn&&window.__isEn())?("Price change — "+(pick==="gold21"?"21K":(pick==="gold24"?"24K":"USD"))):("تغيّر السعر — "+(pick==="gold21"?"عيار ٢١":(pick==="gold24"?"عيار ٢٤":"الدولار")))));
       var srcTxt = pts.length? (pts[pts.length-1].source||"") : "";
-      head.appendChild(el("span","badge",srcTxt.indexOf("isagha")>=0?"آي صاغة":(srcTxt?"goldinegypt":"—")));
+      /* 2026-12-31 (قرار الأب): الكابشن يعرض مصدر آخر نقطة نفسه — «goldinegypt + آي صاغة» — مش اسم واحد ثابت */
+      var _srcLbl=srcTxt?srcTxt.replace(/market\.isagha\.com\/prices/gi,"آي صاغة").replace(/iSagha/gi,"آي صاغة"):"—";
+      head.appendChild(el("span","badge",_srcLbl));
       host.appendChild(head);
       var r1=el("div","fgroup");
       var _cut={"24h":86400e3,"7d":7*86400e3,"30d":30*86400e3,"year":370*86400e3};

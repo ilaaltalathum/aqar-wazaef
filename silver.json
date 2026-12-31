@@ -1,7 +1,7 @@
 {
  "metal": "silver",
  "as_of": "2026-12-31T09:54:00+02:00",
- "read_at": "2026-12-31T11:09:53+02:00",
+ "read_at": "2026-12-31T11:22:55+02:00",
  "source": "iSagha",
  "source_url": "https://market.isagha.com/prices/silver",
  "karat": {
@@ -15,8 +15,8 @@
    "source": "iSagha",
    "source_url": "https://market.isagha.com/prices/silver",
    "price_changed_at": "2026-12-31T09:54:00+02:00",
-   "static_hours": 1.26,
-   "read_at": "2026-12-31T11:09:53+02:00",
+   "static_hours": 1.48,
+   "read_at": "2026-12-31T11:22:55+02:00",
    "source_note_ar": "iSagha · السعر ثابت من 09:54"
   },
   "800": {
@@ -29,8 +29,8 @@
    "source": "iSagha",
    "source_url": "https://market.isagha.com/prices/silver",
    "price_changed_at": "2026-12-31T09:54:00+02:00",
-   "static_hours": 1.26,
-   "read_at": "2026-12-31T11:09:53+02:00",
+   "static_hours": 1.48,
+   "read_at": "2026-12-31T11:22:55+02:00",
    "source_note_ar": "iSagha · السعر ثابت من 09:54"
   },
   "900": {
@@ -43,8 +43,8 @@
    "source": "iSagha",
    "source_url": "https://market.isagha.com/prices/silver",
    "price_changed_at": "2026-12-31T09:54:00+02:00",
-   "static_hours": 1.26,
-   "read_at": "2026-12-31T11:09:53+02:00",
+   "static_hours": 1.48,
+   "read_at": "2026-12-31T11:22:55+02:00",
    "source_note_ar": "iSagha · السعر ثابت من 09:54"
   },
   "925": {
@@ -57,8 +57,8 @@
    "source": "iSagha",
    "source_url": "https://market.isagha.com/prices/silver",
    "price_changed_at": "2026-12-31T09:54:00+02:00",
-   "static_hours": 1.26,
-   "read_at": "2026-12-31T11:09:53+02:00",
+   "static_hours": 1.48,
+   "read_at": "2026-12-31T11:22:55+02:00",
    "source_note_ar": "iSagha · السعر ثابت من 09:54"
   },
   "999": {
@@ -71,8 +71,8 @@
    "source": "iSagha",
    "source_url": "https://market.isagha.com/prices/silver",
    "price_changed_at": "2026-12-31T09:54:00+02:00",
-   "static_hours": 1.26,
-   "read_at": "2026-12-31T11:09:53+02:00",
+   "static_hours": 1.48,
+   "read_at": "2026-12-31T11:22:55+02:00",
    "source_note_ar": "iSagha · السعر ثابت من 09:54"
   }
  },
@@ -86,7 +86,7 @@
   "source": "iSagha",
   "source_url": "https://market.isagha.com/prices/silver",
   "price_changed_at": "2026-12-31T09:54:00+02:00",
-  "static_hours": 1.26,
+  "static_hours": 1.48,
   "source_note_ar": "iSagha · السعر ثابت من 09:54"
  },
  "ounce_usd": {
@@ -99,9 +99,9 @@
   "source": "iSagha",
   "source_url": "https://market.isagha.com/prices/silver",
   "price_changed_at": "2026-12-31T09:54:00+02:00",
-  "static_hours": 1.26
+  "static_hours": 1.48
  },
- "age_hours": 1.26,
+ "age_hours": 1.48,
  "is_stale": false,
  "stale_note_ar": null,
  "note_ar": "أسعار الفضة من صفحة آي صاغة نفسها. العيارات ٦٠٠/٨٠٠/٩٠٠/٩٢٥/٩٩٩ + الجنيه + الأونصة (دولار)."

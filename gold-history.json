@@ -1364,6 +1364,16 @@
 "pound": 44520.0,
 "source_switch": true,
 "source_switch_from": "iSagha"
+},
+{
+"at": "2026-12-31T11:22",
+"source": "iSagha",
+"k24": 6371.5,
+"k21": 5575.0,
+"k18": 4778.5,
+"pound": 44600.0,
+"source_switch": true,
+"source_switch_from": "goldinegypt"
 }
 ],
 "sources_note_ar": "كل قراءة ومعاها مصدرها. iSagha هو المرجع؛ لو كان واقف وقت القراءة بتتسجل من goldinegypt ومعلّمة بيه — فمفيش خلط بين مصدرين في نفس السلسلة.",
