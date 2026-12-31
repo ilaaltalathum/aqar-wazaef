@@ -719,7 +719,7 @@
   "eg_pct": 18.2,
   "sa_rows": 9161,
   "sa_with_image": 0,
-  "source": "chefaa+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya",
+  "source": "chefaa+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya+adwya",
   "image_base": "https://cdn.chefaa.com/public/uploads/products/",
   "adwya_note_ar": "صور من صفحة المنتج على adwya.org لصفوف ملهاش صورة، مفلترة بالمقاس (≥٤٠٠×٤٠٠) والحجم (>٥ كيلو) وتفريد md5 — الفلتر مش ضمان ضد العلامات المائية."
  },
@@ -750,5 +750,6 @@
   "june_group_before": 922,
   "rule_ar": "السعر بتاريخ رصد adwya نفسه، والسهم بين قراءتينا (تاريخ قراءتنا → تاريخ رصدهم)."
  },
- "images_updated_at": "2026-12-31"
+ "images_updated_at": "2026-12-31",
+ "images_adwya_note_ar": "صور adwya.org بتتحمّل عن طريق بروكسي images.weserv.nl (w=300&output=jpg) لأن المصدر بيرفض الهوت لينك في المتصفح، والرابط المباشر بيرجع 200 للسيرفر بس المتصفح بيعرض 💊. ٣٤٩٠ صورة."
 }
