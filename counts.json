@@ -403,7 +403,7 @@
   "cemetery": 5,
   "garage": 1
  },
- "jobs": 20,
+ "jobs": 22,
  "stores": 55,
  "govjobs": 6,
  "housing": 6,
@@ -510,5 +510,5 @@
  "donations_don_hq": 108,
  "donations_don_need": 133,
  "donations_don_site": 256,
- "donations_verified_no_link": 251
+ "donations_verified_no_link": 103
 }
