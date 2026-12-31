@@ -1,31 +1,11 @@
 {
- "last_checked_at": "2026-12-31T22:10",
- "label_ar": "آخر فحص: ٣١ ديسمبر ٢٠٢٦ · ١٠:١٠ م",
- "label_en": "Last checked: 31 Dec 2026, 22:10",
- "cycles_today": 5,
+ "last_checked_at": "2027-01-01T00:52",
+ "label_ar": "آخر فحص: ١ يناير ٢٠٢٧ · ١٢:٥٢ ص",
+ "label_en": "Last checked: 01 Jan 2027, 00:52",
+ "cycles_today": 1,
  "cycles": [
   {
-   "at": "2026-12-31T12:20",
-   "rows_checked": 20930,
-   "changes": 0
-  },
-  {
-   "at": "2026-12-31T12:51",
-   "rows_checked": 20930,
-   "changes": 0
-  },
-  {
-   "at": "2026-12-31T15:29",
-   "rows_checked": 20930,
-   "changes": 0
-  },
-  {
-   "at": "2026-12-31T18:42",
-   "rows_checked": 20930,
-   "changes": 0
-  },
-  {
-   "at": "2026-12-31T22:10",
+   "at": "2027-01-01T00:52",
    "rows_checked": 20930,
    "changes": 0
   }
