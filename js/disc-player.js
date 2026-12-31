@@ -14,9 +14,9 @@
   var A=document.getElementById("aqAudio"); if(!A) return;
 
   var CSS="";
-  CSS+=".aqd{position:fixed;inset-inline-end:12px;inset-block-end:12px;z-index:9998;width:300px;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:20px;box-shadow:0 12px 34px rgba(0,0,0,.16);padding:14px 14px 12px;font-family:inherit;display:none;direction:rtl}";
+  CSS+=".aqd{position:fixed;inset-inline-end:12px;inset-block-end:var(--aqdb,12px);z-index:9998;width:300px;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:20px;box-shadow:0 12px 34px rgba(0,0,0,.16);padding:14px 14px 12px;font-family:inherit;display:none;direction:rtl}";
   CSS+=".aqd.on{display:block}";
-  CSS+="@media(max-width:520px){.aqd{inset-inline:8px;inset-block-end:8px;width:auto;border-radius:18px;padding:12px}}";
+  CSS+="@media(max-width:520px){.aqd{inset-inline:8px;inset-block-end:var(--aqdb,8px);width:auto;border-radius:18px;padding:12px}}";
   CSS+=".aqd-hd{display:flex;align-items:center;gap:8px;margin-block-end:8px}";
   CSS+=".aqd-t{font-size:.86rem;font-weight:800;color:var(--ink,#0f172a);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
   CSS+=".aqd-x{width:30px;height:30px;border-radius:50%;border:1px solid var(--line,#e5e7eb);background:transparent;color:var(--ink,#0f172a);font-weight:800;cursor:pointer;line-height:1}";
@@ -107,6 +107,23 @@
   };
   /* الزرار القديم في الشريط يفضل يشتغل لو ظهر */
   window.__aqdOpen=function(){ show(true); };
+
+
+  /* المشغل لازم يقف فوق الشريط السفلي الثابت — مش تحته */
+  function fitBottom(){
+    var pad=0;
+    var cand=document.querySelectorAll("body > *");
+    for(var i=0;i<cand.length;i++){
+      var e=cand[i]; if(!e||e===wrap||e.tagName==="SCRIPT"||e.tagName==="STYLE") continue;
+      var cs; try{ cs=getComputedStyle(e); }catch(err){ continue; }
+      if(cs.position!=="fixed") continue;
+      var r=e.getBoundingClientRect();
+      if(!r.height||r.height>220) continue;
+      if(Math.abs(r.bottom-innerHeight)<=2 && r.height>pad) pad=r.height;
+    }
+    wrap.style.setProperty("--aqdb",(pad>0?pad+10:12)+"px");
+  }
+  fitBottom(); window.addEventListener("resize",fitBottom); setTimeout(fitBottom,1200);
 
   paint();
 })();
