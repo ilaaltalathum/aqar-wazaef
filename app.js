@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-0719-cab7f7";
+  var BUILD = "2026-12-31-0720-aa058c";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -2386,7 +2386,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     }));
     items.forEach(function(it){
       var b=el("button","chip"+(state.cat===it.k?" active":""),it.label);
-      b.type="button"; try{ b.setAttribute("data-count",String(it.n)); }catch(e){} b.appendChild(el("span","cnt",String(it.n)));
+      /* 2026-12-31 (الأب): رقم الفئة كان رقم الكتالوج (٣٠٬٨٦٣) والنتيجة بعد الفلترة «٣٤ متجر» — رقم ≠ اللي بيظهر ⇒ بلا رقم */
+      b.type="button"; try{ b.setAttribute("data-count",String(it.n)); }catch(e){}
       b.onclick=function(){ state.cat=(it.k||"all");
         if((it.k||"all")==="all" && state.qo){ state.qo=""; try{ var qe1=$("qo"); if(qe1) qe1.value=""; }catch(e){} }   /* «كل الفئات» تمسح البحث كمان */
         renderCatChips();
