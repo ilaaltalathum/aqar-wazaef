@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1541-4633e1";
+  var BUILD = "2026-12-31-1548-d75b44";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1206,6 +1206,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       }
       if(state.aptIO) state.aptIO.observe(more);
     }
+    try{ var _fb2=$("fxSheetDone"); if(_fb2){ var _r2=aptIdxCount(); _fb2.textContent="وريني "+fmt(_r2||list.length)+" نتيجة"; } }catch(e){}
     var emp=$("aptsEmpty");
     if(emp){
       var _idxN=aptIdxCount();
@@ -8340,7 +8341,8 @@ var FXAPT=(function(){
     sel.onchange=function(){ state.sort=this.value; var a=$("aptSort"); if(a) a.value=this.value; renderApts(); };
     gso.appendChild(sel); list.appendChild(gso);
 
-    var res=aptFiltered().length;
+    /* 2026-12-31 (الأب): رقم زر التطبيق من نفس عدّاد الشيب (فهرس الـ٣٠١١) — مش من المحمّل */
+    var res=aptIdxCount(); if(!res) res=aptFiltered().length;
     var fb=$("fxSheetDone"); if(fb) fb.textContent="وريني "+fmt(res)+" نتيجة";
   }
   function openSheet(){
