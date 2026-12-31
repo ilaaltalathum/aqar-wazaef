@@ -199,6 +199,13 @@ try:
             _c['clothes_delivery'] = _n
     except Exception:
         pass
+    # 2026-12-31 (الأب): parts بتاعة offers/search كانت بتتبني مرة واحدة ومش بتتولّد تاني،
+    # فبقيت ٤٠ صف «فرع» ومجموعها ٣٤٢١٦ بينما total ٣٤١٧٦. بقت تتولّد من الكاتالوج كل بيلد.
+    try:
+        import make_offers_search as _mos
+        _mos.build('.')
+    except Exception as _e:
+        print('WARN: offers/search parts failed:', _e)
     # ٢٠٢٦-١٢-٢٩: offers_rows كان رقم قديم مخزّن (٣٨٬٩٠٧) بينما مجموع count في offers/index.json ٣٨٬٨٤٠
     #   → رقمين لنفس الحاجة على الشاشة. بنشتقه من الفهرس كل بيلد.
     # ٢٠٢٦-١٢-٢٩: أرقام العروض كانت في ٣ أماكن (offers_rows · مجموع الأقسام · offers/search/index.json)
