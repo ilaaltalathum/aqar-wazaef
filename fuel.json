@@ -3,9 +3,9 @@
   "title": "أسعار الوقود في مصر",
   "country": "EG",
   "currency": "EGP",
-  "updated_at": "2026-12-30T18:36:00+02:00",
-  "as_of": "2026-12-30",
-  "status_now": "الأسعار سارية من 10 ديسمبر 2026 ومفيش أي قرار جديد لحد 30 ديسمبر 2026 (تم التحقق اليوم)",
+  "updated_at": "2026-12-31T01:01:00+02:00",
+  "as_of": "2026-12-31",
+  "status_now": "الأسعار سارية من 10 ديسمبر 2026 ومفيش أي قرار جديد لحد 31 ديسمبر 2026 (تم التحقق اليوم)",
   "last_change": {
     "date": "2026-12-10",
     "date_iso": "2026-12-10",
@@ -80,7 +80,7 @@
           "url": "https://www.masrawy.com/fuel-prices"
         }
       ],
-      "verified_on": "2026-12-30"
+      "verified_on": "2026-12-31"
     },
     {
       "id": "gasoline_92",
@@ -113,7 +113,7 @@
           "url": "https://www.almasryalyoum.com/news/details/4434133"
         }
       ],
-      "verified_on": "2026-12-30"
+      "verified_on": "2026-12-31"
     },
     {
       "id": "gasoline_95",
@@ -146,7 +146,7 @@
           "url": "https://www.youm7.com/story/2026/12/10/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%86%D8%B2%D9%8A%D9%86-%D9%88%D8%A7%D9%84%D8%B3%D9%88%D9%84%D8%A7%D8%B1-%D8%A8%D9%85%D8%AD%D8%B7%D8%A7%D8%AA-%D8%AA%D9%85%D9%88%D9%8A%D9%86-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-10%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1/7650013"
         }
       ],
-      "verified_on": "2026-12-30"
+      "verified_on": "2026-12-31"
     },
     {
       "id": "diesel",
@@ -175,7 +175,7 @@
           "url": "https://banklive.net/ar/petroleum-price"
         }
       ],
-      "verified_on": "2026-12-30"
+      "verified_on": "2026-12-31"
     },
     {
       "id": "kerosene",
@@ -205,7 +205,7 @@
           "url": "https://www.cairomubasher.com/286881"
         }
       ],
-      "verified_on": "2026-12-30"
+      "verified_on": "2026-12-31"
     },
     {
       "id": "cng",
@@ -234,7 +234,7 @@
           "url": "https://www.almasryalyoum.com/news/details/4433858"
         }
       ],
-      "verified_on": "2026-12-30"
+      "verified_on": "2026-12-31"
     },
     {
       "id": "lpg_home_12_5",
@@ -263,7 +263,7 @@
           "url": "https://www.almasryalyoum.com/news/details/4434133"
         }
       ],
-      "verified_on": "2026-12-30"
+      "verified_on": "2026-12-31"
     },
     {
       "id": "lpg_commercial_25",
@@ -292,7 +292,7 @@
           "url": "https://www.elbalad.news/7230815"
         }
       ],
-      "verified_on": "2026-12-30"
+      "verified_on": "2026-12-31"
     }
   ],
   "sources": [
@@ -349,26 +349,21 @@
     "موقع وزارة البترول (الصفحة الرئيسية) لسه بيعرض الأسعار القديمة قبل 10 ديسمبر 2026، فمش مصدر صالح للرقم الحالي؛ الاعتماد على نصوص القرارات والبيانات الصحفية الناقلة لها.",
     "مفيش أي تصريح رسمي بتاريخ زيادة قادم. المعلن رسميًا هو اجتماع مراجعة للجنة التسعير في نهاية مارس 2027، وممكن ينتهي بتثبيت الأسعار."
   ],
-  "checked_at": "2026-12-30T18:36:00+02:00",
-  "last_verified_at": "2026-12-30T18:36:00+02:00",
+  "checked_at": "2026-12-31T01:01:00+02:00",
+  "last_verified_at": "2026-12-31T01:01:00+02:00",
   "verification": {
-    "checked_at": "2026-12-30T18:36:00+02:00",
+    "checked_at": "2026-12-31T01:01:00+02:00",
     "method": "فتح صفحة المصدر وقراءة جدول الأسعار",
     "sources_opened": [
       {
         "name": "بنك لايف - أسعار البنزين اليوم في مصر",
         "url": "https://banklive.net/ar/petroleum-price",
-        "checked_at": "2026-12-30T18:36:00+02:00"
+        "checked_at": "2026-12-31T01:01:00+02:00"
       },
       {
-        "name": "القاهرة مباشر - أسعار البنزين والسولار اليوم الأربعاء 30 ديسمبر",
-        "url": "https://www.cairomubasher.com/292924",
-        "checked_at": "2026-12-30T18:36:00+02:00"
-      },
-      {
-        "name": "استدامة نيوز - أسعار البنزين والسولار في 2027 وموعد المراجعة",
-        "url": "https://estedamanews.com/77727/",
-        "checked_at": "2026-12-30T18:36:00+02:00"
+        "name": "كيميت الآن - أسعار البنزين والسولار اليوم الخميس 31 ديسمبر 2026",
+        "url": "https://kemetalan.com/as-ar-albnzyn-walswlar-alywm-alkhmys-31-dysmbr-2026-fy-msr-b/",
+        "checked_at": "2026-12-31T01:01:00+02:00"
       }
     ],
     "note": "التاريخ ده وقت فتح صفحات المصادر فعليًا وقراءة الأرقام منها، مش وقت تحديث الملف بس."
