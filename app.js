@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1628-6a6bce";
+  var BUILD = "2026-12-31-1641-fdbb13";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -1115,7 +1115,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(!_cSale&&!_cRent){ all.forEach(function(r){ var d=String(r.deal||""); if(d==="sale") _cSale++; else if(d==="rent") _cRent++; }); }
         /* 2026-12-30: لحد ما الفهرس يوصل مفيش أرقام — رقم صغير بيقفز بعد ثانية أسوأ من «…» */
         var _pend=!(window.APT_IDX&&window.APT_IDX.length)&&!window.__APT_IDX_FAIL;
-        var _defs=[{k:"sale",l:"للبيع",e:"For sale",n:_pend?null:_cSale},{k:"rent",l:"للإيجار",e:"For rent",n:_pend?null:_cRent},{k:"all",l:"الكل",e:"All",n:_pend?null:(_cSale+_cRent)}];
+        var _defs=[{k:"sale",l:"للبيع",e:"For sale",n:_pend?null:_cSale},{k:"rent",l:"للإيجار",e:"For rent",n:_pend?null:_cRent},{k:"all",l:"بيع وإيجار",e:"Sale + rent",n:_pend?null:(_cSale+_cRent)}];
         dhost.innerHTML="";
         _defs.forEach(function(d){
           var b=document.createElement("button"); b.type="button";
@@ -1154,7 +1154,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         }
       }catch(e){}
       _present.sort(function(a,b){ var ia=_order.indexOf(a),ib=_order.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib); });
-      var defs=[{k:"all",l:"الكل",e:"All"}].concat(_present.map(function(k){ var L2=KIND_L[k]||[k,k]; return {k:k,l:L2[0],e:L2[1]}; }));
+      /* 2026-12-31 (الأب): «الكل» في النوع كانت بتوهم إنها كل الصفوف وهي بتمسح النوع بس */
+      var defs=[{k:"all",l:"كل الأنواع",e:"All types"}].concat(_present.map(function(k){ var L2=KIND_L[k]||[k,k]; return {k:k,l:L2[0],e:L2[1]}; }));
       host.innerHTML="";
       defs.forEach(function(d){
         var b=document.createElement("button"); b.type="button";
