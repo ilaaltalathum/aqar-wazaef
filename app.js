@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1740-f9d043";
+  var BUILD = "2026-12-31-1753-9f7483";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3004,7 +3004,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         host.innerHTML="";
         var n=0; try{ n=Object.keys(PCH||{}).length; }catch(e){ n=0; }
         if(!n) return;
-        var b=el("button","chip"+(state.pchOnly?" active":""),"اتغيّر سعره +١٠٪ ("+fmt(n)+")");
+        var _pst=0; try{ stores().forEach(function(st){ var hit1=(st.offers||[]).some(function(o){ return !o.ref && pchLookup(o.store||st.name,o.item); }); if(hit1) _pst++; }); }catch(e){ _pst=0; }
+        var _pu; try{ _pu=plNum(_pst,"متجر","متجرين","متاجر","متجر"); }catch(e){ _pu=fmt(_pst)+" متجر"; }
+        var b=el("button","chip"+(state.pchOnly?" active":""),"اتغيّر سعره +١٠٪ "+_pu);
         b.type="button";
         b.onclick=function(){ state.pchOnly=!state.pchOnly; renderOffers(); };
         host.appendChild(b);
@@ -3021,7 +3023,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var mine=allMine.filter(function(o){return !o.ref;}).filter(offPred);
         var refsOnly=allMine.length>0 && allMine.every(function(o){return o.ref;});
         catTotal+=mine.length; if(state.pchOnly) _pchN+=mine.length;
-        if(anyOffFilter && !mine.length && !st.placeholder) return;
+        /* 2026-12-31: كارت متجر من غير ولا نتيجة كان بيتحسب في الكروت ومش في العدّاد (٤٩ مقابل ٥٢).
+           تحت أي فلتر الكارت الفاضي مبيترسمش ⇒ الشيبة = العدّاد = الكروت. */
+        if(anyOffFilter && !mine.length) return;
         var c=el("article","card scard");
         var head=el("div","storehead");
         var nm=el("div","storename");
@@ -9176,15 +9180,30 @@ var FXOFF=(function(){
     var note=el("span","fxc ghost"); note.style.pointerEvents="none"; note.style.opacity=".75";
     /* رقم واحد للكتالوج من counts.json — مجموع عدّادات المتاجر كان بيطلع رقم تاني (٣٦٢٣٦ مقابل ٣٠٦٥٣) */
     var _catN=(typeof COUNTS==="object"&&COUNTS&&typeof COUNTS.offers==="number")?COUNTS.offers:allN;
-    note.textContent=(window.__isEn()?"Available now: ":"متاح دلوقتي: ")+window.liveNum("panel-offers",pool.length,window.__isEn())+(window.__isEn()?" · Catalogue: ":" · الكتالوج: ")+fmt(_catN);
+    var _uOff=(window.__isEn()?" offers":" عرض");
+    note.textContent=(window.__isEn()?"Available now: ":"متاح دلوقتي: ")+window.liveNum("panel-offers",pool.length,window.__isEn())+_uOff+(window.__isEn()?" · Catalogue: ":" · الكتالوج: ")+fmt(_catN)+_uOff;
     host.appendChild(note); n++;
+    /* 2026-12-31 (تعليمات المالك): رقم الشيبة = عدد المتاجر اللي هتظهر فعلاً لما تتضغط،
+       ووحدته مكتوبة. قبل كده كان بيعدّ عروض والشاشة بتعرض متاجر ⇒ «بالصور ٥٤٣» ضد «٤٩ متجر». */
+    var _stUnit=function(k){ try{ return plNum(k,"متجر","متجرين","متاجر","متجر"); }catch(e){ return fmt(k)+" متجر"; } };
+    var _stFor=function(s){
+      var k=0;
+      try{ stores().forEach(function(st){
+        if(state.store!=="all" && st.name!==state.store) return;
+        var mine=(st.offers||[]).filter(function(o){return !o.ref;}).filter(function(o){
+          return (state.cat==="all"||catHit(o.category,state.cat)) && passOne(o) && s.test(o);
+        });
+        if(mine.length) k++;
+      }); }catch(e){}
+      return k;
+    };
     SMART.forEach(function(s){
       if(smartOn(s.k)) return;
-      var c=0; pool.forEach(function(o){ if(s.test(o)) c++; });
+      var c=_stFor(s);
       if(!c) return; n++;
       var b=el("button","fxc"); b.type="button";
       try{ b.setAttribute("data-count",String(c)); }catch(e){}
-      b.appendChild(document.createTextNode(s.label+" ")); b.appendChild(el("span","n",fmt(c)));
+      b.appendChild(document.createTextNode(s.label+" ")); b.appendChild(el("span","n",_stUnit(c)));
       b.onclick=function(){ state.offSmart=state.offSmart||{}; state.offSmart[s.k]=true; renderOffers(); };
       host.appendChild(b);
     });
