@@ -3,11 +3,11 @@
  "currency": "EGP",
  "generated_at": "2026-12-31",
  "count": 29534,
- "with_image": 10158,
+ "with_image": 10232,
  "with_price": 29408,
  "with_active": 24686,
- "changed": 1507,
- "changed_dated": 1507,
+ "changed": 1508,
+ "changed_dated": 1508,
  "changed_undated": 0,
  "groups": [
   {
@@ -285,10 +285,10 @@
    "label_en": "Recorded price from Chefaa",
    "short_label_ar": "سعر مسجّل من Chefaa",
    "short_label_en": "Recorded price from Chefaa",
-   "date": "2026-12-30",
-   "count": 2419,
-   "date_label_ar": "٣٠ ديسمبر ٢٠٢٦",
-   "date_label_en": "30 Dec 2026"
+   "date": "2026-12-31",
+   "count": 4121,
+   "date_label_ar": "٣١ ديسمبر ٢٠٢٦",
+   "date_label_en": "31 Dec 2026"
   },
   {
    "key": "chefaa",
@@ -300,17 +300,6 @@
    "count": 2136,
    "date_label_ar": "٢٦ ديسمبر ٢٠٢٦",
    "date_label_en": "26 Dec 2026"
-  },
-  {
-   "key": "chefaa",
-   "label": "سعر مسجّل من Chefaa",
-   "label_en": "Recorded price from Chefaa",
-   "short_label_ar": "سعر مسجّل من Chefaa",
-   "short_label_en": "Recorded price from Chefaa",
-   "date": "2026-12-31",
-   "count": 1702,
-   "date_label_ar": "٣١ ديسمبر ٢٠٢٦",
-   "date_label_en": "31 Dec 2026"
   },
   {
    "key": "chefaa",
@@ -723,14 +712,14 @@
  "reported_only_price_count": 37,
  "image_coverage": {
   "rows": 29534,
-  "with_image": 10158,
-  "pct": 34.4,
+  "with_image": 10232,
+  "pct": 34.6,
   "eg_rows": 27613,
   "eg_with_image": 5019,
   "eg_pct": 18.2,
   "sa_rows": 9161,
   "sa_with_image": 0,
-  "source": "chefaa+adwya",
+  "source": "chefaa+adwya+adwya",
   "image_base": "https://cdn.chefaa.com/public/uploads/products/",
   "adwya_note_ar": "صور من صفحة المنتج على adwya.org لصفوف ملهاش صورة، مفلترة بالمقاس (≥٤٠٠×٤٠٠) والحجم (>٥ كيلو) وتفريد md5 — الفلتر مش ضمان ضد العلامات المائية."
  },
@@ -751,8 +740,8 @@
  "price_date_common_label_ar": "٣٠ أكتوبر ٢٠٢٦",
  "price_date_common_label_en": "30 Oct 2026",
  "crawl_started_at": "2026-12-31T11:06:30",
- "crawl_finished_at": "2026-12-31T12:48:27",
- "last_checked": "2026-12-31T12:48:27",
+ "crawl_finished_at": "2026-12-31T14:43:25",
+ "last_checked": "2026-12-31T14:43:25",
  "last_checked_note_ar": "آخر مرة اتقاس السعر فعليًا من صفحة المنتج (آخر صف اتقرأ)، مش وقت كتابة الملف.",
  "adwya_patch": {
   "rows": 1598,
