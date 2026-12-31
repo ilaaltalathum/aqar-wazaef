@@ -1,11 +1,16 @@
 {
- "last_checked_at": "2026-12-31T12:20",
- "label_ar": "آخر فحص: ٣١ ديسمبر ٢٠٢٦ · ١٢:٢٠ م",
- "label_en": "Last checked: 31 Dec 2026, 12:20",
- "cycles_today": 1,
+ "last_checked_at": "2026-12-31T12:51",
+ "label_ar": "آخر فحص: ٣١ ديسمبر ٢٠٢٦ · ١٢:٥١ م",
+ "label_en": "Last checked: 31 Dec 2026, 12:51",
+ "cycles_today": 2,
  "cycles": [
   {
    "at": "2026-12-31T12:20",
+   "rows_checked": 20930,
+   "changes": 0
+  },
+  {
+   "at": "2026-12-31T12:51",
    "rows_checked": 20930,
    "changes": 0
   }
