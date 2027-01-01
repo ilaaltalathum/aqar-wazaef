@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2027-01-01-0253-617441";
+  var BUILD = "2027-01-01-0256-cef478";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6978,6 +6978,34 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     MED_EXTRA_P=fetch(medU("med/eg/card-extras.json"),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){ MED_EXTRA=(j&&j.rows)||{}; MED_EXTRA_P=null; try{ renderMed(); }catch(e){} }).catch(function(){ MED_EXTRA_P=null; });
   }
+  /* ٢٠٢٧-٠١-٠١ (الأب): شكل واحد لمربع الحرف في كل القسم — والحرف معاه نوع الشكل بالعربي،
+     ولو النوع مش معروف المربع يفضل من غير أي كلمة. */
+  var MED_FORM_AR={"tab":"أقراص","tabz":"أقراص","cap":"كبسولات","capsule":"كبسولات","syrup":"شراب","susp":"معلّق",
+    "solution":"محلول","sol":"محلول","drops":"نقط","drop":"نقط","oint":"مرهم","cream":"كريم","gel":"جل","lotion":"لوشن",
+    "spray":"بخاخ","sachet":"أكياس","powder":"مسحوق","supp":"لبوس","suppository":"لبوس","amp":"أمبولات","ampoule":"أمبولات",
+    "vial":"فيالات","inhaler":"بخاخ استنشاق","patch":"لاصق","serum":"سيرم","shampoo":"شامبو","lozenge":"أقراص استحلاب",
+    "eff_tab":"فوار","emulsion":"مستحلب","other":"","":""};
+  var MED_FORM_EN={"tab":"tablets","cap":"capsules","syrup":"syrup","susp":"suspension","solution":"solution","drops":"drops",
+    "oint":"ointment","cream":"cream","gel":"gel","lotion":"lotion","spray":"spray","sachet":"sachets","powder":"powder",
+    "supp":"suppositories","amp":"ampoules","vial":"vials","inhaler":"inhaler","patch":"patch","serum":"serum","shampoo":"shampoo",
+    "lozenge":"lozenges","eff_tab":"effervescent","emulsion":"emulsion","other":"","":""};
+  function medFormLabel(f){
+    var k=String(f||"").trim().toLowerCase(); if(!k) return "";
+    var en=!!(window.__isEn&&window.__isEn());
+    if(en) return MED_FORM_EN[k]||"";
+    return MED_FORM_AR[k]!==undefined?MED_FORM_AR[k]:"";
+  }
+  function medLetterTile(im,it){
+    try{
+      var nm=String((it&&(it.name_ar||it.name_en))||"?").trim();
+      im.className="medimg meddraw";
+      im.textContent=nm.replace(/^[\s\u064B-\u065F\u0670]+/,"").charAt(0)||"?";
+      var lab=medFormLabel(it&&it.form);
+      if(lab) im.setAttribute("data-form",lab); else im.removeAttribute("data-form");
+      im.title="مفيش صورة متاحة من المصدر";
+      im.setAttribute("aria-label","مفيش صورة متاحة من المصدر");
+    }catch(e){}
+  }
   function medCard(it){
     var c=el("div","card medcard");
     var _ex=(MED_EXTRA&&MED_EXTRA[it.id])||null;
@@ -6986,29 +7014,15 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var _src=it.img||it.image||"";
     var isSA=(MED_CC==="SA");
     if(!_src && isSA){
-      im.className="medimg meddraw";
-      im.textContent=String(it.name_ar||it.name_en||"?").trim().charAt(0);
-      im.setAttribute("data-form",it.form||"");
+      medLetterTile(im,it);
     } else if(_src){
       var i=document.createElement("img"); i.loading="lazy"; i.alt="";
       i.src=(/[^\x00-\x7F]/.test(_src)?encodeURI(_src):_src);
-      i.onerror=function(){ this.style.display="none";
-        try{ im.className="medimg meddraw";
-          im.textContent=String(it.name_ar||it.name_en||"?").trim().charAt(0)||"?";
-          im.setAttribute("data-form",it.form||"");
-          im.title="مفيش صورة متاحة من المصدر";
-          im.setAttribute("aria-label","مفيش صورة متاحة من المصدر"); }catch(e){} };
+      i.onerror=function(){ this.style.display="none"; medLetterTile(im,it); };
       im.appendChild(i);
     } else {
-      /* ٢٠٢٧-٠١-٠١ (الأب): مربع حرف بدل أيقونة الدوا — القسم يبان متعمّد مش ناقص،
-         والحقيقة (مفيش صورة من المصدر) تفضل في title/aria مش نص كبير في وش الكارت. */
-      var _nm0=String(it.name_ar||it.name_en||"?").trim();
-      var _ch0=_nm0.replace(/^[\s\u064B-\u065F\u0670]+/,"").charAt(0)||"?";
-      im.className="medimg meddraw";
-      im.textContent=_ch0;
-      im.setAttribute("data-form",it.form||"");
-      im.title="مفيش صورة متاحة من المصدر";
-      im.setAttribute("aria-label","مفيش صورة متاحة من المصدر");
+      /* مربع حرف بدل أيقونة الدوا — القسم يبان متعمّد مش ناقص */
+      medLetterTile(im,it);
     }
     c.appendChild(im);
     var info=el("div","medinfo");
