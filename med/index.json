@@ -10,8 +10,8 @@
    "merged_duplicates": 4,
    "rows_before_merge": 29538,
    "check_mode": "every_3h",
-   "last_checked": "2027-01-01T12:17:55+02:00",
-   "last_checked_note_ar": "يتفحص كل ٣ ساعات — آخر فحص ١ يناير ٢٠٢٧ · ١٢:١٧ م",
+   "last_checked": "2027-01-01T15:42:04+02:00",
+   "last_checked_note_ar": "يتفحص كل ٣ ساعات — آخر فحص ١ يناير ٢٠٢٧ · ٣:٤٢ م",
    "freshness_note_ar": "سعر متابَع: بيتقاس من مصدره (eg-drugs) كل ٣ ساعات، وتاريخ كل صف = يوم قراءته."
   },
   {
@@ -30,7 +30,7 @@
   }
  ],
  "generated_at": "2026-12-31",
- "last_checked": "2027-01-01T12:17:55+02:00",
+ "last_checked": "2027-01-01T15:42:04+02:00",
  "generated_at_note_ar": "تاريخ آخر بناء فعلي لملفات فهرس مصر (مقروء من الملف المبني، مش وقت الفحص).",
  "changes_last_cycle": 0,
  "source_data_date": "2026-10-30",
@@ -62,7 +62,7 @@
   }
  ],
  "checked_items": 20930,
- "last_cycle_at": "2027-01-01T12:17",
+ "last_cycle_at": "2027-01-01T15:42",
  "date_label_ar": "٣٠ أكتوبر ٢٠٢٦",
  "checked_label_ar": "١ يناير ٢٠٢٧",
  "last_checked_scope": "EG",
