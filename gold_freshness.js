@@ -64,7 +64,12 @@
       if (h !== null && h > worst) { worst = h; changed = v.price_changed_at; }
     });
     if (!changed) return;
-    line(host, 'قراءة: ' + when(asOf) + ' · آخر تغير في السعر: ' + when(changed), null, '600');
+    /* ٢٠٢٧-٠١-٠١ (الأب): سطر واحد للقدم في الهيدر — مش سطر للقراءة وسطر للتحذير.
+       وقت «آخر فحص» أصلاً في سطر الميتا فوقه، فمش بنكرره هنا. */
+    var _hLeft = Math.round(worst);
+    line(host, 'السعر ثابت من ' + when(changed) +
+      (worst >= 6 ? (window.__isEn&&window.__isEn() ? (' — unchanged for ' + num(_hLeft,0) + ' hours, the market may have moved.') : (' — السوق ممكن يكون اتحرك (' + num(_hLeft,0) + ' ساعة)')) : ''),
+      worst >= 6 ? '#b45309' : null, worst >= 6 ? '700' : '600');
     /* أساس الحقل (إنه أول قراءة شفنا فيها الرقم، مش وقت تغيّر السوق) في tooltip — مش في السطر */
     try {
       var basis = null;
@@ -78,12 +83,7 @@
     } catch (e) {}
     /* 2026-12-31: في تاب العملات (fxMeta) البيانات دي عيارات ذهب — التحذير بيقول للزائر حاجة عن غير اللي
        قدامه. تاب العملات عنده تحذيره لكل عملة ([data-fx-stale]). */
-    if (worst >= 6) {
-      var _enF=(window.__isEn&&window.__isEn());
-      line(host, _enF ? ('⚠ Price unchanged for ' + num(Math.round(worst), 0) + ' hours — the market may have moved.')
-                      : ('⚠ السعر مش اتغيّر من ' + num(Math.round(worst), 0) + ' ساعة — السوق ممكن يكون اتحرك.'),
-        '#b45309', '700');
-    }
+    /* سطر التحذير المنفصل اتشال — دخل جوّه سطر القدم نفسه فوق */
     /* سطر منفصل: قدم القراءة نفسها. السعر ممكن يكون ثابت والسوق شغال، والقراءة ممكن تكون قديمة */
     /* الجنيه المصري: مصدره مختلف وعمره بيتحسب لوحده */
     try {

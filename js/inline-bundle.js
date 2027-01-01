@@ -787,16 +787,16 @@ performance.mark("iblk1_e");try{performance.measure("iblk1","iblk1_s","iblk1_e")
       if (h > worst) { worst = h; changed = v.price_changed_at; }
     });
     if (!changed) return;
+    /* ٢٠٢٧-٠١-٠١ (الأب): سطر واحد للقدم في الهيدر — وقت «آخر فحص» أصلاً في سطر الميتا فوقه */
     var _enF = (window.__isEn && window.__isEn());
-    line(host, _enF ? ('Read: ' + when(asOf) + ' · last price change: ' + when(changed))
-                    : ('قراءة: ' + when(asOf) + ' · آخر تغير في السعر: ' + when(changed)), null, '600');
+    var _hrs = Math.round(worst);
+    line(host, (_enF ? ('Price unchanged since ' + when(changed)) : ('السعر ثابت من ' + when(changed))) +
+      (worst >= 6 ? (_enF ? (' — unchanged for ' + num(_hrs, 0) + ' hours, the market may have moved.')
+                          : (' — السوق ممكن يكون اتحرك (' + num(_hrs, 0) + ' ساعة)')) : ''),
+      worst >= 6 ? '#b45309' : null, worst >= 6 ? '700' : '600');
     /* 2026-12-31: في تاب العملات (fxMeta) البيانات دي عيارات ذهب — التحذير بيقول للزائر حاجة عن غير اللي
        قدامه. تاب العملات عنده تحذيره لكل عملة ([data-fx-stale]). */
-    if (worst >= 6) {
-      line(host, _enF ? ('⚠ Price unchanged for ' + num(Math.round(worst), 0) + ' hours — the market may have moved.')
-                      : ('⚠ السعر مش اتغيّر من ' + num(Math.round(worst), 0) + ' ساعة — السوق ممكن يكون اتحرك.'),
-        '#b45309', '700');
-    }
+    /* سطر التحذير المنفصل اتشال — دخل جوّه سطر القدم فوق */
   }
   function secondSource(host) {
     if (!host) return;

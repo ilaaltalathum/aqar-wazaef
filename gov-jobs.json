@@ -128,9 +128,9 @@
     "apply_closes_at": "2026-12-31",
     "apply_url": "https://jobs.caoa.gov.eg/Jobs/SearchJobs.aspx",
     "documents": "في يوم الامتحان: صورة شخصية حديثة، بطاقة رقم قومي سارية (الوجهين)، المؤهل الدراسي، الدبلوم التربوي إن لزم، إفادة معتمدة من الإدارة التعليمية بالعمل بالحصة بإحدى المدارس الرسمية أو الرسمية لغات، الموقف من الخدمة العسكرية/العامة، بطاقة الخدمات المتكاملة في حالة الإعاقة، المؤهل الأعلى إن وجد.",
-    "status": "open",
+    "status": "closed",
     "source_url": "https://jobs.caoa.gov.eg/Jobs/SearchJobs.aspx",
-    "checked_at": "2026-12-30T07:10:00+02:00",
+    "checked_at": "2027-01-01T07:22:00+02:00",
     "cost": null,
     "logo_url": "https://moe.gov.eg/wwwroot/images/logo.png",
     "logo_local": "logos/gov-moe-hourly-english.webp",
@@ -148,7 +148,8 @@
     "salary_max": null,
     "salary_currency": null,
     "posted_at": "2026-12-17",
-    "deadline": "2026-12-31"
+    "deadline": "2026-12-31",
+    "note_close": "آخر ميعاد ٣١ ديسمبر ٢٠٢٦؛ الصف لسه معروض في بوابة الوظائف الحكومية لكن المهلة انتهت."
   },
   {
     "title": "معلم حصة – مادة اللغة العربية",
@@ -242,7 +243,7 @@
     "documents": "شهادة التخرج، CV، بطاقة الرقم القومي، صحيفة الحالة الجنائية (تُطلب لاحقًا)",
     "status": "open",
     "source_url": "https://cbe.taleo.net/careersection/cbe_ex/jobdetail.ftl?job=2600006Z",
-    "checked_at": "2026-12-31T20:05:00+02:00",
+    "checked_at": "2027-01-01T07:22:00+02:00",
     "cost": null,
     "logo_url": "https://www.cbe.org.eg/-/media/project/cbe/navigation/header/cbe-logo.svg",
     "logo_local": "logos/gov-cbe-senior-exchange.webp",

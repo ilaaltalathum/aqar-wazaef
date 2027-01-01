@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2027-01-01-0717-5c9bf0";
+  var BUILD = "2027-01-01-0723-572129";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3760,9 +3760,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     order.forEach(function(k){
       if(!j.karat || !j.karat[k]) return;
       var g=j.karat[k];
-      out.push({kind:"gram",karat:k,title:"عيار "+arD(k),badge:"جرام",sell:g.sell,buy:g.buy});
+      out.push({kind:"gram",karat:k,title:"عيار "+arD(k),badge:"جرام",sell:g.sell,buy:g.buy,
+                src:g.source||null,srcUrl:g.source_url||null,readAt:g.read_at||null,
+                derived:g.derived===true,derivation:g.derivation||null});
     });
-    if(j.pound) out.push({kind:"pound",karat:"21",title:"جنيه الذهب",badge:"٨ جرام عيار ٢١",sell:j.pound.sell,buy:j.pound.buy});
+    if(j.pound) out.push({kind:"pound",karat:"21",title:"جنيه الذهب",badge:"٨ جرام عيار ٢١",sell:j.pound.sell,buy:j.pound.buy,
+                          src:j.pound.source||null,srcUrl:j.pound.source_url||null,readAt:j.pound.read_at||null});
     if(j.ounce_usd) out.push({kind:"ounce",karat:null,title:"أونصة الذهب",badge:"دولار",usd:j.ounce_usd.sell,usdBuy:j.ounce_usd.buy});
     (j.types||[]).forEach(function(t){
       var n=Number(t.count)||0;
@@ -4018,6 +4021,24 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           c.appendChild(el("div","price",fmtMoney(c2.sell)));
           /* كارت العيار: بيع · شراء بس. التحويلات للعملات مكانها كارت الأونصة */
           var _enB=(window.__isEn&&window.__isEn()); c.appendChild(el("div","cmpt",_enB?("Buy: "+fmt(c2.buy)+" EGP"):("شراء: "+fmtMoney(c2.buy))));
+          /* ٢٠٢٧-٠١-٠١ (الأب): كارت العيار لازم يقول مصدره ووقت قراءته، وعيار ٢٢ يقول إنه محسوب */
+          if(c2.derived){
+            var _dv=el("div","cmpt",_enB?"Calculated from 24k — not a published price":("محسوب من ع٢٤ — مش سعر مقروء من المصدر"));
+            _dv.style.cssText="font-size:11px;color:#92400e;font-weight:800";
+            if(c2.derivation) _dv.title=String(c2.derivation);
+            c.appendChild(_dv);
+          }
+          if(c2.src){
+            var _sl=el("div","posted",_enB?"Source: ":"المصدر: ");
+            _sl.style.cssText="font-size:11px;color:var(--muted);margin-top:2px";
+            if(c2.srcUrl){
+              var _sa=document.createElement("a"); _sa.href=c2.srcUrl; _sa.target="_blank"; _sa.rel="noopener nofollow";
+              _sa.textContent=c2.src; _sa.style.cssText="color:var(--brand);font-weight:800;text-decoration:underline";
+              _sl.appendChild(_sa);
+            } else _sl.appendChild(document.createTextNode(c2.src));
+            if(c2.readAt) _sl.appendChild(document.createTextNode(" · قراءة "+seenLabel(c2.readAt)));
+            c.appendChild(_sl);
+          }
         }
         box.appendChild(c);
       });
@@ -4026,8 +4047,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(gc){
         gc.innerHTML="";
         gc.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:4px 0 0";
-        var gtxt=el("span",null,(window.__isEn&&window.__isEn())? (fmt(cur.length)+" of "+fmt(all.length)+" prices shown"+(cur.length===0?" · no match":(cur.length<all.length?" · matches filter":""))) : (fmt(cur.length)+" من "+fmt(all.length)+" سعر معروض"+(cur.length===0?" · مفيش مطابقة":(cur.length<all.length?" · مطابق للفلتر":""))));
-        gc.appendChild(gtxt);
+        /* ٢٠٢٧-٠١-٠١ (الأب): «٢٤ من ٢٤» مالوش فايدة — السطر يظهر بس لما الفلتر يخفّي حاجة */
+        if(cur.length!==all.length){
+          var gtxt=el("span",null,(window.__isEn&&window.__isEn())? (fmt(cur.length)+" of "+fmt(all.length)+" prices shown"+(cur.length===0?" · no match":" · matches filter")) : (fmt(cur.length)+" من "+fmt(all.length)+" سعر معروض"+(cur.length===0?" · مفيش مطابقة":" · مطابق للفلتر")));
+          gc.appendChild(gtxt);
+        }
         var sel=document.createElement("select"); sel.id="goldSort";
         sel.setAttribute("aria-label","ترتيب أسعار الذهب");
         sel.style.cssText="font-family:inherit;font-size:.78rem;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:34px;margin-inline-start:auto";
@@ -4038,22 +4062,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         gc.appendChild(sel);
       }
       metaLine("goldMeta", j.as_of, j.source, j.source_url);
-      /* 2026-12-30: السعر ممكن يكون ثابت ساعات والمصدر مقروء دلوقت — بنقول الاتنين صريحين:
-         «السعر ثابت من …» + «آخر فحص …» بتاريخ كامل بالسنة، من غير ما ندّعي إنه لحظي. */
-      try{
-        var _kk=j.karat||{}, _maxh=0, _chg=null;
-        Object.keys(_kk).forEach(function(k){ var r=_kk[k]||{}; var h=Number(r.static_hours)||0;
-          if(h>_maxh){ _maxh=h; _chg=r.price_changed_at||null; } });
-        var _gm=$("goldMeta");
-        if(_gm && _maxh>=1){
-          var _nd=document.createElement("div");
-          _nd.className="posted"; _nd.style.cssText="font-size:12px;color:var(--muted);margin-top:2px";
-          _nd.textContent=(window.__isEn&&window.__isEn())
-            ? ("Price unchanged since "+(_chg?fmtStamp(_chg):"—")+" · page checked "+fmtStamp(j.as_of))
-            : ("السعر ثابت من "+(_chg?fmtStamp(_chg):"—")+" · آخر فحص "+fmtStamp(j.as_of));
-          _gm.parentNode.insertBefore(_nd,_gm.nextSibling);
-        }
-      }catch(e){}
+      /* ٢٠٢٧-٠١-٠١: سطر القدم/الفحص بقى في gold_freshness.js (سطر واحد في الهيدر) — مش هنا */
       try{ var _gc=$("goldCount"), _gm=$("goldMeta"); if(_gc&&_gm&&_gm.parentNode===_gc){ _gc.parentNode.insertBefore(_gm,_gc.nextSibling); } if(_gm){ _gm.style.cssText="font-size:12px;margin:2px 0 8px;color:var(--muted);white-space:normal;overflow:visible;width:100%"; } }catch(e){}
       loadJson("gold-history.json").then(function(h){
         var gh=$("goldHist"); if(gh) gh.hidden=true;
