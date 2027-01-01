@@ -6,30 +6,30 @@
   "refresh_interval_hours": 6,
   "next_refresh_at": "2027-01-01T11:16:21+02:00",
   "counts": {
-    "total": 640,
+    "total": 629,
     "by_chain": {
-      "صيدليات سيف": 86,
+      "صيدليات سيف": 77,
       "صيدليات عبدالخالق وجمال": 67,
       "العربية للصيدليات": 91,
-      "صيدليات النهدي": 93,
+      "صيدليات النهدي": 91,
       "صيدليات الدواء": 111,
       "صيدلية.كوم": 35,
       "لايف فارمسي": 72,
       "بوتس الخليج": 85
     },
     "by_country": {
-      "EG": 244,
-      "SA": 239,
+      "EG": 235,
+      "SA": 237,
       "AE": 157
     },
     "by_currency": {
-      "EGP": 244,
-      "SAR": 239,
+      "EGP": 235,
+      "SAR": 237,
       "AED": 157
     },
     "by_category": {
       "مستحضرات تجميل": 308,
-      "منتجات صيدليات": 208,
+      "منتجات صيدليات": 197,
       "مكملات غذائية": 116,
       "أدوية": 8
     },
@@ -43,12 +43,13 @@
       "بوتس الخليج": 105,
       "صيدلية.كوم": 35
     },
-    "product_links": 429,
+    "product_links": 418,
     "offers_page_links": 211,
     "with_start_date": 0,
     "with_expiry_date": 0,
-    "with_image": 638,
-    "verified": 640
+    "with_image": 627,
+    "verified": 629,
+    "unverified_price_count": 58
   },
   "sources": [
     {
@@ -58,7 +59,7 @@
       "url": "https://seif-online.com/ar",
       "status": "ok",
       "offers_found": 108,
-      "offers_included": 86,
+      "offers_included": 77,
       "checked_at": "2027-01-01T05:16:21+02:00",
       "note": "المتجر الأونلاين الرسمي: /ar/products/deals?sort=high-discount + الصفحة الرئيسية"
     },
@@ -91,7 +92,7 @@
       "url": "https://www.nahdionline.com/ar-sa/plp/beauty-deals",
       "status": "ok",
       "offers_found": 109,
-      "offers_included": 93,
+      "offers_included": 91,
       "checked_at": "2027-01-01T05:16:21+02:00",
       "note": "صفحات العروض الرسمية: beauty-deals و clearance50/60/70 و beauty-clearance1 — السعر الخاص والسعر العادي اتأكدوا على صفحة المنتج"
     },

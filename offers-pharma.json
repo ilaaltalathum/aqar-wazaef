@@ -3,7 +3,7 @@
   "section_slug": "top-offers",
   "generated_at": "2027-01-01T05:16:21+02:00",
   "as_of": "2027-01-01T05:16:21+02:00",
-  "count": 640,
+  "count": 629,
   "currencies": [
     "EGP",
     "SAR",
@@ -572,9 +572,9 @@
       "currency": "SAR",
       "category": "مستحضرات تجميل",
       "price_before": 426.65,
-      "price_after": 128.8,
-      "savings": 297.85,
-      "discount_percent": 69.8,
+      "price_after": 213.33,
+      "savings": 213.32,
+      "discount_percent": 50.0,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -585,9 +585,9 @@
       "url": "https://ecombe.nahdionline.com/ar/filorga-hydra-hyal-cream-50ml",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance70",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:47+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
       "rank": 20,
       "featured": false
     },
@@ -804,9 +804,9 @@
       "currency": "SAR",
       "category": "منتجات صيدليات",
       "price_before": 561.2,
-      "price_after": 169.35,
-      "savings": 391.85,
-      "discount_percent": 69.8,
+      "price_after": 280.6,
+      "savings": 280.6,
+      "discount_percent": 50.0,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -817,9 +817,9 @@
       "url": "https://ecombe.nahdionline.com/ar/filorga-time-filler-intensive-30ml",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance70",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:21+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
       "rank": 28,
       "featured": false
     },
@@ -2660,9 +2660,9 @@
       "currency": "SAR",
       "category": "مستحضرات تجميل",
       "price_before": 59.06,
-      "price_after": 20.0,
-      "savings": 39.06,
-      "discount_percent": 66.1,
+      "price_after": 29.53,
+      "savings": 29.53,
+      "discount_percent": 50.0,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -2673,9 +2673,9 @@
       "url": "https://ecombe.nahdionline.com/ar/natura-siberica-anti-ox-berry-renewing-jam-face-scrub-50-ml",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance70",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:54+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
       "rank": 92,
       "featured": false
     },
@@ -4284,9 +4284,9 @@
       "currency": "SAR",
       "category": "مستحضرات تجميل",
       "price_before": 27.6,
-      "price_after": 10.05,
-      "savings": 17.55,
-      "discount_percent": 63.6,
+      "price_after": 16.0,
+      "savings": 11.6,
+      "discount_percent": 42.0,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -4297,9 +4297,9 @@
       "url": "https://ecombe.nahdionline.com/ar/hd-2-phase-spray-conditioner-for-dry-damaged-hair-150ml",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance70",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:27+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
       "rank": 148,
       "featured": false
     },
@@ -4739,35 +4739,6 @@
       "featured": false
     },
     {
-      "id": "of-3bd0a8d032",
-      "product_name": "قمر حفائض (6-12) شهر (8-14)كجم-مقاس(4) صندوق ميجا 124حفاضة",
-      "brand": "قمر",
-      "chain": "صيدليات النهدي",
-      "chain_slug": "nahdi",
-      "country": "SA",
-      "currency": "SAR",
-      "category": "منتجات صيدليات",
-      "price_before": 159.05,
-      "price_after": 59.92,
-      "savings": 99.13,
-      "discount_percent": 62.3,
-      "discount_source": "computed_from_listed_prices",
-      "starts_at": null,
-      "expires_at": null,
-      "city": null,
-      "branches": "توصيل داخل السعودية",
-      "channel": "أونلاين",
-      "image_url": "https://ecombe.nahdionline.com/media/catalog/product/1/0/102535698_6557eb55e68be0ffc_83347.png?width=265&height=265&canvas=265,265&optimize=high&bg-color=255,255,255&fit=bounds",
-      "url": "https://ecombe.nahdionline.com/ar/gamar-6-12-months8-14k-mega-box-size-4-124-diapers",
-      "link_type": "product",
-      "source": "https://www.nahdionline.com/ar-sa/plp/clearance70",
-      "as_of": "2026-12-31T23:28:42+02:00",
-      "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 164,
-      "featured": false
-    },
-    {
       "id": "of-905ae35f34",
       "product_name": "أورال بي، أوكسي جت وبرو 2000 طقم فرشاة أسنان كهربائية - 1 عبوة",
       "brand": null,
@@ -4793,7 +4764,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 165,
+      "rank": 164,
       "featured": false
     },
     {
@@ -4822,7 +4793,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 166,
+      "rank": 165,
       "featured": false
     },
     {
@@ -4851,7 +4822,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 167,
+      "rank": 166,
       "featured": false
     },
     {
@@ -4880,7 +4851,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 168,
+      "rank": 167,
       "featured": false
     },
     {
@@ -4909,7 +4880,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 169,
+      "rank": 168,
       "featured": false
     },
     {
@@ -4938,7 +4909,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 170,
+      "rank": 169,
       "featured": false
     },
     {
@@ -4967,7 +4938,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 171,
+      "rank": 170,
       "featured": false
     },
     {
@@ -4996,7 +4967,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 172,
+      "rank": 171,
       "featured": false
     },
     {
@@ -5025,7 +4996,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 173,
+      "rank": 172,
       "featured": false
     },
     {
@@ -5054,7 +5025,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 174,
+      "rank": 173,
       "featured": false
     },
     {
@@ -5083,7 +5054,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 175,
+      "rank": 174,
       "featured": false
     },
     {
@@ -5112,7 +5083,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 176,
+      "rank": 175,
       "featured": false
     },
     {
@@ -5141,7 +5112,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 177,
+      "rank": 176,
       "featured": false
     },
     {
@@ -5170,7 +5141,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 178,
+      "rank": 177,
       "featured": false
     },
     {
@@ -5199,36 +5170,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 179,
-      "featured": false
-    },
-    {
-      "id": "of-01d9fb84a2",
-      "product_name": "قمر حفائض (12-18) شهر (11-15)كجم-مقاس(5)-70حفاضة",
-      "brand": "قمر",
-      "chain": "صيدليات النهدي",
-      "chain_slug": "nahdi",
-      "country": "SA",
-      "currency": "SAR",
-      "category": "منتجات صيدليات",
-      "price_before": 103.95,
-      "price_after": 39.91,
-      "savings": 64.04,
-      "discount_percent": 61.6,
-      "discount_source": "computed_from_listed_prices",
-      "starts_at": null,
-      "expires_at": null,
-      "city": null,
-      "branches": "توصيل داخل السعودية",
-      "channel": "أونلاين",
-      "image_url": "https://ecombe.nahdionline.com/media/catalog/product/1/0/102535655_ab404ef68028dda25_17056.jpg?width=265&height=265&canvas=265,265&optimize=high&bg-color=255,255,255&fit=bounds",
-      "url": "https://ecombe.nahdionline.com/ar/gamar-12-18-months-11-15-kg-size-5-70-diapers",
-      "link_type": "product",
-      "source": "https://www.nahdionline.com/ar-sa/plp/clearance70",
-      "as_of": "2026-12-31T23:28:42+02:00",
-      "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 180,
+      "rank": 178,
       "featured": false
     },
     {
@@ -5257,7 +5199,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 181,
+      "rank": 179,
       "featured": false
     },
     {
@@ -5286,7 +5228,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 182,
+      "rank": 180,
       "featured": false
     },
     {
@@ -5315,7 +5257,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 183,
+      "rank": 181,
       "featured": false
     },
     {
@@ -5344,7 +5286,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 184,
+      "rank": 182,
       "featured": false
     },
     {
@@ -5373,7 +5315,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 185,
+      "rank": 183,
       "featured": false
     },
     {
@@ -5402,7 +5344,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 186,
+      "rank": 184,
       "featured": false
     },
     {
@@ -5431,7 +5373,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 187,
+      "rank": 185,
       "featured": false
     },
     {
@@ -5460,7 +5402,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 188,
+      "rank": 186,
       "featured": false
     },
     {
@@ -5489,7 +5431,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 189,
+      "rank": 187,
       "featured": false
     },
     {
@@ -5518,7 +5460,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 190,
+      "rank": 188,
       "featured": false
     },
     {
@@ -5547,7 +5489,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 191,
+      "rank": 189,
       "featured": false
     },
     {
@@ -5576,7 +5518,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 192,
+      "rank": 190,
       "featured": false
     },
     {
@@ -5605,7 +5547,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 193,
+      "rank": 191,
       "featured": false
     },
     {
@@ -5634,7 +5576,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 194,
+      "rank": 192,
       "featured": false
     },
     {
@@ -5663,7 +5605,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 195,
+      "rank": 193,
       "featured": false
     },
     {
@@ -5692,7 +5634,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 196,
+      "rank": 194,
       "featured": false
     },
     {
@@ -5721,7 +5663,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 197,
+      "rank": 195,
       "featured": false
     },
     {
@@ -5750,7 +5692,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 198,
+      "rank": 196,
       "featured": false
     },
     {
@@ -5779,7 +5721,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 199,
+      "rank": 197,
       "featured": false
     },
     {
@@ -5808,7 +5750,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 200,
+      "rank": 198,
       "featured": false
     },
     {
@@ -5837,7 +5779,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 201,
+      "rank": 199,
       "featured": false
     },
     {
@@ -5866,7 +5808,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 202,
+      "rank": 200,
       "featured": false
     },
     {
@@ -5895,7 +5837,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 15% والسعرين المنشورين بيدّوا 17.1%",
-      "rank": 203,
+      "rank": 201,
       "featured": false
     },
     {
@@ -5908,9 +5850,9 @@
       "currency": "SAR",
       "category": "مستحضرات تجميل",
       "price_before": 25.3,
-      "price_after": 10.01,
-      "savings": 15.29,
-      "discount_percent": 60.4,
+      "price_after": 11.95,
+      "savings": 13.35,
+      "discount_percent": 52.8,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -5921,10 +5863,10 @@
       "url": "https://ecombe.nahdionline.com/ar/hd-hair-color-71-ash-blonde",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance60",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:45+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 204,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
+      "rank": 202,
       "featured": false
     },
     {
@@ -5953,7 +5895,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 205,
+      "rank": 203,
       "featured": false
     },
     {
@@ -5982,7 +5924,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 206,
+      "rank": 204,
       "featured": false
     },
     {
@@ -6011,7 +5953,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 207,
+      "rank": 205,
       "featured": false
     },
     {
@@ -6040,7 +5982,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 208,
+      "rank": 206,
       "featured": false
     },
     {
@@ -6069,7 +6011,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 209,
+      "rank": 207,
       "featured": false
     },
     {
@@ -6098,7 +6040,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 210,
+      "rank": 208,
       "featured": false
     },
     {
@@ -6127,7 +6069,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 211,
+      "rank": 209,
       "featured": false
     },
     {
@@ -6140,9 +6082,9 @@
       "currency": "SAR",
       "category": "مستحضرات تجميل",
       "price_before": 25.3,
-      "price_after": 10.05,
-      "savings": 15.25,
-      "discount_percent": 60.3,
+      "price_after": 11.95,
+      "savings": 13.35,
+      "discount_percent": 52.8,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -6153,10 +6095,10 @@
       "url": "https://ecombe.nahdionline.com/ar/hd-hair-color-665-intense-dark-red-blonde",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance60",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:34+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 212,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
+      "rank": 210,
       "featured": false
     },
     {
@@ -6185,7 +6127,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 213,
+      "rank": 211,
       "featured": false
     },
     {
@@ -6214,7 +6156,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 214,
+      "rank": 212,
       "featured": false
     },
     {
@@ -6243,7 +6185,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 215,
+      "rank": 213,
       "featured": false
     },
     {
@@ -6272,7 +6214,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 216,
+      "rank": 214,
       "featured": false
     },
     {
@@ -6301,7 +6243,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 217,
+      "rank": 215,
       "featured": false
     },
     {
@@ -6330,7 +6272,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 218,
+      "rank": 216,
       "featured": false
     },
     {
@@ -6359,7 +6301,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 15% والسعرين المنشورين بيدّوا 17%",
-      "rank": 219,
+      "rank": 217,
       "featured": false
     },
     {
@@ -6388,7 +6330,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 220,
+      "rank": 218,
       "featured": false
     },
     {
@@ -6417,7 +6359,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 221,
+      "rank": 219,
       "featured": false
     },
     {
@@ -6446,7 +6388,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 222,
+      "rank": 220,
       "featured": false
     },
     {
@@ -6475,7 +6417,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 223,
+      "rank": 221,
       "featured": false
     },
     {
@@ -6504,7 +6446,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 224,
+      "rank": 222,
       "featured": false
     },
     {
@@ -6533,7 +6475,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 225,
+      "rank": 223,
       "featured": false
     },
     {
@@ -6562,7 +6504,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 226,
+      "rank": 224,
       "featured": false
     },
     {
@@ -6591,7 +6533,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 227,
+      "rank": 225,
       "featured": false
     },
     {
@@ -6620,7 +6562,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 228,
+      "rank": 226,
       "featured": false
     },
     {
@@ -6649,7 +6591,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 229,
+      "rank": 227,
       "featured": false
     },
     {
@@ -6678,7 +6620,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 230,
+      "rank": 228,
       "featured": false
     },
     {
@@ -6707,7 +6649,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 231,
+      "rank": 229,
       "featured": false
     },
     {
@@ -6736,7 +6678,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 232,
+      "rank": 230,
       "featured": false
     },
     {
@@ -6765,7 +6707,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 233,
+      "rank": 231,
       "featured": false
     },
     {
@@ -6794,7 +6736,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 234,
+      "rank": 232,
       "featured": false
     },
     {
@@ -6823,7 +6765,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 235,
+      "rank": 233,
       "featured": false
     },
     {
@@ -6852,7 +6794,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 236,
+      "rank": 234,
       "featured": false
     },
     {
@@ -6881,7 +6823,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 237,
+      "rank": 235,
       "featured": false
     },
     {
@@ -6910,7 +6852,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 238,
+      "rank": 236,
       "featured": false
     },
     {
@@ -6939,7 +6881,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 239,
+      "rank": 237,
       "featured": false
     },
     {
@@ -6968,7 +6910,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 240,
+      "rank": 238,
       "featured": false
     },
     {
@@ -6997,7 +6939,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 241,
+      "rank": 239,
       "featured": false
     },
     {
@@ -7026,7 +6968,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 242,
+      "rank": 240,
       "featured": false
     },
     {
@@ -7055,7 +6997,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 243,
+      "rank": 241,
       "featured": false
     },
     {
@@ -7084,7 +7026,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 244,
+      "rank": 242,
       "featured": false
     },
     {
@@ -7113,7 +7055,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 245,
+      "rank": 243,
       "featured": false
     },
     {
@@ -7142,7 +7084,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 246,
+      "rank": 244,
       "featured": false
     },
     {
@@ -7171,7 +7113,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 247,
+      "rank": 245,
       "featured": false
     },
     {
@@ -7200,7 +7142,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 248,
+      "rank": 246,
       "featured": false
     },
     {
@@ -7229,7 +7171,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 249,
+      "rank": 247,
       "featured": false
     },
     {
@@ -7258,7 +7200,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 250,
+      "rank": 248,
       "featured": false
     },
     {
@@ -7287,7 +7229,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 251,
+      "rank": 249,
       "featured": false
     },
     {
@@ -7316,7 +7258,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 252,
+      "rank": 250,
       "featured": false
     },
     {
@@ -7345,7 +7287,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 253,
+      "rank": 251,
       "featured": false
     },
     {
@@ -7374,7 +7316,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 254,
+      "rank": 252,
       "featured": false
     },
     {
@@ -7403,7 +7345,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 255,
+      "rank": 253,
       "featured": false
     },
     {
@@ -7432,7 +7374,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 256,
+      "rank": 254,
       "featured": false
     },
     {
@@ -7461,7 +7403,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 257,
+      "rank": 255,
       "featured": false
     },
     {
@@ -7490,7 +7432,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 258,
+      "rank": 256,
       "featured": false
     },
     {
@@ -7519,7 +7461,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 259,
+      "rank": 257,
       "featured": false
     },
     {
@@ -7532,9 +7474,9 @@
       "currency": "SAR",
       "category": "مستحضرات تجميل",
       "price_before": 24.96,
-      "price_after": 9.95,
-      "savings": 15.01,
-      "discount_percent": 60.1,
+      "price_after": 9.98,
+      "savings": 14.98,
+      "discount_percent": 60.0,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -7545,10 +7487,10 @@
       "url": "https://ecombe.nahdionline.com/ar/deonica-antiperspirant-spray-anti-bacterial-200-ml",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance60",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:38+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 260,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
+      "rank": 258,
       "featured": false
     },
     {
@@ -7577,7 +7519,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 261,
+      "rank": 259,
       "featured": false
     },
     {
@@ -7606,7 +7548,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 262,
+      "rank": 260,
       "featured": false
     },
     {
@@ -7635,7 +7577,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 263,
+      "rank": 261,
       "featured": false
     },
     {
@@ -7664,7 +7606,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 264,
+      "rank": 262,
       "featured": false
     },
     {
@@ -7693,7 +7635,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 265,
+      "rank": 263,
       "featured": false
     },
     {
@@ -7722,7 +7664,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 266,
+      "rank": 264,
       "featured": false
     },
     {
@@ -7751,7 +7693,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 267,
+      "rank": 265,
       "featured": false
     },
     {
@@ -7780,7 +7722,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 268,
+      "rank": 266,
       "featured": false
     },
     {
@@ -7809,7 +7751,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 269,
+      "rank": 267,
       "featured": false
     },
     {
@@ -7838,7 +7780,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 270,
+      "rank": 268,
       "featured": false
     },
     {
@@ -7867,7 +7809,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 271,
+      "rank": 269,
       "featured": false
     },
     {
@@ -7896,7 +7838,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 272,
+      "rank": 270,
       "featured": false
     },
     {
@@ -7925,7 +7867,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 273,
+      "rank": 271,
       "featured": false
     },
     {
@@ -7954,7 +7896,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 274,
+      "rank": 272,
       "featured": false
     },
     {
@@ -7983,7 +7925,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 10% والسعرين المنشورين بيدّوا 15.4%",
-      "rank": 275,
+      "rank": 273,
       "featured": false
     },
     {
@@ -8012,7 +7954,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 276,
+      "rank": 274,
       "featured": false
     },
     {
@@ -8041,7 +7983,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 277,
+      "rank": 275,
       "featured": false
     },
     {
@@ -8070,7 +8012,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 278,
+      "rank": 276,
       "featured": false
     },
     {
@@ -8099,7 +8041,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 279,
+      "rank": 277,
       "featured": false
     },
     {
@@ -8128,7 +8070,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 280,
+      "rank": 278,
       "featured": false
     },
     {
@@ -8157,7 +8099,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 281,
+      "rank": 279,
       "featured": false
     },
     {
@@ -8186,7 +8128,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 282,
+      "rank": 280,
       "featured": false
     },
     {
@@ -8215,7 +8157,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 283,
+      "rank": 281,
       "featured": false
     },
     {
@@ -8244,7 +8186,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 284,
+      "rank": 282,
       "featured": false
     },
     {
@@ -8273,7 +8215,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 285,
+      "rank": 283,
       "featured": false
     },
     {
@@ -8302,7 +8244,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 286,
+      "rank": 284,
       "featured": false
     },
     {
@@ -8331,7 +8273,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 287,
+      "rank": 285,
       "featured": false
     },
     {
@@ -8360,7 +8302,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 288,
+      "rank": 286,
       "featured": false
     },
     {
@@ -8389,7 +8331,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 289,
+      "rank": 287,
       "featured": false
     },
     {
@@ -8418,7 +8360,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 290,
+      "rank": 288,
       "featured": false
     },
     {
@@ -8431,9 +8373,9 @@
       "currency": "SAR",
       "category": "مكملات غذائية",
       "price_before": 77.95,
-      "price_after": 31.18,
-      "savings": 46.77,
-      "discount_percent": 60.0,
+      "price_after": 52.95,
+      "savings": 25.0,
+      "discount_percent": 32.1,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -8444,10 +8386,10 @@
       "url": "https://ecombe.nahdionline.com/ar/enzymedica-digest-complete-enzyme-formula-30-capsules",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance60",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:43+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 291,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
+      "rank": 289,
       "featured": false
     },
     {
@@ -8476,7 +8418,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 292,
+      "rank": 290,
       "featured": false
     },
     {
@@ -8505,7 +8447,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 293,
+      "rank": 291,
       "featured": false
     },
     {
@@ -8534,7 +8476,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 294,
+      "rank": 292,
       "featured": false
     },
     {
@@ -8563,7 +8505,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 295,
+      "rank": 293,
       "featured": false
     },
     {
@@ -8592,7 +8534,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 296,
+      "rank": 294,
       "featured": false
     },
     {
@@ -8621,7 +8563,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 70% والسعرين المنشورين بيدّوا 15%",
-      "rank": 297,
+      "rank": 295,
       "featured": false
     },
     {
@@ -8650,7 +8592,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 298,
+      "rank": 296,
       "featured": false
     },
     {
@@ -8679,7 +8621,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 299,
+      "rank": 297,
       "featured": false
     },
     {
@@ -8708,7 +8650,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 300,
+      "rank": 298,
       "featured": false
     },
     {
@@ -8737,7 +8679,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 301,
+      "rank": 299,
       "featured": false
     },
     {
@@ -8766,7 +8708,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 302,
+      "rank": 300,
       "featured": false
     },
     {
@@ -8795,7 +8737,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 303,
+      "rank": 301,
       "featured": false
     },
     {
@@ -8824,7 +8766,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 304,
+      "rank": 302,
       "featured": false
     },
     {
@@ -8853,7 +8795,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 305,
+      "rank": 303,
       "featured": false
     },
     {
@@ -8882,7 +8824,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 306,
+      "rank": 304,
       "featured": false
     },
     {
@@ -8911,7 +8853,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 307,
+      "rank": 305,
       "featured": false
     },
     {
@@ -8940,7 +8882,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 308,
+      "rank": 306,
       "featured": false
     },
     {
@@ -8969,7 +8911,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 309,
+      "rank": 307,
       "featured": false
     },
     {
@@ -8998,7 +8940,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 310,
+      "rank": 308,
       "featured": false
     },
     {
@@ -9027,7 +8969,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 311,
+      "rank": 309,
       "featured": false
     },
     {
@@ -9056,7 +8998,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 312,
+      "rank": 310,
       "featured": false
     },
     {
@@ -9085,7 +9027,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 313,
+      "rank": 311,
       "featured": false
     },
     {
@@ -9114,7 +9056,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 314,
+      "rank": 312,
       "featured": false
     },
     {
@@ -9143,7 +9085,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 315,
+      "rank": 313,
       "featured": false
     },
     {
@@ -9172,7 +9114,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 316,
+      "rank": 314,
       "featured": false
     },
     {
@@ -9201,7 +9143,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 317,
+      "rank": 315,
       "featured": false
     },
     {
@@ -9230,7 +9172,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 318,
+      "rank": 316,
       "featured": false
     },
     {
@@ -9259,7 +9201,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 319,
+      "rank": 317,
       "featured": false
     },
     {
@@ -9288,7 +9230,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 320,
+      "rank": 318,
       "featured": false
     },
     {
@@ -9317,7 +9259,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 321,
+      "rank": 319,
       "featured": false
     },
     {
@@ -9346,7 +9288,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 322,
+      "rank": 320,
       "featured": false
     },
     {
@@ -9375,7 +9317,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 323,
+      "rank": 321,
       "featured": false
     },
     {
@@ -9404,7 +9346,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 324,
+      "rank": 322,
       "featured": false
     },
     {
@@ -9433,7 +9375,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 70% والسعرين المنشورين بيدّوا 13.3%",
-      "rank": 325,
+      "rank": 323,
       "featured": false
     },
     {
@@ -9462,7 +9404,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 326,
+      "rank": 324,
       "featured": false
     },
     {
@@ -9491,7 +9433,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 327,
+      "rank": 325,
       "featured": false
     },
     {
@@ -9520,7 +9462,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 328,
+      "rank": 326,
       "featured": false
     },
     {
@@ -9549,7 +9491,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 329,
+      "rank": 327,
       "featured": false
     },
     {
@@ -9578,7 +9520,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 330,
+      "rank": 328,
       "featured": false
     },
     {
@@ -9607,7 +9549,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 331,
+      "rank": 329,
       "featured": false
     },
     {
@@ -9636,7 +9578,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 332,
+      "rank": 330,
       "featured": false
     },
     {
@@ -9665,7 +9607,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 333,
+      "rank": 331,
       "featured": false
     },
     {
@@ -9694,7 +9636,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 334,
+      "rank": 332,
       "featured": false
     },
     {
@@ -9723,7 +9665,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 335,
+      "rank": 333,
       "featured": false
     },
     {
@@ -9752,7 +9694,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 336,
+      "rank": 334,
       "featured": false
     },
     {
@@ -9781,7 +9723,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 337,
+      "rank": 335,
       "featured": false
     },
     {
@@ -9810,7 +9752,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 338,
+      "rank": 336,
       "featured": false
     },
     {
@@ -9839,7 +9781,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 339,
+      "rank": 337,
       "featured": false
     },
     {
@@ -9852,9 +9794,9 @@
       "currency": "SAR",
       "category": "مكملات غذائية",
       "price_before": 162.0,
-      "price_after": 65.0,
-      "savings": 97.0,
-      "discount_percent": 59.9,
+      "price_after": 99.95,
+      "savings": 62.05,
+      "discount_percent": 38.3,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -9865,10 +9807,10 @@
       "url": "https://ecombe.nahdionline.com/ar/103763334",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance60",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:56+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 340,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
+      "rank": 338,
       "featured": false
     },
     {
@@ -9897,7 +9839,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 341,
+      "rank": 339,
       "featured": false
     },
     {
@@ -9926,7 +9868,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 342,
+      "rank": 340,
       "featured": false
     },
     {
@@ -9955,7 +9897,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 343,
+      "rank": 341,
       "featured": false
     },
     {
@@ -9984,7 +9926,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 344,
+      "rank": 342,
       "featured": false
     },
     {
@@ -10013,7 +9955,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 345,
+      "rank": 343,
       "featured": false
     },
     {
@@ -10042,7 +9984,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 15% والسعرين المنشورين بيدّوا 12%",
-      "rank": 346,
+      "rank": 344,
       "featured": false
     },
     {
@@ -10071,7 +10013,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 347,
+      "rank": 345,
       "featured": false
     },
     {
@@ -10100,7 +10042,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 348,
+      "rank": 346,
       "featured": false
     },
     {
@@ -10129,7 +10071,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 349,
+      "rank": 347,
       "featured": false
     },
     {
@@ -10158,7 +10100,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 350,
+      "rank": 348,
       "featured": false
     },
     {
@@ -10187,7 +10129,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 351,
+      "rank": 349,
       "featured": false
     },
     {
@@ -10216,7 +10158,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 352,
+      "rank": 350,
       "featured": false
     },
     {
@@ -10245,7 +10187,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 353,
+      "rank": 351,
       "featured": false
     },
     {
@@ -10274,7 +10216,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 354,
+      "rank": 352,
       "featured": false
     },
     {
@@ -10303,7 +10245,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 355,
+      "rank": 353,
       "featured": false
     },
     {
@@ -10332,7 +10274,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 356,
+      "rank": 354,
       "featured": false
     },
     {
@@ -10361,7 +10303,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 357,
+      "rank": 355,
       "featured": false
     },
     {
@@ -10390,7 +10332,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 358,
+      "rank": 356,
       "featured": false
     },
     {
@@ -10419,7 +10361,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 359,
+      "rank": 357,
       "featured": false
     },
     {
@@ -10448,7 +10390,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 360,
+      "rank": 358,
       "featured": false
     },
     {
@@ -10461,9 +10403,9 @@
       "currency": "SAR",
       "category": "مكملات غذائية",
       "price_before": 66.95,
-      "price_after": 28.75,
-      "savings": 38.2,
-      "discount_percent": 57.1,
+      "price_after": 50.22,
+      "savings": 16.73,
+      "discount_percent": 25.0,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -10474,10 +10416,10 @@
       "url": "https://ecombe.nahdionline.com/ar/enzymedica-dairyassist-30-capsules",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance60",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:36+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 361,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
+      "rank": 359,
       "featured": false
     },
     {
@@ -10506,7 +10448,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 362,
+      "rank": 360,
       "featured": false
     },
     {
@@ -10535,7 +10477,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 363,
+      "rank": 361,
       "featured": false
     },
     {
@@ -10564,7 +10506,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 364,
+      "rank": 362,
       "featured": false
     },
     {
@@ -10593,7 +10535,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 365,
+      "rank": 363,
       "featured": false
     },
     {
@@ -10622,7 +10564,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 366,
+      "rank": 364,
       "featured": false
     },
     {
@@ -10651,7 +10593,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 367,
+      "rank": 365,
       "featured": false
     },
     {
@@ -10680,7 +10622,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 368,
+      "rank": 366,
       "featured": false
     },
     {
@@ -10709,7 +10651,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 369,
+      "rank": 367,
       "featured": false
     },
     {
@@ -10738,7 +10680,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 370,
+      "rank": 368,
       "featured": false
     },
     {
@@ -10767,7 +10709,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 371,
+      "rank": 369,
       "featured": false
     },
     {
@@ -10796,7 +10738,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 372,
+      "rank": 370,
       "featured": false
     },
     {
@@ -10825,7 +10767,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 373,
+      "rank": 371,
       "featured": false
     },
     {
@@ -10854,7 +10796,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 15% والسعرين المنشورين بيدّوا 10.4%",
-      "rank": 374,
+      "rank": 372,
       "featured": false
     },
     {
@@ -10867,9 +10809,9 @@
       "currency": "SAR",
       "category": "منتجات صيدليات",
       "price_before": 44.9,
-      "price_after": 19.99,
-      "savings": 24.91,
-      "discount_percent": 55.5,
+      "price_after": 24.96,
+      "savings": 19.94,
+      "discount_percent": 44.4,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -10880,10 +10822,10 @@
       "url": "https://ecombe.nahdionline.com/ar/nuxe-body-reve-de-the-refreshing-deodorant-50ml",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance60",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:23+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 375,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
+      "rank": 373,
       "featured": false
     },
     {
@@ -10912,7 +10854,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 376,
+      "rank": 374,
       "featured": false
     },
     {
@@ -10941,7 +10883,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 377,
+      "rank": 375,
       "featured": false
     },
     {
@@ -10970,7 +10912,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 378,
+      "rank": 376,
       "featured": false
     },
     {
@@ -10999,7 +10941,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 379,
+      "rank": 377,
       "featured": false
     },
     {
@@ -11028,7 +10970,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 380,
+      "rank": 378,
       "featured": false
     },
     {
@@ -11057,7 +10999,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 381,
+      "rank": 379,
       "featured": false
     },
     {
@@ -11070,9 +11012,9 @@
       "currency": "SAR",
       "category": "منتجات صيدليات",
       "price_before": 66.93,
-      "price_after": 29.9,
-      "savings": 37.03,
-      "discount_percent": 55.3,
+      "price_after": 33.47,
+      "savings": 33.46,
+      "discount_percent": 50.0,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -11083,10 +11025,10 @@
       "url": "https://ecombe.nahdionline.com/ar/gamar-diapers-size-2-mega-pack-64-diapers",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance60",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:52+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 382,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
+      "rank": 380,
       "featured": false
     },
     {
@@ -11115,7 +11057,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 383,
+      "rank": 381,
       "featured": false
     },
     {
@@ -11144,7 +11086,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 384,
+      "rank": 382,
       "featured": false
     },
     {
@@ -11173,7 +11115,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 385,
+      "rank": 383,
       "featured": false
     },
     {
@@ -11202,7 +11144,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 386,
+      "rank": 384,
       "featured": false
     },
     {
@@ -11231,7 +11173,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 387,
+      "rank": 385,
       "featured": false
     },
     {
@@ -11260,7 +11202,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 388,
+      "rank": 386,
       "featured": false
     },
     {
@@ -11289,7 +11231,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 389,
+      "rank": 387,
       "featured": false
     },
     {
@@ -11318,7 +11260,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 390,
+      "rank": 388,
       "featured": false
     },
     {
@@ -11347,7 +11289,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 391,
+      "rank": 389,
       "featured": false
     },
     {
@@ -11376,7 +11318,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 392,
+      "rank": 390,
       "featured": false
     },
     {
@@ -11405,7 +11347,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 393,
+      "rank": 391,
       "featured": false
     },
     {
@@ -11434,7 +11376,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 394,
+      "rank": 392,
       "featured": false
     },
     {
@@ -11463,7 +11405,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 395,
+      "rank": 393,
       "featured": false
     },
     {
@@ -11492,7 +11434,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 396,
+      "rank": 394,
       "featured": false
     },
     {
@@ -11521,7 +11463,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 397,
+      "rank": 395,
       "featured": false
     },
     {
@@ -11550,7 +11492,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 398,
+      "rank": 396,
       "featured": false
     },
     {
@@ -11579,36 +11521,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 399,
-      "featured": false
-    },
-    {
-      "id": "of-7048663978",
-      "product_name": "فارما سيريس تي بيوري سيبوستاكي فوم للوجه 150 مل",
-      "brand": null,
-      "chain": "صيدليات سيف",
-      "chain_slug": "seif",
-      "country": "EG",
-      "currency": "EGP",
-      "category": "منتجات صيدليات",
-      "price_before": 550.0,
-      "price_after": 412.5,
-      "savings": 137.5,
-      "discount_percent": 25.0,
-      "discount_source": "stated_on_page",
-      "starts_at": null,
-      "expires_at": null,
-      "city": null,
-      "branches": null,
-      "channel": "أونلاين",
-      "image_url": "https://cdn.supercommerce.io/seif-pharmacies/uploads/285100-1794493704.jpg",
-      "url": "https://seif-online.com/ar/pharmaceris-t-puri-sebostatic-face-foam-150ml-1794493715",
-      "link_type": "product",
-      "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
-      "verified": true,
-      "notes": null,
-      "rank": 400,
+      "rank": 397,
       "featured": false
     },
     {
@@ -11637,7 +11550,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 401,
+      "rank": 398,
       "featured": false
     },
     {
@@ -11666,7 +11579,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 402,
+      "rank": 399,
       "featured": false
     },
     {
@@ -11679,9 +11592,9 @@
       "currency": "SAR",
       "category": "مكملات غذائية",
       "price_before": 82.21,
-      "price_after": 41.0,
-      "savings": 41.21,
-      "discount_percent": 50.1,
+      "price_after": 61.66,
+      "savings": 20.55,
+      "discount_percent": 25.0,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -11692,10 +11605,10 @@
       "url": "https://ecombe.nahdionline.com/ar/natrol-melatonin-sleep-10-mg-100-citrus-tablets",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance50",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:32+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 403,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
+      "rank": 400,
       "featured": false
     },
     {
@@ -11724,7 +11637,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 404,
+      "rank": 401,
       "featured": false
     },
     {
@@ -11753,7 +11666,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 405,
+      "rank": 402,
       "featured": false
     },
     {
@@ -11782,36 +11695,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 406,
-      "featured": false
-    },
-    {
-      "id": "of-5b8a963601",
-      "product_name": "فارماسيريس اية بيوري سينسليوم فوم للوجه 150 مل",
-      "brand": null,
-      "chain": "صيدليات سيف",
-      "chain_slug": "seif",
-      "country": "EG",
-      "currency": "EGP",
-      "category": "منتجات صيدليات",
-      "price_before": 550.0,
-      "price_after": 412.5,
-      "savings": 137.5,
-      "discount_percent": 25.0,
-      "discount_source": "stated_on_page",
-      "starts_at": null,
-      "expires_at": null,
-      "city": null,
-      "branches": null,
-      "channel": "أونلاين",
-      "image_url": "https://cdn.supercommerce.io/seif-pharmacies/uploads/369945-1794494056.jpg",
-      "url": "https://seif-online.com/ar/pharmaceris-a-puri-sensilium-cleansingsoothing-foam-150ml",
-      "link_type": "product",
-      "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
-      "verified": true,
-      "notes": null,
-      "rank": 407,
+      "rank": 403,
       "featured": false
     },
     {
@@ -11840,7 +11724,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 408,
+      "rank": 404,
       "featured": false
     },
     {
@@ -11869,7 +11753,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 409,
+      "rank": 405,
       "featured": false
     },
     {
@@ -11898,7 +11782,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 410,
+      "rank": 406,
       "featured": false
     },
     {
@@ -11927,7 +11811,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 411,
+      "rank": 407,
       "featured": false
     },
     {
@@ -11956,7 +11840,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 412,
+      "rank": 408,
       "featured": false
     },
     {
@@ -11985,36 +11869,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 413,
-      "featured": false
-    },
-    {
-      "id": "of-e9df2cd839",
-      "product_name": "بايوديرما سيبيم اتش.تو.او ماء ميسلار سول للبشرة الدهنية 250 مل",
-      "brand": null,
-      "chain": "صيدليات سيف",
-      "chain_slug": "seif",
-      "country": "EG",
-      "currency": "EGP",
-      "category": "منتجات صيدليات",
-      "price_before": 699.0,
-      "price_after": 524.25,
-      "savings": 174.75,
-      "discount_percent": 25.0,
-      "discount_source": "stated_on_page",
-      "starts_at": null,
-      "expires_at": null,
-      "city": null,
-      "branches": null,
-      "channel": "أونلاين",
-      "image_url": "https://seif-online.com/storage/seif-pharmacies/uploads/18425.png",
-      "url": "https://seif-online.com/ar/bio-sebium-h2o-micelle-sol-oily-skin-250ml",
-      "link_type": "product",
-      "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
-      "verified": true,
-      "notes": null,
-      "rank": 414,
+      "rank": 409,
       "featured": false
     },
     {
@@ -12043,7 +11898,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 415,
+      "rank": 410,
       "featured": false
     },
     {
@@ -12072,7 +11927,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 416,
+      "rank": 411,
       "featured": false
     },
     {
@@ -12101,7 +11956,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 417,
+      "rank": 412,
       "featured": false
     },
     {
@@ -12130,7 +11985,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 418,
+      "rank": 413,
       "featured": false
     },
     {
@@ -12159,7 +12014,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 419,
+      "rank": 414,
       "featured": false
     },
     {
@@ -12188,36 +12043,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 420,
-      "featured": false
-    },
-    {
-      "id": "of-6121120ed5",
-      "product_name": "بايوديرما سيبيم اكسفلوتنج جل للبشرة الدهنية 100 مل",
-      "brand": null,
-      "chain": "صيدليات سيف",
-      "chain_slug": "seif",
-      "country": "EG",
-      "currency": "EGP",
-      "category": "منتجات صيدليات",
-      "price_before": 749.0,
-      "price_after": 561.75,
-      "savings": 187.25,
-      "discount_percent": 25.0,
-      "discount_source": "stated_on_page",
-      "starts_at": null,
-      "expires_at": null,
-      "city": null,
-      "branches": null,
-      "channel": "أونلاين",
-      "image_url": "https://seif-online.com/storage/seif-pharmacies/uploads/63423.webp",
-      "url": "https://seif-online.com/ar/bio-sebium-exfoliating-gel-gommant-100ml-oily-sk",
-      "link_type": "product",
-      "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
-      "verified": true,
-      "notes": null,
-      "rank": 421,
+      "rank": 415,
       "featured": false
     },
     {
@@ -12246,7 +12072,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 422,
+      "rank": 416,
       "featured": false
     },
     {
@@ -12275,7 +12101,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 423,
+      "rank": 417,
       "featured": false
     },
     {
@@ -12304,7 +12130,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 424,
+      "rank": 418,
       "featured": false
     },
     {
@@ -12333,7 +12159,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 425,
+      "rank": 419,
       "featured": false
     },
     {
@@ -12362,7 +12188,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 426,
+      "rank": 420,
       "featured": false
     },
     {
@@ -12391,36 +12217,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 427,
-      "featured": false
-    },
-    {
-      "id": "of-39d298f6f1",
-      "product_name": "بايوديرما سينسيبيو اتش.تو.او ماء ميسلار سول للبشرة الحساسة 250 مل",
-      "brand": null,
-      "chain": "صيدليات سيف",
-      "chain_slug": "seif",
-      "country": "EG",
-      "currency": "EGP",
-      "category": "منتجات صيدليات",
-      "price_before": 749.0,
-      "price_after": 561.75,
-      "savings": 187.25,
-      "discount_percent": 25.0,
-      "discount_source": "stated_on_page",
-      "starts_at": null,
-      "expires_at": null,
-      "city": null,
-      "branches": null,
-      "channel": "أونلاين",
-      "image_url": "https://cdn.supercommerce.io/seif-pharmacies/uploads/126138-1770208927.webp",
-      "url": "https://seif-online.com/ar/bio-sensibio-h2o-micelle-sol-sensitive-skin-250ml",
-      "link_type": "product",
-      "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
-      "verified": true,
-      "notes": null,
-      "rank": 428,
+      "rank": 421,
       "featured": false
     },
     {
@@ -12449,7 +12246,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 429,
+      "rank": 422,
       "featured": false
     },
     {
@@ -12478,7 +12275,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 430,
+      "rank": 423,
       "featured": false
     },
     {
@@ -12507,7 +12304,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 431,
+      "rank": 424,
       "featured": false
     },
     {
@@ -12536,7 +12333,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 432,
+      "rank": 425,
       "featured": false
     },
     {
@@ -12565,7 +12362,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 433,
+      "rank": 426,
       "featured": false
     },
     {
@@ -12594,36 +12391,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 434,
-      "featured": false
-    },
-    {
-      "id": "of-2fa90cbec0",
-      "product_name": "بايوديرما سيبيم موسانت فوم جل بامب 200 مل",
-      "brand": null,
-      "chain": "صيدليات سيف",
-      "chain_slug": "seif",
-      "country": "EG",
-      "currency": "EGP",
-      "category": "منتجات صيدليات",
-      "price_before": 769.0,
-      "price_after": 576.75,
-      "savings": 192.25,
-      "discount_percent": 25.0,
-      "discount_source": "stated_on_page",
-      "starts_at": null,
-      "expires_at": null,
-      "city": null,
-      "branches": null,
-      "channel": "أونلاين",
-      "image_url": "https://seif-online.com/storage/seif-pharmacies/uploads/72226.webp",
-      "url": "https://seif-online.com/ar/bio-sebium-moussant-foaming-gel-200ml-pump",
-      "link_type": "product",
-      "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
-      "verified": true,
-      "notes": null,
-      "rank": 435,
+      "rank": 427,
       "featured": false
     },
     {
@@ -12652,7 +12420,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 436,
+      "rank": 428,
       "featured": false
     },
     {
@@ -12681,7 +12449,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 437,
+      "rank": 429,
       "featured": false
     },
     {
@@ -12710,7 +12478,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 438,
+      "rank": 430,
       "featured": false
     },
     {
@@ -12739,7 +12507,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 439,
+      "rank": 431,
       "featured": false
     },
     {
@@ -12768,7 +12536,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 440,
+      "rank": 432,
       "featured": false
     },
     {
@@ -12797,7 +12565,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 441,
+      "rank": 433,
       "featured": false
     },
     {
@@ -12810,10 +12578,10 @@
       "currency": "EGP",
       "category": "منتجات صيدليات",
       "price_before": 849.0,
-      "price_after": 636.75,
-      "savings": 212.25,
-      "discount_percent": 25.0,
-      "discount_source": "stated_on_page",
+      "price_after": 594.3,
+      "savings": 254.7,
+      "discount_percent": 30.0,
+      "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
       "city": null,
@@ -12823,10 +12591,10 @@
       "url": "https://seif-online.com/ar/bio-sensibio-eye-contour-gel-15ml",
       "link_type": "product",
       "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:19:00+02:00",
       "verified": true,
-      "notes": null,
-      "rank": 442,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:19 — السعر اتغير عن آخر مرة",
+      "rank": 434,
       "featured": false
     },
     {
@@ -12855,7 +12623,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 443,
+      "rank": 435,
       "featured": false
     },
     {
@@ -12884,7 +12652,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 444,
+      "rank": 436,
       "featured": false
     },
     {
@@ -12913,7 +12681,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 445,
+      "rank": 437,
       "featured": false
     },
     {
@@ -12942,7 +12710,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 446,
+      "rank": 438,
       "featured": false
     },
     {
@@ -12971,7 +12739,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 447,
+      "rank": 439,
       "featured": false
     },
     {
@@ -13000,7 +12768,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 448,
+      "rank": 440,
       "featured": false
     },
     {
@@ -13013,10 +12781,10 @@
       "currency": "EGP",
       "category": "منتجات صيدليات",
       "price_before": 63.0,
-      "price_after": 50.4,
-      "savings": 12.6,
-      "discount_percent": 20.0,
-      "discount_source": "stated_on_page",
+      "price_after": 53.55,
+      "savings": 9.45,
+      "discount_percent": 15.0,
+      "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
       "city": null,
@@ -13026,10 +12794,10 @@
       "url": "https://seif-online.com/ar/molfix-junior-no-5-7pcs-11-25kg-hfad",
       "link_type": "product",
       "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:19:00+02:00",
       "verified": true,
-      "notes": null,
-      "rank": 449,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:19 — السعر اتغير عن آخر مرة",
+      "rank": 441,
       "featured": false
     },
     {
@@ -13058,7 +12826,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 450,
+      "rank": 442,
       "featured": false
     },
     {
@@ -13087,7 +12855,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 451,
+      "rank": 443,
       "featured": false
     },
     {
@@ -13116,7 +12884,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 452,
+      "rank": 444,
       "featured": false
     },
     {
@@ -13145,7 +12913,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 453,
+      "rank": 445,
       "featured": false
     },
     {
@@ -13174,7 +12942,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 454,
+      "rank": 446,
       "featured": false
     },
     {
@@ -13203,7 +12971,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 455,
+      "rank": 447,
       "featured": false
     },
     {
@@ -13216,10 +12984,10 @@
       "currency": "EGP",
       "category": "منتجات صيدليات",
       "price_before": 65.0,
-      "price_after": 52.0,
-      "savings": 13.0,
-      "discount_percent": 20.0,
-      "discount_source": "stated_on_page",
+      "price_after": 55.25,
+      "savings": 9.75,
+      "discount_percent": 15.0,
+      "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
       "city": null,
@@ -13229,10 +12997,10 @@
       "url": "https://seif-online.com/ar/molfix-maxi-no-4-8pcs-7-18kg-hfad",
       "link_type": "product",
       "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:19:00+02:00",
       "verified": true,
-      "notes": null,
-      "rank": 456,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:19 — السعر اتغير عن آخر مرة",
+      "rank": 448,
       "featured": false
     },
     {
@@ -13261,7 +13029,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 457,
+      "rank": 449,
       "featured": false
     },
     {
@@ -13290,7 +13058,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 458,
+      "rank": 450,
       "featured": false
     },
     {
@@ -13319,7 +13087,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 459,
+      "rank": 451,
       "featured": false
     },
     {
@@ -13348,7 +13116,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 460,
+      "rank": 452,
       "featured": false
     },
     {
@@ -13377,7 +13145,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 461,
+      "rank": 453,
       "featured": false
     },
     {
@@ -13406,36 +13174,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 462,
-      "featured": false
-    },
-    {
-      "id": "of-462b204aac",
-      "product_name": "مولفيكس ميني رقم (2) 10 قطع",
-      "brand": null,
-      "chain": "صيدليات سيف",
-      "chain_slug": "seif",
-      "country": "EG",
-      "currency": "EGP",
-      "category": "منتجات صيدليات",
-      "price_before": 67.0,
-      "price_after": 53.6,
-      "savings": 13.4,
-      "discount_percent": 20.0,
-      "discount_source": "stated_on_page",
-      "starts_at": null,
-      "expires_at": null,
-      "city": null,
-      "branches": null,
-      "channel": "أونلاين",
-      "image_url": "https://cdn.supercommerce.io/seif-pharmacies/uploads/279596-1778586900.webp",
-      "url": "https://seif-online.com/ar/molfix-mini-no-2-10pcs-hfad",
-      "link_type": "product",
-      "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
-      "verified": true,
-      "notes": null,
-      "rank": 463,
+      "rank": 454,
       "featured": false
     },
     {
@@ -13464,7 +13203,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 464,
+      "rank": 455,
       "featured": false
     },
     {
@@ -13493,7 +13232,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 465,
+      "rank": 456,
       "featured": false
     },
     {
@@ -13522,7 +13261,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 466,
+      "rank": 457,
       "featured": false
     },
     {
@@ -13551,7 +13290,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 467,
+      "rank": 458,
       "featured": false
     },
     {
@@ -13580,7 +13319,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 468,
+      "rank": 459,
       "featured": false
     },
     {
@@ -13609,7 +13348,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 469,
+      "rank": 460,
       "featured": false
     },
     {
@@ -13622,10 +13361,10 @@
       "currency": "EGP",
       "category": "منتجات صيدليات",
       "price_before": 71.0,
-      "price_after": 56.8,
-      "savings": 14.2,
-      "discount_percent": 20.0,
-      "discount_source": "stated_on_page",
+      "price_after": 60.35,
+      "savings": 10.65,
+      "discount_percent": 15.0,
+      "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
       "city": null,
@@ -13635,10 +13374,10 @@
       "url": "https://seif-online.com/ar/molfix-new-born-no-1-11pcs-2-5kg-hfad",
       "link_type": "product",
       "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:19:00+02:00",
       "verified": true,
-      "notes": null,
-      "rank": 470,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:19 — السعر اتغير عن آخر مرة",
+      "rank": 461,
       "featured": false
     },
     {
@@ -13667,7 +13406,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 471,
+      "rank": 462,
       "featured": false
     },
     {
@@ -13696,7 +13435,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 472,
+      "rank": 463,
       "featured": false
     },
     {
@@ -13725,7 +13464,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 473,
+      "rank": 464,
       "featured": false
     },
     {
@@ -13754,7 +13493,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 474,
+      "rank": 465,
       "featured": false
     },
     {
@@ -13783,7 +13522,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 475,
+      "rank": 466,
       "featured": false
     },
     {
@@ -13812,36 +13551,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 476,
-      "featured": false
-    },
-    {
-      "id": "of-1490263e54",
-      "product_name": "مولفيكس ميدي رقم (3) 9 قطع",
-      "brand": null,
-      "chain": "صيدليات سيف",
-      "chain_slug": "seif",
-      "country": "EG",
-      "currency": "EGP",
-      "category": "منتجات صيدليات",
-      "price_before": 73.0,
-      "price_after": 58.4,
-      "savings": 14.6,
-      "discount_percent": 20.0,
-      "discount_source": "stated_on_page",
-      "starts_at": null,
-      "expires_at": null,
-      "city": null,
-      "branches": null,
-      "channel": "أونلاين",
-      "image_url": "https://cdn.supercommerce.io/seif-pharmacies/uploads/279597-1778586145.webp",
-      "url": "https://seif-online.com/ar/molfix-midi-no-3-9pcs-hfad",
-      "link_type": "product",
-      "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
-      "verified": true,
-      "notes": null,
-      "rank": 477,
+      "rank": 467,
       "featured": false
     },
     {
@@ -13870,7 +13580,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 478,
+      "rank": 468,
       "featured": false
     },
     {
@@ -13899,7 +13609,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 479,
+      "rank": 469,
       "featured": false
     },
     {
@@ -13928,7 +13638,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 480,
+      "rank": 470,
       "featured": false
     },
     {
@@ -13957,7 +13667,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 481,
+      "rank": 471,
       "featured": false
     },
     {
@@ -13986,7 +13696,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 482,
+      "rank": 472,
       "featured": false
     },
     {
@@ -14015,36 +13725,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 483,
-      "featured": false
-    },
-    {
-      "id": "of-2af3f6936e",
-      "product_name": "مولفيكس ماكسي رقم (4) 32 قطعة",
-      "brand": null,
-      "chain": "صيدليات سيف",
-      "chain_slug": "seif",
-      "country": "EG",
-      "currency": "EGP",
-      "category": "منتجات صيدليات",
-      "price_before": 246.0,
-      "price_after": 196.8,
-      "savings": 49.2,
-      "discount_percent": 20.0,
-      "discount_source": "stated_on_page",
-      "starts_at": null,
-      "expires_at": null,
-      "city": null,
-      "branches": null,
-      "channel": "أونلاين",
-      "image_url": "https://cdn.supercommerce.io/seif-pharmacies/uploads/279613-1778586699.webp",
-      "url": "https://seif-online.com/ar/molfix-maxi-no-4-32pcs",
-      "link_type": "product",
-      "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
-      "verified": true,
-      "notes": null,
-      "rank": 484,
+      "rank": 473,
       "featured": false
     },
     {
@@ -14073,7 +13754,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 485,
+      "rank": 474,
       "featured": false
     },
     {
@@ -14102,7 +13783,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 486,
+      "rank": 475,
       "featured": false
     },
     {
@@ -14131,7 +13812,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 487,
+      "rank": 476,
       "featured": false
     },
     {
@@ -14160,7 +13841,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 488,
+      "rank": 477,
       "featured": false
     },
     {
@@ -14189,7 +13870,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 489,
+      "rank": 478,
       "featured": false
     },
     {
@@ -14218,7 +13899,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 490,
+      "rank": 479,
       "featured": false
     },
     {
@@ -14231,10 +13912,10 @@
       "currency": "EGP",
       "category": "منتجات صيدليات",
       "price_before": 255.0,
-      "price_after": 204.0,
-      "savings": 51.0,
-      "discount_percent": 20.0,
-      "discount_source": "stated_on_page",
+      "price_after": 229.5,
+      "savings": 25.5,
+      "discount_percent": 10.0,
+      "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
       "city": null,
@@ -14244,10 +13925,10 @@
       "url": "https://seif-online.com/ar/molfix-junior-no-5-30pcs-aktsady",
       "link_type": "product",
       "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:19:00+02:00",
       "verified": true,
-      "notes": null,
-      "rank": 491,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:19 — السعر اتغير عن آخر مرة",
+      "rank": 480,
       "featured": false
     },
     {
@@ -14276,7 +13957,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 492,
+      "rank": 481,
       "featured": false
     },
     {
@@ -14305,7 +13986,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 493,
+      "rank": 482,
       "featured": false
     },
     {
@@ -14334,7 +14015,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 494,
+      "rank": 483,
       "featured": false
     },
     {
@@ -14363,7 +14044,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 495,
+      "rank": 484,
       "featured": false
     },
     {
@@ -14392,7 +14073,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 496,
+      "rank": 485,
       "featured": false
     },
     {
@@ -14421,7 +14102,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 497,
+      "rank": 486,
       "featured": false
     },
     {
@@ -14434,10 +14115,10 @@
       "currency": "EGP",
       "category": "منتجات صيدليات",
       "price_before": 272.0,
-      "price_after": 217.6,
-      "savings": 54.4,
-      "discount_percent": 20.0,
-      "discount_source": "stated_on_page",
+      "price_after": 244.8,
+      "savings": 27.2,
+      "discount_percent": 10.0,
+      "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
       "city": null,
@@ -14447,10 +14128,10 @@
       "url": "https://seif-online.com/ar/molfix-new-born-no-1-44pcs-aktsady",
       "link_type": "product",
       "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:19:00+02:00",
       "verified": true,
-      "notes": null,
-      "rank": 498,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:19 — السعر اتغير عن آخر مرة",
+      "rank": 487,
       "featured": false
     },
     {
@@ -14479,7 +14160,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 499,
+      "rank": 488,
       "featured": false
     },
     {
@@ -14508,7 +14189,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 500,
+      "rank": 489,
       "featured": false
     },
     {
@@ -14537,7 +14218,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 501,
+      "rank": 490,
       "featured": false
     },
     {
@@ -14566,7 +14247,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 502,
+      "rank": 491,
       "featured": false
     },
     {
@@ -14595,7 +14276,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 503,
+      "rank": 492,
       "featured": false
     },
     {
@@ -14624,7 +14305,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 504,
+      "rank": 493,
       "featured": false
     },
     {
@@ -14637,10 +14318,10 @@
       "currency": "EGP",
       "category": "منتجات صيدليات",
       "price_before": 352.0,
-      "price_after": 281.6,
-      "savings": 70.4,
-      "discount_percent": 20.0,
-      "discount_source": "stated_on_page",
+      "price_after": 299.2,
+      "savings": 52.8,
+      "discount_percent": 15.0,
+      "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
       "city": null,
@@ -14650,10 +14331,10 @@
       "url": "https://seif-online.com/ar/molfix-jumbo-new-born-no-1-60pcs",
       "link_type": "product",
       "source": "https://seif-online.com/ar",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:19:00+02:00",
       "verified": true,
-      "notes": null,
-      "rank": 505,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:19 — السعر اتغير عن آخر مرة",
+      "rank": 494,
       "featured": false
     },
     {
@@ -14682,7 +14363,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 15% والسعرين المنشورين بيدّوا 10%",
-      "rank": 506,
+      "rank": 495,
       "featured": false
     },
     {
@@ -14711,7 +14392,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 507,
+      "rank": 496,
       "featured": false
     },
     {
@@ -14740,7 +14421,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 508,
+      "rank": 497,
       "featured": false
     },
     {
@@ -14769,7 +14450,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 509,
+      "rank": 498,
       "featured": false
     },
     {
@@ -14798,7 +14479,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 510,
+      "rank": 499,
       "featured": false
     },
     {
@@ -14827,7 +14508,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 511,
+      "rank": 500,
       "featured": false
     },
     {
@@ -14856,7 +14537,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 512,
+      "rank": 501,
       "featured": false
     },
     {
@@ -14885,7 +14566,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 513,
+      "rank": 502,
       "featured": false
     },
     {
@@ -14914,7 +14595,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 514,
+      "rank": 503,
       "featured": false
     },
     {
@@ -14943,7 +14624,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 515,
+      "rank": 504,
       "featured": false
     },
     {
@@ -14972,7 +14653,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 516,
+      "rank": 505,
       "featured": false
     },
     {
@@ -15001,7 +14682,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 517,
+      "rank": 506,
       "featured": false
     },
     {
@@ -15030,7 +14711,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 518,
+      "rank": 507,
       "featured": false
     },
     {
@@ -15059,7 +14740,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 519,
+      "rank": 508,
       "featured": false
     },
     {
@@ -15088,7 +14769,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 520,
+      "rank": 509,
       "featured": false
     },
     {
@@ -15117,7 +14798,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 521,
+      "rank": 510,
       "featured": false
     },
     {
@@ -15146,7 +14827,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 522,
+      "rank": 511,
       "featured": false
     },
     {
@@ -15175,7 +14856,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 523,
+      "rank": 512,
       "featured": false
     },
     {
@@ -15204,7 +14885,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 524,
+      "rank": 513,
       "featured": false
     },
     {
@@ -15233,7 +14914,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 525,
+      "rank": 514,
       "featured": false
     },
     {
@@ -15262,7 +14943,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 526,
+      "rank": 515,
       "featured": false
     },
     {
@@ -15291,7 +14972,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 527,
+      "rank": 516,
       "featured": false
     },
     {
@@ -15320,7 +15001,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 528,
+      "rank": 517,
       "featured": false
     },
     {
@@ -15349,7 +15030,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 529,
+      "rank": 518,
       "featured": false
     },
     {
@@ -15378,7 +15059,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 530,
+      "rank": 519,
       "featured": false
     },
     {
@@ -15407,7 +15088,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 531,
+      "rank": 520,
       "featured": false
     },
     {
@@ -15436,7 +15117,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 532,
+      "rank": 521,
       "featured": false
     },
     {
@@ -15465,7 +15146,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 533,
+      "rank": 522,
       "featured": false
     },
     {
@@ -15494,7 +15175,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 534,
+      "rank": 523,
       "featured": false
     },
     {
@@ -15523,7 +15204,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 535,
+      "rank": 524,
       "featured": false
     },
     {
@@ -15552,7 +15233,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 536,
+      "rank": 525,
       "featured": false
     },
     {
@@ -15581,7 +15262,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 537,
+      "rank": 526,
       "featured": false
     },
     {
@@ -15610,7 +15291,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 538,
+      "rank": 527,
       "featured": false
     },
     {
@@ -15639,7 +15320,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 539,
+      "rank": 528,
       "featured": false
     },
     {
@@ -15668,7 +15349,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 540,
+      "rank": 529,
       "featured": false
     },
     {
@@ -15697,7 +15378,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 541,
+      "rank": 530,
       "featured": false
     },
     {
@@ -15726,7 +15407,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 542,
+      "rank": 531,
       "featured": false
     },
     {
@@ -15755,7 +15436,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 543,
+      "rank": 532,
       "featured": false
     },
     {
@@ -15784,7 +15465,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 544,
+      "rank": 533,
       "featured": false
     },
     {
@@ -15813,7 +15494,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 545,
+      "rank": 534,
       "featured": false
     },
     {
@@ -15842,7 +15523,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "الصفحة مكتوب عليها خصم 10% والسعرين المنشورين بيدّوا 8.3%",
-      "rank": 546,
+      "rank": 535,
       "featured": false
     },
     {
@@ -15871,7 +15552,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 547,
+      "rank": 536,
       "featured": false
     },
     {
@@ -15900,7 +15581,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 548,
+      "rank": 537,
       "featured": false
     },
     {
@@ -15929,7 +15610,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 549,
+      "rank": 538,
       "featured": false
     },
     {
@@ -15958,7 +15639,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 550,
+      "rank": 539,
       "featured": false
     },
     {
@@ -15987,7 +15668,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 551,
+      "rank": 540,
       "featured": false
     },
     {
@@ -16016,7 +15697,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 552,
+      "rank": 541,
       "featured": false
     },
     {
@@ -16045,7 +15726,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 553,
+      "rank": 542,
       "featured": false
     },
     {
@@ -16074,7 +15755,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 554,
+      "rank": 543,
       "featured": false
     },
     {
@@ -16103,7 +15784,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 555,
+      "rank": 544,
       "featured": false
     },
     {
@@ -16132,7 +15813,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 556,
+      "rank": 545,
       "featured": false
     },
     {
@@ -16161,7 +15842,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 557,
+      "rank": 546,
       "featured": false
     },
     {
@@ -16190,7 +15871,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 558,
+      "rank": 547,
       "featured": false
     },
     {
@@ -16219,7 +15900,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 559,
+      "rank": 548,
       "featured": false
     },
     {
@@ -16248,7 +15929,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 560,
+      "rank": 549,
       "featured": false
     },
     {
@@ -16277,7 +15958,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 561,
+      "rank": 550,
       "featured": false
     },
     {
@@ -16306,7 +15987,7 @@
       "as_of": "2026-12-31T23:28:00+02:00",
       "verified": true,
       "notes": "اتأكد من صفحة المنتج 2026-12-31 23:28 — السعر المنشور اتغير عن آخر مرة",
-      "rank": 562,
+      "rank": 551,
       "featured": false
     },
     {
@@ -16335,7 +16016,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 563,
+      "rank": 552,
       "featured": false
     },
     {
@@ -16364,7 +16045,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 564,
+      "rank": 553,
       "featured": false
     },
     {
@@ -16393,7 +16074,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 565,
+      "rank": 554,
       "featured": false
     },
     {
@@ -16422,7 +16103,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 566,
+      "rank": 555,
       "featured": false
     },
     {
@@ -16451,7 +16132,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 567,
+      "rank": 556,
       "featured": false
     },
     {
@@ -16480,7 +16161,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 568,
+      "rank": 557,
       "featured": false
     },
     {
@@ -16509,7 +16190,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 569,
+      "rank": 558,
       "featured": false
     },
     {
@@ -16538,7 +16219,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 570,
+      "rank": 559,
       "featured": false
     },
     {
@@ -16567,7 +16248,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 571,
+      "rank": 560,
       "featured": false
     },
     {
@@ -16580,9 +16261,9 @@
       "currency": "SAR",
       "category": "منتجات صيدليات",
       "price_before": 55.62,
-      "price_after": 28.0,
-      "savings": 27.62,
-      "discount_percent": 49.7,
+      "price_after": 41.71,
+      "savings": 13.91,
+      "discount_percent": 25.0,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -16593,10 +16274,10 @@
       "url": "https://ecombe.nahdionline.com/ar/sambucol-blackberry-vitamin-c-gummies-30-gummies",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance50",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:29+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 572,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
+      "rank": 561,
       "featured": false
     },
     {
@@ -16625,7 +16306,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 573,
+      "rank": 562,
       "featured": false
     },
     {
@@ -16654,7 +16335,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 574,
+      "rank": 563,
       "featured": false
     },
     {
@@ -16683,7 +16364,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 575,
+      "rank": 564,
       "featured": false
     },
     {
@@ -16712,7 +16393,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 576,
+      "rank": 565,
       "featured": false
     },
     {
@@ -16741,7 +16422,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 577,
+      "rank": 566,
       "featured": false
     },
     {
@@ -16770,7 +16451,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 578,
+      "rank": 567,
       "featured": false
     },
     {
@@ -16799,7 +16480,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 579,
+      "rank": 568,
       "featured": false
     },
     {
@@ -16828,7 +16509,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 580,
+      "rank": 569,
       "featured": false
     },
     {
@@ -16857,7 +16538,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 581,
+      "rank": 570,
       "featured": false
     },
     {
@@ -16886,7 +16567,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 582,
+      "rank": 571,
       "featured": false
     },
     {
@@ -16915,7 +16596,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 583,
+      "rank": 572,
       "featured": false
     },
     {
@@ -16944,7 +16625,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 584,
+      "rank": 573,
       "featured": false
     },
     {
@@ -16973,7 +16654,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 585,
+      "rank": 574,
       "featured": false
     },
     {
@@ -17002,7 +16683,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 586,
+      "rank": 575,
       "featured": false
     },
     {
@@ -17015,9 +16696,9 @@
       "currency": "SAR",
       "category": "مكملات غذائية",
       "price_before": 55.07,
-      "price_after": 30.0,
-      "savings": 25.07,
-      "discount_percent": 45.5,
+      "price_after": 41.3,
+      "savings": 13.77,
+      "discount_percent": 25.0,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -17028,10 +16709,10 @@
       "url": "https://ecombe.nahdionline.com/ar/enzymedica-betaine-60-capsules",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance50",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:25+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 587,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
+      "rank": 576,
       "featured": false
     },
     {
@@ -17060,7 +16741,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 588,
+      "rank": 577,
       "featured": false
     },
     {
@@ -17089,7 +16770,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 589,
+      "rank": 578,
       "featured": false
     },
     {
@@ -17118,7 +16799,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 590,
+      "rank": 579,
       "featured": false
     },
     {
@@ -17147,7 +16828,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 591,
+      "rank": 580,
       "featured": false
     },
     {
@@ -17176,7 +16857,7 @@
       "as_of": "2026-12-31T18:28:29+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 592,
+      "rank": 581,
       "featured": false
     },
     {
@@ -17205,7 +16886,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 593,
+      "rank": 582,
       "featured": false
     },
     {
@@ -17234,7 +16915,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 594,
+      "rank": 583,
       "featured": false
     },
     {
@@ -17263,7 +16944,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 595,
+      "rank": 584,
       "featured": false
     },
     {
@@ -17292,7 +16973,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 596,
+      "rank": 585,
       "featured": false
     },
     {
@@ -17305,9 +16986,9 @@
       "currency": "SAR",
       "category": "مكملات غذائية",
       "price_before": 44.18,
-      "price_after": 25.0,
-      "savings": 19.18,
-      "discount_percent": 43.4,
+      "price_after": 33.13,
+      "savings": 11.05,
+      "discount_percent": 25.0,
       "discount_source": "computed_from_listed_prices",
       "starts_at": null,
       "expires_at": null,
@@ -17318,10 +16999,10 @@
       "url": "https://ecombe.nahdionline.com/ar/natures-bounty-melatonin-5-mg-90-softgels",
       "link_type": "product",
       "source": "https://www.nahdionline.com/ar-sa/plp/clearance50",
-      "as_of": "2026-12-31T23:28:42+02:00",
+      "as_of": "2027-01-01T05:18:40+02:00",
       "verified": true,
-      "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 597,
+      "notes": "اتأكد من صفحة المنتج 2027-01-01 05:18 — السعر اتغير عن آخر مرة",
+      "rank": 586,
       "featured": false
     },
     {
@@ -17350,7 +17031,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 598,
+      "rank": 587,
       "featured": false
     },
     {
@@ -17379,7 +17060,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 599,
+      "rank": 588,
       "featured": false
     },
     {
@@ -17408,7 +17089,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 600,
+      "rank": 589,
       "featured": false
     },
     {
@@ -17437,7 +17118,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 601,
+      "rank": 590,
       "featured": false
     },
     {
@@ -17466,7 +17147,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 602,
+      "rank": 591,
       "featured": false
     },
     {
@@ -17495,7 +17176,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 603,
+      "rank": 592,
       "featured": false
     },
     {
@@ -17524,7 +17205,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 604,
+      "rank": 593,
       "featured": false
     },
     {
@@ -17553,7 +17234,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 605,
+      "rank": 594,
       "featured": false
     },
     {
@@ -17582,7 +17263,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 606,
+      "rank": 595,
       "featured": false
     },
     {
@@ -17611,7 +17292,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 607,
+      "rank": 596,
       "featured": false
     },
     {
@@ -17640,7 +17321,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 608,
+      "rank": 597,
       "featured": false
     },
     {
@@ -17669,7 +17350,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 609,
+      "rank": 598,
       "featured": false
     },
     {
@@ -17698,7 +17379,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 610,
+      "rank": 599,
       "featured": false
     },
     {
@@ -17727,7 +17408,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 611,
+      "rank": 600,
       "featured": false
     },
     {
@@ -17756,7 +17437,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 612,
+      "rank": 601,
       "featured": false
     },
     {
@@ -17785,7 +17466,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 613,
+      "rank": 602,
       "featured": false
     },
     {
@@ -17814,7 +17495,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 614,
+      "rank": 603,
       "featured": false
     },
     {
@@ -17843,7 +17524,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 615,
+      "rank": 604,
       "featured": false
     },
     {
@@ -17872,7 +17553,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 616,
+      "rank": 605,
       "featured": false
     },
     {
@@ -17901,7 +17582,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 617,
+      "rank": 606,
       "featured": false
     },
     {
@@ -17930,7 +17611,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 618,
+      "rank": 607,
       "featured": false
     },
     {
@@ -17959,7 +17640,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 619,
+      "rank": 608,
       "featured": false
     },
     {
@@ -17988,7 +17669,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 620,
+      "rank": 609,
       "featured": false
     },
     {
@@ -18017,7 +17698,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": "النسبة محسوبة من السعرين المنشورين على صفحة الصيدلية",
-      "rank": 621,
+      "rank": 610,
       "featured": false
     },
     {
@@ -18046,7 +17727,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 622,
+      "rank": 611,
       "featured": false
     },
     {
@@ -18075,7 +17756,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 623,
+      "rank": 612,
       "featured": false
     },
     {
@@ -18104,7 +17785,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 624,
+      "rank": 613,
       "featured": false
     },
     {
@@ -18133,7 +17814,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 625,
+      "rank": 614,
       "featured": false
     },
     {
@@ -18162,7 +17843,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 626,
+      "rank": 615,
       "featured": false
     },
     {
@@ -18191,7 +17872,7 @@
       "as_of": "2026-12-31T23:28:42+02:00",
       "verified": true,
       "notes": null,
-      "rank": 627,
+      "rank": 616,
       "featured": false
     },
     {
@@ -18220,7 +17901,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 628,
+      "rank": 617,
       "featured": false
     },
     {
@@ -18249,7 +17930,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 629,
+      "rank": 618,
       "featured": false
     },
     {
@@ -18278,7 +17959,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 630,
+      "rank": 619,
       "featured": false
     },
     {
@@ -18307,7 +17988,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 631,
+      "rank": 620,
       "featured": false
     },
     {
@@ -18336,7 +18017,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 632,
+      "rank": 621,
       "featured": false
     },
     {
@@ -18365,7 +18046,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 633,
+      "rank": 622,
       "featured": false
     },
     {
@@ -18394,7 +18075,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 634,
+      "rank": 623,
       "featured": false
     },
     {
@@ -18423,7 +18104,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 635,
+      "rank": 624,
       "featured": false
     },
     {
@@ -18452,7 +18133,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 636,
+      "rank": 625,
       "featured": false
     },
     {
@@ -18481,7 +18162,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 637,
+      "rank": 626,
       "featured": false
     },
     {
@@ -18510,7 +18191,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 638,
+      "rank": 627,
       "featured": false
     },
     {
@@ -18539,7 +18220,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 639,
+      "rank": 628,
       "featured": false
     },
     {
@@ -18568,7 +18249,7 @@
       "as_of": "2027-01-01T05:16:21+02:00",
       "verified": true,
       "notes": null,
-      "rank": 640,
+      "rank": 629,
       "featured": false
     }
   ]

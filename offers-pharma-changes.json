@@ -3,8 +3,8 @@
   "as_of": "2027-01-01T05:16:21+02:00",
   "prev_as_of": "2026-12-31T23:28:42+02:00",
   "added_count": 124,
-  "removed_count": 0,
-  "price_changed_count": 21,
+  "removed_count": 11,
+  "price_changed_count": 44,
   "added": [
     {
       "id": "of-466471ea63",
@@ -1123,7 +1123,217 @@
       "new_to_site": true
     }
   ],
-  "removed": [],
+  "removed": [
+    {
+      "id": "of-1490263e54",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس ميدي رقم (3) 9 قطع",
+      "price_after": 58.4,
+      "currency": "EGP",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "price_reverted",
+      "evidence": {
+        "url": "https://seif-online.com/ar/molfix-midi-no-3-9pcs-hfad",
+        "page_price": 73.0,
+        "page_original": null,
+        "recorded_after": 58.4,
+        "recorded_before": 73.0,
+        "source": "product_page_rendered"
+      }
+    },
+    {
+      "id": "of-2af3f6936e",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس ماكسي رقم (4) 32 قطعة",
+      "price_after": 196.8,
+      "currency": "EGP",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "price_reverted",
+      "evidence": {
+        "url": "https://seif-online.com/ar/molfix-maxi-no-4-32pcs",
+        "page_price": 246.0,
+        "page_original": null,
+        "recorded_after": 196.8,
+        "recorded_before": 246.0,
+        "source": "product_page_rendered"
+      }
+    },
+    {
+      "id": "of-2fa90cbec0",
+      "chain": "صيدليات سيف",
+      "product_name": "بايوديرما سيبيم موسانت فوم جل بامب 200 مل",
+      "price_after": 576.75,
+      "currency": "EGP",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "price_reverted",
+      "evidence": {
+        "url": "https://seif-online.com/ar/bio-sebium-moussant-foaming-gel-200ml-pump",
+        "page_price": 769.0,
+        "page_original": null,
+        "recorded_after": 576.75,
+        "recorded_before": 769.0,
+        "source": "product_page_rendered"
+      }
+    },
+    {
+      "id": "of-39d298f6f1",
+      "chain": "صيدليات سيف",
+      "product_name": "بايوديرما سينسيبيو اتش.تو.او ماء ميسلار سول للبشرة الحساسة 250 مل",
+      "price_after": 561.75,
+      "currency": "EGP",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "price_reverted",
+      "evidence": {
+        "url": "https://seif-online.com/ar/bio-sensibio-h2o-micelle-sol-sensitive-skin-250ml",
+        "page_price": 749.0,
+        "page_original": null,
+        "recorded_after": 561.75,
+        "recorded_before": 749.0,
+        "source": "product_page_rendered"
+      }
+    },
+    {
+      "id": "of-462b204aac",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس ميني رقم (2) 10 قطع",
+      "price_after": 53.6,
+      "currency": "EGP",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "price_reverted",
+      "evidence": {
+        "url": "https://seif-online.com/ar/molfix-mini-no-2-10pcs-hfad",
+        "page_price": 67.0,
+        "page_original": null,
+        "recorded_after": 53.6,
+        "recorded_before": 67.0,
+        "source": "product_page_rendered"
+      }
+    },
+    {
+      "id": "of-5b8a963601",
+      "chain": "صيدليات سيف",
+      "product_name": "فارماسيريس اية بيوري سينسليوم فوم للوجه 150 مل",
+      "price_after": 412.5,
+      "currency": "EGP",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "price_reverted",
+      "evidence": {
+        "url": "https://seif-online.com/ar/pharmaceris-a-puri-sensilium-cleansingsoothing-foam-150ml",
+        "page_price": 550.0,
+        "page_original": null,
+        "recorded_after": 412.5,
+        "recorded_before": 550.0,
+        "source": "product_page_rendered"
+      }
+    },
+    {
+      "id": "of-6121120ed5",
+      "chain": "صيدليات سيف",
+      "product_name": "بايوديرما سيبيم اكسفلوتنج جل للبشرة الدهنية 100 مل",
+      "price_after": 561.75,
+      "currency": "EGP",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "price_reverted",
+      "evidence": {
+        "url": "https://seif-online.com/ar/bio-sebium-exfoliating-gel-gommant-100ml-oily-sk",
+        "page_price": 749.0,
+        "page_original": null,
+        "recorded_after": 561.75,
+        "recorded_before": 749.0,
+        "source": "product_page_rendered"
+      }
+    },
+    {
+      "id": "of-7048663978",
+      "chain": "صيدليات سيف",
+      "product_name": "فارما سيريس تي بيوري سيبوستاكي فوم للوجه 150 مل",
+      "price_after": 412.5,
+      "currency": "EGP",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "price_reverted",
+      "evidence": {
+        "url": "https://seif-online.com/ar/pharmaceris-t-puri-sebostatic-face-foam-150ml-1794493715",
+        "page_price": 550.0,
+        "page_original": null,
+        "recorded_after": 412.5,
+        "recorded_before": 550.0,
+        "source": "product_page_rendered"
+      }
+    },
+    {
+      "id": "of-e9df2cd839",
+      "chain": "صيدليات سيف",
+      "product_name": "بايوديرما سيبيم اتش.تو.او ماء ميسلار سول للبشرة الدهنية 250 مل",
+      "price_after": 524.25,
+      "currency": "EGP",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "price_reverted",
+      "evidence": {
+        "url": "https://seif-online.com/ar/bio-sebium-h2o-micelle-sol-oily-skin-250ml",
+        "page_price": 699.0,
+        "page_original": null,
+        "recorded_after": 524.25,
+        "recorded_before": 699.0,
+        "source": "product_page_rendered"
+      }
+    },
+    {
+      "id": "of-01d9fb84a2",
+      "chain": "صيدليات النهدي",
+      "product_name": "قمر حفائض (12-18) شهر (11-15)كجم-مقاس(5)-70حفاضة",
+      "price_after": 39.91,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "price_reverted",
+      "evidence": {
+        "url": "https://ecombe.nahdionline.com/ar/gamar-12-18-months-11-15-kg-size-5-70-diapers",
+        "page_price": 103.95,
+        "page_original": null,
+        "recorded_after": 39.91,
+        "recorded_before": 103.95,
+        "source": "product_page"
+      }
+    },
+    {
+      "id": "of-3bd0a8d032",
+      "chain": "صيدليات النهدي",
+      "product_name": "قمر حفائض (6-12) شهر (8-14)كجم-مقاس(4) صندوق ميجا 124حفاضة",
+      "price_after": 59.92,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "price_reverted",
+      "evidence": {
+        "url": "https://ecombe.nahdionline.com/ar/gamar-6-12-months8-14k-mega-box-size-4-124-diapers",
+        "page_price": 159.05,
+        "page_original": null,
+        "recorded_after": 59.92,
+        "recorded_before": 159.05,
+        "source": "product_page"
+      }
+    }
+  ],
   "price_changed": [
     {
       "id": "of-47c38a653d",
@@ -1334,20 +1544,286 @@
       "old_price_before": 53.9,
       "new_price_before": 53.9,
       "currency": "SAR"
+    },
+    {
+      "id": "of-0aac524924",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس حديثي الولادة اقتصادي رقم (1) 44 قطعة",
+      "old_price_after": 217.6,
+      "new_price_after": 244.8,
+      "old_price_before": 272.0,
+      "new_price_before": 272.0,
+      "currency": "EGP",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:19:00+02:00"
+    },
+    {
+      "id": "of-1f8d117ab3",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس حديثي الولادة رقم (1) 11 قطعة 2-5 كجم",
+      "old_price_after": 56.8,
+      "new_price_after": 60.35,
+      "old_price_before": 71.0,
+      "new_price_before": 71.0,
+      "currency": "EGP",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:19:00+02:00"
+    },
+    {
+      "id": "of-2f12471ca2",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس جونيور اقتصادي رقم (5) 30 قطعة",
+      "old_price_after": 204.0,
+      "new_price_after": 229.5,
+      "old_price_before": 255.0,
+      "new_price_before": 255.0,
+      "currency": "EGP",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:19:00+02:00"
+    },
+    {
+      "id": "of-8f1e1dba11",
+      "chain": "صيدليات سيف",
+      "product_name": "بايوديرما سينسيبيو جل حول محيط العين 15 مل",
+      "old_price_after": 636.75,
+      "new_price_after": 594.3,
+      "old_price_before": 849.0,
+      "new_price_before": 849.0,
+      "currency": "EGP",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:19:00+02:00"
+    },
+    {
+      "id": "of-a55095fc89",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس جامبو حديثي الولادة رقم (1) 60 قطعة",
+      "old_price_after": 281.6,
+      "new_price_after": 299.2,
+      "old_price_before": 352.0,
+      "new_price_before": 352.0,
+      "currency": "EGP",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:19:00+02:00"
+    },
+    {
+      "id": "of-ac8257aed9",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس ماكسي رقم (4) 8 قطع 7-15 كجم",
+      "old_price_after": 52.0,
+      "new_price_after": 55.25,
+      "old_price_before": 65.0,
+      "new_price_before": 65.0,
+      "currency": "EGP",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:19:00+02:00"
+    },
+    {
+      "id": "of-fac47c9907",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس جونيور رقم (5) 7 قطع 11-25 كجم",
+      "old_price_after": 50.4,
+      "new_price_after": 53.55,
+      "old_price_before": 63.0,
+      "new_price_before": 63.0,
+      "currency": "EGP",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:19:00+02:00"
+    },
+    {
+      "id": "of-0c730a4f61",
+      "chain": "صيدليات النهدي",
+      "product_name": "فيلورجا تايم فيلر مكثف 30 مل",
+      "old_price_after": 169.35,
+      "new_price_after": 280.6,
+      "old_price_before": 561.2,
+      "new_price_before": 561.2,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:21+02:00"
+    },
+    {
+      "id": "of-0d0ae1d16a",
+      "chain": "صيدليات النهدي",
+      "product_name": "نوكس مزيل العرق المنعش 50 مل",
+      "old_price_after": 19.99,
+      "new_price_after": 24.96,
+      "old_price_before": 44.9,
+      "new_price_before": 44.9,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:23+02:00"
+    },
+    {
+      "id": "of-0fd0df3d49",
+      "chain": "صيدليات النهدي",
+      "product_name": "إنزيميديكا بيتين أتش سي إل داعم الهضم وملطف المعدة 60 كبسولة",
+      "old_price_after": 30.0,
+      "new_price_after": 41.3,
+      "old_price_before": 55.07,
+      "new_price_before": 55.07,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:25+02:00"
+    },
+    {
+      "id": "of-1240657657",
+      "chain": "صيدليات النهدي",
+      "product_name": "فاركوم اتش دي بلسم بخاخ ثنائي المرحلة للشعر التالف - 150 مل",
+      "old_price_after": 10.05,
+      "new_price_after": 16.0,
+      "old_price_before": 27.6,
+      "new_price_before": 27.6,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:27+02:00"
+    },
+    {
+      "id": "of-166c5d271f",
+      "chain": "صيدليات النهدي",
+      "product_name": "سامبوكول كيدز جاميز 30 حلوى",
+      "old_price_after": 28.0,
+      "new_price_after": 41.71,
+      "old_price_before": 55.62,
+      "new_price_before": 55.62,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:29+02:00"
+    },
+    {
+      "id": "of-230edb2ffa",
+      "chain": "صيدليات النهدي",
+      "product_name": "ناترول ميلاتونين سلييب 10 مجم بنكهة البرتقال 100 قرص",
+      "old_price_after": 41.0,
+      "new_price_after": 61.66,
+      "old_price_before": 82.21,
+      "new_price_before": 82.21,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:32+02:00"
+    },
+    {
+      "id": "of-2341e85ba0",
+      "chain": "صيدليات النهدي",
+      "product_name": "فاركوم اتش دي صبغة شعر رقم 6.65 أشقر أحمر داكن مكثف",
+      "old_price_after": 10.05,
+      "new_price_after": 11.95,
+      "old_price_before": 25.3,
+      "new_price_before": 25.3,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:34+02:00"
+    },
+    {
+      "id": "of-23b7544b20",
+      "chain": "صيدليات النهدي",
+      "product_name": "إنزيميديكا ديري أسيست لهضم منتجات الألبان - 30 كبسولة",
+      "old_price_after": 28.75,
+      "new_price_after": 50.22,
+      "old_price_before": 66.95,
+      "new_price_before": 66.95,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:36+02:00"
+    },
+    {
+      "id": "of-2afcdbc5c0",
+      "chain": "صيدليات النهدي",
+      "product_name": "ديونيكا بخاخ مضاد للتعرق مضاد للبكتيريا 200 مل",
+      "old_price_after": 9.95,
+      "new_price_after": 9.98,
+      "old_price_before": 24.96,
+      "new_price_before": 24.96,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:38+02:00"
+    },
+    {
+      "id": "of-2b29d03a83",
+      "chain": "صيدليات النهدي",
+      "product_name": "ناتشرز باونتي ميلاتونين 5 مجم 90 كبسولة",
+      "old_price_after": 25.0,
+      "new_price_after": 33.13,
+      "old_price_before": 44.18,
+      "new_price_before": 44.18,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:40+02:00"
+    },
+    {
+      "id": "of-2b659bab12",
+      "chain": "صيدليات النهدي",
+      "product_name": "إنزيميديكا إنزايم كومبليت - 30 كبسولة",
+      "old_price_after": 31.18,
+      "new_price_after": 52.95,
+      "old_price_before": 77.95,
+      "new_price_before": 77.95,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:43+02:00"
+    },
+    {
+      "id": "of-2d985d84c8",
+      "chain": "صيدليات النهدي",
+      "product_name": "فاركوم اتش دي صبغة شعر رقم 7.1 أشقر رمادي",
+      "old_price_after": 10.01,
+      "new_price_after": 11.95,
+      "old_price_before": 25.3,
+      "new_price_before": 25.3,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:45+02:00"
+    },
+    {
+      "id": "of-35ff146ac9",
+      "chain": "صيدليات النهدي",
+      "product_name": "فلورجا هيدرا هيل كريم تقليل خطوط البشرة 50 مل",
+      "old_price_after": 128.8,
+      "new_price_after": 213.33,
+      "old_price_before": 426.65,
+      "new_price_before": 426.65,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:47+02:00"
+    },
+    {
+      "id": "of-442764ed45",
+      "chain": "صيدليات النهدي",
+      "product_name": "قمر حفائض مقاس (2)-عبوه ميجا 64 حفاضة",
+      "old_price_after": 29.9,
+      "new_price_after": 33.47,
+      "old_price_before": 66.93,
+      "new_price_before": 66.93,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:52+02:00"
+    },
+    {
+      "id": "of-4cfd4e6b30",
+      "chain": "صيدليات النهدي",
+      "product_name": "ناتيورا سايبريكا بيري مقشر لتجديد الوجه مضاد للأكسدة 50 مل",
+      "old_price_after": 20.0,
+      "new_price_after": 29.53,
+      "old_price_before": 59.06,
+      "new_price_before": 59.06,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:54+02:00"
+    },
+    {
+      "id": "of-4e5387369d",
+      "chain": "صيدليات النهدي",
+      "product_name": "بورن وينر أكتيف بروتين - جوز الهند 2 × 30 جم 12 قطعة",
+      "old_price_after": 65.0,
+      "new_price_after": 99.95,
+      "old_price_before": 162.0,
+      "new_price_before": 162.0,
+      "currency": "SAR",
+      "source": "product_page",
+      "checked_at": "2027-01-01T05:18:56+02:00"
     }
   ],
   "note": "removed = عروض اتأكد بفحص صفحتها إنها خلصت فعلًا (gone_confirmed=true ومعاها evidence: اللينك والوقت والسعرين اللي اتقروا). dropped_from_selection = عروض منشورة قبل كده لسه سارية وما دخلتش تحديد الدورة دي — بتفضل في الملف معروضة ومبتتشالش.",
   "dropped_from_selection": [
-    {
-      "id": "of-01d9fb84a2",
-      "chain": "صيدليات النهدي",
-      "product_name": "قمر حفائض (12-18) شهر (11-15)كجم-مقاس(5)-70حفاضة",
-      "price_after": 39.91,
-      "currency": "SAR",
-      "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
-    },
     {
       "id": "of-0aac524924",
       "chain": "صيدليات سيف",
@@ -1355,8 +1831,9 @@
       "price_after": 217.6,
       "currency": "EGP",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:19:00+02:00"
     },
     {
       "id": "of-0c730a4f61",
@@ -1365,8 +1842,9 @@
       "price_after": 169.35,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:21+02:00"
     },
     {
       "id": "of-0d0ae1d16a",
@@ -1375,8 +1853,9 @@
       "price_after": 19.99,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:23+02:00"
     },
     {
       "id": "of-0fd0df3d49",
@@ -1385,8 +1864,9 @@
       "price_after": 30.0,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:25+02:00"
     },
     {
       "id": "of-1240657657",
@@ -1395,18 +1875,9 @@
       "price_after": 10.05,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
-    },
-    {
-      "id": "of-1490263e54",
-      "chain": "صيدليات سيف",
-      "product_name": "مولفيكس ميدي رقم (3) 9 قطع",
-      "price_after": 58.4,
-      "currency": "EGP",
-      "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:27+02:00"
     },
     {
       "id": "of-166c5d271f",
@@ -1415,8 +1886,9 @@
       "price_after": 28.0,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:29+02:00"
     },
     {
       "id": "of-1f8d117ab3",
@@ -1425,8 +1897,9 @@
       "price_after": 56.8,
       "currency": "EGP",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:19:00+02:00"
     },
     {
       "id": "of-211bc1ab05",
@@ -1445,8 +1918,9 @@
       "price_after": 41.0,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:32+02:00"
     },
     {
       "id": "of-2341e85ba0",
@@ -1455,8 +1929,9 @@
       "price_after": 10.05,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:34+02:00"
     },
     {
       "id": "of-23b7544b20",
@@ -1465,8 +1940,9 @@
       "price_after": 28.75,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:36+02:00"
     },
     {
       "id": "of-269e034824",
@@ -1479,24 +1955,15 @@
       "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     },
     {
-      "id": "of-2af3f6936e",
-      "chain": "صيدليات سيف",
-      "product_name": "مولفيكس ماكسي رقم (4) 32 قطعة",
-      "price_after": 196.8,
-      "currency": "EGP",
-      "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
-    },
-    {
       "id": "of-2afcdbc5c0",
       "chain": "صيدليات النهدي",
       "product_name": "ديونيكا بخاخ مضاد للتعرق مضاد للبكتيريا 200 مل",
       "price_after": 9.95,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:38+02:00"
     },
     {
       "id": "of-2b29d03a83",
@@ -1505,8 +1972,9 @@
       "price_after": 25.0,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:40+02:00"
     },
     {
       "id": "of-2b659bab12",
@@ -1515,8 +1983,9 @@
       "price_after": 31.18,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:43+02:00"
     },
     {
       "id": "of-2d985d84c8",
@@ -1525,8 +1994,9 @@
       "price_after": 10.01,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:45+02:00"
     },
     {
       "id": "of-2e9e03faed",
@@ -1545,18 +2015,9 @@
       "price_after": 204.0,
       "currency": "EGP",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
-    },
-    {
-      "id": "of-2fa90cbec0",
-      "chain": "صيدليات سيف",
-      "product_name": "بايوديرما سيبيم موسانت فوم جل بامب 200 مل",
-      "price_after": 576.75,
-      "currency": "EGP",
-      "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:19:00+02:00"
     },
     {
       "id": "of-355f1e73ed",
@@ -1575,28 +2036,9 @@
       "price_after": 128.8,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
-    },
-    {
-      "id": "of-39d298f6f1",
-      "chain": "صيدليات سيف",
-      "product_name": "بايوديرما سينسيبيو اتش.تو.او ماء ميسلار سول للبشرة الحساسة 250 مل",
-      "price_after": 561.75,
-      "currency": "EGP",
-      "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
-    },
-    {
-      "id": "of-3bd0a8d032",
-      "chain": "صيدليات النهدي",
-      "product_name": "قمر حفائض (6-12) شهر (8-14)كجم-مقاس(4) صندوق ميجا 124حفاضة",
-      "price_after": 59.92,
-      "currency": "SAR",
-      "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:47+02:00"
     },
     {
       "id": "of-442764ed45",
@@ -1605,18 +2047,9 @@
       "price_after": 29.9,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
-    },
-    {
-      "id": "of-462b204aac",
-      "chain": "صيدليات سيف",
-      "product_name": "مولفيكس ميني رقم (2) 10 قطع",
-      "price_after": 53.6,
-      "currency": "EGP",
-      "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:52+02:00"
     },
     {
       "id": "of-4632919f8b",
@@ -1635,8 +2068,9 @@
       "price_after": 290.4,
       "currency": "EGP",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:19:00+02:00"
     },
     {
       "id": "of-4cfd4e6b30",
@@ -1645,8 +2079,9 @@
       "price_after": 20.0,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:54+02:00"
     },
     {
       "id": "of-4e5387369d",
@@ -1655,8 +2090,9 @@
       "price_after": 65.0,
       "currency": "SAR",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:18:56+02:00"
     },
     {
       "id": "of-4f81a52c09",
@@ -1699,16 +2135,6 @@
       "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     },
     {
-      "id": "of-5b8a963601",
-      "chain": "صيدليات سيف",
-      "product_name": "فارماسيريس اية بيوري سينسليوم فوم للوجه 150 مل",
-      "price_after": 412.5,
-      "currency": "EGP",
-      "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
-    },
-    {
       "id": "of-5e11af75a8",
       "chain": "صيدليات النهدي",
       "product_name": "سوبيو بامبو قناع طين ديتوكس 50مل",
@@ -1724,16 +2150,6 @@
       "product_name": "ذا بيورست سوليوشنز كريم معزز للترطيب 50 مل",
       "price_after": 20.0,
       "currency": "SAR",
-      "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
-    },
-    {
-      "id": "of-6121120ed5",
-      "chain": "صيدليات سيف",
-      "product_name": "بايوديرما سيبيم اكسفلوتنج جل للبشرة الدهنية 100 مل",
-      "price_after": 561.75,
-      "currency": "EGP",
       "still_on_site": true,
       "verified_on_page": false,
       "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
@@ -1814,16 +2230,6 @@
       "product_name": "سنسوداين، فرشاة أسنان هيلثي كلين ناعمة، للاستخدام اليومي - 1 قطعة",
       "price_after": 17.5,
       "currency": "SAR",
-      "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
-    },
-    {
-      "id": "of-7048663978",
-      "chain": "صيدليات سيف",
-      "product_name": "فارما سيريس تي بيوري سيبوستاكي فوم للوجه 150 مل",
-      "price_after": 412.5,
-      "currency": "EGP",
       "still_on_site": true,
       "verified_on_page": false,
       "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
@@ -1935,8 +2341,9 @@
       "price_after": 636.75,
       "currency": "EGP",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:19:00+02:00"
     },
     {
       "id": "of-92ce576d14",
@@ -1995,8 +2402,9 @@
       "price_after": 281.6,
       "currency": "EGP",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:19:00+02:00"
     },
     {
       "id": "of-a8c5cb138c",
@@ -2015,8 +2423,9 @@
       "price_after": 52.0,
       "currency": "EGP",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:19:00+02:00"
     },
     {
       "id": "of-aea1575687",
@@ -2239,16 +2648,6 @@
       "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     },
     {
-      "id": "of-e9df2cd839",
-      "chain": "صيدليات سيف",
-      "product_name": "بايوديرما سيبيم اتش.تو.او ماء ميسلار سول للبشرة الدهنية 250 مل",
-      "price_after": 524.25,
-      "currency": "EGP",
-      "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
-    },
-    {
       "id": "of-ebe1108ad3",
       "chain": "صيدليات النهدي",
       "product_name": "نوكس غسول الجسم بالعسل 400 مل",
@@ -2335,8 +2734,9 @@
       "price_after": 50.4,
       "currency": "EGP",
       "still_on_site": true,
-      "verified_on_page": false,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
+      "verified_at": "2027-01-01T05:19:00+02:00"
     },
     {
       "id": "of-fcb5d5ffb8",
@@ -2369,5 +2769,5 @@
       "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     }
   ],
-  "dropped_from_selection_count": 103
+  "dropped_from_selection_count": 92
 }

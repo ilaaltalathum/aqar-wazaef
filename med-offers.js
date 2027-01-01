@@ -1,6 +1,6 @@
 /* ===== أهم العروض — قسم جوه تاب الأدوية ===== */
 (function(){
-  var D=null, META=null, ERR='', F={cat:'all',chain:'all',band:'all',cur:'all'};
+  var D=null, META=null, UNV=null, ERR='', F={cat:'all',chain:'all',band:'all',cur:'all'};
   var CUR_AR={EGP:'ج.م',SAR:'ر.س',AED:'د.إ'};
   var CUR_EN={EGP:'EGP',SAR:'SAR',AED:'AED'};
   function CUR_(c){ return (isEn()?CUR_EN:CUR_AR)[c]||c||''; }
@@ -95,6 +95,13 @@
     var rows=list();
     var cnt=document.getElementById('ofCount');
     if(cnt) cnt.textContent=rows.length+' عرض';
+    /* سطر الصدق: عدد العروض اللي سعرها لسه بيتأكد — الرقم من counts.unverified_price_count في نفس الداتا */
+    var unv=document.getElementById('ofUnv');
+    if(!unv && cnt && cnt.parentNode){ unv=el('div','ofunv',''); unv.id='ofUnv'; cnt.parentNode.insertBefore(unv,cnt.nextSibling); }
+    if(unv){
+      if(UNV>0){ unv.textContent=isEn()?(num(UNV)+' offers with a price being verified'):(num(UNV)+' عرض سعره بيتأكد'); unv.hidden=false; }
+      else { unv.textContent=''; unv.hidden=true; }
+    }
     if(!rows.length){ box.appendChild(el('div','ofempty','مفيش عروض مطابقة للفلاتر.')); return; }
 
     var feat=rows.filter(function(o){return o.featured===true;});
@@ -147,6 +154,10 @@
     if(D) return;
     fetch('offers-pharma.json?v='+(window.BUILD||'')).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
       .then(function(j){ D=j; build(); render();
+        /* عدد الأسعار اللي لسه بتتأكد — ملف صغير (٩ كيلو) وما بيأخرش رسم الشبكة */
+        fetch('offers-pharma-meta.json?v='+(window.BUILD||'')).then(function(r){ return r.ok?r.json():null; })
+          .then(function(m){ try{ var c=m&&m.counts; if(c&&typeof c.unverified_price_count==='number'){ UNV=c.unverified_price_count; render(); } }catch(e){} })
+          .catch(function(){});
         /* تغييرات الأسعار بتتجاب بعد الرسم — ممنوع تأخّر العرض نفسه */
         loadChanges().then(function(){ try{ render(); }catch(e){} });
       }).catch(function(){ ERR='1'; render(); });
