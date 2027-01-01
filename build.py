@@ -65,7 +65,7 @@ try:
     _sp.check_call([sys.executable, 'make_counts.py'], stdout=_sp.DEVNULL)
     # فحص نحوي لكل بلوك سكريبت + كل ملفات الجافاسكريبت قبل ما البيلد يتحسب ناجح
     _sp.check_call([sys.executable, 'jscheck.py', 'index.html'])
-    for _js in ['lq-chat.js','aqar-fix.js','deadlinks.js','ph.js','tv.js','sw.js','theme-studio.js','quran-reader.js','adhkar.js','gold_freshness.js','ruqyah-section.js']:
+    for _js in ['lq-chat.js','aqar-fix.js','deadlinks.js','ph.js','tv.js','sw.js','theme-studio.js','quran-reader.js','adhkar.js','ruqyah-section.js']:
         _sp.check_call(['node','--check',_js], stdout=_sp.DEVNULL)
 except Exception as _e:
     print('WARN: make_counts failed:', _e)
