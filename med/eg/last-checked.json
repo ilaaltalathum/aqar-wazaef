@@ -1,10 +1,10 @@
 {
  "country": "EG",
  "check_mode": "every_3h",
- "last_checked_at": "2027-01-01T18:48",
- "label_ar": "مصر: يتفحص كل ٣ ساعات — آخر فحص ١ يناير ٢٠٢٧ · ٦:٤٨ م",
- "label_en": "Egypt: checked every 3 hours — last checked 01 Jan 2027, 18:48",
- "cycles_today": 7,
+ "last_checked_at": "2027-01-01T21:52",
+ "label_ar": "مصر: يتفحص كل ٣ ساعات — آخر فحص ١ يناير ٢٠٢٧ · ٩:٥٢ م",
+ "label_en": "Egypt: checked every 3 hours — last checked 01 Jan 2027, 21:52",
+ "cycles_today": 8,
  "cycles": [
   {
    "at": "2027-01-01T00:52",
@@ -38,6 +38,11 @@
   },
   {
    "at": "2027-01-01T18:48",
+   "rows_checked": 20930,
+   "changes": 0
+  },
+  {
+   "at": "2027-01-01T21:52",
    "rows_checked": 20930,
    "changes": 0
   }
