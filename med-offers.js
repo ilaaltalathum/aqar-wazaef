@@ -8,6 +8,7 @@
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function has(v){return v!==null&&v!==undefined&&String(v).trim()!=='';}
   function num(n){try{var x=Number(n);if(!isFinite(x))return '—';return x.toLocaleString('ar-EG',{maximumFractionDigits:2});}catch(e){return String(n);}}
+  function dn(n){try{var x=Number(n);if(!isFinite(x))return '—';return x.toLocaleString(isEn()?'en-GB':'ar-EG',{maximumFractionDigits:0});}catch(e){return String(n);}}
   function fmtDate(iso){
     try{ var d=new Date(iso); if(isNaN(d.getTime())) return '';
       var loc=isEn()?'en-GB':'ar-EG';
@@ -87,9 +88,13 @@
     if(!D){ box.appendChild(el('div','ofempty',isEn()?'Loading…':'بيتحمّل…')); return; }
     if(head){
       var chains={}; (D.offers||[]).forEach(function(o){ chains[o.chain]=1; });
+      var nch=Object.keys(chains).length, full=fmtDate(D.as_of), tOnly=full;
+      try{ tOnly=new Intl.DateTimeFormat(isEn()?'en-GB':'ar-EG',{hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'}).format(new Date(D.as_of)); }catch(e){}
+      /* سطر قصير مضمون ما يتكسرش بحرف واحد على سطر — التاريخ الكامل في title */
       head.textContent=isEn()
-        ? ((D.count||0)+' offers from '+Object.keys(chains).length+' chains — last check '+fmtDate(D.as_of))
-        : ((D.count||0)+' عرض من '+Object.keys(chains).length+' سلاسل — آخر فحص '+fmtDate(D.as_of));
+        ? (dn(D.count||0)+' offers · '+dn(nch)+' chains · last check '+tOnly)
+        : (dn(D.count||0)+' عرض · '+dn(nch)+' سلاسل · آخر فحص '+tOnly);
+      head.title=(isEn()?'Offers: ':'عروض: ')+dn(D.count||0)+(isEn()?' · chains: ':' · سلاسل: ')+dn(nch)+(isEn()?' · last check ':' · آخر فحص ')+full;
       if(!fresh()){ head.textContent += ' ⚠ آخر تحديث متأخر'; head.classList.add('ofstale'); }
     }
     var rows=list();
@@ -99,7 +104,7 @@
     var unv=document.getElementById('ofUnv');
     if(!unv && cnt && cnt.parentNode){ unv=el('div','ofunv',''); unv.id='ofUnv'; cnt.parentNode.insertBefore(unv,cnt.nextSibling); }
     if(unv){
-      if(UNV>0){ unv.textContent=isEn()?(num(UNV)+' offers with a price being verified'):(num(UNV)+' عرض سعره بيتأكد'); unv.hidden=false; }
+      if(UNV>0){ unv.textContent=isEn()?(dn(UNV)+' offers with a price being verified'):(dn(UNV)+' عرض سعره بيتأكد'); unv.hidden=false; }
       else { unv.textContent=''; unv.hidden=true; }
     }
     if(!rows.length){ box.appendChild(el('div','ofempty','مفيش عروض مطابقة للفلاتر.')); return; }

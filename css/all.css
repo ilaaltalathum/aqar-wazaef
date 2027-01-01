@@ -1344,10 +1344,7 @@ html[data-theme="dark"] .hp-row.go .hp-n{color:#f0a93a}
   .phempty{padding:18px;text-align:center;opacity:.7;font-weight:800}
   #bottombar #lq-fab{position:static !important;left:auto !important;bottom:auto !important;transform:none !important;min-height:44px;padding:0 10px;border-radius:12px;box-shadow:none;flex:0 0 auto}
   #bottombar #lq-fab .lq-dot{display:none}
-
-
- id="of-css">
-  .ofhead{font-weight:900;font-size:.9rem;opacity:.85;margin:0 0 10px;line-height:1.6}
+  .ofhead{font-weight:900;font-size:.9rem;opacity:.85;margin:0 0 10px;line-height:1.6;text-wrap:balance}
   .ofhead.ofstale{color:#92400e}
   .offilters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
   .offilters select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;padding:0 8px;min-width:0}
