@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2027-01-01-0748-f56cbc";
+  var BUILD = "2027-01-01-0816-4c2543";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -505,7 +505,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     all.type="button";
     var _hasRows=!!(state.data&&state.data.apartments&&state.data.apartments.length);
     /* 2026-12-28: كان بيفضل «…» للأبد لأن داتا الشقق بقت مؤجلة (1246) — بنعرض عدد counts.json لحد ما توصل */
-    var _cntTxt=_hasRows?fmt(total):((window.COUNTS&&typeof COUNTS.apts==="number")?fmt(COUNTS.apts):"\u2026");
+    /* ٢٠٢٧-٠١-٠١ (الأب): رقم شيب «الكل» = عدد نتايج التاب بنفس الفلتر الحالي.
+       قبل كده كان بيرجع لـCOUNTS.apts (كل الفهرس ٣٠١٢) والنتايج ١٩٣٥ — رقمين متضادين على نفس الشاشة.
+       المصدر بقى نفس مصدر عدّاد النتايج: الفلترة على فهرس الشقق (aptIdxCount). */
+    var _idxReady=!!(window.APT_IDX&&window.APT_IDX.length);
+    var _cntTxt=_idxReady?fmt(aptIdxCount()):((window.__APT_IDX_FAIL&&window.COUNTS&&typeof COUNTS.apts==="number")?fmt(COUNTS.apts):"\u2026");
     all.appendChild(el("span","cnt",_cntTxt));
     all.onclick=function(){state.selectedAreas=[]; renderChips(); renderApts();};
     box.appendChild(all);
@@ -5907,8 +5911,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
                     cash:!!r[9],ready:!!r[10],ground:!!r[11],furnished:!!r[12],has_image:!!r[13],cheap_meter:!!r[14]};
           });
           try{ if(typeof buildFacets==="function"&&typeof renderFacetTree==="function"){ renderFacetTree(); } }catch(e){}
+          try{ if(typeof renderChips==="function") renderChips(); }catch(e){}
           try{ if(typeof renderApts==="function") renderApts(); }catch(e){}
-        }).catch(function(){ window.__APT_IDX_FAIL=1; try{ if(typeof renderApts==="function") renderApts(); }catch(e){} });
+        }).catch(function(){ window.__APT_IDX_FAIL=1; try{ if(typeof renderChips==="function") renderChips(); }catch(e){} try{ if(typeof renderApts==="function") renderApts(); }catch(e){} });
       }catch(e){}
     }
     return loadJson("apt/p0.json").then(function(j){
