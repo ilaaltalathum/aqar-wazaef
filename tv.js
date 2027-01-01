@@ -571,11 +571,19 @@
     if (mb) mb.onclick = function () { SPCHPAGE += 60; renderSportChannels(box); };
   }
 
+  /* الوقت ١٢ ساعة بصيغة الموقع: ١٦:٣٠ → ٤:٣٠ م (الأرقام العربي بتحصل من التحويل العام) */
+  function t12(t) {
+    var m = /^(\d{1,2}):(\d{2})/.exec(String(t == null ? '' : t).trim());
+    if (!m) return t;
+    var h = parseInt(m[1], 10), mi = m[2], ap = (h < 12) ? ' ص' : ' م';
+    h = h % 12; if (h === 0) h = 12;
+    return h + ':' + mi + ap;
+  }
   function matchHTML(m) {
     var chs = (m.ch && m.ch.length)
       ? m.ch.map(function (c) { return esc(c); }).join(' · ')
       : 'القناة مش معلنة على المصدر';
-    return '<div class="tvm"><div class="l1"><span class="tm">' + esc(m.t) + '</span>' +
+    return '<div class="tvm"><div class="l1"><span class="tm">' + esc(t12(m.t)) + '</span>' +
       '<span class="cp">' + esc(m.ca) + '</span>' +
       (m.big ? '<span class="tag">بطولة كبيرة</span>' : '') + (m.dr ? '<span class="tag d">ديربي</span>' : '') + '</div>' +
       '<div class="teams">' + esc(m.h) + ' × ' + esc(m.a) + '</div>' +
