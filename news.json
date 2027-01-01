@@ -1,5 +1,75 @@
 [
  {
+  "id": "NEWS-7802640",
+  "title": "72 قتيلاً حصيلة جديدة للانهيار الثلجي في كشمير",
+  "summary": "ارتفعت حصيلة ضحايا الانهيارات الثلجية في الجزء الخاضع لسيطرة الهند من كشمير إلى 72 قتيلاً، وفق ما أعلنت الشرطة، في حين يواصل عناصر الإنقاذ البحث عن مفقودين.",
+  "category": "منوعات",
+  "scope": "world",
+  "source_name": "الشرق الأوسط",
+  "source_url": "https://aawsat.com/node/5359307",
+  "image_url": "https://aawsat.com/s3/files/styles/414x217/public/2027-01/1932923.jpeg.webp",
+  "published_at": "2027-01-01T21:07:47+02:00",
+  "checked_at": "2027-01-01",
+  "country": "الهند",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802641",
+  "title": "سلطان مندش... 6 دقائق تقوده لرقم تاريخي في الدوري السعودي للمحترفين",
+  "summary": "لم يحتج سلطان مندش، لاعب الهلال، سوى ست دقائق من مشاركته في ديربي الرياض أمام النصر، ليكتب اسمه في سجلات المواجهة التاريخية بين الغريمين.",
+  "category": "رياضة",
+  "scope": "world",
+  "source_name": "الشرق الأوسط",
+  "source_url": "https://aawsat.com/node/5359306",
+  "image_url": "https://static.srpcdigital.com/styles/414x217/public/2027-01/1932932.jpeg.webp?VersionId=dSIrNLEZboCo7N52PXOFiKBr5hXq0CW1",
+  "published_at": "2027-01-01T20:58:52+02:00",
+  "checked_at": "2027-01-01",
+  "country": "السعودية",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802642",
+  "title": "الانهيارات الثلجية تخلف 72 قتيلا على الأقل في كشمير الهندية",
+  "summary": "خلّفت الانهيارات الثلجية في الجزء الخاضع للسيطرة الهندية من كشمير عشرات القتلى، في حصيلة مرشحة للارتفاع مع استمرار البحث عن مفقودين، بعدما شهد الإقليم الواقع في جبال الهيملايا عاصفة شتوية استثنائية، تخللتها تساقطات كثيفة للثلوج وأمطار…",
+  "category": "منوعات",
+  "scope": "world",
+  "source_name": "فرانس 24",
+  "source_url": "https://www.france24.com/ar/%D8%A2%D8%B3%D9%8A%D8%A7/20270101-%D8%A7%D9%84%D8%A7%D9%86%D9%87%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AB%D9%84%D8%AC%D9%8A%D8%A9-%D9%83%D8%A7%D8%B1%D8%AB%D8%A9-%D9%82%D8%AA%D9%84%D9%89-%D9%83%D8%B4%D9%85%D9%8A%D8%B1-%D8%A7%D9%84%D9%87%D9%86%D8%AF%D9%8A%D8%A9",
+  "image_url": "https://s.france24.com/media/display/14dec534-05ab-11f2-87c9-b345180e84f4/w:1024/p:16x9/a2fca05e48b68d1100fc0da39db821a5e1b0e6d4.jpg",
+  "published_at": "2027-01-01T20:56:12+02:00",
+  "checked_at": "2027-01-01",
+  "country": "",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802643",
+  "title": "الهلال يُطفئ ماكينة النصر التهديفية بعد 103 مباريات",
+  "summary": "لم يكتفِ الهلال بانتصاره على غريمه التقليدي النصر بهدف دون رد، الجمعة، في قمة منافسات الجولة الـ17، بل أسدل الستار على سلسلة تهديفية تاريخية.",
+  "category": "رياضة",
+  "scope": "world",
+  "source_name": "الشرق الأوسط",
+  "source_url": "https://aawsat.com/node/5359305",
+  "image_url": "https://static.srpcdigital.com/styles/414x217/public/2027-01/1932930.jpeg.webp?VersionId=nyubkED.TUr3WDfbX4Ko3SoHAB60jhxA",
+  "published_at": "2027-01-01T20:55:53+02:00",
+  "checked_at": "2027-01-01",
+  "country": "",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802644",
+  "title": "سفارة بريطانيا تسحب موظفيها من طهران وتكشف السبب",
+  "summary": "قالت وزارة الخارجية البريطانية، الجمعة، إن السفارة البريطانية في طهران سحبت موظفيها الدبلوماسيين مؤقتًا، مشيرة إلى \"الوضع الأمني\" المستمر، لكنها تواصل العمل عن بُعد.",
+  "category": "سياسة",
+  "scope": "world",
+  "source_name": "CNN عربي",
+  "source_url": "https://arabic.cnn.com/middle-east/article/2027/01/01/british-embassy-withdraws-staff-tehran-security-situation",
+  "image_url": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_658,w_8185,h_4604,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/01/images/354235.jpg",
+  "published_at": "2027-01-01T20:55:03+02:00",
+  "checked_at": "2027-01-01",
+  "country": "بريطانيا",
+  "importance": 2
+ },
+ {
   "id": "NEWS-7802628",
   "title": "عملية استخباراتية عراقية عابرة للحدود تطيح بقيادات من \"داعش\"",
   "summary": "أعلن جهاز المخابرات الوطني العراقي، اليوم الجمعة، عن استرداد ثلاث قيادات خطيرة من \"داعش\" بعملية استخبارية بإشراف مجلس القضاء الأعلى.",
@@ -25,6 +95,20 @@
   "published_at": "2027-01-01T20:48:00+02:00",
   "checked_at": "2027-01-01",
   "country": "",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802645",
+  "title": "أكسيوس: ترامب يبحث مع آيزنكوت الملف الإيراني",
+  "summary": "موقع \"أكسيوس\" الإخباري نقلا عن مسؤولين مطلعين: الرئيس الأمريكي دونالد ترامب يدرس إمكانية شن عملية عسكرية جديدة ضد إيران خلال الأيام المقبلة",
+  "category": "سياسة",
+  "scope": "world",
+  "source_name": "الأناضول",
+  "source_url": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D8%A3%D9%83%D8%B3%D9%8A%D9%88%D8%B3-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D8%A8%D8%AD%D8%AB-%D9%85%D8%B9-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA-%D8%A7%D9%84%D9%85%D9%84%D9%81-%D8%A7%D9%84%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A/4178268",
+  "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/01/thumbs_b_c_1f7cb09ddb7514a96ecd4edaa4b90c10.jpg",
+  "published_at": "2027-01-01T20:47:55+02:00",
+  "checked_at": "2027-01-01",
+  "country": "الولايات المتحدة",
   "importance": 2
  },
  {
@@ -77,7 +161,7 @@
   "scope": "world",
   "source_name": "سكاي نيوز عربية",
   "source_url": "https://www.skynewsarabia.com/world/1915137-%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A7-%D8%AA%D8%B9%D9%84%D9%86-%D8%AA%D8%B3%D8%AD%D8%A8-%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%87%D8%A7-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D9%88%D8%B6%D8%B9-%D8%A7%D9%84%D8%A3%D9%85%D9%86%D9%8A",
-  "image_url": "",
+  "image_url": "https://www.skynewsarabia.com/images/v1/2026/02/10/1851923/1200/630/1-1851923.jpg",
   "published_at": "2027-01-01T20:38:25+02:00",
   "checked_at": "2027-01-01",
   "country": "بريطانيا",
@@ -133,7 +217,7 @@
   "scope": "world",
   "source_name": "DW عربي",
   "source_url": "https://www.dw.com/ar/%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A-%D9%8A%D8%AD%D8%B8%D8%B1-%D8%BA%D8%A7%D8%B2-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84-%D9%87%D9%84-%D8%AA%D8%AA%D8%A3%D8%AB%D8%B1-%D8%A7%D9%84%D8%A5%D9%85%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%D8%9F/a-80332498?maca=ara-rss-ar-all-1125-xml-mrss",
-  "image_url": "",
+  "image_url": "https://static.dw.com/image/80330815_6.jpg",
   "published_at": "2027-01-01T20:31:00+02:00",
   "checked_at": "2027-01-01",
   "country": "روسيا",
@@ -266,6 +350,20 @@
   "importance": 2
  },
  {
+  "id": "NEWS-7802646",
+  "title": "مدرب بتروجيت يُحمل التحكيم مسؤولية خسارة فريقه أمام الأهلي في كأس مصر",
+  "summary": "حمَل أحمد عبد الرؤوف ، المدير الفني لفريق بتروجت ، التحكيم مسؤولية خسارة فريقه أمام الأهلي بهدفين دون رد، والخروج من منافسات دور الـ16 ببطولة كأس مصر. وشكر عبد الرؤوف، خلال المؤتمر الصحفي عقب المباراة، لاعبيه على المجهود الذي بذلوه، مشيرا…",
+  "category": "رياضة",
+  "scope": "local",
+  "source_name": "فيتو",
+  "source_url": "https://www.vetogate.com/5803448",
+  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/7/800x450o/307.webp",
+  "published_at": "2027-01-01T20:05:42+02:00",
+  "checked_at": "2027-01-01",
+  "country": "مصر",
+  "importance": 2
+ },
+ {
   "id": "NEWS-7802585",
   "title": "عواصف عاتية تضرب كاليفورنيا وتُحدث فوضى",
   "summary": "شهد جنوب كاليفورنيا سلسلة من العواصف المرتبطة بظاهرة «إل نينيو» المناخية التي تسببت بفوضى عارمة في المنطقة، في حين يحذّر علماء الأرصاد الجوية من تفاقم الأوضاع.",
@@ -277,6 +375,48 @@
   "published_at": "2027-01-01T20:03:42+02:00",
   "checked_at": "2027-01-01",
   "country": "",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802647",
+  "title": "غدًا.. نظر استئناف موظف سابق على حكم سجنه 10 سنوات في تلقي رشاوى ببولاق",
+  "summary": "تنظر غدًا السبت محكمة مستأنف جنايات القاهرة الاستئناف المقدم من موظف سابق على حكم سجنه 10 سنوات بتهمة تلقي رشاوى مالية بدائرة قسم بولاق أبو العلا. وتعود تفاصيل القضية رقم 7391 لسنة 2025 إلى اتهام أشرف. ر، الذي كان يعمل موظفًا عامًّا، بطلب…",
+  "category": "منوعات",
+  "scope": "local",
+  "source_name": "فيتو",
+  "source_url": "https://www.vetogate.com/5803419",
+  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/6/800x450o/393.webp",
+  "published_at": "2027-01-01T20:02:32+02:00",
+  "checked_at": "2027-01-01",
+  "country": "مصر",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802648",
+  "title": "الأزهر وإذاعة القرآن الكريم يواصلان إحياء ذكرى الإسراء والمعراج",
+  "summary": "واصل الجامع الأزهر الشريف ، بالتعاون مع إذاعة القرآن الكريم، مساء اليوم الجمعة، إحياء ذكرى الإسراء والمعراج، تحت عنوان: «مكانة النبي ﷺ: إمامة الأنبياء وخاتم الرسالات»، فيما نُقلت الأمسية على الهواء مباشرةً عبر موجات الإذاعة والصفحات…",
+  "category": "منوعات",
+  "scope": "local",
+  "source_name": "فيتو",
+  "source_url": "https://www.vetogate.com/5803447",
+  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/7/800x450o/315.webp",
+  "published_at": "2027-01-01T20:02:13+02:00",
+  "checked_at": "2027-01-01",
+  "country": "مصر",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802649",
+  "title": "\"بث مباشر\" الحلقة 15 من برنامج دولة التلاوة بمشاركة 4 متسابقين",
+  "summary": "يتيح موقع «فيتو» لقرائه ومتابعيه خدمة البث المباشر للحلقة الخامسة عشرة من برنامج «دولة التلاوة»، مساء اليوم الجمعة، لمتابعة المنافسات القرآنية بين 4 متسابقين، عبر القنوات الناقلة للبرنامج.",
+  "category": "منوعات",
+  "scope": "local",
+  "source_name": "فيتو",
+  "source_url": "https://www.vetogate.com/5803451",
+  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/602/1/800x450o/586.webp",
+  "published_at": "2027-01-01T20:01:55+02:00",
+  "checked_at": "2027-01-01",
+  "country": "مصر",
   "importance": 2
  },
  {
@@ -308,6 +448,20 @@
   "importance": 2
  },
  {
+  "id": "NEWS-7802650",
+  "title": "حتى وإنت برة مصر، وي معاك في كل مكان",
+  "summary": "دلوقتي تقدر تشتري وتفعّل شريحة eSIM من خلال تطبيق My WE، وتستبدل شريحتك الحالية مع الاحتفاظ بنفس رقمك.",
+  "category": "تكنولوجيا",
+  "scope": "local",
+  "source_name": "فيتو",
+  "source_url": "https://www.vetogate.com/5803445",
+  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/7/800x450o/308.webp",
+  "published_at": "2027-01-01T19:54:30+02:00",
+  "checked_at": "2027-01-01",
+  "country": "مصر",
+  "importance": 2
+ },
+ {
   "id": "NEWS-7802587",
   "title": "وفاة البرازيلي ساليس مهاجم صن داونز إثر إصابة بالتدريب",
   "summary": "أعلن نادي ماميلودي صن داونز، بطل دوري أبطال أفريقيا لكرة القدم، الجمعة، وفاة المهاجم البرازيلي آرتور ساليس.",
@@ -333,6 +487,20 @@
   "published_at": "2027-01-01T19:53:32+02:00",
   "checked_at": "2027-01-01",
   "country": "فلسطين",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802651",
+  "title": "سفيان بن جديدة بعد هدفه أمام بتروجت: أتمنى أن يكون فاتحة خير مع الأهلي",
+  "summary": "أعرب المغربي سفيان بن جديدة، لاعب الفريق الأول لكرة القدم بالنادي الأهلي، عن سعادته بالفوز على بتروجت بهدفين دون رد",
+  "category": "رياضة",
+  "scope": "local",
+  "source_name": "فيتو",
+  "source_url": "https://www.vetogate.com/5803443",
+  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/7/800x450o/305.webp",
+  "published_at": "2027-01-01T19:52:09+02:00",
+  "checked_at": "2027-01-01",
+  "country": "مصر",
   "importance": 2
  },
  {
@@ -375,20 +543,6 @@
   "published_at": "2027-01-01T19:45:31+02:00",
   "checked_at": "2027-01-01",
   "country": "مصر",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802574",
-  "title": "أبو الشامات: من حق جماهير الأهلي أن تغضب",
-  "summary": "أكد صالح أبو الشامات، لاعب الأهلي، أن إهدار الفرص أمام نيوم كان سبباً في تعثر فريقه بالتعادل 2 - 2.",
-  "category": "رياضة",
-  "scope": "world",
-  "source_name": "الشرق الأوسط",
-  "source_url": "https://aawsat.com/node/5359286",
-  "image_url": "https://aawsat.com/s3/files/styles/414x217/public/2027-01/1932880.jpeg.webp",
-  "published_at": "2027-01-01T19:44:52+02:00",
-  "checked_at": "2027-01-01",
-  "country": "",
   "importance": 2
  },
  {
@@ -476,20 +630,6 @@
   "importance": 2
  },
  {
-  "id": "NEWS-7802639",
-  "title": "من أحلام الشفاء إلى قفص الاتهام، مفاجآت في قضية الطفل المعجزة ووالدته",
-  "summary": "وُلِد الطفل محمد محمد شرقاوي بعيوب خلقية نادرة، إذ جاء إلى الدنيا من دون أنف أو عينين أو جيوب أنفية، إلا أنه امتلك قدرات أخرى",
-  "category": "منوعات",
-  "scope": "local",
-  "source_name": "فيتو",
-  "source_url": "https://www.vetogate.com/5803427",
-  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/7/800x450o/303.webp",
-  "published_at": "2027-01-01T19:39:25+02:00",
-  "checked_at": "2027-01-01",
-  "country": "مصر",
-  "importance": 2
- },
- {
   "id": "NEWS-7802590",
   "title": "العراق يعلن استرداد 3 قيادات بارزة في \"داعش\" من دول إقليمية",
   "summary": "وفق بيان للمخابرات العراقية",
@@ -501,20 +641,6 @@
   "published_at": "2027-01-01T19:38:37+02:00",
   "checked_at": "2027-01-01",
   "country": "العراق",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802624",
-  "title": "أول تعليق من سامي قمصان بعد فوز الأهلي على بتروجيت في كأس مصر",
-  "summary": "أعرب سامي قمصان، المدير الفني للفريق الأول لكرة القدم بالنادي الأهلي، عن سعادته بتحقيق الفوز على بتروجت، وحسم التأهل",
-  "category": "رياضة",
-  "scope": "local",
-  "source_name": "فيتو",
-  "source_url": "https://www.vetogate.com/5803437",
-  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/605/4/800x450o/637.webp",
-  "published_at": "2027-01-01T19:37:06+02:00",
-  "checked_at": "2027-01-01",
-  "country": "مصر",
   "importance": 2
  },
  {
@@ -532,48 +658,6 @@
   "importance": 2
  },
  {
-  "id": "NEWS-7802625",
-  "title": "ارتفاع سعر جرام الذهب، عيار 21 وصل لهذا المستوى",
-  "summary": "ارتفعت أسعار الذهب بنحو 10 جنيهات خلال حركة تعاملات مساء اليوم الجمعة 1 يناير 2027، وفقًا لآخر تحديث",
-  "category": "اقتصاد",
-  "scope": "local",
-  "source_name": "فيتو",
-  "source_url": "https://www.vetogate.com/5803439",
-  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/605/3/800x450o/143.webp",
-  "published_at": "2027-01-01T19:36:30+02:00",
-  "checked_at": "2027-01-01",
-  "country": "مصر",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802626",
-  "title": "الهلال يحسم الديربي ويفوز على النصر 1-0 ويبتعد بصدارة الدوري السعودي (صور)",
-  "summary": "فاز الهلال على مضيفه النصر بهدف دون مقابل، في اللقاء الذي جمع الفريقين على ملعب الأول بارك، ضمن الجولة 17 من الدوري السعودي",
-  "category": "رياضة",
-  "scope": "local",
-  "source_name": "فيتو",
-  "source_url": "https://www.vetogate.com/5803440",
-  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/7/800x450o/257.webp",
-  "published_at": "2027-01-01T19:36:00+02:00",
-  "checked_at": "2027-01-01",
-  "country": "مصر",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802627",
-  "title": "مشروعات الحماية الساحلية تستعيد 4.40 كيلومتر لـ 5 شواطئ بالإسكندرية",
-  "summary": "تتواصل مشروعات حماية الشواطئ المصرية على امتداد ساحل البحر المتوسط، مع تنفيذ تدخلات جديدة في الإسكندرية ومطروح والبحيرة وكفر الشيخ ودمياط، تستهدف حماية المناطق الساحلية",
-  "category": "منوعات",
-  "scope": "local",
-  "source_name": "فيتو",
-  "source_url": "https://www.vetogate.com/5803430",
-  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/579/1/800x450o/896.webp",
-  "published_at": "2027-01-01T19:34:46+02:00",
-  "checked_at": "2027-01-01",
-  "country": "مصر",
-  "importance": 2
- },
- {
   "id": "NEWS-7802577",
   "title": "\"بينانس\" تعلق خدمات تحويل العملات المشفرة بعد اختراق بروتوكول خارجي",
   "summary": "خسائر أولية تقدر بنحو 10.9 ملايين دولار جراء اختراق بروتوكول \"ريلاي\"، دون تسجيل خسائر بين مستخدمي محفظة \"بينانس\"",
@@ -588,20 +672,6 @@
   "importance": 2
  },
  {
-  "id": "NEWS-7802563",
-  "title": "آيزنكوت يضغط عسكرياً في غزة ولبنان تمهيداً لتسويات بشروط إسرائيلية",
-  "summary": "بين ضربات دامية في قطاع غزة واغتيال القائد العسكري لـ«حزب الله» جنوب بيروت، تعتمد إسرائيل في مطلع عهد رئيس وزرائها غادي آيزنكوت، نهجاً عسكرياً متشدداً.",
-  "category": "سياسة",
-  "scope": "world",
-  "source_name": "الشرق الأوسط",
-  "source_url": "https://aawsat.com/node/5359281",
-  "image_url": "https://aawsat.com/s3/files/styles/414x217/public/2027-01/1932830.jpeg.webp",
-  "published_at": "2027-01-01T19:27:08+02:00",
-  "checked_at": "2027-01-01",
-  "country": "فلسطين",
-  "importance": 2
- },
- {
   "id": "NEWS-7802564",
   "title": "\"هل يمكنك إنهاء الحرب مع إيران؟\".. شاهد رد ترامب عن سؤال لـCNN",
   "summary": "تطرق الرئيس الأمريكي دونالد ترامب إلى احتمالية شن هجمات جديدة ضد إيران خلال حديثه مع الصحفيين عشية رأس السنة الجديدة، حيث صرّح لألاينا ترين، مراسلة شبكة CNN في البيت الأبيض، قائلاً: \"لم أقدم التزاماً بعد، ولكن عندما أفعل، فسيكون التزاماً…",
@@ -613,20 +683,6 @@
   "published_at": "2027-01-01T19:26:22+02:00",
   "checked_at": "2027-01-01",
   "country": "الولايات المتحدة",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802608",
-  "title": "طبيب الأهلي يوضح حالة توفيق محمد بعد إصابته في مباراة بتروجيت",
-  "summary": "كشف الدكتور أحمد جاب الله، طبيب الفريق الأول لكرة القدم بالنادي الأهلي، عن تعرض اللاعب توفيق محمد لكدمة في الركبة، مؤكدًا خضوعه لفحوصات طبية للاطمئنان على حالته، وذلك عقب فوز الأهلي على بتروجيت وتأهله لربع نهائي كأس مصر.",
-  "category": "رياضة",
-  "scope": "local",
-  "source_name": "فيتو",
-  "source_url": "https://www.vetogate.com/5803433",
-  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/592/0/800x450o/743.webp",
-  "published_at": "2027-01-01T19:21:32+02:00",
-  "checked_at": "2027-01-01",
-  "country": "مصر",
   "importance": 2
  },
  {
@@ -655,34 +711,6 @@
   "published_at": "2027-01-01T19:20:30+02:00",
   "checked_at": "2027-01-01",
   "country": "تركيا",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802547",
-  "title": "إيراولا: المهمشون فقط هم من يريدون الرحيل في يناير",
-  "summary": "أكد الإسباني أندوني إيراولا، المدير الفني لفريق ليفربول، أن اللاعبين الذين لا يشاركون بانتظام عادة ما يرغبون في الرحيل خلال فترة الانتقالات الشتوية.",
-  "category": "رياضة",
-  "scope": "world",
-  "source_name": "الشرق الأوسط",
-  "source_url": "https://aawsat.com/node/5359280",
-  "image_url": "https://aawsat.com/s3/files/styles/414x217/public/2027-01/1932831.jpeg.webp",
-  "published_at": "2027-01-01T19:17:36+02:00",
-  "checked_at": "2027-01-01",
-  "country": "",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802552",
-  "title": "إرهاب المستوطنين.. إصابة فلسطيني وأبنائه باعتداء غرب سلفيت في الضفة",
-  "summary": "وفق مصادر محلية للأناضول",
-  "category": "منوعات",
-  "scope": "world",
-  "source_name": "الأناضول",
-  "source_url": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D8%A5%D8%B1%D9%87%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D8%B7%D9%86%D9%8A%D9%86-%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A-%D9%88%D8%A3%D8%A8%D9%86%D8%A7%D8%A6%D9%87-%D8%A8%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1-%D8%BA%D8%B1%D8%A8-%D8%B3%D9%84%D9%81%D9%8A%D8%AA-%D9%81%D9%8A-%D8%A7%D9%84%D8%B6%D9%81%D8%A9/4178223",
-  "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/01/thumbs_b_c_45518ab97ee37f32ca4a7de3bfa9eccb.jpg",
-  "published_at": "2027-01-01T19:08:45+02:00",
-  "checked_at": "2027-01-01",
-  "country": "فلسطين",
   "importance": 2
  },
  {
@@ -809,34 +837,6 @@
   "published_at": "2027-01-01T18:18:43+02:00",
   "checked_at": "2027-01-01",
   "country": "",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802491",
-  "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين",
-  "summary": "​أفاد ⁠تقييم للمخابرات الأميركية رفعت عنه السرية واطلعت ​عليه \"رويترز\" الجمعة ‌بأن كوبا ونيكاراجوا تعتمدان بدرجة ‌كبيرة ‌على الصين لتطوير وحدات مُسيرة.",
-  "category": "سياسة",
-  "scope": "world",
-  "source_name": "سكاي نيوز عربية",
-  "source_url": "https://www.skynewsarabia.com/world/1915116-%D9%85%D8%B3%D9%8A%D8%B1%D8%A7%D8%AA-%D9%83%D9%88%D8%A8%D8%A7-%D9%88%D9%86%D9%8A%D9%83%D8%A7%D8%B1%D8%A7%D8%BA%D9%88%D8%A7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A%D8%A9-%D8%AA%D9%83%D8%B4%D9%81-%D8%AF%D9%88%D8%B1-%D8%A8%D9%83%D9%8A%D9%86",
-  "image_url": "https://www.skynewsarabia.com/images/v1/2027/01/01/1915115/1200/630/1-1915115.jpg",
-  "published_at": "2027-01-01T18:18:35+02:00",
-  "checked_at": "2027-01-01",
-  "country": "الصين",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802466",
-  "title": "اقتصاد كوبا على حافة الانهيار.. ما أسباب تفاقم الأزمة؟",
-  "summary": "أثارت الضربات الجوية الأمريكية على كوبا إدانات دولية واسعة، وسط مخاوف من أن تؤدي إلى تفاقم الأزمة الاقتصادية والإنسانية التي تعاني منها البلاد، والتي زادت حدتها بفعل العقوبات الأمريكية ونقص إمدادات الوقود.",
-  "category": "سياسة",
-  "scope": "world",
-  "source_name": "DW عربي",
-  "source_url": "https://www.dw.com/ar/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D9%83%D9%88%D8%A8%D8%A7-%D8%B9%D9%84%D9%89-%D8%AD%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D9%87%D9%8A%D8%A7%D8%B1-%D9%85%D8%A7-%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8-%D8%AA%D9%81%D8%A7%D9%82%D9%85-%D8%A7%D9%84%D8%A3%D8%B2%D9%85%D8%A9%D8%9F/a-80323006?maca=ara-rss-ar-all-1125-xml-mrss",
-  "image_url": "https://static.dw.com/image/76723146_6.jpg",
-  "published_at": "2027-01-01T17:39:00+02:00",
-  "checked_at": "2027-01-01",
-  "country": "كوبا",
   "importance": 2
  }
 ]
