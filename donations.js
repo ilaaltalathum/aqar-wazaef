@@ -54,8 +54,8 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
     var el=document.getElementById('dnIntro'); if(!el) return;
     /* 2026-12-30: الهيدر بيعدّ حقل don من الداتا نفسها — مفيش رقم مكتوب بالإيد.
        لو المولّد ضاف قيمة خامسة بكرة، بتظهر لوحدها. */
-    var cnt={}, order=['link','site','hq','need'];
-    var L={link:['لينك تبرع مباشر','direct donation link'],site:['زيارة موقع الجهة','organisation site'],hq:['التبرع عبر مقر الجمعية','donate at premises'],need:['محتاجة تأكيد','needs confirmation']};
+    var cnt={}, order=['link','site','hq','need','branch'];
+    var L={link:['لينك تبرع مباشر','direct donation link'],site:['زيارة موقع الجهة','organisation site'],hq:['التبرع عبر مقر الجمعية','donate at premises'],need:['محتاجة تأكيد','needs confirmation'],branch:['فرع تابع لجهة','branch of an organisation']};
     try{ (DATA.entities||[]).forEach(function(e){ var d=donOf(e); cnt[d]=(cnt[d]||0)+1; }); }catch(x){}
     var keys=order.filter(function(k){return cnt[k];}).concat(Object.keys(cnt).filter(function(k){return order.indexOf(k)<0;}));
     var tot=keys.reduce(function(a,k){return a+cnt[k];},0);
@@ -69,6 +69,8 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
   }
   /* 2026-12-30: don هو المصدر الوحيد للحالة — لو مش موجود نستنتجه من نفس القواعد */
   function donOf(e){
+    /* ٢٠٢٧-٠١-٠١ (الأب): الفروع (١٧٢) كانت بتتحسب «لينك» فالسطر يقول ٤١٠ بدل ٢٣٨ — بقت نوع لوحده */
+    if(e.don==='branch') return 'branch';
     if(e.don==='link'||e.don==='site'||e.don==='hq'||e.don==='need') return e.don;
     if(e.need) return 'need';
     if(e.nor) return 'hq';
@@ -182,8 +184,14 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
     var secs=[['all',T('الكل','All')],['sharia',T('الجمعية الشرعية','Sharia association')],['assoc',T('جمعيات ومؤسسات','Charities')],['orphans',T('دور أيتام','Orphanages')],['posts',T('بوستات موثقة','Verified posts')]];
     setIntro();
     var sb=document.getElementById('dnSecs'); if(sb){ sb.innerHTML='';
+      /* ٢٠٢٧-٠١-٠١ (الأب): شيب القسم كان بيعد كل الجهات في القسم متجاهل باقي الفلاتر،
+         فكان يقول «دور أيتام · ٣٤٢» والكليك بيرجّع ٤. بقى بيعد اللي الكليك بيرجّعه فعلًا. */
+      var _secN={};
+      (function(){ var _save=SEC; SEC='all';
+        (DATA.entities||[]).forEach(function(e){ if(pass(e)){ var k=e.cat||''; _secN[k]=(_secN[k]||0)+1; _secN.all=(_secN.all||0)+1; } });
+        SEC=_save; })();
       secs.forEach(function(s){
-        var n=DATA.entities.filter(function(e){ return s[0]==='all'?true:e.cat===s[0]; }).length;
+        var n=_secN[s[0]]||0;
         if(!n && s[0]!=='all') return;   /* قسم فاضي مايظهرش */
         var b=el('button','chip'+(SEC===s[0]?' active':'')); b.type='button';
         var sl=el('span','lbl',s[1]); b.appendChild(sl);

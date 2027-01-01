@@ -189,6 +189,35 @@ try:
             _cc = {e.get('cc') for e in _ents if e.get('cc')}
             if _cc:
                 _c['donations_countries'] = len(_cc)
+            # 2027-01-01 (الأب): كل أعداد التبرعات في counts.json من نفس الصفوف المعروضة —
+            # كانت جاية من donations/counts.json (ملف ملخّص قديم) فطلعت أرقام تانية على الشاشة.
+            try:
+                from collections import Counter as _Ctr
+                _don=_Ctr((e.get('don') or '') for e in _vis)
+                _c['donations']=len(_vis)
+                _c['donations_verified']=sum(1 for e in _vis if e.get('v'))
+                _c['donations_needs_confirmation']=_don.get('need',0)
+                _c['donations_don_link']=_don.get('link',0)
+                _c['donations_don_site']=_don.get('site',0)
+                _c['donations_don_hq']=_don.get('hq',0)
+                _c['donations_don_need']=_don.get('need',0)
+                _c['donations_don_branch']=_don.get('branch',0)
+                _c['donations_no_online_route']=sum(1 for e in _vis if e.get('nor'))
+                _c['donations_with_site']=_don.get('site',0)
+                _c['donations_site_down']=sum(1 for e in _vis if e.get('url_down'))
+                _c['donations_failed']=0
+                _c['donations_verified_no_link']=sum(1 for e in _vis if e.get('v') and (e.get('don') or '')!='link')
+                _c['by_country']=dict(_Ctr((e.get('co') or '') for e in _vis if e.get('co')).most_common())
+                _c['by_category']=dict(_Ctr((e.get('cat') or '') for e in _vis if e.get('cat')))
+                _c['by_method']={
+                    'لينك':_don.get('link',0),
+                    'صفحة الجهة الرسمية':_don.get('site',0),
+                    'التبرع عبر مقر الجمعية':_don.get('hq',0),
+                    'محتاجة تأكيد':_don.get('need',0),
+                    'فرع':_don.get('branch',0)
+                }
+            except Exception as _dce:
+                print('donations counts skipped:', _dce)
             # صفحة أولى صغيرة (٦٠ جهة) عشان قسم التبرعات يفتح بسرعة بدل ما يستنى ٨٨٠ كيلو
             try:
                 _meta = dict(_d.get('meta') or {})
