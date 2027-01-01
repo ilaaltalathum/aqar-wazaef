@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2027-01-01-0252-609715";
+  var BUILD = "2027-01-01-0253-617441";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -6992,18 +6992,29 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     } else if(_src){
       var i=document.createElement("img"); i.loading="lazy"; i.alt="";
       i.src=(/[^\x00-\x7F]/.test(_src)?encodeURI(_src):_src);
-      i.onerror=function(){ this.style.display="none"; if(im && !im.textContent) im.textContent="💊"; };
+      i.onerror=function(){ this.style.display="none";
+        try{ im.className="medimg meddraw";
+          im.textContent=String(it.name_ar||it.name_en||"?").trim().charAt(0)||"?";
+          im.setAttribute("data-form",it.form||"");
+          im.title="مفيش صورة متاحة من المصدر";
+          im.setAttribute("aria-label","مفيش صورة متاحة من المصدر"); }catch(e){} };
       im.appendChild(i);
-    } else { im.textContent="💊"; im.title="مفيش صورة متاحة من المصدر"; im.setAttribute("aria-label","مفيش صورة متاحة من المصدر"); }
+    } else {
+      /* ٢٠٢٧-٠١-٠١ (الأب): مربع حرف بدل أيقونة الدوا — القسم يبان متعمّد مش ناقص،
+         والحقيقة (مفيش صورة من المصدر) تفضل في title/aria مش نص كبير في وش الكارت. */
+      var _nm0=String(it.name_ar||it.name_en||"?").trim();
+      var _ch0=_nm0.replace(/^[\s\u064B-\u065F\u0670]+/,"").charAt(0)||"?";
+      im.className="medimg meddraw";
+      im.textContent=_ch0;
+      im.setAttribute("data-form",it.form||"");
+      im.title="مفيش صورة متاحة من المصدر";
+      im.setAttribute("aria-label","مفيش صورة متاحة من المصدر");
+    }
     c.appendChild(im);
     var info=el("div","medinfo");
     var nm=el("div","medname",it.name_ar||it.name_en||"");
     info.appendChild(nm);
-    if(!_src){
-      var _ni=el("div","mednoimg",(window.__isEn&&window.__isEn())?"No image available from the source":"مفيش صورة متاحة من المصدر");
-      _ni.style.cssText="font-size:.58rem;opacity:.55;margin:1px 0 0";
-      info.appendChild(_ni);
-    }
+    /* ٢٠٢٧-٠١-٠١: السطر «مفيش صورة متاحة من المصدر» اتشال من وش الكارت — بقى title/aria على المربع */
     var sub=[];
     var _enF=(window.__isEn&&window.__isEn())?true:false;
     var _FORM_EN={"قطرة":"drops","نقط فم":"oral drops","كبسولة":"capsule","كبسولات":"capsules","قرص":"tablet","اقراص":"tablets","أقراص":"tablets","امبول":"ampoule","امبولات":"ampoules","أمبول":"ampoule","شراب":"syrup","لبوس":"suppository","لبوس اطفال":"pediatric suppository","مرهم":"ointment","كريم":"cream","بخاخ":"spray","فوار":"effervescent","اكياس":"sachets","أكياس":"sachets","محلول":"solution","حقن":"injection","نقط":"drops"};
