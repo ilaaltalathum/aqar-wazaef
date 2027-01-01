@@ -1,5 +1,61 @@
 [
  {
+  "id": "NEWS-7802776",
+  "title": "انفجار يهز حياً بـ \"أكمله\" في نيويورك ويسفر عن 8 إصابات",
+  "summary": "فرضت فرق الإطفاء في نيويورك طوقاً أمنياً حول الشارع الذي وقع فيه الانفجار، ودعوا الناس إلى الابتعاد عن موقع الحادث، فيما واصلوا التحقيق وتفقد الأضرار التي لحقت بمبانٍ مجاورة.",
+  "category": "سياسة",
+  "scope": "world",
+  "source_name": "BBC عربي",
+  "source_url": "https://www.bbc.com/arabic/articles/cqzjj4km7k4po?at_medium=RSS&at_campaign=rss",
+  "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/3e50/live/885f9290-0628-11f2-b462-6bbda1ac84cb.jpg",
+  "published_at": "2027-01-02T00:38:19+02:00",
+  "checked_at": "2027-01-02",
+  "country": "",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802777",
+  "title": "ترامب يجتمع بفريق الأمن القومي لمناقشة ضرب إيران",
+  "summary": "عقد الرئيس الأميركي دونالد ترامب اجتماعات مع فريقه للأمن القومي، الجمعة، لمناقشة خيارات توجيه ضربات لإيران، وذلك وفق صحيفة \"وول ستريت جورنال\"، في أحدث إشارة على أنه يدرس بجدية استئناف الحرب.",
+  "category": "سياسة",
+  "scope": "world",
+  "source_name": "سكاي نيوز عربية",
+  "source_url": "https://www.skynewsarabia.com/middle-east/1915155-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D8%AC%D8%AA%D9%85%D8%B9-%D8%A8%D9%81%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D8%A3%D9%85%D9%86-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A-%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9-%D8%B6%D8%B1%D8%A8-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86",
+  "image_url": "https://www.skynewsarabia.com/images/v1/2027/01/02/1915154/1200/630/1-1915154.jpg",
+  "published_at": "2027-01-02T00:36:23+02:00",
+  "checked_at": "2027-01-02",
+  "country": "الولايات المتحدة",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802778",
+  "title": "انفجارات في مدينة مشهد الإيرانية",
+  "summary": "أعلنت وكالة أنباء \"فارس\" الإيرانية، سماع دوي 3 انفجارات في مدينة مشهد شمال شرقي إيران.",
+  "category": "سياسة",
+  "scope": "world",
+  "source_name": "سكاي نيوز عربية",
+  "source_url": "https://www.skynewsarabia.com/middle-east/1915152-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D9%85%D8%B4%D9%87%D8%AF-%D8%A7%D9%84%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A%D8%A9",
+  "image_url": "https://images.skynewsarabia.com/images/v1/2027/01/02/1915153/95/53/1-1915153.jpg",
+  "published_at": "2027-01-02T00:19:20+02:00",
+  "checked_at": "2027-01-02",
+  "country": "إيران",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802779",
+  "title": "ترمب يتجه إلى الضوء الأخضر لضرب إيران",
+  "summary": "ذكرت صحيفة «نيويورك بوست» أن الرئيس الأميركي دونالد ترمب يتجه إلى إعطاء الضوء الأخضر لهجوم على إيران، وهددت طهران بـ«قدرة هجومية جديدة» رداً على أي «اعتداء».",
+  "category": "سياسة",
+  "scope": "world",
+  "source_name": "الشرق الأوسط",
+  "source_url": "https://aawsat.com/node/5359337",
+  "image_url": "https://static.srpcdigital.com/styles/414x217/public/2027-01/1933009.jpeg.webp?VersionId=bfJwL70NX36CtcVbFqhVatAxFap82iOO",
+  "published_at": "2027-01-01T23:57:31+02:00",
+  "checked_at": "2027-01-02",
+  "country": "الولايات المتحدة",
+  "importance": 2
+ },
+ {
   "id": "NEWS-7802761",
   "title": "\"انطباعك خاطئ\".. ماذا قال نتنياهو لترامب عن الشرع؟",
   "summary": "قال رئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو، إنه أبلغ الرئيس الأميركي دونالد ترامب بأن انطباعه الإيجابي عن الرئيس السوري أحمد الشرع \"كان خاطئا تماما\".",
@@ -9,7 +65,7 @@
   "source_url": "https://www.skynewsarabia.com/world/1915104-%D8%A7%D9%86%D8%B7%D8%A8%D8%A7%D8%B9%D9%83-%D8%AE%D8%A7%D8%B7%D8%A6-%D9%82%D8%A7%D9%84-%D9%86%D8%AA%D9%86%D9%8A%D8%A7%D9%87%D9%88-%D9%84%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9",
   "image_url": "https://www.skynewsarabia.com/images/v1/2027/01/02/1915151/1200/630/1-1915151.jpg",
   "published_at": "2027-01-01T23:54:11+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "إسرائيل",
   "importance": 2
  },
@@ -23,7 +79,7 @@
   "source_url": "https://arabic.cnn.com/middle-east/article/2027/01/02/trump-expected-to-meet-with-senior-officials-to-discuss-next-steps",
   "image_url": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/02/images/354250.jpg",
   "published_at": "2027-01-01T23:52:48+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "الولايات المتحدة",
   "importance": 2
  },
@@ -37,7 +93,7 @@
   "source_url": "https://aawsat.com/node/5359336",
   "image_url": "https://aawsat.com/s3/files/styles/414x217/public/2027-01/1933007.jpeg.webp",
   "published_at": "2027-01-01T23:51:29+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -51,7 +107,7 @@
   "source_url": "https://aawsat.com/node/5359335",
   "image_url": "https://aawsat.com/s3/files/styles/414x217/public/2027-01/1933006.jpeg.webp",
   "published_at": "2027-01-01T23:50:21+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "الولايات المتحدة",
   "importance": 2
  },
@@ -65,7 +121,7 @@
   "source_url": "https://www.skynewsarabia.com/sport/1915121-%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%AA%D8%AA%D8%AD%D9%88%D9%84-%D9%86%D8%B2%D8%A7%D9%84-%D9%85%D8%B5%D8%A7%D8%B1%D8%B9%D8%A9-%D9%84%D9%8A%D9%84%D8%A9-%D8%B1%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%86%D8%A9",
   "image_url": "https://www.skynewsarabia.com/images/v1/2027/01/01/1915119/1200/630/1-1915119.jpg",
   "published_at": "2027-01-01T23:44:58+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -79,8 +135,36 @@
   "source_url": "https://aawsat.com/node/5359334",
   "image_url": "https://aawsat.com/s3/files/styles/414x217/public/2027-01/1933004.jpeg.webp",
   "published_at": "2027-01-01T23:42:09+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802780",
+  "title": "أبرزهم السولية وبيكهام وبسام، سيراميكا يتجاهل التجديد لـ7 لاعبين مع اقتراب نهاية عقودهم",
+  "summary": "تجاهل مسؤولو نادي سيراميكا كليوباترا فتح ملف تجديد عقود عدد من لاعبي الفريق في ظل اقتراب نهاية عقودهم بنهاية الموسم الجاري، دون بدء مفاوضات رسمية معهم حتى الآن.",
+  "category": "رياضة",
+  "scope": "local",
+  "source_name": "فيتو",
+  "source_url": "https://www.vetogate.com/5803543",
+  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/581/2/800x450o/27.webp",
+  "published_at": "2027-01-01T23:37:54+02:00",
+  "checked_at": "2027-01-02",
+  "country": "مصر",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802781",
+  "title": "بعد العروض الخليجية، عدي الدباغ يحسم موقفه من الرحيل عن الزمالك في يناير",
+  "summary": "كشف أمير هشام عن موقف الفلسطيني عدي الدباغ، مهاجم الفريق الأول لكرة القدم بنادي الزمالك، من إمكانية الرحيل خلال فترة الانتقالات الشتوية الجارية",
+  "category": "رياضة",
+  "scope": "local",
+  "source_name": "فيتو",
+  "source_url": "https://www.vetogate.com/5803537",
+  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/602/3/800x450o/691.webp",
+  "published_at": "2027-01-01T23:35:07+02:00",
+  "checked_at": "2027-01-02",
+  "country": "مصر",
   "importance": 2
  },
  {
@@ -93,7 +177,7 @@
   "source_url": "https://aawsat.com/node/5359333",
   "image_url": "https://aawsat.com/s3/files/styles/414x217/public/2027-01/1933002.jpeg.webp",
   "published_at": "2027-01-01T23:31:53+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "الجزائر",
   "importance": 2
  },
@@ -107,8 +191,22 @@
   "source_url": "https://www.skynewsarabia.com/world/1915148-%D9%88%D8%A7%D8%B4%D9%86%D8%B7%D9%86-%D8%AA%D9%86%D9%82%D9%84-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7-%D9%84%D8%B4%D9%86-%D9%87%D8%AC%D9%88%D9%85-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%83%D9%88%D8%A8%D8%A7",
   "image_url": "https://www.skynewsarabia.com/images/v1/2027/01/02/1915149/1200/630/1-1915149.JPG",
   "published_at": "2027-01-01T23:24:30+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "الولايات المتحدة",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802782",
+  "title": "نادر نور الدين يوجه رسائل نارية لآبي أحمد بعد بيانه الغريب",
+  "summary": "شن الدكتور نادر نور الدين، أستاذ الزراعة والموارد المائية بجامعة القاهرة، هجومًا على التصريحات إلتي أطلقها رئيس الوزراء الإثيوبي آبي أحمد في بيانه، بشأن ملف مياه النيل",
+  "category": "سياسة",
+  "scope": "local",
+  "source_name": "فيتو",
+  "source_url": "https://www.vetogate.com/5803517",
+  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/593/2/800x450o/256.webp",
+  "published_at": "2027-01-01T23:23:52+02:00",
+  "checked_at": "2027-01-02",
+  "country": "مصر",
   "importance": 2
  },
  {
@@ -121,7 +219,7 @@
   "source_url": "https://www.dw.com/ar/%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D8%B3%D8%AA%D8%A8%D8%B9%D8%AF-%D8%B6%D8%B1%D8%A8%D8%A9-%D9%88%D8%B4%D9%8A%D9%83%D8%A9-%D9%84%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%88%D8%B7%D9%87%D8%B1%D8%A7%D9%86-%D9%85%D8%B3%D8%AA%D8%B9%D8%AF%D8%A9-%D9%84%D9%84%D8%AD%D8%B1%D8%A8-%D9%88%D8%AA%D9%81%D8%AA%D8%AD-%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D8%B1/a-80333166?maca=ara-rss-ar-all-1125-xml-mrss",
   "image_url": "https://static.dw.com/image/80332288_6.jpg",
   "published_at": "2027-01-01T23:15:00+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "الولايات المتحدة",
   "importance": 2
  },
@@ -135,7 +233,7 @@
   "source_url": "https://aawsat.com/node/5359330",
   "image_url": "https://static.srpcdigital.com/styles/414x217/public/2027-01/1932998.jpeg.webp?VersionId=RpFodmMveKTSyzxbC8D5SaRUn6RpAQ2D",
   "published_at": "2027-01-01T23:11:59+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -149,8 +247,36 @@
   "source_url": "https://aawsat.com/node/5359329",
   "image_url": "https://static.srpcdigital.com/styles/414x217/public/2027-01/1932997.jpeg.webp?VersionId=zzJ.nCgdCmeEWTdjZ20QNCb3TYenAi9w",
   "published_at": "2027-01-01T23:11:19+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802783",
+  "title": "ليدز يفوز على إيفرتون 3-1 ويقتحم المربع الذهبي بالدوري الإنجليزي",
+  "summary": "فاز فريق ليدز يونايتد على نظيره إيفرتون، بنتيجة 3-1، في المباراة التي جمعت الفريقين ضمن منافسات الجولة التاسعة عشرة من بطولة الدوري الإنجليزي الممتاز.",
+  "category": "رياضة",
+  "scope": "local",
+  "source_name": "فيتو",
+  "source_url": "https://www.vetogate.com/5803531",
+  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/7/800x450o/391.webp",
+  "published_at": "2027-01-01T23:03:49+02:00",
+  "checked_at": "2027-01-02",
+  "country": "مصر",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802784",
+  "title": "7 أكلات ومشروبات تدعم جمال البشرة وصحة الشعر",
+  "summary": "جمال البشرة والشعر من أبرز علامات الجمال التى تبحث عنها الفتيات، وفى الحقيقة هى ليست من علامات الجمال فقط بل من علامات صحة الجسم أيضا.",
+  "category": "صحة",
+  "scope": "local",
+  "source_name": "فيتو",
+  "source_url": "https://www.vetogate.com/5803265",
+  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/7/800x450o/102.webp",
+  "published_at": "2027-01-01T23:00:32+02:00",
+  "checked_at": "2027-01-02",
+  "country": "مصر",
   "importance": 2
  },
  {
@@ -163,7 +289,7 @@
   "source_url": "https://www.skynewsarabia.com/middle-east/1915053-%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A-%D9%8A%D9%88%D8%B2%D8%B9-%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A%D8%A9-%D9%85%D8%B4%D9%81%D8%B1%D8%A9-%D8%AC%D9%86%D9%88%D8%AF%D9%87",
   "image_url": "https://www.skynewsarabia.com/images/v1/2027/01/01/1915052/1200/630/1-1915052.jpeg",
   "published_at": "2027-01-01T23:00:12+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -177,8 +303,22 @@
   "source_url": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D9%8A%D9%85%D9%86-%D9%8A%D8%AD%D8%A8%D8%B7-%D9%87%D8%AC%D9%88%D9%85%D8%A7-%D8%AD%D9%88%D8%AB%D9%8A%D8%A7-%D8%A8%D8%AA%D8%B9%D8%B2-%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D8%A7%D9%84%D9%81-%D9%8A%D8%AF%D9%85%D8%B1-%D8%B2%D9%88%D8%B1%D9%82%D8%A7-%D9%85%D9%81%D8%AE%D8%AE%D8%A7-/4178338",
   "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/02/thumbs_b_c_1bb553751547507795a4a695d43baf2d.jpg",
   "published_at": "2027-01-01T23:00:07+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "اليمن",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802785",
+  "title": "تفاصيل مشادة صلاح سليمان ومحمد بركات بعد خسارة الزمالك أمام إنبي",
+  "summary": "كشف أمير هشام كواليس المشادة التي نشبت بين صلاح سليمان، المدرب المساعد لمعتمد جمال في الجهاز الفني للزمالك، ومحمد بركات، المدير الفني لإنبي، عقب خسارة الفريق الأبيض بهدف دون رد وخروجه من بطولة كأس مصر.",
+  "category": "رياضة",
+  "scope": "local",
+  "source_name": "فيتو",
+  "source_url": "https://www.vetogate.com/5803532",
+  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/5/800x450o/540.webp",
+  "published_at": "2027-01-01T22:58:23+02:00",
+  "checked_at": "2027-01-02",
+  "country": "مصر",
   "importance": 2
  },
  {
@@ -191,7 +331,7 @@
   "source_url": "https://www.vetogate.com/5803530",
   "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/7/800x450o/386.webp",
   "published_at": "2027-01-01T22:51:46+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "مصر",
   "importance": 2
  },
@@ -205,7 +345,7 @@
   "source_url": "https://aawsat.com/node/5359327",
   "image_url": "https://static.srpcdigital.com/styles/414x217/public/2027-01/1932986.jpeg.webp?VersionId=eXygVNTBHoCb2dEjWV12cjTTHTPl9X4w",
   "published_at": "2027-01-01T22:51:40+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -219,7 +359,7 @@
   "source_url": "https://www.vetogate.com/5803529",
   "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/5/800x450o/614.webp",
   "published_at": "2027-01-01T22:51:08+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "الولايات المتحدة",
   "importance": 2
  },
@@ -233,7 +373,7 @@
   "source_url": "https://www.vetogate.com/5803527",
   "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/7/800x450o/385.webp",
   "published_at": "2027-01-01T22:48:08+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "مصر",
   "importance": 2
  },
@@ -247,7 +387,7 @@
   "source_url": "https://www.vetogate.com/5803525",
   "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/601/9/800x450o/270.webp",
   "published_at": "2027-01-01T22:46:51+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "مصر",
   "importance": 2
  },
@@ -261,7 +401,7 @@
   "source_url": "https://www.vetogate.com/5803510",
   "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/571/2/800x450o/598.webp",
   "published_at": "2027-01-01T22:45:32+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "مصر",
   "importance": 2
  },
@@ -275,49 +415,7 @@
   "source_url": "https://www.vetogate.com/5803523",
   "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/588/4/800x450o/747.webp",
   "published_at": "2027-01-01T22:44:15+02:00",
-  "checked_at": "2027-01-01",
-  "country": "مصر",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802773",
-  "title": "مأساة داخل مطعم بالتجمع الأول، النيابة تستعجل تقرير الطب الشرعي والمعمل الجنائي",
-  "summary": "استعجلت النيابة العامة تقرير الطب الشرعي الخاص بفحص جثمان عامل لقي مصرعه إثر تعرضه لماس كهربائي داخل أحد المطاعم الشهيرة بمنطقة التجمع الأول",
-  "category": "سياسة",
-  "scope": "local",
-  "source_name": "فيتو",
-  "source_url": "https://www.vetogate.com/5803522",
-  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/5/800x450o/434.webp",
-  "published_at": "2027-01-01T22:43:33+02:00",
-  "checked_at": "2027-01-01",
-  "country": "مصر",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802774",
-  "title": "محمود الجزار يوقع للأهلي في موقف سيارات أحد المولات بالتجمع الخامس",
-  "summary": "كشف أمير هشام عن تطورات جديدة في مفاوضات النادي الأهلي للتعاقد مع محمود الجزار، مدافع البنك الأهلي، خلال فترة الانتقالات الحالية، مؤكدًا أن اللاعب وقع بالفعل على عقود انضمامه للقلعة الحمراء.",
-  "category": "رياضة",
-  "scope": "local",
-  "source_name": "فيتو",
-  "source_url": "https://www.vetogate.com/5803519",
-  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/600/3/800x450o/784.webp",
-  "published_at": "2027-01-01T22:42:40+02:00",
-  "checked_at": "2027-01-01",
-  "country": "مصر",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802750",
-  "title": "سيث روجن ومايلي سايرس يكشفان موقفهما من الإنجاب",
-  "summary": "تحدث عدد من نجوم هوليوود عن مواقفهم النهائي من فكرة الإنجاب وتكوين أسرة",
-  "category": "منوعات",
-  "scope": "local",
-  "source_name": "فيتو",
-  "source_url": "https://www.vetogate.com/5803512",
-  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/578/8/800x450o/969.webp",
-  "published_at": "2027-01-01T22:36:51+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "مصر",
   "importance": 2
  },
@@ -331,7 +429,7 @@
   "source_url": "https://aawsat.com/node/5359321",
   "image_url": "https://aawsat.com/s3/files/styles/414x217/public/2027-01/1932970.jpeg.webp",
   "published_at": "2027-01-01T22:36:04+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -345,7 +443,7 @@
   "source_url": "https://aawsat.com/node/5359320",
   "image_url": "https://aawsat.com/s3/files/styles/414x217/public/2027-01/1932985.jpeg.webp",
   "published_at": "2027-01-01T22:34:57+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -359,22 +457,8 @@
   "source_url": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D8%B5%D8%A7%D8%A6%D8%A8-%D9%88%D8%B1%D9%83%D8%A7%D9%86-%D9%88%D8%B9%D9%85%D8%A7%D8%AF-3-%D8%A3%D8%AD%D9%84%D8%A7%D9%85-%D8%A3%D8%B7%D9%81%D8%A3%D8%AA%D9%87%D8%A7-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D9%85%D8%B7%D9%84%D8%B9-2027-%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A5%D8%AE%D8%A8%D8%A7%D8%B1%D9%8A/4178328",
   "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/01/thumbs_b_c_753ee467c73cf61f0a5e43be5d1a4021.jpg",
   "published_at": "2027-01-01T22:31:04+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "إسرائيل",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802751",
-  "title": "سعر صرف الدولار في البنوك المصرية (آخر تحديث)",
-  "summary": "شهد سعر صرف الدولار استقرارًا خلال حركة التعاملات الأخيرة وفقًا لآخر تحديث للأسعار في البنك المركزي والبنوك المصرية.",
-  "category": "اقتصاد",
-  "scope": "local",
-  "source_name": "فيتو",
-  "source_url": "https://www.vetogate.com/5803508",
-  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/602/4/800x450o/373.webp",
-  "published_at": "2027-01-01T22:30:18+02:00",
-  "checked_at": "2027-01-01",
-  "country": "مصر",
   "importance": 2
  },
  {
@@ -387,36 +471,8 @@
   "source_url": "https://aawsat.com/node/5359319",
   "image_url": "https://static.srpcdigital.com/styles/414x217/public/2027-01/1932984.jpeg.webp?VersionId=dZ8cbkTkNs7MzH1I31O7T3pIY_QJe61.",
   "published_at": "2027-01-01T22:30:15+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "روسيا",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802752",
-  "title": "الأمطار لم تمنع الاحتجاج، حشد جماهيري ضد فيورنتينا لتراجع النتائج (فيديو)",
-  "summary": "شهد نادي فيورنتينا الإيطالي حالة من التوتر والغضب الجماهيري، بعدما نظم عدد كبير من مشجعي الفريق وقفة احتجاجية",
-  "category": "منوعات",
-  "scope": "local",
-  "source_name": "فيتو",
-  "source_url": "https://www.vetogate.com/5803518",
-  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/7/800x450o/381.webp",
-  "published_at": "2027-01-01T22:29:20+02:00",
-  "checked_at": "2027-01-01",
-  "country": "مصر",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802753",
-  "title": "الرئيس الكولومبي يعلن مقتل 29 عضوًا من جماعة مسلحة في عمليات قصف",
-  "summary": "أعلن الرئيس الكولومبي أبيلاردو دي لا إسبرييا مقتل 29 عضوا على الأقل من جماعة كونكيستادوريس دي لا سييرا نيفادا المسلحة في قصف عسكري بإقليم لا وأخيرا شمال كولومبيا",
-  "category": "سياسة",
-  "scope": "world",
-  "source_name": "فيتو",
-  "source_url": "https://www.vetogate.com/5803515",
-  "image_url": "https://cdn.vetogate.com/UploadCache/libfiles/606/7/800x450o/376.webp",
-  "published_at": "2027-01-01T22:23:35+02:00",
-  "checked_at": "2027-01-01",
-  "country": "كولومبيا",
   "importance": 2
  },
  {
@@ -429,7 +485,7 @@
   "source_url": "https://aawsat.com/node/5359318",
   "image_url": "https://aawsat.com/s3/files/styles/414x217/public/2027-01/1932971.jpeg.webp",
   "published_at": "2027-01-01T22:23:08+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -443,7 +499,7 @@
   "source_url": "https://arabic.cnn.com/entertainment/article/2027/01/02/malak-zaher-and-fiance-announce-split-simultaneously",
   "image_url": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/02/images/354240.jpg",
   "published_at": "2027-01-01T22:20:51+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -457,22 +513,8 @@
   "source_url": "https://www.aa.com.tr/ar/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7-%D9%85%D9%86-%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D9%82%D8%A8%D9%88%D9%84-%D8%A3%D9%86-%D9%8A%D8%AA%D8%B1%D9%83-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D9%88-%D8%BA%D8%B2%D8%A9-%D8%AA%D8%AD%D8%AA-%D8%AA%D9%87%D8%AF%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D9%88%D8%AA-%D9%8A%D9%88%D9%85%D9%8A%D8%A7-/4178323",
   "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/01/thumbs_b_c_18c27b6cfb93af4e7aef477417750fff.jpg",
   "published_at": "2027-01-01T22:19:53+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "فلسطين",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802708",
-  "title": "رونالدو يتوه... وسالم يحتفل... والهلال يحسمها بـ«السهل الممتنع»",
-  "summary": "أنهى الهلال مهمته على ملعب الأول بارك أمام غريمه النصر، بأسهل طريقة ممكنة، بعدما انتزع نقاط الديربي بهدف سلطان مندش.",
-  "category": "رياضة",
-  "scope": "world",
-  "source_name": "الشرق الأوسط",
-  "source_url": "https://aawsat.com/node/5359317",
-  "image_url": "https://static.srpcdigital.com/styles/414x217/public/2027-01/1932944.jpeg.webp?VersionId=AW9313elUbGcuf7kbS6bh9EOGmv3AI7I",
-  "published_at": "2027-01-01T22:16:00+02:00",
-  "checked_at": "2027-01-01",
-  "country": "",
   "importance": 2
  },
  {
@@ -485,7 +527,7 @@
   "source_url": "https://www.aa.com.tr/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/%D9%82%D8%AF%D9%85-%D9%81%D9%8A%D9%81%D8%A7-%D9%8A%D9%83%D8%B4%D9%81-%D8%B9%D9%86-%D8%A3%D8%AC%D9%86%D8%AF%D8%A9-%D8%A8%D8%B7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D8%A8%D9%802027-%D9%88%D9%85%D9%88%D9%86%D8%AF%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%D8%A7%D8%AA-%D9%8A%D8%AA%D8%B5%D8%AF%D8%B1-%D8%A7%D9%84%D9%85%D8%B4%D9%87%D8%AF/4178319",
   "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/01/thumbs_b_c_08e29b352be33a6c376f4b41277829f1.jpg",
   "published_at": "2027-01-01T22:10:30+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "البرازيل",
   "importance": 2
  },
@@ -499,7 +541,7 @@
   "source_url": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D9%88%D9%81%D8%A7%D8%A9-%D8%A3%D8%B3%D9%8A%D8%B1-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A-%D8%A8%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A-%D8%A5%D8%AB%D8%B1-%D8%AA%D8%AF%D9%87%D9%88%D8%B1-%D8%B5%D8%AD%D8%AA%D9%87-%D8%A8%D8%B3%D8%AC%D9%86-%D8%B9%D9%88%D9%81%D8%B1/4178315",
   "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/01/thumbs_b_c_5fd55c3600e90ad3acf2db0b95c4f2f1.jpg",
   "published_at": "2027-01-01T22:03:34+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -513,7 +555,7 @@
   "source_url": "https://www.aa.com.tr/ar/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7/%D8%A3%D9%85%D8%A7%D8%B3%D9%8A%D8%A7-%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A%D8%A9-%D9%85%D8%B3%D9%8A%D8%B1%D8%A9-%D8%AA%D8%B6%D8%A7%D9%85%D9%86%D9%8A%D8%A9-%D9%85%D8%B9-%D8%BA%D8%B2%D8%A9-%D9%88%D8%AA%D8%B1%D9%83%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/4178314",
   "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/01/thumbs_b_c_a662c54e577fcbe4284bc4d346273788.jpg",
   "published_at": "2027-01-01T22:03:30+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "فلسطين",
   "importance": 2
  },
@@ -527,7 +569,7 @@
   "source_url": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%A8%D8%AB-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%B9%D8%A7%D8%AC%D8%B2%D8%A9-%D8%B9%D9%86-%D9%85%D9%87%D8%A7%D8%AC%D9%85%D8%A9-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%85%D9%86%D9%81%D8%B1%D8%AF%D8%A9-%D9%88%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1-%D8%A8%D9%8A%D8%AF-%D9%88%D8%A7%D8%B4%D9%86%D8%B7%D9%86-/4178313",
   "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/01/thumbs_b_c_3d77841636962898673061425d5e957c.jpg",
   "published_at": "2027-01-01T22:03:26+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "إسرائيل",
   "importance": 2
  },
@@ -541,7 +583,7 @@
   "source_url": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D8%A7%D9%84%D9%8A%D9%85%D9%86-%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A%D9%88%D9%86-%D9%8A%D9%82%D8%B5%D9%81%D9%88%D9%86-%D8%A8%D8%A7%D9%84%D9%82%D8%B0%D8%A7%D8%A6%D9%81-%D9%85%D8%B1%D9%83%D8%B2%D8%A7-%D9%84%D8%B9%D9%84%D8%A7%D8%AC-%D9%85%D8%B1%D8%B6%D9%89-%D8%A7%D9%84%D8%B3%D8%B1%D8%B7%D8%A7%D9%86-%D8%A8%D8%AA%D8%B9%D8%B2-/4178310",
   "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/01/thumbs_b_c_d9377a0f38eeeafc1b72b021752fc164.jpg",
   "published_at": "2027-01-01T21:55:10+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "اليمن",
   "importance": 2
  },
@@ -555,7 +597,7 @@
   "source_url": "https://www.dw.com/ar/%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D9%85%D8%A7%D8%AA-%D9%81%D9%8A-2026-%D8%A8%D8%B9%D8%AF-%D8%B9%D8%A7%D9%85%D9%8A%D9%86-%D9%85%D9%86-%D8%A7%D9%84%D8%A3%D8%B1%D9%82%D8%A7%D9%85-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9/a-80333023?maca=ara-rss-ar-all-1125-xml-mrss",
   "image_url": "https://static.dw.com/image/66105454_6.jpg",
   "published_at": "2027-01-01T21:55:00+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "السعودية",
   "importance": 2
  },
@@ -569,7 +611,7 @@
   "source_url": "https://www.bbc.com/arabic/articles/crx227qd90xxo?at_medium=RSS&at_campaign=rss",
   "image_url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/feee/live/b2710d30-05f0-11f2-a858-81abf425c28e.jpg",
   "published_at": "2027-01-01T21:54:55+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "السعودية",
   "importance": 2
  },
@@ -583,7 +625,7 @@
   "source_url": "https://arabic.cnn.com/sport/article/2027/01/01/players-al-nassr-al-hilal-match",
   "image_url": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_330,w_3144,h_1768,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/01/images/354238.jpg",
   "published_at": "2027-01-01T21:52:26+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "السعودية",
   "importance": 2
  },
@@ -597,7 +639,7 @@
   "source_url": "https://arabic.cnn.com/middle-east/article/2027/01/01/israel-has-no-say-on-us-strikes-in-iran-senior-israeli-security-official",
   "image_url": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_66,w_7823,h_4400,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/01/images/354237.jpg",
   "published_at": "2027-01-01T21:47:16+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "إسرائيل",
   "importance": 2
  },
@@ -611,7 +653,7 @@
   "source_url": "https://www.aa.com.tr/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/%D9%82%D8%AF%D9%85-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D9%8A%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D8%A8%D8%AA%D8%B1%D9%88%D8%AC%D9%8A%D8%AA-%D8%A8%D8%B5%D8%B9%D9%88%D8%A8%D8%A9-%D9%88%D9%8A%D8%A8%D9%84%D8%BA-%D8%B1%D8%A8%D8%B9-%D9%86%D9%87%D8%A7%D8%A6%D9%8A-%D9%83%D8%A3%D8%B3-%D9%85%D8%B5%D8%B1/4178292",
   "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/01/thumbs_b_c_842e57246ad3525e1771e8e8bd875f86.jpg",
   "published_at": "2027-01-01T21:35:24+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "مصر",
   "importance": 2
  },
@@ -625,8 +667,22 @@
   "source_url": "https://arabic.cnn.com/sport/article/2027/01/01/death-of-the-brazilian-player-arthur-sales",
   "image_url": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_11,w_5644,h_3175,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/01/images/354236.jpg",
   "published_at": "2027-01-01T21:30:38+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802786",
+  "title": "سحب وثائق المحاميد في النيجر ينذر بأزمة إنسانية كبيرة",
+  "summary": "قال محللون إن سحب سلطات النيجر هويات عرب المحاميد يمثل خرقا للقانون وينذر بكارثة إنسانية، مؤكدين أن الجزائر لديها أوراق تجعلها قادرة على حل الأزمة.",
+  "category": "سياسة",
+  "scope": "world",
+  "source_name": "الجزيرة نت",
+  "source_url": "https://www.aljazeera.net/news/2027/1/2/%d8%b3%d8%ad%d8%a8-%d9%88%d8%ab%d8%a7%d8%a6%d9%82-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d9%85%d9%8a%d8%af-%d9%81%d9%8a-%d8%a7%d9%84%d9%86%d9%8a%d8%ac%d8%b1-%d9%8a%d9%86%d8%b0%d8%b1?traffic_source=rss",
+  "image_url": "https://www.aljazeera.net/wp-content/uploads/2027/01/image-1798842537.jpg?resize=1920%2C1080&quality=80",
+  "published_at": "2027-01-01T21:29:03+02:00",
+  "checked_at": "2027-01-02",
+  "country": "الجزائر",
   "importance": 2
  },
  {
@@ -639,7 +695,7 @@
   "source_url": "https://www.skynewsarabia.com/sport/1915130-%D9%85%D8%A3%D8%B3%D8%A7%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%B5%D9%86-%D8%AF%D8%A7%D9%88%D9%86%D8%B2-%D9%88%D9%81%D8%A7%D8%A9-%D9%85%D9%87%D8%A7%D8%AC%D9%85-%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D8%A7%D8%AA",
   "image_url": "https://www.skynewsarabia.com/images/v1/2027/01/01/1915129/1200/630/1-1915129.JPG",
   "published_at": "2027-01-01T21:23:22+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -653,7 +709,7 @@
   "source_url": "https://www.skynewsarabia.com/world/1915134-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D8%AA%D8%B3%D8%AA%D9%82%D8%A8%D9%84-2027-%D8%A8%D8%B9%D8%A7%D8%B5%D9%81%D8%A9-%D9%88%D8%A5%D9%86%D8%B0%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AD%D9%85%D8%B1%D8%A7%D8%A1",
   "image_url": "https://www.skynewsarabia.com/images/v1/2027/01/01/1915133/1200/630/1-1915133.jpg",
   "published_at": "2027-01-01T21:20:26+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "فرنسا",
   "importance": 2
  },
@@ -667,8 +723,22 @@
   "source_url": "https://www.aa.com.tr/ar/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/%D8%B3%D9%81%D9%8A%D8%B1-%D8%AA%D8%B1%D9%83%D9%8A%D8%A7-%D8%A8%D9%85%D8%B5%D8%B1-%D8%A3%D9%86%D9%82%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%85%D8%AA%D9%84%D8%B2%D9%85%D8%AA%D8%A7%D9%86-%D8%A8%D8%B1%D8%A4%D9%8A%D8%AA%D9%87%D9%85%D8%A7-%D9%84%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D8%A5%D9%82%D9%84%D9%8A%D9%85%D9%8A/4178285",
   "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/01/thumbs_b_c_2a6225bf4c0ac4cb57d2a9da00ff9ec8.jpg",
   "published_at": "2027-01-01T21:19:56+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "تركيا",
+  "importance": 2
+ },
+ {
+  "id": "NEWS-7802787",
+  "title": "وكالة فارس: دوي 3 انفجارات في مشهد شمال شرقي إيران ولم تعرف طبيعتها بعد",
+  "summary": "التفاصيل بعد قليل..",
+  "category": "سياسة",
+  "scope": "world",
+  "source_name": "الجزيرة نت",
+  "source_url": "https://www.aljazeera.net/news/2027/1/2/%d9%88%d9%83%d8%a7%d9%84%d8%a9-%d9%81%d8%a7%d8%b1%d8%b3-%d8%af%d9%88%d9%8a-3-%d8%a7%d9%86%d9%81%d8%ac%d8%a7%d8%b1%d8%a7%d8%aa-%d9%81%d9%8a-%d9%85%d8%b4%d9%87%d8%af-%d8%b4%d9%85%d8%a7%d9%84-2?traffic_source=rss",
+  "image_url": "https://www.aljazeera.net/wp-content/uploads/2020/05/Al-Jazeera-Breaking-News.jpg?resize=1200%2C630",
+  "published_at": "2027-01-01T21:19:11+02:00",
+  "checked_at": "2027-01-02",
+  "country": "إيران",
   "importance": 2
  },
  {
@@ -681,7 +751,7 @@
   "source_url": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D9%87%D9%8A%D8%A6%D8%A9-%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A9-%D8%AD%D8%A7%D8%AF%D8%AB-%D8%A3%D9%85%D9%86%D9%8A-%D9%82%D8%B1%D8%A8-%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%82%D8%A8%D8%A7%D9%84%D8%A9-%D8%B3%D9%88%D8%A7%D8%AD%D9%84-%D8%B5%D8%AD%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%86%D9%8A%D8%A9-/4178281",
   "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/01/thumbs_b_c_42b0b3a5e4f567b1ddf65c1a3e1b95fc.jpg",
   "published_at": "2027-01-01T21:14:14+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -695,7 +765,7 @@
   "source_url": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D9%87%D9%8A%D8%A6%D8%A9-%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A9-%D8%AD%D8%A7%D8%AF%D8%AB%D8%A7%D9%86-%D8%A3%D9%85%D9%86%D9%8A%D8%A7%D9%86-%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%AA%D9%8A%D9%86-%D9%81%D9%8A-%D9%85%D8%B6%D9%8A%D9%82-%D9%87%D8%B1%D9%85%D8%B2-%D9%88%D9%82%D8%A8%D8%A7%D9%84%D8%A9-%D8%B3%D9%88%D8%A7%D8%AD%D9%84-%D8%B9%D9%85%D8%A7%D9%86/4178281",
   "image_url": "https://cdnuploads.aa.com.tr/uploads/Contents/2027/01/01/thumbs_b_c_42b0b3a5e4f567b1ddf65c1a3e1b95fc.jpg",
   "published_at": "2027-01-01T21:14:14+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -709,7 +779,7 @@
   "source_url": "https://www.france24.com/ar/%D8%A2%D8%B3%D9%8A%D8%A7/20270101-%D8%A7%D9%84%D8%A7%D9%86%D9%87%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AB%D9%84%D8%AC%D9%8A%D8%A9-%D9%83%D8%A7%D8%B1%D8%AB%D8%A9-%D9%82%D8%AA%D9%84%D9%89-%D9%83%D8%B4%D9%85%D9%8A%D8%B1-%D8%A7%D9%84%D9%87%D9%86%D8%AF%D9%8A%D8%A9",
   "image_url": "https://s.france24.com/media/display/14dec534-05ab-11f2-87c9-b345180e84f4/w:1024/p:16x9/a2fca05e48b68d1100fc0da39db821a5e1b0e6d4.jpg",
   "published_at": "2027-01-01T20:56:12+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -723,7 +793,7 @@
   "source_url": "https://arabic.cnn.com/middle-east/article/2027/01/01/british-embassy-withdraws-staff-tehran-security-situation",
   "image_url": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_658,w_8185,h_4604,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/01/images/354235.jpg",
   "published_at": "2027-01-01T20:55:03+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "بريطانيا",
   "importance": 2
  },
@@ -737,7 +807,7 @@
   "source_url": "https://www.skynewsarabia.com/middle-east/1915128-%D8%B9%D9%85%D9%84%D9%8A%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A%D8%A9-%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9-%D8%B9%D8%A7%D8%A8%D8%B1%D8%A9-%D9%84%D9%84%D8%AD%D8%AF%D9%88%D8%AF-%D8%AA%D8%B7%D9%8A%D8%AD-%D8%A8%D9%82%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AF%D8%A7%D8%B9%D8%B4",
   "image_url": "https://www.skynewsarabia.com/images/v1/2027/01/01/1915127/1200/630/1-1915127.jpg",
   "published_at": "2027-01-01T20:49:58+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -751,7 +821,7 @@
   "source_url": "https://arabic.cnn.com/sport/article/2027/01/01/al-ittihad-gifts-its-fans-the-number-1",
   "image_url": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/01/images/354234.jpg",
   "published_at": "2027-01-01T20:40:42+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "",
   "importance": 2
  },
@@ -765,78 +835,8 @@
   "source_url": "https://www.skynewsarabia.com/world/1915137-%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A7-%D8%AA%D8%B9%D9%84%D9%86-%D8%AA%D8%B3%D8%AD%D8%A8-%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%87%D8%A7-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D9%88%D8%B6%D8%B9-%D8%A7%D9%84%D8%A3%D9%85%D9%86%D9%8A",
   "image_url": "https://www.skynewsarabia.com/images/v1/2026/02/10/1851923/1200/630/1-1851923.jpg",
   "published_at": "2027-01-01T20:38:25+02:00",
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "country": "بريطانيا",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802775",
-  "title": "أجندة مهرجانات 2027.. السينما تستعيد ماضيها وتحاكم مستقبلها",
-  "summary": "وبين الاحتفاء بمئوية فيلم \"متروبوليس\"، واحتفال مهرجان كان بدورته الثمانين، واحتفال مهرجان الجونة بمرور عقد على تأسيسه، نستعرض هنا أبرز ما ينتظر جمهور السينما في عدد من أهم المهرجانات العربية والعالمية",
-  "category": "فن",
-  "scope": "world",
-  "source_name": "الجزيرة نت",
-  "source_url": "https://www.aljazeera.net/arts/2027/1/2/%d8%a3%d8%ac%d9%86%d8%af%d8%a9-%d9%85%d9%87%d8%b1%d8%ac%d8%a7%d9%86%d8%a7%d8%aa-2027-%d8%a7%d9%84%d8%b3%d9%8a%d9%86%d9%85%d8%a7-%d8%aa%d8%b3%d8%aa%d8%b9%d9%8a%d8%af?traffic_source=rss",
-  "image_url": "https://www.aljazeera.net/wp-content/uploads/2026/12/mov-1798749575.jpg?resize=1920%2C1440",
-  "published_at": "2027-01-01T20:37:36+02:00",
-  "checked_at": "2027-01-01",
-  "country": "",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802632",
-  "title": "الاتحاد الأوروبي يحظر غاز روسيا المسال.. هل تتأثر الإمدادات والأسعار؟",
-  "summary": "دخل حظر الاتحاد الأوروبي على واردات الغاز الطبيعي المسال من روسيا حيز التنفيذ، في خطوة تستهدف تقليص عائدات موسكو من الطاقة. فهل يهدد القرار أمن إمدادات الغاز في أوروبا، وماذا عن الأسعار؟",
-  "category": "سياسة",
-  "scope": "world",
-  "source_name": "DW عربي",
-  "source_url": "https://www.dw.com/ar/%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A-%D9%8A%D8%AD%D8%B8%D8%B1-%D8%BA%D8%A7%D8%B2-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84-%D9%87%D9%84-%D8%AA%D8%AA%D8%A3%D8%AB%D8%B1-%D8%A7%D9%84%D8%A5%D9%85%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%D8%9F/a-80332498?maca=ara-rss-ar-all-1125-xml-mrss",
-  "image_url": "https://static.dw.com/image/80330815_6.jpg",
-  "published_at": "2027-01-01T20:31:00+02:00",
-  "checked_at": "2027-01-01",
-  "country": "روسيا",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802757",
-  "title": "إيفرتون يستعد لكسر الشرط الجزائي في عقد مهاجم منتخب إسبانيا",
-  "summary": "يتحرك إيفرتون للتعاقد مع الدولي الإسباني روبرتو فرنانديز مقابل 35 مليون يورو (نحو 38 مليون دولار)، بعد تألقه اللافت بقميص إسبانيول هذا الموسم.",
-  "category": "رياضة",
-  "scope": "world",
-  "source_name": "الجزيرة نت",
-  "source_url": "https://www.aljazeera.net/sport/2027/1/2/%d8%a5%d9%8a%d9%81%d8%b1%d8%aa%d9%88%d9%86-%d9%8a%d8%b3%d8%aa%d8%b9%d8%af-%d9%84%d9%83%d8%b3%d8%b1-%d8%a7%d9%84%d8%b4%d8%b1%d8%b7-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d9%8a-%d9%81%d9%8a?traffic_source=rss",
-  "image_url": "https://www.aljazeera.net/wp-content/uploads/2027/01/reuters_6b3800ad-1798832301.jpg?resize=1920%2C1440",
-  "published_at": "2027-01-01T20:30:00+02:00",
-  "checked_at": "2027-01-01",
-  "country": "إسبانيا",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802622",
-  "title": "على نهج \"داعش والقاعدة\".. الجيش اليمني يتهم الحوثي بقصف المصلين في تعز",
-  "summary": "ندد الجيش اليمني التابع للحكومة المعترف بها دوليا في بيان، الجمعة، بقصف جماعة الحوثي الذي استهدف المصلين في أحد مساجد محافظة تعز المحاصرة، مما أسفر عن سقوط عشرات القتلى والجرحى.",
-  "category": "سياسة",
-  "scope": "world",
-  "source_name": "CNN عربي",
-  "source_url": "https://arabic.cnn.com/middle-east/article/2027/01/01/yemeni-army-accuses-the-houthis-of-shelling-worshippers-in-taiz",
-  "image_url": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/01/images/354232.jpg",
-  "published_at": "2027-01-01T20:23:37+02:00",
-  "checked_at": "2027-01-01",
-  "country": "اليمن",
-  "importance": 2
- },
- {
-  "id": "NEWS-7802758",
-  "title": "كاتب بريطاني: ترمب أخطر من أي وقت مضى ولا يمكن الاكتفاء بانتظار نهاية رئاسته",
-  "summary": "مع تراجع نفوذ ترمب داخليا، تتزايد مخاوف من أن تصبح مغامراته الخارجية أكثر خطورة، بينما تواجه الحكومات الغربية اختبارا صعبا بين مسايرته ومواجهة انتهاكاته للقانون الدولي.",
-  "category": "سياسة",
-  "scope": "world",
-  "source_name": "الجزيرة نت",
-  "source_url": "https://www.aljazeera.net/politics/2027/1/2/%d9%83%d8%a7%d8%aa%d8%a8-%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a-%d8%aa%d8%b1%d9%85%d8%a8-%d8%a3%d8%ae%d8%b7%d8%b1-%d9%85%d9%86-%d8%a3%d9%8a-%d9%88%d9%82%d8%aa-%d9%85%d8%b6%d9%89?traffic_source=rss",
-  "image_url": "https://www.aljazeera.net/wp-content/uploads/2026/08/afp_6a907defddcb-1787854319.jpg?resize=1920%2C1440",
-  "published_at": "2027-01-01T20:22:25+02:00",
-  "checked_at": "2027-01-01",
-  "country": "الولايات المتحدة",
   "importance": 2
  }
 ]
