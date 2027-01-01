@@ -1,55 +1,55 @@
 {
   "section": "أهم العروض",
   "section_slug": "top-offers",
-  "generated_at": "2027-01-01T18:23:13+02:00",
-  "as_of": "2027-01-01T18:23:13+02:00",
+  "generated_at": "2027-01-01T23:42:00+02:00",
+  "as_of": "2027-01-01T23:42:00+02:00",
   "refresh_interval_hours": 6,
-  "next_refresh_at": "2027-01-02T00:23:13+02:00",
+  "next_refresh_at": "2027-01-02T05:42:00+02:00",
   "counts": {
-    "total": 712,
+    "total": 751,
     "by_chain": {
       "صيدليات سيف": 99,
-      "صيدليات عبدالخالق وجمال": 97,
+      "صيدليات عبدالخالق وجمال": 108,
       "العربية للصيدليات": 99,
-      "صيدليات النهدي": 101,
+      "صيدليات النهدي": 133,
       "صيدليات الدواء": 103,
-      "صيدلية.كوم": 36,
-      "لايف فارمسي": 72,
+      "صيدلية.كوم": 34,
+      "لايف فارمسي": 70,
       "بوتس الخليج": 105
     },
     "by_country": {
-      "EG": 295,
-      "SA": 240,
-      "AE": 177
+      "EG": 306,
+      "SA": 270,
+      "AE": 175
     },
     "by_currency": {
-      "EGP": 295,
-      "SAR": 240,
-      "AED": 177
+      "EGP": 306,
+      "SAR": 270,
+      "AED": 175
     },
     "by_category": {
-      "مستحضرات تجميل": 406,
-      "منتجات صيدليات": 185,
-      "مكملات غذائية": 113,
+      "مستحضرات تجميل": 430,
+      "منتجات صيدليات": 198,
+      "مكملات غذائية": 115,
       "أدوية": 8
     },
     "found_before_cap": {
       "صيدليات سيف": 99,
-      "صيدليات عبدالخالق وجمال": 106,
+      "صيدليات عبدالخالق وجمال": 108,
       "العربية للصيدليات": 99,
-      "صيدليات النهدي": 101,
+      "صيدليات النهدي": 152,
       "صيدليات الدواء": 103,
-      "لايف فارمسي": 72,
+      "لايف فارمسي": 70,
       "بوتس الخليج": 105,
-      "صيدلية.كوم": 36
+      "صيدلية.كوم": 34
     },
-    "product_links": 472,
-    "offers_page_links": 240,
+    "product_links": 513,
+    "offers_page_links": 238,
     "with_start_date": 0,
     "with_expiry_date": 0,
-    "with_image": 710,
-    "verified": 712,
-    "unverified_price_count": 7
+    "with_image": 749,
+    "verified": 751,
+    "unverified_price_count": 5
   },
   "sources": [
     {
@@ -60,7 +60,7 @@
       "status": "ok",
       "offers_found": 99,
       "offers_included": 99,
-      "checked_at": "2027-01-01T18:23:13+02:00",
+      "checked_at": "2027-01-01T23:42:00+02:00",
       "note": "المتجر الأونلاين الرسمي: /ar/products/deals?sort=high-discount + الصفحة الرئيسية"
     },
     {
@@ -69,9 +69,9 @@
       "country": "EG",
       "url": "https://agpharmacies.com/offers",
       "status": "ok",
-      "offers_found": 106,
-      "offers_included": 97,
-      "checked_at": "2027-01-01T18:23:13+02:00",
+      "offers_found": 108,
+      "offers_included": 108,
+      "checked_at": "2027-01-01T23:42:00+02:00",
       "note": "صفحة العروض الرسمية: 107 منتج مخفّض بسعر قديم وجديد"
     },
     {
@@ -82,7 +82,7 @@
       "status": "ok",
       "offers_found": 99,
       "offers_included": 99,
-      "checked_at": "2027-01-01T18:23:13+02:00",
+      "checked_at": "2027-01-01T23:42:00+02:00",
       "note": "صفحات العروض الرسمية: offers.html و15% و10% و70% وتصفيات و1+1"
     },
     {
@@ -91,9 +91,9 @@
       "country": "SA",
       "url": "https://www.nahdionline.com/ar-sa/plp/beauty-deals",
       "status": "ok",
-      "offers_found": 101,
-      "offers_included": 101,
-      "checked_at": "2027-01-01T18:23:13+02:00",
+      "offers_found": 152,
+      "offers_included": 133,
+      "checked_at": "2027-01-01T23:42:00+02:00",
       "note": "صفحات العروض الرسمية: beauty-deals و clearance50/60/70 و beauty-clearance1 — السعر الخاص والسعر العادي اتأكدوا على صفحة المنتج"
     },
     {
@@ -104,7 +104,7 @@
       "status": "ok",
       "offers_found": 103,
       "offers_included": 103,
-      "checked_at": "2027-01-01T18:23:13+02:00",
+      "checked_at": "2027-01-01T23:42:00+02:00",
       "note": "اتقرأ من المتصفح (السيرفر بيرفض بـ403): صفحة العروض + عروض الفيتامينات + العناية الشخصية + التصفية — نسبة الخصم مكتوبة على الكارت"
     },
     {
@@ -113,9 +113,9 @@
       "country": "SA",
       "url": "https://sidalih.com/collections/all-offers",
       "status": "ok",
-      "offers_found": 36,
-      "offers_included": 36,
-      "checked_at": "2027-01-01T18:23:13+02:00",
+      "offers_found": 34,
+      "offers_included": 34,
+      "checked_at": "2027-01-01T23:42:00+02:00",
       "note": "اتقرأ من المتصفح: صفحة العروض (Regular price / Sale price + نسبة الخصم)"
     },
     {
@@ -124,9 +124,9 @@
       "country": "AE",
       "url": "https://www.lifepharmacy.com/ae-ar/life-year-end-sale",
       "status": "ok",
-      "offers_found": 72,
-      "offers_included": 72,
-      "checked_at": "2027-01-01T18:23:13+02:00",
+      "offers_found": 70,
+      "offers_included": 70,
+      "checked_at": "2027-01-01T23:42:00+02:00",
       "note": "اتقرأ من المتصفح: صفحة تخفيضات نهاية السنة — السعر بالدرهم + السعر قبل + نسبة مكتوبة"
     },
     {
@@ -137,7 +137,7 @@
       "status": "ok",
       "offers_found": 105,
       "offers_included": 105,
-      "checked_at": "2027-01-01T18:23:13+02:00",
+      "checked_at": "2027-01-01T23:42:00+02:00",
       "note": "اتقرأ من المتصفح: صفحات Big Boots Sale (فيتامينات/رعاية صحية/بشرة/شعر) — الكارت مكتوب عليه (Save X%) والسعرين"
     }
   ],
@@ -156,9 +156,9 @@
       "country": "EG",
       "url": "https://www.19011.com/",
       "status": "abandoned",
-      "note": "الموقع بيرجع 521 — محاولة رقم 3 على التوالي (آخر محاولة 2027-01-01T18:23:13+02:00). هيتم الاستبعاد بعد ٣ محاولات فاشلة متتالية.",
+      "note": "الموقع بيرجع 521 — محاولة رقم 3 على التوالي (آخر محاولة 2027-01-01T23:42:00+02:00). هيتم الاستبعاد بعد ٣ محاولات فاشلة متتالية.",
       "consecutive_failures": 3,
-      "last_attempt": "2027-01-01T18:23:13+02:00"
+      "last_attempt": "2027-01-01T23:42:00+02:00"
     },
     {
       "chain": "صيدليات رشدي",
