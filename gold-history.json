@@ -1540,16 +1540,6 @@
 "pound": 44800.0
 },
 {
-"at": "2027-01-01T02:46",
-"k24": 6400.0,
-"k21": 5600.0,
-"k18": null,
-"pound": null,
-"source": "iSagha",
-"source_switch": true,
-"source_switch_from": "goldinegypt"
-},
-{
 "at": "2027-01-01T03:30",
 "last_checked": "2027-01-01T03:47:22+02:00",
 "source": "goldinegypt",
@@ -1889,6 +1879,26 @@
 "k21": 5610,
 "k18": 4810,
 "pound": 44880.0
+},
+{
+"at": "2027-01-02T11:31",
+"last_checked": "2027-01-02T13:14:08+02:00",
+"source": "iSagha",
+"k24": 6405.75,
+"k21": 5605.0,
+"k18": 4804.25,
+"pound": 44840.0,
+"source_switch": true,
+"source_switch_from": "goldinegypt"
+},
+{
+"at": "2027-01-02T13:50",
+"last_checked": "2027-01-02T14:15:38+02:00",
+"source": "iSagha",
+"k24": 6422.75,
+"k21": 5620.0,
+"k18": 4817.25,
+"pound": 44960.0
 }
 ],
 "sources_note_ar": "كل قراءة ومعاها مصدرها. iSagha هو المرجع؛ لو كان واقف وقت القراءة بتتسجل من goldinegypt ومعلّمة بيه — فمفيش خلط بين مصدرين في نفس السلسلة.",
