@@ -1,156 +1,11 @@
 {
-  "generated_at": "2027-01-02T18:16:53+02:00",
-  "as_of": "2027-01-02T18:16:53+02:00",
-  "prev_as_of": "2027-01-02T10:59:53+02:00",
-  "added_count": 16,
+  "generated_at": "2027-01-02T18:21:52+02:00",
+  "as_of": "2027-01-02T18:21:52+02:00",
+  "prev_as_of": "2027-01-02T18:20:46+02:00",
+  "added_count": 0,
   "removed_count": 0,
   "price_changed_count": 0,
-  "added": [
-    {
-      "id": "of-0976a677a4",
-      "chain": "صيدليات الدواء",
-      "product_name": "اركو، كريم لليدين زيتون سريع الامتصاص وغير دهنى - 60 مل",
-      "price_before": 14.5,
-      "price_after": 7.25,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-6a7296facf",
-      "chain": "صيدليات الدواء",
-      "product_name": "ديتول، غسول للجسم، منعش للحماية من الروائح، بالنعناع - 500 مل",
-      "price_before": 26.0,
-      "price_after": 19.5,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-2259b526fe",
-      "chain": "صيدليات النهدي",
-      "product_name": "هيربيرست بلسم تطويل وتقوية الشعر الكيرلي 350 مل",
-      "price_before": 109.0,
-      "price_after": 57.2,
-      "currency": "SAR",
-      "new_to_site": false
-    },
-    {
-      "id": "of-ba4fbb76f0",
-      "chain": "صيدليات النهدي",
-      "product_name": "مشابك شعر «كيليز» بألوان مختلفة من الأحمر - 10 قطع",
-      "price_before": 19.0,
-      "price_after": 10.05,
-      "currency": "SAR",
-      "new_to_site": false
-    },
-    {
-      "id": "of-3cf736813b",
-      "chain": "صيدليات النهدي",
-      "product_name": "كيليز مشابك شعر درجات الأزرق 10 قطع",
-      "price_before": 19.0,
-      "price_after": 10.05,
-      "currency": "SAR",
-      "new_to_site": false
-    },
-    {
-      "id": "of-16c5f6f823",
-      "chain": "صيدليات النهدي",
-      "product_name": "روسال مرطب شفاة كورال كاندي روز 4 جم",
-      "price_before": 18.93,
-      "price_after": 10.05,
-      "currency": "SAR",
-      "new_to_site": false
-    },
-    {
-      "id": "of-73a383a8cb",
-      "chain": "صيدليات النهدي",
-      "product_name": "بارسا بيوتي لاف يو مقص أظافر وردي",
-      "price_before": 27.95,
-      "price_after": 15.0,
-      "currency": "SAR",
-      "new_to_site": false
-    },
-    {
-      "id": "of-3291d5eb2f",
-      "chain": "صيدليات النهدي",
-      "product_name": "أكسيز اسفنجة البيضة للمكياج",
-      "price_before": 9.2,
-      "price_after": 5.0,
-      "currency": "SAR",
-      "new_to_site": false
-    },
-    {
-      "id": "of-782bd844a6",
-      "chain": "صيدليات النهدي",
-      "product_name": "مشبك شعر بارسا مستطيل الشكل أسود غير لامع مطاطي غير لامع 4 قطع",
-      "price_before": 9.0,
-      "price_after": 5.05,
-      "currency": "SAR",
-      "new_to_site": false
-    },
-    {
-      "id": "of-e094e30ed1",
-      "chain": "صيدليات النهدي",
-      "product_name": "سيليكتيف بلوك شامبو 275 مل",
-      "price_before": 92.0,
-      "price_after": 53.94,
-      "currency": "SAR",
-      "new_to_site": false
-    },
-    {
-      "id": "of-563feedbf3",
-      "chain": "صيدليات النهدي",
-      "product_name": "سيليكتيف سموث كريم بيوتي 275 مل",
-      "price_before": 92.0,
-      "price_after": 53.94,
-      "currency": "SAR",
-      "new_to_site": false
-    },
-    {
-      "id": "of-b2f591785a",
-      "chain": "صيدليات النهدي",
-      "product_name": "سيليكتيف بلوك بلسم 250 مل",
-      "price_before": 92.0,
-      "price_after": 53.94,
-      "currency": "SAR",
-      "new_to_site": false
-    },
-    {
-      "id": "of-5f38112a80",
-      "chain": "صيدليات النهدي",
-      "product_name": "سيليكتيف سموث شامبو 275 مل",
-      "price_before": 92.0,
-      "price_after": 53.94,
-      "currency": "SAR",
-      "new_to_site": false
-    },
-    {
-      "id": "of-842fdf6132",
-      "chain": "صيدليات النهدي",
-      "product_name": "سيليكتيف بلوك ماسك 200 مل",
-      "price_before": 97.75,
-      "price_after": 57.3,
-      "currency": "SAR",
-      "new_to_site": false
-    },
-    {
-      "id": "of-285cbacd85",
-      "chain": "صيدليات النهدي",
-      "product_name": "نيب + فاب فيتامين سي فيكس سيروم 50 مل",
-      "price_before": 59.11,
-      "price_after": 53.05,
-      "currency": "SAR",
-      "new_to_site": false
-    },
-    {
-      "id": "of-2cf8566fcd",
-      "chain": "صيدليات النهدي",
-      "product_name": "نيب + فاب ماسك طين ساليسيليك فكس 170 مل",
-      "price_before": 58.26,
-      "price_after": 53.76,
-      "currency": "SAR",
-      "new_to_site": false
-    }
-  ],
+  "added": [],
   "removed": [],
   "price_changed": [],
   "note": "removed = عروض اتأكد بفحص صفحتها إنها خلصت فعلًا (gone_confirmed=true ومعاها evidence: اللينك والوقت والسعرين اللي اتقروا). dropped_from_selection = عروض منشورة قبل كده لسه سارية وما دخلتش تحديد الدورة دي — بتفضل في الملف معروضة ومبتتشالش.",
@@ -230,16 +85,6 @@
       "chain": "صيدليات النهدي",
       "product_name": "نوكس مزيل العرق المنعش 50 مل",
       "price_after": 24.96,
-      "currency": "SAR",
-      "still_on_site": true,
-      "verified_on_page": true,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
-    },
-    {
-      "id": "of-0d7397fcf7",
-      "chain": "صيدلية.كوم",
-      "product_name": "بايوديرما جل منظف سينسيبيو للبشرة الحساسة 500 مل",
-      "price_after": 72.9,
       "currency": "SAR",
       "still_on_site": true,
       "verified_on_page": true,
@@ -1136,5 +981,5 @@
       "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     }
   ],
-  "dropped_from_selection_count": 98
+  "dropped_from_selection_count": 97
 }
