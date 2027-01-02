@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2027-01-02-0709-18e338";
+  var BUILD = "2027-01-02-0711-e02ace";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3859,7 +3859,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     paint(); calc();
   }
   /* ٢٠٢٦-١٢-٢٩: metals.json كان منشور ومش بيتقرا (صفر إشارة في app.js) → الفضة مش واصلة للزائر */
-  function renderSilverBlock(mm){
+  function renderSilverBlock(mm,sv){
     try{
       var body=$("goldBody"); if(!body||!mm||!mm.metals) return;
       var host=document.getElementById("goldSilver");
@@ -3879,8 +3879,18 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           c.appendChild(t); c.appendChild(sv); c.appendChild(by); wrap.appendChild(c);
         });
         host.appendChild(wrap);
-        var when=mm.as_of||m.as_of;
+        /* ٢٠٢٧-٠١-٠٢ (قرار الأب): تاريخ بلوك الفضة من silver.json نفسه — metals.as_of كان بيطبع ٧:٠٠ ص على رقم عمره ٣٢ ساعة.
+           لو silver.json مش موجود أو الحقل ناقص: نسقط على metals.as_of والنص القديم زي ما هو. */
+        var svIso=(sv&&(sv.as_of||sv.read_at))||"";
+        var when=svIso||mm.as_of||m.as_of;
         if(when){ var n=document.createElement("div"); n.textContent="آخر تحديث "+seenLabel(when); n.style.cssText="font-size:11px;color:var(--muted);margin-top:6px"; host.appendChild(n); }
+        if(svIso&&sv&&sv.is_stale===true){
+          var chg=sv.price_changed_at||sv.as_of||svIso;
+          var age=Number(sv.age_hours);
+          var noteTxt="آخر رقم نزّله المصدر: "+seenLabel(chg);
+          if(isFinite(age)&&age>0){ noteTxt+=" — عدّى "+ar(age.toFixed(1))+" ساعة"; }
+          var nt=document.createElement("div"); nt.textContent=noteTxt; nt.style.cssText="font-size:11px;color:var(--muted);margin-top:4px"; host.appendChild(nt);
+        }
       });
     }catch(e){}
   }
@@ -3923,7 +3933,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   function renderGold(){
     var box=$("goldBody"), chips=$("goldChips"); if(!box) return;
-    try{ loadJson("metals.json").then(function(mm){ renderSilverBlock(mm); }).catch(function(){}); }catch(e){}
+    try{ Promise.all([loadJson("metals.json").catch(function(){return null;}),loadJson("silver.json").catch(function(){return null;})]).then(function(a){ renderSilverBlock(a[0],a[1]); }).catch(function(){}); }catch(e){}
     loadJson("gold.json").then(function(j){
       GOLD=j;
       try{ goldConflictLine(j); }catch(e){}
