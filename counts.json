@@ -393,9 +393,9 @@
  },
  "cmp": 108,
  "clothes": 31742,
- "apts": 3027,
+ "apts": 3036,
  "apts_by_kind": {
-  "apartment": 2327,
+  "apartment": 2336,
   "shop": 482,
   "land": 142,
   "factory": 38,
@@ -450,13 +450,13 @@
  "clothes_stores": 45,
  "clothes_delivery": 11,
  "offers_cat_clothes": 26742,
- "apts_total": 3027,
+ "apts_total": 3036,
  "apts_by_deal": {
-  "sale": 2401,
+  "sale": 2410,
   "rent": 626
  },
  "apts_by_deal_kind": {
-  "sale|apartment": 1950,
+  "sale|apartment": 1959,
   "rent|apartment": 377,
   "rent|land": 4,
   "rent|shop": 187,
