@@ -10,8 +10,8 @@
    "merged_duplicates": 4,
    "rows_before_merge": 29538,
    "check_mode": "every_3h",
-   "last_checked": "2027-01-02T09:51:01+02:00",
-   "last_checked_note_ar": "يتفحص كل ٣ ساعات — آخر فحص ٢ يناير ٢٠٢٧ · ٩:٥١ ص",
+   "last_checked": "2027-01-02T12:57:57+02:00",
+   "last_checked_note_ar": "يتفحص كل ٣ ساعات — آخر فحص ٢ يناير ٢٠٢٧ · ١٢:٥٧ م",
    "freshness_note_ar": "سعر متابَع: بيتقاس من مصدره (eg-drugs) كل ٣ ساعات، وتاريخ كل صف = يوم قراءته."
   },
   {
@@ -30,7 +30,7 @@
   }
  ],
  "generated_at": "2026-12-31",
- "last_checked": "2027-01-02T09:51:01+02:00",
+ "last_checked": "2027-01-02T12:57:57+02:00",
  "generated_at_note_ar": "تاريخ آخر بناء فعلي لملفات فهرس مصر (med-eg-medicines-index.json) — مش تاريخ الفحص ومش تاريخ مصدر الأسعار.",
  "changes_last_cycle": 0,
  "source_data_date": "2026-10-30",
@@ -62,11 +62,11 @@
   }
  ],
  "checked_items": 20930,
- "last_cycle_at": "2027-01-02T09:51",
+ "last_cycle_at": "2027-01-02T12:57",
  "date_label_ar": "٣٠ أكتوبر ٢٠٢٦",
  "checked_label_ar": "٢ يناير ٢٠٢٧",
  "last_checked_scope": "EG",
  "last_checked_scope_note_ar": "الحقل ده بيخص مصر بس. السعودية قائمة رسمية بتاريخها، مش داخلة الدورة.",
- "manifest_generated_at": "2027-01-02T09:51:01+02:00",
+ "manifest_generated_at": "2027-01-02T12:57:57+02:00",
  "manifest_generated_at_note_ar": "وقت كتابة ملف med/index.json ده نفسه (بيتغير كل دورة، حتى من غير أي تغيير في الأسعار)."
 }
