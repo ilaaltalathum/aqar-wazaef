@@ -1,1 +1,72 @@
-{"countries": [{"code": "EG", "name_ar": "مصر", "currency": "EGP", "count": 29534, "file": "eg/medicines-index.json", "updated_at": "2026-12-31", "merged_duplicates": 4, "rows_before_merge": 29538, "check_mode": "every_3h", "last_checked": "2027-01-02T00:36:58+02:00", "last_checked_note_ar": "يتفحص كل ٣ ساعات — آخر فحص ٢ يناير ٢٠٢٧ · ١٢:٣٦ ص", "freshness_note_ar": "سعر متابَع: بيتقاس من مصدره (eg-drugs) كل ٣ ساعات، وتاريخ كل صف = يوم قراءته."}, {"code": "SA", "name_ar": "السعودية", "currency": "SAR", "count": 9161, "file": "sa/medicines-index.json", "updated_at": "2026-12-27", "merged_duplicates": 53, "rows_before_merge": 9220, "check_mode": "official_list", "last_checked": null, "last_checked_note_ar": "قائمة رسمية — آخر تحديث ٢٧ ديسمبر ٢٠٢٦", "freshness_note_ar": "سعر الهيئة الرسمي، مش سعر سوق: الملف مبني مرة واحدة بتاريخ ٢٧ ديسمبر ٢٠٢٦ ومفيش عليه فحص دوري."}], "generated_at": "2026-12-31", "last_checked": "2027-01-02T00:36:58+02:00", "generated_at_note_ar": "تاريخ آخر بناء فعلي لملفات فهرس مصر (med-eg-medicines-index.json) — مش تاريخ الفحص ومش تاريخ مصدر الأسعار.", "changes_last_cycle": 0, "source_data_date": "2026-10-30", "source_data_date_note_ar": "تاريخ آخر تغيير في بيانات المصدر الأساسي (كوميت eg-drugs) — المصدر متجمد من يومها.", "sources_dates": [{"source": "github/mahmoudfalous/eg-drugs", "data_date": "2026-10-30", "items": 22527, "kind": "كتالوج مجتمعي"}, {"source": "chefaa", "data_date": "2026-12-31", "items": 6969, "kind": "سعر سوق"}, {"source": "adwya.org", "data_date": "2026-11-19", "items": 48, "kind": "أحداث تغيير موسومة"}, {"source": "press (youm7)", "data_date": "2026-12-25", "items": 37, "kind": "خفض معلن"}], "checked_items": 20930, "last_cycle_at": "2027-01-02T00:36", "date_label_ar": "٣٠ أكتوبر ٢٠٢٦", "checked_label_ar": "٢ يناير ٢٠٢٧", "last_checked_scope": "EG", "last_checked_scope_note_ar": "الحقل ده بيخص مصر بس. السعودية قائمة رسمية بتاريخها، مش داخلة الدورة.", "manifest_generated_at": "2027-01-02T00:37:40+02:00", "manifest_generated_at_note_ar": "وقت كتابة ملف med/index.json ده نفسه (بيتغير كل دورة، حتى من غير أي تغيير في الأسعار)."}
+{
+ "countries": [
+  {
+   "code": "EG",
+   "name_ar": "مصر",
+   "currency": "EGP",
+   "count": 29534,
+   "file": "eg/medicines-index.json",
+   "updated_at": "2026-12-31",
+   "merged_duplicates": 4,
+   "rows_before_merge": 29538,
+   "check_mode": "every_3h",
+   "last_checked": "2027-01-02T03:37:01+02:00",
+   "last_checked_note_ar": "يتفحص كل ٣ ساعات — آخر فحص ٢ يناير ٢٠٢٧ · ٣:٣٧ ص",
+   "freshness_note_ar": "سعر متابَع: بيتقاس من مصدره (eg-drugs) كل ٣ ساعات، وتاريخ كل صف = يوم قراءته."
+  },
+  {
+   "code": "SA",
+   "name_ar": "السعودية",
+   "currency": "SAR",
+   "count": 9161,
+   "file": "sa/medicines-index.json",
+   "updated_at": "2026-12-27",
+   "merged_duplicates": 53,
+   "rows_before_merge": 9220,
+   "check_mode": "official_list",
+   "last_checked": null,
+   "last_checked_note_ar": "قائمة رسمية — آخر تحديث ٢٧ ديسمبر ٢٠٢٦",
+   "freshness_note_ar": "سعر الهيئة الرسمي، مش سعر سوق: الملف مبني مرة واحدة بتاريخ ٢٧ ديسمبر ٢٠٢٦ ومفيش عليه فحص دوري."
+  }
+ ],
+ "generated_at": "2026-12-31",
+ "last_checked": "2027-01-02T03:37:01+02:00",
+ "generated_at_note_ar": "تاريخ آخر بناء فعلي لملفات فهرس مصر (med-eg-medicines-index.json) — مش تاريخ الفحص ومش تاريخ مصدر الأسعار.",
+ "changes_last_cycle": 0,
+ "source_data_date": "2026-10-30",
+ "source_data_date_note_ar": "آخر تاريخ اتغيرت فيه بيانات المصدر الأساسي (كوميت eg-drugs). المصدر متجمد من يومها.",
+ "sources_dates": [
+  {
+   "source": "github/mahmoudfalous/eg-drugs",
+   "data_date": "2026-10-30",
+   "items": 22527,
+   "kind": "كتالوج مجتمعي"
+  },
+  {
+   "source": "chefaa",
+   "data_date": "2026-12-31",
+   "items": 6969,
+   "kind": "سعر سوق"
+  },
+  {
+   "source": "adwya.org",
+   "data_date": "2026-11-19",
+   "items": 48,
+   "kind": "أحداث تغيير موسومة"
+  },
+  {
+   "source": "press (youm7)",
+   "data_date": "2026-12-25",
+   "items": 37,
+   "kind": "خفض معلن"
+  }
+ ],
+ "checked_items": 20930,
+ "last_cycle_at": "2027-01-02T03:37",
+ "date_label_ar": "٣٠ أكتوبر ٢٠٢٦",
+ "checked_label_ar": "٢ يناير ٢٠٢٧",
+ "last_checked_scope": "EG",
+ "last_checked_scope_note_ar": "الحقل ده بيخص مصر بس. السعودية قائمة رسمية بتاريخها، مش داخلة الدورة.",
+ "manifest_generated_at": "2027-01-02T03:37:02+02:00",
+ "manifest_generated_at_note_ar": "وقت كتابة ملف med/index.json ده نفسه (بيتغير كل دورة، حتى من غير أي تغيير في الأسعار)."
+}
