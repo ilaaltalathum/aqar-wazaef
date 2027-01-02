@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2027-01-02-1103-e12c85";
+  var BUILD = "2027-01-02-1115-27c785";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -3717,7 +3717,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         /* إذن محدود من الأب: شيب الذهب الصفرية بس — لو هي المختارة تفضل. */
         if(n===0 && rng!==r[0]) return;
         var b=el("button","chip"+(rng===r[0]?" active":""),r[1]); b.type="button";
-        b.appendChild(el("span","cnt",String(n)));
+        /* ٢٠٢٧-٠١-٠٢ (قرار الأب): عدد النقط اتشال من شيبات المدة — مكرر في كابشن الشارت وبيخلي «سنة · ٤٨٨» تتقري غلط. الحساب زي ما هو. */
         if(n<3){ b.disabled=true; b.style.opacity=".45"; b.title="مفيش نقط كفاية في الفترة دي"; }
         b.onclick=function(){ if(n<3) return; GCHART.range=r[0]; draw(); }; r1.appendChild(b);
       });
