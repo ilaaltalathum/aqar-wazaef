@@ -1908,6 +1908,28 @@
 "k21": 5630.0,
 "k18": 4825.75,
 "pound": 45040.0
+},
+{
+"at": "2027-01-02T17:00",
+"last_checked": "2027-01-02T17:17:26+02:00",
+"source": "goldinegypt",
+"k24": 6445,
+"k21": 5640,
+"k18": 4835,
+"pound": 45040.0,
+"source_switch": true,
+"source_switch_from": "iSagha"
+},
+{
+"at": "2027-01-02T18:06",
+"last_checked": "2027-01-02T18:11:16+02:00",
+"source": "iSagha",
+"k24": 6445.75,
+"k21": 5640.0,
+"k18": 4834.25,
+"pound": 45120.0,
+"source_switch": true,
+"source_switch_from": "goldinegypt"
 }
 ],
 "sources_note_ar": "كل قراءة ومعاها مصدرها. iSagha هو المرجع؛ لو كان واقف وقت القراءة بتتسجل من goldinegypt ومعلّمة بيه — فمفيش خلط بين مصدرين في نفس السلسلة.",
